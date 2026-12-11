@@ -160,6 +160,63 @@ describe("api client", () => {
     expect(onTokens).toHaveBeenCalledWith(null);
   });
 
+  describe("single-flight refresh", () => {
+    const build = (refreshResponse: () => Response) => {
+      const calls: Call[] = [];
+      const seen = new Set<string>();
+      const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+        calls.push({ url, init });
+        await Promise.resolve();
+        if (url.endsWith("/auth/refresh")) {
+          await new Promise((r) => setTimeout(r, 5));
+          return refreshResponse();
+        }
+        const bearer = (init?.headers as Record<string, string>)["Authorization"];
+        if (bearer === "Bearer a1") return new Response("", { status: 401 });
+        const path = url.replace("http://api.test", "");
+        seen.add(path);
+        return json(path === "/me" ? { id: "u", email: "e", name: "n" } : []);
+      });
+      const onTokens = vi.fn();
+      const api = createApiClient({ baseUrl: "http://api.test", fetch: fetchMock, getTokens: () => tokens, onTokens });
+      const refreshCount = () => calls.filter((c) => c.url.endsWith("/auth/refresh")).length;
+      return { api, calls, onTokens, refreshCount };
+    };
+
+    it("two parallel 401s trigger one refresh and both retry with the new token", async () => {
+      const { api, calls, onTokens, refreshCount } = build(() => json(fresh));
+      const [me, progressList] = await Promise.all([api.getMe(), api.getProgress()]);
+      expect(me.email).toBe("e");
+      expect(progressList).toEqual([]);
+      expect(refreshCount()).toBe(1);
+      expect(onTokens).toHaveBeenCalledTimes(1);
+      expect(onTokens).toHaveBeenCalledWith(fresh);
+      const retries = calls.filter((c) => !c.url.endsWith("/auth/refresh") && (c.init?.headers as Record<string, string>)["Authorization"] === "Bearer a2");
+      expect(retries).toHaveLength(2);
+    });
+
+    it("releases after finishing so a later 401 refreshes again", async () => {
+      const { api, refreshCount } = build(() => json(fresh));
+      await api.getMe();
+      await api.getMe();
+      expect(refreshCount()).toBe(2);
+    });
+
+    it("failed refresh gives both requests ApiError 401 and calls onTokens(null) once", async () => {
+      const { api, onTokens, refreshCount } = build(() => new Response("", { status: 401 }));
+      const results = await Promise.allSettled([api.getMe(), api.getProgress()]);
+      for (const r of results) {
+        expect(r.status).toBe("rejected");
+        const reason = (r as PromiseRejectedResult).reason as unknown;
+        expect(reason).toBeInstanceOf(ApiError);
+        expect((reason as ApiError).status).toBe(401);
+      }
+      expect(refreshCount()).toBe(1);
+      expect(onTokens).toHaveBeenCalledTimes(1);
+      expect(onTokens).toHaveBeenCalledWith(null);
+    });
+  });
+
   it("4xx and 5xx become ApiError with status", async () => {
     const { api } = setup([new Response("", { status: 400 }), new Response("", { status: 503 })]);
     await expect(api.getStats({ tzOffsetMinutes: 9999 })).rejects.toMatchObject({ status: 400 });

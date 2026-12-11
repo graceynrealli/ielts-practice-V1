@@ -71,7 +71,20 @@ export const createApiClient = (options: ApiClientOptions) => {
     return parsed.data;
   };
 
-  const refreshTokens = async (current: AuthTokens): Promise<AuthTokens> => {
+  // Single-flight: the server rotates refresh tokens, so concurrent 401s must share one refresh call.
+  let inflightRefresh: Promise<AuthTokens> | null = null;
+
+  const refreshTokens = (current: AuthTokens): Promise<AuthTokens> => {
+    if (!inflightRefresh) {
+      const run = doRefresh(current).finally(() => {
+        if (inflightRefresh === run) inflightRefresh = null;
+      });
+      inflightRefresh = run;
+    }
+    return inflightRefresh;
+  };
+
+  const doRefresh = async (current: AuthTokens): Promise<AuthTokens> => {
     try {
       const res = await send("/auth/refresh", { method: "POST", body: { refreshToken: current.refreshToken } }, null);
       if (!res.ok) throw new ApiError(res.status, `API /auth/refresh responded ${res.status}`);
