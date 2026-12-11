@@ -1,0 +1,65 @@
+openapi: 3.0.3
+info:
+  title: IELTS Practice API - FEAT-012 (BẢN NHÁP, chốt khi bắt đầu thực thi)
+  version: 0.7.0-draft
+  description: |
+    Một endpoint mới và hai trường tùy chọn thêm vào `GET /me` (hợp đồng FEAT-005). Server không chấm lại bài kiểm tra
+    (máy khách tính bằng hàm thuần chung); chỉ lưu kết quả. Cột mới trên `users`: `placement_level`, `placement_score`, `placement_taken_at`
+    (cho phép null; `apps/api/prisma/schema.prisma`, model User).
+servers:
+  - url: http://localhost:3001
+paths:
+  /me/placement:
+    put:
+      summary: Lưu kết quả kiểm tra đầu vào (MỚI)
+      security: [{ bearer: [] }]
+      description: Ghi đè kết quả cũ. Từ chối nếu lần trước dưới 7 ngày (409), trừ khi `takenAt` cũ hơn.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [level, score]
+              properties:
+                level: { type: string, enum: [A1, A2, B1, B2, C1, C2] }
+                score: { type: integer, minimum: 0, maximum: 100 }
+      responses:
+        '200':
+          description: Đã lưu
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Placement' }
+        '400': { description: Dữ liệu không hợp lệ }
+        '401': { description: Thiếu hoặc sai token }
+        '409': { description: Làm lại quá sớm (dưới 7 ngày) }
+  /me:
+    get:
+      summary: Hồ sơ (THÊM hai trường tùy chọn so với FEAT-005)
+      security: [{ bearer: [] }]
+      responses:
+        '200':
+          description: Hồ sơ
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, email, name]
+                properties:
+                  id: { type: string }
+                  email: { type: string }
+                  name: { type: string }
+                  placementLevel: { type: string, enum: [A1, A2, B1, B2, C1, C2], nullable: true }
+                  placementTakenAt: { type: string, format: date-time, nullable: true }
+        '401': { description: Thiếu hoặc sai token }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  schemas:
+    Placement:
+      type: object
+      required: [level, score, takenAt]
+      properties:
+        level: { type: string, enum: [A1, A2, B1, B2, C1, C2] }
+        score: { type: integer, minimum: 0, maximum: 100 }
+        takenAt: { type: string, format: date-time }

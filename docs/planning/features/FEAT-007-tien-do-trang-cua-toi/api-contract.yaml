@@ -1,0 +1,69 @@
+openapi: 3.0.3
+info:
+  title: IELTS Practice API - thay đổi của FEAT-007
+  version: 0.4.0
+  description: |
+    Hai endpoint **mới**, chỉ đọc, cần đăng nhập. Phần ghi (`POST /me/attempts`, `PUT /me/progress/{id}`)
+    đã có và nằm ở hợp đồng FEAT-004. `GET /me/progress` đã có, không đổi
+    (`apps/api/src/me/me.controller.ts:26-30`).
+servers:
+  - url: http://localhost:3001
+paths:
+  /me/attempts:
+    get:
+      summary: Lịch sử làm bài của tôi (MỚI)
+      security: [{ bearer: [] }]
+      parameters:
+        - { name: lessonId, in: query, required: false, schema: { type: string } }
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+      description: |
+        Mới nhất trước (`created_at` giảm dần). Không trả `answers` (nặng); chi tiết một lần làm ở FEAT-010.
+        Cần chỉ mục `(user_id, created_at)` (migration mới). `lessonId` lạ trả danh sách rỗng, không 404.
+      responses:
+        '200':
+          description: Danh sách (có thể rỗng)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/AttemptSummary' }
+        '400': { description: limit hoặc lessonId không hợp lệ }
+        '401': { description: Thiếu hoặc sai token }
+  /me/stats:
+    get:
+      summary: Thống kê học tập của tôi (MỚI)
+      security: [{ bearer: [] }]
+      parameters:
+        - name: tzOffsetMinutes
+          in: query
+          required: false
+          description: Độ lệch múi giờ so với UTC tính bằng phút, để chia ranh giới ngày. Việt Nam = 420.
+          schema: { type: integer, minimum: -720, maximum: 840, default: 420 }
+      responses:
+        '200':
+          description: Thống kê
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Stats' }
+        '400': { description: tzOffsetMinutes không hợp lệ }
+        '401': { description: Thiếu hoặc sai token }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  schemas:
+    AttemptSummary:
+      type: object
+      required: [id, lessonId, score, createdAt]
+      properties:
+        id: { type: string }
+        lessonId: { type: string }
+        score: { type: integer, minimum: 0, maximum: 100 }
+        createdAt: { type: string, format: date-time }
+    Stats:
+      type: object
+      required: [currentStreakDays, longestStreakDays, completedLessons, attemptsCount]
+      properties:
+        currentStreakDays: { type: integer, minimum: 0 }
+        longestStreakDays: { type: integer, minimum: 0 }
+        completedLessons: { type: integer, minimum: 0 }
+        attemptsCount: { type: integer, minimum: 0 }
