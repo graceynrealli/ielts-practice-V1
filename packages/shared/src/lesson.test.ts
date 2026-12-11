@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { lessonSchema } from "./lesson";
+import { trackSchema } from "./index";
 
 const lessonsDir = join(__dirname, "../../../content/lessons");
 const files = readdirSync(lessonsDir).filter((f) => f.endsWith(".json"));
@@ -29,6 +30,37 @@ describe("lesson schema", () => {
 
   it("rejects an unknown level", () => {
     expect(lessonSchema.safeParse({ level: "Z9" }).success).toBe(false);
+  });
+});
+
+describe("lesson tracks", () => {
+  const base = {
+    id: "a1-00-x", slug: "x", title: "x", level: "A1", order: 1, version: 1,
+    sections: [{ type: "text", body: "x" }],
+    exercises: [{ type: "fill", title: "t", instruction: "i",
+      items: [{ prompt: "p", answers: ["a"], explanation: "e" }] }],
+  };
+
+  it("defaults tracks to grammar and cefr when the field is missing", () => {
+    expect(lessonSchema.parse(base).tracks).toEqual(["grammar", "cefr"]);
+  });
+
+  it("keeps explicit tracks", () => {
+    expect(lessonSchema.parse({ ...base, tracks: ["ielts"] }).tracks).toEqual(["ielts"]);
+  });
+
+  it("rejects an empty tracks array", () => {
+    expect(lessonSchema.safeParse({ ...base, tracks: [] }).success).toBe(false);
+  });
+
+  it("rejects an unknown track value", () => {
+    expect(lessonSchema.safeParse({ ...base, tracks: ["toeic"] }).success).toBe(false);
+  });
+
+  it("accepts exactly the values of trackSchema", () => {
+    for (const track of trackSchema.options) {
+      expect(lessonSchema.safeParse({ ...base, tracks: [track] }).success).toBe(true);
+    }
   });
 });
 

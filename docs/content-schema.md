@@ -3,6 +3,8 @@ Nguồn sự thật: zod trong `packages/shared/src/lesson.ts`. Bài nằm ở `
 
 Trường bắt buộc: `id` (kebab-case, trùng tên file, vd `a1-05-so-huu`), `slug`, `title`, `level` (A1|A2|B1|B2|C1|C2), `order`, `version`, `sections`, `exercises`.
 
+Trường tùy chọn: `tracks` (mảng không rỗng, giá trị `grammar` | `cefr` | `ielts`): các lộ trình bài thuộc về, dùng để lọc `GET /roadmap?track=`. Thiếu thì mặc định `["grammar", "cefr"]`; mảng rỗng hoặc giá trị lạ bị từ chối.
+
 ## sections (mảng khối nội dung)
 - `text`: `title?`, `body` (văn bản, `**đậm**`).
 - `table`: `title?`, `headers`, `rows` (mỗi hàng đủ số ô bằng headers).
