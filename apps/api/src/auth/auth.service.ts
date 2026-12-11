@@ -1,10 +1,13 @@
 import { createHash, randomBytes } from "node:crypto";
-import { Inject, Injectable, UnauthorizedException } from "@nestjs/common";
+import { Inject, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import type { AuthTokens } from "@ielts/shared";
 import { APP_CONFIG, type AppConfig } from "../config";
 import { STORE, type Store } from "../store/store";
 import { GOOGLE_VERIFIER, type GoogleVerifier } from "./google-verifier";
+
+const MOCK_GOOGLE_SUB = "mock-demo-user";
+const SAMPLE_LESSON_ID = "a1-05-so-huu";
 
 const hashToken = (token: string): string => createHash("sha256").update(token).digest("hex");
 
@@ -21,6 +24,16 @@ export class AuthService {
     const profile = await this.google.verify(idToken);
     if (!profile) throw new UnauthorizedException("Invalid Google token");
     const user = await this.store.upsertUserByGoogle(profile.sub, profile.email, profile.name);
+    return this.issueTokens(user.id);
+  }
+
+  /** Dev only (controller refuses unless AUTH_MOCK=true): logs in a demo user with sample progress. */
+  async loginAsMockUser(): Promise<AuthTokens> {
+    if (!this.config.mockAuth) throw new NotFoundException();
+    const user = await this.store.upsertUserByGoogle(MOCK_GOOGLE_SUB, "demo@example.com", "Demo");
+    if ((await this.store.listProgress(user.id)).length === 0) {
+      await this.store.upsertProgress(user.id, SAMPLE_LESSON_ID, "in_progress", null);
+    }
     return this.issueTokens(user.id);
   }
 

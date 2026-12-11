@@ -1,10 +1,13 @@
 import type { ReactNode } from "react";
+import "./globals.css";
 
 export const metadata = { title: "IELTS Practice" };
 
 const RootLayout = ({ children }: { children: ReactNode }) => (
   <html lang="vi">
-    <body>{children}</body>
+    <body>
+      <main className="page">{children}</main>
+    </body>
   </html>
 );
 

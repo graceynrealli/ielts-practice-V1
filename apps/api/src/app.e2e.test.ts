@@ -73,6 +73,33 @@ describe("api", () => {
     });
   });
 
+  describe("mock auth", () => {
+    it("is hidden (404) unless AUTH_MOCK=true", async () => {
+      expect((await request(app.getHttpServer()).post("/auth/mock")).status).toBe(404);
+    });
+
+    it("logs in a demo user with sample progress when enabled", async () => {
+      process.env["AUTH_MOCK"] = "true";
+      try {
+        const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
+          .overrideProvider(STORE).useValue(store)
+          .overrideProvider(GOOGLE_VERIFIER).useValue(fakeGoogle)
+          .compile();
+        const mockApp = moduleRef.createNestApplication();
+        await mockApp.init();
+        const res = await request(mockApp.getHttpServer()).post("/auth/mock");
+        expect(res.status).toBe(200);
+        const progress = await request(mockApp.getHttpServer()).get("/me/progress").set("Authorization", `Bearer ${res.body.accessToken}`);
+        expect(progress.body).toHaveLength(1);
+        await request(mockApp.getHttpServer()).post("/auth/mock");
+        expect(store.users.size).toBe(1);
+        await mockApp.close();
+      } finally {
+        delete process.env["AUTH_MOCK"];
+      }
+    });
+  });
+
   describe("content", () => {
     it("returns a roadmap grouped by level", async () => {
       const res = await request(app.getHttpServer()).get("/roadmap?track=grammar");
