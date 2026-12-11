@@ -28,6 +28,46 @@ const order: Exercise = {
     { prompt: "p", words: ["is", "This", "mine", "book"], answer: "This book is mine.", explanation: "e" },
   ],
 };
+const tap: Exercise = {
+  type: "tap",
+  title: "t",
+  instruction: "i",
+  items: [{ sentence: "She likes tea.", answerIndex: 1, explanation: "e" }],
+};
+const fixRemove: Exercise = {
+  type: "fix",
+  title: "t",
+  instruction: "i",
+  items: [{ sentence: "She has a long hair.", wrongIndex: 2, correction: "bỏ a", remove: true, explanation: "e" }],
+};
+const fixAccepted: Exercise = {
+  type: "fix",
+  title: "t",
+  instruction: "i",
+  items: [
+    {
+      sentence: "He have a dog.",
+      wrongIndex: 1,
+      correction: "has",
+      accepted: ["has", "has got"],
+      explanation: "e",
+    },
+  ],
+};
+const orderAlso: Exercise = {
+  type: "order",
+  title: "t",
+  instruction: "i",
+  items: [
+    {
+      prompt: "p",
+      words: ["are", "These", "new", "books"],
+      answer: "These books are new.",
+      alsoAccept: ["These are new books."],
+      explanation: "e",
+    },
+  ],
+};
 const translate: Exercise = {
   type: "translate",
   title: "t",
@@ -67,6 +107,33 @@ describe("gradeItem", () => {
     expect(gradeItem(order, 0, { type: "order", words: ["This", "book", "is", "mine."] }).correct).toBe(true);
     expect(gradeItem(order, 0, { type: "order", words: ["book", "This", "is", "mine"] }).correct).toBe(false);
     expect(gradeItem(order, 0, { type: "order", words: [] }).correct).toBe(false);
+  });
+
+  it("tap: correct only when wordIndex equals answerIndex", () => {
+    expect(gradeItem(tap, 0, { type: "tap", wordIndex: 1 }).correct).toBe(true);
+    expect(gradeItem(tap, 0, { type: "tap", wordIndex: 0 }).correct).toBe(false);
+    expect(gradeItem(tap, 0, { type: "tap", wordIndex: 2 }).correct).toBe(false);
+    expect(() => gradeItem(tap, 0, { type: "choice", index: 1 })).toThrow();
+  });
+
+  it("fix.remove: only the tapped word matters, text is ignored", () => {
+    expect(gradeItem(fixRemove, 0, { type: "fix", wordIndex: 2, text: "" }).correct).toBe(true);
+    expect(gradeItem(fixRemove, 0, { type: "fix", wordIndex: 2, text: "anything" }).correct).toBe(true);
+    expect(gradeItem(fixRemove, 0, { type: "fix", wordIndex: 3, text: "" }).correct).toBe(false);
+  });
+
+  it("fix.accepted: any listed typing is right, correction is no longer the only one", () => {
+    expect(gradeItem(fixAccepted, 0, { type: "fix", wordIndex: 1, text: "has" }).correct).toBe(true);
+    expect(gradeItem(fixAccepted, 0, { type: "fix", wordIndex: 1, text: "Has got" }).correct).toBe(true);
+    expect(gradeItem(fixAccepted, 0, { type: "fix", wordIndex: 1, text: "had" }).correct).toBe(false);
+    expect(gradeItem(fixAccepted, 0, { type: "fix", wordIndex: 0, text: "has" }).correct).toBe(false);
+  });
+
+  it("order.alsoAccept: answer and each alternative are right, others are not", () => {
+    const grade = (words: string[]) => gradeItem(orderAlso, 0, { type: "order", words }).correct;
+    expect(grade(["These", "books", "are", "new"])).toBe(true);
+    expect(grade(["These", "are", "new", "books."])).toBe(true);
+    expect(grade(["new", "These", "are", "books"])).toBe(false);
   });
 
   it("translate: matches answers, otherwise falls back to self-marking", () => {
@@ -142,6 +209,7 @@ describe("buildAnswers", () => {
         selfMarked: true,
       },
       { levelIndex: 5, itemIndex: 0, response: { type: "open", text: "my answer" }, correct: null },
+      { levelIndex: 6, itemIndex: 2, response: { type: "tap", wordIndex: 3 }, correct: true },
     ];
     expect(buildAnswers(results)).toEqual({
       "0:3": { value: 2, correct: false },
@@ -150,6 +218,7 @@ describe("buildAnswers", () => {
       "3:0": { value: "a b", correct: false },
       "4:0": { value: "x", correct: true, selfMarked: true },
       "5:0": { value: "my answer", correct: null },
+      "6:2": { value: 3, correct: true },
     });
   });
 
