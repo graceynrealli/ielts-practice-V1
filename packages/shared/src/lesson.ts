@@ -107,6 +107,10 @@ export const exerciseSchema = z.discriminatedUnion("type", [
 ]);
 export type Exercise = z.infer<typeof exerciseSchema>;
 
+// Same values as `trackSchema` in index.ts (a test keeps them in sync). Not imported from there:
+// index.ts re-exports this file, so importing it back would be a circular runtime import.
+const lessonTrackSchema = z.enum(["ielts", "cefr", "grammar"]);
+
 export const lessonSchema = z
   .object({
   id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "id must be lowercase kebab-case"),
@@ -115,6 +119,7 @@ export const lessonSchema = z
   level: levelSchema,
   order: z.number().int().positive(),
   version: z.number().int().positive(),
+  tracks: z.array(lessonTrackSchema).min(1).default(["grammar", "cefr"]),
   sections: z.array(sectionSchema).min(1),
   exercises: z.array(exerciseSchema).min(1),
 })

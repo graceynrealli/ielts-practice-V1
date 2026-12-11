@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Level } from "./lesson";
+import type { Track } from "./index";
 
 const MAX_SCORE = 10_000;
 
@@ -26,6 +27,6 @@ export type AuthTokens = { accessToken: string; refreshToken: string; expiresIn:
 export type ProgressEntry = { lessonId: string; status: ProgressStatus; score: number | null; updatedAt: string };
 export type RoadmapLesson = { id: string; slug: string; title: string; order: number };
 export type RoadmapLevel = { level: Level; lessons: RoadmapLesson[] };
-export type Roadmap = { track: "ielts" | "cefr" | "grammar"; levels: RoadmapLevel[] };
+export type Roadmap = { track: Track; levels: RoadmapLevel[] };
 
 
