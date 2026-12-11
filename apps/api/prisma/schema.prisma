@@ -40,10 +40,12 @@ model Attempt {
   lessonId  String   @map("lesson_id")
   answers   Json
   score     Int
+  clientAttemptId String? @map("client_attempt_id")
   createdAt DateTime @default(now()) @map("created_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@unique([userId, clientAttemptId])
   @@index([userId, lessonId])
   @@map("attempts")
 }

@@ -7,7 +7,7 @@ type TokenRow = { userId: string; expiresAt: Date; revoked: boolean };
 /** In-memory Store for tests and local experiments. */
 export class MemoryStore implements Store {
   readonly users = new Map<string, UserRecord>();
-  readonly attempts: { id: string; userId: string; lessonId: string; score: number }[] = [];
+  readonly attempts: { id: string; userId: string; lessonId: string; score: number; clientAttemptId?: string }[] = [];
   private readonly tokens = new Map<string, TokenRow>();
   private readonly progress = new Map<string, ProgressRecord>();
 
@@ -38,14 +38,27 @@ export class MemoryStore implements Store {
   }
 
   async upsertProgress(userId: string, lessonId: string, status: ProgressStatus, score: number | null): Promise<ProgressRecord> {
-    const record = { lessonId, status, score, updatedAt: new Date() };
+    const old = this.progress.get(`${userId}:${lessonId}`);
+    const merged: ProgressStatus = old?.status === "completed" || status === "completed" ? "completed" : "in_progress";
+    const mergedScore = old?.score == null ? score : score == null ? old.score : Math.max(old.score, score);
+    const record = { lessonId, status: merged, score: mergedScore, updatedAt: new Date() };
     this.progress.set(`${userId}:${lessonId}`, record);
     return record;
   }
 
-  async createAttempt(userId: string, lessonId: string, _answers: Record<string, unknown>, score: number): Promise<{ id: string }> {
+  async createAttempt(
+    userId: string,
+    lessonId: string,
+    _answers: Record<string, unknown>,
+    score: number,
+    clientAttemptId?: string,
+  ): Promise<{ id: string }> {
+    if (clientAttemptId) {
+      const existing = this.attempts.find((a) => a.userId === userId && a.clientAttemptId === clientAttemptId);
+      if (existing) return { id: existing.id };
+    }
     const id = randomUUID();
-    this.attempts.push({ id, userId, lessonId, score });
+    this.attempts.push({ id, userId, lessonId, score, clientAttemptId });
     return { id };
   }
 }

@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { Level } from "./lesson";
 import type { Track } from "./index";
 
-const MAX_SCORE = 10_000;
+export const MAX_SCORE = 100;
 
 export const googleLoginSchema = z.object({ idToken: z.string().min(1) });
 export const refreshSchema = z.object({ refreshToken: z.string().min(1) });
@@ -18,6 +18,7 @@ export type ProgressUpdate = z.infer<typeof progressUpdateSchema>;
 
 export const attemptCreateSchema = z.object({
   lessonId: z.string().min(1),
+  clientAttemptId: z.string().uuid().optional(),
   answers: z.record(z.string(), z.unknown()),
   score: z.number().int().min(0).max(MAX_SCORE),
 });
