@@ -4,7 +4,7 @@ export type AppConfig = {
   jwtSecret: string;
   /** One or more Google OAuth client ids (web, Android, iOS); an ID token must be issued for one of them. */
   googleClientIds: string[];
-  /** Dev-only login as a demo user. Never allowed when NODE_ENV=production. */
+  /** Dev-only login as a demo user. Only allowed when NODE_ENV is development or test. */
   mockAuth: boolean;
   lessonsDir: string;
   webOrigin: string;
@@ -30,13 +30,16 @@ const requireJwtSecret = (env: Env): string => {
   return secret;
 };
 
+const MOCK_AUTH_ENVIRONMENTS = ["development", "test"];
+
 const parseClientIds = (raw: string): string[] =>
   raw.split(",").map((id) => id.trim()).filter(Boolean);
 
 export const loadConfig = (env: Env = process.env): AppConfig => {
   const mockAuth = env["AUTH_MOCK"] === "true";
-  if (mockAuth && env["NODE_ENV"] === "production") {
-    throw new Error("AUTH_MOCK must not be enabled when NODE_ENV=production");
+  // Allowlist, not blocklist: a deploy that forgets NODE_ENV must not expose the demo login.
+  if (mockAuth && !MOCK_AUTH_ENVIRONMENTS.includes(env["NODE_ENV"] ?? "")) {
+    throw new Error("AUTH_MOCK=true is only allowed when NODE_ENV is development or test");
   }
   return {
     jwtSecret: requireJwtSecret(env),

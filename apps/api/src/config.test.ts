@@ -13,12 +13,12 @@ describe("loadConfig", () => {
   });
 
   it("allows mock auth without a Google client id outside production", () => {
-    const config = loadConfig({ ...base, AUTH_MOCK: "true" });
+    const config = loadConfig({ ...base, AUTH_MOCK: "true", NODE_ENV: "development" });
     expect(config.mockAuth).toBe(true);
   });
 
-  it("refuses mock auth in production", () => {
-    expect(() => loadConfig({ ...base, AUTH_MOCK: "true", NODE_ENV: "production" })).toThrow(/production/);
+  it.each(["production", "Production", "staging", undefined])("refuses mock auth when NODE_ENV is %s", (nodeEnv) => {
+    expect(() => loadConfig({ ...base, AUTH_MOCK: "true", NODE_ENV: nodeEnv })).toThrow(/development or test/);
   });
 
   it("keeps mock auth off unless exactly 'true'", () => {

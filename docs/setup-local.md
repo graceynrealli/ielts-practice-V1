@@ -6,7 +6,7 @@
 5. Test: `pnpm test`. Bộ test `prisma-store.integration.test.ts` chỉ chạy khi `DATABASE_URL` trỏ tới Postgres đã migrate.
 
 ## Đăng nhập thử (mock) khi chưa có Google Client ID
-Đặt `AUTH_MOCK=true` trong `.env` (không cần `GOOGLE_CLIENT_ID`). API mở `POST /auth/mock`: đăng nhập user demo kèm tiến độ mẫu; web tự gọi khi mở màn Lộ trình. Không bao giờ bật ở production: API từ chối khởi động nếu `NODE_ENV=production`. Khi có Client ID, tắt mock và dùng `/auth/google`.
+Đặt `AUTH_MOCK=true` và `NODE_ENV=development` (không cần `GOOGLE_CLIENT_ID`). API mở `POST /auth/mock`: đăng nhập user demo kèm tiến độ mẫu; web tự gọi khi mở màn Lộ trình. Không bao giờ bật ở production: API từ chối khởi động nếu `NODE_ENV` không phải `development` hoặc `test`. Khi có Client ID, tắt mock và dùng `/auth/google`.
 
 ## Chạy web
 `NEXT_PUBLIC_API_URL=http://localhost:3001 pnpm --filter @ielts/web dev` rồi mở http://localhost:3000.

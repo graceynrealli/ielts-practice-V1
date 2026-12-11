@@ -3,11 +3,18 @@
 import type { AuthTokens, ProgressEntry } from "@ielts/shared";
 import { API_URL } from "./api";
 
+// Dev-only mock session. Real Google login must not keep tokens in localStorage (XSS-readable): use httpOnly cookies or memory.
 const STORAGE_KEY = "ielts-session-v1";
 
 const readTokens = (): AuthTokens | null => {
   const raw = window.localStorage.getItem(STORAGE_KEY);
-  return raw ? (JSON.parse(raw) as AuthTokens) : null;
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as AuthTokens;
+  } catch {
+    window.localStorage.removeItem(STORAGE_KEY);
+    return null;
+  }
 };
 
 /** Dev only: the API answers 404 here unless AUTH_MOCK=true. Replace with Google sign-in later. */
