@@ -1,0 +1,167 @@
+import { describe, expect, it } from "vitest";
+import type { Exercise } from "./lesson";
+import { buildAnswers, gradeItem, scoreOf, type PracticeResult } from "./practice";
+
+const choice: Exercise = {
+  type: "choice",
+  title: "t",
+  instruction: "i",
+  items: [{ prompt: "p", options: ["a", "b", "c"], answer: 1, explanation: "e" }],
+};
+const fill: Exercise = {
+  type: "fill",
+  title: "t",
+  instruction: "i",
+  items: [{ prompt: "p", answers: ["Hello"], explanation: "e" }],
+};
+const fix: Exercise = {
+  type: "fix",
+  title: "t",
+  instruction: "i",
+  items: [{ sentence: "She go to school.", wrongIndex: 1, correction: "goes", explanation: "e" }],
+};
+const order: Exercise = {
+  type: "order",
+  title: "t",
+  instruction: "i",
+  items: [
+    { prompt: "p", words: ["is", "This", "mine", "book"], answer: "This book is mine.", explanation: "e" },
+  ],
+};
+const translate: Exercise = {
+  type: "translate",
+  title: "t",
+  instruction: "i",
+  items: [{ prompt: "p", answers: ["This is my book"], modelAnswer: "This is my book." }],
+};
+const open: Exercise = {
+  type: "open",
+  title: "t",
+  instruction: "i",
+  items: [{ prompt: "p", rubric: "r" }],
+};
+
+describe("gradeItem", () => {
+  it("choice: correct only when index equals answer", () => {
+    expect(gradeItem(choice, 0, { type: "choice", index: 1 }).correct).toBe(true);
+    expect(gradeItem(choice, 0, { type: "choice", index: 0 }).correct).toBe(false);
+  });
+
+  it("fill: ignores case and punctuation, rejects empty", () => {
+    expect(gradeItem(fill, 0, { type: "fill", text: "hello." }).correct).toBe(true);
+    expect(gradeItem(fill, 0, { type: "fill", text: "hi" }).correct).toBe(false);
+    expect(gradeItem(fill, 0, { type: "fill", text: "  " }).correct).toBe(false);
+  });
+
+  it("fix: needs both the right word position and the right correction", () => {
+    expect(gradeItem(fix, 0, { type: "fix", wordIndex: 1, text: "goes" }).correct).toBe(true);
+    expect(gradeItem(fix, 0, { type: "fix", wordIndex: 1, text: "Goes" }).correct).toBe(true);
+    expect(gradeItem(fix, 0, { type: "fix", wordIndex: 0, text: "goes" }).correct).toBe(false);
+    expect(gradeItem(fix, 0, { type: "fix", wordIndex: 1, text: "went" }).correct).toBe(false);
+    expect(gradeItem(fix, 0, { type: "fix", wordIndex: 1, text: "" }).correct).toBe(false);
+  });
+
+  it("order: ignores case and punctuation of the joined sentence", () => {
+    const words = ["This", "book", "is", "mine"];
+    expect(gradeItem(order, 0, { type: "order", words }).correct).toBe(true);
+    expect(gradeItem(order, 0, { type: "order", words: ["This", "book", "is", "mine."] }).correct).toBe(true);
+    expect(gradeItem(order, 0, { type: "order", words: ["book", "This", "is", "mine"] }).correct).toBe(false);
+    expect(gradeItem(order, 0, { type: "order", words: [] }).correct).toBe(false);
+  });
+
+  it("translate: matches answers, otherwise falls back to self-marking", () => {
+    const auto = gradeItem(translate, 0, { type: "translate", text: "this is my book!" });
+    expect(auto.correct).toBe(true);
+    expect(auto.selfMarked).toBeUndefined();
+
+    const wrong = gradeItem(translate, 0, { type: "translate", text: "that is book" });
+    expect(wrong.correct).toBe(false);
+
+    const self = gradeItem(translate, 0, { type: "translate", text: "that is book", selfMarked: true });
+    expect(self.correct).toBe(true);
+    expect(self.selfMarked).toBe(true);
+
+    const selfNo = gradeItem(translate, 0, { type: "translate", text: "x", selfMarked: false });
+    expect(selfNo.correct).toBe(false);
+    expect(selfNo.selfMarked).toBeUndefined();
+  });
+
+  it("translate: a matching answer is not flagged as self-marked", () => {
+    const r = gradeItem(translate, 0, { type: "translate", text: "This is my book", selfMarked: true });
+    expect(r.correct).toBe(true);
+    expect(r.selfMarked).toBeUndefined();
+  });
+
+  it("open: never graded", () => {
+    expect(gradeItem(open, 0, { type: "open", text: "anything" }).correct).toBeNull();
+  });
+
+  it("throws on type mismatch or bad item index", () => {
+    expect(() => gradeItem(choice, 0, { type: "fill", text: "x" })).toThrow();
+    expect(() => gradeItem(choice, 5, { type: "choice", index: 0 })).toThrow();
+    expect(() => gradeItem(choice, -1, { type: "choice", index: 0 })).toThrow();
+  });
+});
+
+const entry = (correct: boolean | null): PracticeResult => ({
+  levelIndex: 0,
+  itemIndex: 0,
+  response: { type: "open", text: "" },
+  correct,
+});
+
+describe("scoreOf", () => {
+  it("rounds correct / gradable * 100", () => {
+    expect(scoreOf([entry(true), entry(false), entry(false)])).toBe(33);
+    expect(scoreOf([entry(true), entry(true), entry(false)])).toBe(67);
+    expect(scoreOf([entry(true)])).toBe(100);
+    expect(scoreOf([entry(false)])).toBe(0);
+  });
+  it("excludes open items from the denominator", () => {
+    expect(scoreOf([entry(true), entry(null), entry(null)])).toBe(100);
+    expect(scoreOf([entry(true), entry(false), entry(null)])).toBe(50);
+  });
+  it("returns null when nothing is gradable", () => {
+    expect(scoreOf([entry(null), entry(null)])).toBeNull();
+    expect(scoreOf([])).toBeNull();
+  });
+});
+
+describe("buildAnswers", () => {
+  it("keys by level:item and shapes values per type", () => {
+    const results: PracticeResult[] = [
+      { levelIndex: 0, itemIndex: 3, response: { type: "choice", index: 2 }, correct: false },
+      { levelIndex: 1, itemIndex: 0, response: { type: "fill", text: "hello" }, correct: true },
+      { levelIndex: 2, itemIndex: 1, response: { type: "fix", wordIndex: 1, text: "goes" }, correct: true },
+      { levelIndex: 3, itemIndex: 0, response: { type: "order", words: ["a", "b"] }, correct: false },
+      {
+        levelIndex: 4,
+        itemIndex: 0,
+        response: { type: "translate", text: "x", selfMarked: true },
+        correct: true,
+        selfMarked: true,
+      },
+      { levelIndex: 5, itemIndex: 0, response: { type: "open", text: "my answer" }, correct: null },
+    ];
+    expect(buildAnswers(results)).toEqual({
+      "0:3": { value: 2, correct: false },
+      "1:0": { value: "hello", correct: true },
+      "2:1": { value: { wordIndex: 1, text: "goes" }, correct: true },
+      "3:0": { value: "a b", correct: false },
+      "4:0": { value: "x", correct: true, selfMarked: true },
+      "5:0": { value: "my answer", correct: null },
+    });
+  });
+
+  it("works end to end with gradeItem", () => {
+    const r = gradeItem(fix, 0, { type: "fix", wordIndex: 2, text: "goes" });
+    const answers = buildAnswers([{ levelIndex: 0, itemIndex: 0, ...r }]);
+    expect(answers["0:0"]).toEqual({ value: { wordIndex: 2, text: "goes" }, correct: false });
+  });
+
+  it("later result for the same key wins (retry)", () => {
+    const a = entry(false);
+    const b = { ...entry(true) };
+    expect(buildAnswers([a, b])["0:0"]?.correct).toBe(true);
+  });
+});
