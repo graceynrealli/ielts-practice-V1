@@ -28,11 +28,11 @@ Test: `jest-expo` + `@testing-library/react-native` (hệ test của React Nativ
 - Chưa chạy trên thiết bị hay giả lập: chưa kiểm thực tế màn hiển thị, chỉ kiểm bundle và test.
 
 ## Đăng nhập Google: Expo Go hay development build
-Kết luận: **cần development build** (EAS hoặc `expo run`), không dùng Expo Go cho đăng nhập Google bản thật.
+Kết luận **dự kiến**, dựa trên mã nguồn gói, chưa thử thực tế: cần development build (EAS hoặc `expo run`), không dùng Expo Go cho đăng nhập Google bản thật. T009-4 phải xác nhận lại bằng hướng dẫn Google của Expo và một lần thử thật trước khi dựa vào kết luận này.
 Căn cứ trong `expo-auth-session@58.0.20`:
 - Provider Google nhận `webClientId`, `iosClientId`, `androidClientId`; chú thích kiểu ghi client native dành cho "production builds, existing React Native projects, và development builds".
-- Redirect native mặc định là `${Application.applicationId}:/oauthredirect`. Trong Expo Go `applicationId` là của Expo Go, không khớp package/bundle id đã đăng ký cho client Android/iOS nên Google từ chối.
-- Proxy `auth.expo.io` đã bị gỡ khỏi `expo-auth-session` (CHANGELOG), nên không còn đường vòng qua Expo Go bằng proxy. Client Web của Google chỉ nhận redirect `https` có domain, không nhận scheme `exp://`.
+- Redirect native mặc định là `${Application.applicationId}:/oauthredirect`. Trong Expo Go `applicationId` là của Expo Go, không khớp package/bundle id đã đăng ký cho client Android/iOS, nên nhiều khả năng Google sẽ từ chối.
+- Proxy `auth.expo.io` đã bị gỡ khỏi `expo-auth-session` (CHANGELOG), nên không còn đường vòng qua Expo Go bằng proxy. Theo suy luận từ cách Google quy định client Web (chưa kiểm), client này chỉ nhận redirect `https` có domain, không nhận scheme `exp://`.
 - Provider `Google` của `expo-auth-session` đã đánh dấu `@deprecated`, trỏ sang hướng dẫn "Google authentication" của Expo mà **chưa đọc được**. T009-4 phải đọc hướng dẫn này trước khi chọn giữa `expo-auth-session` và thư viện Google Sign-In native (cũng cần development build). Cả hai cho ID token nên API (xác minh bằng `GOOGLE_CLIENT_ID`) không đổi.
 Chưa thử thực tế (chưa có package/bundle id, chưa có client OAuth).
 Tài khoản trả phí: development build cho Android tạo được miễn phí (EAS free hoặc build local). Build cho iOS thật trên máy thật cần Apple Developer (99 USD/năm); iOS simulator thì không cần. Việc này cần grace biết trước T009-4.
