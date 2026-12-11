@@ -4,35 +4,52 @@ export type AppConfig = {
   jwtSecret: string;
   /** One or more Google OAuth client ids (web, Android, iOS); an ID token must be issued for one of them. */
   googleClientIds: string[];
+  /** Dev-only login as a demo user. Only allowed when NODE_ENV is development or test. */
+  mockAuth: boolean;
   lessonsDir: string;
   webOrigin: string;
   accessTtlSeconds: number;
   refreshTtlSeconds: number;
 };
 
-const required = (name: string): string => {
-  const value = process.env[name];
+type Env = Record<string, string | undefined>;
+
+const required = (env: Env, name: string): string => {
+  const value = env[name];
   if (!value) throw new Error(`Missing required environment variable ${name}`);
   return value;
 };
 
 const MIN_JWT_SECRET_LENGTH = 32;
 
-const requireJwtSecret = (): string => {
-  const secret = required("JWT_SECRET");
+const requireJwtSecret = (env: Env): string => {
+  const secret = required(env, "JWT_SECRET");
   if (secret.length < MIN_JWT_SECRET_LENGTH) {
     throw new Error(`JWT_SECRET must be at least ${MIN_JWT_SECRET_LENGTH} characters`);
   }
   return secret;
 };
 
-export const loadConfig = (): AppConfig => ({
-  jwtSecret: requireJwtSecret(),
-  googleClientIds: required("GOOGLE_CLIENT_ID").split(",").map((id) => id.trim()).filter(Boolean),
-  lessonsDir: process.env["LESSONS_DIR"] ?? join(__dirname, "../../../content/lessons"),
-  webOrigin: process.env["WEB_ORIGIN"] ?? "http://localhost:3000",
-  accessTtlSeconds: 15 * 60,
-  refreshTtlSeconds: 30 * 24 * 60 * 60,
-});
+const MOCK_AUTH_ENVIRONMENTS = ["development", "test"];
+
+const parseClientIds = (raw: string): string[] =>
+  raw.split(",").map((id) => id.trim()).filter(Boolean);
+
+export const loadConfig = (env: Env = process.env): AppConfig => {
+  const mockAuth = env["AUTH_MOCK"] === "true";
+  // Allowlist, not blocklist: a deploy that forgets NODE_ENV must not expose the demo login.
+  if (mockAuth && !MOCK_AUTH_ENVIRONMENTS.includes(env["NODE_ENV"] ?? "")) {
+    throw new Error("AUTH_MOCK=true is only allowed when NODE_ENV is development or test");
+  }
+  return {
+    jwtSecret: requireJwtSecret(env),
+    googleClientIds: mockAuth ? parseClientIds(env["GOOGLE_CLIENT_ID"] ?? "") : parseClientIds(required(env, "GOOGLE_CLIENT_ID")),
+    mockAuth,
+    lessonsDir: env["LESSONS_DIR"] ?? join(__dirname, "../../../content/lessons"),
+    webOrigin: env["WEB_ORIGIN"] ?? "http://localhost:3000",
+    accessTtlSeconds: 15 * 60,
+    refreshTtlSeconds: 30 * 24 * 60 * 60,
+  };
+};
 
 export const APP_CONFIG = Symbol("APP_CONFIG");

@@ -16,6 +16,13 @@ export class AuthController {
     return this.auth.loginWithGoogle(parseBody(googleLoginSchema, body).idToken);
   }
 
+  /** 404 unless AUTH_MOCK=true; the config refuses that flag in production. */
+  @Post("mock")
+  @HttpCode(200)
+  mock(): Promise<AuthTokens> {
+    return this.auth.loginAsMockUser();
+  }
+
   @Post("refresh")
   @HttpCode(200)
   refresh(@Body() body: unknown): Promise<AuthTokens> {

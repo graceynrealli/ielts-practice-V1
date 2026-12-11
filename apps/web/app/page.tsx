@@ -1,8 +1,5 @@
-const HomePage = () => (
-  <main>
-    <h1>IELTS Practice</h1>
-    <p>Lộ trình học đang được xây dựng.</p>
-  </main>
-);
+import { redirect } from "next/navigation";
+
+const HomePage = () => redirect("/roadmap");
 
 export default HomePage;
