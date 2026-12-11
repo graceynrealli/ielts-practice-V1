@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "IELTS Practice",
+    "slug": "ielts-practice",
+    "version": "0.0.0",
+    "scheme": "ielts",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": true }
+  }
+}
