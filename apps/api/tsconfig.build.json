@@ -1,1 +1,5 @@
-{ "extends": "./tsconfig.json", "compilerOptions": { "outDir": "dist", "noEmit": false }, "exclude": ["src/**/*.test.ts"] }
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "module": "CommonJS", "moduleResolution": "Node10", "outDir": "dist", "rootDir": "src", "noEmit": false },
+  "exclude": ["src/**/*.test.ts"]
+}
