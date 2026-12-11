@@ -1,0 +1,120 @@
+openapi: 3.0.3
+info:
+  title: IELTS Practice API - thay đổi của FEAT-004
+  version: 0.2.0
+  description: |
+    Chỉ ghi các endpoint **đổi** so với hiện tại. Nhãn "đã có" ghi `file:dòng` của code thật.
+    Đăng nhập: `Authorization: Bearer <accessToken>` (`apps/api/src/auth/jwt-auth.guard.ts:10-23`).
+servers:
+  - url: http://localhost:3001
+paths:
+  /me/progress/{lessonId}:
+    put:
+      summary: Ghi tiến độ một bài (ĐỔI HÀNH VI)
+      description: |
+        Đã có: `apps/api/src/me/me.controller.ts:32-41`.
+        Đổi: (1) `score` tối đa 100 (hiện 10000, `packages/shared/src/api.ts:4`).
+        (2) Tiến độ chỉ đi lên: nếu bản ghi cũ là `completed` thì gửi `in_progress` vẫn giữ `completed`.
+        (3) `score` lưu max(cũ, mới); mới là null thì giữ cũ.
+        Phản hồi luôn là trạng thái sau khi áp dụng quy tắc.
+      security: [{ bearer: [] }]
+      parameters:
+        - { name: lessonId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProgressUpdate' }
+      responses:
+        '200':
+          description: Trạng thái tiến độ sau khi áp dụng
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProgressEntry' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { description: Bài không tồn tại }
+  /me/attempts:
+    post:
+      summary: Ghi một lần làm bài (ĐỔI RÀNG BUỘC)
+      description: |
+        Đã có: `apps/api/src/me/me.controller.ts:44-49`.
+        Đổi: `score` 0 đến 100; `answers` tối đa 64 KB sau khi mã hóa JSON.
+        Server không chấm lại; tin điểm do máy khách gửi (xem spec mục 8).
+        `clientAttemptId` mới, tùy chọn: mã do máy khách sinh (UUID). Gửi lại cùng mã thì trả lại lần làm đã tạo,
+        không tạo trùng (phục vụ AC16). Cần thêm cột `client_attempt_id` (unique theo user) vào `attempts`.
+      security: [{ bearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AttemptCreate' }
+      responses:
+        '201':
+          description: Đã ghi (hoặc đã có từ lần gửi trước với cùng clientAttemptId)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id]
+                properties: { id: { type: string } }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { description: Bài không tồn tại }
+        '413': { description: answers quá lớn }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  responses:
+    Unauthorized: { description: Thiếu hoặc sai token }
+    ValidationError: { description: Dữ liệu không hợp lệ }
+  schemas:
+    ProgressUpdate:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [in_progress, completed] }
+        score: { type: integer, minimum: 0, maximum: 100 }
+    ProgressEntry:
+      type: object
+      required: [lessonId, status, score, updatedAt]
+      properties:
+        lessonId: { type: string }
+        status: { type: string, enum: [in_progress, completed] }
+        score: { type: integer, nullable: true, minimum: 0, maximum: 100 }
+        updatedAt: { type: string, format: date-time }
+    AttemptCreate:
+      type: object
+      required: [lessonId, answers, score]
+      properties:
+        lessonId: { type: string }
+        clientAttemptId: { type: string, format: uuid }
+        score: { type: integer, minimum: 0, maximum: 100 }
+        answers:
+          type: object
+          description: |
+            Khóa `"<chỉ số cấp>:<chỉ số câu>"`, ví dụ `"0:3"`. Cấu trúc mỗi giá trị xem `AnswerRecord`.
+          additionalProperties: { $ref: '#/components/schemas/AnswerRecord' }
+    AnswerRecord:
+      type: object
+      required: [value, correct]
+      properties:
+        value:
+          description: |
+            choice: số nguyên (chỉ số đáp án đã chọn). fill, translate, open: chuỗi.
+            order: chuỗi (câu đã ghép). fix: object `{ "wordIndex": integer, "text": string }`.
+          oneOf:
+            - { type: integer }
+            - { type: string }
+            - type: object
+              required: [wordIndex, text]
+              properties:
+                wordIndex: { type: integer, minimum: 0 }
+                text: { type: string }
+        correct:
+          type: boolean
+          nullable: true
+          description: null với câu `open` (không chấm).
+        selfMarked:
+          type: boolean
+          description: true nếu câu `translate` do người học tự đánh giá "đúng ý".

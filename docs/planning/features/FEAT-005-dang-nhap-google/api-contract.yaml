@@ -1,0 +1,55 @@
+openapi: 3.0.3
+info:
+  title: IELTS Practice API - thay đổi của FEAT-005
+  version: 0.3.0
+  description: |
+    Chỉ ghi các endpoint **mới hoặc đổi**. Đã có và **không đổi**: `POST /auth/google`
+    (`apps/api/src/auth/auth.controller.ts:13-17`), `POST /auth/refresh` (`auth.controller.ts:19-23`).
+    Cả hai nằm trong giới hạn 10 yêu cầu/phút (`auth.controller.ts:8`).
+servers:
+  - url: http://localhost:3001
+paths:
+  /me:
+    get:
+      summary: Hồ sơ người dùng đang đăng nhập (MỚI)
+      security: [{ bearer: [] }]
+      responses:
+        '200':
+          description: Hồ sơ
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Me' }
+        '401': { description: Thiếu hoặc sai token }
+  /auth/logout:
+    post:
+      summary: Thu hồi token làm mới (MỚI)
+      description: |
+        Không cần access token (access token có thể đã hết hạn); chỉ cần refresh token.
+        Idempotent: token đã thu hồi, hết hạn hoặc không tồn tại đều trả 204.
+        Nằm trong giới hạn 10 yêu cầu/phút như các endpoint `/auth`.
+        Cần thêm `Store.revokeRefreshToken(tokenHash)`; bảng `refresh_tokens` đã có cột `revoked_at`
+        (`apps/api/prisma/schema.prisma`, model RefreshToken).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties:
+                refreshToken: { type: string, minLength: 1 }
+      responses:
+        '204': { description: Đã thu hồi (hoặc không có gì để thu hồi) }
+        '400': { description: Thiếu refreshToken }
+        '429': { description: Vượt giới hạn }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  schemas:
+    Me:
+      type: object
+      required: [id, email, name]
+      properties:
+        id: { type: string }
+        email: { type: string }
+        name: { type: string }

@@ -1,0 +1,51 @@
+openapi: 3.0.3
+info:
+  title: IELTS Practice API - FEAT-011 (BẢN NHÁP, chốt khi bắt đầu thực thi)
+  version: 0.6.0-draft
+  description: |
+    Chỉ thêm **một trường tùy chọn** vào phản hồi `GET /roadmap` (đã có:
+    `apps/api/src/lessons/lessons.controller.ts:10-13`). Tương thích ngược: máy khách cũ bỏ qua trường lạ.
+servers:
+  - url: http://localhost:3001
+paths:
+  /roadmap:
+    get:
+      summary: Lộ trình theo tab (THÊM trường `skill`)
+      parameters:
+        - { name: track, in: query, schema: { type: string, enum: [ielts, cefr, grammar], default: grammar } }
+      responses:
+        '200':
+          description: Lộ trình
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Roadmap' }
+        '400': { description: track không hợp lệ }
+components:
+  schemas:
+    Roadmap:
+      type: object
+      required: [track, levels]
+      properties:
+        track: { type: string, enum: [ielts, cefr, grammar] }
+        levels:
+          type: array
+          items:
+            type: object
+            required: [level, lessons]
+            properties:
+              level: { type: string, enum: [A1, A2, B1, B2, C1, C2] }
+              lessons:
+                type: array
+                items: { $ref: '#/components/schemas/RoadmapLesson' }
+    RoadmapLesson:
+      type: object
+      required: [id, slug, title, order]
+      properties:
+        id: { type: string }
+        slug: { type: string }
+        title: { type: string }
+        order: { type: integer }
+        skill:
+          type: string
+          enum: [speaking, writing, reading, listening]
+          description: MỚI. Chỉ có khi bài thuộc track ielts.
