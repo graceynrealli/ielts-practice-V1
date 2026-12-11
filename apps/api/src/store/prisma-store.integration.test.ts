@@ -36,4 +36,31 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaStore (postgres)", () => {
     const attempt = await store.createAttempt(user.id, "a1-05-so-huu", { a: 1 }, 40);
     expect(attempt.id).toBeTruthy();
   });
+
+  it("keeps progress monotonic: completed stays, score is the max, null keeps old", async () => {
+    const user = await store.upsertUserByGoogle(`${sub}-mono`, "m@example.com", "M");
+    const lesson = "a1-05-so-huu";
+    expect(await store.upsertProgress(user.id, lesson, "in_progress", null)).toMatchObject({ status: "in_progress", score: null });
+    expect(await store.upsertProgress(user.id, lesson, "in_progress", 60)).toMatchObject({ score: 60 });
+    expect(await store.upsertProgress(user.id, lesson, "completed", 40)).toMatchObject({ status: "completed", score: 60 });
+    expect(await store.upsertProgress(user.id, lesson, "in_progress", null)).toMatchObject({ status: "completed", score: 60 });
+    expect(await store.upsertProgress(user.id, lesson, "in_progress", 90)).toMatchObject({ status: "completed", score: 90 });
+    expect((await store.listProgress(user.id))[0]).toMatchObject({ status: "completed", score: 90 });
+  });
+
+  it("returns the existing attempt for a repeated clientAttemptId, per user", async () => {
+    const user = await store.upsertUserByGoogle(`${sub}-cid`, "c@example.com", "C");
+    const other = await store.upsertUserByGoogle(`${sub}-cid2`, "c2@example.com", "C2");
+    const cid = "7b1f3c52-0a3e-4a43-9b7e-2f6f4f0d9c22";
+    const a = await store.createAttempt(user.id, "a1-05-so-huu", {}, 10, cid);
+    const b = await store.createAttempt(user.id, "a1-05-so-huu", {}, 10, cid);
+    const c = await store.createAttempt(other.id, "a1-05-so-huu", {}, 10, cid);
+    expect(b.id).toBe(a.id);
+    expect(c.id).not.toBe(a.id);
+    const [x, y] = await Promise.all([
+      store.createAttempt(user.id, "a1-05-so-huu", {}, 10, "7b1f3c52-0a3e-4a43-9b7e-2f6f4f0d9c33"),
+      store.createAttempt(user.id, "a1-05-so-huu", {}, 10, "7b1f3c52-0a3e-4a43-9b7e-2f6f4f0d9c33"),
+    ]);
+    expect(x.id).toBe(y.id);
+  });
 });
