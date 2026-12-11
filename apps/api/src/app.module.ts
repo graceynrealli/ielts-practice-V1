@@ -18,7 +18,11 @@ import { STORE } from "./store/store";
   imports: [
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
     JwtModule.registerAsync({
-      useFactory: () => ({ secret: loadConfig().jwtSecret }),
+      useFactory: () => ({
+        secret: loadConfig().jwtSecret,
+        signOptions: { algorithm: "HS256" },
+        verifyOptions: { algorithms: ["HS256"] },
+      }),
     }),
   ],
   controllers: [HealthController, AuthController, LessonsController, MeController],

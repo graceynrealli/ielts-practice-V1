@@ -28,14 +28,16 @@ export class PrismaStore implements Store, OnModuleDestroy {
   }
 
   async consumeRefreshToken(tokenHash: string, now: Date): Promise<string | null> {
-    // Single atomic update so a token cannot be used twice concurrently.
-    const result = await this.db.refreshToken.updateMany({
-      where: { tokenHash, revokedAt: null, expiresAt: { gt: now } },
-      data: { revokedAt: now },
+    // One transaction so the token is claimed and read together; updateMany keeps the claim atomic.
+    return this.db.$transaction(async (tx) => {
+      const claimed = await tx.refreshToken.updateMany({
+        where: { tokenHash, revokedAt: null, expiresAt: { gt: now } },
+        data: { revokedAt: now },
+      });
+      if (claimed.count === 0) return null;
+      const row = await tx.refreshToken.findUnique({ where: { tokenHash } });
+      return row?.userId ?? null;
     });
-    if (result.count === 0) return null;
-    const row = await this.db.refreshToken.findUnique({ where: { tokenHash } });
-    return row?.userId ?? null;
   }
 
   async listProgress(userId: string): Promise<ProgressRecord[]> {

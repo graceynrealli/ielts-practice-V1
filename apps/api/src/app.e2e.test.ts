@@ -22,7 +22,7 @@ describe("api", () => {
   let store: MemoryStore;
 
   beforeAll(() => {
-    process.env["JWT_SECRET"] = "test-secret";
+    process.env["JWT_SECRET"] = "test-secret-test-secret-test-secret-123";
     process.env["GOOGLE_CLIENT_ID"] = "test-client";
     process.env["LESSONS_DIR"] = lessonsDir;
   });

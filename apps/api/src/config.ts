@@ -16,8 +16,18 @@ const required = (name: string): string => {
   return value;
 };
 
+const MIN_JWT_SECRET_LENGTH = 32;
+
+const requireJwtSecret = (): string => {
+  const secret = required("JWT_SECRET");
+  if (secret.length < MIN_JWT_SECRET_LENGTH) {
+    throw new Error(`JWT_SECRET must be at least ${MIN_JWT_SECRET_LENGTH} characters`);
+  }
+  return secret;
+};
+
 export const loadConfig = (): AppConfig => ({
-  jwtSecret: required("JWT_SECRET"),
+  jwtSecret: requireJwtSecret(),
   googleClientIds: required("GOOGLE_CLIENT_ID").split(",").map((id) => id.trim()).filter(Boolean),
   lessonsDir: process.env["LESSONS_DIR"] ?? join(__dirname, "../../../content/lessons"),
   webOrigin: process.env["WEB_ORIGIN"] ?? "http://localhost:3000",

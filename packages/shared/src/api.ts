@@ -1,6 +1,8 @@
 import { z } from "zod";
 import type { Level } from "./lesson";
 
+const MAX_SCORE = 10_000;
+
 export const googleLoginSchema = z.object({ idToken: z.string().min(1) });
 export const refreshSchema = z.object({ refreshToken: z.string().min(1) });
 
@@ -9,14 +11,14 @@ export type ProgressStatus = z.infer<typeof progressStatusSchema>;
 
 export const progressUpdateSchema = z.object({
   status: progressStatusSchema,
-  score: z.number().int().min(0).optional(),
+  score: z.number().int().min(0).max(MAX_SCORE).optional(),
 });
 export type ProgressUpdate = z.infer<typeof progressUpdateSchema>;
 
 export const attemptCreateSchema = z.object({
   lessonId: z.string().min(1),
   answers: z.record(z.string(), z.unknown()),
-  score: z.number().int().min(0),
+  score: z.number().int().min(0).max(MAX_SCORE),
 });
 export type AttemptCreate = z.infer<typeof attemptCreateSchema>;
 
