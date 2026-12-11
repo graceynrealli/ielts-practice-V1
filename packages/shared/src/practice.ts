@@ -7,6 +7,8 @@ export type ItemResponse =
   | { type: "fill"; text: string }
   /** `wordIndex` counts words of `sentence.trim().split(/\s+/)`, same as the lesson schema. */
   | { type: "fix"; wordIndex: number; text: string }
+  /** `wordIndex` counts words of `sentence.trim().split(/\s+/)`. */
+  | { type: "tap"; wordIndex: number }
   /** Tapped words in the order the learner chose them. */
   | { type: "order"; words: readonly string[] }
   /** `selfMarked` is the learner's own "right meaning" verdict, used only when no answer matches. */
@@ -55,15 +57,21 @@ export const gradeItem = (exercise: Exercise, itemIndex: number, response: ItemR
     case "fix": {
       const item = exercise.items[itemIndex];
       if (!item || response.type !== "fix") throw new TypeError("type mismatch");
-      const correct =
-        response.wordIndex === item.wrongIndex && isTextAnswerCorrect(response.text, [item.correction]);
-      return { response, correct };
+      if (response.wordIndex !== item.wrongIndex) return { response, correct: false };
+      if (item.remove === true) return { response, correct: true };
+      return { response, correct: isTextAnswerCorrect(response.text, item.accepted ?? [item.correction]) };
+    }
+    case "tap": {
+      const item = exercise.items[itemIndex];
+      if (!item || response.type !== "tap") throw new TypeError("type mismatch");
+      return { response, correct: response.wordIndex === item.answerIndex };
     }
     case "order": {
       const item = exercise.items[itemIndex];
       if (!item || response.type !== "order") throw new TypeError("type mismatch");
       const built = normalizeAnswer(response.words.join(" "));
-      return { response, correct: built.length > 0 && built === normalizeAnswer(item.answer) };
+      const accepted = [item.answer, ...(item.alsoAccept ?? [])].map(normalizeAnswer);
+      return { response, correct: built.length > 0 && accepted.includes(built) };
     }
     case "translate": {
       const item = exercise.items[itemIndex];
@@ -91,6 +99,8 @@ const valueOf = (response: ItemResponse): AnswerRecord["value"] => {
   switch (response.type) {
     case "choice":
       return response.index;
+    case "tap":
+      return response.wordIndex;
     case "fix":
       return { wordIndex: response.wordIndex, text: response.text };
     case "order":
