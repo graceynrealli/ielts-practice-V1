@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+export * from "./lesson";
+export * from "./grading";
+
 export const trackSchema = z.enum(["ielts", "cefr", "grammar"]);
 export type Track = z.infer<typeof trackSchema>;
 
