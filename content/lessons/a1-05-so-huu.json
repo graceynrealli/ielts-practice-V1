@@ -1,0 +1,759 @@
+{
+  "id": "a1-05-so-huu",
+  "slug": "so-huu",
+  "title": "Bài 05: Tính từ sở hữu, đại từ sở hữu và sở hữu cách",
+  "level": "A1",
+  "order": 5,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Ba dạng sở hữu",
+      "body": "Cả ba đều trả lời một câu hỏi: **cái này của ai?** Tính từ sở hữu (my bag), đại từ sở hữu (It's mine), sở hữu cách (Lan's bag)."
+    },
+    {
+      "type": "table",
+      "title": "Bảng chính: học thuộc bảng này trước",
+      "headers": [
+        "Chủ ngữ",
+        "Nghĩa",
+        "Tính từ SH (+ danh từ)",
+        "Đại từ SH (đứng một mình)"
+      ],
+      "rows": [
+        [
+          "I",
+          "tôi",
+          "my",
+          "mine"
+        ],
+        [
+          "you",
+          "bạn",
+          "your",
+          "yours"
+        ],
+        [
+          "he",
+          "anh ấy",
+          "his",
+          "his"
+        ],
+        [
+          "she",
+          "cô ấy",
+          "her",
+          "hers"
+        ],
+        [
+          "it",
+          "nó",
+          "its",
+          "(không dùng)"
+        ],
+        [
+          "we",
+          "chúng tôi",
+          "our",
+          "ours"
+        ],
+        [
+          "they",
+          "họ",
+          "their",
+          "theirs"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "body": "its gần như không dùng làm đại từ sở hữu. Mẹo nhớ: đại từ sở hữu phần lớn có thêm -s (yours, hers, ours, theirs), riêng mine và his là đặc biệt."
+    },
+    {
+      "type": "text",
+      "title": "Tính từ sở hữu: my, your, his, her, its, our, their",
+      "body": "Luôn đứng **trước một danh từ** để nói danh từ đó là của ai. Công thức: my / your / his... + danh từ. Dấu hiệu nhận biết: ngay sau nó là một danh từ (có thể có tính từ chen giữa: my new phone)."
+    },
+    {
+      "type": "example",
+      "en": "This is my mother.",
+      "vi": "Đây là mẹ của tôi."
+    },
+    {
+      "type": "example",
+      "en": "Their house is very big.",
+      "vi": "Nhà của họ rất to."
+    },
+    {
+      "type": "example",
+      "en": "The dog is eating its food.",
+      "vi": "Con chó đang ăn đồ ăn của nó."
+    },
+    {
+      "type": "tip",
+      "kind": "warning",
+      "title": "Ba điều người Việt cần nhớ",
+      "body": "1. Tiếng Việt nói “mẹ của tôi” (của đứng sau), tiếng Anh nói “my mother” (đứng trước). Không nói “mother of me”.\n2. his hay her phụ thuộc vào người sở hữu, không phụ thuộc vào đồ vật. Nam loves his mother.\n3. Không dùng a / the trước tính từ sở hữu: the my book → my book."
+    },
+    {
+      "type": "text",
+      "title": "Đại từ sở hữu: mine, yours, his, hers, ours, theirs",
+      "body": "Dùng thay cho “tính từ sở hữu + danh từ” để khỏi lặp lại danh từ. mine = my + (danh từ đã nói ở trước). Dấu hiệu nhận biết: **sau nó không có danh từ**. Thường gặp: cuối câu sau is/are (The pen is hers), đầu câu làm chủ ngữ (Ours is small), sau of (a friend of mine)."
+    },
+    {
+      "type": "example",
+      "en": "This book is mine. (= my book)",
+      "vi": "Quyển sách này là của tôi."
+    },
+    {
+      "type": "example",
+      "en": "Your bike is red. Mine is blue.",
+      "vi": "Xe của bạn màu đỏ. Xe của tôi màu xanh."
+    },
+    {
+      "type": "example",
+      "en": "He is a friend of ours.",
+      "vi": "Anh ấy là một người bạn của chúng tôi."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Mẹo kiểm tra",
+      "body": "Nhìn chữ ngay phía sau. Có danh từ → dùng my, your... Không có danh từ → dùng mine, yours..."
+    },
+    {
+      "type": "text",
+      "title": "Sở hữu cách 's: Lan's bag, my father's car",
+      "body": "Khi người sở hữu là một cái tên hoặc một danh từ, ta thêm 's vào sau người đó rồi đến đồ vật. Công thức: **Người + 's + vật**."
+    },
+    {
+      "type": "table",
+      "title": "4 quy tắc viết 's",
+      "headers": [
+        "Trường hợp",
+        "Cách viết",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Danh từ số ít",
+          "thêm 's",
+          "my sister's room"
+        ],
+        [
+          "Số nhiều có -s",
+          "chỉ thêm '",
+          "my parents' house"
+        ],
+        [
+          "Số nhiều không có -s",
+          "thêm 's",
+          "the children's toys"
+        ],
+        [
+          "Tên tận cùng bằng s",
+          "'s hoặc '",
+          "James's / James' car"
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "en": "This is Lan's bag.",
+      "vi": "Đây là cái cặp của Lan."
+    },
+    {
+      "type": "example",
+      "en": "My father's car is white.",
+      "vi": "Xe ô tô của bố tôi màu trắng."
+    },
+    {
+      "type": "example",
+      "en": "Tom and Anna's house is new.",
+      "vi": "Nhà (chung) của Tom và Anna thì mới.",
+      "note": "Chung một nhà thì 's chỉ ở người cuối."
+    },
+    {
+      "type": "example",
+      "en": "I read today's news.",
+      "vi": "Tôi đọc tin tức hôm nay.",
+      "note": "'s cũng dùng với thời gian."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Với đồ vật thì sao?",
+      "body": "Với đồ vật, người mới học nên dùng of: the door of the room (cửa của căn phòng), the name of the film."
+    },
+    {
+      "type": "tip",
+      "kind": "warning",
+      "title": "Cẩn thận: 's có 3 nghĩa",
+      "body": "Lan's bag (của Lan) · Lan's tired = Lan is tired · Lan's got a cat = Lan has got a cat. Nếu sau 's là danh từ thì đó là sở hữu."
+    },
+    {
+      "type": "text",
+      "title": "Hỏi “của ai?”: dùng Whose",
+      "body": "Whose bag is this? – It's Lan's. (Cái cặp này của ai? – Của Lan.)\nWhose are these shoes? – They're mine. (Đôi giày này của ai? – Của tôi.)\nĐừng nhầm Whose (của ai) với Who's (= Who is, ai là)."
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "This book is my.",
+          "This book is mine.",
+          "Sau is không có danh từ nên phải dùng đại từ."
+        ],
+        [
+          "Mine car is red.",
+          "My car is red.",
+          "Có danh từ car phía sau nên dùng tính từ."
+        ],
+        [
+          "the house of my father",
+          "my father's house",
+          "Với người, dùng 's tự nhiên hơn."
+        ],
+        [
+          "Nam loves her mother.",
+          "Nam loves his mother.",
+          "Nam là con trai nên dùng his."
+        ],
+        [
+          "The dog wags it's tail.",
+          "The dog wags its tail.",
+          "it's = it is."
+        ],
+        [
+          "your's, her's, their's",
+          "yours, hers, theirs",
+          "Đại từ sở hữu không bao giờ có dấu '."
+        ],
+        [
+          "my friend name",
+          "my friend's name",
+          "Quên 's."
+        ],
+        [
+          "a my friend",
+          "a friend of mine / one of my friends",
+          "Không dùng a trước my."
+        ],
+        [
+          "your / you're",
+          "your = của bạn; you're = you are",
+          "Nhầm âm giống nhau (cũng: their / they're / there)."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Tóm tắt trong 3 bước",
+      "headers": [
+        "Bước",
+        "Câu hỏi",
+        "Dùng"
+      ],
+      "rows": [
+        [
+          "1",
+          "Người sở hữu là tên / danh từ?",
+          "'s: Lan's, my mom's, the students'"
+        ],
+        [
+          "2",
+          "Là I, you, he...? Có danh từ phía sau?",
+          "my, your, his, her, its, our, their"
+        ],
+        [
+          "3",
+          "Không có danh từ phía sau?",
+          "mine, yours, his, hers, ours, theirs"
+        ]
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "title": "Cấp 1 · Rất dễ",
+      "instruction": "Nhận biết: từ in đậm thuộc loại nào?",
+      "items": [
+        {
+          "prompt": "This is **my** pen.",
+          "options": [
+            "Tính từ SH",
+            "Đại từ SH",
+            "Sở hữu cách 's"
+          ],
+          "answer": 0,
+          "explanation": "Sau my có danh từ pen."
+        },
+        {
+          "prompt": "The pen is **mine**.",
+          "options": [
+            "Tính từ SH",
+            "Đại từ SH",
+            "Sở hữu cách 's"
+          ],
+          "answer": 1,
+          "explanation": "Đứng cuối câu, không có danh từ sau."
+        },
+        {
+          "prompt": "**Lan's** cat is white.",
+          "options": [
+            "Tính từ SH",
+            "Đại từ SH",
+            "Sở hữu cách 's"
+          ],
+          "answer": 2,
+          "explanation": "Tên người + 's."
+        },
+        {
+          "prompt": "Is this bag **yours**?",
+          "options": [
+            "Tính từ SH",
+            "Đại từ SH",
+            "Sở hữu cách 's"
+          ],
+          "answer": 1,
+          "explanation": "Không có danh từ sau yours."
+        },
+        {
+          "prompt": "**Their** house is big.",
+          "options": [
+            "Tính từ SH",
+            "Đại từ SH",
+            "Sở hữu cách 's"
+          ],
+          "answer": 0,
+          "explanation": "Sau their có danh từ house."
+        },
+        {
+          "prompt": "That car is **his**.",
+          "options": [
+            "Tính từ SH",
+            "Đại từ SH",
+            "Sở hữu cách 's"
+          ],
+          "answer": 1,
+          "explanation": "his đứng cuối câu, không có danh từ, nên là đại từ."
+        },
+        {
+          "prompt": "**His** name is Nam.",
+          "options": [
+            "Tính từ SH",
+            "Đại từ SH",
+            "Sở hữu cách 's"
+          ],
+          "answer": 0,
+          "explanation": "his đứng trước danh từ name, nên là tính từ."
+        },
+        {
+          "prompt": "My **brother's** room is small.",
+          "options": [
+            "Tính từ SH",
+            "Đại từ SH",
+            "Sở hữu cách 's"
+          ],
+          "answer": 2,
+          "explanation": "Danh từ brother + 's."
+        },
+        {
+          "prompt": "**Ours** is the blue one.",
+          "options": [
+            "Tính từ SH",
+            "Đại từ SH",
+            "Sở hữu cách 's"
+          ],
+          "answer": 1,
+          "explanation": "Đứng đầu câu làm chủ ngữ, không có danh từ sau."
+        },
+        {
+          "prompt": "The **children's** toys are on the floor.",
+          "options": [
+            "Tính từ SH",
+            "Đại từ SH",
+            "Sở hữu cách 's"
+          ],
+          "answer": 2,
+          "explanation": "children (số nhiều không có s) + 's."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "title": "Cấp 2 · Dễ",
+      "instruction": "Chọn đáp án đúng",
+      "items": [
+        {
+          "prompt": "I have a dog. ___ dog is black.",
+          "options": [
+            "My",
+            "Mine",
+            "Me"
+          ],
+          "answer": 0,
+          "explanation": "Có danh từ dog phía sau → My."
+        },
+        {
+          "prompt": "Nam has a bike. This is ___ bike.",
+          "options": [
+            "he",
+            "his",
+            "him"
+          ],
+          "answer": 1,
+          "explanation": "Của anh ấy + danh từ → his."
+        },
+        {
+          "prompt": "Mai is my friend. ___ hair is long.",
+          "options": [
+            "She",
+            "Her",
+            "Hers"
+          ],
+          "answer": 1,
+          "explanation": "Mai là con gái, có danh từ hair → Her."
+        },
+        {
+          "prompt": "This book isn't mine. It's ___.",
+          "options": [
+            "your",
+            "yours",
+            "you"
+          ],
+          "answer": 1,
+          "explanation": "Không có danh từ sau → yours."
+        },
+        {
+          "prompt": "The cat is eating ___ food.",
+          "options": [
+            "it's",
+            "its",
+            "it"
+          ],
+          "answer": 1,
+          "explanation": "its = của nó. it's = it is."
+        },
+        {
+          "prompt": "We love ___ school.",
+          "options": [
+            "our",
+            "ours",
+            "us"
+          ],
+          "answer": 0,
+          "explanation": "Có danh từ school → our."
+        },
+        {
+          "prompt": "This is ___ phone.",
+          "options": [
+            "Tom",
+            "Tom's",
+            "Toms'"
+          ],
+          "answer": 1,
+          "explanation": "Tên số ít + 's."
+        },
+        {
+          "prompt": "Your shoes are white, but ___ are black.",
+          "options": [
+            "my",
+            "mine",
+            "me"
+          ],
+          "answer": 1,
+          "explanation": "mine = my shoes, tránh lặp danh từ."
+        },
+        {
+          "prompt": "___ is this jacket? – It's Linh's.",
+          "options": [
+            "Who",
+            "Whose",
+            "Who's"
+          ],
+          "answer": 1,
+          "explanation": "Hỏi “của ai” → Whose."
+        },
+        {
+          "prompt": "My mom and dad have a car. It's my ___ car.",
+          "options": [
+            "parent's",
+            "parents'",
+            "parents's"
+          ],
+          "answer": 1,
+          "explanation": "parents là số nhiều có s → chỉ thêm '."
+        },
+        {
+          "prompt": "They have a new car. The car is ___.",
+          "options": [
+            "their",
+            "theirs",
+            "them"
+          ],
+          "answer": 1,
+          "explanation": "Cuối câu, không có danh từ → theirs."
+        },
+        {
+          "prompt": "This shop sells clothes for children. It's a ___ shop.",
+          "options": [
+            "childrens'",
+            "children's",
+            "childs'"
+          ],
+          "answer": 1,
+          "explanation": "children số nhiều không có s → children's."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "title": "Cấp 3 · Trung bình",
+      "instruction": "Điền dạng sở hữu đúng của từ trong ngoặc",
+      "items": [
+        {
+          "prompt": "(I) This is ___ bag.",
+          "answers": [
+            "my"
+          ],
+          "explanation": "Có danh từ bag → my."
+        },
+        {
+          "prompt": "(she) The red bike is ___.",
+          "answers": [
+            "hers"
+          ],
+          "explanation": "Cuối câu, không có danh từ → hers."
+        },
+        {
+          "prompt": "(we) ___ classroom is very clean.",
+          "answers": [
+            "our"
+          ],
+          "explanation": "Có danh từ classroom → our."
+        },
+        {
+          "prompt": "(they) Is this house ___?",
+          "answers": [
+            "theirs"
+          ],
+          "explanation": "Không có danh từ sau → theirs."
+        },
+        {
+          "prompt": "(Peter) ___ dog is very friendly.",
+          "answers": [
+            "Peter's"
+          ],
+          "explanation": "Tên người + 's."
+        },
+        {
+          "prompt": "(he) He lives with ___ parents.",
+          "answers": [
+            "his"
+          ],
+          "explanation": "Có danh từ parents → his."
+        },
+        {
+          "prompt": "(my sister) This is ___ room.",
+          "answers": [
+            "my sister's"
+          ],
+          "explanation": "Danh từ số ít + 's."
+        },
+        {
+          "prompt": "(you) Is this pen ___ or mine?",
+          "answers": [
+            "yours"
+          ],
+          "explanation": "So sánh với mine, không có danh từ → yours."
+        },
+        {
+          "prompt": "(the students) The ___ books are on the desk. (nhiều học sinh)",
+          "answers": [
+            "students'"
+          ],
+          "explanation": "Số nhiều có s → chỉ thêm '."
+        },
+        {
+          "prompt": "(it) The bird is building ___ nest.",
+          "answers": [
+            "its"
+          ],
+          "explanation": "its không có dấu '."
+        },
+        {
+          "prompt": "(James) This is ___ car.",
+          "answers": [
+            "James's",
+            "James'"
+          ],
+          "explanation": "Tên tận cùng bằng s: James's hoặc James'."
+        },
+        {
+          "prompt": "(Tom and Anna, nhà chung) This is ___ house.",
+          "answers": [
+            "Tom and Anna's"
+          ],
+          "explanation": "Sở hữu chung → 's chỉ ở người cuối."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "title": "Cấp 4 · Khó",
+      "instruction": "Tìm lỗi sai: bấm vào từ bị sai",
+      "items": [
+        {
+          "sentence": "This book is my .",
+          "wrongIndex": 3,
+          "correction": "mine",
+          "explanation": "Sau is không có danh từ → mine."
+        },
+        {
+          "sentence": "Mine car is very old .",
+          "wrongIndex": 0,
+          "correction": "My",
+          "explanation": "Có danh từ car → My."
+        },
+        {
+          "sentence": "Nam loves her mother .",
+          "wrongIndex": 2,
+          "correction": "his",
+          "explanation": "Nam là con trai → his.",
+          "hint": "Nam là con trai."
+        },
+        {
+          "sentence": "The dog is wagging it's tail .",
+          "wrongIndex": 4,
+          "correction": "its",
+          "explanation": "it's = it is. Của nó → its."
+        },
+        {
+          "sentence": "Is this pen your ?",
+          "wrongIndex": 3,
+          "correction": "yours",
+          "explanation": "Không có danh từ sau → yours."
+        },
+        {
+          "sentence": "My friends name is Hoa .",
+          "wrongIndex": 1,
+          "correction": "friend's",
+          "explanation": "Thiếu 's: my friend's name."
+        },
+        {
+          "sentence": "This is my parent's house .",
+          "wrongIndex": 3,
+          "correction": "parents'",
+          "explanation": "Hai người → số nhiều parents → parents'.",
+          "hint": "Ngôi nhà của bố và mẹ."
+        },
+        {
+          "sentence": "Whose bag is this ? – It's Lan .",
+          "wrongIndex": 7,
+          "correction": "Lan's",
+          "explanation": "Trả lời “của Lan” → Lan's."
+        },
+        {
+          "sentence": "The womens' toilet is on the left .",
+          "wrongIndex": 1,
+          "correction": "women's",
+          "explanation": "women không có s → women's."
+        },
+        {
+          "sentence": "I met a friend of my yesterday .",
+          "wrongIndex": 5,
+          "correction": "mine",
+          "explanation": "Sau of dùng đại từ: a friend of mine."
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "title": "Cấp 5 · Khó nhất",
+      "instruction": "Viết câu: viết lại hoặc dịch sang tiếng Anh",
+      "items": [
+        {
+          "prompt": "Viết lại dùng đại từ sở hữu: This is my book.",
+          "answers": [
+            "this book is mine"
+          ],
+          "hint": "Gợi ý: This book is ...",
+          "modelAnswer": "This book is mine."
+        },
+        {
+          "prompt": "Viết lại dùng đại từ sở hữu: That is her car.",
+          "answers": [
+            "that car is hers"
+          ],
+          "hint": "Gợi ý: That car is ...",
+          "modelAnswer": "That car is hers."
+        },
+        {
+          "prompt": "Viết lại dùng 's: the bike of Nam",
+          "answers": [
+            "nam's bike"
+          ],
+          "hint": "Gợi ý: Người + 's + vật",
+          "modelAnswer": "Nam's bike"
+        },
+        {
+          "prompt": "Dịch: Đây là mẹ của tôi.",
+          "answers": [
+            "this is my mother",
+            "this is my mom",
+            "this is my mum"
+          ],
+          "hint": "Gợi ý: This is ...",
+          "modelAnswer": "This is my mother."
+        },
+        {
+          "prompt": "Dịch: Cái túi này của ai?",
+          "answers": [
+            "whose bag is this",
+            "whose is this bag"
+          ],
+          "hint": "Gợi ý: bắt đầu bằng Whose",
+          "modelAnswer": "Whose bag is this?"
+        },
+        {
+          "prompt": "Dịch: Nhà của chúng tôi nhỏ, nhưng nhà của họ thì to.",
+          "answers": [
+            "our house is small but theirs is big",
+            "our house is small but their house is big"
+          ],
+          "hint": "Gợi ý: dùng our và theirs",
+          "modelAnswer": "Our house is small, but theirs is big."
+        },
+        {
+          "prompt": "Dịch: Con mèo của anh ấy tên là Mimi.",
+          "answers": [
+            "his cat's name is mimi",
+            "the name of his cat is mimi",
+            "his cat is called mimi",
+            "his cat is named mimi"
+          ],
+          "hint": "Gợi ý: His cat's name ...",
+          "modelAnswer": "His cat's name is Mimi."
+        },
+        {
+          "prompt": "Dịch: Đây là phòng của các con tôi.",
+          "answers": [
+            "this is my children's room",
+            "this is my kids' room"
+          ],
+          "hint": "Gợi ý: children + 's",
+          "modelAnswer": "This is my children's room."
+        }
+      ]
+    }
+  ]
+}
