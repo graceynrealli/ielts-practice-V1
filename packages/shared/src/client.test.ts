@@ -1,6 +1,7 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { ApiError, createApiClient } from "./client";
-import type { AuthTokens } from "./api";
+import { roadmapSchema, type AuthTokens, type Roadmap } from "./api";
+import type { z } from "zod";
 
 const tokens: AuthTokens = { accessToken: "a1", refreshToken: "r1", expiresIn: 900 };
 const fresh: AuthTokens = { accessToken: "a2", refreshToken: "r2", expiresIn: 900 };
@@ -34,6 +35,10 @@ const setup = (responses: Array<Response | Error>, withTokens: AuthTokens | null
 const progress = { lessonId: "l1", status: "completed", score: 90, updatedAt: "2026-01-01T00:00:00Z" };
 
 describe("api client", () => {
+  it("roadmapSchema infers exactly Roadmap (no cast needed in getRoadmap)", () => {
+    expectTypeOf<z.infer<typeof roadmapSchema>>().toEqualTypeOf<Roadmap>();
+  });
+
   it("getRoadmap builds the URL without auth", async () => {
     const { api, calls, auth } = setup([json({ track: "ielts", levels: [{ level: "A1", lessons: [{ id: "1", slug: "s", title: "T", order: 1 }] }] })]);
     const r = await api.getRoadmap("ielts");
@@ -154,10 +159,58 @@ describe("api client", () => {
     expect(onTokens).toHaveBeenCalledWith(null);
   });
 
-  it("network failure during refresh also signs out", async () => {
-    const { api, onTokens } = setup([new Response("", { status: 401 }), new Error("offline")]);
+  it.each([400, 401, 403])("refresh answered %i signs out", async (status) => {
+    const { api, onTokens } = setup([new Response("", { status: 401 }), new Response("", { status: status })]);
     await expect(api.getMe()).rejects.toMatchObject({ status: 401 });
     expect(onTokens).toHaveBeenCalledWith(null);
+  });
+
+  it("network failure during refresh keeps the session", async () => {
+    const { api, onTokens } = setup([new Response("", { status: 401 }), new Error("offline")]);
+    await expect(api.getMe()).rejects.toThrow("offline");
+    expect(onTokens).not.toHaveBeenCalled();
+  });
+
+  it.each([500, 503, 429])("refresh answered %i keeps the session", async (status) => {
+    const { api, onTokens } = setup([new Response("", { status: 401 }), new Response("", { status })]);
+    await expect(api.getMe()).rejects.toMatchObject({ name: "ApiError", status });
+    expect(onTokens).not.toHaveBeenCalled();
+  });
+
+  it("error messages never contain tokens", async () => {
+    const { api } = setup([new Response("", { status: 401 }), new Response("", { status: 500 })]);
+    const err = (await api.getMe().catch((e: unknown) => e)) as Error;
+    for (const secret of ["a1", "r1", "a2", "r2"]) expect(err.message).not.toContain(secret);
+    const { api: api2 } = setup([new Response("", { status: 401 }), new Response("", { status: 401 })]);
+    const err2 = (await api2.getMe().catch((e: unknown) => e)) as Error;
+    for (const secret of ["a1", "r1"]) expect(err2.message).not.toContain(secret);
+  });
+
+  it("does not refresh again when the stored access token already changed", async () => {
+    let current: AuthTokens = tokens;
+    const calls: Call[] = [];
+    const bearerOf = (init?: RequestInit) => (init?.headers as Record<string, string>)["Authorization"];
+    let releaseB: () => void = () => undefined;
+    const bGate = new Promise<void>((r) => (releaseB = r));
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      calls.push({ url, init });
+      if (url.endsWith("/auth/refresh")) {
+        current = fresh;
+        return json(fresh);
+      }
+      if (bearerOf(init) === "Bearer a1") {
+        if (url.endsWith("/me/progress")) await bGate;
+        return new Response("", { status: 401 });
+      }
+      return url.endsWith("/me") ? json({ id: "u", email: "e", name: "n" }) : json([]);
+    });
+    const api = createApiClient({ baseUrl: "http://api.test", fetch: fetchMock, getTokens: () => current });
+    const b = api.getProgress(); // B sends with a1 and waits
+    await api.getMe(); // A: 401 -> refresh -> a2 (stored)
+    releaseB(); // B now gets 401 for the stale a1
+    await b;
+    expect(calls.filter((c) => c.url.endsWith("/auth/refresh"))).toHaveLength(1);
+    expect(bearerOf(calls[calls.length - 1]?.init)).toBe("Bearer a2");
   });
 
   describe("single-flight refresh", () => {

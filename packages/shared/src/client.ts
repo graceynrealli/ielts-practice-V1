@@ -84,17 +84,20 @@ export const createApiClient = (options: ApiClientOptions) => {
     return inflightRefresh;
   };
 
+  // Only a definitive rejection of the refresh token ends the session. Network errors, 5xx and 429
+  // are transient: keep the tokens so the user can retry later.
+  const REFRESH_REJECTED = new Set([400, 401, 403]);
+
   const doRefresh = async (current: AuthTokens): Promise<AuthTokens> => {
-    try {
-      const res = await send("/auth/refresh", { method: "POST", body: { refreshToken: current.refreshToken } }, null);
-      if (!res.ok) throw new ApiError(res.status, `API /auth/refresh responded ${res.status}`);
-      const fresh = await parseBody(res, "/auth/refresh", authTokensSchema);
-      await options.onTokens?.(fresh);
-      return fresh;
-    } catch {
+    const res = await send("/auth/refresh", { method: "POST", body: { refreshToken: current.refreshToken } }, null);
+    if (REFRESH_REJECTED.has(res.status)) {
       await options.onTokens?.(null);
       throw new ApiError(401, "Session expired");
     }
+    if (!res.ok) throw new ApiError(res.status, `API /auth/refresh responded ${res.status}`);
+    const fresh = await parseBody(res, "/auth/refresh", authTokensSchema);
+    await options.onTokens?.(fresh);
+    return fresh;
   };
 
   /** Performs the request; returns the raw OK response, or the 404 response when allowed. */
@@ -106,8 +109,10 @@ export const createApiClient = (options: ApiClientOptions) => {
     }
     let res = await send(path, opts, tokens?.accessToken ?? null);
     if (res.status === 401 && tokens) {
-      const fresh = await refreshTokens(tokens);
-      res = await send(path, opts, fresh.accessToken);
+      // Another request may have refreshed already (refresh tokens rotate): reuse its token, never refresh twice.
+      const latest = (await options.getTokens?.()) ?? null;
+      const next = latest && latest.accessToken !== tokens.accessToken ? latest : await refreshTokens(tokens);
+      res = await send(path, opts, next.accessToken);
     }
     if (res.ok || (allow404 && res.status === 404)) return res;
     throw new ApiError(res.status, `API ${path} responded ${res.status}`);
@@ -124,8 +129,7 @@ export const createApiClient = (options: ApiClientOptions) => {
   };
 
   return {
-    getRoadmap: (track: Track): Promise<Roadmap> =>
-      getJson(`/roadmap${query({ track })}`, roadmapSchema) as Promise<Roadmap>,
+    getRoadmap: (track: Track): Promise<Roadmap> => getJson(`/roadmap${query({ track })}`, roadmapSchema),
 
     getLesson: async (slug: string): Promise<Lesson | null> => {
       const path = `/lessons/${encodeURIComponent(slug)}`;
