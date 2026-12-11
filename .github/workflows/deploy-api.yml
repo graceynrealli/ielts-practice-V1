@@ -26,7 +26,7 @@ jobs:
         if: steps.gate.outputs.go == 'true'
         with: { node-version: 22, cache: pnpm }
       - if: steps.gate.outputs.go == 'true'
-        run: pnpm install --frozen-lockfile && pnpm --filter api typecheck && pnpm --filter api test
+        run: pnpm install --frozen-lockfile && pnpm --filter @ielts/api typecheck && pnpm --filter @ielts/api test
   deploy-production:
     # Chỉ production, chỉ từ main, chỉ sau khi test qua. Preview API dùng môi trường staging riêng nếu grace tạo sau.
     needs: test

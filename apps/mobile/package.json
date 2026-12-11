@@ -1,0 +1,6 @@
+{
+  "name": "@ielts/mobile",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": { "typecheck": "echo 'mobile: stub, chưa có code'", "test": "echo 'mobile: stub'" }
+}
