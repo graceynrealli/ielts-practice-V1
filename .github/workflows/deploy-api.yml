@@ -1,0 +1,47 @@
+name: Deploy API (Fly.io)
+on:
+  pull_request:
+    paths: ['apps/api/**', 'packages/shared/**']
+  push:
+    branches: [main]
+    paths: ['apps/api/**', 'packages/shared/**']
+concurrency:
+  group: deploy-api-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.fork != true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiểm tra điều kiện
+        id: gate
+        run: |
+          if [ -f apps/api/package.json ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "Bỏ qua: chưa có apps/api"; fi
+      - uses: pnpm/action-setup@v4
+        if: steps.gate.outputs.go == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.go == 'true'
+        with: { node-version: 22, cache: pnpm }
+      - if: steps.gate.outputs.go == 'true'
+        run: pnpm install --frozen-lockfile && pnpm --filter api typecheck && pnpm --filter api test
+  deploy-production:
+    # Chỉ production, chỉ từ main, chỉ sau khi test qua. Preview API dùng môi trường staging riêng nếu grace tạo sau.
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiểm tra điều kiện
+        id: gate
+        run: |
+          if [ -f apps/api/fly.toml ] && [ -n "${{ secrets.FLY_API_TOKEN }}" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "Bỏ qua: chưa có fly.toml hoặc FLY_API_TOKEN"; fi
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+        if: steps.gate.outputs.go == 'true'
+      - if: steps.gate.outputs.go == 'true'
+        run: flyctl deploy --remote-only --config apps/api/fly.toml --dockerfile apps/api/Dockerfile
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}

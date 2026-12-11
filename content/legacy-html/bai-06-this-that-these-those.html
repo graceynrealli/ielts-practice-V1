@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 06: This, that, these, those</title>
+<meta name="claude:search" content="Bài học ngữ pháp tiếng Anh căn bản bằng tiếng Việt về từ chỉ định this, that, these, those. Người học đọc giải thích gần/xa, số ít/số nhiều, lỗi hay gặp, rồi làm 5 phần bài tập tương tác từ dễ đến khó có chấm điểm và giải thích. Trang giống một cuốn vở bài tập màu vàng bút chì với bút đỏ chữa bài.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, friendly and clear for a beginner
+   IDEA a school exercise book: pencil-yellow cover, teacher's red pen for corrections
+   PICTURE a 2x2 board: near/far x one/many, apples drawn close and big or far and small
+   COLOUR pencil yellow #ffd23f, ink #17171a, blue pen #2155c9, red pen #d62828
+   TYPE Be Vietnam Pro 800 display + Be Vietnam Pro 400/600 text
+   LAYOUT title over full-width board; lessons in one column; exercises as cards; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141310);--ink:light-dark(#17171a,#f3efe2);--mute:light-dark(#55534c,#b9b3a1);--y:light-dark(#ffd23f,#3a3110);--y2:light-dark(#fff4c4,#262110);--blue:light-dark(#2155c9,#8fb0ff);--red:light-dark(#d62828,#ff7b72);--line:light-dark(#e6e1d2,#38342a);--card:light-dark(#ffffff,#1d1b16);--ok:light-dark(#e7efff,#1b2540);--bad:light-dark(#ffe9e7,#3a1d1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,48px);font-weight:800}
+h2{font-size:clamp(24px,4vw,32px);font-weight:800;margin-bottom:14px}
+h3{font-size:19px;font-weight:600;margin:22px 0 8px}
+p{margin:8px 0}
+.top{background:var(--y)}
+.top .lead{font-size:17px;max-width:60ch;margin-top:12px}
+.num{display:inline-block;background:var(--ink);color:var(--y);font-weight:800;border-radius:10px;padding:2px 10px;margin-bottom:12px;font-size:15px}
+:root[data-theme=dark] .num{color:#ffd23f}
+.board{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:22px}
+.board .h{font-weight:600;font-size:14px;display:flex;align-items:end;justify-content:center;text-align:center;padding:2px 4px}
+.board .side{font-weight:600;font-size:14px;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;padding:4px 2px}
+.cell{background:var(--card);border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--ink)}
+.cell.far{background:var(--y2)}
+.cell svg{width:100%;height:74px}
+.cell b{font-size:clamp(24px,5vw,34px);font-weight:800;line-height:1}
+.cell span{font-size:14px;color:var(--mute);text-align:center}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--y2)}
+.scroll a:focus-visible{outline:3px solid var(--blue)}
+.ex{background:var(--y2);border-radius:12px;padding:12px 14px;margin:10px 0}
+.ex div{margin:2px 0}
+.en{font-weight:600}
+.vi{color:var(--mute);font-size:15px}
+.k{color:var(--blue);font-weight:800}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-weight:600;background:var(--y2)}
+.err{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.err .no{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
+.err .yes{color:var(--blue);font-weight:600}
+.err .why{grid-column:1/-1;font-size:15px;color:var(--mute)}
+.tip{border-left:4px solid var(--blue);padding:4px 0 4px 14px;margin:14px 0}
+.practice{background:var(--y)}
+.score{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.score strong{font-size:28px}
+.lvl{background:var(--card);border-radius:16px;padding:18px clamp(14px,3vw,24px);margin-top:18px;border:2px solid var(--ink)}
+.lvl h3{margin-top:0}
+.lvl .how{color:var(--mute);font-size:15px;margin:0 0 10px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q .p{font-weight:600;margin-bottom:8px}
+.q .p small{font-weight:400;color:var(--mute);font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:16px;cursor:pointer;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:hover{background:var(--y2)}
+button.right{background:var(--ok);border-color:var(--blue);color:var(--blue);font-weight:600}
+button.wrong{background:var(--bad);border-color:var(--red);color:var(--red);text-decoration:line-through}
+button:disabled{cursor:default}
+button.main{background:var(--ink);color:var(--bg);font-weight:600}
+input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,420px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fb{margin-top:8px;font-size:15px;border-radius:10px;padding:8px 12px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--ok)}
+.fb.bad{background:var(--bad)}
+.fb b.g{color:var(--blue)}.fb b.r{color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:6px 12px;font-weight:600}
+.built{min-height:48px;border:2px dashed var(--line);border-radius:12px;padding:6px;margin-bottom:8px}
+.built button{background:var(--y2)}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:14px}.err{grid-template-columns:1fr}.cell svg{height:56px}.board{gap:6px}.cell{padding:8px}}
+@media(prefers-reduced-motion:no-preference){.fb.show{animation:pop .25s ease-out}@keyframes pop{from{transform:translateY(-4px);opacity:0}}}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <span class="num">Bài 06</span>
+  <h1>Từ chỉ định: this, that, these, those</h1>
+  <p class="lead">Chỉ cần hỏi 2 câu: <b>Vật ở gần hay xa?</b> và <b>Có 1 cái hay nhiều cái?</b> Trả lời xong là chọn được từ đúng.</p>
+  <div class="board" aria-label="Bảng 4 ô: gần hay xa, một hay nhiều">
+    <div></div><div class="h">1 cái (số ít)</div><div class="h">Nhiều cái (số nhiều)</div>
+    <div class="side">Gần · here</div>
+    <div class="cell"><svg viewBox="0 0 160 80" aria-hidden="true"><use href="#apple" x="55" y="4" width="50" height="72"/></svg><b>this</b><span>cái này</span></div>
+    <div class="cell"><svg viewBox="0 0 160 80" aria-hidden="true"><use href="#apple" x="14" y="4" width="46" height="70"/><use href="#apple" x="57" y="4" width="46" height="70"/><use href="#apple" x="100" y="4" width="46" height="70"/></svg><b>these</b><span>những cái này</span></div>
+    <div class="side">Xa · there</div>
+    <div class="cell far"><svg viewBox="0 0 160 80" aria-hidden="true"><use href="#apple" x="68" y="34" width="24" height="36" opacity=".75"/></svg><b>that</b><span>cái kia / cái đó</span></div>
+    <div class="cell far"><svg viewBox="0 0 160 80" aria-hidden="true"><use href="#apple" x="44" y="34" width="24" height="36" opacity=".75"/><use href="#apple" x="68" y="34" width="24" height="36" opacity=".75"/><use href="#apple" x="92" y="34" width="24" height="36" opacity=".75"/></svg><b>those</b><span>những cái kia</span></div>
+  </div>
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <symbol id="apple" viewBox="0 0 50 72"><path d="M25 20c-6-7-22-6-22 14 0 18 12 34 22 30 10 4 22-12 22-30 0-20-16-21-22-14z" fill="#d62828"/><path d="M25 20c6-7 22-6 22 14 0 18-12 34-22 30z" fill="#a51d1d"/><ellipse cx="14" cy="32" rx="4" ry="7" fill="#ff8a80"/><path d="M25 20c0-8 2-12 6-16" stroke="#5a3b1a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 10c6-6 14-5 16-2-5 5-11 5-16 2z" fill="#3f9c35"/></symbol>
+  </defs></svg>
+</div></header>
+
+<nav><div class="scroll">
+  <a href="#hieu">1. Hiểu nhanh</a><a href="#cach-dung">2. Cách dùng</a><a href="#dau-hieu">3. Dấu hiệu</a><a href="#hoi-dap">4. Hỏi và đáp</a><a href="#loi-sai">5. Lỗi hay gặp</a><a href="#tom-tat">6. Tóm tắt</a><a href="#bai-tap">Bài tập</a>
+</div></nav>
+
+<main>
+<section class="band" id="hieu"><div class="wrap">
+  <h2>1. Từ chỉ định là gì?</h2>
+  <p>Từ chỉ định là từ dùng để <b>chỉ vào</b> một người hoặc một vật, giống như khi bạn giơ tay chỉ và nói "cái <b>này</b>", "cái <b>kia</b>".</p>
+  <p>Tiếng Việt dùng "này / kia" cho cả 1 cái lẫn nhiều cái. Tiếng Anh thì <b>khác</b>: phải đổi từ khi số lượng thay đổi.</p>
+  <div class="ex"><div class="en"><span class="k">This</span> cat is small.</div><div class="vi">Con mèo này nhỏ. (1 con, ở gần)</div></div>
+  <div class="ex"><div class="en"><span class="k">These</span> cats are small.</div><div class="vi">Những con mèo này nhỏ. (nhiều con, ở gần)</div></div>
+  <div class="ex"><div class="en"><span class="k">That</span> dog is big.</div><div class="vi">Con chó kia to. (1 con, ở xa)</div></div>
+  <div class="ex"><div class="en"><span class="k">Those</span> dogs are big.</div><div class="vi">Những con chó kia to. (nhiều con, ở xa)</div></div>
+  <p class="tip"><b>Mẹo nhớ:</b> this → these (thêm chữ <b>e</b>, đọc dài ra: "đi-i-z"). That → those (chữ <b>a</b> thành <b>o</b>, đọc "đâu-z"). Cả hai từ số nhiều đều kết thúc bằng âm <b>/z/</b>.</p>
+</div></section>
+
+<section class="band" id="cach-dung" style="padding-top:0"><div class="wrap">
+  <h2>2. Cách dùng</h2>
+  <h3>Cách 1: Đứng trước danh từ (làm tính từ chỉ định)</h3>
+  <p>Công thức: <b>this / that + danh từ số ít</b> và <b>these / those + danh từ số nhiều</b>.</p>
+  <div class="ex"><div class="en">I like <span class="k">this</span> shirt.</div><div class="vi">Tôi thích cái áo này.</div></div>
+  <div class="ex"><div class="en"><span class="k">Those</span> shoes are expensive.</div><div class="vi">Những đôi giày kia đắt.</div></div>
+
+  <h3>Cách 2: Đứng một mình (làm đại từ chỉ định)</h3>
+  <p>Không cần danh từ đi sau, vì người nghe đã thấy bạn chỉ vào cái gì.</p>
+  <div class="ex"><div class="en"><span class="k">This</span> is my phone.</div><div class="vi">Đây là điện thoại của tôi.</div></div>
+  <div class="ex"><div class="en"><span class="k">Those</span> are my friends.</div><div class="vi">Kia là các bạn của tôi.</div></div>
+
+  <h3>Cách 3: Giới thiệu người</h3>
+  <p>Khi giới thiệu ai đó đứng cạnh, dùng <b>This is…</b> (1 người) hoặc <b>These are…</b> (nhiều người). Khi gọi điện thoại, tự giới thiệu bằng <b>This is…</b>, không dùng "I am".</p>
+  <div class="ex"><div class="en">Mom, <span class="k">this</span> is my teacher, Ms. Lan.</div><div class="vi">Mẹ ơi, đây là cô giáo của con, cô Lan.</div></div>
+  <div class="ex"><div class="en">Hello, <span class="k">this</span> is Minh speaking.</div><div class="vi">Alô, Minh đây. (trên điện thoại)</div></div>
+
+  <h3>Cách 4: Gần và xa về thời gian</h3>
+  <p><b>This / these</b> cho thời gian hiện tại, đang diễn ra. <b>That / those</b> cho thời gian đã qua, đã xa.</p>
+  <div class="ex"><div class="en">I'm busy <span class="k">this</span> week.</div><div class="vi">Tuần này tôi bận.</div></div>
+  <div class="ex"><div class="en"><span class="k">These</span> days, I drink a lot of coffee.</div><div class="vi">Dạo này tôi uống nhiều cà phê.</div></div>
+  <div class="ex"><div class="en">I was ten years old <span class="k">that</span> year.</div><div class="vi">Năm đó tôi 10 tuổi.</div></div>
+  <div class="ex"><div class="en">In <span class="k">those</span> days, we had no phones.</div><div class="vi">Hồi đó, chúng tôi không có điện thoại.</div></div>
+
+  <h3>Cách 5: That để nói về điều người khác vừa nói</h3>
+  <div class="ex"><div class="en">"I got the job!" — "<span class="k">That</span>'s great!"</div><div class="vi">"Tôi được nhận việc rồi!" — "Tuyệt quá!"</div></div>
+  <div class="ex"><div class="en">"I'm sorry." — "<span class="k">That</span>'s OK."</div><div class="vi">"Tôi xin lỗi." — "Không sao đâu."</div></div>
+</div></section>
+
+<section class="band" id="dau-hieu" style="padding-top:0"><div class="wrap">
+  <h2>3. Dấu hiệu nhận biết</h2>
+  <p>Khi làm bài, hãy tìm những "manh mối" này trong câu:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Manh mối trong câu</th><th>Gợi ý</th><th>Ví dụ</th></tr></thead>
+    <tbody>
+      <tr><td><b>here</b>, in my hand, on my desk</td><td>gần → this / these</td><td>This bag here is mine.</td></tr>
+      <tr><td><b>there</b>, <b>over there</b>, in the sky, far away</td><td>xa → that / those</td><td>Look at that bird over there.</td></tr>
+      <tr><td><b>is</b>, <b>was</b>, danh từ không có -s</td><td>số ít → this / that</td><td>That car <b>is</b> new.</td></tr>
+      <tr><td><b>are</b>, <b>were</b>, danh từ có -s / -es</td><td>số nhiều → these / those</td><td>These boxes <b>are</b> heavy.</td></tr>
+      <tr><td>Số nhiều đặc biệt: people, children, men, women, feet, teeth</td><td>số nhiều → these / those</td><td>Those children are happy.</td></tr>
+      <tr><td>Danh từ không đếm được: water, rice, money, milk</td><td>luôn coi là số ít → this / that</td><td>This water is cold.</td></tr>
+      <tr><td>today, now, week này, dạo này</td><td>hiện tại → this / these</td><td>this morning, these days</td></tr>
+      <tr><td>last year, in 2010, hồi đó</td><td>quá khứ → that / those</td><td>that day, in those days</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="hoi-dap" style="padding-top:0"><div class="wrap">
+  <h2>4. Hỏi và đáp với từ chỉ định</h2>
+  <p>Quan trọng: khi <b>trả lời</b>, người ta dùng <b>it</b> (1 cái) hoặc <b>they</b> (nhiều cái), không lặp lại this / these.</p>
+  <div class="ex"><div class="en">What is <span class="k">this</span>? — <span class="k">It</span>'s a key.</div><div class="vi">Đây là cái gì? — Nó là cái chìa khóa.</div></div>
+  <div class="ex"><div class="en">What are <span class="k">those</span>? — <span class="k">They</span>'re birds.</div><div class="vi">Kia là những con gì? — Chúng là chim.</div></div>
+  <div class="ex"><div class="en">Is <span class="k">that</span> your bag? — Yes, <span class="k">it</span> is. / No, <span class="k">it</span> isn't.</div><div class="vi">Kia có phải túi của bạn không? — Đúng vậy. / Không phải.</div></div>
+  <div class="ex"><div class="en">Are <span class="k">these</span> your keys? — Yes, <span class="k">they</span> are.</div><div class="vi">Đây có phải chìa khóa của bạn không? — Đúng vậy.</div></div>
+</div></section>
+
+<section class="band" id="loi-sai" style="padding-top:0"><div class="wrap">
+  <h2>5. Lỗi người Việt hay gặp</h2>
+  <div class="err"><div class="no">This books are new.</div><div class="yes">These books are new.</div><div class="why">"books" có -s là số nhiều, nên phải dùng these.</div></div>
+  <div class="err"><div class="no">These book is new.</div><div class="yes">This book is new.</div><div class="why">Tiếng Việt nói "mấy cuốn sách này" không đổi từ, nên ta hay quên. Từ chỉ định, danh từ và động từ phải cùng số ít hoặc cùng số nhiều.</div></div>
+  <div class="err"><div class="no">Those is my house.</div><div class="yes">That is my house.</div><div class="why">"is" và "house" là số ít, nên dùng that.</div></div>
+  <div class="err"><div class="no">This people are kind.</div><div class="yes">These people are kind.</div><div class="why">"people" (mọi người) đã là số nhiều dù không có -s.</div></div>
+  <div class="err"><div class="no">These water is dirty.</div><div class="yes">This water is dirty.</div><div class="why">"water" không đếm được, luôn đi với this / that.</div></div>
+  <div class="err"><div class="no">Is this your pen? — Yes, this is.</div><div class="yes">Is this your pen? — Yes, it is.</div><div class="why">Câu trả lời dùng it / they.</div></div>
+  <div class="err"><div class="no">Hello, I am Lan. (trên điện thoại)</div><div class="yes">Hello, this is Lan.</div><div class="why">Người bản xứ tự giới thiệu qua điện thoại bằng "This is…".</div></div>
+  <p class="tip"><b>Phát âm:</b> <b>this</b> /ðɪs/ đọc ngắn, cuối là âm "s". <b>these</b> /ðiːz/ đọc dài, cuối là âm "z". Nhiều người đọc hai từ giống nhau, người nghe sẽ không biết bạn nói 1 hay nhiều cái. Âm /ð/ đặt đầu lưỡi giữa hai hàm răng, không đọc thành "d" hay "đ".</p>
+</div></section>
+
+<section class="band" id="tom-tat" style="padding-top:0"><div class="wrap">
+  <h2>6. Bảng tóm tắt</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Từ</th><th>Khoảng cách</th><th>Số lượng</th><th>Động từ</th><th>Nghĩa</th><th>Trả lời bằng</th></tr></thead>
+    <tbody>
+      <tr><td><b>this</b></td><td>gần</td><td>1 / không đếm được</td><td>is</td><td>này, đây</td><td>it</td></tr>
+      <tr><td><b>these</b></td><td>gần</td><td>nhiều</td><td>are</td><td>những… này</td><td>they</td></tr>
+      <tr><td><b>that</b></td><td>xa</td><td>1 / không đếm được</td><td>is</td><td>kia, đó</td><td>it</td></tr>
+      <tr><td><b>those</b></td><td>xa</td><td>nhiều</td><td>are</td><td>những… kia</td><td>they</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band practice" id="bai-tap"><div class="wrap">
+  <h2>Bài tập: từ dễ đến khó</h2>
+  <p>6 phần, mỗi câu có giải thích ngay khi bạn trả lời. Kết quả được lưu trên máy của bạn.</p>
+  <div class="score"><span>Điểm của bạn:</span><strong id="total">0 / 0</strong><button id="reset" type="button">Làm lại từ đầu</button></div>
+
+  <div class="lvl" id="l1"><h3>Phần 1 · Nhận biết (dễ)</h3><p class="how">Đọc tình huống, chọn từ đúng. Hỏi: gần hay xa? 1 hay nhiều?</p><div id="q1"></div></div>
+  <div class="lvl" id="l2"><h3>Phần 2 · Chọn đáp án</h3><p class="how">Chọn từ đúng để điền vào chỗ trống. Chú ý manh mối: here, there, is, are, -s.</p><div id="q2"></div></div>
+  <div class="lvl" id="l3"><h3>Phần 3 · Điền từ</h3><p class="how">Gõ this, that, these hoặc those vào ô rồi bấm Kiểm tra.</p><div id="q3"></div></div>
+  <div class="lvl" id="l4"><h3>Phần 4 · Tìm và sửa lỗi</h3><p class="how">Mỗi câu có đúng 1 từ sai. Bấm vào từ sai để xem đáp án.</p><div id="q4"></div></div>
+  <div class="lvl" id="l5"><h3>Phần 5 · Sắp xếp câu</h3><p class="how">Bấm lần lượt các từ để tạo câu đúng. Bấm vào từ đã chọn để bỏ ra.</p><div id="q5"></div></div>
+  <div class="lvl" id="l6"><h3>Phần 6 · Tự viết câu (khó)</h3><p class="how">Dịch câu tiếng Việt sang tiếng Anh. Bấm Kiểm tra để so với đáp án mẫu.</p><div id="q6"></div></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">Bài 06 trong lộ trình ngữ pháp trình độ căn bản. Bài tiếp theo: Mạo từ a, an, the.</div></footer>
+
+<script>
+{
+const W=["this","that","these","those"];
+const why={this:"Gần + 1 cái → this.",that:"Xa + 1 cái → that.",these:"Gần + nhiều cái → these.",those:"Xa + nhiều cái → those."};
+const L1=[
+ ["Một quyển sách bạn đang cầm trong tay","this"],
+ ["Ba con chó ở tận cuối đường","those"],
+ ["Hai cái bút trên bàn ngay trước mặt bạn","these"],
+ ["Một ngôi nhà ở bên kia sông","that"],
+ ["Đôi giày bạn đang mang (shoes)","these"],
+ ["Những ngôi sao trên bầu trời","those"],
+ ["Chiếc điện thoại bạn đang cầm","this"],
+ ["Một chiếc máy bay đang bay trên trời","that"]];
+const L2=[
+ ["___ is my mother.","(bà đứng ngay cạnh bạn)",["This","These"],0,"Một người, ở gần, động từ is → This."],
+ ["Look at ___ birds in the sky!","",["that","those"],1,"birds có -s (nhiều con) và ở trên trời (xa) → those."],
+ ["___ apples are very sweet.","(táo trong giỏ bạn đang cầm)",["This","These","That"],1,"apples số nhiều, ở gần, động từ are → These."],
+ ["Who is ___ man over there?","",["this","that","those"],1,"over there = xa; man là 1 người → that."],
+ ["I like ___ shoes here.","",["this","these","that"],1,"here = gần; shoes số nhiều → these."],
+ ["___ are my friends, Nam and Hoa.","(hai bạn đứng cạnh bạn)",["This","These","Those"],1,"Hai người, ở gần, động từ are → These."],
+ ["Is ___ your pen? — Yes, it is.","(cái bút trong tay bạn)",["this","these"],0,"is + 1 cái bút, câu trả lời dùng it → this."],
+ ["___ children over there are playing football.","",["That","Those","These"],1,"children là số nhiều (không có -s), over there = xa → Those."],
+ ["Hello, ___ is Lan speaking.","(trên điện thoại)",["I","this","that"],1,"Tự giới thiệu qua điện thoại: This is…"],
+ ["I'm very busy ___ week.","(tuần này)",["this","that"],0,"Thời gian hiện tại → this week."],
+ ["Do you remember ___ day we met?","(ngày gặp nhau từ năm ngoái)",["this","that"],1,"Thời gian đã qua → that day."],
+ ["\"I passed the exam!\" — \"___'s great!\"","",["This","That","These"],1,"Nói về điều người khác vừa kể → That's great!"]];
+const L3=[
+ ["___ book is interesting.","gần","this","Gần + book (1 cuốn) → this."],
+ ["___ house is very big.","xa","that","Xa + house (1 cái) → that."],
+ ["___ flowers are beautiful.","gần","these","Gần + flowers (nhiều) → these."],
+ ["___ cars are expensive.","xa","those","Xa + cars (nhiều) → those."],
+ ["What are ___? — They are keys.","chìa khóa trong tay bạn","these","are + They (nhiều), trong tay (gần) → these."],
+ ["Can you see ___ mountains? They are very far.","","those","mountains số nhiều, very far (rất xa) → those."],
+ ["___ water is cold.","cốc nước bạn đang cầm","this","water không đếm được nên dùng như số ít; gần → this."],
+ ["Who are ___ people over there?","","those","people là số nhiều, over there = xa → those."],
+ ["I'm reading ___ book now. It's in my hand.","","this","in my hand (gần) + book (1 cuốn) → this."],
+ ["In ___ days, my grandfather was a farmer.","hồi đó","those","Thời gian xa trong quá khứ, days số nhiều → in those days."]];
+const L4=[
+ ["This books are very old.",0,"These","books và are đều là số nhiều → These books."],
+ ["Those car is very fast.",0,"That","car và is đều là số ít → That car."],
+ ["Those is my house over there.",0,"That","is là số ít → That is my house."],
+ ["Look at that birds in the sky!",2,"those","birds số nhiều → those birds."],
+ ["These water is very cold.",0,"This","water không đếm được, luôn dùng this / that."],
+ ["Is that your bag? — Yes, that is.",6,"it","Câu trả lời dùng it: Yes, it is."],
+ ["What are these? — These are pencils.",4,"They","Câu trả lời dùng they: They are pencils."],
+ ["This children are my students.",0,"These","children là số nhiều → These children."],
+ ["Do you remember this summer we went to Da Lat ten years ago?",3,"that","Chuyện đã qua lâu rồi (ten years ago) → that summer."]];
+const L5=[
+ [["is","This","pen","my"],["This is my pen"],"."],
+ [["books","These","new","are"],["These books are new","These are new books"],"."],
+ [["that","Who","man","is"],["Who is that man"],"?"],
+ [["your","Are","shoes","those"],["Are those your shoes"],"?"],
+ [["was","That","great","a","day"],["That was a great day"],"."],
+ [["people","kind","Those","very","are"],["Those people are very kind"],"."]];
+const L6=[
+ ["Đây là bố tôi.",["This is my father","This is my dad"]],
+ ["Những quả táo kia rất đỏ.",["Those apples are very red"]],
+ ["Mấy cái bút này là của bạn phải không?",["Are these your pens","Are these pens yours"]],
+ ["Cái túi kia màu gì?",["What colour is that bag","What color is that bag"]],
+ ["Tuần này tôi rất bận.",["I am very busy this week","I'm very busy this week","This week I am very busy","This week I'm very busy"]],
+ ["Hồi đó, chúng tôi rất nghèo.",["In those days we were very poor","In those days, we were very poor","We were very poor in those days"]]];
+
+const KEY="bai06-this-that-v1";
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const TOTAL=L1.length+L2.length+L3.length+L4.length+L5.length+L6.length;
+const tally=()=>{const ok=Object.values(S).filter(v=>v&&v.ok).length;document.getElementById("total").textContent=ok+" / "+TOTAL};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=t=>t.toLowerCase().replace(/[’']/g,"'").replace(/[.?!,]/g," ").replace(/\s+/g," ").trim();
+const fb=(id,ok,html)=>{const e=document.getElementById(id);e.className="fb show "+(ok?"good":"bad");e.innerHTML=(ok?'<b class="g">Đúng rồi!</b> ':'<b class="r">Chưa đúng.</b> ')+html};
+
+const mc=(box,key,prompt,opts,ans,expl)=>{
+  const id=key;
+  box.insertAdjacentHTML("beforeend",`<div class="q"><div class="p">${prompt}</div><div class="opts" id="o-${id}">${opts.map((o,i)=>`<button type="button" data-i="${i}">${esc(o)}</button>`).join("")}</div><div class="fb" id="f-${id}"></div></div>`);
+  const wrap=document.getElementById("o-"+id);
+  const show=(pick)=>{[...wrap.children].forEach((b,i)=>{b.disabled=true;if(i===ans)b.classList.add("right");else if(i===pick)b.classList.add("wrong")});fb("f-"+id,pick===ans,(pick===ans?"":"Đáp án: <b>"+esc(opts[ans])+"</b>. ")+expl)};
+  wrap.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const pick=+b.dataset.i;S[id]={ok:pick===ans,pick};save();tally();show(pick)});
+  if(S[id])show(S[id].pick);
+};
+
+L1.forEach((q,i)=>mc(document.getElementById("q1"),"a"+i,`${i+1}. ${esc(q[0])}`,W,W.indexOf(q[1]),why[q[1]]));
+L2.forEach((q,i)=>mc(document.getElementById("q2"),"b"+i,`${i+1}. ${esc(q[0])} ${q[1]?`<small>${esc(q[1])}</small>`:""}`,q[2],q[3],q[4]));
+
+const q3=document.getElementById("q3");
+L3.forEach((q,i)=>{
+  const id="c"+i;
+  q3.insertAdjacentHTML("beforeend",`<div class="q"><div class="p">${i+1}. ${esc(q[0])} ${q[1]?`<small>(${esc(q[1])})</small>`:""}</div><form class="row" id="fm-${id}"><input type="text" id="in-${id}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${i+1}"><button class="main" type="submit">Kiểm tra</button></form><div class="fb" id="f-${id}"></div></div>`);
+  const inp=document.getElementById("in-"+id);
+  const show=v=>{const ok=norm(v)===q[2];inp.value=v;fb("f-"+id,ok,(ok?"":"Đáp án: <b>"+q[2]+"</b>. ")+q[3])};
+  document.getElementById("fm-"+id).addEventListener("submit",e=>{e.preventDefault();if(!inp.value.trim())return;S[id]={ok:norm(inp.value)===q[2],v:inp.value};save();tally();show(inp.value)});
+  if(S[id])show(S[id].v);
+});
+
+const q4=document.getElementById("q4");
+L4.forEach((q,i)=>{
+  const id="d"+i,toks=q[0].split(" ");
+  q4.insertAdjacentHTML("beforeend",`<div class="q"><div class="p">${i+1}.</div><div class="chips" id="o-${id}">${toks.map((t,j)=>`<button type="button" data-j="${j}">${esc(t)}</button>`).join("")}</div><div class="fb" id="f-${id}"></div></div>`);
+  const wrap=document.getElementById("o-"+id);
+  const fixed=toks.map((t,j)=>j===q[1]?"<b>"+esc(q[2])+"</b>":esc(t)).join(" ");
+  const show=pick=>{[...wrap.children].forEach((b,j)=>{b.disabled=true;if(j===q[1])b.classList.add("wrong");else if(j===pick)b.style.borderColor="var(--red)"});fb("f-"+id,pick===q[1],"Sai ở từ <b>"+esc(toks[q[1]].replace(/[.?!]/g,""))+"</b>. Câu đúng: "+fixed+" "+q[3])};
+  wrap.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const pick=+b.dataset.j;S[id]={ok:pick===q[1],pick};save();tally();show(pick)});
+  if(S[id])show(S[id].pick);
+});
+
+const q5=document.getElementById("q5");
+L5.forEach((q,i)=>{
+  const id="e"+i;let built=[];
+  q5.insertAdjacentHTML("beforeend",`<div class="q"><div class="p">${i+1}. Câu kết thúc bằng dấu "${q[2]}"</div><div class="chips built" id="b-${id}" aria-label="Câu của bạn"></div><div class="chips" id="p-${id}"></div><div class="row" style="margin-top:8px"><button class="main" type="button" id="k-${id}">Kiểm tra</button><button type="button" id="x-${id}">Xóa</button></div><div class="fb" id="f-${id}"></div></div>`);
+  const B=document.getElementById("b-"+id),P=document.getElementById("p-"+id);
+  const render=()=>{B.innerHTML=built.map((w,j)=>`<button type="button" data-j="${j}">${esc(q[0][w])}</button>`).join("");P.innerHTML=q[0].map((w,j)=>built.includes(j)?"":`<button type="button" data-j="${j}">${esc(w)}</button>`).join("")};
+  P.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;built.push(+b.dataset.j);render()});
+  B.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;built.splice(+b.dataset.j,1);render()});
+  document.getElementById("x-"+id).addEventListener("click",()=>{built=[];render();document.getElementById("f-"+id).className="fb"});
+  const check=()=>{const s=built.map(j=>q[0][j]).join(" ");if(built.length<q[0].length){fb("f-"+id,false,"Bạn chưa dùng hết các từ.");return}const ok=q[1].some(a=>norm(a)===norm(s));S[id]={ok,b:built.slice()};save();tally();fb("f-"+id,ok,(ok?"":"")+"Đáp án: <b>"+q[1].map(esc).join(q[2]+" hoặc ")+q[2]+"</b>")};
+  document.getElementById("k-"+id).addEventListener("click",check);
+  if(S[id]&&S[id].b){built=S[id].b;render();check()}else render();
+});
+
+const q6=document.getElementById("q6");
+L6.forEach((q,i)=>{
+  const id="g"+i;
+  q6.insertAdjacentHTML("beforeend",`<div class="q"><div class="p">${i+1}. ${esc(q[0])}</div><form class="row" id="fm-${id}"><input type="text" id="in-${id}" autocomplete="off" spellcheck="false" style="width:min(100%,520px)" aria-label="Câu ${i+1} tiếng Anh"><button class="main" type="submit">Kiểm tra</button></form><div class="fb" id="f-${id}"></div></div>`);
+  const inp=document.getElementById("in-"+id);
+  const show=v=>{const ok=q[1].some(a=>norm(a)===norm(v));inp.value=v;fb("f-"+id,ok,(ok?"Đáp án mẫu: ":"So sánh với đáp án mẫu: ")+"<b>"+esc(q[1][0])+(q[0].endsWith("?")?"?":".")+"</b>"+(q[1].length>1?" (cũng đúng: "+q[1].slice(1).map(esc).join("; ")+")":"")+(ok?"":". Nếu câu của bạn chỉ khác chút ít về từ ngữ mà vẫn dùng đúng từ chỉ định, bạn đã làm tốt.")) };
+  document.getElementById("fm-"+id).addEventListener("submit",e=>{e.preventDefault();if(!inp.value.trim())return;S[id]={ok:q[1].some(a=>norm(a)===norm(inp.value)),v:inp.value};save();tally();show(inp.value)});
+  if(S[id])show(S[id].v);
+});
+
+document.getElementById("reset").addEventListener("click",()=>{S={};save();location.hash="bai-tap";location.reload()});
+tally();
+}
+</script>
+</body>
+</html>

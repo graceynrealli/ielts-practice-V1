@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can, could và câu mệnh lệnh</title>
+<meta name="claude:search" content="Bài học tiếng Anh căn bản viết bằng tiếng Việt về can, could (khả năng, xin phép, nhờ vả lịch sự, gợi ý) và câu mệnh lệnh (Open the door, Don't..., Let's..., please). Có biển báo minh hoạ, cách dùng, dấu hiệu nhận biết, lỗi hay gặp, bảng tóm tắt và sáu phần bài tập tương tác từ dễ đến khó có chấm tự động, lưu tiến độ. Giống một trang sổ tay ngữ pháp kèm phiếu bài tập.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, friendly and clear for a beginner
+   IDEA a street of signs: can/could and imperatives are the language of signs, notices and polite asks
+   PICTURE four signboards on a berry band: ability, polite request, command, "don't"
+   COLOUR white ground, ink, berry field, highlighter yellow on can/could and the bare verb, sign blue for imperatives, red for mistakes
+   TYPE Be Vietnam Pro 800 for titles, Be Vietnam Pro for text (full Vietnamese support)
+   LAYOUT title over full-width berry band of signs; one reading column of sections; phone stacks the same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140e14);--ink:light-dark(#1b1420,#f3eef4);--mut:light-dark(#62566a,#b3a8b8);--brand:light-dark(#a3134e,#5e0c2f);--brand2:light-dark(#fbe9f0,#2a1520);--acc:light-dark(#a3134e,#ff8ab8);--sign:light-dark(#1d56c9,#6f9bff);--signbg:light-dark(#e8effd,#17203a);--hl:light-dark(#ffe14a,#f5cf2a);--hlink:#1b1420;--red:light-dark(#d23a22,#ff7a62);--redbg:light-dark(#fff0ec,#331a16);--grn:light-dark(#13804a,#4fd08d);--grnbg:light-dark(#e9f8ef,#10291c);--line:light-dark(#e6dde8,#33283a);--card:light-dark(#fbf8fb,#1c141d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;margin:22px 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.sub{font-size:19px;margin:0}
+.lead{font-size:18px;max-width:62ch}
+mark{background:var(--hl);color:var(--hlink);padding:0 .2em;border-radius:3px;font-weight:700}
+.v{border-bottom:3px solid var(--sign);font-weight:700}
+.vi{display:block;color:var(--mut);font-size:15px}
+.ex{list-style:none;padding:0;margin:8px 0 16px}
+.ex li{padding:8px 0;border-bottom:1px solid var(--line)}
+.ex li:last-child{border:0}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.nav a:hover{border-color:var(--acc)}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:5}}
+.hero{background:var(--brand);color:#fff}
+.hero .sub{color:#ffd5e5}
+.signs{margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sg{background:#fff;color:#1b1420;border-radius:16px;padding:14px 12px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;box-shadow:0 6px 0 rgba(0,0,0,.18);position:relative}
+.sg svg.ic{width:clamp(56px,9vw,76px);height:auto}
+.sg .en{font-weight:800;font-size:17px;line-height:1.25}
+.sg .k{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:99px;background:#fbe9f0;color:#a3134e}
+.sg .m{font-size:14px;color:#62566a;line-height:1.35}
+.spk{background:none;border:0;color:inherit;cursor:pointer;padding:6px;border-radius:6px;vertical-align:middle;min-width:32px;min-height:32px}
+.spk:focus-visible{outline:2px solid var(--sign)}
+.sg .spk{color:#a3134e}
+.note{font-size:14px;color:#ffd5e5;margin:14px 0 0}
+@media(max-width:700px){.signs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rule{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--card)}
+.rule h3{margin-top:0}
+.form{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chip{padding:6px 12px;border-radius:8px;font-weight:700;font-size:15px;border:2px solid var(--line);background:var(--bg)}
+.chip.a{background:var(--hl);border-color:var(--hl);color:var(--hlink)}
+.chip.v{border-color:var(--sign)}
+.chip.b{border-color:var(--red)}
+.tip{background:var(--brand2);border-radius:14px;padding:16px 18px;margin:16px 0;font-size:17px}
+.tip b{color:var(--acc)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:700}
+.bad{color:var(--red);text-decoration:line-through;text-decoration-thickness:1.5px}
+.good{color:var(--grn);font-weight:700}
+@media(max-width:600px){table{font-size:14.5px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--mut);font-weight:700}}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.lvl{border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0;background:var(--bg)}
+.lvl header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}
+.lvl h3{margin:0}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--brand2);white-space:nowrap}
+.score{font-weight:700;color:var(--acc);white-space:nowrap}
+.how{color:var(--mut);font-size:15px;margin-bottom:8px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q .n{font-weight:800;color:var(--acc);margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button.o,.tile{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.o:hover,.tile:hover{border-color:var(--acc)}
+button.o:focus-visible,.tile:focus-visible,.btn:focus-visible,.w:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+button.o.ok{background:var(--grnbg);border-color:var(--grn);color:var(--grn);font-weight:700}
+button.o.no{background:var(--redbg);border-color:var(--red);color:var(--red)}
+button.o:disabled{cursor:default}
+.w{font:inherit;font-size:17px;background:none;border:0;border-bottom:2px dotted var(--line);color:var(--ink);padding:6px 4px;margin:2px 1px;min-height:40px;cursor:pointer}
+.w.ok{background:var(--hl);color:var(--hlink);border-radius:6px;border-color:transparent;font-weight:700}
+.w.no{color:var(--red);text-decoration:line-through}
+input.t,textarea{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input.t.sm{width:13em;max-width:100%}
+input.t.ok,textarea.ok{border-color:var(--grn)}input.t.no{border-color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--brand);color:#fff;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15.5px}
+.fb.ok{background:var(--grnbg)}.fb.no{background:var(--redbg)}.fb.info{background:var(--signbg)}
+.fb b.k{display:block}
+.line{min-height:52px;border:2px dashed var(--line);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tile.used{visibility:hidden}
+.grid{margin:10px 0 4px}
+.grid table{font-size:15px}
+.grid td,.grid th{text-align:center;padding:7px 6px}
+.grid td:first-child,.grid th:first-child{text-align:left}
+.grid .y{color:var(--grn);font-weight:800}.grid .x{color:var(--red);font-weight:800}
+.total{position:sticky;bottom:0;background:var(--brand);color:#fff;padding:10px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;z-index:4}
+.total .bar{flex:1 1 60px;height:10px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
+.total .bar i{display:block;height:100%;background:var(--hl);width:0;transition:width .3s}
+.total button{font:inherit;font-size:14px;color:#fff;background:none;border:1.5px solid rgba(255,255,255,.6);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.total .bar i{transition:none}}
+footer{color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+
+<section class="hero band">
+  <div class="wrap">
+    <h1>Can, could và câu mệnh lệnh</h1>
+    <p class="sub">Nói mình làm được gì, nhờ người khác lịch sự, và ra lệnh ngắn gọn · Bài 19, trình độ căn bản</p>
+    <div class="signs" id="signs"></div>
+    <p class="note">Bốn tấm biển là bốn kiểu câu bạn sẽ học. Bấm biểu tượng loa để nghe đọc.</p>
+  </div>
+</section>
+
+<nav class="nav" aria-label="Mục lục">
+  <a href="#can">Can</a><a href="#could">Could</a><a href="#nho">Xin phép, nhờ vả</a><a href="#menh-lenh">Câu mệnh lệnh</a><a href="#dau-hieu">Dấu hiệu</a><a href="#loi">Lỗi hay gặp</a><a href="#tom-tat">Tóm tắt</a><a href="#bai-tap">Bài tập</a>
+</nav>
+
+<section class="band" id="can">
+  <div class="wrap">
+    <h2>Can: “có thể, biết, được phép”</h2>
+    <p class="lead"><b>Can</b> là động từ khuyết thiếu (modal verb). Nó luôn đi với một <b>động từ nguyên mẫu không “to”</b> phía sau, và <b>không bao giờ thay đổi</b> theo chủ ngữ: I can, she can, they can.</p>
+    <div class="rule">
+      <h3>Công thức</h3>
+      <div class="form"><span class="chip">Chủ ngữ</span><span class="chip a">can</span><span class="chip v">V nguyên mẫu</span><span class="chip">…</span></div>
+      <div class="form"><span class="chip">Chủ ngữ</span><span class="chip b">can’t / cannot</span><span class="chip v">V nguyên mẫu</span><span class="chip">…</span></div>
+      <div class="form"><span class="chip a">Can</span><span class="chip">chủ ngữ</span><span class="chip v">V nguyên mẫu</span><span class="chip">…?</span><span class="chip">Yes, S can. / No, S can’t.</span></div>
+    </div>
+    <h3>Cách dùng 1: Khả năng, biết làm gì</h3>
+    <ul class="ex">
+      <li>I <mark>can</mark> <span class="v">swim</span>.<span class="vi">Tôi biết bơi.</span></li>
+      <li>My sister <mark>can</mark> <span class="v">speak</span> three languages.<span class="vi">Chị tôi nói được ba thứ tiếng. (không phải “cans speaks”)</span></li>
+      <li>He <mark>can’t</mark> <span class="v">cook</span>.<span class="vi">Anh ấy không biết nấu ăn.</span></li>
+      <li><mark>Can</mark> you <span class="v">drive</span>? – Yes, I can.<span class="vi">Bạn có biết lái xe không? – Có.</span></li>
+    </ul>
+    <h3>Cách dùng 2: Được phép / không được phép</h3>
+    <ul class="ex">
+      <li>You <mark>can</mark> <span class="v">use</span> my phone.<span class="vi">Bạn có thể dùng điện thoại của tôi.</span></li>
+      <li>You <mark>can’t</mark> <span class="v">park</span> here.<span class="vi">Bạn không được đỗ xe ở đây.</span></li>
+    </ul>
+    <div class="tip"><b>Phát âm:</b> câu khẳng định đọc nhẹ <b>/kən/</b> (I c’n swim). Câu phủ định đọc rõ, kéo dài <b>/kɑːnt/</b> hoặc <b>/kænt/</b>. Người nghe phân biệt chủ yếu nhờ độ nhấn này.</div>
+  </div>
+</section>
+
+<section class="band alt" id="could">
+  <div class="wrap">
+    <h2>Could: quá khứ của can, và cách nói mềm hơn</h2>
+    <p class="lead"><b>Could</b> cũng đi với động từ nguyên mẫu không “to”. Nó có hai việc chính ở trình độ căn bản.</p>
+    <h3>Cách dùng 1: Khả năng trong quá khứ (đã từng biết, từng làm được)</h3>
+    <ul class="ex">
+      <li>I <mark>could</mark> <span class="v">read</span> when I was four.<span class="vi">Tôi biết đọc từ khi bốn tuổi.</span></li>
+      <li>She <mark>couldn’t</mark> <span class="v">sleep</span> last night.<span class="vi">Tối qua cô ấy không ngủ được.</span></li>
+      <li><mark>Could</mark> you <span class="v">swim</span> when you were a child?<span class="vi">Hồi nhỏ bạn có biết bơi không?</span></li>
+    </ul>
+    <h3>Cách dùng 2: Gợi ý, khả năng có thể xảy ra</h3>
+    <ul class="ex">
+      <li>We <mark>could</mark> <span class="v">go</span> to the beach this weekend.<span class="vi">Cuối tuần này mình có thể đi biển. (gợi ý nhẹ nhàng)</span></li>
+      <li>It <mark>could</mark> <span class="v">rain</span> later.<span class="vi">Lát nữa trời có thể mưa.</span></li>
+    </ul>
+    <div class="tip"><b>Nhớ:</b> sau <b>could</b> động từ vẫn là nguyên mẫu, dù nói về quá khứ. <span class="bad">She could swam</span> → <span class="good">She could swim</span>.</div>
+  </div>
+</section>
+
+<section class="band" id="nho">
+  <div class="wrap">
+    <h2>Xin phép và nhờ vả: Can I…? Could you…?</h2>
+    <p>Đây là chỗ dùng can/could nhiều nhất khi nói chuyện hằng ngày, và rất hay gặp trong IELTS Speaking.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Mục đích</th><th>Thân mật</th><th>Lịch sự hơn</th></tr></thead>
+      <tbody>
+        <tr><td><b>Xin phép</b> (tôi làm… được không?)</td><td><mark>Can I</mark> open the window?</td><td><mark>Could I</mark> open the window? / May I…?</td></tr>
+        <tr><td><b>Nhờ ai đó</b> (bạn làm giúp… được không?)</td><td><mark>Can you</mark> help me?</td><td><mark>Could you</mark> help me, please?</td></tr>
+        <tr><td><b>Gợi ý</b></td><td>We <mark>can</mark> take a taxi.</td><td>We <mark>could</mark> take a taxi.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Trả lời thế nào?</h3>
+    <ul class="ex">
+      <li><b>Could</b> I borrow your pen? – <b>Yes, of course.</b> / <b>Sure.</b> / <b>Yes, you can.</b><span class="vi">Mình mượn bút được không? – Được chứ. (Không trả lời “Yes, you could”.)</span></li>
+      <li><b>Could</b> you close the door, please? – <b>Sure.</b> / <b>Sorry, I can’t.</b> My hands are full.<span class="vi">Bạn đóng cửa giúp mình nhé? – Được. / Xin lỗi, mình không làm được, tay đang bận.</span></li>
+    </ul>
+    <div class="tip"><b>Ở đây could KHÔNG phải quá khứ.</b> “Could you help me?” là đang nhờ ngay bây giờ, chỉ lịch sự hơn “Can you help me?”. Với thầy cô, người lạ, giám khảo IELTS, hãy dùng <b>could</b>.</div>
+  </div>
+</section>
+
+<section class="band alt" id="menh-lenh">
+  <div class="wrap">
+    <h2>Câu mệnh lệnh: bắt đầu bằng động từ</h2>
+    <p class="lead">Câu mệnh lệnh (imperative) dùng để ra lệnh, hướng dẫn, khuyên, cảnh báo. Câu <b>không có chủ ngữ</b>, mở đầu bằng <b>động từ nguyên mẫu</b>. Người nghe ngầm hiểu là “you”.</p>
+    <div class="rule">
+      <h3>1. Khẳng định: V nguyên mẫu + …</h3>
+      <ul class="ex">
+        <li><span class="v">Open</span> the door.<span class="vi">Mở cửa ra.</span></li>
+        <li><span class="v">Turn</span> left at the bank.<span class="vi">Rẽ trái ở ngân hàng. (chỉ đường)</span></li>
+        <li><span class="v">Be</span> quiet!<span class="vi">Trật tự nào! (với tính từ dùng be)</span></li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>2. Phủ định: Don’t + V nguyên mẫu</h3>
+      <ul class="ex">
+        <li><mark>Don’t</mark> <span class="v">run</span> in the classroom.<span class="vi">Không được chạy trong lớp.</span></li>
+        <li><mark>Don’t</mark> <span class="v">be</span> late.<span class="vi">Đừng đến muộn.</span></li>
+        <li><mark>Never</mark> <span class="v">give</span> your password to strangers.<span class="vi">Đừng bao giờ đưa mật khẩu cho người lạ. (mạnh hơn don’t)</span></li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>3. Rủ cùng làm: Let’s + V nguyên mẫu</h3>
+      <ul class="ex">
+        <li><mark>Let’s</mark> <span class="v">go</span> to the cinema.<span class="vi">Mình đi xem phim đi. (Let’s = Let us, có cả người nói)</span></li>
+        <li><mark>Let’s not</mark> <span class="v">wait</span> for him.<span class="vi">Mình đừng đợi anh ấy nữa.</span></li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>4. Lịch sự hơn: thêm please</h3>
+      <ul class="ex">
+        <li><mark>Please</mark> <span class="v">sit</span> down.<span class="vi">Mời bạn ngồi.</span></li>
+        <li><span class="v">Sit</span> down, <mark>please</mark>.<span class="vi">Please ở cuối câu thì có dấu phẩy phía trước.</span></li>
+      </ul>
+    </div>
+    <div class="tip"><b>Mức độ lịch sự, từ thấp đến cao:</b> Close the door. › Please close the door. › Can you close the door? › <b>Could you close the door, please?</b></div>
+  </div>
+</section>
+
+<section class="band" id="dau-hieu">
+  <div class="wrap">
+    <h2>Dấu hiệu nhận biết</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Bạn thấy…</th><th>Thường dùng</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td>Nghĩa “biết, có thể, được phép” ở hiện tại</td><td><mark>can / can’t</mark></td><td>She can play the guitar.</td></tr>
+        <tr><td><b>when I was…, last year, yesterday, in the past</b></td><td><mark>could / couldn’t</mark></td><td>I couldn’t ride a bike when I was six.</td></tr>
+        <tr><td>Xin phép, nhờ, có <b>please</b> ở cuối câu hỏi</td><td><mark>Can I / Could you…?</mark></td><td>Could you repeat that, please?</td></tr>
+        <tr><td>Câu mở đầu bằng động từ, không có chủ ngữ</td><td>câu mệnh lệnh</td><td>Write your name here.</td></tr>
+        <tr><td>Biển báo, nội quy, công thức nấu ăn, chỉ đường</td><td>câu mệnh lệnh</td><td>Add the eggs. Don’t touch.</td></tr>
+        <tr><td><b>Shall we…? / How about…?</b> (rủ rê)</td><td><mark>Let’s…</mark></td><td>Let’s eat out tonight.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band alt" id="loi">
+  <div class="wrap">
+    <h2>Lỗi người Việt hay gặp</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead>
+      <tbody id="errs"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" id="tom-tat">
+  <div class="wrap">
+    <h2>Bảng tóm tắt</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Dạng</th><th>Công thức</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td>Khả năng hiện tại</td><td>S + <mark>can / can’t</mark> + V</td><td>I can cook. He can’t swim.</td></tr>
+        <tr><td>Khả năng quá khứ</td><td>S + <mark>could / couldn’t</mark> + V</td><td>She could read at four.</td></tr>
+        <tr><td>Câu hỏi</td><td><mark>Can / Could</mark> + S + V…?</td><td>Can you drive?</td></tr>
+        <tr><td>Xin phép</td><td><mark>Can / Could I</mark> + V…?</td><td>Could I use your phone?</td></tr>
+        <tr><td>Nhờ lịch sự</td><td><mark>Could you</mark> + V…, please?</td><td>Could you help me, please?</td></tr>
+        <tr><td>Gợi ý</td><td>We <mark>could</mark> + V</td><td>We could take the bus.</td></tr>
+        <tr><td>Mệnh lệnh</td><td>V nguyên mẫu + …</td><td>Open your books.</td></tr>
+        <tr><td>Cấm, khuyên đừng</td><td><mark>Don’t</mark> + V</td><td>Don’t forget your keys.</td></tr>
+        <tr><td>Rủ cùng làm</td><td><mark>Let’s (not)</mark> + V</td><td>Let’s start.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tip"><b>Một quy tắc cho cả bài:</b> sau <b>can, could, don’t, let’s</b>, và ở đầu câu mệnh lệnh, động từ luôn là <b>nguyên mẫu trơn</b>: không to, không -s, không -ed, không -ing.</div>
+  </div>
+</section>
+
+<section class="band alt" id="bai-tap">
+  <div class="wrap">
+    <h2>Bài tập: từ dễ đến khó</h2>
+    <p>Làm lần lượt từ Phần 1 đến Phần 6. Kết quả được lưu trên máy này, lần sau mở lại vẫn còn. Mỗi phần có nút “Làm lại”.</p>
+    <div id="ex"></div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Bài 19 · Trình độ căn bản. Gợi ý: luyện nói to các câu “Could you…, please?” trong bài để quen phát âm /kʊd/.</div></footer>
+
+<div class="total" aria-live="polite"><span id="tt">Đã đúng 0 câu</span><span class="bar"><i id="tb"></i></span><button id="rsAll" type="button">Xoá tiến độ</button></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>' '+s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:]/g,' ').replace(/\s+/g,' ').trim()+' ';
+const canon=s=>norm(s).replace(/ can not | cannot /g,' can\'t ').replace(/ could not /g,' couldn\'t ').replace(/ do not /g,' don\'t ').replace(/ let us /g,' let\'s ').trim();
+const canSpeak='speechSynthesis' in window;
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const spk='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const icons={
+ swim:'<svg class="ic" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="#1d56c9"/><circle cx="40" cy="40" r="33" fill="none" stroke="#fff" stroke-width="2"/><circle cx="50" cy="27" r="6" fill="#fff"/><path d="M22 42l14-8 8 8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 52q6-5 12 0t12 0 12 0 12 0M16 61q6-5 12 0t12 0 12 0 12 0" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>',
+ ask:'<svg class="ic" viewBox="0 0 80 80" aria-hidden="true"><rect x="4" y="4" width="72" height="72" rx="14" fill="#ffc21a"/><path d="M18 20h44a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H36l-12 10v-10h-6a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z" fill="#fff" stroke="#1b1420" stroke-width="3"/><path d="M34 31a6 6 0 1 1 9 5c-2 1-3 2-3 4" stroke="#1b1420" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="40" cy="46" r="2.3" fill="#1b1420"/></svg>',
+ go:'<svg class="ic" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="#1d56c9"/><circle cx="40" cy="40" r="33" fill="none" stroke="#fff" stroke-width="2"/><path d="M20 40h34M42 27l14 13-14 13" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ no:'<svg class="ic" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="35" fill="#fff" stroke="#d23a22" stroke-width="8"/><circle cx="44" cy="22" r="5" fill="#1b1420"/><path d="M42 30l-6 14 9 6 2 12M36 44l-6 16M40 33l10 7M40 33l-9 3" stroke="#1b1420" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 15l50 50" stroke="#d23a22" stroke-width="8"/></svg>'};
+const signs=[['swim','I can swim.','Khả năng','Tôi biết bơi.'],['ask','Could you help me?','Nhờ lịch sự','Bạn giúp tôi được không?'],['go','Open the door.','Mệnh lệnh','Mở cửa ra.'],['no','Don’t run!','Cấm / đừng','Đừng chạy!']];
+document.getElementById('signs').innerHTML=signs.map(([ic,en,k,m])=>`<div class="sg">${icons[ic]}<span class="k">${k}</span><span class="en">${en}${canSpeak?`<button class="spk" data-say="${esc(en.replace('’',"'"))}" aria-label="Nghe: ${esc(en)}">${spk}</button>`:''}</span><span class="m">${m}</span></div>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+
+const errs=[
+ ['I can to speak English.','I can speak English.','Sau can/could không dùng “to”.'],
+ ['She can swims.','She can swim.','Sau can động từ luôn nguyên mẫu, không thêm -s.'],
+ ['He cans drive.','He can drive.','Can không bao giờ thêm -s, kể cả với He/She/It.'],
+ ['Do you can cook?','Can you cook?','Câu hỏi đảo can lên đầu, không dùng do/does.'],
+ ['I don’t can sing.','I can’t sing.','Phủ định là can’t (cannot), không dùng don’t.'],
+ ['When I was five, I could swam.','When I was five, I could swim.','Could đã chỉ quá khứ, động từ sau nó vẫn nguyên mẫu.'],
+ ['Could I borrow your pen? – Yes, you could.','… – Yes, of course. / Yes, you can.','Trả lời lời xin phép dùng can hoặc of course, không dùng could.'],
+ ['Don’t to touch it.','Don’t touch it.','Sau Don’t là V nguyên mẫu, không có to.'],
+ ['Not run here!','Don’t run here!','Mệnh lệnh phủ định phải có Don’t.'],
+ ['Don’t is late.','Don’t be late.','Với tính từ (late, angry, quiet) dùng be.'],
+ ['Let’s going to the park.','Let’s go to the park.','Sau Let’s là V nguyên mẫu, không -ing, không to.'],
+ ['You help me!','Could you help me, please?','Câu này nghe rất cộc và thiếu lịch sự. Dịch thẳng “Bạn giúp tôi” sang tiếng Anh dễ bị hiểu là ra lệnh.']];
+document.getElementById('errs').innerHTML=errs.map(([a,b,c])=>`<tr><td data-l="Sai"><span class="bad">${esc(a)}</span></td><td data-l="Đúng"><span class="good">${esc(b)}</span></td><td data-l="Vì sao">${esc(c)}</td></tr>`).join('');
+
+const L=[
+{id:'p1',t:'Phần 1: Nhận biết',lv:'Rất dễ',how:'Chạm vào ĐỘNG TỪ CHÍNH (động từ nguyên mẫu) trong mỗi câu. Không chạm vào can, could, don’t, let’s.',type:'tap',items:[
+ ['I can ride a bike.','ride','Tôi biết đi xe đạp. Sau can là ride (nguyên mẫu).'],
+ ['She could read at the age of four.','read','Cô ấy biết đọc từ năm bốn tuổi.'],
+ ['Close the window, please.','close','Câu mệnh lệnh mở đầu bằng động từ close.'],
+ ['Don’t eat in the library.','eat','Đừng ăn trong thư viện. Sau Don’t là eat.'],
+ ['Let’s watch a film tonight.','watch','Tối nay mình xem phim đi.'],
+ ['Could you open the door?','open','Bạn mở cửa giúp được không? Động từ chính là open.']]},
+{id:'p2',t:'Phần 2: Chọn đáp án đúng',lv:'Dễ',how:'Chọn một đáp án. Đọc giải thích sau mỗi câu.',type:'mcq',items:[
+ ['My brother ___ play the piano.',['can','cans','can to'],0,'Can không đổi theo chủ ngữ và không đi với to.'],
+ ['She can ___ very fast.',['runs','run','running'],1,'Sau can là động từ nguyên mẫu: run.'],
+ ['Tôi không biết lái xe.<br>I ___ drive.',['don’t can','can’t','not can'],1,'Phủ định của can là can’t (cannot).'],
+ ['___ you speak Japanese?',['Do','Are','Can'],2,'Hỏi về khả năng: Can you…? Không dùng Do you can…?'],
+ ['When I was six, I ___ swim.',['can’t','couldn’t','don’t'],1,'When I was six là quá khứ, nên dùng couldn’t.'],
+ ['Bạn nói với giáo viên, lịch sự:<br>___ you explain that again, please?',['Could','Do','Are'],0,'Nhờ lịch sự dùng Could you…, please?'],
+ ['___ the door. It’s cold.',['You closing','Close','To close'],1,'Câu mệnh lệnh bắt đầu bằng động từ nguyên mẫu: Close.'],
+ ['___ late for the exam!',['Don’t be','Not be','Don’t is'],0,'Late là tính từ nên dùng be: Don’t be late.'],
+ ['It’s sunny. Let’s ___ to the beach.',['going','to go','go'],2,'Let’s + V nguyên mẫu: Let’s go.'],
+ ['Could I use your phone? – ___',['Yes, you could.','Sure, go ahead.','No, I couldn’t.'],1,'Đồng ý khi ai xin phép: Sure / Of course / Yes, you can. Không trả lời “Yes, you could”.']]},
+{id:'p3',t:'Phần 3: Điền theo bảng',lv:'Trung bình',how:'Nhìn bảng về Minh lúc 5 tuổi và bây giờ. Viết can / can’t / could / couldn’t cùng động từ. Ví dụ: could swim.',type:'fill',grid:[['swim',1,1],['ride a bike',0,1],['read',0,1],['cook',0,0],['speak English',0,1],['sing',1,1]],items:[
+ ['When Minh was five, he ___ (swim).',['could swim'],'Lúc 5 tuổi: ✓ → could swim.'],
+ ['When Minh was five, he ___ (ride) a bike.',['couldn\'t ride','could not ride'],'Lúc 5 tuổi: ✗ → couldn’t ride.'],
+ ['Now Minh ___ (ride) a bike.',['can ride'],'Bây giờ: ✓ → can ride.'],
+ ['Minh ___ (cook) now.',['can\'t cook','cannot cook','can not cook'],'Bây giờ: ✗ → can’t cook.'],
+ ['When he was five, Minh ___ (read).',['couldn\'t read','could not read'],'Lúc 5 tuổi: ✗ → couldn’t read.'],
+ ['Now he ___ (speak) English.',['can speak'],'Bây giờ: ✓ → can speak. Không thêm -s vào speak.']]},
+{id:'p4',t:'Phần 4: Sắp xếp thành câu đúng',lv:'Trung bình',how:'Chạm vào các ô theo đúng thứ tự. Chạm ô ở dòng trên để bỏ ra.',type:'order',items:[
+ [['my mother','can','speak','French'],'My mother can speak French.','S + can + V.'],
+ [['can','you','play','the guitar','?'],'Can you play the guitar?','Câu hỏi: Can + S + V?'],
+ [['could','you','help','me',', please','?'],'Could you help me, please?','Nhờ lịch sự: Could you + V…, please?'],
+ [['I','couldn’t','sleep','last night'],'I couldn\'t sleep last night.','Quá khứ: couldn’t + V nguyên mẫu.'],
+ [['don’t','forget','your','umbrella'],'Don\'t forget your umbrella.','Don’t + V.'],
+ [['let’s','not','go','out','tonight'],'Let\'s not go out tonight.','Phủ định của Let’s là Let’s not + V.']]},
+{id:'p5',t:'Phần 5: Tìm và sửa lỗi sai',lv:'Khó',how:'Mỗi câu có MỘT lỗi. Sửa trực tiếp trong ô rồi bấm Kiểm tra.',type:'fix',items:[
+ ['She can sings very well.',['She can sing very well.'],'Sau can là nguyên mẫu: sing.'],
+ ['I can to swim.',['I can swim.'],'Bỏ “to” sau can.'],
+ ['Do you can drive?',['Can you drive?'],'Câu hỏi với can: đưa can lên đầu, bỏ do.'],
+ ['He don\'t can cook.',['He can\'t cook.','He cannot cook.'],'Phủ định: can’t, không dùng don’t.'],
+ ['Last year I could rode a horse.',['Last year I could ride a horse.'],'Sau could: ride, không phải rode.'],
+ ['Don\'t to open the box.',['Don\'t open the box.'],'Sau Don’t không có “to”.'],
+ ['Please, be not noisy.',['Please don\'t be noisy.','Please, don\'t be noisy.','Don\'t be noisy, please.'],'Phủ định của mệnh lệnh: Don’t be…'],
+ ['Let\'s to have lunch.',['Let\'s have lunch.'],'Let’s + V nguyên mẫu, không có to.']]},
+{id:'p6',t:'Phần 6: Dịch và viết câu',lv:'Khó nhất',how:'Dịch sang tiếng Anh rồi bấm Kiểm tra. Nếu khác câu mẫu, tự so sánh: có “to” thừa không? Động từ đã nguyên mẫu chưa?',type:'write',items:[
+ ['Tôi có thể nói tiếng Anh một chút.',['I can speak a little English.','I can speak English a little.','I can speak a bit of English.'],'S + can + speak.'],
+ ['Hồi nhỏ tôi không biết bơi.',['I couldn\'t swim when I was a child.','I couldn\'t swim when I was young.','I couldn\'t swim when I was little.','When I was a child, I couldn\'t swim.','When I was young, I couldn\'t swim.','When I was little, I couldn\'t swim.'],'Quá khứ: couldn’t swim. “Hồi nhỏ” = when I was a child / young / little.'],
+ ['Bạn có thể nói chậm hơn được không? (lịch sự)',['Could you speak more slowly, please?','Could you speak more slowly?','Could you please speak more slowly?','Could you speak slower, please?','Could you speak slower?'],'Could you + V…, please? Rất hữu ích trong phòng thi Speaking.'],
+ ['Đừng mở cửa sổ.',['Don\'t open the window.','Please don\'t open the window.','Don\'t open the windows.'],'Don’t + open.'],
+ ['Tôi mượn bút của bạn được không?',['Can I borrow your pen?','Could I borrow your pen?','May I borrow your pen?','Can I borrow your pen, please?','Could I borrow your pen, please?'],'Xin phép: Can/Could I + borrow…? Mượn = borrow.'],
+ ['Chúng ta về nhà thôi.',['Let\'s go home.'],'Rủ cùng làm: Let’s + go. Home không cần “to”.'],
+ ['IELTS Speaking: Can you cook? Trả lời 1–2 câu về bạn.',null,'Câu mẫu: Yes, I can. I can cook some simple Vietnamese dishes, like fried rice. / Not really. I can’t cook very well, but I can make instant noodles.'],
+ ['Viết về bạn: Hồi 10 tuổi bạn làm được gì mà bây giờ không làm được (hoặc ngược lại)?',null,'Câu mẫu: When I was ten, I could do a handstand, but now I can’t. / I couldn’t speak English then, but now I can speak a little.'],
+ ['Viết 2 câu mệnh lệnh hướng dẫn bạn bè pha cà phê sữa đá.',null,'Câu mẫu: Put two spoons of condensed milk in a glass. Add hot coffee and stir. Don’t forget the ice!']]}
+];
+
+const KEY='ielts-b19';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let seed=19;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const shuffle=a=>{let b=a.map((x,i)=>[x,i]);do{b=b.map(x=>[x,rnd()]).sort((p,q)=>p[1]-q[1]).map(x=>x[0])}while(b.length>2&&b.every((x,i)=>x[1]===i));return b};
+const graded=l=>l.items.filter(i=>i[1]!==null).length;
+const total=L.reduce((s,l)=>s+graded(l),0);
+const upd=()=>{let ok=0;for(const l of L){const st=S[l.id]||{};const c=Object.values(st).filter(v=>v===true).length;ok+=c;document.getElementById('s-'+l.id).textContent=`Đúng ${c}/${graded(l)}`}
+ document.getElementById('tt').textContent=`Đã đúng ${ok}/${total} câu`;document.getElementById('tb').style.width=(ok/total*100)+'%'};
+const mark=(l,i,v)=>{S[l]=S[l]||{};if(S[l][i]===undefined)S[l][i]=v;save();upd()};
+const fb=(ok,msg,ans)=>`<div class="fb ${ok===null?'info':ok?'ok':'no'}"><b class="k">${ok===null?'So sánh với câu mẫu':ok?'Đúng rồi!':'Chưa đúng.'}</b>${ans?`Đáp án: <b>${esc(ans)}</b><br>`:''}${esc(msg)}</div>`;
+const actions=(l,it)=>`<div class="row"><button class="btn" data-act="check">${it[1]?'Kiểm tra':'Xem câu mẫu'}</button>${it[1]?'<button class="btn ghost" data-act="show">Xem đáp án</button>':''}</div>`;
+
+const renderQ=(l,it,i)=>{
+ const n=`<span class="n">${i+1}.</span>`,h=`class="q" data-l="${l.id}" data-i="${i}"`;
+ if(l.type==='tap')return `<div ${h}>${n}${it[0].split(' ').map(w=>`<button class="w" data-w="${esc(w.replace(/[.,?!]/g,'').toLowerCase())}">${esc(w)}</button>`).join(' ')}<div class="f"></div></div>`;
+ if(l.type==='mcq')return `<div ${h}>${n}${it[0]}<div class="opts">${it[1].map((o,j)=>`<button class="o" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="f"></div></div>`;
+ if(l.type==='fill'){const [a,b]=it[0].split('___');return `<div ${h}>${n}${esc(a)}<input class="t sm" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Điền vào chỗ trống câu ${i+1}">${esc(b)}${actions(l,it)}<div class="f"></div></div>`}
+ if(l.type==='order')return `<div ${h}>${n}<span class="how">Ghép ${it[0].length} ô thành câu:</span><div class="line" aria-label="Câu của bạn"></div><div class="bank">${shuffle(it[0]).map(([w,k])=>`<button class="tile" data-k="${k}">${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn" data-act="check">Kiểm tra</button><button class="btn ghost" data-act="clear">Xoá</button></div><div class="f"></div></div>`;
+ if(l.type==='fix')return `<div ${h}>${n}<span class="bad">${esc(it[0])}</span><input class="t" value="${esc(it[0])}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu đã sửa ${i+1}" style="margin-top:8px">${actions(l,it)}<div class="f"></div></div>`;
+ return `<div ${h}>${n}<b>${esc(it[0])}</b><textarea rows="2" autocapitalize="sentences" spellcheck="false" aria-label="Câu trả lời ${i+1}" style="margin-top:8px"></textarea>${actions(l,it)}<div class="f"></div></div>`;
+};
+const gridT=g=>`<div class="grid scroll"><table><thead><tr><th>Minh</th><th>Lúc 5 tuổi</th><th>Bây giờ</th></tr></thead><tbody>${g.map(([a,x,y])=>`<tr><td>${a}</td><td class="${x?'y':'x'}">${x?'✓':'✗'}</td><td class="${y?'y':'x'}">${y?'✓':'✗'}</td></tr>`).join('')}</tbody></table></div>`;
+const renderL=l=>`<header><h3>${l.t}</h3><span class="tag">${l.lv}</span><span class="score" id="s-${l.id}"></span></header><p class="how">${l.how}</p>${l.grid?gridT(l.grid):''}${l.items.map((it,i)=>renderQ(l,it,i)).join('')}<div class="row"><button class="btn ghost" data-act="reset">Làm lại phần này</button></div>`;
+const restore=l=>{const st=S[l.id]||{};for(const i in st){const q=document.querySelector(`#${l.id} .q[data-i="${i}"]`);if(!q)continue;const it=l.items[i];const ans=l.type==='tap'?it[1]:l.type==='mcq'?it[1][it[2]]:l.type==='order'?it[1]:(it[1]||[''])[0];
+ q.querySelector('.f').innerHTML=`<div class="fb ${st[i]?'ok':'no'}"><b class="k">Lần trước: ${st[i]?'đúng':'chưa đúng'}</b>Đáp án: <b>${esc(ans)}</b></div>`;
+ if(l.type==='mcq')q.querySelectorAll('.o').forEach((x,k)=>{x.disabled=true;if(k===it[2])x.classList.add('ok')});
+ if(l.type==='tap'){q.dataset.done=1;q.querySelectorAll('.w').forEach(x=>{if(x.dataset.w===it[1])x.classList.add('ok')})}}};
+const ex=document.getElementById('ex');
+ex.innerHTML=L.map(l=>`<div class="lvl" id="${l.id}">${renderL(l)}</div>`).join('');
+L.forEach(restore);
+const byId=id=>L.find(l=>l.id===id);
+
+ex.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.act==='reset'){const box=b.closest('.lvl'),l=byId(box.id);delete S[l.id];save();seed=19+Date.now()%97;box.innerHTML=renderL(l);upd();return}
+ const q=b.closest('.q');if(!q)return;const l=byId(q.dataset.l),i=+q.dataset.i,it=l.items[i],f=q.querySelector('.f');
+ if(l.type==='tap'&&b.classList.contains('w')){if(q.dataset.done)return;const ok=b.dataset.w===it[1];b.classList.add(ok?'ok':'no');if(!ok)q.querySelectorAll('.w').forEach(x=>{if(x.dataset.w===it[1])x.classList.add('ok')});q.dataset.done=1;f.innerHTML=fb(ok,it[2],ok?'':it[1]);mark(l.id,i,ok);return}
+ if(l.type==='mcq'&&b.classList.contains('o')){const ok=+b.dataset.j===it[2];q.querySelectorAll('.o').forEach((x,k)=>{x.disabled=true;if(k===it[2])x.classList.add('ok')});if(!ok)b.classList.add('no');f.innerHTML=fb(ok,it[3],ok?'':it[1][it[2]]);mark(l.id,i,ok);return}
+ if(l.type==='order'){
+  const line=q.querySelector('.line');
+  if(b.classList.contains('tile')&&b.parentElement.classList.contains('bank')){const c=document.createElement('button');c.className='tile';c.dataset.k=b.dataset.k;c.dataset.from='1';c.textContent=b.textContent;line.appendChild(c);b.classList.add('used');f.innerHTML='';return}
+  if(b.classList.contains('tile')&&b.dataset.from){q.querySelector(`.bank .tile[data-k="${b.dataset.k}"]`).classList.remove('used');b.remove();f.innerHTML='';return}
+  if(b.dataset.act==='clear'){line.innerHTML='';q.querySelectorAll('.bank .tile').forEach(x=>x.classList.remove('used'));f.innerHTML='';return}
+  if(b.dataset.act==='check'){const tiles=[...line.children];if(tiles.length<it[0].length){f.innerHTML='<div class="fb info">Bạn chưa dùng hết các ô từ.</div>';return}const ok=canon(tiles.map(x=>x.textContent).join(' '))===canon(it[1]);f.innerHTML=fb(ok,it[2],ok?'':it[1]);mark(l.id,i,ok);return}
+ }
+ if(['fill','fix','write'].includes(l.type)){
+  const inp=q.querySelector('input,textarea'),acc=it[1];
+  if(b.dataset.act==='show'){f.innerHTML=fb(false,it[2],acc[0]).replace('Chưa đúng.','Đáp án');mark(l.id,i,false);return}
+  if(b.dataset.act==='check'){
+   if(!acc){f.innerHTML=fb(null,it[2]+' Tự kiểm tra: sau can/could/don’t/let’s động từ đã nguyên mẫu chưa? Có “to” thừa không?');return}
+   const v=canon(inp.value);if(!v){f.innerHTML='<div class="fb info">Hãy viết câu trả lời trước nhé.</div>';return}
+   const ok=acc.some(a=>canon(a)===v);inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok&&l.type!=='write');
+   if(l.type==='write'&&!ok){f.innerHTML=fb(null,it[2]+' Nếu câu của bạn đúng ngữ pháp và đúng nghĩa thì vẫn được tính là đúng.',acc[0]);return}
+   f.innerHTML=fb(ok,it[2],ok?'':acc[0]);mark(l.id,i,ok);return}
+ }
+});
+ex.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.t')){e.preventDefault();e.target.closest('.q').querySelector('[data-act=check]').click()}});
+document.getElementById('rsAll').addEventListener('click',()=>{S={};save();ex.innerHTML=L.map(l=>`<div class="lvl" id="${l.id}">${renderL(l)}</div>`).join('');upd()});
+upd();
+}
+</script>
+</body>
+</html>

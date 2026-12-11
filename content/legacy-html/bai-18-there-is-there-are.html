@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>There is và there are</title>
+<meta name="claude:search" content="Bài học tiếng Anh căn bản về there is / there are viết bằng tiếng Việt: câu khẳng định, phủ định, câu hỏi, dùng với a/an/some/any/no, How many / How much. Có hình căn phòng minh hoạ, dấu hiệu nhận biết, lỗi người Việt hay gặp khi dịch “có” thành have, bảng tóm tắt và sáu phần bài tập tương tác có chấm điểm. Giống một trang sổ tay ngữ pháp kèm phiếu bài tập.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, friendly and clear for a beginner
+   IDEA a picture-description card: "look at the room and say what there is"
+   PICTURE a drawn room on the blue band; single things tagged yellow (there is), groups tagged coral (there are)
+   COLOUR white ground, ink, series planner blue band, highlighter yellow = is, coral = are, red only for mistakes
+   TYPE Be Vietnam Pro 800 for titles, Be Vietnam Pro for text (full Vietnamese support)
+   LAYOUT title over a full-width blue band holding scene + spoken captions; one reading column of sections; phone stacks scene then captions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#141a2a,#eef1f8);--mut:light-dark(#566079,#a7b0c6);--blue:light-dark(#1f56e0,#1a3a8f);--blue2:light-dark(#e8eefe,#16213d);--hl:light-dark(#ffe14a,#f5cf2a);--hlink:#141a2a;--red:light-dark(#d9432a,#ff7a62);--redbg:light-dark(#fff0ec,#331a16);--grn:light-dark(#13804a,#4fd08d);--grnbg:light-dark(#e9f8ef,#10291c);--line:light-dark(#dde2ee,#263049);--card:light-dark(#f6f8fd,#141b2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;margin:22px 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.sub{font-size:19px;color:var(--mut);margin:0}
+.lead{font-size:18px;max-width:62ch}
+mark{background:var(--hl);color:var(--hlink);padding:0 .2em;border-radius:3px;font-weight:700}
+.vi{display:block;color:var(--mut);font-size:15px}
+.ex{list-style:none;padding:0;margin:8px 0 16px}
+.ex li{padding:8px 0;border-bottom:1px solid var(--line)}
+.ex li:last-child{border:0}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.nav a:hover{border-color:var(--blue)}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:5}}
+.hero{background:var(--blue);color:#fff}
+.hero .sub{color:#d6e0ff}
+.rule{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--card)}
+.rule h3{margin-top:0}
+.form{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chip{padding:6px 12px;border-radius:8px;font-weight:700;font-size:15px;border:2px solid var(--line);background:var(--bg)}
+.chip.a{background:var(--hl);border-color:var(--hl);color:var(--hlink)}
+.chip.v{border-color:var(--blue);color:var(--ink)}
+.chip.b{border-color:var(--red)}
+.tip{background:var(--blue2);border-radius:14px;padding:16px 18px;margin:16px 0;font-size:17px}
+.tip b{color:var(--blue)}
+:root[data-theme=dark] .tip b{color:#9db6ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tip b{color:#9db6ff}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:700}
+.bad{color:var(--red);text-decoration:line-through;text-decoration-thickness:1.5px}
+.good{color:var(--grn);font-weight:700}
+@media(max-width:600px){table{font-size:14.5px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--mut);font-weight:700}}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+/* exercises */
+.lvl{border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0;background:var(--bg)}
+.lvl header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}
+.lvl h3{margin:0}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--blue2);color:var(--ink);white-space:nowrap}
+.score{font-weight:700;color:var(--blue);white-space:nowrap}
+:root[data-theme=dark] .score{color:#9db6ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .score{color:#9db6ff}}
+.how{color:var(--mut);font-size:15px;margin-bottom:8px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q .n{font-weight:800;color:var(--blue);margin-right:6px}
+:root[data-theme=dark] .q .n{color:#9db6ff}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button.o,.tile{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.o:hover,.tile:hover{border-color:var(--blue)}
+button.o:focus-visible,.tile:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.o.ok{background:var(--grnbg);border-color:var(--grn);color:var(--grn);font-weight:700}
+button.o.no{background:var(--redbg);border-color:var(--red);color:var(--red)}
+button.o:disabled{cursor:default}
+.w{font:inherit;font-size:17px;background:none;border:0;border-bottom:2px dotted var(--line);color:var(--ink);padding:6px 4px;margin:2px 1px;min-height:40px;cursor:pointer}
+.w.ok{background:var(--hl);color:var(--hlink);border-radius:6px;border-color:transparent;font-weight:700}
+.w.no{color:var(--red);text-decoration:line-through}
+input.t,textarea{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input.t.sm{width:13em;max-width:100%}
+input.t.ok{border-color:var(--grn)}input.t.no{border-color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15.5px}
+.fb.ok{background:var(--grnbg)}.fb.no{background:var(--redbg)}.fb.info{background:var(--blue2)}
+.fb b.k{display:block}
+.line{min-height:52px;border:2px dashed var(--line);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tile.used{visibility:hidden}
+.total{position:sticky;bottom:0;background:var(--blue);color:#fff;padding:10px max(5vw,16px);display:flex;justify-content:space-between;gap:10px;font-weight:700;z-index:4;flex-wrap:wrap}
+.total .bar{flex:1 1 140px;height:10px;background:rgba(255,255,255,.25);border-radius:99px;align-self:center;overflow:hidden}
+.total .bar i{display:block;height:100%;background:var(--hl);width:0;transition:width .3s}
+@media(prefers-reduced-motion:reduce){.total .bar i{transition:none}}
+footer{color:var(--mut);font-size:14px}
+:root{--are:light-dark(#ff9a7a,#ff8f6b);--arebg:light-dark(#ffe6dc,#3a2018)}
+mark.are{background:var(--are);color:#141a2a}
+.scene{margin-top:22px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:center}
+.scene svg{width:100%;height:auto;display:block;border-radius:16px}
+.caps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.caps li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.09);border-radius:12px;padding:8px 10px 8px 12px;font-size:17px}
+.caps li span.t{flex:1}
+.caps li small{display:block;color:#c9d6ff;font-size:14px}
+.pill{font-size:13px;font-weight:800;border-radius:99px;padding:2px 9px;color:#141a2a;white-space:nowrap}
+.pill.is{background:var(--hl)}.pill.are{background:var(--are)}
+.spk{background:none;border:0;color:#fff;cursor:pointer;padding:8px;border-radius:6px;min-width:40px;min-height:40px}
+.spk:focus-visible{outline:2px solid var(--hl)}
+.note{font-size:14px;color:#d6e0ff;margin-top:14px}
+@media(max-width:700px){.scene{grid-template-columns:minmax(0,1fr)}}
+.chip.ar{background:var(--are);border-color:var(--are);color:#141a2a}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.vs{border-radius:14px;padding:14px 16px;border:2px solid var(--line)}
+.vs.is{border-color:var(--hl)}.vs.are{border-color:var(--are)}
+.vs h3{margin-top:0}
+.room{margin:10px 0 4px}
+.room table{font-size:15px}
+.room td:last-child,.room th:last-child{text-align:right;white-space:nowrap}
+.prev{font-size:13px;font-weight:700;color:var(--mut);margin-left:6px}
+.prev.ok{color:var(--grn)}
+</style>
+</head>
+<body>
+
+<section class="hero band">
+  <div class="wrap">
+    <h1>There is và there are</h1>
+    <p class="sub">Cách nói “có cái gì ở đâu” · Bài 18, trình độ căn bản</p>
+    <div class="scene">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Hình căn phòng: một cửa sổ, một cái đèn và hai cái cốc trên bàn, ba quyển sách trên kệ, một con mèo dưới gầm bàn">
+        <defs>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f5ff"/><stop offset="1" stop-color="#dfe7ff"/></linearGradient>
+          <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe14a" stop-opacity=".55"/><stop offset="1" stop-color="#ffe14a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#wall)"/>
+        <rect y="212" width="400" height="88" fill="#c4d2fa"/>
+        <rect y="208" width="400" height="6" fill="#aebff3"/>
+        <rect x="38" y="38" width="94" height="84" rx="4" fill="#8fbaff" stroke="#fff" stroke-width="7"/>
+        <circle cx="108" cy="62" r="11" fill="#ffe14a"/>
+        <path d="M85 38v84M38 80h94" stroke="#fff" stroke-width="5"/>
+        <rect x="246" y="96" width="128" height="8" rx="2" fill="#7a5230"/>
+        <rect x="262" y="56" width="16" height="40" rx="2" fill="#e85d3f"/>
+        <rect x="281" y="48" width="18" height="48" rx="2" fill="#1f56e0"/>
+        <rect x="302" y="60" width="15" height="36" rx="2" fill="#f4b400" transform="rotate(8 310 96)"/>
+        <ellipse cx="210" cy="258" rx="118" ry="15" fill="#a3b6f2"/>
+        <rect x="145" y="180" width="8" height="72" fill="#6e4528"/>
+        <rect x="267" y="180" width="8" height="72" fill="#6e4528"/>
+        <rect x="128" y="168" width="164" height="12" rx="3" fill="#8a5a34"/>
+        <circle cx="160" cy="128" r="40" fill="url(#glow)"/>
+        <rect x="150" y="162" width="22" height="6" rx="2" fill="#3a3f55"/>
+        <rect x="159" y="128" width="4" height="34" fill="#3a3f55"/>
+        <path d="M146 130h30l-7-26h-16z" fill="#ffd84a" stroke="#c99a00" stroke-width="1.5"/>
+        <g fill="#fff" stroke="#3a3f55" stroke-width="2"><rect x="206" y="150" width="18" height="18" rx="3"/><path d="M224 154a5 5 0 0 1 0 10" fill="none"/><rect x="238" y="150" width="18" height="18" rx="3"/><path d="M256 154a5 5 0 0 1 0 10" fill="none"/></g>
+        <g fill="#3a3f55"><ellipse cx="208" cy="240" rx="30" ry="14"/><circle cx="238" cy="229" r="11"/><path d="M231 221l2-10 6 7zM241 218l6-7 1 10z"/><path d="M179 240c-14-2-18-14-10-20" fill="none" stroke="#3a3f55" stroke-width="5" stroke-linecap="round"/></g>
+        <circle cx="242" cy="227" r="1.8" fill="#ffe14a"/>
+        <g font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="13" text-anchor="middle">
+          <circle cx="132" cy="36" r="11" fill="#ffe14a"/><text x="132" y="41" fill="#141a2a">1</text>
+          <circle cx="140" cy="100" r="11" fill="#ffe14a"/><text x="140" y="105" fill="#141a2a">1</text>
+          <circle cx="372" cy="62" r="11" fill="#ff9a7a"/><text x="372" y="67" fill="#141a2a">3</text>
+          <circle cx="268" cy="140" r="11" fill="#ff9a7a"/><text x="268" y="145" fill="#141a2a">2</text>
+          <circle cx="182" cy="218" r="11" fill="#ffe14a"/><text x="182" y="223" fill="#141a2a">1</text>
+        </g>
+      </svg>
+      <ul class="caps" id="caps"></ul>
+    </div>
+    <p class="note">Số trên nền vàng là <b>một</b> vật → <b>there is</b>. Số trên nền cam là <b>nhiều</b> vật → <b>there are</b>. Bấm loa để nghe câu.</p>
+  </div>
+</section>
+
+<nav class="nav" aria-label="Mục lục">
+  <a href="#la-gi">Là gì?</a><a href="#cach-dung">Cách dùng</a><a href="#phu-dinh">Phủ định & câu hỏi</a><a href="#dau-hieu">Dấu hiệu nhận biết</a><a href="#loi">Lỗi hay gặp</a><a href="#tom-tat">Tóm tắt</a><a href="#ielts">Dùng trong IELTS</a><a href="#bai-tap">Bài tập</a>
+</nav>
+
+<section class="band" id="la-gi">
+  <div class="wrap">
+    <h2>There is / there are nghĩa là “có” cái gì đó ở một nơi nào đó</h2>
+    <p class="lead">Tiếng Việt nói “Trên bàn <b>có</b> một quyển sách”. Tiếng Anh không dùng <b>have</b> ở đây, mà dùng <b>there is</b> (một vật) hoặc <b>there are</b> (nhiều vật). Chữ <b>there</b> ở đây <b>không</b> có nghĩa là “ở đó”, nó chỉ là chủ ngữ giả để mở đầu câu.</p>
+    <ul class="ex">
+      <li><mark>There is</mark> a book on the table.<span class="vi">Có một quyển sách trên bàn.</span></li>
+      <li><mark class="are">There are</mark> two cats in the garden.<span class="vi">Có hai con mèo trong vườn.</span></li>
+      <li><mark>There is</mark> a hospital near my house.<span class="vi">Gần nhà tôi có một bệnh viện.</span></li>
+    </ul>
+    <div class="tip"><b>“Có” của người Việt có hai nghĩa:</b> <b>sở hữu</b> (Tôi có một chiếc xe → I <u>have</u> a car) và <b>tồn tại, hiện diện</b> (Trong phòng có một chiếc xe → <u>There is</u> a car in the room). Hỏi mình: “có” ở đây là <i>ai đó sở hữu</i>, hay <i>có mặt ở một nơi</i>? Nếu là có mặt ở một nơi → dùng there is / there are.</div>
+  </div>
+</section>
+
+<section class="band alt" id="cach-dung">
+  <div class="wrap">
+    <h2>Is hay are? Nhìn danh từ đứng ngay phía sau</h2>
+    <div class="duo">
+      <div class="vs is">
+        <h3>There is (= There’s)</h3>
+        <p>Dùng với <b>một</b> vật đếm được, hoặc danh từ <b>không đếm được</b> (water, milk, rice, traffic, money…).</p>
+        <div class="form"><span class="chip a">There is</span><span class="chip">a / an / one</span><span class="chip v">N số ít</span></div>
+        <div class="form"><span class="chip a">There is</span><span class="chip">some / a lot of / much</span><span class="chip v">N không đếm được</span></div>
+        <ul class="ex">
+          <li><mark>There is</mark> an apple in my bag.<span class="vi">Trong cặp tôi có một quả táo. (apple bắt đầu bằng nguyên âm → an)</span></li>
+          <li><mark>There is</mark> some milk in the fridge.<span class="vi">Có một ít sữa trong tủ lạnh. (milk không đếm được → is)</span></li>
+          <li><mark>There’s</mark> a lot of traffic today.<span class="vi">Hôm nay đường đông xe quá.</span></li>
+        </ul>
+      </div>
+      <div class="vs are">
+        <h3>There are</h3>
+        <p>Dùng với danh từ đếm được <b>số nhiều</b> (thêm -s/-es, hoặc dạng đặc biệt như people, children).</p>
+        <div class="form"><span class="chip ar">There are</span><span class="chip">two / some / many / a lot of</span><span class="chip v">N số nhiều</span></div>
+        <ul class="ex">
+          <li><mark class="are">There are</mark> three bedrooms in my house.<span class="vi">Nhà tôi có ba phòng ngủ.</span></li>
+          <li><mark class="are">There are</mark> some eggs in the box.<span class="vi">Có vài quả trứng trong hộp.</span></li>
+          <li><mark class="are">There are</mark> many people at the market.<span class="vi">Ở chợ có rất đông người. (people đã là số nhiều)</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rule">
+      <h3>Nhiều thứ khác nhau trong cùng một câu</h3>
+      <p>Chia <b>is/are theo danh từ đứng gần nhất</b> phía sau.</p>
+      <ul class="ex">
+        <li><mark>There is</mark> a pen and two books on the desk.<span class="vi">Trên bàn có một cây bút và hai quyển sách. (gần nhất là “a pen” → is)</span></li>
+        <li><mark class="are">There are</mark> two books and a pen on the desk.<span class="vi">Cùng nghĩa, nhưng “two books” đứng gần nhất → are.</span></li>
+      </ul>
+    </div>
+
+    <div class="tip"><b>Câu thần chú:</b> “<b>Một</b> hoặc <b>không đếm được</b> → <b>is</b>. <b>Từ hai trở lên</b> → <b>are</b>.” Vị trí (on the table, in my room, near here…) thường đứng ở <b>cuối</b> câu.</div>
+
+    <h3>There is … và It is … khác nhau thế nào?</h3>
+    <ul class="ex">
+      <li><mark>There is</mark> a cat under the table. <b>It is</b> black.<span class="vi">Dưới gầm bàn có một con mèo. Nó màu đen. (There is giới thiệu vật mới, It is nói thêm về vật đó.)</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="phu-dinh">
+  <div class="wrap">
+    <h2>Phủ định và câu hỏi: thêm not, hoặc đảo is/are lên đầu</h2>
+    <div class="rule">
+      <h3>Phủ định: không có</h3>
+      <div class="form"><span class="chip a">There isn’t</span><span class="chip">a / an / any</span><span class="chip v">N</span></div>
+      <div class="form"><span class="chip ar">There aren’t</span><span class="chip">any</span><span class="chip v">N số nhiều</span></div>
+      <ul class="ex">
+        <li><mark>There isn’t</mark> a TV in my room.<span class="vi">Phòng tôi không có TV.</span></li>
+        <li><mark>There isn’t</mark> any milk.<span class="vi">Không có chút sữa nào. (câu khẳng định dùng some, phủ định đổi thành any)</span></li>
+        <li><mark class="are">There aren’t</mark> any shops near here.<span class="vi">Gần đây không có cửa hàng nào.</span></li>
+      </ul>
+      <p>Cách khác, nghĩa giống nhau: <b>There is no</b> milk. / <b>There are no</b> shops near here. Đã có <b>no</b> thì <b>không</b> thêm not nữa.</p>
+    </div>
+    <div class="rule">
+      <h3>Câu hỏi Yes/No: có … không?</h3>
+      <div class="form"><span class="chip a">Is there</span><span class="chip">a / an / any</span><span class="chip v">N</span><span class="chip">…?</span></div>
+      <div class="form"><span class="chip ar">Are there</span><span class="chip">any</span><span class="chip v">N số nhiều</span><span class="chip">…?</span></div>
+      <ul class="ex">
+        <li><mark>Is there</mark> a bank near here? – Yes, <b>there is</b>. / No, <b>there isn’t</b>.<span class="vi">Gần đây có ngân hàng không? – Có. / Không.</span></li>
+        <li><mark class="are">Are there</mark> any students in the classroom? – Yes, <b>there are</b>. / No, <b>there aren’t</b>.<span class="vi">Trong lớp có học sinh nào không? – Có. / Không.</span></li>
+      </ul>
+      <p>Câu trả lời ngắn “Yes” <b>không viết tắt</b>: nói <b>Yes, there is.</b> chứ không nói <span class="bad">Yes, there’s.</span></p>
+    </div>
+    <div class="rule">
+      <h3>Hỏi số lượng: có bao nhiêu?</h3>
+      <div class="form"><span class="chip">How many</span><span class="chip v">N số nhiều</span><span class="chip ar">are there</span><span class="chip">…?</span></div>
+      <div class="form"><span class="chip">How much</span><span class="chip v">N không đếm được</span><span class="chip a">is there</span><span class="chip">…?</span></div>
+      <ul class="ex">
+        <li><b>How many</b> people <mark class="are">are there</mark> in your family? – <b>There are</b> four.<span class="vi">Gia đình bạn có mấy người? – Có bốn người.</span></li>
+        <li><b>How much</b> water <mark>is there</mark> in the bottle?<span class="vi">Trong chai có bao nhiêu nước?</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="dau-hieu">
+  <div class="wrap">
+    <h2>Dấu hiệu nhận biết</h2>
+    <p>Khi câu tiếng Việt có dạng “<b>[ở nơi nào đó] có [cái gì]</b>”, gần như chắc chắn bạn cần there is / there are.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Dấu hiệu</th><th>Ví dụ</th><th>Gợi ý</th></tr></thead>
+      <tbody>
+        <tr><td>Cụm chỉ nơi chốn: <b>in, on, under, near, next to, in front of…</b></td><td>There is a park <b>near my house</b>.</td><td>Cụm nơi chốn đặt cuối câu</td></tr>
+        <tr><td><b>a / an / one</b> hoặc danh từ không đếm được</td><td>There is <b>an</b> egg. / There is <b>some</b> rice.</td><td>→ is</td></tr>
+        <tr><td>Số đếm từ 2, <b>many, a lot of, some</b> + N số nhiều</td><td>There are <b>a lot of</b> trees.</td><td>→ are</td></tr>
+        <tr><td><b>any</b> trong câu phủ định / câu hỏi</td><td>Are there <b>any</b> questions?</td><td>any + N số nhiều hoặc không đếm được</td></tr>
+        <tr><td><b>How many … ? / How much … ?</b></td><td><b>How many</b> rooms are there?</td><td>many → are, much → is</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" id="loi">
+  <div class="wrap">
+    <h2>Lỗi người Việt hay gặp</h2>
+    <p>Lỗi số một là dịch từng chữ “có” thành <b>have</b>. Câu tiếng Anh luôn cần chủ ngữ, nên “Trong phòng có…” không thể bắt đầu bằng “In the room have…”.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead>
+      <tbody id="errs"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band alt" id="tom-tat">
+  <div class="wrap">
+    <h2>Bảng tóm tắt</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Loại câu</th><th>Một vật / không đếm được</th><th>Nhiều vật</th></tr></thead>
+      <tbody>
+        <tr><td>Khẳng định</td><td><mark>There is</mark> a / an / some + N<br>There is a cat.</td><td><mark class="are">There are</mark> two / some / many + N(s)<br>There are two cats.</td></tr>
+        <tr><td>Phủ định</td><td><mark>There isn’t</mark> a / any + N<br>= There is no + N</td><td><mark class="are">There aren’t</mark> any + N(s)<br>= There are no + N(s)</td></tr>
+        <tr><td>Câu hỏi</td><td><mark>Is there</mark> a / any + N?</td><td><mark class="are">Are there</mark> any + N(s)?</td></tr>
+        <tr><td>Trả lời ngắn</td><td>Yes, there is. / No, there isn’t.</td><td>Yes, there are. / No, there aren’t.</td></tr>
+        <tr><td>Hỏi số lượng</td><td>How much + N <mark>is there</mark>?</td><td>How many + N(s) <mark class="are">are there</mark>?</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" id="ielts">
+  <div class="wrap">
+    <h2>Dùng trong IELTS</h2>
+    <h3>Speaking Part 1 – nói về quê hương, nhà ở</h3>
+    <ul class="ex">
+      <li><i>Do you live in a house or an apartment?</i> – I live in a small house. <mark class="are">There are</mark> three bedrooms and <mark>there is</mark> a tiny garden at the back.<span class="vi">Tôi sống trong một ngôi nhà nhỏ. Có ba phòng ngủ và một khu vườn nhỏ phía sau.</span></li>
+      <li><i>What is your hometown like?</i> – It’s quite busy. <mark class="are">There are</mark> lots of cafés, but <mark class="are">there aren’t</mark> many parks.<span class="vi">Quê tôi khá nhộn nhịp. Có rất nhiều quán cà phê nhưng không có nhiều công viên.</span></li>
+    </ul>
+    <h3>Writing Task 1 – mô tả bản đồ</h3>
+    <ul class="ex">
+      <li><mark>There is</mark> a hospital in the north of the town.<span class="vi">Có một bệnh viện ở phía bắc thị trấn.</span></li>
+      <li>Nâng cao: nói về quá khứ thì đổi is → <b>was</b>, are → <b>were</b>: In 1990, <b>there were</b> only two schools.<span class="vi">Vào năm 1990 chỉ có hai trường học.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt" id="bai-tap">
+  <div class="wrap">
+    <h2>Bài tập: từ dễ đến khó</h2>
+    <p>Làm lần lượt từ Phần 1 đến Phần 6. Bấm vào đáp án để biết đúng hay sai ngay, kèm giải thích. Kết quả được lưu trên máy này, lần sau mở lại vẫn còn. Có nút “Làm lại” ở mỗi phần.</p>
+    <div id="ex"></div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Bài 18 · There is và there are. Kết quả bài tập chỉ lưu trong trình duyệt của bạn.</div></footer>
+
+<div class="total" aria-live="polite"><span id="tt">Đã đúng 0 câu</span><span class="bar"><i id="tb"></i></span></div>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[–—]/g,' ').replace(/\b(there|it|that)'s\b/g,'$1 is').replace(/\bisn't\b/g,'is not').replace(/\baren't\b/g,'are not').replace(/\bcenter\b/g,'centre').replace(/[.,!?;:]/g,' ').replace(/\s+/g,' ').trim();
+const canSpeak='speechSynthesis' in window;
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const spk='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+const caps=[
+ ['is','There is a window.','Có một cái cửa sổ.'],
+ ['is','There is a lamp on the table.','Trên bàn có một cái đèn.'],
+ ['are','There are two cups on the table.','Trên bàn có hai cái cốc.'],
+ ['are','There are three books on the shelf.','Trên kệ có ba quyển sách.'],
+ ['is','There is a cat under the table.','Dưới gầm bàn có một con mèo.'],
+ ['is','There isn’t a TV.','Không có TV.']];
+document.getElementById('caps').innerHTML=caps.map(([k,e,v])=>`<li><span class="pill ${k}">${k==='is'?'1 → is':'2+ → are'}</span><span class="t">${esc(e)}<small>${esc(v)}</small></span>${canSpeak?`<button class="spk" data-say="${esc(e.replace('’',"'"))}" aria-label="Nghe: ${esc(e)}">${spk}</button>`:''}</li>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+
+const errs=[
+ ['In my room have a bed.','There is a bed in my room.','“Có” ở đây là có mặt ở một nơi, không phải sở hữu. Câu tiếng Anh cần chủ ngữ: There.'],
+ ['There have many trees in my village.','There are many trees in my village.','Không bao giờ ghép there với have/has.'],
+ ['There is two books on the desk.','There are two books on the desk.','Two books là số nhiều → are.'],
+ ['There are a lot of traffic.','There is a lot of traffic.','Traffic không đếm được → is, dù có a lot of.'],
+ ['There are some milk in the fridge.','There is some milk in the fridge.','Milk không đếm được → is.'],
+ ['Is there any books?','Are there any books?','Books số nhiều → Are there.'],
+ ['There aren’t some eggs.','There aren’t any eggs.','Câu phủ định dùng any, không dùng some.'],
+ ['There isn’t no water.','There is no water. / There isn’t any water.','Đã có not thì không thêm no (phủ định hai lần).'],
+ ['Is there a lift? – Yes, there’s.','Yes, there is.','Câu trả lời ngắn khẳng định không viết tắt.'],
+ ['My family has four people. (nghe không tự nhiên)','There are four people in my family.','Câu giới thiệu gia đình quen thuộc trong IELTS Speaking.']];
+document.getElementById('errs').innerHTML=errs.map(([a,b,c])=>`<tr><td data-l="Sai"><span class="bad">${esc(a)}</span></td><td data-l="Đúng"><span class="good">${esc(b)}</span></td><td data-l="Vì sao">${esc(c)}</td></tr>`).join('');
+
+/* ---------- exercise data ---------- */
+const L=[
+{id:'p1',t:'Phần 1: Is hay are?',lv:'Rất dễ',how:'Chọn is hoặc are. Nhìn danh từ đứng ngay sau chỗ trống.',type:'mcq',items:[
+ ['There ___ a cat on the sofa.',['is','are'],0,'A cat là một con → is.'],
+ ['There ___ two cups on the table.',['is','are'],1,'Two cups là số nhiều → are.'],
+ ['There ___ some milk in the fridge.',['is','are'],0,'Milk không đếm được → is.'],
+ ['There ___ many students in my class.',['is','are'],1,'Many students là số nhiều → are.'],
+ ['There ___ an apple in my bag.',['is','are'],0,'An apple là một quả → is.'],
+ ['There ___ a lot of people at the market.',['is','are'],1,'People đã là số nhiều (nhiều người) → are.'],
+ ['There ___ some rice in the bowl.',['is','are'],0,'Rice (gạo, cơm) không đếm được → is.'],
+ ['There ___ a pen and two books on the desk.',['is','are'],0,'Danh từ đứng gần nhất là a pen → is.']]},
+{id:'p2',t:'Phần 2: Chọn đáp án đúng',lv:'Dễ',how:'Chọn một đáp án. Đọc giải thích sau mỗi câu.',type:'mcq',items:[
+ ['There is ___ egg in the box.',['a','an','some'],1,'Egg bắt đầu bằng nguyên âm e → an.'],
+ ['There are ___ chairs in the room.',['a','any','some'],2,'Câu khẳng định, danh từ số nhiều → some.'],
+ ['There aren’t ___ bananas.',['some','any','a'],1,'Câu phủ định → any.'],
+ ['___ there a bank near here?',['Is','Are','Have'],0,'A bank số ít → Is there…?'],
+ ['Are there any shops near your house? – Yes, ___.',['they are','there are','there is'],1,'Hỏi Are there → trả lời Yes, there are.'],
+ ['Is there a lift in this building? – No, ___.',['there isn’t','there aren’t','it isn’t'],0,'Hỏi Is there → trả lời No, there isn’t.'],
+ ['How many rooms ___ in your house?',['is there','are there','there are'],1,'How many + N số nhiều + are there?'],
+ ['How much water ___ in the bottle?',['is there','are there','there is'],0,'How much + N không đếm được + is there?'],
+ ['Ở Hà Nội có rất nhiều quán cà phê.',['In Hanoi have many cafés.','There are many cafés in Hanoi.','There have many cafés in Hanoi.'],1,'“Có” chỉ sự có mặt → There are. (Hanoi has many cafés cũng đúng, nhưng “In Hanoi have…” thiếu chủ ngữ.)'],
+ ['I can’t drink this coffee. There is ___ sugar in it.',['no','any','a'],0,'There is no sugar = There isn’t any sugar. Không nói “There is any”.']]},
+{id:'p3',t:'Phần 3: Điền từ theo phòng của Minh',lv:'Trung bình',how:'Nhìn bảng đồ đạc trong phòng Minh. Điền is / are / isn’t / aren’t / Is / Are vào chỗ trống.',type:'fill',room:[['a bed','1'],['a desk','1'],['chairs','2'],['books','6'],['a lamp','0'],['plants','0'],['water (trong chai)','một ít']],items:[
+ ['There ___ a bed in Minh’s room.',['is'],'Một cái giường → is.'],
+ ['There ___ two chairs.',['are'],'Hai cái ghế → are.'],
+ ['There ___ six books on the shelf.',['are'],'Sáu quyển sách → are.'],
+ ['There ___ a lamp. (không có)',["isn't"],'Không có đèn, số ít → isn’t (is not).'],
+ ['There ___ any plants. (không có)',["aren't"],'Không có cây, số nhiều + any → aren’t.'],
+ ['___ there a desk? – Yes, there is.',['is'],'A desk số ít → Is there…?'],
+ ['Are there any plants? – No, there ___.',["aren't"],'Hỏi Are there → No, there aren’t.'],
+ ['How many books ___ there? – Six.',['are'],'How many books are there?'],
+ ['There ___ some water in the bottle.',['is'],'Water không đếm được → is.']]},
+{id:'p4',t:'Phần 4: Sắp xếp thành câu đúng',lv:'Trung bình',how:'Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.',type:'order',items:[
+ [['there','is','a cat','under','the table'],'There is a cat under the table.','There is + vật + nơi chốn ở cuối.'],
+ [['there','are','three','bedrooms','in my house'],'There are three bedrooms in my house.','Three bedrooms số nhiều → are.'],
+ [['is','there','a park','near','your house','?'],'Is there a park near your house?','Câu hỏi: đảo is lên trước there.'],
+ [['there','aren\'t','any','eggs','in the fridge'],'There aren\'t any eggs in the fridge.','Phủ định số nhiều: aren’t any.'],
+ [['how many','students','are','there','in your class','?'],'How many students are there in your class?','How many + N + are there + nơi chốn?'],
+ [['there','is','some','milk','in the glass'],'There is some milk in the glass.','Milk không đếm được → is some.']]},
+{id:'p5',t:'Phần 5: Tìm và sửa lỗi sai',lv:'Khó',how:'Mỗi câu có MỘT lỗi. Sửa trực tiếp trong ô rồi bấm Kiểm tra.',type:'fix',items:[
+ ['In my room have a big window.',['There is a big window in my room.','In my room there is a big window.','My room has a big window.'],'“Có” chỉ sự có mặt → There is…, hoặc nói My room has…'],
+ ['There have two parks near my house.',['There are two parks near my house.'],'Không dùng there have → There are.'],
+ ['There is three people in my family.',['There are three people in my family.'],'Three people số nhiều → are.'],
+ ['There are a lot of traffic in the city.',['There is a lot of traffic in the city.'],'Traffic không đếm được → is.'],
+ ['Is there any books on the shelf?',['Are there any books on the shelf?'],'Books số nhiều → Are there.'],
+ ['There aren’t some shops here.',['There aren\'t any shops here.','There are no shops here.'],'Phủ định dùng any.'],
+ ['Are there a bank near here?',['Is there a bank near here?'],'A bank số ít → Is there.'],
+ ['There isn’t no milk.',['There isn\'t any milk.','There is no milk.'],'Chỉ phủ định một lần: isn’t any hoặc is no.'],
+ ['How many chairs is there in the room?',['How many chairs are there in the room?'],'Chairs số nhiều → are there.']]},
+{id:'p6',t:'Phần 6: Dịch và viết câu kiểu IELTS',lv:'Khó nhất',how:'Dịch sang tiếng Anh rồi bấm Kiểm tra. Nếu khác câu mẫu, hãy tự so sánh: is hay are, có dùng have sai không, a/some/any đúng chưa?',type:'write',items:[
+ ['Nhà tôi có ba phòng ngủ.',['There are three bedrooms in my house.','My house has three bedrooms.','There are three bedrooms in my home.'],'Có mặt trong nhà → There are three bedrooms… (My house has… cũng đúng).'],
+ ['Trong tủ lạnh không có sữa.',['There isn\'t any milk in the fridge.','There is no milk in the fridge.','There isn\'t milk in the fridge.'],'Milk không đếm được → isn’t any / is no.'],
+ ['Gần nhà bạn có siêu thị không?',['Is there a supermarket near your house?','Is there a supermarket near your home?'],'A supermarket số ít → Is there…?'],
+ ['Lớp bạn có bao nhiêu học sinh?',['How many students are there in your class?'],'How many + students + are there + in your class?'],
+ ['Gia đình tôi có bốn người.',['There are four people in my family.','There are four members in my family.'],'Câu giới thiệu gia đình rất hay gặp trong IELTS Speaking Part 1.'],
+ ['(Bản đồ) Có một bệnh viện ở phía bắc thị trấn.',['There is a hospital in the north of the town.','There is a hospital to the north of the town.','In the north of the town there is a hospital.'],'Mô tả bản đồ Writing Task 1: There is + vật + vị trí.'],
+ ['Viết về bạn: Quê bạn có gì? (2 câu)',null,'Câu mẫu: There are many small cafés in my hometown. There is also a beautiful river, but there aren’t many parks.'],
+ ['Viết về bạn: Phòng của bạn có gì?',null,'Câu mẫu: There is a bed and a desk in my room. There are some books on the shelf, but there isn’t a TV.']]}
+];
+
+let seed=18;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const shuffle=a=>{let b=a.map((x,i)=>[x,i]);do{b=b.map(x=>[x,rnd()]).sort((p,q)=>p[1]-q[1]).map(x=>x[0])}while(b.length>2&&b.every((x,i)=>x[1]===i));return b};
+
+const KEY='ielts-bai18-there-is-v1';
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){state={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const total=L.reduce((s,l)=>s+l.items.filter(i=>i[1]!==null).length,0);
+const upd=()=>{let ok=0;for(const l of L){const st=state[l.id]||{};const c=Object.values(st).filter(v=>v===true).length;ok+=c;const n=l.items.filter(i=>i[1]!==null).length;document.getElementById('s-'+l.id).textContent=`Đúng ${c}/${n}`}
+ document.getElementById('tt').textContent=`Đã đúng ${ok}/${total} câu`;document.getElementById('tb').style.width=(ok/total*100)+'%'};
+const mark=(l,i,v)=>{state[l]=state[l]||{};if(state[l][i]===undefined||v===true&&state[l][i]!==false)state[l][i]=v;save();upd()};
+
+const fb=(ok,msg,ans)=>`<div class="fb ${ok===null?'info':ok?'ok':'no'}"><b class="k">${ok===null?'So sánh với câu mẫu':ok?'Đúng rồi!':'Chưa đúng.'}</b>${ans?`Đáp án: <b>${esc(ans)}</b><br>`:''}${esc(msg)}</div>`;
+const prev=(l,i)=>{const v=(state[l.id]||{})[i];return v===undefined?'':`<span class="prev ${v?'ok':''}">${v?'✓ Lần trước: đúng':'Lần trước: chưa đúng'}</span>`};
+
+const renderQ=(l,it,i)=>{
+ const n=`<span class="n">${i+1}.</span>`,p=prev(l,i),h=`class="q" data-l="${l.id}" data-i="${i}"`;
+ if(l.type==='mcq')return `<div ${h}>${n}${esc(it[0])}${p}<div class="opts">${it[1].map((o,j)=>`<button class="o" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="f"></div></div>`;
+ if(l.type==='fill'){const [a,b]=it[0].split('___');return `<div ${h}>${n}${esc(a)}<input class="t sm" id="in-${l.id}-${i}" autocomplete="off" autocapitalize="off" aria-label="Điền vào chỗ trống câu ${i+1}">${esc(b)}${p}<div class="row"><button class="btn" data-act="check">Kiểm tra</button><button class="btn ghost" data-act="show">Xem đáp án</button></div><div class="f"></div></div>`}
+ if(l.type==='order'){const tiles=shuffle(it[0]);return `<div ${h}>${n}<span class="how">Ghép ${it[0].length} ô thành câu:</span>${p}<div class="line" aria-label="Câu của bạn"></div><div class="bank">${tiles.map(([w,k])=>`<button class="tile" data-k="${k}">${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn" data-act="check">Kiểm tra</button><button class="btn ghost" data-act="clear">Xoá</button></div><div class="f"></div></div>`}
+ if(l.type==='fix')return `<div ${h}>${n}<span class="bad">${esc(it[0])}</span>${p}<input class="t" id="in-${l.id}-${i}" value="${esc(it[0])}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu đã sửa ${i+1}" style="margin-top:8px"><div class="row"><button class="btn" data-act="check">Kiểm tra</button><button class="btn ghost" data-act="show">Xem đáp án</button></div><div class="f"></div></div>`;
+ if(l.type==='write')return `<div ${h}>${n}<b>${esc(it[0])}</b>${p}<textarea id="in-${l.id}-${i}" rows="2" autocapitalize="sentences" spellcheck="false" aria-label="Câu trả lời ${i+1}" style="margin-top:8px"></textarea><div class="row"><button class="btn" data-act="check">${it[1]?'Kiểm tra':'Xem câu mẫu'}</button>${it[1]?'<button class="btn ghost" data-act="show">Xem đáp án</button>':''}</div><div class="f"></div></div>`;
+};
+const roomTable=r=>`<div class="room scroll"><table><thead><tr><th>Phòng của Minh có…</th><th>Số lượng</th></tr></thead><tbody>${r.map(([a,c])=>`<tr><td>${esc(a)}</td><td><b>${esc(c)}</b></td></tr>`).join('')}</tbody></table></div>`;
+const renderL=l=>`<header><h3>${l.t}</h3><span class="tag">${l.lv}</span><span class="score" id="s-${l.id}"></span></header><p class="how">${l.how}</p>${l.room?roomTable(l.room):''}${l.items.map((it,i)=>renderQ(l,it,i)).join('')}<div class="row"><button class="btn ghost" data-act="reset">Làm lại phần này</button></div>`;
+const ex=document.getElementById('ex');
+ex.innerHTML=L.map(l=>`<div class="lvl" id="${l.id}">${renderL(l)}</div>`).join('');
+const byId=id=>L.find(l=>l.id===id);
+
+ex.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.act==='reset'){const box=b.closest('.lvl');const l=byId(box.id);delete state[l.id];save();seed=18+l.id.length+Date.now()%97;box.innerHTML=renderL(l);upd();return}
+ const q=b.closest('.q');if(!q)return;const l=byId(q.dataset.l),i=+q.dataset.i,it=l.items[i],f=q.querySelector('.f');
+ if(l.type==='mcq'&&b.classList.contains('o')){const j=+b.dataset.j,ok=j===it[2];q.querySelectorAll('.o').forEach((x,k)=>{x.disabled=true;if(k===it[2])x.classList.add('ok')});if(!ok)b.classList.add('no');f.innerHTML=fb(ok,it[3],ok?'':it[1][it[2]]);mark(l.id,i,ok);return}
+ if(l.type==='order'){
+  const line=q.querySelector('.line');
+  if(b.classList.contains('tile')&&b.parentElement.classList.contains('bank')){const c=document.createElement('button');c.className='tile';c.dataset.k=b.dataset.k;c.dataset.from='1';c.textContent=b.textContent;line.appendChild(c);b.classList.add('used');f.innerHTML='';return}
+  if(b.classList.contains('tile')&&b.dataset.from){q.querySelector(`.bank .tile[data-k="${b.dataset.k}"]`).classList.remove('used');b.remove();f.innerHTML='';return}
+  if(b.dataset.act==='clear'){line.innerHTML='';q.querySelectorAll('.bank .tile').forEach(x=>x.classList.remove('used'));f.innerHTML='';return}
+  if(b.dataset.act==='check'){if(line.children.length<it[0].length){f.innerHTML='<div class="fb info">Bạn chưa dùng hết các ô từ.</div>';return}const got=[...line.children].map(x=>x.textContent).join(' ');const ok=norm(got)===norm(it[1]);f.innerHTML=fb(ok,it[2],ok?'':it[1]);mark(l.id,i,ok);return}
+ }
+ if(['fill','fix','write'].includes(l.type)){
+  const inp=q.querySelector('input,textarea'),acc=it[1];
+  if(b.dataset.act==='show'){f.innerHTML=fb(false,it[2],acc[0]).replace('Chưa đúng.','Đáp án');mark(l.id,i,false);return}
+  if(b.dataset.act==='check'){
+   if(!acc){f.innerHTML=fb(null,it[2]+' Kiểm tra: is hay are đã hợp với danh từ chưa? Có lỡ dùng have thay cho there is không?');return}
+   const v=norm(inp.value);if(!v){f.innerHTML='<div class="fb info">Hãy viết câu trả lời trước nhé.</div>';return}
+   if(l.type==='fix'&&v===norm(it[0])){f.innerHTML='<div class="fb info">Bạn chưa sửa gì cả. Hãy tìm một lỗi trong câu.</div>';return}
+   const ok=acc.some(a=>norm(a)===v);inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok&&l.type!=='write');
+   if(l.type==='write'&&!ok){f.innerHTML=fb(null,it[2]+' Nếu câu của bạn đúng ngữ pháp và đúng nghĩa thì vẫn được tính là đúng.',acc[0]);return}
+   f.innerHTML=fb(ok,it[2],ok?'':acc[0]);mark(l.id,i,ok);return}
+ }
+});
+ex.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.t')){e.preventDefault();e.target.closest('.q').querySelector('[data-act=check]').click()}});
+upd();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trật tự từ trong câu</title>
+<meta name="claude:search" content="Bài học tiếng Anh căn bản về trật tự từ trong câu (word order: S-V-O, tính từ đứng trước danh từ, vị trí trạng từ, nơi chốn trước thời gian, câu hỏi Wh-) viết bằng tiếng Việt. Hình đoàn tàu với mỗi toa là một thành phần câu, lỗi người Việt hay gặp, bảng tóm tắt và sáu phần bài tập tương tác có chạm để sắp xếp từ, chấm điểm tự động và lưu tiến độ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, friendly and clear for a beginner
+   IDEA a toy train: every part of an English sentence is a carriage that must be coupled in a fixed order
+   PICTURE a five-carriage train (Chủ ngữ · Động từ · Tân ngữ · Nơi chốn · Thời gian) with the Vietnamese under each car
+   COLOUR sunflower-yellow band, ink, one colour per carriage (blue S, coral V, ink O, green place, violet time), coral for mistakes
+   TYPE Be Vietnam Pro 800 for titles, Be Vietnam Pro for text (full Vietnamese support)
+   LAYOUT title over a full-width yellow band holding the train; one reading column of sections; on phones the train wraps into two rows */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131c);--ink:light-dark(#171b26,#eef0f6);--mut:light-dark(#596075,#a9b0c3);--band:light-dark(#ffd23f,#2c2410);--bandink:light-dark(#171b26,#fbe9a8);--s:light-dark(#1f56e0,#5b86ff);--v:light-dark(#d9432a,#ff7a62);--o:light-dark(#2f3547,#c9cede);--p:light-dark(#13804a,#4fd08d);--t:light-dark(#6a3fd1,#a98cff);--soft:light-dark(#fff6d6,#1d1a10);--red:light-dark(#d9432a,#ff7a62);--redbg:light-dark(#fff0ec,#331a16);--grn:light-dark(#13804a,#4fd08d);--grnbg:light-dark(#e9f8ef,#10291c);--line:light-dark(#e0e3ec,#282f42);--card:light-dark(#f7f8fb,#161b28);--hl:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;margin:22px 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.lead{font-size:18px;max-width:64ch}
+.vi{display:block;color:var(--mut);font-size:15px}
+.ex{list-style:none;padding:0;margin:8px 0 16px}
+.ex li{padding:8px 0;border-bottom:1px solid var(--line)}
+.ex li:last-child{border:0}
+/* coloured sentence parts */
+.S,.V,.O,.P,.T,.A,.M{font-weight:700;border-bottom:3px solid;padding-bottom:1px}
+.S{border-color:var(--s)}.V{border-color:var(--v)}.O{border-color:var(--o)}.P{border-color:var(--p)}.T{border-color:var(--t)}
+.A{background:var(--hl);color:#171b26;border:0;border-radius:4px;padding:0 .2em}
+.M{border-color:var(--v);border-bottom-style:dotted}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.nav a:hover{border-color:var(--s)}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:5}}
+/* hero train */
+.hero{background:var(--band);color:var(--bandink)}
+.hero .sub{font-size:19px;margin:0;opacity:.85}
+.train{display:flex;flex-wrap:wrap;align-items:flex-end;row-gap:26px;margin:30px 0 8px}
+.car{position:relative;flex:1 1 140px;display:flex;flex-direction:column;align-items:stretch;padding-bottom:18px}
+.car .box{border-radius:14px 14px 8px 8px;color:#fff;padding:12px 12px 10px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 -10px 0 rgba(0,0,0,.16),inset 0 4px 0 rgba(255,255,255,.22)}
+.car .lab{font-size:13px;font-weight:700;opacity:.92}
+.car .en{font-size:clamp(19px,2.4vw,23px);font-weight:800;line-height:1.15}
+.car .viw{font-size:14.5px;opacity:.92}
+.car::before,.car::after{content:"";position:absolute;bottom:0;width:22px;height:22px;border-radius:50%;background:var(--bandink);box-shadow:inset 0 0 0 6px var(--band)}
+.car::before{left:18%}.car::after{right:18%}
+.cpl{flex:0 0 12px;height:6px;background:var(--bandink);margin-bottom:46px;border-radius:3px}
+.loco{flex:0 0 64px;align-self:flex-end;position:relative;padding-bottom:18px}
+.loco i{display:block;height:84px;background:var(--bandink);border-radius:30px 10px 8px 8px}
+.loco i::before{content:"";position:absolute;left:10px;top:-20px;width:16px;height:24px;background:var(--bandink);border-radius:4px 4px 0 0}
+.loco::after{content:"";position:absolute;bottom:0;left:20px;width:22px;height:22px;border-radius:50%;background:var(--bandink);box-shadow:inset 0 0 0 6px var(--band)}
+.rail{height:4px;background:var(--bandink);opacity:.35;border-radius:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.pill{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid var(--bandink);background:transparent;color:var(--bandink);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.pill[aria-pressed=true]{background:var(--bandink);color:var(--band)}
+.pill:focus-visible{outline:3px solid var(--bandink);outline-offset:2px}
+.note{font-size:14.5px;margin:12px 0 0;max-width:70ch}
+@media(max-width:600px){.train{column-gap:10px}.car{flex:1 1 40%}.cpl,.loco{display:none}}
+/* blocks */
+.rule{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--card)}
+.rule h3{margin-top:0}
+.form{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chip{padding:6px 12px;border-radius:8px;font-weight:700;font-size:15px;color:#fff}
+.chip.s{background:var(--s)}.chip.v{background:var(--v)}.chip.o{background:var(--o)}.chip.p{background:var(--p)}.chip.t{background:var(--t)}
+.chip.a{background:var(--hl);color:#171b26}.chip.n{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+:root[data-theme=dark] .chip.o{color:#171b26}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip.o{color:#171b26}}
+.flip{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;margin:14px 0;background:var(--soft);border-radius:14px;padding:16px}
+.flip .side{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.flip .cap{display:block;width:100%;text-align:center;font-size:13.5px;color:var(--mut);margin-bottom:4px}
+.flip .arr{font-size:26px;font-weight:800;color:var(--v)}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:6px;margin:10px 0}
+.order div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:14.5px}
+.order b{display:block;font-size:15.5px}
+.tip{background:var(--soft);border-left:0;border-radius:14px;padding:16px 18px;margin:16px 0;font-size:17px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:700}
+.bad{color:var(--red);text-decoration:line-through;text-decoration-thickness:1.5px}
+.good{color:var(--grn);font-weight:700}
+@media(max-width:600px){table{font-size:14.5px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut);font-weight:700}.flip{grid-template-columns:1fr}.flip .arr{text-align:center;transform:rotate(90deg)}}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+/* exercises */
+.lvl{border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0;background:var(--bg)}
+.lvl header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}
+.lvl h3{margin:0}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);white-space:nowrap}
+.score{font-weight:700;color:var(--s);white-space:nowrap}
+.how{color:var(--mut);font-size:15px;margin-bottom:8px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q .n{font-weight:800;color:var(--s);margin-right:6px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+button.o,.tile{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+button.o:hover,.tile:hover{border-color:var(--s)}
+button.o:focus-visible,.tile:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,.w:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+button.o.ok{background:var(--grnbg);border-color:var(--grn);color:var(--grn);font-weight:700}
+button.o.no{background:var(--redbg);border-color:var(--red);color:var(--red)}
+button.o:disabled{cursor:default}
+.w{font:inherit;font-size:17px;background:none;border:0;border-bottom:2px dotted var(--line);color:var(--ink);padding:6px 4px;margin:2px 1px;min-height:40px;cursor:pointer}
+.w.ok{background:var(--hl);color:#171b26;border-radius:6px;border-color:transparent;font-weight:700}
+.w.no{color:var(--red);text-decoration:line-through}
+input.t,textarea{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input.t.ok,textarea.ok{border-color:var(--grn)}input.t.no{border-color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--s);color:#fff;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15.5px}
+.fb.ok{background:var(--grnbg)}.fb.no{background:var(--redbg)}.fb.info{background:var(--soft)}
+.fb b.k{display:block}
+.line{min-height:56px;border:2px dashed var(--line);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.line:empty::before{content:"Chạm vào các ô bên dưới…";color:var(--mut);font-size:15px;padding-left:6px}
+.line .tile{background:var(--soft);border-color:transparent;font-weight:700}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tile.used{visibility:hidden}
+.total{position:sticky;bottom:0;background:var(--band);color:var(--bandink);padding:10px max(5vw,16px);display:flex;justify-content:space-between;gap:10px;font-weight:700;z-index:4;flex-wrap:wrap;align-items:center;border-top:1px solid rgba(0,0,0,.12)}
+.total .bar{flex:1 1 140px;height:10px;background:color-mix(in srgb,var(--bandink) 20%,transparent);border-radius:99px;overflow:hidden}
+.total .bar i{display:block;height:100%;background:var(--s);width:0;transition:width .3s}
+@media(prefers-reduced-motion:reduce){.total .bar i{transition:none}}
+footer{color:var(--mut);font-size:14px}
+footer .btn{margin-top:10px}
+</style>
+</head>
+<body>
+
+<section class="hero band">
+  <div class="wrap">
+    <h1>Trật tự từ trong câu</h1>
+    <p class="sub">Word order · Bài 15, trình độ căn bản</p>
+    <div class="train" id="train" aria-label="Câu mẫu chia thành các toa tàu"></div>
+    <div class="rail" aria-hidden="true"></div>
+    <div class="tools">
+      <button class="pill" id="say" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Nghe câu</button>
+      <button class="pill" id="nextTrain" type="button">Đổi câu khác</button>
+    </div>
+    <p class="note">Câu tiếng Anh giống một đoàn tàu: mỗi toa là một phần của câu và phải nối theo đúng thứ tự. Tiếng Việt dưới mỗi toa cho thấy thứ tự này khá giống tiếng Việt. Chỗ khác nhau nằm ở <b>bên trong</b> mỗi toa, ví dụ tính từ và trạng từ.</p>
+  </div>
+</section>
+
+<nav class="nav" aria-label="Mục lục">
+  <a href="#co-ban">Câu cơ bản</a><a href="#tinh-tu">Vị trí tính từ</a><a href="#trang-tu">Vị trí trạng từ</a><a href="#noi-thoi">Nơi chốn, thời gian</a><a href="#cau-hoi">Câu hỏi</a><a href="#loi">Lỗi hay gặp</a><a href="#tom-tat">Tóm tắt</a><a href="#bai-tap">Bài tập</a>
+</nav>
+
+<section class="band" id="co-ban">
+  <div class="wrap">
+    <h2>Câu cơ bản: Chủ ngữ, động từ, rồi tân ngữ</h2>
+    <p class="lead">Trật tự từ (word order) là <b>thứ tự sắp xếp các từ</b> trong câu. Tiếng Anh rất “khó tính”: đổi chỗ một từ là câu sai hoặc đổi nghĩa. Tin vui là thứ tự chính <b>S + V + O</b> giống tiếng Việt.</p>
+    <div class="rule">
+      <h3>Quy tắc 1: S + V + O</h3>
+      <div class="form"><span class="chip s">Chủ ngữ (S)</span><span class="chip v">Động từ (V)</span><span class="chip o">Tân ngữ (O)</span></div>
+      <ul class="ex">
+        <li><span class="S">I</span> <span class="V">like</span> <span class="O">music</span>.<span class="vi">Tôi thích âm nhạc.</span></li>
+        <li><span class="S">My sister</span> <span class="V">reads</span> <span class="O">books</span>.<span class="vi">Chị tôi đọc sách.</span></li>
+      </ul>
+      <p>Tân ngữ là người hoặc vật <b>nhận</b> hành động. Đổi chỗ S và O là đổi nghĩa: <i>The dog bit the boy</i> (con chó cắn cậu bé) khác hẳn <i>The boy bit the dog</i>.</p>
+    </div>
+    <div class="rule">
+      <h3>Quy tắc 2: Câu nào cũng cần động từ, kể cả “be”</h3>
+      <div class="form"><span class="chip s">Chủ ngữ</span><span class="chip v">am / is / are</span><span class="chip a">tính từ</span></div>
+      <ul class="ex">
+        <li><span class="S">Hoa</span> <span class="V">is</span> <span class="A">beautiful</span>.<span class="vi">Hoa đẹp. (Tiếng Việt không cần “là”, tiếng Anh bắt buộc có is.)</span></li>
+        <li><span class="S">The room</span> <span class="V">is</span> <span class="A">very clean</span>.<span class="vi">Căn phòng rất sạch.</span></li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>Quy tắc 3: Câu nào cũng cần chủ ngữ</h3>
+      <p>Tiếng Việt hay bỏ chủ ngữ (“Mưa rồi.”, “Nóng quá!”). Tiếng Anh thì không. Khi không có ai làm chủ ngữ, dùng <b>It</b> hoặc <b>There</b>.</p>
+      <ul class="ex">
+        <li><span class="S">It</span> <span class="V">is raining</span>.<span class="vi">Trời đang mưa. (không viết “Is raining.”)</span></li>
+        <li><span class="S">It</span> <span class="V">is</span> <span class="A">hot</span> <span class="T">today</span>.<span class="vi">Hôm nay trời nóng.</span></li>
+        <li><span class="S">There</span> <span class="V">is</span> <span class="O">a cat</span> <span class="P">in the kitchen</span>.<span class="vi">Có một con mèo trong bếp.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="tinh-tu">
+  <div class="wrap">
+    <h2>Tính từ đứng TRƯỚC danh từ</h2>
+    <p class="lead">Đây là lỗi số một của người Việt. Tiếng Việt nói “áo <b>đỏ</b>”, tiếng Anh nói “<b>red</b> shirt”. Hãy tưởng tượng bạn <b>lật ngược</b> cụm từ.</p>
+    <div class="flip" id="flip"></div>
+    <ul class="ex">
+      <li>I have a <span class="A">new</span> phone.<span class="vi">Tôi có một chiếc điện thoại mới.</span></li>
+      <li>She lives in a <span class="A">small</span> town.<span class="vi">Cô ấy sống ở một thị trấn nhỏ.</span></li>
+      <li>It is a <span class="A">very good</span> idea.<span class="vi">Đó là một ý tưởng rất hay. (very đứng trước tính từ)</span></li>
+    </ul>
+    <h3>Thứ tự trong một cụm danh từ</h3>
+    <div class="form"><span class="chip n">a / the / my / this</span><span class="chip n">(very)</span><span class="chip a">tính từ</span><span class="chip o">DANH TỪ</span></div>
+    <p><b>my</b> <b>very</b> <span class="A">old</span> bicycle = chiếc xe đạp rất cũ của tôi. Tiếng Việt đọc từ phải sang trái, tiếng Anh đọc từ trái sang phải.</p>
+    <h3>Nhiều tính từ cùng lúc</h3>
+    <p>Khi có từ hai tính từ trở lên, xếp theo thứ tự này (không cần thuộc hết, nhớ “<b>ý kiến trước, chất liệu cuối</b>”):</p>
+    <div class="order" id="adjOrder"></div>
+    <ul class="ex">
+      <li>a <span class="A">beautiful</span> <span class="A">red</span> dress<span class="vi">một chiếc váy đỏ đẹp (ý kiến → màu)</span></li>
+      <li>a <span class="A">big</span> <span class="A">old</span> <span class="A">wooden</span> house<span class="vi">một ngôi nhà gỗ cũ to (kích thước → tuổi → chất liệu)</span></li>
+      <li>a <span class="A">lovely</span> <span class="A">little</span> <span class="A">Japanese</span> restaurant<span class="vi">một nhà hàng Nhật nhỏ xinh</span></li>
+    </ul>
+    <div class="tip"><b>Danh từ cũng có thể đứng trước danh từ</b> để làm “tính từ”: cốc cà phê = <b>coffee</b> cup, cặp đi học = <b>school</b> bag, phòng ngủ = <b>bed</b>room. Từ đứng trước chỉ “loại”, từ cuối là vật chính.</div>
+  </div>
+</section>
+
+<section class="band" id="trang-tu">
+  <div class="wrap">
+    <h2>Trạng từ: không chen giữa động từ và tân ngữ</h2>
+    <div class="rule">
+      <h3>Trạng từ chỉ cách thức (well, slowly, carefully…) đứng sau tân ngữ</h3>
+      <div class="form"><span class="chip s">S</span><span class="chip v">V</span><span class="chip o">O</span><span class="chip a">trạng từ</span></div>
+      <ul class="ex">
+        <li><span class="S">She</span> <span class="V">speaks</span> <span class="O">English</span> <span class="M">very well</span>.<span class="vi">Cô ấy nói tiếng Anh rất giỏi. (không nói “speaks very well English”)</span></li>
+        <li><span class="S">He</span> <span class="V">drives</span> <span class="O">his car</span> <span class="M">carefully</span>.<span class="vi">Anh ấy lái xe cẩn thận.</span></li>
+        <li><span class="S">My mother</span> <span class="V">cooks</span> <span class="M">very well</span>.<span class="vi">Mẹ tôi nấu ăn rất ngon. (không có tân ngữ thì trạng từ đứng ngay sau động từ)</span></li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>Trạng từ tần suất: trước động từ thường, sau “be”</h3>
+      <p>Bạn đã học ở Bài 10. Nhắc lại câu thần chú: “Sau <b>BE</b>, trước <b>THƯỜNG</b>”.</p>
+      <ul class="ex">
+        <li>I <span class="M">always</span> <span class="V">get up</span> early.<span class="vi">Tôi luôn dậy sớm.</span></li>
+        <li>They <span class="V">are</span> <span class="M">often</span> late.<span class="vi">Họ hay đến muộn.</span></li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>“Rất thích” không phải “very like”</h3>
+      <p><b>Very</b> chỉ đi với tính từ hoặc trạng từ. Muốn nói “rất thích”, đặt <b>very much</b> ở cuối, hoặc dùng <b>really</b> trước động từ.</p>
+      <ul class="ex">
+        <li><span class="bad">I very like football.</span> → <span class="good">I like football very much.</span> / <span class="good">I really like football.</span><span class="vi">Tôi rất thích bóng đá.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="noi-thoi">
+  <div class="wrap">
+    <h2>Nơi chốn trước, thời gian sau</h2>
+    <p class="lead">Khi câu có cả <b>ở đâu</b> và <b>khi nào</b>, tiếng Anh đặt <span class="P">nơi chốn</span> trước rồi mới tới <span class="T">thời gian</span>, cả hai thường ở <b>cuối câu</b>. Tiếng Việt cũng hay nói vậy, nên chỉ cần đừng đưa thời gian vào giữa câu.</p>
+    <div class="form"><span class="chip s">S</span><span class="chip v">V</span><span class="chip o">O</span><span class="chip a">Cách thức</span><span class="chip p">Nơi chốn</span><span class="chip t">Thời gian</span></div>
+    <ul class="ex">
+      <li><span class="S">I</span> <span class="V">study</span> <span class="O">English</span> <span class="P">at home</span> <span class="T">every evening</span>.<span class="vi">Tôi học tiếng Anh ở nhà mỗi tối.</span></li>
+      <li><span class="S">We</span> <span class="V">met</span> <span class="P">in Hanoi</span> <span class="T">last year</span>.<span class="vi">Chúng tôi gặp nhau ở Hà Nội năm ngoái.</span></li>
+      <li><span class="S">The children</span> <span class="V">played</span> <span class="M">happily</span> <span class="P">in the garden</span> <span class="T">yesterday</span>.<span class="vi">Bọn trẻ chơi vui vẻ trong vườn hôm qua.</span></li>
+    </ul>
+    <div class="tip"><b>Mẹo nhớ:</b> “P trước T” như trong bảng chữ cái: <span class="P">Place</span> → <span class="T">Time</span>. Thời gian cũng có thể lên <b>đầu câu</b>: <span class="T">Every evening</span>, I study English at home. Nhưng <b>không</b> đặt giữa chủ ngữ và động từ: <span class="bad">I every evening study English.</span></div>
+  </div>
+</section>
+
+<section class="band" id="cau-hoi">
+  <div class="wrap">
+    <h2>Câu hỏi: từ để hỏi lên đầu câu</h2>
+    <p class="lead">Tiếng Việt để từ để hỏi ở cuối (“Bạn sống <b>ở đâu</b>?”). Tiếng Anh đưa nó lên <b>đầu câu</b>, rồi thêm trợ động từ trước chủ ngữ.</p>
+    <div class="form"><span class="chip n">Wh- (where, what…)</span><span class="chip v">do / does / did / is / are</span><span class="chip s">S</span><span class="chip v">V</span><span class="chip n">…?</span></div>
+    <ul class="ex">
+      <li><b>Where</b> do <span class="S">you</span> <span class="V">live</span>?<span class="vi">Bạn sống ở đâu?</span></li>
+      <li><b>What</b> does <span class="S">your father</span> <span class="V">do</span>?<span class="vi">Bố bạn làm nghề gì?</span></li>
+      <li><b>Where</b> are <span class="S">you</span> from?<span class="vi">Bạn đến từ đâu? (với be: đảo is/are lên trước chủ ngữ)</span></li>
+      <li><b>Do</b> <span class="S">you</span> <span class="V">like</span> <span class="O">coffee</span>?<span class="vi">Bạn có thích cà phê không? (câu hỏi Có/Không bắt đầu bằng Do/Does)</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt" id="loi">
+  <div class="wrap">
+    <h2>Lỗi người Việt hay gặp</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead>
+      <tbody id="errs"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" id="tom-tat">
+  <div class="wrap">
+    <h2>Bảng tóm tắt</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Phần</th><th>Thứ tự</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td>Câu cơ bản</td><td>S + V + O</td><td>I like music.</td></tr>
+        <tr><td>Câu với be</td><td>S + am/is/are + tính từ</td><td>Hoa is beautiful.</td></tr>
+        <tr><td>Không có chủ ngữ thật</td><td>It / There + V…</td><td>It is hot today.</td></tr>
+        <tr><td>Cụm danh từ</td><td>a/my + (very) + tính từ + danh từ</td><td>my new phone</td></tr>
+        <tr><td>Nhiều tính từ</td><td>ý kiến → kích thước → tuổi → màu → nguồn gốc → chất liệu</td><td>a beautiful old red car</td></tr>
+        <tr><td>Trạng từ cách thức</td><td>S + V + O + trạng từ</td><td>She speaks English well.</td></tr>
+        <tr><td>Trạng từ tần suất</td><td>trước V thường, sau be</td><td>I always walk. / I am always tired.</td></tr>
+        <tr><td>Câu đầy đủ</td><td>S + V + O + cách thức + nơi chốn + thời gian</td><td>I study English at home every evening.</td></tr>
+        <tr><td>Câu hỏi Wh-</td><td>Wh- + trợ động từ + S + V?</td><td>Where do you live?</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band alt" id="bai-tap">
+  <div class="wrap">
+    <h2>Bài tập: từ dễ đến khó</h2>
+    <p>Làm lần lượt từ Phần 1 đến Phần 6. Phần 3 và 4 là <b>chạm để xếp câu</b>: chạm các ô từ theo thứ tự, chạm lại ô ở dòng trên để bỏ ra. Tiến độ được lưu trên máy này, lần sau mở lại vẫn còn.</p>
+    <div id="ex"></div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Bài 15 · Trật tự từ trong câu. Ôn lại: Bài 09 (tính từ, trạng từ) và Bài 10 (trạng từ tần suất).<br><button class="btn ghost" id="wipe" type="button">Xoá toàn bộ tiến độ bài này</button> <span id="wipeMsg" role="status"></span></div></footer>
+
+<div class="total" aria-live="polite"><span id="tt">Đã đúng 0 câu</span><span class="bar"><i id="tb"></i></span></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/é/g,'e').replace(/[.,!?;:]/g,' ').replace(/\s+/g,' ').trim();
+const canSpeak='speechSynthesis' in window;
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+
+/* ---------- hero train ---------- */
+const CARS=[['s','Chủ ngữ'],['v','Động từ'],['o','Tân ngữ'],['p','Nơi chốn'],['t','Thời gian']];
+const trains=[
+ [['My sister','Chị tôi'],['reads','đọc'],['books','sách'],['in the garden','trong vườn'],['every evening.','mỗi tối']],
+ [['We','Chúng tôi'],['played','đã chơi'],['football','bóng đá'],['at the park','ở công viên'],['yesterday.','hôm qua']],
+ [['I','Tôi'],['study','học'],['English','tiếng Anh'],['at home','ở nhà'],['on Sundays.','vào Chủ nhật']],
+ [['Nam','Nam'],['meets','gặp'],['his friends','bạn bè'],['at a café','ở quán cà phê'],['after work.','sau giờ làm']]];
+let ti=0;
+const drawTrain=()=>{const t=trains[ti];document.getElementById('train').innerHTML='<div class="loco" aria-hidden="true"><i></i></div>'+t.map(([en,vi],k)=>`<span class="cpl" aria-hidden="true"></span><div class="car"><div class="box" style="background:var(--${CARS[k][0]})"><span class="lab">${CARS[k][1]}</span><span class="en">${esc(en)}</span><span class="viw">${esc(vi)}</span></div></div>`).join('')};
+drawTrain();
+document.getElementById('nextTrain').onclick=()=>{ti=(ti+1)%trains.length;drawTrain()};
+const sb=document.getElementById('say');if(canSpeak){sb.hidden=false;sb.onclick=()=>say(trains[ti].map(x=>x[0]).join(' '))}
+
+/* ---------- flip + adjective order ---------- */
+const flips=[['áo','đỏ','red','shirt'],['nhà','to','big','house'],['cô gái','xinh đẹp','beautiful','girl']];
+document.getElementById('flip').innerHTML=`<div class="side"><span class="cap">Tiếng Việt: danh từ trước</span>${flips.map(([n,a])=>`<span class="chip o">${n}</span><span class="chip a">${a}</span>`).join('<span style="width:10px"></span>')}</div><div class="arr" aria-hidden="true">⇄</div><div class="side"><span class="cap">Tiếng Anh: tính từ trước</span>${flips.map(([,,a,n])=>`<span class="chip a">${a}</span><span class="chip o">${n}</span>`).join('<span style="width:10px"></span>')}</div>`;
+document.getElementById('adjOrder').innerHTML=[['1. Ý kiến','beautiful, nice'],['2. Kích thước','big, small'],['3. Tuổi','old, new'],['4. Màu','red, black'],['5. Nguồn gốc','Japanese'],['6. Chất liệu','wooden, silk'],['7. Danh từ','car, house']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+
+const errs=[
+ ['I have a car red.','I have a red car.','Tính từ đứng TRƯỚC danh từ.'],
+ ['Hoa very beautiful.','Hoa is very beautiful.','Thiếu động từ be (is).'],
+ ['Is very hot today.','It is very hot today.','Câu phải có chủ ngữ. Nói về thời tiết dùng It.'],
+ ['She speaks very well English.','She speaks English very well.','Trạng từ không chen giữa động từ và tân ngữ.'],
+ ['I very like music.','I like music very much.','Very không đi trực tiếp với động từ. Dùng very much ở cuối hoặc really trước động từ.'],
+ ['I every day go to school.','I go to school every day.','Thời gian đứng cuối (hoặc đầu) câu, không chen giữa S và V.'],
+ ['We go every Sunday to the park.','We go to the park every Sunday.','Nơi chốn trước, thời gian sau.'],
+ ['You live where?','Where do you live?','Từ để hỏi lên đầu câu, thêm do/does.'],
+ ['a red beautiful dress','a beautiful red dress','Ý kiến (beautiful) đứng trước màu (red).'],
+ ['a cup coffee','a coffee cup / a cup of coffee','Coffee cup = cái cốc dùng uống cà phê. A cup of coffee = một cốc cà phê.']];
+document.getElementById('errs').innerHTML=errs.map(([a,b,c])=>`<tr><td data-l="Sai"><span class="bad">${esc(a)}</span></td><td data-l="Đúng"><span class="good">${esc(b)}</span></td><td data-l="Vì sao">${esc(c)}</td></tr>`).join('');
+
+/* ---------- exercise data ---------- */
+const L=[
+{id:'p1',t:'Phần 1: Câu nào đúng thứ tự?',lv:'Rất dễ',how:'Chọn câu đúng trong hai câu.',type:'mcq',items:[
+ ['Chiếc xe màu đỏ',['I have a car red.','I have a red car.'],1,'Tính từ red đứng TRƯỚC danh từ car.'],
+ ['Cô ấy thích mèo',['She likes cats.','She cats likes.'],0,'S + V + O: She + likes + cats.'],
+ ['Hôm nay trời rất nóng',['Is very hot today.','It is very hot today.'],1,'Câu cần chủ ngữ. Thời tiết dùng It.'],
+ ['Anh ấy nói tiếng Anh giỏi',['He speaks English well.','He speaks well English.'],0,'Trạng từ well đứng sau tân ngữ English.'],
+ ['Tôi đi học mỗi ngày',['I every day go to school.','I go to school every day.'],1,'Thời gian every day đứng cuối câu.'],
+ ['Bạn sống ở đâu?',['Where do you live?','You live where?'],0,'Từ để hỏi Where lên đầu, thêm do.'],
+ ['Mẹ tôi là một giáo viên giỏi',['My mother is a teacher good.','My mother is a good teacher.'],1,'good đứng trước teacher.'],
+ ['Chơi bóng ở công viên vào Chủ nhật',['We play football in the park on Sundays.','We play football on Sundays in the park.'],0,'Nơi chốn (in the park) trước, thời gian (on Sundays) sau.']]},
+{id:'p2',t:'Phần 2: Tìm từ đứng sai chỗ',lv:'Dễ',how:'Mỗi câu có MỘT từ đứng sai chỗ. Chạm vào từ đó.',type:'tap',items:[
+ ['They have a house big.','big','Tính từ big phải đứng trước house.','They have a big house.'],
+ ['I bought a dress beautiful.','beautiful','Tính từ đứng trước danh từ.','I bought a beautiful dress.'],
+ ['Tom speaks quickly English.','quickly','Trạng từ không chen giữa speaks và English.','Tom speaks English quickly.'],
+ ['I yesterday met Lan.','yesterday','Thời gian đứng cuối câu.','I met Lan yesterday.'],
+ ['My brother always is hungry.','always','Trạng từ tần suất đứng SAU be.','My brother is always hungry.'],
+ ['He drives carefully his car.','carefully','Trạng từ cách thức đứng sau tân ngữ his car.','He drives his car carefully.'],
+ ['We watched a film interesting.','interesting','Tính từ đứng trước danh từ film.','We watched an interesting film.'],
+ ['You do like coffee?','do','Câu hỏi Có/Không: Do lên đầu câu.','Do you like coffee?']]},
+{id:'p3',t:'Phần 3: Xếp câu ngắn',lv:'Trung bình',how:'Chạm vào các ô từ theo đúng thứ tự để tạo câu.',type:'order',items:[
+ [['I','like','green tea'],['I like green tea.'],'S + V + O. Green (tính từ) nằm trước tea.'],
+ [['she','has','a','small','dog'],['She has a small dog.'],'a + small + dog: tính từ trước danh từ.'],
+ [['it','is','cold','today'],['It is cold today.','Today it is cold.'],'Chủ ngữ giả It, thời gian ở cuối.'],
+ [['my father','drives','slowly'],['My father drives slowly.'],'Không có tân ngữ: trạng từ đứng ngay sau động từ.'],
+ [['they','live','in Da Nang'],['They live in Da Nang.'],'S + V + nơi chốn.'],
+ [['what','do','you','want','?'],['What do you want?'],'Wh- + do + S + V?'],
+ [['Lan','is','a','kind','girl'],['Lan is a kind girl.'],'Cần is, và kind đứng trước girl.']]},
+{id:'p4',t:'Phần 4: Xếp câu dài',lv:'Khá khó',how:'Câu dài hơn, có nơi chốn, thời gian, nhiều tính từ. Chạm các ô theo thứ tự.',type:'order',items:[
+ [['we','play','badminton','in the park','every Sunday'],['We play badminton in the park every Sunday.','Every Sunday we play badminton in the park.'],'Nơi chốn (in the park) trước, thời gian (every Sunday) sau.'],
+ [['she','bought','a','beautiful','red','dress'],['She bought a beautiful red dress.'],'Ý kiến (beautiful) trước màu (red).'],
+ [['my sister','speaks','English','very well'],['My sister speaks English very well.'],'S + V + O + trạng từ.'],
+ [['I','met','my friends','at the café','yesterday'],['I met my friends at the café yesterday.','Yesterday I met my friends at the café.'],'S + V + O + nơi chốn + thời gian.'],
+ [['where','does','your brother','work','?'],['Where does your brother work?'],'Wh- + does + S + V?'],
+ [['he','has','a','big','old','wooden','house'],['He has a big old wooden house.'],'Kích thước → tuổi → chất liệu → danh từ.'],
+ [['they','are','often','late','for class'],['They are often late for class.'],'Often đứng sau be (are).'],
+ [['the children','are playing','happily','in the garden','now'],['The children are playing happily in the garden now.','Now the children are playing happily in the garden.'],'Cách thức → nơi chốn → thời gian.']]},
+{id:'p5',t:'Phần 5: Sửa câu sai',lv:'Khó',how:'Mỗi câu có một lỗi về trật tự từ hoặc thiếu từ. Sửa trong ô rồi bấm Kiểm tra.',type:'fix',items:[
+ ['I have a bag new.',['I have a new bag.'],'Tính từ new đứng trước bag.'],
+ ['Is raining now.',['It is raining now.',"It's raining now."],'Cần chủ ngữ It.'],
+ ['She cooks very well Vietnamese food.',['She cooks Vietnamese food very well.'],'Trạng từ very well đứng sau tân ngữ.'],
+ ['I very like football.',['I like football very much.','I really like football.','I like football very much'],'Very much đứng cuối câu, hoặc really trước like.'],
+ ['You are from where?',['Where are you from?'],'Where lên đầu, are đứng trước you.'],
+ ['We go to the beach in summer in Nha Trang.',['We go to the beach in Nha Trang in summer.','In summer we go to the beach in Nha Trang.'],'Nơi chốn (in Nha Trang) trước thời gian (in summer).'],
+ ['My father every morning drinks coffee.',['My father drinks coffee every morning.','Every morning my father drinks coffee.'],'Thời gian không chen giữa S và V.'],
+ ['He bought a red big car.',['He bought a big red car.'],'Kích thước (big) trước màu (red).'],
+ ['Hoa very beautiful.',['Hoa is very beautiful.'],'Thiếu động từ be: is.']]},
+{id:'p6',t:'Phần 6: Dịch và viết câu',lv:'Khó nhất',how:'Dịch sang tiếng Anh rồi bấm Kiểm tra. Nếu khác câu mẫu, tự kiểm tra: có chủ ngữ chưa, tính từ đã đứng trước danh từ chưa, nơi chốn đã trước thời gian chưa?',type:'write',items:[
+ ['Tôi có một chiếc điện thoại mới.',['I have a new phone.','I have got a new phone.',"I've got a new phone.",'I have a new mobile phone.','I have a new smartphone.'],'new đứng trước phone.'],
+ ['Hôm nay trời rất nóng.',['It is very hot today.',"It's very hot today.",'Today it is very hot.',"Today it's very hot.",'It is really hot today.'],'Bắt đầu bằng It. Today ở cuối hoặc đầu câu.'],
+ ['Mẹ tôi nấu ăn rất ngon.',['My mother cooks very well.','My mom cooks very well.','My mum cooks very well.','My mother is a very good cook.','My mother is a good cook.','My mom is a very good cook.','My mum is a very good cook.'],'“Nấu ngon” = cooks well, không nói “cooks very delicious”.'],
+ ['Bạn sống ở đâu?',['Where do you live?'],'Where + do + you + live?'],
+ ['Tôi học tiếng Anh ở nhà mỗi tối.',['I study English at home every evening.','I learn English at home every evening.','I study English at home every night.','I learn English at home every night.','Every evening I study English at home.','Every evening I learn English at home.'],'Nơi chốn (at home) trước thời gian (every evening).'],
+ ['Anh ấy có một chiếc ô tô màu đen rất đẹp.',['He has a very beautiful black car.','He has a very nice black car.','He has a really beautiful black car.','He has a really nice black car.','He has got a very beautiful black car.',"He's got a very beautiful black car."],'Ý kiến (beautiful) trước màu (black), very đứng trước beautiful.'],
+ ['IELTS Speaking: Tả quê bạn trong một câu (dùng 2 tính từ và một nơi chốn).',null,'Câu mẫu: I live in a small quiet town in the north of Vietnam.'],
+ ['IELTS Speaking: Kể một việc bạn hay làm, ở đâu và khi nào.',null,'Câu mẫu: I usually go jogging in the park every morning.']]}
+];
+
+/* ---------- progress (localStorage) ---------- */
+const KEY='ielts-bai15-trat-tu-tu-v1';
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){state={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const shuffle=a=>{let b=a.map((x,i)=>[x,i]);do{b=b.map(x=>[x,rnd()]).sort((p,q)=>p[1]-q[1]).map(x=>x[0])}while(b.length>2&&b.every((x,i)=>x[1]===i));return b};
+
+const graded=l=>l.items.filter(i=>i[1]!==null).length;
+const total=L.reduce((s,l)=>s+graded(l),0);
+const upd=()=>{let ok=0;for(const l of L){const st=state[l.id]||{};const c=Object.values(st).filter(v=>v===true).length;ok+=c;document.getElementById('s-'+l.id).textContent=`Đúng ${c}/${graded(l)}`}
+ document.getElementById('tt').textContent=`Đã đúng ${ok}/${total} câu`;document.getElementById('tb').style.width=(ok/total*100)+'%'};
+const mark=(l,i,v)=>{state[l]=state[l]||{};if(state[l][i]===undefined)state[l][i]=v;save();upd()};
+
+const fb=(ok,msg,ans)=>`<div class="fb ${ok===null?'info':ok?'ok':'no'}"><b class="k">${ok===null?'So sánh với câu mẫu':ok?'Đúng rồi!':'Chưa đúng.'}</b>${ans?`Đáp án: <b>${esc(ans)}</b><br>`:''}${esc(msg)}</div>`;
+const prev=(l,i)=>{const v=(state[l.id]||{})[i];return v===undefined?'':`<div class="fb info">Lần trước bạn làm câu này: <b>${v?'đúng ✓':'chưa đúng'}</b>. Bạn có thể làm lại để luyện, điểm giữ theo lần đầu.</div>`};
+
+const renderQ=(l,it,i)=>{
+ const n=`<span class="n">${i+1}.</span>`,h=`class="q" data-l="${l.id}" data-i="${i}"`,p=prev(l,i);
+ if(l.type==='mcq')return `<div ${h}>${n}<span class="how">${esc(it[0])}</span><div class="opts">${it[1].map((o,j)=>`<button class="o" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="f">${p}</div></div>`;
+ if(l.type==='tap')return `<div ${h}>${n}${it[0].split(' ').map(w=>`<button class="w" data-w="${esc(w.replace(/[.,?]/g,'').toLowerCase())}">${esc(w)}</button>`).join(' ')}<div class="f">${p}</div></div>`;
+ if(l.type==='order'){const tiles=shuffle(it[0]);return `<div ${h}>${n}<span class="how">Ghép ${it[0].length} ô thành câu:</span><div class="line" aria-label="Câu của bạn"></div><div class="bank">${tiles.map(([w,k])=>`<button class="tile" data-k="${k}">${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn" data-act="check">Kiểm tra</button><button class="btn ghost" data-act="clear">Xoá</button></div><div class="f">${p}</div></div>`}
+ if(l.type==='fix')return `<div ${h}>${n}<span class="bad">${esc(it[0])}</span><input class="t" id="in-${l.id}-${i}" value="${esc(it[0])}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu đã sửa ${i+1}" style="margin-top:8px"><div class="row"><button class="btn" data-act="check">Kiểm tra</button><button class="btn ghost" data-act="show">Xem đáp án</button></div><div class="f">${p}</div></div>`;
+ if(l.type==='write')return `<div ${h}>${n}<b>${esc(it[0])}</b><textarea id="in-${l.id}-${i}" rows="2" autocapitalize="sentences" spellcheck="false" aria-label="Câu trả lời ${i+1}" style="margin-top:8px"></textarea><div class="row"><button class="btn" data-act="check">${it[1]?'Kiểm tra':'Xem câu mẫu'}</button>${it[1]?'<button class="btn ghost" data-act="show">Xem đáp án</button>':''}</div><div class="f">${p}</div></div>`;
+};
+const renderL=l=>`<header><h3>${l.t}</h3><span class="tag">${l.lv}</span><span class="score" id="s-${l.id}"></span></header><p class="how">${l.how}</p>${l.items.map((it,i)=>renderQ(l,it,i)).join('')}<div class="row"><button class="btn ghost" data-act="reset">Làm lại phần này</button></div>`;
+const ex=document.getElementById('ex');
+const renderAll=()=>{ex.innerHTML=L.map(l=>`<div class="lvl" id="${l.id}">${renderL(l)}</div>`).join('');upd()};
+const byId=id=>L.find(l=>l.id===id);
+
+ex.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.act==='reset'){const box=b.closest('.lvl');const l=byId(box.id);delete state[l.id];save();seed=11+Date.now()%997;box.innerHTML=renderL(l);upd();return}
+ const q=b.closest('.q');if(!q)return;const l=byId(q.dataset.l),i=+q.dataset.i,it=l.items[i],f=q.querySelector('.f');
+ if(l.type==='tap'&&b.classList.contains('w')){if(q.dataset.done)return;const ok=b.dataset.w===it[1];b.classList.add(ok?'ok':'no');if(!ok)q.querySelectorAll('.w').forEach(x=>{if(x.dataset.w===it[1])x.classList.add('ok')});q.dataset.done=1;f.innerHTML=fb(ok,it[2],it[3]);mark(l.id,i,ok);return}
+ if(l.type==='mcq'&&b.classList.contains('o')){const j=+b.dataset.j,ok=j===it[2];q.querySelectorAll('.o').forEach((x,k)=>{x.disabled=true;if(k===it[2])x.classList.add('ok')});if(!ok)b.classList.add('no');f.innerHTML=fb(ok,it[3],ok?'':it[1][it[2]]);mark(l.id,i,ok);return}
+ if(l.type==='order'){
+  const line=q.querySelector('.line');
+  if(b.classList.contains('tile')&&b.parentElement.classList.contains('bank')){const c=document.createElement('button');c.className='tile';c.dataset.k=b.dataset.k;c.dataset.from='1';c.textContent=b.textContent;line.appendChild(c);b.classList.add('used');f.innerHTML='';return}
+  if(b.classList.contains('tile')&&b.dataset.from){q.querySelector(`.bank .tile[data-k="${b.dataset.k}"]`).classList.remove('used');b.remove();f.innerHTML='';return}
+  if(b.dataset.act==='clear'){line.innerHTML='';q.querySelectorAll('.bank .tile').forEach(x=>x.classList.remove('used'));f.innerHTML='';return}
+  if(b.dataset.act==='check'){if(line.children.length<it[0].length){f.innerHTML='<div class="fb info">Bạn chưa dùng hết các ô từ.</div>';return}const got=norm([...line.children].map(x=>x.textContent).join(' '));const ok=it[1].some(a=>norm(a)===got);f.innerHTML=fb(ok,it[2],ok?'':it[1][0]);mark(l.id,i,ok);return}
+ }
+ if(l.type==='fix'||l.type==='write'){
+  const inp=q.querySelector('input,textarea'),acc=it[1];
+  if(b.dataset.act==='show'){f.innerHTML=fb(false,it[2],acc[0]).replace('Chưa đúng.','Đáp án');mark(l.id,i,false);return}
+  if(b.dataset.act==='check'){
+   if(!acc){f.innerHTML=fb(null,it[2]+' Tự kiểm tra: có chủ ngữ và động từ chưa? Tính từ có đứng trước danh từ không? Nơi chốn có trước thời gian không?');return}
+   const v=norm(inp.value);if(!v){f.innerHTML='<div class="fb info">Hãy viết câu trả lời trước nhé.</div>';return}
+   const ok=acc.some(a=>norm(a)===v);inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok&&l.type==='fix');
+   if(l.type==='write'&&!ok){f.innerHTML=fb(null,it[2]+' Nếu câu của bạn đúng ngữ pháp và đúng nghĩa thì vẫn là câu đúng.',acc[0]);return}
+   f.innerHTML=fb(ok,it[2],ok?'':acc[0]);mark(l.id,i,ok);return}
+ }
+});
+ex.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.t')){e.preventDefault();e.target.closest('.q').querySelector('[data-act=check]').click()}});
+document.getElementById('wipe').onclick=()=>{state={};save();seed=11;renderAll();document.getElementById('wipeMsg').textContent='Đã xoá tiến độ.'};
+renderAll();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Like, love, hate + V-ing</title>
+<meta name="claude:search" content="Bài học tiếng Anh căn bản về cách nói sở thích: like, love, enjoy, prefer, don’t mind, hate, can’t stand + V-ing, viết bằng tiếng Việt. Có thang cảm xúc bằng trái tim, quy tắc thêm -ing, khi nào dùng to V, mẫu trả lời IELTS Speaking Part 1, lỗi hay gặp, bảng tóm tắt và sáu phần bài tập tương tác có chấm điểm và lưu tiến độ. Giống một trang sổ tay ngữ pháp kèm phiếu bài tập.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, warm and clear for a beginner
+   IDEA a "feelings meter": how much you like doing something, rated in hearts
+   PICTURE the heart ladder: each verb is a row of 5 hearts, from love (5) down to hate (0), with a V-ing example
+   COLOUR white ground, ink, rose band, highlighter yellow on feeling verbs, rose underline on every -ing ending
+   TYPE Be Vietnam Pro 800 for titles, Be Vietnam Pro for text (full Vietnamese support)
+   LAYOUT title over a full-width rose band holding the ladder; then one reading column of sections; phone stacks the same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16101a);--ink:light-dark(#1d1420,#f6eef3);--mut:light-dark(#6a5866,#b9a8b4);--rose:light-dark(#c8325a,#7a1c38);--rose2:light-dark(#fdebf0,#2d1622);--rosetx:light-dark(#b0244a,#ff8fae);--hl:light-dark(#ffe14a,#f5cf2a);--hlink:#1d1420;--red:light-dark(#d9432a,#ff7a62);--redbg:light-dark(#fff0ec,#331a16);--grn:light-dark(#13804a,#4fd08d);--grnbg:light-dark(#e9f8ef,#10291c);--line:light-dark(#eadde4,#3a2a35);--card:light-dark(#fbf6f8,#1f1621)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;margin:22px 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.sub{font-size:19px;margin:0}
+.lead{font-size:18px;max-width:62ch}
+mark{background:var(--hl);color:var(--hlink);padding:0 .2em;border-radius:3px;font-weight:700}
+.g{color:var(--rosetx);font-weight:800;text-decoration:underline 2.5px;text-underline-offset:3px}
+.vi{display:block;color:var(--mut);font-size:15px}
+.ex{list-style:none;padding:0;margin:8px 0 16px}
+.ex li{padding:8px 0;border-bottom:1px solid var(--line)}
+.ex li:last-child{border:0}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.nav a:hover{border-color:var(--rose)}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:5}}
+.hero{background:var(--rose);color:#fff}
+.hero .sub{color:#ffdbe5}
+.ladder{margin-top:22px;display:grid;gap:8px}
+.rung{display:grid;grid-template-columns:minmax(0,10.5em) auto minmax(0,1fr);align-items:center;gap:14px;background:rgba(255,255,255,.1);border-radius:12px;padding:10px 14px}
+.rung b{font-size:20px;font-weight:800}
+.rung .ipa{display:block;font-size:13px;color:#ffd3df;font-weight:400}
+.hearts{display:flex;gap:4px}
+.hearts svg{width:clamp(18px,3.4vw,26px);height:auto;display:block;fill:none;stroke:#fff;stroke-width:2}
+.hearts svg.on{fill:var(--hl);stroke:var(--hl)}
+.rung .mean{font-size:15px;color:#fff3f6}
+.rung .mean i{font-style:normal;display:block;font-weight:700;font-size:16px;color:#fff}
+.rung .mean i u{text-decoration:underline 2.5px var(--hl);text-underline-offset:3px;color:var(--hl)}
+.spk{background:none;border:0;color:#fff;cursor:pointer;padding:6px;margin-left:2px;vertical-align:middle;border-radius:6px}
+.spk:focus-visible{outline:2px solid var(--hl)}
+.note{font-size:14px;color:#ffdbe5;margin-top:14px}
+@media(max-width:600px){.rung{grid-template-columns:minmax(0,1fr) auto}.rung .mean{grid-column:1/-1}}
+.rule{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--card)}
+.alt .rule{background:var(--bg)}
+.rule h3{margin-top:0}
+.form{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chip{padding:6px 12px;border-radius:8px;font-weight:700;font-size:15px;border:2px solid var(--line);background:var(--bg)}
+.chip.a{background:var(--hl);border-color:var(--hl);color:var(--hlink)}
+.chip.v{border-color:var(--rose);color:var(--rosetx)}
+.chip.b{border-color:var(--mut)}
+.tip{background:var(--rose2);border-radius:14px;padding:16px 18px;margin:16px 0;font-size:17px}
+.tip b{color:var(--rosetx)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:700}
+.bad{color:var(--red);text-decoration:line-through;text-decoration-thickness:1.5px}
+.good{color:var(--grn);font-weight:700}
+@media(max-width:600px){table{font-size:14.5px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--mut);font-weight:700}}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.qa{border-left:4px solid var(--rose);padding:4px 0 4px 14px;margin:14px 0}
+.qa .qq{font-weight:700}
+/* exercises */
+.lvl{border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0;background:var(--bg)}
+.lvl header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}
+.lvl h3{margin:0}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--rose2);color:var(--ink);white-space:nowrap}
+.score{font-weight:700;color:var(--rosetx);white-space:nowrap}
+.how{color:var(--mut);font-size:15px;margin-bottom:8px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q .n{font-weight:800;color:var(--rosetx);margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button.o,.tile{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.o:hover,.tile:hover{border-color:var(--rose)}
+button.o:focus-visible,.tile:focus-visible,.btn:focus-visible,.w:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+button.o.ok{background:var(--grnbg);border-color:var(--grn);color:var(--grn);font-weight:700}
+button.o.no{background:var(--redbg);border-color:var(--red);color:var(--red)}
+button.o:disabled{cursor:default}
+.w{font:inherit;font-size:17px;background:none;border:0;border-bottom:2px dotted var(--line);color:var(--ink);padding:6px 4px;margin:2px 1px;min-height:40px;cursor:pointer}
+.w.ok{background:var(--hl);color:var(--hlink);border-radius:6px;border-color:transparent;font-weight:700}
+.w.no{color:var(--red);text-decoration:line-through}
+input.t,textarea{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input.t.xs{width:8.5em;padding:6px 8px;margin:2px 0}
+input.t.ok{border-color:var(--grn);background:var(--grnbg)}input.t.no{border-color:var(--red);background:var(--redbg)}
+.para{font-size:17.5px;line-height:2.3;background:var(--card);border-radius:12px;padding:14px 16px;margin-top:8px}
+.para .bn{font-size:13px;font-weight:800;color:var(--rosetx);vertical-align:super;margin-right:2px}
+.para em{color:var(--mut);font-style:normal;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--rose);color:#fff;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15.5px}
+.fb.ok{background:var(--grnbg)}.fb.no{background:var(--redbg)}.fb.info{background:var(--rose2)}
+.fb b.k{display:block}
+.fb ol{margin:4px 0 0;padding-left:1.4em}
+.line{min-height:52px;border:2px dashed var(--line);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tile.used{visibility:hidden}
+.total{position:sticky;bottom:0;background:var(--rose);color:#fff;padding:10px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;z-index:4;flex-wrap:wrap}
+.total .bar{flex:1 1 60px;height:10px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
+.total .bar i{display:block;height:100%;background:var(--hl);width:0;transition:width .3s}
+.total button{font:inherit;font-size:14px;font-weight:700;color:#fff;background:none;border:2px solid rgba(255,255,255,.5);border-radius:8px;min-height:36px;padding:4px 10px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.total .bar i{transition:none}}
+footer{color:var(--mut);font-size:14px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="h" viewBox="0 0 24 24"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.8 4.5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.5 0 5.5 3.7 4.1 7-2 4.5-7.3 9-7.3 9z" stroke-linejoin="round"/></symbol></svg>
+
+<section class="hero band">
+  <div class="wrap">
+    <h1>Like, love, hate + V-ing</h1>
+    <p class="sub">Nói về sở thích · Bài 13, trình độ căn bản</p>
+    <div class="ladder" id="ladder" aria-label="Thang cảm xúc từ rất thích đến ghét"></div>
+    <p class="note">Số trái tim vàng cho biết bạn thích việc đó đến mức nào. Phần gạch chân là đuôi <b>-ing</b>: động từ phía sau luôn ở dạng V-ing.</p>
+  </div>
+</section>
+
+<nav class="nav" aria-label="Mục lục">
+  <a href="#la-gi">Là gì?</a><a href="#cong-thuc">Công thức</a><a href="#them-ing">Cách thêm -ing</a><a href="#to-v">V-ing hay to V?</a><a href="#dau-hieu">Dấu hiệu</a><a href="#ielts">IELTS Speaking</a><a href="#loi">Lỗi hay gặp</a><a href="#tom-tat">Tóm tắt</a><a href="#bai-tap">Bài tập</a>
+</nav>
+
+<section class="band" id="la-gi">
+  <div class="wrap">
+    <h2>Muốn nói “thích làm gì”, dùng động từ cảm xúc + V-ing</h2>
+    <p class="lead">Trong tiếng Việt ta nói “tôi thích <b>đọc</b> sách”, động từ “đọc” giữ nguyên. Tiếng Anh thì khác: sau <mark>like</mark>, <mark>love</mark>, <mark>enjoy</mark>, <mark>hate</mark>… động từ thứ hai phải <b>thêm -ing</b>. Ta gọi dạng này là <b>V-ing</b> (danh động từ): biến một hành động thành “một việc” để thích hoặc ghét.</p>
+    <ul class="ex">
+      <li>I <mark>like</mark> read<span class="g">ing</span> books.<span class="vi">Tôi thích đọc sách.</span></li>
+      <li>She <mark>loves</mark> danc<span class="g">ing</span>.<span class="vi">Cô ấy rất thích nhảy.</span></li>
+      <li>They <mark>hate</mark> gett<span class="g">ing</span> up early.<span class="vi">Họ ghét dậy sớm.</span></li>
+    </ul>
+    <div class="tip"><b>Mẹo nhớ:</b> “Thích, ghét, mê, ngại: động từ sau thêm <b>-ing</b>.” Hãy nhìn thang trái tim ở trên: từ <b>love</b> (5 tim) xuống <b>hate</b> (0 tim).</div>
+  </div>
+</section>
+
+<section class="band alt" id="cong-thuc">
+  <div class="wrap">
+    <h2>Công thức: giống thì hiện tại đơn, chỉ thêm V-ing phía sau</h2>
+    <p>Like, love, enjoy, hate là <b>động từ thường</b>. Vì vậy câu phủ định và câu hỏi dùng <b>do / does</b>, và với He / She / It phải thêm <b>-s</b>.</p>
+
+    <div class="rule">
+      <h3>Câu khẳng định</h3>
+      <div class="form"><span class="chip">Chủ ngữ</span><span class="chip a">like / love / enjoy / hate (+s)</span><span class="chip v">V-ing</span><span class="chip">…</span></div>
+      <ul class="ex">
+        <li>I <mark>enjoy</mark> cook<span class="g">ing</span>.<span class="vi">Tôi thích nấu ăn.</span></li>
+        <li>My brother <mark>likes</mark> play<span class="g">ing</span> games.<span class="vi">Em trai tôi thích chơi game. (He → likes)</span></li>
+      </ul>
+    </div>
+
+    <div class="rule">
+      <h3>Câu phủ định</h3>
+      <div class="form"><span class="chip">Chủ ngữ</span><span class="chip b">don’t / doesn’t</span><span class="chip a">like / enjoy…</span><span class="chip v">V-ing</span></div>
+      <ul class="ex">
+        <li>I <b>don’t</b> <mark>like</mark> runn<span class="g">ing</span>.<span class="vi">Tôi không thích chạy bộ.</span></li>
+        <li>She <b>doesn’t</b> <mark>enjoy</mark> shopp<span class="g">ing</span>.<span class="vi">Cô ấy không thích đi mua sắm. (sau doesn’t: enjoy không có -s)</span></li>
+      </ul>
+    </div>
+
+    <div class="rule">
+      <h3>Câu hỏi và trả lời ngắn</h3>
+      <div class="form"><span class="chip b">Do / Does</span><span class="chip">chủ ngữ</span><span class="chip a">like…</span><span class="chip v">V-ing</span><span class="chip">?</span></div>
+      <ul class="ex">
+        <li><b>Do</b> you <mark>like</mark> swimm<span class="g">ing</span>? – Yes, I <b>do</b>. / No, I <b>don’t</b>.<span class="vi">Bạn có thích bơi không? – Có. / Không.</span></li>
+        <li><b>Does</b> he <mark>enjoy</mark> travell<span class="g">ing</span>? – Yes, he <b>does</b>.<span class="vi">Anh ấy có thích đi du lịch không? – Có.</span></li>
+      </ul>
+    </div>
+
+    <h3>Các từ cùng nhóm (đều + V-ing)</h3>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><b>love</b></td><td>rất thích, mê</td><td>I love listen<span class="g">ing</span> to music.</td></tr>
+        <tr><td><b>enjoy</b></td><td>thích thú, tận hưởng</td><td>We enjoy walk<span class="g">ing</span> in the park.</td></tr>
+        <tr><td><b>like</b></td><td>thích</td><td>He likes tak<span class="g">ing</span> photos.</td></tr>
+        <tr><td><b>prefer</b></td><td>thích … hơn</td><td>I prefer read<span class="g">ing</span> to watch<span class="g">ing</span> TV.</td></tr>
+        <tr><td><b>don’t mind</b></td><td>không phiền, thấy bình thường</td><td>I don’t mind wait<span class="g">ing</span>.</td></tr>
+        <tr><td><b>don’t like</b></td><td>không thích</td><td>She doesn’t like driv<span class="g">ing</span>.</td></tr>
+        <tr><td><b>hate</b></td><td>ghét</td><td>They hate do<span class="g">ing</span> homework.</td></tr>
+        <tr><td><b>can’t stand</b></td><td>không chịu nổi</td><td>I can’t stand wait<span class="g">ing</span> in traffic.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tip"><b>Thích một đồ vật?</b> Sau like/love/hate cũng có thể là <b>danh từ</b>: I like <b>music</b>. She loves <b>cats</b>. Chỉ khi là <b>hành động</b> thì mới cần V-ing.</div>
+  </div>
+</section>
+
+<section class="band" id="them-ing">
+  <div class="wrap">
+    <h2>Cách thêm -ing: bốn quy tắc chính tả</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Quy tắc</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. Thông thường:</b> thêm -ing</td><td>read → read<span class="g">ing</span>, play → play<span class="g">ing</span>, watch → watch<span class="g">ing</span></td></tr>
+        <tr><td><b>2. Tận cùng -e câm:</b> bỏ e, thêm -ing</td><td>dance → danc<span class="g">ing</span>, write → writ<span class="g">ing</span>, ride → rid<span class="g">ing</span> (nhưng see → see<span class="g">ing</span>)</td></tr>
+        <tr><td><b>3. Một nguyên âm + một phụ âm cuối</b> (từ ngắn): gấp đôi phụ âm</td><td>swim → swimm<span class="g">ing</span>, run → runn<span class="g">ing</span>, shop → shopp<span class="g">ing</span>, get → gett<span class="g">ing</span>, sit → sitt<span class="g">ing</span></td></tr>
+        <tr><td><b>4. Tận cùng -ie:</b> đổi thành y, thêm -ing</td><td>lie → ly<span class="g">ing</span>, die → dy<span class="g">ing</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="tip"><b>Lưu ý:</b> không gấp đôi w, x, y: play → playing, fix → fixing, snow → snowing. Travel: tiếng Anh Anh viết <b>travelling</b>, Anh Mỹ viết <b>traveling</b>, đều đúng.</div>
+  </div>
+</section>
+
+<section class="band alt" id="to-v">
+  <div class="wrap">
+    <h2>V-ing hay to V? Ba nhóm cần nhớ</h2>
+    <div class="rule">
+      <h3>Nhóm 1: CHỈ dùng V-ing</h3>
+      <p><mark>enjoy</mark> <mark>don’t mind</mark> <mark>can’t stand</mark> <mark>be interested in</mark> <mark>be good at</mark> <mark>be fond of</mark></p>
+      <ul class="ex">
+        <li>I enjoy swimm<span class="g">ing</span>. <span class="bad">I enjoy to swim.</span><span class="vi">Tôi thích bơi.</span></li>
+        <li>She is interested <b>in</b> learn<span class="g">ing</span> Korean.<span class="vi">Cô ấy quan tâm đến việc học tiếng Hàn. (Sau giới từ in, at, of… luôn là V-ing.)</span></li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>Nhóm 2: V-ing hoặc to V đều được</h3>
+      <p><mark>like</mark> <mark>love</mark> <mark>hate</mark> <mark>prefer</mark> nghĩa gần như nhau. Khi nói về <b>sở thích chung</b>, dùng V-ing tự nhiên hơn, nhất là trong IELTS.</p>
+      <ul class="ex">
+        <li>I like read<span class="g">ing</span>. = I like to read.<span class="vi">Tôi thích đọc sách.</span></li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>Nhóm 3: would like / would love = MUỐN → to V</h3>
+      <p>Thêm <b>would</b> (viết tắt ’d) thì nghĩa đổi thành “muốn” (một lần, trong tương lai), và phải dùng <b>to V</b>.</p>
+      <ul class="ex">
+        <li>I <b>like</b> travell<span class="g">ing</span>.<span class="vi">Tôi thích đi du lịch. (sở thích chung)</span></li>
+        <li>I<b>’d like to</b> travel to Japan.<span class="vi">Tôi muốn đi du lịch Nhật Bản. (mong muốn)</span></li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>Prefer: thích A hơn B</h3>
+      <div class="form"><span class="chip a">prefer</span><span class="chip v">V-ing</span><span class="chip b">to</span><span class="chip v">V-ing</span></div>
+      <ul class="ex">
+        <li>I prefer walk<span class="g">ing</span> <b>to</b> driv<span class="g">ing</span>.<span class="vi">Tôi thích đi bộ hơn lái xe. (dùng to, không dùng than)</span></li>
+        <li>She prefers tea <b>to</b> coffee.<span class="vi">Cô ấy thích trà hơn cà phê.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="dau-hieu">
+  <div class="wrap">
+    <h2>Dấu hiệu nhận biết</h2>
+    <h3>1. Thấy động từ chỉ cảm xúc → động từ sau thêm -ing</h3>
+    <p><mark>love</mark> <mark>like</mark> <mark>enjoy</mark> <mark>prefer</mark> <mark>don’t mind</mark> <mark>hate</mark> <mark>can’t stand</mark></p>
+    <h3>2. Thấy giới từ → động từ sau thêm -ing</h3>
+    <p>interested <b>in</b>, good <b>at</b>, fond <b>of</b>, keen <b>on</b>, <b>into</b> (I’m into cooking = tôi mê nấu ăn)</p>
+    <h3>3. Thấy would / ’d → to V</h3>
+    <p>I’d like <b>to</b> go…, Would you like <b>to</b> come…?</p>
+    <h3>4. Câu hỏi về sở thích</h3>
+    <ul class="ex">
+      <li><b>What do you like doing</b> in your free time?<span class="vi">Bạn thích làm gì lúc rảnh?</span></li>
+      <li><b>Do you enjoy</b> cooking?<span class="vi">Bạn có thích nấu ăn không?</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt" id="ielts">
+  <div class="wrap">
+    <h2>Dùng trong IELTS Speaking Part 1</h2>
+    <p>Part 1 hỏi rất nhiều về sở thích. Công thức trả lời dễ nhớ: <b>trả lời + lý do + ví dụ</b>, 2 đến 3 câu, và đổi từ (love, enjoy, don’t mind) thay vì lặp lại “like”.</p>
+    <div class="qa"><p class="qq">Do you like reading?</p><p>Yes, I do. I really <mark>enjoy</mark> read<span class="g">ing</span> novels, especially before bed, because it helps me relax.<span class="vi">Có. Tôi rất thích đọc tiểu thuyết, nhất là trước khi ngủ, vì nó giúp tôi thư giãn.</span></p></div>
+    <div class="qa"><p class="qq">What do you like doing at the weekend?</p><p>I <mark>love</mark> go<span class="g">ing</span> out with my friends. We usually go to a café. I also <mark>don’t mind</mark> stay<span class="g">ing</span> at home and cook<span class="g">ing</span>.<span class="vi">Tôi rất thích đi chơi với bạn. Chúng tôi thường đi cà phê. Tôi cũng không ngại ở nhà nấu ăn.</span></p></div>
+    <div class="qa"><p class="qq">Is there anything you don’t like doing?</p><p>Yes, I <mark>hate</mark> do<span class="g">ing</span> housework, especially wash<span class="g">ing</span> the dishes.<span class="vi">Có, tôi ghét làm việc nhà, nhất là rửa bát.</span></p></div>
+    <div class="tip"><b>Cụm “ăn điểm” dễ dùng:</b> I’m really <b>into</b> + V-ing (tôi rất mê) · I’m <b>keen on</b> + V-ing · I’m <b>a big fan of</b> + V-ing / N · I <b>can’t stand</b> + V-ing.</div>
+  </div>
+</section>
+
+<section class="band" id="loi">
+  <div class="wrap">
+    <h2>Lỗi người Việt hay gặp</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead>
+      <tbody id="errs"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band alt" id="tom-tat">
+  <div class="wrap">
+    <h2>Bảng tóm tắt</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Trường hợp</th><th>Công thức</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td>Khẳng định</td><td>S + like/love/enjoy/hate(+s) + <b>V-ing</b></td><td>She loves sing<span class="g">ing</span>.</td></tr>
+        <tr><td>Phủ định</td><td>S + don’t/doesn’t + like + <b>V-ing</b></td><td>I don’t like runn<span class="g">ing</span>.</td></tr>
+        <tr><td>Câu hỏi</td><td>Do/Does + S + like + <b>V-ing</b>?</td><td>Do you like cook<span class="g">ing</span>?</td></tr>
+        <tr><td>Chỉ V-ing</td><td>enjoy, don’t mind, can’t stand + <b>V-ing</b></td><td>I don’t mind wait<span class="g">ing</span>.</td></tr>
+        <tr><td>Sau giới từ</td><td>interested in / good at + <b>V-ing</b></td><td>He’s good at draw<span class="g">ing</span>.</td></tr>
+        <tr><td>Thích hơn</td><td>prefer + V-ing + <b>to</b> + V-ing</td><td>I prefer walk<span class="g">ing</span> to driv<span class="g">ing</span>.</td></tr>
+        <tr><td>Muốn</td><td>would like / ’d like + <b>to V</b></td><td>I’d like to visit Hue.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" id="bai-tap">
+  <div class="wrap">
+    <h2>Bài tập: từ dễ đến khó</h2>
+    <p>Làm lần lượt từ Phần 1 đến Phần 6. Bấm vào đáp án để biết đúng hay sai ngay, kèm giải thích. Tiến độ được lưu trên máy này, lần sau mở lại vẫn còn. Mỗi phần có nút “Làm lại”.</p>
+    <div id="ex"></div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Bài 13 · Like, love, hate + V-ing. Bài trước: Bài 12. Bài tiếp theo: Bài 14.</div></footer>
+
+<div class="total" aria-live="polite"><span id="tt">Đã đúng 0 câu</span><span class="bar"><i id="tb"></i></span><button id="wipe" type="button">Xoá tiến độ</button></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>' '+s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:]/g,' ').replace(/\s+/g,' ').trim()+' ';
+const N=s=>norm(s).replace(/ don't /g,' do not ').replace(/ doesn't /g,' does not ').replace(/ can't /g,' cannot ').replace(/ can not /g,' cannot ').replace(/ i'm /g,' i am ').replace(/ i'd /g,' i would ').replace(/ he's /g,' he is ').replace(/ she's /g,' she is ').replace(/traveling/g,'travelling').trim();
+const canSpeak='speechSynthesis' in window;
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const spk='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const ing=s=>esc(s).replace(/\|ing/g,'<u>ing</u>');
+
+const ladder=[
+ ['love','/lʌv/',5,'rất thích, mê','I love cook|ing.','I love cooking.'],
+ ['enjoy','/ɪnˈdʒɔɪ/',4,'thích thú, tận hưởng','She enjoys swimm|ing.','She enjoys swimming.'],
+ ['like','/laɪk/',3,'thích','We like walk|ing.','We like walking.'],
+ ['don’t mind','/dəʊnt maɪnd/',2,'không phiền, thấy bình thường','I don’t mind wait|ing.','I don\'t mind waiting.'],
+ ['don’t like','/dəʊnt laɪk/',1,'không thích','He doesn’t like runn|ing.','He doesn\'t like running.'],
+ ['hate / can’t stand','/heɪt/ /kɑːnt stænd/',0,'ghét, không chịu nổi','They hate gett|ing up early.','They hate getting up early.']];
+document.getElementById('ladder').innerHTML=ladder.map(([w,ipa,n,m,e,s])=>`<div class="rung"><div><b>${esc(w)}</b>${canSpeak?`<button class="spk" data-say="${esc(s)}" aria-label="Nghe câu ví dụ ${esc(w)}">${spk}</button>`:''}<span class="ipa">${esc(ipa)}</span></div><div class="hearts" aria-label="${n} trên 5 trái tim">${Array.from({length:5},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<n?'on':''}"><use href="#h"/></svg>`).join('')}</div><div class="mean"><i>${ing(e)}</i>${esc(m)}</div></div>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+
+const errs=[
+ ['I like read books.','I like reading books.','Sau like, động từ phải ở dạng V-ing (hoặc to V), không để nguyên mẫu.'],
+ ['I enjoy to swim.','I enjoy swimming.','Enjoy chỉ đi với V-ing.'],
+ ['She like cooking.','She likes cooking.','She/He/It → likes, loves, enjoys (thêm -s).'],
+ ['I am enjoy playing games.','I enjoy playing games.','Enjoy là động từ thường, không thêm am/is/are.'],
+ ['I would like going to Japan.','I would like to go to Japan.','Would like = muốn → to V.'],
+ ['I prefer tea than coffee.','I prefer tea to coffee.','Prefer A to B, không dùng than.'],
+ ['I like very much football.','I like football very much.','Very much đứng cuối câu, sau đồ vật/hoạt động.'],
+ ['I interested in cooking.','I am interested in cooking.','Interested là tính từ, cần am/is/are phía trước.'],
+ ['swiming, runing, danceing','swimming, running, dancing','Nhớ quy tắc chính tả: gấp đôi phụ âm, bỏ e câm.']];
+document.getElementById('errs').innerHTML=errs.map(([a,b,c])=>`<tr><td data-l="Sai"><span class="bad">${esc(a)}</span></td><td data-l="Đúng"><span class="good">${esc(b)}</span></td><td data-l="Vì sao">${esc(c)}</td></tr>`).join('');
+
+/* ---------- exercise data ---------- */
+const L=[
+{id:'p1',t:'Phần 1: Nhận biết',lv:'Rất dễ',how:'Chạm vào động từ dạng V-ing đứng sau từ chỉ cảm xúc.',type:'tap',items:[
+ ['I love listening to music.','listening','Love + V-ing: listening.'],
+ ['My sister enjoys cooking for the family.','cooking','Enjoy + V-ing: cooking.'],
+ ['They hate getting up early.','getting','get → getting (gấp đôi t).'],
+ ['Do you like swimming in the sea?','swimming','swim → swimming (gấp đôi m).'],
+ ['He doesn’t mind waiting for the bus.','waiting','Don’t / doesn’t mind + V-ing.'],
+ ['We can’t stand watching horror films.','watching','Can’t stand + V-ing.']]},
+{id:'p2',t:'Phần 2: Chọn đáp án đúng',lv:'Dễ',how:'Chọn một đáp án. Đọc giải thích sau mỗi câu.',type:'mcq',items:[
+ ['I enjoy ___ books in the evening.',['read','reading','to read'],1,'Enjoy chỉ đi với V-ing.'],
+ ['She ___ playing badminton.',['like','likes','liking'],1,'She → likes (thêm -s).'],
+ ['dance + -ing = ?',['danceing','dancing','danccing'],1,'Tận cùng -e câm: bỏ e rồi thêm -ing.'],
+ ['run + -ing = ?',['runing','running','runeing'],1,'Một nguyên âm + một phụ âm cuối: gấp đôi phụ âm → running.'],
+ ['I don’t mind ___ the dishes.',['washing','to wash','wash'],0,'Don’t mind chỉ đi với V-ing.'],
+ ['I’d like ___ a coffee, please.',['having','to have','have'],1,'’d like = would like = muốn → to V.'],
+ ['___ you like cooking? – Yes, I do.',['Are','Do','Does'],1,'Like là động từ thường, câu hỏi với you dùng Do.'],
+ ['I prefer walking ___ driving.',['than','to','for'],1,'Prefer A to B.'],
+ ['My brother is interested ___ taking photos.',['on','in','at'],1,'Interested in + V-ing.'],
+ ['Câu nào đúng?',['I like very much football.','I like football very much.','I very much like play football.'],1,'Very much đứng cuối câu, sau football.']]},
+{id:'p3',t:'Phần 3: Điền vào đoạn văn',lv:'Trung bình',how:'Đọc đoạn văn của Minh. Viết dạng đúng của từ trong ngoặc rồi bấm Kiểm tra.',type:'para',
+ text:'Hi, I’m Minh. In my free time, I love [[0]] (play) football with my friends. I also enjoy [[1]] (swim) at the weekend. My sister Lan [[2]] (like) dancing, but she hates [[3]] (get) up early. My parents don’t mind [[4]] (cook) dinner for us. I prefer reading comics [[5]] (to / than) watching TV. Next summer, I would like [[6]] (visit) Da Nang.',
+ items:[
+ [['playing','to play'],'Love + V-ing (to play cũng đúng, nhưng playing tự nhiên hơn khi nói sở thích).'],
+ [['swimming'],'Enjoy chỉ + V-ing. swim → swimming.'],
+ [['likes'],'My sister Lan = she → likes.'],
+ [['getting','to get'],'Hate + V-ing. get → getting.'],
+ [['cooking'],'Don’t mind chỉ + V-ing.'],
+ [['to'],'Prefer A to B.'],
+ [['to visit'],'Would like = muốn → to V.']]},
+{id:'p4',t:'Phần 4: Tìm và sửa lỗi sai',lv:'Khó',how:'Mỗi câu có MỘT lỗi. Sửa trực tiếp trong ô rồi bấm Kiểm tra.',type:'fix',items:[
+ ['I like read books.',['I like reading books.','I like to read books.'],'Sau like dùng V-ing (hoặc to V).'],
+ ['She enjoys to cook.',['She enjoys cooking.'],'Enjoy chỉ đi với V-ing.'],
+ ['My mother love gardening.',['My mother loves gardening.'],'My mother = she → loves.'],
+ ['I don’t mind to help you.',['I don’t mind helping you.'],'Don’t mind + V-ing.'],
+ ['He is enjoy playing games.',['He enjoys playing games.'],'Enjoy là động từ thường: bỏ is, thêm -s.'],
+ ['I would like going to Japan.',['I would like to go to Japan.'],'Would like = muốn → to V.'],
+ ['I prefer tea than coffee.',['I prefer tea to coffee.'],'Prefer A to B, không dùng than.'],
+ ['We love swiming in the river.',['We love swimming in the river.'],'swim → swimming (gấp đôi m).']]},
+{id:'p5',t:'Phần 5: Sắp xếp thành câu đúng',lv:'Khó',how:'Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.',type:'order',items:[
+ [['I','really','enjoy','listening','to music'],'I really enjoy listening to music.','Really đứng trước enjoy; enjoy + V-ing.'],
+ [['she','doesn’t','like','getting up','early'],'She doesn’t like getting up early.','Phủ định: doesn’t + like + V-ing.'],
+ [['do','you','like','cooking','?'],'Do you like cooking?','Câu hỏi: Do + you + like + V-ing?'],
+ [['my father','can’t stand','waiting','in traffic'],'My father can’t stand waiting in traffic.','Can’t stand + V-ing.'],
+ [['I','prefer','walking','to','driving'],'I prefer walking to driving.','Prefer V-ing to V-ing.'],
+ [['I','would like','to learn','the guitar'],'I would like to learn the guitar.','Would like + to V.']]},
+{id:'p6',t:'Phần 6: Dịch và nói kiểu IELTS Speaking Part 1',lv:'Khó nhất',how:'Dịch sang tiếng Anh rồi bấm Kiểm tra. Nếu khác câu mẫu, hãy tự so sánh: đã dùng V-ing chưa, có thêm -s với He/She chưa? Ba câu cuối là câu hỏi IELTS thật: viết 2–3 câu về bạn rồi đọc to.',type:'write',items:[
+ ['Tôi rất thích đọc sách.',['I love reading books.','I love reading.','I really like reading books.','I really like reading.','I really enjoy reading.','I really enjoy reading books.','I like reading books very much.','I like reading very much.','I love to read books.','I love to read.'],'Love / really like / really enjoy + V-ing.'],
+ ['Em gái tôi thích vẽ tranh.',['My sister likes drawing.','My younger sister likes drawing.','My little sister likes drawing.','My sister likes painting.','My younger sister likes painting.','My little sister likes painting.','My sister likes drawing pictures.','My younger sister likes drawing pictures.','My little sister likes drawing pictures.'],'Sister = she → likes. Vẽ tranh = drawing / painting.'],
+ ['Tôi không thích dậy sớm.',['I don’t like getting up early.','I don’t like waking up early.','I don’t like to get up early.','I don’t like to wake up early.'],'Don’t like + V-ing. get → getting.'],
+ ['Bạn có thích nấu ăn không?',['Do you like cooking?','Do you enjoy cooking?','Do you like to cook?'],'Câu hỏi: Do you like + V-ing?'],
+ ['Tôi thích đi bộ hơn lái xe.',['I prefer walking to driving.'],'Prefer V-ing to V-ing.'],
+ ['Tôi muốn học tiếng Nhật.',['I would like to learn Japanese.','I’d like to learn Japanese.','I would like to study Japanese.','I’d like to study Japanese.','I want to learn Japanese.','I want to study Japanese.'],'“Muốn” = would like / want + to V.'],
+ ['IELTS: Do you like reading?',null,'Câu mẫu: Yes, I do. I really enjoy reading novels, especially before bed, because it helps me relax.'],
+ ['IELTS: What do you like doing in your free time?',null,'Câu mẫu: I love listening to music and I enjoy going for a walk in the park. I don’t really like watching TV.'],
+ ['IELTS: Is there anything you don’t like doing?',null,'Câu mẫu: Yes, I hate doing housework, especially washing the dishes. But I don’t mind cooking.']]}
+];
+
+/* ---------- saved progress ---------- */
+const KEY='ielts-b13';
+let S={a:{},d:{}};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object'){S.a=r.a||{};S.d=r.d||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+let seed=13;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const shuffle=a=>{let b=a.map((x,i)=>[x,i]);do{b=b.map(x=>[x,rnd()]).sort((p,q)=>p[1]-q[1]).map(x=>x[0])}while(b.length>2&&b.every((x,i)=>x[1]===i));return b};
+
+const scored=l=>l.items.filter(i=>!(l.type==='write'&&i[1]===null)).length;
+const total=L.reduce((s,l)=>s+scored(l),0);
+const upd=()=>{let ok=0;for(const l of L){let c=0;for(const k in S.a)if(k.startsWith(l.id+'-')&&S.a[k].ok)c++;ok+=c;const el=document.getElementById('s-'+l.id);if(el)el.textContent=`Đúng ${c}/${scored(l)}`}
+ document.getElementById('tt').textContent=`Đã đúng ${ok}/${total} câu`;document.getElementById('tb').style.width=(ok/total*100)+'%'};
+/* a shown answer stays wrong; otherwise the latest check counts */
+const mark=(l,i,ok,v,shown)=>{const k=l+'-'+i,o=S.a[k];if(o&&o.s)ok=false;S.a[k]={ok,v,s:shown||(o&&o.s)||false};save();upd()};
+
+const fb=(ok,msg,ans)=>`<div class="fb ${ok===null?'info':ok?'ok':'no'}"><b class="k">${ok===null?'So sánh với câu mẫu':ok?'Đúng rồi!':'Chưa đúng.'}</b>${ans?`Đáp án: <b>${esc(ans)}</b><br>`:''}${esc(msg)}</div>`;
+
+const renderQ=(l,it,i)=>{
+ const n=`<span class="n">${i+1}.</span>`,h=`data-l="${l.id}" data-i="${i}"`;
+ if(l.type==='tap'){const ws=it[0].split(' ');return `<div class="q" ${h}>${n}${ws.map(w=>`<button class="w" data-w="${esc(w.replace(/[.,?]/g,'').toLowerCase())}">${esc(w)}</button>`).join(' ')}<div class="f"></div></div>`}
+ if(l.type==='mcq')return `<div class="q" ${h}>${n}${esc(it[0])}<div class="opts">${it[1].map((o,j)=>`<button class="o" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="f"></div></div>`;
+ if(l.type==='order'){const tiles=shuffle(it[0]);return `<div class="q" ${h}>${n}<span class="how">Ghép ${it[0].length} ô thành câu:</span><div class="line" aria-label="Câu của bạn"></div><div class="bank">${tiles.map(([w,k])=>`<button class="tile" data-k="${k}">${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn" data-act="check">Kiểm tra</button><button class="btn ghost" data-act="clear">Xoá</button></div><div class="f"></div></div>`}
+ if(l.type==='fix')return `<div class="q" ${h}>${n}<span class="bad">${esc(it[0])}</span><input class="t" value="${esc(it[0])}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu đã sửa ${i+1}" style="margin-top:8px"><div class="row"><button class="btn" data-act="check">Kiểm tra</button><button class="btn ghost" data-act="show">Xem đáp án</button></div><div class="f"></div></div>`;
+ if(l.type==='write')return `<div class="q" ${h}>${n}<b>${esc(it[0])}</b><textarea rows="${it[1]?2:3}" autocapitalize="sentences" spellcheck="false" aria-label="Câu trả lời ${i+1}" style="margin-top:8px">${esc(S.d[l.id+'-'+i]||'')}</textarea><div class="row"><button class="btn" data-act="check">${it[1]?'Kiểm tra':'Xem câu mẫu'}</button>${it[1]?'<button class="btn ghost" data-act="show">Xem đáp án</button>':''}${canSpeak&&!it[1]?`<button class="btn ghost" data-act="hear">Nghe câu mẫu</button>`:''}</div><div class="f"></div></div>`;
+};
+const renderPara=l=>`<div class="q" data-l="${l.id}" data-i="all"><div class="para">${esc(l.text).replace(/\[\[(\d)\]\]/g,(_,k)=>`<span class="bn">${+k+1}</span><input class="t xs" data-b="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Chỗ trống ${+k+1}">`).replace(/\(([^)]+)\)/g,'<em>($1)</em>')}</div><div class="row"><button class="btn" data-act="check">Kiểm tra</button><button class="btn ghost" data-act="show">Xem đáp án</button></div><div class="f"></div></div>`;
+const renderL=l=>`<header><h3>${l.t}</h3><span class="tag">${l.lv}</span><span class="score" id="s-${l.id}"></span></header><p class="how">${l.how}</p>${l.type==='para'?renderPara(l):l.items.map((it,i)=>renderQ(l,it,i)).join('')}<div class="row"><button class="btn ghost" data-act="reset">Làm lại phần này</button></div>`;
+const ex=document.getElementById('ex');
+const byId=id=>L.find(l=>l.id===id);
+
+/* ---------- answering (used for live clicks and for restoring) ---------- */
+const doTap=(q,l,i,w,live)=>{const it=l.items[i],f=q.querySelector('.f'),ok=w===it[1];q.querySelectorAll('.w').forEach(x=>{if(x.dataset.w===w)x.classList.add(ok?'ok':'no');if(x.dataset.w===it[1])x.classList.add('ok')});q.dataset.done=1;f.innerHTML=fb(ok,it[2],ok?'':it[1]);if(live)mark(l.id,i,ok,w)};
+const doMcq=(q,l,i,j,live)=>{const it=l.items[i],f=q.querySelector('.f'),ok=j===it[2];q.querySelectorAll('.o').forEach((x,k)=>{x.disabled=true;if(k===it[2])x.classList.add('ok');if(k===j&&!ok)x.classList.add('no')});f.innerHTML=fb(ok,it[3],ok?'':it[1][it[2]]);if(live)mark(l.id,i,ok,j)};
+const doOrder=(q,l,i,keys,live)=>{const it=l.items[i],f=q.querySelector('.f'),line=q.querySelector('.line');
+ if(!live){keys.forEach(k=>{const t=q.querySelector(`.bank .tile[data-k="${k}"]`);if(t){addTile(line,t)}})}
+ const got=[...line.children];if(got.length<it[0].length){f.innerHTML='<div class="fb info">Bạn chưa dùng hết các ô từ.</div>';return}
+ const ok=N(got.map(x=>x.textContent).join(' '))===N(it[1]);f.innerHTML=fb(ok,it[2],ok?'':it[1]);if(live)mark(l.id,i,ok,got.map(x=>+x.dataset.k))};
+const addTile=(line,b)=>{const c=document.createElement('button');c.className='tile';c.dataset.k=b.dataset.k;c.dataset.from='1';c.textContent=b.textContent;line.appendChild(c);b.classList.add('used')};
+const doText=(q,l,i,act,live)=>{const it=l.items[i],f=q.querySelector('.f'),inp=q.querySelector('input,textarea'),acc=it[1];
+ if(act==='show'){f.innerHTML=fb(false,it[2],acc[0]).replace('Chưa đúng.','Đáp án');if(live)mark(l.id,i,false,inp.value,true);return}
+ const v=N(inp.value);if(!v){f.innerHTML='<div class="fb info">Hãy viết câu trả lời trước nhé.</div>';return}
+ const ok=acc.some(a=>N(a)===v);inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok&&l.type!=='write');
+ if(l.type==='write'&&!ok)f.innerHTML=fb(null,it[2]+' Nếu câu của bạn đúng ngữ pháp và đúng nghĩa thì vẫn tốt.',acc[0]);
+ else f.innerHTML=fb(ok,it[2],ok?'':acc[0]);
+ if(live)mark(l.id,i,ok,inp.value)};
+const doPara=(q,l,act,live)=>{const f=q.querySelector('.f');let rows=[],any=false;
+ q.querySelectorAll('input[data-b]').forEach(inp=>{const k=+inp.dataset.b,it=l.items[k],v=N(inp.value);
+  if(act==='show'){rows.push(`<li><b>${esc(it[0][0])}</b> · ${esc(it[1])}</li>`);if(live&&!(S.a[l.id+'-'+k]||{}).ok)mark(l.id,k,false,inp.value,true);return}
+  if(!v){inp.classList.remove('ok','no');rows.push('<li>(chưa điền)</li>');return}
+  any=true;const ok=it[0].some(a=>N(a)===v);inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok);
+  rows.push(`<li>${ok?'Đúng':'Chưa đúng, đáp án: <b>'+esc(it[0][0])+'</b>'} · ${esc(it[1])}</li>`);if(live)mark(l.id,k,ok,inp.value)});
+ if(act!=='show'&&!any){f.innerHTML='<div class="fb info">Hãy điền ít nhất một chỗ trống trước nhé.</div>';return}
+ f.innerHTML=`<div class="fb info"><b class="k">${act==='show'?'Đáp án':'Kết quả'}</b><ol>${rows.join('')}</ol></div>`};
+
+const restoreL=l=>{const box=document.getElementById(l.id);
+ if(l.type==='para'){const q=box.querySelector('.q');let has=false,shown=false;q.querySelectorAll('input[data-b]').forEach(inp=>{const o=S.a[l.id+'-'+inp.dataset.b];if(o){inp.value=o.v||'';has=true;if(o.s)shown=true}});if(has)doPara(q,l,'check',false);if(shown){const keep=q.querySelector('.f').innerHTML;doPara(q,l,'show',false);q.querySelector('.f').innerHTML=keep+q.querySelector('.f').innerHTML}return}
+ l.items.forEach((it,i)=>{const o=S.a[l.id+'-'+i];if(!o)return;const q=box.querySelector(`.q[data-i="${i}"]`);
+  if(l.type==='tap')doTap(q,l,i,o.v,false);
+  else if(l.type==='mcq')doMcq(q,l,i,o.v,false);
+  else if(l.type==='order'&&Array.isArray(o.v))doOrder(q,l,i,o.v,false);
+  else if(l.type==='fix'||l.type==='write'){const inp=q.querySelector('input,textarea');if(o.v!=null)inp.value=o.v;doText(q,l,i,o.s?'show':'check',false)}})};
+
+const draw=l=>{const box=document.getElementById(l.id);box.innerHTML=renderL(l);restoreL(l)};
+ex.innerHTML=L.map(l=>`<div class="lvl" id="${l.id}"></div>`).join('');
+L.forEach(draw);
+
+ex.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.act==='reset'){const l=byId(b.closest('.lvl').id);for(const k in S.a)if(k.startsWith(l.id+'-'))delete S.a[k];for(const k in S.d)if(k.startsWith(l.id+'-'))delete S.d[k];save();seed=13+Date.now()%97;draw(l);upd();return}
+ const q=b.closest('.q');if(!q)return;const l=byId(q.dataset.l);
+ if(l.type==='para'){if(b.dataset.act)doPara(q,l,b.dataset.act,true);return}
+ const i=+q.dataset.i,it=l.items[i];
+ if(l.type==='tap'&&b.classList.contains('w')){if(!q.dataset.done)doTap(q,l,i,b.dataset.w,true);return}
+ if(l.type==='mcq'&&b.classList.contains('o')){doMcq(q,l,i,+b.dataset.j,true);return}
+ if(l.type==='order'){const line=q.querySelector('.line'),f=q.querySelector('.f');
+  if(b.classList.contains('tile')&&!b.dataset.from){addTile(line,b);f.innerHTML='';return}
+  if(b.classList.contains('tile')&&b.dataset.from){q.querySelector(`.bank .tile[data-k="${b.dataset.k}"]`).classList.remove('used');b.remove();f.innerHTML='';return}
+  if(b.dataset.act==='clear'){line.innerHTML='';q.querySelectorAll('.bank .tile').forEach(x=>x.classList.remove('used'));f.innerHTML='';return}
+  if(b.dataset.act==='check'){doOrder(q,l,i,null,true);return}}
+ if(l.type==='write'&&!it[1]){if(b.dataset.act==='hear'){say(it[2].replace(/^Câu mẫu: /,''));return}
+  if(b.dataset.act==='check')q.querySelector('.f').innerHTML=fb(null,it[2]+' Tự kiểm tra: đã dùng V-ing sau love / like / enjoy chưa? Có lý do hoặc ví dụ chưa?');return}
+ if((l.type==='fix'||l.type==='write')&&b.dataset.act)doText(q,l,i,b.dataset.act,true);
+});
+ex.addEventListener('input',e=>{if(e.target.matches('textarea')){const q=e.target.closest('.q');S.d[q.dataset.l+'-'+q.dataset.i]=e.target.value;save()}});
+ex.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.t')){e.preventDefault();e.target.closest('.q').querySelector('[data-act=check]').click()}});
+
+const wipe=document.getElementById('wipe');let armed=0;
+wipe.addEventListener('click',()=>{if(!armed){armed=setTimeout(()=>{armed=0;wipe.textContent='Xoá tiến độ'},4000);wipe.textContent='Bấm lần nữa để xoá';return}
+ clearTimeout(armed);armed=0;wipe.textContent='Xoá tiến độ';S={a:{},d:{}};save();L.forEach(draw);upd()});
+upd();
+}
+</script>
+</body>
+</html>

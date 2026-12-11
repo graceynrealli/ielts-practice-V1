@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 09: Tính từ và trạng từ</title>
+<meta name="claude:search" content="Bài học tiếng Anh căn bản bằng tiếng Việt về tính từ và trạng từ chỉ cách thức (adjectives and adverbs of manner). Giải thích cách dùng, vị trí, đuôi -ly, từ bất quy tắc như good/well, fast, hard, lỗi hay gặp và bảng tóm tắt. Có bảy phần bài tập tương tác từ dễ đến khó, tự chấm điểm và giải thích. Giống một trang sách ngữ pháp kèm sách bài tập.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient teacher, clear and warm, no jargon without a translation.
+   IDEA: a grammar workbook page where every word wears a colour: blue for adjectives, orange for adverbs.
+   PICTURE: two sentence strips with arrows showing what each word describes (noun vs verb).
+   COLOUR and TYPE: cobalt band, white page, orange accent; Be Vietnam Pro throughout.
+   LAYOUT: one reading column, sticky section links, lesson then exercises from easy to hard. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#141a2a,#e8ecf5);--mut:light-dark(#536079,#9aa6c0);
+--adj:light-dark(#1d4ed8,#86a8ff);--adjbg:light-dark(#e6edff,#1a2547);
+--adv:light-dark(#c2410c,#ffa066);--advbg:light-dark(#fff0e6,#3a2213);
+--zone:light-dark(#f3f6fd,#151b2e);--line:light-dark(#d9dfec,#2a3352);
+--ok:light-dark(#137a46,#55d394);--okbg:light-dark(#e6f6ee,#12301f);
+--no:light-dark(#c0262d,#ff8585);--nobg:light-dark(#fdecec,#3a1719);
+--band:light-dark(#1d3fbf,#14245e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.wrap{max-width:760px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.hero{background:var(--band);color:#fff}
+.hero .kick{font-weight:500;opacity:.85;margin:0 0 6px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:0 0 10px;text-wrap:balance;font-weight:800}
+.hero p.lead{margin:0 0 22px;max-width:60ch;opacity:.95}
+.pic{background:#fff;color:#141a2a;border-radius:18px;padding:14px 10px 6px;box-shadow:0 14px 30px rgba(0,0,30,.25)}
+.pic svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:14px;padding:6px 0 8px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:99px;background:var(--zone)}
+nav.scroll a:hover{background:var(--adjbg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+h2{font-size:clamp(23px,4vw,30px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:22px 0 8px}
+section.band+section.band{border-top:1px solid var(--line)}
+.a{color:var(--adj);font-weight:700}.v{color:var(--adv);font-weight:700}
+.n{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.ex{background:var(--zone);border-radius:12px;padding:12px 16px;margin:10px 0}
+.ex p{margin:4px 0}.vi{color:var(--mut);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card.ja{border-top:5px solid var(--adj)}.card.jv{border-top:5px solid var(--adv)}
+.card h3{margin-top:0}
+.tip{border-left:4px solid var(--adv);background:var(--advbg);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{background:var(--zone);font-weight:700}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+ul{padding-left:20px}li{margin:4px 0}
+/* exercises */
+.score{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--zone);border-radius:14px;padding:12px 16px;margin:8px 0 18px}
+.bar{flex:1 1 180px;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.lvl{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--band);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.sc{float:right;font-size:14px;color:var(--mut);font-weight:500}
+.q{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.q .s{margin:0 0 8px}.q .num{color:var(--mut);font-weight:700;margin-right:6px}
+mark{background:var(--adjbg);color:inherit;padding:0 4px;border-radius:4px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--adj)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--adj);outline-offset:2px}
+button:disabled{cursor:default}
+button.pri{background:var(--adj);border-color:var(--adj);color:var(--bg);font-weight:700}
+button.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+button.wrong{background:var(--nobg);border-color:var(--no);color:var(--no)}
+button.chip{min-height:40px;padding:6px 12px;border-radius:99px}
+input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 160px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.built{min-height:48px;border:1.5px dashed var(--line);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15.5px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}
+.fb b{display:block}.fb.ok b{color:var(--ok)}.fb.no b{color:var(--no)}
+.words{display:flex;flex-wrap:wrap;gap:6px}
+.words button{min-height:42px;padding:6px 10px}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut);font-weight:500}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap">
+<p class="kick">Trình độ căn bản · Bài 09</p>
+<h1>Tính từ và trạng từ chỉ cách thức</h1>
+<p class="lead">Adjectives &amp; adverbs. Một câu để nhớ: <b>tính từ</b> nói về <b>người, vật</b>; <b>trạng từ</b> nói về <b>cách làm một hành động</b>.</p>
+<div class="pic">
+<svg viewBox="0 0 360 230" role="img" aria-label="a slow turtle: slow bổ nghĩa cho turtle. The turtle walks slowly: slowly bổ nghĩa cho walks." font-family="Be Vietnam Pro, system-ui, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker></defs>
+<text x="180" y="20" text-anchor="middle" font-size="13" fill="#536079">tính từ → danh từ</text>
+<path d="M140 56 Q182 22 222 56" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#ab)"/>
+<text x="74" y="86" text-anchor="middle" font-size="22">a</text>
+<rect x="98" y="62" width="76" height="34" rx="8" fill="#e6edff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="136" y="86" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">slow</text>
+<text x="230" y="86" text-anchor="middle" font-size="22">turtle</text>
+<line x1="198" y1="93" x2="262" y2="93" stroke="#141a2a" stroke-width="2"/>
+<text x="180" y="122" text-anchor="middle" font-size="13" fill="#536079">một con rùa chậm chạp</text>
+<path d="M282 160 Q238 128 198 160" fill="none" stroke="#c2410c" stroke-width="2.5" marker-end="url(#ao)"/>
+<text x="240" y="140" text-anchor="middle" font-size="13" fill="#536079">trạng từ → động từ</text>
+<text x="34" y="190" text-anchor="middle" font-size="22">The</text>
+<text x="106" y="190" text-anchor="middle" font-size="22">turtle</text>
+<text x="188" y="190" text-anchor="middle" font-size="22">walks</text>
+<line x1="160" y1="197" x2="216" y2="197" stroke="#141a2a" stroke-width="2"/>
+<rect x="238" y="166" width="88" height="34" rx="8" fill="#fff0e6" stroke="#c2410c" stroke-width="2"/>
+<text x="282" y="190" text-anchor="middle" font-size="22" font-weight="700" fill="#c2410c">slowly.</text>
+<text x="180" y="222" text-anchor="middle" font-size="13" fill="#536079">Con rùa đi một cách chậm chạp.</text>
+</svg>
+<div class="legend"><span style="--c:#1d4ed8">Tính từ (adjective)</span><span style="--c:#c2410c">Trạng từ (adverb)</span><span style="--c:#141a2a">Từ được bổ nghĩa</span></div>
+</div>
+</div></header>
+
+<nav class="scroll" aria-label="Mục lục">
+<a href="#y-chinh">1. Ý chính</a><a href="#vi-tri">2. Vị trí</a><a href="#ly">3. Thêm -ly</a><a href="#dac-biet">4. Từ đặc biệt</a><a href="#bay">5. Bẫy</a><a href="#cam-giac">6. look, feel…</a><a href="#loi">7. Lỗi hay gặp</a><a href="#tom-tat">8. Tóm tắt</a><a href="#bai-tap">Bài tập</a>
+</nav>
+
+<main>
+<section class="band" id="y-chinh"><div class="wrap">
+<h2>1. Hiểu trong 30 giây</h2>
+<div class="cards">
+<div class="card ja"><h3 class="a">Tính từ (adjective)</h3>
+<p>Mô tả <b>người hoặc vật</b> (danh từ). Trả lời câu hỏi: <i>người/vật đó như thế nào?</i></p>
+<p>Ví dụ: <span class="a">big</span> (to), <span class="a">happy</span> (vui), <span class="a">careful</span> (cẩn thận), <span class="a">good</span> (tốt, giỏi)</p></div>
+<div class="card jv"><h3 class="v">Trạng từ chỉ cách thức (adverb of manner)</h3>
+<p>Mô tả <b>một hành động</b> (động từ). Trả lời câu hỏi: <i>làm việc đó như thế nào?</i></p>
+<p>Ví dụ: <span class="v">slowly</span> (chậm rãi), <span class="v">happily</span> (vui vẻ), <span class="v">carefully</span> (cẩn thận), <span class="v">well</span> (giỏi, tốt)</p></div>
+</div>
+<div class="tip"><b>Vì sao người Việt hay nhầm?</b> Tiếng Việt dùng <b>cùng một từ</b>: “tài xế <b>cẩn thận</b>” và “lái xe <b>cẩn thận</b>”. Tiếng Anh thì <b>phải đổi dạng</b>:
+<br>He is a <span class="a">careful</span> <span class="n">driver</span>. <span class="vi">(Anh ấy là tài xế cẩn thận.)</span>
+<br>He <span class="n">drives</span> <span class="v">carefully</span>. <span class="vi">(Anh ấy lái xe cẩn thận.)</span></div>
+</div></section>
+
+<section class="band" id="vi-tri"><div class="wrap">
+<h2>2. Vị trí: dấu hiệu nhận biết dễ nhất</h2>
+<h3 class="a">Tính từ đứng ở đâu?</h3>
+<ul>
+<li><b>Trước danh từ.</b> Ngược với tiếng Việt!
+<div class="ex"><p>a <span class="a">red</span> <span class="n">car</span> <span class="vi">(một chiếc xe màu đỏ)</span></p><p><span class="bad">a car red</span></p></div></li>
+<li><b>Sau động từ “to be”</b> (am, is, are, was, were).
+<div class="ex"><p>The <span class="n">car</span> is <span class="a">red</span>. <span class="vi">(Chiếc xe màu đỏ.)</span></p></div></li>
+<li><b>Sau động từ chỉ cảm giác, trạng thái</b>: look (trông), feel (cảm thấy), sound (nghe có vẻ), taste (có vị), smell (có mùi), seem (có vẻ), become / get (trở nên).
+<div class="ex"><p><span class="n">You</span> look <span class="a">tired</span>. <span class="vi">(Bạn trông mệt.)</span></p><p>This <span class="n">soup</span> tastes <span class="a">good</span>. <span class="vi">(Món súp này ngon.)</span></p></div></li>
+</ul>
+<p>Lưu ý: tính từ <b>không bao giờ thêm -s</b>: two <span class="a">big</span> dogs, <span class="bad">two bigs dogs</span>.</p>
+
+<h3 class="v">Trạng từ cách thức đứng ở đâu?</h3>
+<ul>
+<li><b>Ngay sau động từ.</b>
+<div class="ex"><p>She <span class="n">sings</span> <span class="v">beautifully</span>. <span class="vi">(Cô ấy hát rất hay.)</span></p></div></li>
+<li><b>Nếu động từ có tân ngữ</b> (người/vật nhận hành động): trạng từ đứng <b>sau tân ngữ</b>.
+<div class="ex"><p>He <span class="n">speaks</span> English <span class="v">well</span>. <span class="vi">(Anh ấy nói tiếng Anh giỏi.)</span></p><p><span class="bad">He speaks well English.</span></p><p>She <span class="n">closed</span> the door <span class="v">quietly</span>. <span class="vi">(Cô ấy đóng cửa nhẹ nhàng.)</span></p></div></li>
+</ul>
+<div class="tip"><b>Mẹo hỏi nhanh:</b> Từ cần điền nói về <b>ai / cái gì</b>? Dùng <span class="a">tính từ</span>. Nói về <b>làm như thế nào</b>? Dùng <span class="v">trạng từ</span>.
+<br>Nhìn chỗ trống: sau <i>a / an / the</i> và trước danh từ, hoặc sau <i>is / are / look / feel</i> → <span class="a">tính từ</span>. Sau một động từ hành động (run, speak, drive, work…) → <span class="v">trạng từ</span>.</div>
+</div></section>
+
+<section class="band" id="ly"><div class="wrap">
+<h2>3. Cách tạo trạng từ: tính từ + -ly</h2>
+<table class="stack">
+<thead><tr><th>Quy tắc</th><th>Tính từ → Trạng từ</th></tr></thead>
+<tbody>
+<tr><td>Đa số: thêm <b>-ly</b></td><td>slow → <span class="v">slowly</span>, quick → <span class="v">quickly</span>, quiet → <span class="v">quietly</span>, bad → <span class="v">badly</span>, careful → <span class="v">carefully</span>, beautiful → <span class="v">beautifully</span></td></tr>
+<tr><td>Tận cùng <b>-y</b>: đổi y thành <b>-ily</b></td><td>easy → <span class="v">easily</span>, happy → <span class="v">happily</span>, angry → <span class="v">angrily</span>, noisy → <span class="v">noisily</span></td></tr>
+<tr><td>Tận cùng <b>-le</b>: bỏ e, thêm <b>y</b></td><td>gentle → <span class="v">gently</span>, terrible → <span class="v">terribly</span>, simple → <span class="v">simply</span></td></tr>
+<tr><td>Tận cùng <b>-ic</b>: thêm <b>-ally</b></td><td>basic → <span class="v">basically</span>, automatic → <span class="v">automatically</span></td></tr>
+<tr><td>Riêng <b>true</b></td><td>true → <span class="v">truly</span> (bỏ e)</td></tr>
+</tbody></table>
+<p>Chú ý chính tả: careful có 1 chữ l, thêm -ly thành <b>carefully</b> (2 chữ l).</p>
+</div></section>
+
+<section class="band" id="dac-biet"><div class="wrap">
+<h2>4. Từ đặc biệt: không theo quy tắc -ly</h2>
+<table class="stack">
+<thead><tr><th>Tính từ</th><th>Trạng từ</th><th>Ví dụ</th></tr></thead>
+<tbody>
+<tr><td><span class="a">good</span></td><td><span class="v">well</span></td><td>He is a <span class="a">good</span> player. He plays <span class="v">well</span>.</td></tr>
+<tr><td><span class="a">fast</span></td><td><span class="v">fast</span></td><td>a <span class="a">fast</span> car · She drives <span class="v">fast</span>. <span class="bad">fastly</span></td></tr>
+<tr><td><span class="a">hard</span></td><td><span class="v">hard</span></td><td>a <span class="a">hard</span> worker · He works <span class="v">hard</span>.</td></tr>
+<tr><td><span class="a">late</span></td><td><span class="v">late</span></td><td>a <span class="a">late</span> train · I got home <span class="v">late</span>.</td></tr>
+<tr><td><span class="a">early</span></td><td><span class="v">early</span></td><td>an <span class="a">early</span> flight · She gets up <span class="v">early</span>.</td></tr>
+</tbody></table>
+<div class="tip"><b>Cẩn thận, nghĩa khác hẳn!</b>
+<br><b>hardly</b> = hầu như không. I can <b>hardly</b> hear you. <span class="vi">(Tôi hầu như không nghe thấy bạn.)</span>
+<br><b>lately</b> = gần đây. I haven't seen him <b>lately</b>. <span class="vi">(Gần đây tôi không gặp anh ấy.)</span>
+<br><b>well</b> còn là tính từ nghĩa là <b>khỏe</b>: I'm <b>well</b>, thanks. / I don't feel <b>well</b>. <span class="vi">(Tôi thấy không khỏe.)</span></div>
+</div></section>
+
+<section class="band" id="bay"><div class="wrap">
+<h2>5. Bẫy: có đuôi -ly nhưng lại là tính từ</h2>
+<p>Không phải từ nào có <b>-ly</b> cũng là trạng từ. Những từ này là <span class="a">tính từ</span>:</p>
+<p><span class="a">friendly</span> (thân thiện), <span class="a">lovely</span> (đáng yêu), <span class="a">lonely</span> (cô đơn), <span class="a">ugly</span> (xấu xí), <span class="a">silly</span> (ngớ ngẩn), <span class="a">lively</span> (sôi nổi), <span class="a">elderly</span> (lớn tuổi)</p>
+<div class="ex"><p>She is a <span class="a">friendly</span> <span class="n">girl</span>. <span class="vi">(Cô ấy là cô gái thân thiện.)</span></p>
+<p>Không có “friendlily”. Muốn nói <i>một cách thân thiện</i>, dùng <span class="v">in a friendly way</span>:</p>
+<p>She <span class="n">smiled</span> at me <span class="v">in a friendly way</span>. <span class="vi">(Cô ấy mỉm cười với tôi một cách thân thiện.)</span></p></div>
+</div></section>
+
+<section class="band" id="cam-giac"><div class="wrap">
+<h2>6. look, feel, taste, smell, sound + tính từ</h2>
+<p>Khi những động từ này mang nghĩa <b>“trông / cảm thấy / có vị / có mùi / nghe có vẻ”</b>, chúng nói về <b>chủ ngữ</b>, nên theo sau là <span class="a">tính từ</span>.</p>
+<div class="ex"><p>The <span class="n">soup</span> tastes <span class="a">good</span>. <span class="bad">tastes well</span></p><p><span class="n">I</span> feel <span class="a">bad</span>. <span class="bad">feel badly</span></p><p>That <span class="n">idea</span> sounds <span class="a">great</span>.</p></div>
+<p>Nhưng khi động từ là <b>một hành động thật</b> (ví dụ <i>look at</i> = nhìn vào), dùng <span class="v">trạng từ</span>:</p>
+<div class="ex"><p><span class="n">She</span> looks <span class="a">angry</span>. <span class="vi">(Cô ấy trông có vẻ giận.)</span></p><p>She <span class="n">looked</span> at me <span class="v">angrily</span>. <span class="vi">(Cô ấy nhìn tôi một cách giận dữ.)</span></p></div>
+</div></section>
+
+<section class="band" id="loi"><div class="wrap">
+<h2>7. Lỗi người Việt hay gặp</h2>
+<table class="stack">
+<thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead>
+<tbody>
+<tr><td class="bad">a car red</td><td class="good">a red car</td><td>Tính từ đứng trước danh từ (tiếng Việt thì ngược lại).</td></tr>
+<tr><td class="bad">He drives careful.</td><td class="good">He drives carefully.</td><td>Mô tả hành động “drives” nên cần trạng từ.</td></tr>
+<tr><td class="bad">She speaks English very good.</td><td class="good">She speaks English very well.</td><td>Trạng từ của good là well.</td></tr>
+<tr><td class="bad">He speaks well English.</td><td class="good">He speaks English well.</td><td>Trạng từ đứng sau tân ngữ (English).</td></tr>
+<tr><td class="bad">They are goods students.</td><td class="good">They are good students.</td><td>Tính từ không thêm -s.</td></tr>
+<tr><td class="bad">I feel badly.</td><td class="good">I feel bad.</td><td>Sau feel (cảm thấy) dùng tính từ.</td></tr>
+<tr><td class="bad">He works hardly.</td><td class="good">He works hard.</td><td>hardly nghĩa là “hầu như không”.</td></tr>
+<tr><td class="bad">She smiled friendly.</td><td class="good">She smiled in a friendly way.</td><td>friendly là tính từ.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="tom-tat"><div class="wrap">
+<h2>8. Bảng tóm tắt</h2>
+<table class="stack">
+<thead><tr><th></th><th>Tính từ</th><th>Trạng từ cách thức</th></tr></thead>
+<tbody>
+<tr><td><b>Mô tả</b></td><td>người, vật (danh từ)</td><td>hành động (động từ)</td></tr>
+<tr><td><b>Câu hỏi</b></td><td>Người/vật như thế nào?</td><td>Làm như thế nào?</td></tr>
+<tr><td><b>Vị trí</b></td><td>trước danh từ; sau be, look, feel, taste, smell, sound, seem</td><td>sau động từ; sau tân ngữ nếu có</td></tr>
+<tr><td><b>Hình dạng</b></td><td><span class="a">slow, careful, happy, good, fast</span></td><td><span class="v">slowly, carefully, happily, well, fast</span></td></tr>
+<tr><td><b>Ví dụ</b></td><td>a <span class="a">slow</span> walker</td><td>walks <span class="v">slowly</span></td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="bai-tap" style="background:var(--zone)"><div class="wrap">
+<h2>Bài tập: từ dễ đến khó</h2>
+<p>Làm lần lượt từ Phần 1 đến Phần 7. Trang tự chấm và giải thích ngay. Kết quả được lưu trên máy này.</p>
+<div class="score"><b id="tot">0 / 0 câu đúng</b><div class="bar"><i id="totbar"></i></div><button id="reset">Làm lại từ đầu</button></div>
+<div id="ex"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">Bài 09 · Trình độ căn bản. Bài tiếp theo: Trạng từ chỉ tần suất (always, usually, never…).</div></footer>
+
+<script>
+{
+const L1=[
+{s:"She has a [beautiful] voice.",a:0,e:"beautiful đứng trước danh từ voice, mô tả giọng hát."},
+{s:"She sings [beautifully].",a:1,e:"beautifully đứng sau động từ sings, mô tả cách hát."},
+{s:"My brother is very [tall].",a:0,e:"tall đứng sau is, mô tả người anh."},
+{s:"Please speak [slowly].",a:1,e:"slowly mô tả cách nói (speak)."},
+{s:"This is an [easy] test.",a:0,e:"easy đứng trước danh từ test."},
+{s:"He answered the question [correctly].",a:1,e:"correctly mô tả cách trả lời (answered), đứng sau tân ngữ the question."},
+{s:"The cake smells [good].",a:0,e:"smell = có mùi, nói về cái bánh, nên good là tính từ."},
+{s:"Tom runs [fast].",a:1,e:"fast vừa là tính từ vừa là trạng từ. Ở đây nó mô tả cách chạy (runs)."},
+{s:"She is a [friendly] girl.",a:0,e:"friendly có đuôi -ly nhưng là tính từ, đứng trước danh từ girl."},
+{s:"They work [hard].",a:1,e:"hard mô tả cách làm việc (work), nên là trạng từ."}];
+const L2=[
+{w:"quick",a:["quickly"],e:"Thêm -ly."},
+{w:"quiet",a:["quietly"],e:"Thêm -ly."},
+{w:"happy",a:["happily"],e:"Tận cùng -y: đổi thành -ily."},
+{w:"easy",a:["easily"],e:"Tận cùng -y: đổi thành -ily."},
+{w:"careful",a:["carefully"],e:"Thêm -ly, nên có 2 chữ l."},
+{w:"gentle",a:["gently"],e:"Tận cùng -le: bỏ e, thêm y."},
+{w:"terrible",a:["terribly"],e:"Tận cùng -le: bỏ e, thêm y."},
+{w:"good",a:["well"],e:"Bất quy tắc: good → well."},
+{w:"fast",a:["fast"],e:"fast giữ nguyên, không có fastly."},
+{w:"hard",a:["hard"],e:"hard giữ nguyên. hardly có nghĩa khác (hầu như không)."}];
+const L3=[
+{s:"He is a ___ driver.",o:["careful","carefully"],a:0,e:"Trước danh từ driver dùng tính từ."},
+{s:"He drives ___.",o:["careful","carefully"],a:1,e:"Mô tả cách lái (drives) dùng trạng từ."},
+{s:"Your English is very ___.",o:["good","well"],a:0,e:"Sau is dùng tính từ: good."},
+{s:"Lan speaks English very ___.",o:["good","well"],a:1,e:"Mô tả cách nói (speaks) dùng trạng từ well."},
+{s:"The music is too ___. Please turn it down.",o:["loud","loudly"],a:0,e:"Sau is dùng tính từ: loud (to, ồn)."},
+{s:"Please don't talk so ___. The baby is sleeping.",o:["loud","loudly"],a:1,e:"Mô tả cách nói (talk) dùng trạng từ loudly."},
+{s:"This soup tastes ___.",o:["delicious","deliciously"],a:0,e:"taste = có vị, nói về món súp, nên dùng tính từ."},
+{s:"You look ___ today!",o:["happy","happily"],a:0,e:"look = trông có vẻ, nói về bạn, nên dùng tính từ."},
+{s:"She looked ___ at the photo.",o:["careful","carefully"],a:1,e:"look at = nhìn vào (hành động), nên dùng trạng từ."},
+{s:"He studied ___ for the test.",o:["hard","hardly"],a:0,e:"hard = chăm chỉ. hardly = hầu như không, sai nghĩa."},
+{s:"The train arrived ___.",o:["late","lately"],a:0,e:"late = muộn. lately = gần đây, sai nghĩa."},
+{s:"She smiled at me ___.",o:["friendly","in a friendly way"],a:1,e:"friendly là tính từ, không mô tả được hành động smiled."}];
+const L4=[
+{s:"The children are playing ___ in the garden.",h:"happy",a:["happily"],e:"Mô tả cách chơi (playing): happy → happily."},
+{s:"It was a ___ day.",h:"sunny",a:["sunny"],e:"Trước danh từ day: giữ tính từ."},
+{s:"The test was ___.",h:"easy",a:["easy"],e:"Sau was: dùng tính từ."},
+{s:"Mai answered all the questions ___.",h:"easy",a:["easily"],e:"Mô tả cách trả lời: easy → easily."},
+{s:"Please close the door ___.",h:"quiet",a:["quietly"],e:"Mô tả cách đóng cửa, đứng sau tân ngữ the door."},
+{s:"My dad is a ___ cook.",h:"good",a:["good"],e:"Trước danh từ cook (đầu bếp): tính từ good."},
+{s:"My dad cooks very ___.",h:"good",a:["well"],e:"Mô tả cách nấu (cooks): good → well."},
+{s:"He played ___ and lost the game.",h:"bad",a:["badly"],e:"Mô tả cách chơi: bad → badly."},
+{s:"She can run very ___.",h:"fast",a:["fast"],e:"fast giữ nguyên khi làm trạng từ."},
+{s:"The flowers smell ___.",h:"sweet",a:["sweet"],e:"smell = có mùi: dùng tính từ."},
+{s:"He speaks English ___.",h:"perfect",a:["perfectly"],e:"Mô tả cách nói, đứng sau tân ngữ English."},
+{s:"I don't feel ___. I think I'm sick.",h:"good",a:["well","good"],e:"well ở đây là tính từ nghĩa “khỏe”. I don't feel well là cách nói chuẩn nhất."}];
+const L5=[
+{w:["She","is","a","girl","beautiful."],b:4,f:"She is a beautiful girl.",e:"Tính từ phải đứng trước danh từ girl."},
+{w:["He","drives","very","careful."],b:3,f:"He drives very carefully.",e:"Mô tả cách lái nên cần trạng từ."},
+{w:["They","are","goods","students."],b:2,f:"They are good students.",e:"Tính từ không thêm -s."},
+{w:["My","mother","cooks","very","good."],b:4,f:"My mother cooks very well.",e:"Mô tả cách nấu: dùng well."},
+{w:["I","feel","badly","today."],b:2,f:"I feel bad today.",e:"Sau feel (cảm thấy) dùng tính từ."},
+{w:["He","works","very","hardly."],b:3,f:"He works very hard.",e:"hardly = hầu như không. Chăm chỉ là hard."},
+{w:["She","speaks","well","English."],b:2,f:"She speaks English well.",e:"Trạng từ đứng sau tân ngữ English."},
+{w:["The","soup","smells","deliciously."],b:3,f:"The soup smells delicious.",e:"smell = có mùi: dùng tính từ."}];
+const L6=[
+{c:["beautifully","sings","she"],a:"she sings beautifully",f:"She sings beautifully.",e:"Chủ ngữ + động từ + trạng từ."},
+{c:["driver","is","careful","he","a"],a:"he is a careful driver",f:"He is a careful driver.",e:"Tính từ careful đứng trước danh từ driver."},
+{c:["well","English","Nam","speaks"],a:"nam speaks english well",f:"Nam speaks English well.",e:"Trạng từ well đứng sau tân ngữ English."},
+{c:["quickly","the","opened","she","door"],a:"she opened the door quickly",f:"She opened the door quickly.",e:"Trạng từ đứng sau tân ngữ the door."},
+{c:["tired","mother","today","looks","your"],a:"your mother looks tired today",f:"Your mother looks tired today.",e:"look (trông) + tính từ tired."}];
+const L7=[
+{vi:"Cô ấy là một ca sĩ giỏi.",a:["she is a good singer","she's a good singer"],e:"Trước danh từ singer: tính từ good."},
+{vi:"Cô ấy hát hay.",a:["she sings well","she sings beautifully"],e:"Mô tả cách hát: trạng từ well."},
+{vi:"Anh ấy chạy rất nhanh.",a:["he runs very fast","he runs very quickly"],e:"fast giữ nguyên khi làm trạng từ."},
+{vi:"Xin hãy nói chậm.",a:["please speak slowly","please talk slowly","speak slowly please","speak slowly, please"],e:"Mô tả cách nói: slow → slowly."},
+{vi:"Bạn trông có vẻ mệt.",a:["you look tired","you seem tired"],e:"look (trông) + tính từ tired."},
+{vi:"Họ làm việc chăm chỉ.",a:["they work hard","they work very hard"],e:"hard giữ nguyên, không dùng hardly."}];
+
+const SECS=[
+{k:"a",t:"Phần 1 · Nhận biết",d:"Từ được tô màu là tính từ hay trạng từ?",n:L1.length},
+{k:"b",t:"Phần 2 · Biến đổi",d:"Viết trạng từ của tính từ cho sẵn.",n:L2.length},
+{k:"c",t:"Phần 3 · Chọn đáp án",d:"Chọn từ đúng cho chỗ trống.",n:L3.length},
+{k:"d",t:"Phần 4 · Điền từ",d:"Viết dạng đúng của từ trong ngoặc: giữ nguyên tính từ hoặc đổi sang trạng từ.",n:L4.length},
+{k:"e",t:"Phần 5 · Tìm lỗi sai",d:"Mỗi câu có một từ sai. Chạm vào từ đó.",n:L5.length},
+{k:"f",t:"Phần 6 · Sắp xếp câu",d:"Chạm vào các từ theo đúng thứ tự để tạo câu.",n:L6.length},
+{k:"g",t:"Phần 7 · Viết câu",d:"Dịch sang tiếng Anh. Không cần viết dấu chấm cuối câu.",n:L7.length}];
+
+let S={};try{S=JSON.parse(localStorage.getItem("ielts-b09")||"{}")||{}}catch(x){S={}}
+const save=()=>{try{localStorage.setItem("ielts-b09",JSON.stringify(S))}catch(x){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=t=>String(t).toLowerCase().replace(/[’`]/g,"'").replace(/[.!?]+\s*$/,"").replace(/\s+/g," ").trim();
+const cur={};
+const fb=(ok,e,ans)=>`<div class="fb ${ok?"ok":"no"}" role="status"><b>${ok?"Đúng rồi!":"Chưa đúng."}</b>${ans&&!ok?`Đáp án: <b style="display:inline">${esc(ans)}</b>. `:""}${e}</div>`;
+const num=i=>`<span class="num">${i+1}.</span>`;
+
+const choice=(k,i,opts,a)=>{const st=S[k+i];return `<div class="opts">${opts.map((o,j)=>{let c="";if(st){if(j===a)c="right";else if(j===st.v)c="wrong"}return `<button class="${c}" data-act="pick" data-k="${k}" data-i="${i}" data-v="${j}" ${st?"disabled":""}>${esc(o)}</button>`}).join("")}</div>`};
+const typed=(k,i,ph)=>{const st=S[k+i];return `<form class="row" data-act="type" data-k="${k}" data-i="${i}"><input id="in-${k}${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ph}" value="${st?esc(st.v):""}" ${st?"disabled":""} aria-label="Câu trả lời"><button class="pri" ${st?"disabled":""}>Kiểm tra</button></form>`};
+
+const R={
+a:i=>{const it=L1[i],st=S["a"+i];return `<p class="s">${num(i)}${esc(it.s).replace(/\[(.+?)\]/,"<mark>$1</mark>")}</p>${choice("a",i,["Tính từ","Trạng từ"],it.a)}${st?fb(st.ok,it.e,["Tính từ","Trạng từ"][it.a]):""}`},
+b:i=>{const it=L2[i],st=S["b"+i];return `<p class="s">${num(i)}<span class="a">${it.w}</span> → ?</p>${typed("b",i,"Viết trạng từ")}${st?fb(st.ok,it.e,it.a[0]):""}`},
+c:i=>{const it=L3[i],st=S["c"+i];return `<p class="s">${num(i)}${esc(it.s)}</p>${choice("c",i,it.o,it.a)}${st?fb(st.ok,it.e,it.o[it.a]):""}`},
+d:i=>{const it=L4[i],st=S["d"+i];return `<p class="s">${num(i)}${esc(it.s)} <span class="vi">(${it.h})</span></p>${typed("d",i,"Điền từ")}${st?fb(st.ok,it.e,it.a[0]):""}`},
+e:i=>{const it=L5[i],st=S["e"+i];return `<p class="s">${num(i)}<span class="vi">Chạm vào từ sai:</span></p><div class="words">${it.w.map((w,j)=>{let c="";if(st){if(j===it.b)c="right";else if(j===st.v)c="wrong"}return `<button class="${c}" data-act="tap" data-i="${i}" data-v="${j}" ${st?"disabled":""}>${esc(w)}</button>`}).join("")}</div>${st?fb(st.ok,`Câu đúng: <b style="display:inline">${esc(it.f)}</b> ${it.e}`):""}`},
+f:i=>{const it=L6[i],st=S["f"+i];if(st)return `<p class="s">${num(i)}${esc(st.v)}</p>${fb(st.ok,it.e,it.f)}`;const b=cur[i]||[];return `<p class="s">${num(i)}<span class="vi">Câu của bạn:</span></p><div class="built" aria-live="polite">${b.map((w,j)=>`<button class="chip" data-act="unchip" data-i="${i}" data-v="${j}">${esc(it.c[w])}</button>`).join("")}</div><div class="row">${it.c.map((w,j)=>b.includes(j)?"":`<button class="chip" data-act="chip" data-i="${i}" data-v="${j}">${esc(w)}</button>`).join("")}<button class="pri" data-act="build" data-i="${i}" ${b.length<it.c.length?"disabled":""}>Kiểm tra</button></div>`},
+g:i=>{const it=L7[i],st=S["g"+i];return `<p class="s">${num(i)}${esc(it.vi)}</p>${typed("g",i,"Viết câu tiếng Anh")}${st?(st.ok?fb(true,it.e):`<div class="fb no" role="status"><b>Khác với đáp án mẫu.</b>Đáp án mẫu: <b style="display:inline">${esc(it.a[0].replace(/^./,c=>c.toUpperCase()))}.</b> ${it.e} Nếu câu của bạn chỉ khác chính tả hoặc viết tắt, hãy so lại cẩn thận.</div>`):""}`}};
+
+const box=document.getElementById("ex");
+box.innerHTML=SECS.map(s=>`<div class="sec" id="sec-${s.k}" style="margin-top:28px"><span class="lvl">${s.t}</span><span class="sc" id="sc-${s.k}"></span><p style="margin:2px 0 6px">${s.d}</p>${Array.from({length:s.n},(_,i)=>`<div class="q" id="q-${s.k}${i}"></div>`).join("")}</div>`).join("");
+const draw=(k,i)=>{document.getElementById("q-"+k+i).innerHTML=R[k](i)};
+const tally=()=>{let all=0,ok=0;for(const s of SECS){let c=0,d=0;for(let i=0;i<s.n;i++){const st=S[s.k+i];if(st){d++;if(st.ok)c++}}all+=s.n;ok+=c;document.getElementById("sc-"+s.k).textContent=d?`${c}/${s.n} đúng`:""}document.getElementById("tot").textContent=`${ok} / ${all} câu đúng`;document.getElementById("totbar").style.width=(ok/all*100)+"%"};
+const drawAll=()=>{for(const s of SECS)for(let i=0;i<s.n;i++)draw(s.k,i);tally()};
+const done=(k,i,ok,v)=>{S[k+i]={ok,v};save();draw(k,i);tally()};
+const DATA={a:L1,c:L3};
+
+document.addEventListener("click",ev=>{const b=ev.target.closest("button[data-act]");if(!b||b.disabled)return;const i=+b.dataset.i,v=+b.dataset.v,act=b.dataset.act;
+if(act==="pick"){const k=b.dataset.k;done(k,i,v===DATA[k][i].a,v)}
+else if(act==="tap"){done("e",i,v===L5[i].b,v)}
+else if(act==="chip"){(cur[i]=cur[i]||[]).push(v);draw("f",i)}
+else if(act==="unchip"){cur[i].splice(v,1);draw("f",i)}
+else if(act==="build"){const s=cur[i].map(j=>L6[i].c[j]).join(" ");done("f",i,norm(s)===L6[i].a,s);delete cur[i]}});
+document.addEventListener("submit",ev=>{const f=ev.target.closest("form[data-act=type]");if(!f)return;ev.preventDefault();const k=f.dataset.k,i=+f.dataset.i,val=f.querySelector("input").value;if(!val.trim())return;const list={b:L2,d:L4,g:L7}[k][i].a.map(norm);done(k,i,list.includes(norm(val)),val.trim())});
+let armed=false;const rb=document.getElementById("reset");
+rb.addEventListener("click",()=>{if(!armed){armed=true;rb.textContent="Chạm lần nữa để xóa";setTimeout(()=>{armed=false;rb.textContent="Làm lại từ đầu"},3000);return}armed=false;rb.textContent="Làm lại từ đầu";S={};save();for(const k in cur)delete cur[k];drawAll()});
+drawAll();
+}
+</script>
+</body>
+</html>

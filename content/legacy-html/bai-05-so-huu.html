@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 05: Sở hữu</title>
+<meta name="claude:search" content="Bài học tiếng Anh căn bản bằng tiếng Việt về tính từ sở hữu (my, your), đại từ sở hữu (mine, yours) và sở hữu cách ('s). Có bảng tóm tắt, dấu hiệu nhận biết, lỗi hay gặp và 5 cấp bài tập tương tác từ dễ đến khó, bấm để chấm điểm và xem giải thích. Giống một trang sách ngữ pháp có thẻ tên màu sắc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, warm and clear, for a beginner on a phone
+   IDEA name tags on a school bag: every thing has a tag saying whose it is
+   PICTURE three tags hanging from one bag: "my bag", "mine", "Lan's bag", each in its colour
+   COLOUR white ground, tomato band; blue = tính từ SH, tomato = đại từ SH, violet = 's; sunny tag yellow
+   TYPE Baloo 2 display + Nunito text (both support Vietnamese)
+   LAYOUT laptop: title band, then bag + three tags across; phone: title, bag, tags stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16131d);--ink:light-dark(#1f1b2d,#f3eff8);--mute:light-dark(#5b5670,#b9b3c8);--band:light-dark(#e2483a,#8e2b22);--card:light-dark(#f6f4fa,#221e2b);--line:light-dark(#e3dfeb,#352f40);--c1:light-dark(#1f5fd6,#7fa8ff);--c2:light-dark(#d23a2c,#ff8a7d);--c3:light-dark(#7a3fe0,#c2a1ff);--tag:#ffd34d;--ok:light-dark(#137a4b,#5fd39b);--bad:light-dark(#c0262d,#ff7b80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,50px);font-weight:800}
+h2{font-size:clamp(26px,4vw,34px);font-weight:800;margin-bottom:12px}
+h3{font-size:21px;font-weight:600;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{background:var(--band);color:#fff}
+.hero p{font-size:18px;opacity:.95;margin-top:10px}
+.scene{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:center;margin-top:26px}
+.bag{width:100%;max-width:220px;justify-self:center}
+.tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tg{background:var(--tag);color:#1f1b2d;border-radius:14px 14px 14px 14px;padding:16px 14px 14px;position:relative;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.tg::before{content:"";position:absolute;top:10px;right:12px;width:12px;height:12px;border-radius:50%;background:var(--band);box-shadow:inset 0 0 0 3px #fff}
+.tg b{display:block;font:800 26px/1.1 "Baloo 2",sans-serif}
+.tg .k{font-size:14px;font-weight:800;padding:2px 8px;border-radius:99px;color:#fff;display:inline-block;margin-bottom:8px}
+.tg small{display:block;font-size:15px;margin-top:4px}
+.k1{background:#1f5fd6}.k2{background:#d23a2c}.k3{background:#7a3fe0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1180px;margin:0 auto}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:99px;background:var(--card)}
+.scroll a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.t1{color:var(--c1);font-weight:800}.t2{color:var(--c2);font-weight:800}.t3{color:var(--c3);font-weight:800}
+.ex{border-left:4px solid var(--line);padding:4px 0 4px 14px;margin:10px 0}
+.ex .en{font-weight:700}.ex .vi{color:var(--mute);font-size:16px}
+.box{background:var(--card);border-radius:14px;padding:16px 18px;margin:14px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:15px;color:var(--mute)}
+.scrollt{overflow-x:auto}
+.warn li{margin-bottom:10px}
+.no{color:var(--bad);text-decoration:line-through;font-weight:700}.yes{color:var(--ok);font-weight:800}
+.lvl{display:inline-block;font-size:14px;font-weight:800;border-radius:99px;padding:3px 10px;background:var(--card);margin-bottom:6px}
+.score{font-weight:800;margin:6px 0 4px}
+.q{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.q .s{font-size:18px;margin-bottom:10px}
+.q .n{color:var(--mute);font-weight:800;margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 16px Nunito,sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--c1)}
+button:disabled{cursor:default}
+button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
+.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text]{font:16px Nunito,sans-serif;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 220px}
+.fb{margin-top:10px;font-size:16px;display:none}
+.fb.on{display:block}
+.fb .r{font-weight:800}
+.tok{min-height:40px;padding:6px 10px;font-weight:600}
+.hint{color:var(--mute);font-size:15px}
+.reset{font-size:14px;min-height:36px;padding:4px 12px}
+footer{color:var(--mute);font-size:15px}
+@media(max-width:600px){.scene{grid-template-columns:minmax(0,1fr)}.bag{max-width:150px}.tags{grid-template-columns:minmax(0,1fr)}.tg b{font-size:23px}table{font-size:14px}th,td{padding:7px 4px}}
+@media(prefers-reduced-motion:no-preference){.tg{animation:sw 3s ease-in-out infinite alternate;transform-origin:50% 0}.tg:nth-child(2){animation-delay:-1s}.tg:nth-child(3){animation-delay:-2s}@keyframes sw{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}}
+</style>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap">
+<h1>Bài 05: Tính từ sở hữu, đại từ sở hữu và sở hữu cách</h1>
+<p>Cả ba đều trả lời một câu hỏi: <b>cái này của ai?</b> Hãy nhìn ba chiếc thẻ tên trên cùng một cái cặp.</p>
+<div class="scene">
+<svg class="bag" viewBox="0 0 200 220" aria-hidden="true">
+<path d="M70 50 Q70 18 100 18 Q130 18 130 50" fill="none" stroke="#1f1b2d" stroke-width="10" stroke-linecap="round"/>
+<rect x="30" y="46" width="140" height="160" rx="34" fill="#2b6be0"/>
+<rect x="30" y="46" width="140" height="160" rx="34" fill="#163f94" opacity=".35" transform="translate(70 0) scale(.65 1)"/>
+<rect x="48" y="116" width="104" height="70" rx="18" fill="#ffd34d"/>
+<rect x="48" y="116" width="104" height="18" rx="9" fill="#e7b92c"/>
+<rect x="44" y="56" width="22" height="120" rx="11" fill="#fff" opacity=".18"/>
+<circle cx="100" cy="125" r="5" fill="#1f1b2d"/>
+</svg>
+<div class="tags">
+<div class="tg"><span class="k k1">Tính từ sở hữu</span><b>my bag</b><small>cái cặp của tôi</small><small><i>my + danh từ</i></small></div>
+<div class="tg"><span class="k k2">Đại từ sở hữu</span><b>It's mine.</b><small>Nó là của tôi.</small><small><i>đứng một mình</i></small></div>
+<div class="tg"><span class="k k3">Sở hữu cách</span><b>Lan's bag</b><small>cái cặp của Lan</small><small><i>tên người + 's + danh từ</i></small></div>
+</div>
+</div>
+</div></header>
+
+<nav><div class="scroll">
+<a href="#bang">Bảng chính</a><a href="#tinhtu">Tính từ SH</a><a href="#daitu">Đại từ SH</a><a href="#socach">Sở hữu cách</a><a href="#whose">Whose?</a><a href="#loi">Lỗi hay gặp</a><a href="#tomtat">Tóm tắt</a><a href="#baitap">Bài tập</a>
+</div></nav>
+
+<main>
+<section class="band" id="bang"><div class="wrap">
+<h2>Bảng chính: học thuộc bảng này trước</h2>
+<p>Mỗi người (I, you, he...) có hai dạng: một dạng <span class="t1">đi kèm danh từ</span> và một dạng <span class="t2">đứng một mình</span>.</p>
+<div class="scrollt"><table>
+<thead><tr><th>Chủ ngữ</th><th>Nghĩa</th><th><span class="t1">Tính từ SH</span><br>(+ danh từ)</th><th><span class="t2">Đại từ SH</span><br>(đứng một mình)</th></tr></thead>
+<tbody id="tb"></tbody>
+</table></div>
+<p class="hint">Ghi chú: <b>its</b> gần như không dùng làm đại từ sở hữu. Mẹo nhớ: đại từ sở hữu phần lớn có thêm <b>-s</b> (yours, hers, ours, theirs), riêng <b>mine</b> và <b>his</b> là đặc biệt.</p>
+</div></section>
+
+<section class="band" id="tinhtu" style="background:var(--card)"><div class="wrap">
+<h2><span class="t1">Tính từ sở hữu</span>: my, your, his, her, its, our, their</h2>
+<div class="cols">
+<div>
+<h3>Cách dùng</h3>
+<p>Luôn đứng <b>trước một danh từ</b> để nói danh từ đó là của ai. Công thức: <b>my / your / his... + danh từ</b>.</p>
+<div class="ex"><div class="en">This is <span class="t1">my</span> mother.</div><div class="vi">Đây là mẹ của tôi.</div></div>
+<div class="ex"><div class="en"><span class="t1">Their</span> house is very big.</div><div class="vi">Nhà của họ rất to.</div></div>
+<div class="ex"><div class="en">The dog is eating <span class="t1">its</span> food.</div><div class="vi">Con chó đang ăn đồ ăn của nó.</div></div>
+</div>
+<div>
+<h3>Dấu hiệu nhận biết</h3>
+<p>Ngay sau nó là <b>một danh từ</b> (có thể có tính từ chen giữa: <i>my <u>new</u> phone</i>).</p>
+<h3>Ba điều người Việt cần nhớ</h3>
+<p>1. Tiếng Việt nói “mẹ <b>của tôi</b>” (của đứng sau), tiếng Anh nói “<b>my</b> mother” (đứng trước). Không nói <span class="no">mother of me</span>.</p>
+<p>2. <b>his</b> hay <b>her</b> phụ thuộc vào <b>người sở hữu</b>, không phụ thuộc vào đồ vật. Nam yêu mẹ của anh ấy: <span class="yes">Nam loves his mother.</span></p>
+<p>3. Không dùng <b>a / the</b> trước tính từ sở hữu: <span class="no">the my book</span> → <span class="yes">my book</span>.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="daitu"><div class="wrap">
+<h2><span class="t2">Đại từ sở hữu</span>: mine, yours, his, hers, ours, theirs</h2>
+<div class="cols">
+<div>
+<h3>Cách dùng</h3>
+<p>Dùng <b>thay cho “tính từ sở hữu + danh từ”</b> để khỏi lặp lại danh từ. <b>mine</b> = <b>my</b> + (danh từ đã nói ở trước).</p>
+<div class="ex"><div class="en">This book is <span class="t2">mine</span>. (= my book)</div><div class="vi">Quyển sách này là của tôi.</div></div>
+<div class="ex"><div class="en">Your bike is red. <span class="t2">Mine</span> is blue.</div><div class="vi">Xe của bạn màu đỏ. Xe của tôi màu xanh.</div></div>
+<div class="ex"><div class="en">He is a friend of <span class="t2">ours</span>.</div><div class="vi">Anh ấy là một người bạn của chúng tôi.</div></div>
+</div>
+<div>
+<h3>Dấu hiệu nhận biết</h3>
+<p><b>Sau nó không có danh từ.</b> Thường gặp ở 3 chỗ:</p>
+<p>• Cuối câu, sau <b>is / are</b>: <i>The pen is <span class="t2">hers</span>.</i></p>
+<p>• Đầu câu, làm chủ ngữ: <i><span class="t2">Ours</span> is small.</i></p>
+<p>• Sau <b>of</b>: <i>a friend of <span class="t2">mine</span></i> (một người bạn của tôi).</p>
+<div class="box"><b>Mẹo kiểm tra:</b> nhìn chữ ngay phía sau. Có danh từ → dùng <span class="t1">my, your...</span>. Không có danh từ → dùng <span class="t2">mine, yours...</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="socach" style="background:var(--card)"><div class="wrap">
+<h2><span class="t3">Sở hữu cách</span> ('s): Lan's bag, my father's car</h2>
+<p>Khi người sở hữu là <b>một cái tên hoặc một danh từ</b> (Lan, my father, the teacher...), ta thêm <b>'s</b> vào sau người đó rồi đến đồ vật. Công thức: <b>Người + 's + vật</b>.</p>
+<div class="cols">
+<div>
+<h3>4 quy tắc viết 's</h3>
+<div class="scrollt"><table>
+<thead><tr><th>Trường hợp</th><th>Cách viết</th><th>Ví dụ</th></tr></thead>
+<tbody>
+<tr><td>Danh từ số ít</td><td>thêm <b>'s</b></td><td>my <span class="t3">sister's</span> room</td></tr>
+<tr><td>Số nhiều có -s</td><td>chỉ thêm <b>'</b></td><td>my <span class="t3">parents'</span> house</td></tr>
+<tr><td>Số nhiều không có -s</td><td>thêm <b>'s</b></td><td>the <span class="t3">children's</span> toys</td></tr>
+<tr><td>Tên tận cùng bằng s</td><td><b>'s</b> hoặc <b>'</b></td><td><span class="t3">James's</span> / <span class="t3">James'</span> car</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>Ví dụ</h3>
+<div class="ex"><div class="en">This is <span class="t3">Lan's</span> bag.</div><div class="vi">Đây là cái cặp của Lan.</div></div>
+<div class="ex"><div class="en">My <span class="t3">father's</span> car is white.</div><div class="vi">Xe ô tô của bố tôi màu trắng.</div></div>
+<div class="ex"><div class="en"><span class="t3">Tom and Anna's</span> house is new.</div><div class="vi">Nhà (chung) của Tom và Anna thì mới. Chung một nhà → 's chỉ ở người cuối.</div></div>
+<div class="ex"><div class="en">I read <span class="t3">today's</span> news.</div><div class="vi">Tôi đọc tin tức hôm nay. ('s cũng dùng với thời gian.)</div></div>
+<h3>Với đồ vật thì sao?</h3>
+<p>Với đồ vật, người mới học nên dùng <b>of</b>: <i>the door <b>of</b> the room</i> (cửa của căn phòng), <i>the name <b>of</b> the film</i>.</p>
+</div>
+</div>
+<div class="box"><b>Cẩn thận: 's có 3 nghĩa.</b> <i>Lan<b>'s</b> bag</i> (của Lan) · <i>Lan<b>'s</b> tired</i> = Lan <b>is</b> tired · <i>Lan<b>'s</b> got a cat</i> = Lan <b>has</b> got a cat. Nếu sau 's là <b>danh từ</b> → đó là sở hữu.</div>
+</div></section>
+
+<section class="band" id="whose"><div class="wrap">
+<h2>Hỏi “của ai?”: dùng <b>Whose</b></h2>
+<div class="cols">
+<div class="ex"><div class="en">Whose bag is this? – It's <span class="t3">Lan's</span>.</div><div class="vi">Cái cặp này của ai? – Của Lan.</div></div>
+<div class="ex"><div class="en">Whose are these shoes? – They're <span class="t2">mine</span>.</div><div class="vi">Đôi giày này của ai? – Của tôi.</div></div>
+</div>
+<p>Đừng nhầm <b>Whose</b> (của ai) với <b>Who's</b> (= Who is, ai là). Câu trả lời thường dùng <span class="t2">đại từ sở hữu</span> hoặc <span class="t3">tên + 's</span> đứng một mình.</p>
+</div></section>
+
+<section class="band" id="loi" style="background:var(--card)"><div class="wrap">
+<h2>Lỗi người Việt hay gặp</h2>
+<ol class="warn">
+<li><span class="no">This book is my.</span> → <span class="yes">This book is mine.</span> Sau <i>is</i> không có danh từ nên phải dùng đại từ.</li>
+<li><span class="no">Mine car is red.</span> → <span class="yes">My car is red.</span> Có danh từ <i>car</i> phía sau nên dùng tính từ.</li>
+<li><span class="no">the house of my father</span> → <span class="yes">my father's house</span>. Với người, dùng 's tự nhiên hơn.</li>
+<li><span class="no">Nam loves her mother.</span> → <span class="yes">Nam loves his mother.</span> Nam là con trai nên dùng <i>his</i>.</li>
+<li><span class="no">The dog wags it's tail.</span> → <span class="yes">its tail</span>. <i>it's</i> = it is.</li>
+<li><span class="no">your's, her's, their's</span> → <span class="yes">yours, hers, theirs</span>. Đại từ sở hữu không bao giờ có dấu '.</li>
+<li><span class="no">my friend name</span> → <span class="yes">my friend's name</span>. Quên 's.</li>
+<li><span class="no">a my friend</span> → <span class="yes">a friend of mine</span> hoặc <span class="yes">one of my friends</span>.</li>
+<li>Nhầm âm giống nhau: <b>your</b> (của bạn) / <b>you're</b> (= you are); <b>their</b> (của họ) / <b>they're</b> (= they are) / <b>there</b> (ở đó).</li>
+</ol>
+</div></section>
+
+<section class="band" id="tomtat"><div class="wrap">
+<h2>Tóm tắt trong 3 bước</h2>
+<div class="tags" style="margin-top:8px">
+<div class="tg"><span class="k k3">Bước 1</span><b>Người sở hữu là tên / danh từ?</b><small>→ dùng <b>'s</b>: Lan's, my mom's, the students'</small></div>
+<div class="tg"><span class="k k1">Bước 2</span><b>Là I, you, he...? Có danh từ phía sau?</b><small>→ dùng <b>my, your, his, her, its, our, their</b></small></div>
+<div class="tg"><span class="k k2">Bước 3</span><b>Không có danh từ phía sau?</b><small>→ dùng <b>mine, yours, his, hers, ours, theirs</b></small></div>
+</div>
+</div></section>
+
+<section class="band" id="baitap" style="background:var(--card)"><div class="wrap">
+<h2>Bài tập: từ dễ đến khó</h2>
+<p>Làm lần lượt 5 cấp. Bấm chọn hoặc gõ đáp án, máy sẽ chấm ngay và giải thích. Mỗi cấp có nút làm lại.</p>
+<div id="ex"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Bài tiếp theo: Bài 06, Từ chỉ định (this, that, these, those).</div></footer>
+</main>
+
+<script>
+{
+const P=[["I","tôi","my","mine"],["you","bạn","your","yours"],["he","anh ấy","his","his"],["she","cô ấy","her","hers"],["it","nó","its","(không dùng)"],["we","chúng tôi","our","ours"],["they","họ","their","theirs"]];
+document.getElementById('tb').innerHTML=P.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="t1">${r[2]}</td><td class="t2">${r[3]}</td></tr>`).join('');
+
+const T=["Tính từ SH","Đại từ SH","Sở hữu cách 's"];
+const L=[
+{t:"Cấp 1 · Rất dễ",h:"Nhận biết: từ in đậm thuộc loại nào?",k:"id",q:[
+["This is <b>my</b> pen.",0,"Sau my có danh từ pen."],
+["The pen is <b>mine</b>.",1,"Đứng cuối câu, không có danh từ sau."],
+["<b>Lan's</b> cat is white.",2,"Tên người + 's."],
+["Is this bag <b>yours</b>?",1,"Không có danh từ sau yours."],
+["<b>Their</b> house is big.",0,"Sau their có danh từ house."],
+["That car is <b>his</b>.",1,"his đứng cuối câu, không có danh từ, nên là đại từ."],
+["<b>His</b> name is Nam.",0,"his đứng trước danh từ name, nên là tính từ."],
+["My <b>brother's</b> room is small.",2,"Danh từ brother + 's."],
+["<b>Ours</b> is the blue one.",1,"Đứng đầu câu làm chủ ngữ, không có danh từ sau."],
+["The <b>children's</b> toys are on the floor.",2,"children (số nhiều không có s) + 's."]]},
+{t:"Cấp 2 · Dễ",h:"Chọn đáp án đúng",k:"mc",q:[
+["I have a dog. ___ dog is black.",["My","Mine","Me"],0,"Có danh từ dog phía sau → My."],
+["Nam has a bike. This is ___ bike.",["he","his","him"],1,"Của anh ấy + danh từ → his."],
+["Mai is my friend. ___ hair is long.",["She","Her","Hers"],1,"Mai là con gái, có danh từ hair → Her."],
+["This book isn't mine. It's ___.",["your","yours","you"],1,"Không có danh từ sau → yours."],
+["The cat is eating ___ food.",["it's","its","it"],1,"its = của nó. it's = it is."],
+["We love ___ school.",["our","ours","us"],0,"Có danh từ school → our."],
+["This is ___ phone.",["Tom","Tom's","Toms'"],1,"Tên số ít + 's."],
+["Your shoes are white, but ___ are black.",["my","mine","me"],1,"mine = my shoes, tránh lặp danh từ."],
+["___ is this jacket? – It's Linh's.",["Who","Whose","Who's"],1,"Hỏi “của ai” → Whose."],
+["My mom and dad have a car. It's my ___ car.",["parent's","parents'","parents's"],1,"parents là số nhiều có s → chỉ thêm '."],
+["They have a new car. The car is ___.",["their","theirs","them"],1,"Cuối câu, không có danh từ → theirs."],
+["This shop sells clothes for children. It's a ___ shop.",["childrens'","children's","childs'"],1,"children số nhiều không có s → children's."]]},
+{t:"Cấp 3 · Trung bình",h:"Điền dạng sở hữu đúng của từ trong ngoặc",k:"fill",q:[
+["(I) This is ___ bag.",["my"],"Có danh từ bag → my."],
+["(she) The red bike is ___.",["hers"],"Cuối câu, không có danh từ → hers."],
+["(we) ___ classroom is very clean.",["our"],"Có danh từ classroom → our."],
+["(they) Is this house ___?",["theirs"],"Không có danh từ sau → theirs."],
+["(Peter) ___ dog is very friendly.",["Peter's"],"Tên người + 's."],
+["(he) He lives with ___ parents.",["his"],"Có danh từ parents → his."],
+["(my sister) This is ___ room.",["my sister's"],"Danh từ số ít + 's."],
+["(you) Is this pen ___ or mine?",["yours"],"So sánh với mine, không có danh từ → yours."],
+["(the students) The ___ books are on the desk. (nhiều học sinh)",["students'","the students'"],"Số nhiều có s → chỉ thêm '."],
+["(it) The bird is building ___ nest.",["its"],"its không có dấu '."],
+["(James) This is ___ car.",["James's","James'"],"Tên tận cùng bằng s: James's hoặc James'."],
+["(Tom and Anna, nhà chung) This is ___ house.",["Tom and Anna's"],"Sở hữu chung → 's chỉ ở người cuối."]]},
+{t:"Cấp 4 · Khó",h:"Tìm lỗi sai: bấm vào từ bị sai",k:"err",q:[
+["This book is my .",3,"mine","Sau is không có danh từ → mine."],
+["Mine car is very old .",0,"My","Có danh từ car → My."],
+["Nam loves her mother .",2,"his","Nam là con trai → his.","Nam là con trai."],
+["The dog is wagging it's tail .",4,"its","it's = it is. Của nó → its."],
+["Is this pen your ?",3,"yours","Không có danh từ sau → yours."],
+["My friends name is Hoa .",1,"friend's","Thiếu 's: my friend's name."],
+["This is my parent's house .",3,"parents'","Hai người → số nhiều parents → parents'.","Ngôi nhà của bố và mẹ."],
+["Whose bag is this ? – It's Lan .",7,"Lan's","Trả lời “của Lan” → Lan's."],
+["The womens' toilet is on the left .",1,"women's","women không có s → women's."],
+["I met a friend of my yesterday .",5,"mine","Sau of dùng đại từ: a friend of mine."]]},
+{t:"Cấp 5 · Khó nhất",h:"Viết câu: viết lại hoặc dịch sang tiếng Anh",k:"write",q:[
+["Viết lại dùng đại từ sở hữu: This is my book.",["this book is mine"],"Gợi ý: This book is ...","This book is mine."],
+["Viết lại dùng đại từ sở hữu: That is her car.",["that car is hers"],"Gợi ý: That car is ...","That car is hers."],
+["Viết lại dùng 's: the bike of Nam",["nam's bike"],"Gợi ý: Người + 's + vật","Nam's bike"],
+["Dịch: Đây là mẹ của tôi.",["this is my mother","this is my mom","this is my mum"],"Gợi ý: This is ...","This is my mother."],
+["Dịch: Cái túi này của ai?",["whose bag is this","whose is this bag"],"Gợi ý: bắt đầu bằng Whose","Whose bag is this?"],
+["Dịch: Nhà của chúng tôi nhỏ, nhưng nhà của họ thì to.",["our house is small but theirs is big","our house is small but their house is big"],"Gợi ý: dùng our và theirs","Our house is small, but theirs is big."],
+["Dịch: Con mèo của anh ấy tên là Mimi.",["his cat's name is mimi","the name of his cat is mimi","his cat is called mimi","his cat is named mimi"],"Gợi ý: His cat's name ...","His cat's name is Mimi."],
+["Dịch: Đây là phòng của các con tôi.",["this is my children's room","this is my kids' room"],"Gợi ý: children + 's","This is my children's room."]]}
+];
+
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:–—]/g," ").replace(/\s+/g," ").trim();
+const box=document.getElementById('ex');
+const sc={};
+
+const qHtml=(li,lv)=>lv.q.map((q,i)=>{
+ const id=`q${li}_${i}`,n=`<span class="n">${i+1}.</span>`;
+ if(lv.k=="id")return `<div class="q" id="${id}"><div class="s">${n}${q[0]}</div><div class="opts">${T.map((t,j)=>`<button data-l="${li}" data-i="${i}" data-c="${j}">${t}</button>`).join('')}</div><div class="fb"></div></div>`;
+ if(lv.k=="mc")return `<div class="q" id="${id}"><div class="s">${n}${q[0]}</div><div class="opts">${q[1].map((t,j)=>`<button data-l="${li}" data-i="${i}" data-c="${j}">${t}</button>`).join('')}</div><div class="fb"></div></div>`;
+ if(lv.k=="err")return `<div class="q" id="${id}"><div class="s">${n}${q[4]?`<span class="hint">(${q[4]})</span>`:''}</div><div class="opts">${q[0].split(' ').map((t,j)=>/^[.?!,–]$/.test(t)?`<span style="align-self:center;font-weight:700">${t}</span>`:`<button class="tok" data-l="${li}" data-i="${i}" data-c="${j}">${t}</button>`).join('')}</div><div class="fb"></div></div>`;
+ return `<div class="q" id="${id}"><div class="s">${n}${q[0]}</div>${lv.k=="write"?`<p class="hint">${q[2]}</p>`:''}<div class="row"><input type="text" id="in${li}_${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu trả lời ${i+1}"><button class="go" data-l="${li}" data-i="${i}" data-c="chk">Kiểm tra</button>${lv.k=="write"?`<button data-l="${li}" data-i="${i}" data-c="show">Xem đáp án</button>`:''}</div><div class="fb"></div></div>`;
+}).join('');
+
+const render=li=>{
+ const lv=L[li];sc[li]={ok:0,done:0};
+ const el=document.getElementById('lv'+li);
+ el.innerHTML=`<span class="lvl">${lv.t}</span><h3 style="margin-top:4px">${lv.h}</h3><div class="row"><div class="score" id="sc${li}">Đúng 0 / ${lv.q.length}</div><button class="reset" data-l="${li}" data-c="reset">Làm lại</button></div>${qHtml(li,lv)}`;
+};
+box.innerHTML=L.map((_,i)=>`<div id="lv${i}" style="margin-top:28px"></div>`).join('');
+L.forEach((_,i)=>render(i));
+
+const upd=li=>{document.getElementById('sc'+li).textContent=`Đúng ${sc[li].ok} / ${L[li].q.length}`+(sc[li].done==L[li].q.length?(sc[li].ok==L[li].q.length?' · Tuyệt vời!':' · Hãy bấm Làm lại để luyện thêm'):'')};
+const fb=(qe,ok,txt)=>{const f=qe.querySelector('.fb');f.innerHTML=`<span class="r" style="color:var(--${ok?'ok':'bad'})">${ok?'✓ Đúng rồi.':'✗ Chưa đúng.'}</span> ${txt}`;f.classList.add('on')};
+const mark=(li,qe,ok)=>{if(qe.dataset.done)return false;qe.dataset.done=1;sc[li].done++;if(ok)sc[li].ok++;upd(li);return true};
+
+box.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const li=+b.dataset.l,c=b.dataset.c;
+ if(c=="reset"){render(li);return}
+ const i=+b.dataset.i,lv=L[li],q=lv.q[i],qe=document.getElementById(`q${li}_${i}`);
+ if(qe.dataset.done)return;
+ if(lv.k=="id"||lv.k=="mc"||lv.k=="err"){
+  const ans=lv.k=="id"?q[1]:lv.k=="mc"?q[2]:q[1],ok=+c==ans;
+  qe.querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.c==ans)x.classList.add('right')});
+  if(!ok)b.classList.add('wrong');
+  mark(li,qe,ok);
+  const right=lv.k=="id"?`Đáp án: <b>${T[ans]}</b>. `:lv.k=="mc"?`Đáp án: <b>${q[1][ans]}</b>. `:`Từ sai: <b>${q[0].split(' ')[ans]}</b> → sửa thành <b class="yes">${q[2]}</b>. `;
+  fb(qe,ok,right+q[lv.k=="mc"?3:lv.k=="err"?3:2]);return;
+ }
+ const inp=document.getElementById(`in${li}_${i}`);
+ const lock=()=>{inp.disabled=true;qe.querySelectorAll('button').forEach(x=>x.disabled=true)};
+ const rest=q[0].replace(/^\([^)]*\)\s*/,'');
+ const shown=lv.k=="write"?q[3]:rest.startsWith('___')?q[1][0].replace(/^./,ch=>ch.toUpperCase()):q[1][0];
+ if(c=="show"){lock();mark(li,qe,false);fb(qe,false,`Đáp án: <b>${shown}</b>`);return}
+ const v=norm(inp.value);if(!v){inp.focus();return}
+ const ok=q[1].map(norm).includes(v);
+ lock();mark(li,qe,ok);
+ fb(qe,ok,(ok&&lv.k!="write"?'':`Đáp án: <b>${shown}</b>. `)+(lv.k=="write"?'':q[2]));
+});
+box.addEventListener('keydown',e=>{if(e.key=="Enter"&&e.target.matches('input')){const b=e.target.parentElement.querySelector('[data-c=chk]');if(b)b.click()}});
+}
+</script>
+</body>
+</html>
