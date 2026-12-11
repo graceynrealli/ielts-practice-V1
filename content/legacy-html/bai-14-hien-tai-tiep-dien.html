@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thì hiện tại tiếp diễn</title>
+<meta name="claude:search" content="Bài học tiếng Anh căn bản về thì hiện tại tiếp diễn (present continuous: am/is/are + V-ing) viết bằng tiếng Việt. Có cảnh đường phố kiểu camera trực tiếp, công thức, quy tắc thêm -ing, dấu hiệu nhận biết, so sánh với hiện tại đơn, động từ không chia tiếp diễn, lỗi hay gặp, bảng tóm tắt và sáu phần bài tập tương tác có chấm điểm và lưu tiến độ. Giống một trang sổ tay ngữ pháp kèm phiếu bài tập.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, friendly and clear for a beginner
+   IDEA a live camera feed: present continuous = what the camera sees happening right now
+   PICTURE a rainy street seen through a viewfinder with a LIVE badge; numbered actions captioned beside it
+   COLOUR white ground, ink, deep teal field, highlighter yellow on V-ing, live red for the badge and mistakes
+   TYPE Be Vietnam Pro 800 for titles, Be Vietnam Pro for text (full Vietnamese support)
+   LAYOUT title over a full-width teal band holding the viewfinder + captions; then one reading column; phone stacks title, picture, captions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1418);--ink:light-dark(#13202a,#ecf3f5);--mut:light-dark(#53636d,#a3b4bb);--teal:light-dark(#0b6a72,#0b3d43);--tl:light-dark(#0a6870,#7fd3da);--tl2:light-dark(#e4f3f4,#12292d);--hl:light-dark(#ffe14a,#f5cf2a);--hlink:#13202a;--red:light-dark(#d6362b,#ff7a66);--live:#e5322d;--redbg:light-dark(#fff0ec,#331a16);--grn:light-dark(#13804a,#4fd08d);--grnbg:light-dark(#e9f8ef,#10291c);--line:light-dark(#dbe3e6,#24363b);--card:light-dark(#f5f9fa,#122024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+.hero .wrap{max-width:1080px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;margin:22px 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.sub{font-size:19px;margin:0}
+.lead{font-size:18px;max-width:62ch}
+mark{background:var(--hl);color:var(--hlink);padding:0 .2em;border-radius:3px;font-weight:700;white-space:nowrap}
+.be{color:var(--tl);font-weight:800}
+.vi{display:block;color:var(--mut);font-size:15px}
+.ex{list-style:none;padding:0;margin:8px 0 16px}
+.ex li{padding:8px 0;border-bottom:1px solid var(--line)}
+.ex li:last-child{border:0}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.nav a:hover{border-color:var(--tl)}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:5}}
+/* hero */
+.hero{background:var(--teal);color:#fff}
+.hero .sub{color:#cdeef0}
+.stage{margin-top:24px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:center}
+.vf{position:relative;border-radius:18px;overflow:hidden;background:#a9c4d0;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.vf svg{display:block;width:100%;height:auto}
+.vf .c{position:absolute;width:26px;height:26px;border:3px solid #fff}
+.vf .c1{top:12px;left:12px;border-right:0;border-bottom:0}.vf .c2{top:12px;right:12px;border-left:0;border-bottom:0}
+.vf .c3{bottom:12px;left:12px;border-right:0;border-top:0}.vf .c4{bottom:12px;right:12px;border-left:0;border-top:0}
+.badge{position:absolute;top:18px;left:46px;background:rgba(10,20,24,.72);color:#fff;font-weight:800;font-size:13px;padding:3px 10px 3px 8px;border-radius:6px;display:flex;gap:6px;align-items:center}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--live)}
+.clock{position:absolute;top:18px;right:46px;background:rgba(10,20,24,.72);color:#fff;font-size:13px;padding:3px 10px;border-radius:6px;font-weight:500}
+.rain line{stroke:#e9f2f6;stroke-width:2;stroke-linecap:round;opacity:.85;animation:fall 1s linear infinite}
+.rain line:nth-child(3n){animation-delay:-.35s}.rain line:nth-child(3n+1){animation-delay:-.7s}
+@keyframes fall{from{transform:translateY(-14px);opacity:0}30%{opacity:.85}to{transform:translateY(34px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.rain line{animation:none}}
+.caps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.caps li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(255,255,255,.09);border-radius:12px;padding:10px 12px}
+.caps .num{width:28px;height:28px;border-radius:50%;background:#fff;color:#13202a;font-weight:800;display:grid;place-items:center;font-size:14px}
+.caps b{font-size:18px;font-weight:700;display:block;line-height:1.3}
+.caps b em{font-style:normal;background:var(--hl);color:var(--hlink);padding:0 .15em;border-radius:3px}
+.caps span.t{font-size:14.5px;color:#cdeef0}
+.spk{background:none;border:0;color:#fff;cursor:pointer;padding:8px;border-radius:8px;min-width:40px;min-height:40px}
+.spk:focus-visible{outline:2px solid var(--hl)}
+.note{font-size:14px;color:#cdeef0;margin:14px 0 0}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.badge{left:42px;top:16px}.clock{right:42px;top:16px}}
+@media(max-width:420px){.clock{display:none}}
+/* content */
+.rule{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--card)}
+.rule h3{margin-top:0}
+.form{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chip{padding:6px 12px;border-radius:8px;font-weight:700;font-size:15px;border:2px solid var(--line);background:var(--bg)}
+.chip.a{background:var(--hl);border-color:var(--hl);color:var(--hlink)}
+.chip.b{border-color:var(--tl);color:var(--tl)}
+.chip.n{border-color:var(--red);color:var(--red)}
+.tip{background:var(--tl2);border-radius:14px;padding:16px 18px;margin:16px 0;font-size:17px}
+.tip b{color:var(--tl)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:700}
+.bad{color:var(--red);text-decoration:line-through;text-decoration-thickness:1.5px}
+.good{color:var(--grn);font-weight:700}
+@media(max-width:600px){table{font-size:14.5px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--mut);font-weight:700}}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.vs>div{border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.vs>div.now{border-color:var(--tl)}
+.vs h3{margin:0 0 4px}
+.tl{display:flex;align-items:center;gap:0;margin:10px 0 12px;height:26px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--line)}
+.tl i{position:relative;flex:1;display:grid;place-items:center}
+.tl i::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--mut)}
+.tl i.off::after{background:transparent}
+.tl i.live::after{width:22px;height:22px;background:var(--live);box-shadow:0 0 0 5px color-mix(in srgb,var(--live) 25%,transparent)}
+.tl small{position:absolute;top:28px;left:50%;transform:translateX(-50%);font-size:12.5px;color:var(--mut);white-space:nowrap;font-style:normal}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+.verbs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.verbs span{padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:500;font-size:15px}
+/* exercises */
+.lvl{border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0;background:var(--bg)}
+.lvl header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}
+.lvl h3{margin:0}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--tl2);color:var(--ink);white-space:nowrap}
+.score{font-weight:700;color:var(--tl);white-space:nowrap}
+.how{color:var(--mut);font-size:15px;margin-bottom:8px}
+.intro{background:var(--tl2);border-radius:12px;padding:12px 14px;margin:8px 0 4px;font-size:15.5px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q .n{font-weight:800;color:var(--tl);margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button.o{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.o:hover{border-color:var(--tl)}
+button.o:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
+button.o.ok{background:var(--grnbg);border-color:var(--grn);color:var(--grn);font-weight:700}
+button.o.no{background:var(--redbg);border-color:var(--red);color:var(--red)}
+button.o:disabled{cursor:default}
+input.t,textarea{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input.t.sm{width:12em;max-width:100%;margin:4px 2px}
+input.t.ok,textarea.ok{border-color:var(--grn)}input.t.no{border-color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--teal);color:#fff;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15.5px}
+.fb.ok{background:var(--grnbg)}.fb.no{background:var(--redbg)}.fb.info{background:var(--tl2)}
+.fb b.k{display:block}
+.total{position:sticky;bottom:0;background:var(--teal);color:#fff;padding:10px max(5vw,16px);display:flex;justify-content:space-between;gap:10px;font-weight:700;z-index:4;align-items:center}.total #tt{white-space:nowrap}
+.total .bar{flex:1 1 40px;height:10px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
+.total .bar i{display:block;height:100%;background:var(--hl);width:0;transition:width .3s}
+.total button{font:inherit;font-size:14px;font-weight:500;color:#fff;background:none;border:1px solid rgba(255,255,255,.5);border-radius:8px;min-height:36px;padding:4px 10px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.total .bar i{transition:none}}
+footer{color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+
+<section class="hero band">
+  <div class="wrap">
+    <h1>Thì hiện tại tiếp diễn</h1>
+    <p class="sub">Present continuous · Bài 14, trình độ căn bản</p>
+    <div class="stage">
+      <div class="vf">
+        <svg viewBox="0 0 640 380" role="img" aria-label="Camera trực tiếp quay một con phố đang mưa: xe buýt đang chạy tới, một người phụ nữ cầm ô đang đi bộ, một con mèo đang ngủ.">
+          <defs><pattern id="win" width="30" height="34" patternUnits="userSpaceOnUse"><rect x="8" y="8" width="14" height="18" rx="2" fill="#d4e3ea"/></pattern></defs>
+          <rect width="640" height="380" fill="#a9c4d0"/>
+          <rect x="0" y="118" width="160" height="190" fill="#6c8592"/><rect x="0" y="118" width="160" height="182" fill="url(#win)"/>
+          <rect x="160" y="78" width="140" height="230" fill="#577080"/><rect x="160" y="78" width="140" height="150" fill="url(#win)"/>
+          <rect x="300" y="138" width="90" height="170" fill="#7a92a0"/><rect x="300" y="138" width="90" height="100" fill="url(#win)"/>
+          <rect x="470" y="98" width="170" height="210" fill="#6c8592"/><rect x="470" y="98" width="170" height="130" fill="url(#win)"/>
+          <path d="M200 236h110l-8 18h-94z" fill="#e5322d"/><rect x="214" y="254" width="82" height="50" fill="#2f4552"/><rect x="220" y="260" width="70" height="40" fill="#f4d58a" opacity=".85"/>
+          <rect x="0" y="300" width="640" height="24" fill="#c6cdd2"/><rect x="0" y="300" width="640" height="4" fill="#e1e6e9"/>
+          <rect x="0" y="324" width="640" height="56" fill="#38404b"/>
+          <path d="M0 354h640" stroke="#f0f0f0" stroke-width="4" stroke-dasharray="34 24"/>
+          <g fill="#7b8b97"><circle cx="90" cy="52" r="34"/><circle cx="138" cy="40" r="42"/><circle cx="188" cy="56" r="32"/><rect x="60" y="56" width="160" height="30" rx="15"/><circle cx="420" cy="46" r="30"/><circle cx="462" cy="36" r="38"/><circle cx="506" cy="50" r="28"/><rect x="392" y="50" width="140" height="26" rx="13"/></g>
+          <g class="rain" id="rain"></g>
+          <g>
+            <line x1="84" y1="272" x2="78" y2="306" stroke="#2b333e" stroke-width="6" stroke-linecap="round"/>
+            <line x1="98" y1="272" x2="106" y2="306" stroke="#2b333e" stroke-width="6" stroke-linecap="round"/>
+            <rect x="76" y="220" width="30" height="56" rx="11" fill="#2a6f97"/>
+            <circle cx="91" cy="208" r="12" fill="#f1c7a3"/>
+            <line x1="91" y1="196" x2="104" y2="238" stroke="#333" stroke-width="3"/>
+            <path d="M48 198Q91 140 134 198Z" fill="#e5322d"/><path d="M48 198Q91 176 134 198" fill="#b8261f"/>
+          </g>
+          <g transform="translate(-80 10)">
+            <ellipse cx="338" cy="294" rx="28" ry="11" fill="#f08a3c"/>
+            <circle cx="312" cy="291" r="11" fill="#f08a3c"/>
+            <path d="M303 284l2-11 7 7zM313 280l7-9 2 11z" fill="#f08a3c"/>
+            <path d="M305 292q3 2 6 0M314 292q3 2 6 0" stroke="#5a2e10" stroke-width="1.6" fill="none"/>
+            <path d="M366 296q16 0 10 -14" stroke="#f08a3c" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <text x="324" y="270" fill="#fff" font-size="18" font-weight="700" font-family="sans-serif">z z</text>
+          </g>
+          <g>
+            <line x1="340" y1="262" x2="372" y2="262" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+            <line x1="346" y1="282" x2="372" y2="282" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+            <rect x="384" y="236" width="222" height="84" rx="14" fill="#f2b632"/>
+            <rect x="384" y="290" width="222" height="8" fill="#d9472f"/>
+            <g fill="#2f4b5c"><rect x="396" y="248" width="36" height="30" rx="4"/><rect x="440" y="248" width="36" height="30" rx="4"/><rect x="484" y="248" width="36" height="30" rx="4"/><rect x="528" y="248" width="30" height="30" rx="4"/><rect x="566" y="246" width="34" height="40" rx="5"/></g>
+            <circle cx="600" cy="306" r="5" fill="#fff3b0"/>
+            <circle cx="428" cy="322" r="17" fill="#1d2228"/><circle cx="428" cy="322" r="7" fill="#9aa4ad"/>
+            <circle cx="560" cy="322" r="17" fill="#1d2228"/><circle cx="560" cy="322" r="7" fill="#9aa4ad"/>
+          </g>
+          <g font-family="sans-serif" font-weight="800" font-size="16" text-anchor="middle">
+            <circle cx="236" cy="78" r="16" fill="#fff" stroke="#13202a" stroke-width="2"/><text x="236" y="84" fill="#13202a">1</text>
+            <circle cx="494" cy="214" r="16" fill="#fff" stroke="#13202a" stroke-width="2"/><text x="494" y="220" fill="#13202a">2</text>
+            <circle cx="150" cy="222" r="16" fill="#fff" stroke="#13202a" stroke-width="2"/><text x="150" y="228" fill="#13202a">3</text>
+            <circle cx="300" cy="262" r="16" fill="#fff" stroke="#13202a" stroke-width="2"/><text x="300" y="268" fill="#13202a">4</text>
+          </g>
+        </svg>
+        <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
+        <span class="badge"><i></i>LIVE</span><span class="clock">Bây giờ · now</span>
+      </div>
+      <ol class="caps" id="caps"></ol>
+    </div>
+    <p class="note">Camera chỉ quay những gì <b>đang xảy ra ngay lúc này</b>. Đó chính là thì hiện tại tiếp diễn: <b>am / is / are + V-ing</b>.</p>
+  </div>
+</section>
+
+<nav class="nav" aria-label="Mục lục">
+  <a href="#la-gi">Là gì?</a><a href="#cong-thuc">Công thức</a><a href="#ing">Thêm -ing</a><a href="#dau-hieu">Dấu hiệu</a><a href="#so-sanh">So với hiện tại đơn</a><a href="#trang-thai">Động từ không chia tiếp diễn</a><a href="#loi">Lỗi hay gặp</a><a href="#tom-tat">Tóm tắt</a><a href="#bai-tap">Bài tập</a>
+</nav>
+
+<section class="band" id="la-gi">
+  <div class="wrap">
+    <h2>Hiện tại tiếp diễn nói về việc “đang” xảy ra</h2>
+    <p class="lead">Trong tiếng Việt ta chỉ cần thêm chữ <b>“đang”</b>. Tiếng Anh cần <b>hai phần</b>: động từ <span class="be">am / is / are</span> và động từ chính thêm <mark>-ing</mark>. Thiếu một phần là sai.</p>
+    <h3>Cách dùng 1: Việc đang xảy ra ngay lúc nói</h3>
+    <ul class="ex">
+      <li>I <span class="be">am</span> <mark>reading</mark> a book now.<span class="vi">Bây giờ tôi đang đọc sách.</span></li>
+      <li>Look! The bus <span class="be">is</span> <mark>coming</mark>.<span class="vi">Nhìn kìa! Xe buýt đang tới.</span></li>
+    </ul>
+    <h3>Cách dùng 2: Việc đang diễn ra trong giai đoạn này (tạm thời)</h3>
+    <p>Có thể không phải đúng lúc nói, nhưng là chuyện của “dạo này”, sẽ không kéo dài mãi.</p>
+    <ul class="ex">
+      <li>She <span class="be">is</span> <mark>studying</mark> for the IELTS test this month.<span class="vi">Tháng này cô ấy đang ôn thi IELTS.</span></li>
+      <li>I <span class="be">am</span> <mark>staying</mark> with my aunt this week.<span class="vi">Tuần này tôi đang ở nhờ nhà dì. (tạm thời)</span></li>
+    </ul>
+    <h3>Cách dùng 3 (biết thêm): Kế hoạch đã hẹn trong tương lai gần</h3>
+    <ul class="ex">
+      <li>I <span class="be">am</span> <mark>meeting</mark> Lan tomorrow.<span class="vi">Ngày mai tôi gặp Lan. (đã hẹn rồi)</span></li>
+    </ul>
+    <div class="tip"><b>Trong IELTS Speaking:</b> giám khảo hay hỏi <b>“What are you studying at the moment?”</b> hoặc <b>“Are you working or studying?”</b>. Hãy trả lời bằng tiếp diễn: <i>I’m studying English and I’m preparing for the IELTS test.</i></div>
+  </div>
+</section>
+
+<section class="band alt" id="cong-thuc">
+  <div class="wrap">
+    <h2>Công thức: am / is / are + V-ing</h2>
+    <div class="rule">
+      <h3>Câu khẳng định</h3>
+      <div class="form"><span class="chip">Chủ ngữ</span><span class="chip b">am / is / are</span><span class="chip a">V-ing</span><span class="chip">…</span></div>
+      <ul class="ex">
+        <li><b>I</b> <span class="be">am</span> (I’m) <mark>cooking</mark>.<span class="vi">Tôi đang nấu ăn.</span></li>
+        <li><b>He / She / It</b> <span class="be">is</span> (he’s, she’s, it’s) <mark>sleeping</mark>.<span class="vi">Anh ấy / Cô ấy / Nó đang ngủ.</span></li>
+        <li><b>You / We / They</b> <span class="be">are</span> (you’re, we’re, they’re) <mark>waiting</mark>.<span class="vi">Bạn / Chúng tôi / Họ đang đợi.</span></li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>Câu phủ định: thêm NOT sau am / is / are</h3>
+      <div class="form"><span class="chip">Chủ ngữ</span><span class="chip b">am / is / are</span><span class="chip n">not</span><span class="chip a">V-ing</span></div>
+      <ul class="ex">
+        <li>I <span class="be">am not</span> (I’m not) <mark>working</mark> today.<span class="vi">Hôm nay tôi không làm việc. (không có “amn’t”)</span></li>
+        <li>He <span class="be">isn’t</span> <mark>watching</mark> TV.<span class="vi">Anh ấy không đang xem TV.</span></li>
+        <li>They <span class="be">aren’t</span> <mark>listening</mark>.<span class="vi">Họ không đang nghe.</span></li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>Câu hỏi: đưa am / is / are lên đầu</h3>
+      <div class="form"><span class="chip b">Am / Is / Are</span><span class="chip">chủ ngữ</span><span class="chip a">V-ing</span><span class="chip">…?</span></div>
+      <div class="form"><span class="chip">What / Where / Why…</span><span class="chip b">am / is / are</span><span class="chip">chủ ngữ</span><span class="chip a">V-ing</span><span class="chip">?</span></div>
+      <ul class="ex">
+        <li><span class="be">Are</span> you <mark>listening</mark>? – Yes, I <b>am</b>. / No, I’m <b>not</b>.<span class="vi">Bạn có đang nghe không? – Có. / Không.</span></li>
+        <li><span class="be">Is</span> it <mark>raining</mark>? – Yes, it <b>is</b>. / No, it <b>isn’t</b>.<span class="vi">Trời có đang mưa không? (trả lời “Yes” thì không viết tắt: Yes, it is.)</span></li>
+        <li>What <span class="be">are</span> you <mark>doing</mark>?<span class="vi">Bạn đang làm gì vậy?</span></li>
+      </ul>
+    </div>
+    <div class="tip"><b>Câu thần chú:</b> “<b>ĐANG</b> = <b>BE</b> + <b>-ING</b>”. Thấy chữ “đang” trong câu tiếng Việt, kiểm tra xem đã có đủ am/is/are và -ing chưa.</div>
+  </div>
+</section>
+
+<section class="band" id="ing">
+  <div class="wrap">
+    <h2>Quy tắc thêm -ing</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Động từ tận cùng</th><th>Cách làm</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td>Hầu hết động từ</td><td>Thêm -ing</td><td>play → <mark>playing</mark>, read → <mark>reading</mark>, study → <mark>studying</mark></td></tr>
+        <tr><td><b>-e</b> câm (không đọc)</td><td>Bỏ e, thêm -ing</td><td>make → <mark>making</mark>, write → <mark>writing</mark>, come → <mark>coming</mark></td></tr>
+        <tr><td><b>-ee</b>, hoặc be</td><td>Giữ nguyên, thêm -ing</td><td>see → <mark>seeing</mark>, agree → <mark>agreeing</mark>, be → <mark>being</mark></td></tr>
+        <tr><td><b>-ie</b></td><td>Đổi ie thành y, thêm -ing</td><td>lie → <mark>lying</mark>, die → <mark>dying</mark>, tie → <mark>tying</mark></td></tr>
+        <tr><td>1 âm tiết: phụ âm + 1 nguyên âm + phụ âm</td><td>Gấp đôi phụ âm cuối</td><td>run → <mark>running</mark>, sit → <mark>sitting</mark>, swim → <mark>swimming</mark>, get → <mark>getting</mark></td></tr>
+        <tr><td><b>-w, -x, -y</b></td><td>Không gấp đôi</td><td>snow → <mark>snowing</mark>, fix → <mark>fixing</mark>, play → <mark>playing</mark></td></tr>
+        <tr><td>2 âm tiết, nhấn âm cuối (nâng cao)</td><td>Gấp đôi phụ âm cuối</td><td>begin → <mark>beginning</mark>, forget → <mark>forgetting</mark> (nhưng visit → visiting)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tip"><b>Lưu ý:</b> travel → <b>travelling</b> (Anh) hoặc <b>traveling</b> (Mỹ). Trong IELTS cả hai đều đúng, miễn bạn dùng thống nhất một kiểu.</div>
+  </div>
+</section>
+
+<section class="band alt" id="dau-hieu">
+  <div class="wrap">
+    <h2>Dấu hiệu nhận biết</h2>
+    <h3>1. Từ chỉ “bây giờ”</h3>
+    <p><mark>now</mark> <mark>right now</mark> <mark>at the moment</mark> <mark>at present</mark> <mark>currently</mark></p>
+    <h3>2. Từ chỉ “dạo này, giai đoạn này”</h3>
+    <p><mark>today</mark> <mark>this week</mark> <mark>this month</mark> <mark>these days</mark> <mark>nowadays</mark></p>
+    <h3>3. Câu mệnh lệnh gây chú ý đứng trước</h3>
+    <ul class="ex">
+      <li><b>Look!</b> The baby is <mark>smiling</mark>.<span class="vi">Nhìn kìa! Em bé đang cười.</span></li>
+      <li><b>Listen!</b> Someone is <mark>singing</mark>.<span class="vi">Nghe này! Có ai đó đang hát.</span></li>
+      <li><b>Be quiet!</b> Dad is <mark>sleeping</mark>.<span class="vi">Trật tự! Bố đang ngủ.</span></li>
+      <li><b>Hurry up!</b> The train is <mark>leaving</mark>.<span class="vi">Nhanh lên! Tàu sắp chạy rồi.</span></li>
+      <li><b>Where’s Nam?</b> – He’s <mark>playing</mark> football.<span class="vi">Nam đâu rồi? – Cậu ấy đang chơi bóng.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="so-sanh">
+  <div class="wrap">
+    <h2>So với hiện tại đơn: thói quen hay đang làm?</h2>
+    <div class="vs">
+      <div>
+        <h3>Hiện tại đơn</h3>
+        <div class="tl" aria-hidden="true"><i></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i></div>
+        <p>Việc <b>lặp lại</b>, thói quen, sự thật, việc lâu dài.</p>
+        <p>Dấu hiệu: every day, usually, often, always, never…</p>
+        <p>I <b>drink</b> tea <b>every morning</b>.<span class="vi">Sáng nào tôi cũng uống trà.</span></p>
+      </div>
+      <div class="now">
+        <h3>Hiện tại tiếp diễn</h3>
+        <div class="tl" aria-hidden="true"><i class="off"></i><i class="off"></i><i class="off"></i><i class="live"><small>now</small></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+        <p>Việc <b>đang diễn ra</b> lúc này hoặc tạm thời trong giai đoạn này.</p>
+        <p>Dấu hiệu: now, at the moment, Look!, these days…</p>
+        <p>I <span class="be">am</span> <mark>drinking</mark> coffee <b>now</b>.<span class="vi">Bây giờ tôi đang uống cà phê.</span></p>
+      </div>
+    </div>
+    <h3>Đặt cạnh nhau để thấy khác biệt</h3>
+    <ul class="ex">
+      <li>I usually <b>drink</b> tea, but today I<span class="be">’m</span> <mark>drinking</mark> coffee.<span class="vi">Tôi thường uống trà, nhưng hôm nay tôi uống cà phê.</span></li>
+      <li>He <b>works</b> in a bank. This week he<span class="be">’s</span> <mark>working</mark> from home.<span class="vi">Anh ấy làm ở ngân hàng (lâu dài). Tuần này anh ấy làm ở nhà (tạm thời).</span></li>
+      <li>What <b>do</b> you <b>do</b>? – I’m a nurse.<span class="vi">Bạn làm nghề gì?</span></li>
+      <li>What <span class="be">are</span> you <mark>doing</mark>? – I’m cooking.<span class="vi">Bạn đang làm gì? (hai câu hỏi này rất hay bị nhầm)</span></li>
+    </ul>
+    <div class="tip"><b>Mẹo:</b> hỏi “Việc này <b>lặp đi lặp lại</b> hay <b>đang diễn ra</b>?”. Lặp lại thì dùng hiện tại đơn. Đang diễn ra thì dùng tiếp diễn.</div>
+  </div>
+</section>
+
+<section class="band alt" id="trang-thai">
+  <div class="wrap">
+    <h2>Động từ thường KHÔNG chia tiếp diễn</h2>
+    <p>Đây là các động từ chỉ <b>trạng thái</b> (suy nghĩ, cảm xúc, sở hữu, giác quan), không phải hành động. Dù tiếng Việt nói “đang”, tiếng Anh vẫn dùng <b>hiện tại đơn</b>.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Nhóm</th><th>Động từ</th></tr></thead>
+      <tbody>
+        <tr><td>Thích, ghét, muốn</td><td>like, love, hate, want, need, prefer</td></tr>
+        <tr><td>Suy nghĩ, hiểu biết</td><td>know, understand, believe, remember, forget, mean, agree</td></tr>
+        <tr><td>Sở hữu</td><td>have (= có), own, belong</td></tr>
+        <tr><td>Giác quan, trạng thái</td><td>see, hear, smell, taste, seem, look (= trông có vẻ)</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="ex">
+      <li><span class="bad">I am knowing the answer.</span> → <span class="good">I know the answer.</span><span class="vi">Tôi biết câu trả lời.</span></li>
+      <li><span class="bad">She is wanting a new bag.</span> → <span class="good">She wants a new bag.</span><span class="vi">Cô ấy muốn một cái túi mới.</span></li>
+    </ul>
+    <h3>Ngoại lệ hay gặp: khi là hành động thì được dùng tiếp diễn</h3>
+    <ul class="ex">
+      <li>I <b>have</b> a car. / I<span class="be">’m</span> <mark>having</mark> lunch.<span class="vi">Tôi có ô tô (sở hữu). / Tôi đang ăn trưa (hành động).</span></li>
+      <li>I <b>think</b> it’s a good idea. / I<span class="be">’m</span> <mark>thinking</mark> about my test.<span class="vi">Tôi nghĩ (cho rằng) đó là ý hay. / Tôi đang suy nghĩ về bài thi.</span></li>
+    </ul>
+    <div class="tip"><b>Đừng bắt chước quảng cáo:</b> “I’m loving it” là khẩu hiệu, cố tình phá luật. Trong bài thi hãy viết <b>I love it</b>.</div>
+  </div>
+</section>
+
+<section class="band" id="loi">
+  <div class="wrap">
+    <h2>Lỗi người Việt hay gặp</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead>
+      <tbody id="errs"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band alt" id="tom-tat">
+  <div class="wrap">
+    <h2>Bảng tóm tắt</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Loại câu</th><th>Công thức</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td>Khẳng định</td><td>S + am/is/are + <mark>V-ing</mark></td><td>She is <mark>reading</mark>.</td></tr>
+        <tr><td>Phủ định</td><td>S + am/is/are + not + <mark>V-ing</mark></td><td>They aren’t <mark>sleeping</mark>.</td></tr>
+        <tr><td>Câu hỏi Yes/No</td><td>Am/Is/Are + S + <mark>V-ing</mark>?</td><td>Is he <mark>working</mark>? – Yes, he is.</td></tr>
+        <tr><td>Câu hỏi có từ để hỏi</td><td>Wh- + am/is/are + S + <mark>V-ing</mark>?</td><td>Where are you <mark>going</mark>?</td></tr>
+        <tr><td>Cách dùng</td><td>Đang xảy ra bây giờ; tạm thời dạo này; kế hoạch đã hẹn</td><td>I’m <mark>meeting</mark> Lan tomorrow.</td></tr>
+        <tr><td>Dấu hiệu</td><td>now, right now, at the moment, currently, these days, Look!, Listen!</td><td>Listen! The phone is <mark>ringing</mark>.</td></tr>
+        <tr><td>Không dùng với</td><td>know, like, want, need, understand, have (= có)…</td><td>I <b>want</b> water. (không: am wanting)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" id="bai-tap">
+  <div class="wrap">
+    <h2>Bài tập: từ dễ đến khó</h2>
+    <p>Làm lần lượt từ Phần 1 đến Phần 6. Lần trả lời đầu tiên được tính điểm. Tiến độ được lưu trên trình duyệt này, mở lại trang vẫn còn.</p>
+    <div id="ex"></div>
+  </div>
+</section>
+
+<footer class="band alt"><div class="wrap">Bài 14 · Thì hiện tại tiếp diễn. Ôn lại hiện tại đơn và trạng từ tần suất ở Bài 10 để phân biệt hai thì cho chắc.</div></footer>
+
+<div class="total" aria-live="polite"><span id="tt">Đã đúng 0 câu</span><span class="bar"><i id="tb"></i></span><button type="button" id="resetAll">Xoá tiến độ</button></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>(' '+s.toLowerCase().replace(/[’‘`]/g,"'")+' ')
+ .replace(/\bi'm\b/g,'i am').replace(/\bisn't\b/g,'is not').replace(/\baren't\b/g,'are not').replace(/\bdon't\b/g,'do not').replace(/\bdoesn't\b/g,'does not')
+ .replace(/'re\b/g,' are').replace(/\b(he|she|it|what|where|who|that|there)'s\b/g,'$1 is')
+ .replace(/[.,!?;:]/g,' ').replace(/\s+/g,' ').trim();
+const canSpeak='speechSynthesis' in window;
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const spk='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+document.getElementById('rain').innerHTML=Array.from({length:26},(_,i)=>{const x=40+i*21+(i%3)*5,y=96+(i%4)*16;return `<line x1="${x}" y1="${y}" x2="${x-5}" y2="${y+14}"/>`}).join('');
+const caps=[
+ ['It is <em>raining</em>.','Trời đang mưa.'],
+ ['The bus is <em>coming</em>.','Xe buýt đang tới.'],
+ ['A woman is <em>walking</em> with an umbrella.','Một người phụ nữ đang cầm ô đi bộ.'],
+ ['A cat is <em>sleeping</em>.','Một con mèo đang ngủ.']];
+document.getElementById('caps').innerHTML=caps.map(([e,v],i)=>`<li><span class="num">${i+1}</span><div><b>${e}</b><span class="t">${v}</span></div>${canSpeak?`<button class="spk" data-say="${e.replace(/<[^>]+>/g,'')}" aria-label="Nghe câu ${i+1}">${spk}</button>`:'<span></span>'}</li>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+
+const errs=[
+ ['I going to school now.','I am going to school now.','Thiếu am. “Đang” cần đủ hai phần: be + V-ing.'],
+ ['She is cook dinner.','She is cooking dinner.','Thiếu -ing. Có is thì động từ chính phải có -ing.'],
+ ['I am go to school every day.','I go to school every day.','Every day là thói quen, dùng hiện tại đơn.'],
+ ['I am wanting some water.','I want some water.','Want là động từ trạng thái, không chia tiếp diễn.'],
+ ['They are runing.','They are running.','Run: gấp đôi n trước khi thêm -ing.'],
+ ['He is makeing a cake.','He is making a cake.','Make tận cùng e câm: bỏ e.'],
+ ['What you are doing?','What are you doing?','Câu hỏi: đưa are lên trước chủ ngữ.'],
+ ['I am agree with you.','I agree with you.','Agree là động từ, không cần am.'],
+ ['Tôi đang sống ở Hà Nội → I am living in Hanoi.','I live in Hanoi.','Nếu sống lâu dài thì dùng hiện tại đơn. Chỉ dùng I’m living khi tạm thời.']];
+document.getElementById('errs').innerHTML=errs.map(([a,b,c])=>`<tr><td data-l="Sai"><span class="bad">${esc(a)}</span></td><td data-l="Đúng"><span class="good">${esc(b)}</span></td><td data-l="Vì sao">${esc(c)}</td></tr>`).join('');
+
+/* ---------- exercise data ---------- */
+const L=[
+{id:'p1',t:'Phần 1: Thêm -ing cho đúng',lv:'Rất dễ',how:'Chọn cách viết đúng của dạng V-ing.',type:'mcq',items:[
+ ['make',['makeing','making','makking'],1,'Tận cùng e câm: bỏ e rồi thêm -ing.'],
+ ['run',['runing','running','runeing'],1,'Run có 1 âm tiết, dạng phụ âm + nguyên âm + phụ âm (r-u-n) nên gấp đôi n.'],
+ ['play',['playing','plaing','playying'],0,'Tận cùng -y: giữ nguyên rồi thêm -ing. Không gấp đôi y.'],
+ ['lie (nằm)',['lieing','liing','lying'],2,'Tận cùng -ie: đổi thành y rồi thêm -ing.'],
+ ['swim',['swiming','swimming','swimeing'],1,'Swim: s-w-i-m, kết thúc bằng nguyên âm + phụ âm nên gấp đôi m.'],
+ ['study',['studing','studiing','studying'],2,'Giữ y, thêm -ing. (Khác với thêm -s: studies.)'],
+ ['see',['seing','seeing','sing'],1,'Tận cùng -ee thì giữ nguyên: seeing.'],
+ ['sit',['sitting','siting','sitteing'],0,'Sit: gấp đôi t.'],
+ ['fix',['fixxing','fixing','fixeing'],1,'Không gấp đôi x, w, y.'],
+ ['write',['writting','writeing','writing'],2,'Bỏ e câm: writing, chỉ một t.']]},
+{id:'p2',t:'Phần 2: Chọn đáp án đúng',lv:'Dễ',how:'Chọn am / is / are và dạng động từ đúng.',type:'mcq',items:[
+ ['I ___ my homework now.',['am doing','is doing','are doing'],0,'I đi với am.'],
+ ['My mother ___ in the kitchen.',['are cooking','is cooking','cooking'],1,'My mother = she nên dùng is. Không được bỏ is.'],
+ ['Look! The children ___ in the rain.',['is playing','play','are playing'],2,'Look! báo hiệu việc đang xảy ra. The children là số nhiều nên dùng are.'],
+ ['He ___ TV at the moment. He is reading.',['isn’t watching','doesn’t watching','not watching'],0,'Phủ định: is + not + V-ing. Không dùng doesn’t.'],
+ ['___ you listening to me?',['Do','Are','Is'],1,'Câu hỏi: đưa be lên đầu. You đi với are.'],
+ ['What ___ she doing?',['does','is','are'],1,'Wh- + is + she + doing?'],
+ ['Is it raining? – Yes, ___.',['it’s','it is','it raining'],1,'Câu trả lời ngắn “Yes” không viết tắt: Yes, it is.'],
+ ['Be quiet! The baby ___.',['sleeps','is sleeping','sleeping'],1,'Be quiet! cho biết em bé đang ngủ ngay lúc này.'],
+ ['They ___ for the bus right now.',['are waiting','are wait','waiting'],0,'Cần đủ hai phần: are + waiting.'],
+ ['Listen! Somebody ___ the piano.',['are playing','is playing','plays'],1,'Somebody đi với động từ số ít: is.']]},
+{id:'p3',t:'Phần 3: Hiện tại đơn hay tiếp diễn?',lv:'Trung bình',how:'Đọc kỹ dấu hiệu trong câu rồi chọn thì đúng.',type:'mcq',items:[
+ ['I ___ to school every day.',['go','am going'],0,'Every day là thói quen nên dùng hiện tại đơn.'],
+ ['Sorry, I can’t talk. I ___ to school now.',['go','am going'],1,'Now: việc đang diễn ra.'],
+ ['Water ___ at 100°C.',['boils','is boiling'],0,'Sự thật luôn đúng dùng hiện tại đơn.'],
+ ['Turn off the stove! The water ___.',['boils','is boiling'],1,'Nước đang sôi ngay lúc nói.'],
+ ['She usually ___ jeans, but today she ___ a dress.',['wears / is wearing','is wearing / wears','wears / wears'],0,'Usually là thói quen. Today là việc hôm nay, khác thường lệ.'],
+ ['I ___ the answer to question 3.',['know','am knowing'],0,'Know là động từ trạng thái, không dùng tiếp diễn.'],
+ ['This soup ___ delicious.',['tastes','is tasting'],0,'Taste ở đây nghĩa là “có vị”, chỉ trạng thái.'],
+ ['What ___? – I’m a nurse.',['do you do','are you doing'],0,'What do you do? là hỏi nghề nghiệp. What are you doing? là hỏi đang làm gì.'],
+ ['I ___ a really good book these days.',['read','am reading'],1,'These days: việc tạm thời trong giai đoạn này.'],
+ ['My brother ___ a new phone. He bought it last week.',['has','is having'],0,'Have nghĩa là sở hữu thì không dùng tiếp diễn.'],
+ ['We ___ lunch now. Can I call you later?',['have','are having'],1,'Have lunch là hành động (ăn trưa) nên dùng tiếp diễn được.'],
+ ['Lan ___ in Hanoi. She was born there.',['lives','is living'],0,'Sống lâu dài, cố định thì dùng hiện tại đơn.']]},
+{id:'p4',t:'Phần 4: Điền vào đoạn hội thoại',lv:'Trung bình',how:'Chia động từ trong ngoặc. Chỉ viết phần còn thiếu, ví dụ: is cooking. Có câu dùng hiện tại đơn đấy!',type:'fill',intro:'8 giờ tối. Minh gọi điện cho Lan.',items:[
+ ['Minh: Hi Lan! What ___ (you / do)?',['are you doing'],'Câu hỏi: What + are + you + doing?'],
+ ['Lan: I ___ (watch) a film with my mum.',['am watching'],'I đi với am: am watching.'],
+ ['Minh: Is your brother with you? Lan: No, he ___ (not / watch) it.',['is not watching','isn\'t watching'],'Phủ định: is not (isn’t) + watching.'],
+ ['Lan: He ___ (play) games in his room.',['is playing'],'Đang diễn ra lúc nói chuyện.'],
+ ['Lan: He ___ (play) games every evening!',['plays'],'Every evening là thói quen nên dùng hiện tại đơn. He → plays.'],
+ ['Minh: I ___ (need) your help with my English homework.',['need'],'Need là động từ trạng thái, không dùng tiếp diễn.'],
+ ['Lan: OK! The film ___ (end) now.',['is ending'],'End tận cùng -d, thêm -ing bình thường: ending.'],
+ ['Minh: Great. I ___ (leave) my house right now. See you!',['am leaving'],'Right now. Leave bỏ e câm: leaving.']]},
+{id:'p5',t:'Phần 5: Tìm và sửa lỗi sai',lv:'Khó',how:'Mỗi câu có MỘT lỗi. Sửa trực tiếp trong ô rồi bấm Kiểm tra.',type:'fix',items:[
+ ['I going to the market now.',['I am going to the market now.'],'Thiếu am.'],
+ ['She is cook dinner at the moment.',['She is cooking dinner at the moment.'],'Có is thì động từ phải có -ing.'],
+ ['They are runing in the park.',['They are running in the park.'],'Run → running (gấp đôi n).'],
+ ['I am wanting a cup of tea.',['I want a cup of tea.'],'Want là động từ trạng thái.'],
+ ['He is going to work by bus every day.',['He goes to work by bus every day.'],'Every day là thói quen nên dùng hiện tại đơn: goes.'],
+ ['What you are doing?',['What are you doing?'],'Câu hỏi: đưa are lên trước you.'],
+ ['Look! It snows.',['Look! It is snowing.'],'Look! cho biết tuyết đang rơi: is snowing.'],
+ ['I am agree with you.',['I agree with you.'],'Agree là động từ, không cần am.'],
+ ['Are you understanding me?',['Do you understand me?'],'Understand không dùng tiếp diễn. Câu hỏi hiện tại đơn dùng Do.']]},
+{id:'p6',t:'Phần 6: Dịch và viết câu kiểu IELTS',lv:'Khó nhất',how:'Dịch sang tiếng Anh rồi bấm Kiểm tra. Viết tắt (I’m, isn’t) hay viết đủ đều được.',type:'write',items:[
+ ['Tôi đang học tiếng Anh.',['I am studying English.','I am learning English.','I am studying English now.','I am learning English now.'],'Am + studying / learning.'],
+ ['Bây giờ trời đang mưa.',['It is raining now.','It is raining right now.','Now it is raining.','It is raining at the moment.'],'Thời tiết dùng chủ ngữ It: It is raining.'],
+ ['Mẹ tôi không xem TV. Bà ấy đang đọc sách.',['My mother is not watching TV. She is reading a book.','My mum is not watching TV. She is reading a book.','My mom is not watching TV. She is reading a book.','My mother is not watching TV. She is reading.','My mother is not watching TV. She is reading books.'],'Phủ định: is not watching. Khẳng định: is reading.'],
+ ['Bạn đang làm gì vậy?',['What are you doing?','What are you doing now?'],'What + are + you + doing?'],
+ ['Anh ấy có đang đợi xe buýt không?',['Is he waiting for the bus?','Is he waiting for a bus?'],'Câu hỏi: Is + he + waiting for…?'],
+ ['Tôi thường uống trà, nhưng hôm nay tôi đang uống cà phê.',['I usually drink tea, but today I am drinking coffee.','I often drink tea, but today I am drinking coffee.','I usually drink tea, but I am drinking coffee today.'],'Thói quen: drink (hiện tại đơn). Hôm nay: am drinking.'],
+ ['IELTS Speaking: “Do you work or are you a student? What are you studying at the moment?”',null,'Câu mẫu: I’m a student. At the moment I’m studying English because I’m preparing for the IELTS test.'],
+ ['Viết về bạn: Ngay lúc này bạn đang ở đâu và đang làm gì?',null,'Câu mẫu: I’m sitting at home. I’m doing my English homework and I’m listening to music.'],
+ ['Tả lại bức tranh đầu bài bằng 2 đến 3 câu.',null,'Câu mẫu: It is raining. A woman is walking with an umbrella. The bus is coming and a cat is sleeping.']]}
+];
+
+/* ---------- state, saved in this browser ---------- */
+const KEY='ielts-bai14-v1';
+let state={};try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){state={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const total=L.reduce((s,l)=>s+l.items.filter(i=>i[1]!==null).length,0);
+const upd=()=>{let ok=0;for(const l of L){const st=state[l.id]||{};const c=Object.values(st).filter(r=>r&&r.ok===true).length;ok+=c;const n=l.items.filter(i=>i[1]!==null).length;document.getElementById('s-'+l.id).textContent=`Đúng ${c}/${n}`}
+ document.getElementById('tt').textContent=`Đã đúng ${ok}/${total} câu`;document.getElementById('tb').style.width=(ok/total*100)+'%'};
+const rec=(lid,i,ok,v,sh)=>{const s=state[lid]=state[lid]||{};const r=s[i];s[i]={ok:r&&r.ok!==null?r.ok:ok,v,sh:sh?1:0};save();upd()};
+
+const fb=(ok,msg,ans)=>`<div class="fb ${ok===null?'info':ok?'ok':'no'}"><b class="k">${ok===null?'So sánh với câu mẫu':ok?'Đúng rồi!':'Chưa đúng.'}</b>${ans?`Đáp án: <b>${esc(ans)}</b><br>`:''}${esc(msg)}</div>`;
+
+const renderQ=(l,it,i)=>{
+ const n=`<span class="n">${i+1}.</span>`,btns=(c)=>`<div class="row"><button class="btn" data-act="check">${c}</button>${it[1]?'<button class="btn ghost" data-act="show">Xem đáp án</button>':''}</div><div class="f"></div>`;
+ if(l.type==='mcq')return `<div class="q" data-l="${l.id}" data-i="${i}">${n}${esc(it[0])}<div class="opts">${it[1].map((o,j)=>`<button class="o" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="f"></div></div>`;
+ if(l.type==='fill'){const [a,b]=it[0].split('___');return `<div class="q" data-l="${l.id}" data-i="${i}">${n}${esc(a)}<input class="t sm" id="in-${l.id}-${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Điền vào chỗ trống câu ${i+1}">${esc(b)}${btns('Kiểm tra')}</div>`}
+ if(l.type==='fix')return `<div class="q" data-l="${l.id}" data-i="${i}">${n}<span class="bad">${esc(it[0])}</span><input class="t" id="in-${l.id}-${i}" value="${esc(it[0])}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu đã sửa ${i+1}" style="margin-top:8px">${btns('Kiểm tra')}</div>`;
+ if(l.type==='write')return `<div class="q" data-l="${l.id}" data-i="${i}">${n}<b>${esc(it[0])}</b><textarea id="in-${l.id}-${i}" rows="2" autocapitalize="sentences" spellcheck="false" aria-label="Câu trả lời ${i+1}" style="margin-top:8px"></textarea>${btns(it[1]?'Kiểm tra':'Xem câu mẫu')}</div>`;
+};
+const renderL=l=>`<header><h3>${l.t}</h3><span class="tag">${l.lv}</span><span class="score" id="s-${l.id}"></span></header><p class="how">${l.how}</p>${l.intro?`<div class="intro">${esc(l.intro)}</div>`:''}${l.items.map((it,i)=>renderQ(l,it,i)).join('')}<div class="row"><button class="btn ghost" data-act="reset">Làm lại phần này</button></div>`;
+const ex=document.getElementById('ex');
+const byId=id=>L.find(l=>l.id===id);
+
+const pick=(l,q,i,j,live)=>{const it=l.items[i],ok=j===it[2];q.querySelectorAll('.o').forEach((x,k)=>{x.disabled=true;if(k===it[2])x.classList.add('ok');if(k===j&&!ok)x.classList.add('no')});q.querySelector('.f').innerHTML=fb(ok,it[3],ok?'':it[1][it[2]]);if(live)rec(l.id,i,ok,j)};
+const showAns=(l,q,i,live)=>{const it=l.items[i];q.querySelector('.f').innerHTML=fb(false,it[2],it[1][0]).replace('Chưa đúng.','Đáp án');if(live)rec(l.id,i,false,q.querySelector('input,textarea').value,1)};
+const check=(l,q,i,live)=>{const it=l.items[i],acc=it[1],f=q.querySelector('.f'),inp=q.querySelector('input,textarea');
+ if(!acc){f.innerHTML=fb(null,it[2]+' Tự kiểm tra: đã có am/is/are chưa? Động từ đã có -ing chưa?');if(live&&inp.value.trim())rec(l.id,i,null,inp.value);return}
+ const v=norm(inp.value);if(!v){f.innerHTML='<div class="fb info">Hãy viết câu trả lời trước nhé.</div>';return}
+ const ok=acc.some(a=>norm(a)===v);inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok&&l.type!=='write');
+ if(l.type==='write'&&!ok)f.innerHTML=fb(null,it[2]+' Nếu câu của bạn đúng ngữ pháp và đúng nghĩa thì vẫn tốt, chỉ là khác câu mẫu.',acc[0]);
+ else f.innerHTML=fb(ok,it[2],ok?'':acc[0]);
+ if(live)rec(l.id,i,ok,inp.value)};
+
+const restore=l=>{const st=state[l.id]||{};for(const [k,r] of Object.entries(st)){const i=+k,q=document.querySelector(`#${l.id} .q[data-i="${i}"]`);if(!q||!r)continue;
+ if(l.type==='mcq'){if(typeof r.v==='number')pick(l,q,i,r.v,false);continue}
+ const inp=q.querySelector('input,textarea');if(typeof r.v==='string')inp.value=r.v;if(r.sh)showAns(l,q,i,false);else check(l,q,i,false)}};
+const draw=l=>{const box=document.getElementById(l.id);box.innerHTML=renderL(l);restore(l)};
+ex.innerHTML=L.map(l=>`<div class="lvl" id="${l.id}"></div>`).join('');
+L.forEach(draw);
+
+ex.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.act==='reset'){const l=byId(b.closest('.lvl').id);delete state[l.id];save();draw(l);upd();return}
+ const q=b.closest('.q');if(!q)return;const l=byId(q.dataset.l),i=+q.dataset.i;
+ if(l.type==='mcq'&&b.classList.contains('o')){pick(l,q,i,+b.dataset.j,true);return}
+ if(b.dataset.act==='show'){showAns(l,q,i,true);return}
+ if(b.dataset.act==='check')check(l,q,i,true);
+});
+ex.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.t')){e.preventDefault();e.target.closest('.q').querySelector('[data-act=check]').click()}});
+const ra=document.getElementById('resetAll');
+ra.addEventListener('click',()=>{if(ra.dataset.sure){state={};save();L.forEach(draw);upd();ra.textContent='Xoá tiến độ';delete ra.dataset.sure;return}ra.dataset.sure=1;ra.textContent='Bấm lần nữa để xoá';setTimeout(()=>{if(ra.dataset.sure){delete ra.dataset.sure;ra.textContent='Xoá tiến độ'}},4000)});
+upd();
+}
+</script>
+</body>
+</html>

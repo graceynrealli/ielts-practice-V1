@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 11: Giới từ in, on, at</title>
+<meta name="claude:search" content="Bài học tiếng Anh căn bản bằng tiếng Việt về giới từ chỉ thời gian và nơi chốn: in, on, at và các giới từ vị trí. Có mẹo tam giác ngược, dấu hiệu nhận biết, lỗi hay gặp, bảng tóm tắt và 5 phần bài tập tương tác từ dễ đến khó có đáp án. Giống một trang sách ngữ pháp kèm workbook trên điện thoại.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: thầy cô kiên nhẫn, câu ngắn, ví dụ nào cũng có dịch.
+IDEA: trang sách ngữ pháp kèm vở bài tập, tô dạ quang.
+PICTURE: tam giác ngược IN > ON > AT, từ rộng đến hẹp.
+COLOUR and TYPE: dải xanh cobalt, vàng dạ quang; mỗi giới từ một màu. Be Vietnam Pro.
+LAYOUT: một cột dễ đọc trên điện thoại, mục lục cuộn ngang, bài tập theo cấp độ.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#14182b,#e9ecf5);--mute:light-dark(#5a6178,#a5abc0);
+--line:light-dark(#e3e6ef,#262c42);--card:light-dark(#f6f7fb,#161b2e);
+--blue:#1740d8;--sun:#ffd23f;--hl:light-dark(#fff1b0,#4a3d0a);
+--at:light-dark(#d23440,#ff7a83);--on:light-dark(#1d5ee6,#7aa6ff);--in:light-dark(#a86200,#ffb44d);
+--ok:light-dark(#127a44,#5fd498);--okbg:light-dark(#e3f6ec,#123222);--bad:light-dark(#c4252f,#ff8a92);--badbg:light-dark(#fde8ea,#3a1519)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+header{background:var(--blue);color:#fff}
+header .kick{font-weight:600;opacity:.85;margin:0 0 6px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:0 0 10px;text-wrap:balance;font-weight:800}
+header p.sub{margin:0 0 24px;font-size:17px;opacity:.92;max-width:34em}
+.tri{display:grid;gap:8px;justify-items:center;margin:8px 0 6px}
+.tier{width:var(--w);clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,22px 100%);padding:14px 34px;text-align:center;color:#14182b;border-radius:2px;transition:transform .25s}
+.tier b{display:block;font-size:24px;line-height:1.1;font-weight:800;letter-spacing:.02em}
+.tier span{font-size:14px;line-height:1.35;display:block;margin-top:3px}
+.t-in{--w:100%;background:#ffd23f}.t-on{--w:76%;background:#9cc0ff}.t-at{--w:52%;background:#ff9aa1}
+.tri-cap{display:flex;justify-content:space-between;font-size:14px;opacity:.9;margin-top:6px;gap:10px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:8px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;margin:22px 0 8px}
+section+section{border-top:1px solid var(--line)}
+.lead{font-size:17px;color:var(--mute);margin-top:0}
+mark{background:var(--hl);color:inherit;padding:0 .2em;border-radius:3px}
+.p-at{color:var(--at);font-weight:800}.p-on{color:var(--on);font-weight:800}.p-in{color:var(--in);font-weight:800}
+.big{font-size:clamp(40px,9vw,64px);font-weight:800;line-height:1;margin:0 0 4px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.box h4{margin:0 0 6px;font-size:16px}
+.box ul{margin:6px 0 0;padding-left:20px}.box li{margin:3px 0}
+.ex{list-style:none;padding:0;margin:10px 0 0}
+.ex li{padding:8px 0;border-top:1px dashed var(--line)}
+.ex li:first-child{border-top:0}
+.ex .en{font-weight:600}.ex .vi{display:block;color:var(--mute);font-size:15px}
+.tip{border-left:5px solid var(--sun);background:var(--card);padding:12px 16px;border-radius:0 12px 12px 0;margin:16px 0}
+table{border-collapse:collapse;width:100%;margin-top:12px;font-size:15.5px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.bad{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1.5px}
+td.good{color:var(--ok);font-weight:600}
+.scroll{overflow-x:auto}
+/* exercises */
+.lvl{margin-top:26px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.lvl-h{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stars{color:var(--sun);font-size:18px;letter-spacing:2px;-webkit-text-stroke:.5px #b58f00}
+.lvl-h h3{margin:0;font-size:18px;flex:1 1 200px}
+.score{font-weight:700;font-size:15px;white-space:nowrap}
+.lvl-b{padding:6px 16px 16px}
+.lvl-b>.how{color:var(--mute);font-size:15px;margin:10px 0 4px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q .t{font-weight:600;margin-bottom:8px}
+.q .t i{font-style:normal;color:var(--mute);font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;cursor:pointer}
+.opt{min-height:44px;min-width:64px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:16px}
+.opt:hover{border-color:var(--blue)}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text],textarea{font:inherit;font-size:16px;min-height:44px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 160px}
+input.short{flex:0 1 120px;width:120px}
+textarea{width:100%;min-height:72px;resize:vertical}
+.go{min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-weight:700}
+.ghost{min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
+.fb{margin-top:8px;font-size:15px;padding:9px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.y{background:var(--okbg);color:var(--ok)}.fb.n{background:var(--badbg);color:var(--bad)}.fb.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.fb b{color:inherit}
+.reset{margin-top:12px}
+.total{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px}
+.meter{flex:1 1 180px;height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--blue);transition:width .4s}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute);font-size:13px;font-weight:500;text-decoration:none}.stack td:empty{display:none}
+.tier{padding:12px 26px}.tier b{font-size:21px}.tier span{font-size:13px}.t-at{--w:66%}.t-on{--w:84%}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <p class="kick">Trình độ căn bản · Bài 11</p>
+  <h1>Giới từ chỉ thời gian và nơi chốn</h1>
+  <p class="sub">Prepositions of time &amp; place. Học cách chọn <b>in</b>, <b>on</b>, <b>at</b> cho đúng, chỉ bằng một mẹo hình tam giác.</p>
+  <div class="tri" aria-label="Tam giác ngược: IN rộng nhất, ON ở giữa, AT hẹp và chính xác nhất">
+    <div class="tier t-in"><b>IN</b><span>khoảng lớn: tháng, năm, mùa, buổi · thành phố, quốc gia, bên trong</span></div>
+    <div class="tier t-on"><b>ON</b><span>một ngày cụ thể · trên bề mặt, tên đường</span></div>
+    <div class="tier t-at"><b>AT</b><span>giờ, thời điểm · một điểm chính xác</span></div>
+  </div>
+  <div class="tri-cap"><span>▲ Rộng, chung chung</span><span>Hẹp, chính xác ▼</span></div>
+</div></header>
+
+<nav class="toc" aria-label="Mục lục"><div class="scroll">
+  <a href="#meo">Mẹo nhớ</a><a href="#at">AT</a><a href="#on">ON</a><a href="#in">IN</a><a href="#khong">Không dùng giới từ</a><a href="#vitri">Giới từ vị trí</a><a href="#loi">Lỗi hay gặp</a><a href="#tomtat">Bảng tóm tắt</a><a href="#baitap">Bài tập</a>
+</div></nav>
+
+<main>
+<section class="band" id="meo"><div class="wrap">
+  <h2>Giới từ là gì? Mẹo nhớ trong 1 phút</h2>
+  <p>Giới từ là từ nhỏ đứng <b>trước</b> danh từ để nói <b>khi nào</b> hoặc <b>ở đâu</b>. Tiếng Việt chỉ cần nói "vào", "lúc", "ở", nhưng tiếng Anh phải chọn giữa <span class="p-in">in</span>, <span class="p-on">on</span>, <span class="p-at">at</span>.</p>
+  <div class="tip"><b>Mẹo tam giác ngược:</b> hãy tự hỏi "khoảng này <b>to hay nhỏ</b>?". To nhất (cả tháng, cả năm, cả thành phố) dùng <span class="p-in">IN</span>. Vừa (một ngày, một mặt phẳng) dùng <span class="p-on">ON</span>. Nhỏ nhất, chính xác như một cái chấm (7 giờ, trạm xe buýt) dùng <span class="p-at">AT</span>.</div>
+  <ul class="ex">
+    <li><span class="en"><span class="p-in">in</span> 2025 → <span class="p-in">in</span> May → <span class="p-on">on</span> May 5th → <span class="p-at">at</span> 7 p.m.</span><span class="vi">năm 2025 → tháng 5 → ngày 5 tháng 5 → lúc 7 giờ tối</span></li>
+    <li><span class="en"><span class="p-in">in</span> Vietnam → <span class="p-in">in</span> Hanoi → <span class="p-on">on</span> Tran Phu Street → <span class="p-at">at</span> 25 Tran Phu Street</span><span class="vi">ở Việt Nam → ở Hà Nội → trên phố Trần Phú → ở số 25 phố Trần Phú</span></li>
+  </ul>
+</div></section>
+
+<section class="band" id="at"><div class="wrap">
+  <p class="big p-at">AT</p>
+  <h2>AT: một điểm chính xác</h2>
+  <p class="lead">Dịch là "lúc" (thời gian) hoặc "ở, tại" (nơi chốn). Hãy nghĩ tới một cái chấm trên bản đồ hoặc trên đồng hồ.</p>
+  <div class="cols">
+    <div class="box"><h4>⏰ Thời gian: dấu hiệu nhận biết</h4><ul>
+      <li>Giờ: <mark>at 7 o'clock, at 9:30, at 6 a.m.</mark></li>
+      <li>Thời điểm trong ngày: <mark>at noon</mark> (12 giờ trưa), <mark>at midnight</mark> (nửa đêm), <mark>at night</mark> (ban đêm)</li>
+      <li>Lúc ăn: <mark>at lunchtime, at breakfast</mark></li>
+      <li>Kỳ nghỉ lễ (cả dịp): <mark>at Christmas, at Tet</mark></li>
+      <li><mark>at the weekend</mark> (Anh) = <mark>on the weekend</mark> (Mỹ)</li>
+      <li><mark>at the moment</mark> (lúc này), <mark>at the same time</mark> (cùng lúc)</li></ul></div>
+    <div class="box"><h4>📍 Nơi chốn: dấu hiệu nhận biết</h4><ul>
+      <li>Địa chỉ có số nhà: <mark>at 25 Le Loi Street</mark></li>
+      <li>Một điểm cụ thể: <mark>at the bus stop, at the door, at the corner</mark></li>
+      <li>Nơi làm một việc quen thuộc: <mark>at home, at work, at school, at university</mark></li>
+      <li>Sự kiện: <mark>at a party, at a concert, at the meeting</mark></li>
+      <li>Nơi công cộng (nói như một điểm hẹn): <mark>at the airport, at the station, at the cinema</mark></li></ul></div>
+  </div>
+  <ul class="ex">
+    <li><span class="en">I get up <span class="p-at">at</span> 6 a.m.</span><span class="vi">Tôi thức dậy lúc 6 giờ sáng.</span></li>
+    <li><span class="en">She is <span class="p-at">at</span> home now.</span><span class="vi">Bây giờ cô ấy đang ở nhà.</span></li>
+    <li><span class="en">Let's meet <span class="p-at">at</span> the bus stop <span class="p-at">at</span> noon.</span><span class="vi">Hãy gặp nhau ở trạm xe buýt lúc 12 giờ trưa.</span></li>
+    <li><span class="en">I can't sleep <span class="p-at">at</span> night.</span><span class="vi">Tôi không ngủ được vào ban đêm.</span></li>
+  </ul>
+</div></section>
+
+<section class="band" id="on"><div class="wrap">
+  <p class="big p-on">ON</p>
+  <h2>ON: một ngày, một bề mặt</h2>
+  <p class="lead">Dịch là "vào" (ngày) hoặc "trên" (bề mặt). Hãy nghĩ tới một tờ lịch hoặc một cái bàn.</p>
+  <div class="cols">
+    <div class="box"><h4>⏰ Thời gian: dấu hiệu nhận biết</h4><ul>
+      <li>Thứ trong tuần: <mark>on Monday, on Sundays</mark></li>
+      <li>Ngày tháng: <mark>on May 5th, on 2nd September</mark></li>
+      <li>Ngày đặc biệt có chữ "Day" hoặc của riêng ai: <mark>on Christmas Day, on New Year's Day, on my birthday</mark></li>
+      <li>Thứ + buổi: <mark>on Monday morning, on Friday night</mark></li></ul></div>
+    <div class="box"><h4>📍 Nơi chốn: dấu hiệu nhận biết</h4><ul>
+      <li>Trên bề mặt, có tiếp xúc: <mark>on the table, on the wall, on the floor</mark></li>
+      <li>Tầng nhà: <mark>on the 3rd floor</mark></li>
+      <li>Tên đường (không có số nhà): <mark>on Le Loi Street</mark></li>
+      <li>Phương tiện lớn, đứng được, đi chung: <mark>on the bus, on the train, on a plane, on a bike</mark></li>
+      <li>Phía: <mark>on the left, on the right</mark></li>
+      <li>Thiết bị, phương tiện truyền thông: <mark>on TV, on the phone, on the internet</mark></li></ul></div>
+  </div>
+  <ul class="ex">
+    <li><span class="en">We have English class <span class="p-on">on</span> Tuesday.</span><span class="vi">Chúng tôi có lớp tiếng Anh vào thứ Ba.</span></li>
+    <li><span class="en">My birthday is <span class="p-on">on</span> June 10th.</span><span class="vi">Sinh nhật tôi vào ngày 10 tháng 6.</span></li>
+    <li><span class="en">There is a clock <span class="p-on">on</span> the wall.</span><span class="vi">Có một cái đồng hồ trên tường.</span></li>
+    <li><span class="en">I read books <span class="p-on">on</span> the bus.</span><span class="vi">Tôi đọc sách trên xe buýt.</span></li>
+  </ul>
+</div></section>
+
+<section class="band" id="in"><div class="wrap">
+  <p class="big p-in">IN</p>
+  <h2>IN: khoảng lớn, bên trong</h2>
+  <p class="lead">Dịch là "vào" (khoảng thời gian dài) hoặc "ở, trong" (khu vực, không gian kín). Hãy nghĩ tới một cái hộp hoặc một vùng trên bản đồ.</p>
+  <div class="cols">
+    <div class="box"><h4>⏰ Thời gian: dấu hiệu nhận biết</h4><ul>
+      <li>Tháng: <mark>in July</mark></li>
+      <li>Năm, thập niên, thế kỷ: <mark>in 2025, in the 1990s, in the 21st century</mark></li>
+      <li>Mùa: <mark>in summer, in (the) winter</mark></li>
+      <li>Buổi trong ngày: <mark>in the morning, in the afternoon, in the evening</mark> (nhưng <span class="p-at">at</span> night!)</li>
+      <li>Sau một khoảng thời gian nữa: <mark>in 10 minutes, in two days</mark> (10 phút nữa, 2 ngày nữa)</li></ul></div>
+    <div class="box"><h4>📍 Nơi chốn: dấu hiệu nhận biết</h4><ul>
+      <li>Thành phố, tỉnh, quốc gia, châu lục: <mark>in Hanoi, in Da Nang, in Vietnam, in Asia</mark></li>
+      <li>Bên trong không gian kín: <mark>in the room, in the box, in my bag</mark></li>
+      <li>Xe nhỏ, ngồi bên trong: <mark>in a car, in a taxi</mark></li>
+      <li>Nước, thiên nhiên: <mark>in the sea, in the park, in the garden</mark></li>
+      <li>Hình ảnh, sách: <mark>in the picture, in the book</mark></li>
+      <li><mark>in bed</mark> (nằm trên giường), <mark>in hospital</mark> (nằm viện)</li></ul></div>
+  </div>
+  <ul class="ex">
+    <li><span class="en">I was born <span class="p-in">in</span> 2001.</span><span class="vi">Tôi sinh năm 2001.</span></li>
+    <li><span class="en">We often go to the beach <span class="p-in">in</span> summer.</span><span class="vi">Chúng tôi thường đi biển vào mùa hè.</span></li>
+    <li><span class="en">My parents live <span class="p-in">in</span> Can Tho.</span><span class="vi">Bố mẹ tôi sống ở Cần Thơ.</span></li>
+    <li><span class="en">The keys are <span class="p-in">in</span> my bag.</span><span class="vi">Chìa khóa ở trong túi của tôi.</span></li>
+  </ul>
+  <div class="tip"><b>Cùng một nơi, khác giới từ:</b> <span class="p-in">in</span> the car (ngồi trong xe hơi) nhưng <span class="p-on">on</span> the bus (đi xe buýt). <span class="p-in">in</span> the morning nhưng <span class="p-on">on</span> Monday morning: khi có <b>thứ / ngày</b> đi kèm thì dùng <span class="p-on">on</span>.</div>
+</div></section>
+
+<section class="band" id="khong"><div class="wrap">
+  <h2>Khi nào KHÔNG dùng giới từ</h2>
+  <p>Trước các từ dưới đây, <b>bỏ hẳn</b> in / on / at. Đây là lỗi người Việt hay mắc nhất, vì tiếng Việt vẫn nói "vào tuần sau", "vào ngày mai".</p>
+  <div class="cols">
+    <div class="box"><h4>this / next / last / every</h4>
+      <p style="margin:0">this morning, next week, last year, every day, every Sunday</p></div>
+    <div class="box"><h4>today / tomorrow / yesterday / tonight</h4>
+      <p style="margin:0">tomorrow morning, yesterday afternoon, tonight</p></div>
+  </div>
+  <ul class="ex">
+    <li><span class="en">See you next week. <span class="vi" style="display:inline">(không nói <s>in next week</s>)</span></span><span class="vi">Hẹn gặp bạn tuần sau.</span></li>
+    <li><span class="en">I went to Da Lat last month.</span><span class="vi">Tôi đi Đà Lạt tháng trước.</span></li>
+    <li><span class="en">We'll call you tomorrow.</span><span class="vi">Chúng tôi sẽ gọi cho bạn vào ngày mai.</span></li>
+  </ul>
+  <h3>Không dùng giới từ chỉ nơi chốn</h3>
+  <p style="margin:0">Với <b>home</b> sau động từ chỉ di chuyển: <mark>go home, come home, get home</mark> (không có <s>to</s>). Nhưng khi ở yên thì vẫn là <mark>at home</mark>. Với <b>here / there / downtown / abroad</b>: <mark>come here, live abroad</mark>.</p>
+</div></section>
+
+<section class="band" id="vitri"><div class="wrap">
+  <h2>Các giới từ vị trí và thời gian khác</h2>
+  <p class="lead">Sau in, on, at, đây là những giới từ bạn sẽ gặp hằng ngày.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Giới từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead>
+    <tbody>
+      <tr><td><b>under</b></td><td>bên dưới</td><td>The cat is under the table. (Con mèo ở dưới gầm bàn.)</td></tr>
+      <tr><td><b>above / over</b></td><td>phía trên (không chạm)</td><td>The lamp is above the bed. (Cái đèn ở phía trên giường.)</td></tr>
+      <tr><td><b>next to / beside</b></td><td>bên cạnh</td><td>The bank is next to the school. (Ngân hàng ở cạnh trường học.)</td></tr>
+      <tr><td><b>near</b></td><td>gần</td><td>I live near the market. (Tôi sống gần chợ.)</td></tr>
+      <tr><td><b>between … and …</b></td><td>ở giữa hai vật</td><td>The shop is between the café and the bank. (Cửa hàng ở giữa quán cà phê và ngân hàng.)</td></tr>
+      <tr><td><b>in front of</b></td><td>phía trước</td><td>There is a tree in front of my house. (Có một cái cây trước nhà tôi.)</td></tr>
+      <tr><td><b>behind</b></td><td>phía sau</td><td>The car park is behind the hotel. (Bãi đỗ xe ở sau khách sạn.)</td></tr>
+      <tr><td><b>opposite</b></td><td>đối diện</td><td>The pharmacy is opposite the hospital. (Hiệu thuốc ở đối diện bệnh viện.)</td></tr>
+      <tr><td><b>before / after</b></td><td>trước / sau (thời gian)</td><td>Wash your hands before lunch. (Rửa tay trước bữa trưa.)</td></tr>
+      <tr><td><b>from … to / until …</b></td><td>từ … đến …</td><td>I work from 8 a.m. to 5 p.m. (Tôi làm việc từ 8 giờ sáng đến 5 giờ chiều.)</td></tr>
+      <tr><td><b>during</b></td><td>trong suốt (một sự kiện)</td><td>Don't talk during the test. (Đừng nói chuyện trong lúc làm bài kiểm tra.)</td></tr>
+    </tbody></table></div>
+  <div class="tip"><b>Dùng trong IELTS Writing Task 1 (mô tả biểu đồ):</b> <mark>in 2010</mark> (năm), <mark>from 2010 to 2020</mark> / <mark>between 2010 and 2020</mark> (khoảng năm), <mark>by 2030</mark> (trước hoặc vào năm 2030). Ví dụ: <i>In 2010, sales reached 50%.</i> (Vào năm 2010, doanh số đạt 50%.)</div>
+</div></section>
+
+<section class="band" id="loi"><div class="wrap">
+  <h2>Lỗi người Việt hay gặp</h2>
+  <p class="lead">Đọc kỹ cột "Vì sao", vì bài tập sửa lỗi phía dưới lấy từ chính những lỗi này.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead>
+    <tbody>
+      <tr><td class="bad">in Monday</td><td class="good">on Monday</td><td>Thứ trong tuần luôn đi với on.</td></tr>
+      <tr><td class="bad">on 1998</td><td class="good">in 1998</td><td>Năm là khoảng lớn, dùng in.</td></tr>
+      <tr><td class="bad">in 7 o'clock</td><td class="good">at 7 o'clock</td><td>Giờ là một điểm chính xác, dùng at.</td></tr>
+      <tr><td class="bad">in night</td><td class="good">at night</td><td>Ngoại lệ: in the morning, nhưng at night.</td></tr>
+      <tr><td class="bad">in Monday morning</td><td class="good">on Monday morning</td><td>Có thứ đi kèm thì theo thứ, dùng on.</td></tr>
+      <tr><td class="bad">at Hanoi</td><td class="good">in Hanoi</td><td>Thành phố, quốc gia là khu vực lớn, dùng in.</td></tr>
+      <tr><td class="bad">in home</td><td class="good">at home</td><td>Cụm cố định: at home, at work, at school.</td></tr>
+      <tr><td class="bad">go to home</td><td class="good">go home</td><td>Sau động từ di chuyển, home không cần to.</td></tr>
+      <tr><td class="bad">in next week</td><td class="good">next week</td><td>Trước this / next / last / every thì bỏ giới từ.</td></tr>
+      <tr><td class="bad">on tomorrow</td><td class="good">tomorrow</td><td>Tomorrow, yesterday, today không có giới từ.</td></tr>
+      <tr><td class="bad">arrive to Hanoi</td><td class="good">arrive in Hanoi</td><td>arrive in + thành phố, arrive at + địa điểm nhỏ (arrive at the airport).</td></tr>
+      <tr><td class="bad">in the table</td><td class="good">on the table</td><td>Nằm trên mặt bàn, dùng on. (in the drawer = trong ngăn kéo)</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section class="band" id="tomtat"><div class="wrap">
+  <h2>Bảng tóm tắt</h2>
+  <p class="lead">Chụp màn hình bảng này để ôn lại.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th></th><th>Thời gian</th><th>Nơi chốn</th></tr></thead>
+    <tbody>
+      <tr><td><span class="p-at" style="font-size:20px">AT</span><br>điểm chính xác</td><td>giờ (at 7:00), at noon, at night, at midnight, at the weekend (Anh), at Christmas</td><td>địa chỉ có số nhà, at home / work / school, at the bus stop, at the door, at a party</td></tr>
+      <tr><td><span class="p-on" style="font-size:20px">ON</span><br>ngày, bề mặt</td><td>thứ (on Monday), ngày tháng (on May 5th), on my birthday, on Christmas Day, on Monday morning</td><td>on the table, on the wall, on the 2nd floor, tên đường, on the bus / train, on the left</td></tr>
+      <tr><td><span class="p-in" style="font-size:20px">IN</span><br>khoảng lớn, bên trong</td><td>tháng, năm, mùa, thập niên, in the morning / afternoon / evening, in 10 minutes</td><td>thành phố, quốc gia, in the room, in my bag, in a car, in the picture, in bed</td></tr>
+      <tr><td><b style="font-size:20px">—</b><br>không giới từ</td><td>this / next / last / every …, today, tomorrow, yesterday, tonight</td><td>go home, come here, live abroad</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section class="band" id="baitap"><div class="wrap">
+  <h2>Bài tập: từ dễ đến khó</h2>
+  <p class="lead">5 cấp độ. Bấm hoặc gõ câu trả lời, trang sẽ chấm ngay và giải thích vì sao.</p>
+  <div class="total"><b>Tổng điểm</b><div class="meter" aria-hidden="true"><i id="bar"></i></div><span class="score" id="tot">0 / 0</span></div>
+  <div id="levels"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">Bài 11 · Trình độ căn bản. Gợi ý: học xong bài này, làm lại phần bài tập sau 2 ngày để nhớ lâu hơn.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().replace(/[’‘`']/g,'').replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();
+const NONE=['x','-','—','0','none','khong','không','bo','bỏ'];
+
+const L1=[
+ ['7 o\'clock','at','Giờ là một điểm chính xác.'],['Monday','on','Thứ trong tuần dùng on.'],['July','in','Tháng là khoảng lớn.'],
+ ['2025','in','Năm dùng in.'],['the morning','in','Buổi sáng / chiều / tối dùng in.'],['night','at','Ngoại lệ cần nhớ: at night.'],
+ ['my birthday','on','Một ngày cụ thể của riêng ai dùng on.'],['summer','in','Mùa dùng in.'],['the bus stop','at','Một điểm cụ thể dùng at.'],
+ ['the table','on','Trên bề mặt dùng on.'],['Vietnam','in','Quốc gia dùng in.'],['noon','at','Thời điểm chính xác (12 giờ trưa) dùng at.']];
+
+const L2=[
+ ['I get up ___ 6 a.m.','at','Tôi thức dậy lúc 6 giờ sáng. Giờ dùng at.'],
+ ['We have English class ___ Tuesday.','on','Chúng tôi học tiếng Anh vào thứ Ba. Thứ dùng on.'],
+ ['My sister was born ___ 2001.','in','Chị tôi sinh năm 2001. Năm dùng in.'],
+ ['The cat is sleeping ___ the sofa.','on','Con mèo đang ngủ trên ghế sofa. Trên bề mặt dùng on.'],
+ ['My parents live ___ Da Nang.','in','Bố mẹ tôi sống ở Đà Nẵng. Thành phố dùng in.'],
+ ['Please wait for me ___ the bus stop.','at','Đợi tôi ở trạm xe buýt. Một điểm cụ thể dùng at.'],
+ ['I usually read books ___ the evening.','in','Tôi thường đọc sách vào buổi tối. in the evening.'],
+ ['She is ___ home now.','at','Bây giờ cô ấy ở nhà. Cụm cố định at home.'],
+ ['Tet is usually ___ January or February.','in','Tết thường vào tháng Một hoặc tháng Hai. Tháng dùng in.'],
+ ['There is a picture ___ the wall.','on','Có một bức tranh trên tường. Trên bề mặt dùng on.']];
+
+const L3=[
+ ['The shop opens ___ 8:30.','at','Giờ dùng at.'],
+ ['I met him ___ Friday night.','on','Có thứ đi kèm (Friday) nên dùng on, dù có chữ night.'],
+ ['We often go to the beach ___ summer.','in','Mùa dùng in.'],
+ ['My office is ___ the third floor.','on','Tầng nhà dùng on.'],
+ ['He is studying ___ London.','in','Thành phố dùng in.'],
+ ['See you ___ next week.','x','Trước next thì không dùng giới từ.'],
+ ['Her wedding is ___ 15th May.','on','Ngày tháng cụ thể dùng on.'],
+ ['They are waiting ___ the airport.','at','Sân bay như một điểm hẹn: at the airport.'],
+ ['She got married ___ the 1990s.','in','Thập niên dùng in.'],
+ ['I went to Hue ___ last month.','x','Trước last thì không dùng giới từ.']];
+
+const L4=[
+ ['I was born on 1998.',['i was born in 1998'],'on → in. Năm dùng in.'],
+ ['We will meet in Monday.',['we will meet on monday','we\'ll meet on monday'],'in → on. Thứ dùng on.'],
+ ['The film starts on 8 p.m.',['the film starts at 8 pm','the film starts at 8pm'],'on → at. Giờ dùng at.'],
+ ['My brother lives at Ho Chi Minh City.',['my brother lives in ho chi minh city'],'at → in. Thành phố dùng in.'],
+ ['I am in home now.',['i am at home now','i\'m at home now'],'in → at. Cụm cố định at home.'],
+ ['I\'ll call you on tomorrow.',['i\'ll call you tomorrow','i will call you tomorrow'],'Bỏ on. Tomorrow không có giới từ.'],
+ ['She does yoga at the morning.',['she does yoga in the morning'],'at → in. in the morning.'],
+ ['We have a party in Christmas Day.',['we have a party on christmas day'],'in → on. Ngày có chữ "Day" dùng on.'],
+ ['He arrived to Hanoi last night.',['he arrived in hanoi last night'],'to → in. arrive in + thành phố.'],
+ ['The keys are in the table.',['the keys are on the table'],'in → on. Nằm trên mặt bàn dùng on.']];
+
+const L5=[
+ ['Tôi thức dậy lúc 6 giờ sáng.',['i get up at 6 am','i wake up at 6 am','i get up at six am','i wake up at six am','i get up at 6 in the morning','i wake up at 6 in the morning','i get up at six oclock in the morning','i wake up at six oclock in the morning','i get up at 6 oclock in the morning','i wake up at 6 oclock in the morning'],'I get up at 6 a.m.','Giờ → at.'],
+ ['Sinh nhật tôi vào ngày 3 tháng 9.',['my birthday is on september 3rd','my birthday is on 3rd september','my birthday is on september 3','my birthday is on 3 september','my birthday is on the 3rd of september'],'My birthday is on September 3rd.','Ngày tháng → on.'],
+ ['Chúng tôi sống ở Hà Nội.',['we live in hanoi','we live in ha noi'],'We live in Hanoi.','Thành phố → in.'],
+ ['Cuốn sách ở trên bàn.',['the book is on the table'],'The book is on the table.','Trên bề mặt → on.'],
+ ['Tôi thường xem TV vào buổi tối.',['i usually watch tv in the evening','i often watch tv in the evening','i usually watch tv in the evenings','i often watch tv in the evenings'],'I usually watch TV in the evening.','Buổi tối → in the evening.'],
+ ['Hẹn gặp bạn ở trạm xe buýt vào thứ Bảy.',['see you at the bus stop on saturday'],'See you at the bus stop on Saturday.','Điểm cụ thể → at, thứ → on.'],
+ ['Tuần sau tôi sẽ đi Đà Nẵng.',['i will go to da nang next week','i\'ll go to da nang next week','i am going to da nang next week','i\'m going to da nang next week','next week i will go to da nang','next week i\'ll go to da nang','i will go to danang next week','i\'m going to danang next week'],'I will go to Da Nang next week.','next week → không có giới từ.'],
+ ['(IELTS) Năm 2020, số học sinh đã tăng.',['in 2020 the number of students increased','the number of students increased in 2020','in 2020 the number of students rose','the number of students rose in 2020'],'In 2020, the number of students increased.','Năm → in.']];
+
+const levels=[
+ {id:'l1',star:1,title:'Cấp 1 · Nhận biết',how:'Chọn in, on hay at cho mỗi cụm từ.',kind:'pick',items:L1.map(([t,a,w])=>({t:'___ '+t,a,w})),opts:['in','on','at']},
+ {id:'l2',star:2,title:'Cấp 2 · Chọn đáp án',how:'Chọn giới từ đúng để hoàn thành câu.',kind:'pick',items:L2.map(([t,a,w])=>({t,a,w})),opts:['in','on','at']},
+ {id:'l3',star:3,title:'Cấp 3 · Điền từ',how:'Gõ in, on hoặc at. Nếu câu không cần giới từ, gõ x. Có 2 câu bẫy!',kind:'fill',items:L3.map(([t,a,w])=>({t,a,w}))},
+ {id:'l4',star:4,title:'Cấp 4 · Tìm và sửa lỗi',how:'Mỗi câu có 1 lỗi giới từ. Viết lại cả câu cho đúng.',kind:'fix',items:L4.map(([t,acc,w])=>({t,acc,w}))},
+ {id:'l5',star:5,title:'Cấp 5 · Dịch và viết câu',how:'Dịch sang tiếng Anh. Câu trả lời khác đáp án mẫu vẫn có thể đúng, hãy so sánh phần giới từ.',kind:'write',items:L5.map(([t,acc,s,w])=>({t,acc,s,w}))}
+];
+
+const state={};
+const total=levels.reduce((n,l)=>n+l.items.length,0);
+
+const qHtml=(l,q,i)=>{
+ const id=l.id+'-'+i, n=(i+1)+'. ';
+ if(l.kind==='pick') return `<div class="q" id="${id}"><div class="t">${n}${esc(q.t)}</div><div class="opts">${l.opts.map(o=>`<button class="opt" data-l="${l.id}" data-i="${i}" data-v="${o}">${o}</button>`).join('')}</div><div class="fb"></div></div>`;
+ if(l.kind==='fill') return `<div class="q" id="${id}"><div class="t">${n}${esc(q.t)}</div><div class="row"><input type="text" class="short" id="${id}-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${i+1}" placeholder="in / on / at / x"><button class="go" data-l="${l.id}" data-i="${i}">Kiểm tra</button></div><div class="fb"></div></div>`;
+ const isW=l.kind==='write';
+ return `<div class="q" id="${id}"><div class="t">${n}${isW?'':'<i>Câu sai: </i>'}${esc(q.t)}</div><div class="row"><input type="text" id="${id}-in" autocomplete="off" spellcheck="false" aria-label="Câu ${i+1}" placeholder="${isW?'Viết câu tiếng Anh…':'Viết lại câu đúng…'}"><button class="go" data-l="${l.id}" data-i="${i}">Kiểm tra</button>${isW?`<button class="ghost" data-show="${l.id}" data-i="${i}">Xem đáp án</button>`:''}</div><div class="fb"></div></div>`;
+};
+
+const render=()=>{
+ document.getElementById('levels').innerHTML=levels.map(l=>`<div class="lvl" id="${l.id}"><div class="lvl-h"><span class="stars" aria-label="Độ khó ${l.star} trên 5">${'★'.repeat(l.star)}${'☆'.repeat(5-l.star)}</span><h3>${l.title}</h3><span class="score" id="${l.id}-s">0 / ${l.items.length}</span></div><div class="lvl-b"><p class="how">${l.how}</p>${l.items.map((q,i)=>qHtml(l,q,i)).join('')}<button class="ghost reset" data-reset="${l.id}">Làm lại cấp này</button></div></div>`).join('');
+ levels.forEach(l=>state[l.id]={});
+ update();
+};
+
+const update=()=>{
+ let got=0;
+ levels.forEach(l=>{const s=state[l.id];const c=Object.values(s).filter(v=>v===true).length;got+=c;document.getElementById(l.id+'-s').textContent=c+' / '+l.items.length});
+ document.getElementById('tot').textContent=got+' / '+total;
+ document.getElementById('bar').style.width=(got/total*100)+'%';
+};
+
+const say=(qEl,cls,html)=>{const f=qEl.querySelector('.fb');f.className='fb show '+cls;f.innerHTML=html};
+
+const check=(lid,i)=>{
+ const l=levels.find(x=>x.id===lid), q=l.items[i], qEl=document.getElementById(lid+'-'+i);
+ const inp=qEl.querySelector('input');
+ const v=norm(inp.value);
+ if(!v){say(qEl,'s','Bạn chưa nhập câu trả lời.');return}
+ let ok;
+ if(l.kind==='fill'){ok=q.a==='x'?NONE.includes(v):v===q.a}
+ else ok=q.acc.map(norm).includes(v);
+ if(state[lid][i]===undefined||state[lid][i]===false) state[lid][i]=ok?true:false;
+ const ans=l.kind==='fill'?(q.a==='x'?'không dùng giới từ':q.a):(l.kind==='write'?q.s:q.acc[0].replace(/^./,c=>c.toUpperCase()));
+ if(ok) say(qEl,'y','<b>Đúng rồi!</b> '+esc(q.w));
+ else if(l.kind==='write') say(qEl,'n','<b>Chưa khớp đáp án mẫu.</b> Mẫu: <b>'+esc(ans)+'</b> · '+esc(q.w)+' Nếu phần giới từ của bạn giống mẫu, câu của bạn có thể vẫn đúng.');
+ else say(qEl,'n','<b>Chưa đúng.</b> Đáp án: <b>'+esc(ans)+'</b> · '+esc(q.w));
+ update();
+};
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.reset){const l=levels.find(x=>x.id===b.dataset.reset);const el=document.getElementById(l.id);el.querySelector('.lvl-b').innerHTML=`<p class="how">${l.how}</p>${l.items.map((q,i)=>qHtml(l,q,i)).join('')}<button class="ghost reset" data-reset="${l.id}">Làm lại cấp này</button>`;state[l.id]={};update();return}
+ if(b.dataset.show){const l=levels.find(x=>x.id===b.dataset.show),i=+b.dataset.i,q=l.items[i];say(document.getElementById(l.id+'-'+i),'s','Đáp án mẫu: <b>'+esc(q.s)+'</b> · '+esc(q.w));if(state[l.id][i]===undefined)state[l.id][i]=false;update();return}
+ if(b.classList.contains('opt')){
+  const lid=b.dataset.l,i=+b.dataset.i,l=levels.find(x=>x.id===lid),q=l.items[i],qEl=document.getElementById(lid+'-'+i);
+  if(state[lid][i]!==undefined)return;
+  const ok=b.dataset.v===q.a;state[lid][i]=ok;
+  qEl.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.dataset.v===q.a)o.classList.add('right')});
+  if(!ok)b.classList.add('wrong');
+  say(qEl,ok?'y':'n',(ok?'<b>Đúng rồi!</b> ':'<b>Chưa đúng.</b> Đáp án: <b>'+q.a+'</b> · ')+esc(q.w));
+  update();return}
+ if(b.classList.contains('go'))check(b.dataset.l,+b.dataset.i);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.q input')){const b=e.target.closest('.q').querySelector('.go');b&&b.click()}});
+
+render();
+}
+</script>
+</body>
+</html>

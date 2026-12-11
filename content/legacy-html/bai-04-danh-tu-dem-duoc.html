@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 04: Danh từ đếm được</title>
+<meta name="claude:search" content="Bài học tiếng Anh căn bản bằng tiếng Việt về danh từ đếm được và không đếm được (countable and uncountable nouns). Giải thích khái niệm, cách dùng, dấu hiệu nhận biết như a/an, much/many, a few/a little, lỗi hay gặp và bảng tóm tắt. Có 5 phần bài tập tương tác từ dễ đến khó, chấm điểm và giải thích đáp án. Giống một trang sách ngữ pháp kèm vở bài tập trên điện thoại.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, friendly and clear for beginners
+   IDEA a grammar workbook page: lesson on top, exercise sheet below, two colour codes (blue = đếm được, coral = không đếm được)
+   PICTURE two shelves: three numbered apples vs a glass of milk and a pile of rice you cannot count
+   COLOUR white ground, cobalt blue band, coral for uncountable, sunflower highlight
+   TYPE Be Vietnam Pro 800 + Be Vietnam Pro
+   LAYOUT blue title band with picture beneath full width; one reading column; on phone everything stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1222);--ink:light-dark(#141821,#eef0f6);--mute:light-dark(#545b6e,#a9b0c4);--sf:light-dark(#f3f5fb,#171c30);--ln:light-dark(#dde2ee,#2a3150);--c:light-dark(#1f4fd8,#86a2ff);--cbg:light-dark(#e8eeff,#1a2550);--u:light-dark(#d9452f,#ff8f7b);--ubg:light-dark(#ffece8,#3a1c1a);--y:light-dark(#ffd54a,#ffd54a);--ok:light-dark(#11804b,#5fd59b);--okbg:light-dark(#e4f6ec,#123325);--no:light-dark(#c62828,#ff7b7b);--nobg:light-dark(#fdeaea,#3a1616);--band:light-dark(#1f4fd8,#162a75)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:780px;margin:0 auto}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,6vw,46px);font-weight:800}
+h2{font-size:clamp(24px,4.4vw,32px);font-weight:800;margin:0 0 14px}
+h3{font-size:19px;font-weight:700;margin:26px 0 8px}
+p{margin:0 0 12px}
+.top{background:var(--band);color:#fff}
+.top .sub{color:#dfe7ff;font-size:17px;margin-top:10px;max-width:60ch}
+.tag{display:inline-block;background:var(--y);color:#141821;font-weight:800;border-radius:10px;padding:4px 12px;margin-bottom:14px;font-size:15px}
+.pic{margin-top:22px;background:#fff;border-radius:22px;overflow:hidden}
+.pic svg{display:block;width:100%;height:auto}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--ln);background:var(--bg)}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:500;min-height:40px;display:inline-flex;align-items:center}
+nav.scroll a.ex{background:var(--y);color:#141821;border-color:transparent;font-weight:700}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{border-bottom:1px solid var(--ln)}
+.en{font-weight:700}
+.vi{color:var(--mute)}
+.c{color:var(--c);font-weight:700}
+.u{color:var(--u);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0}
+.box{border-radius:16px;padding:16px 18px;border:1px solid var(--ln);background:var(--sf)}
+.box.cb{background:var(--cbg);border-color:transparent}
+.box.ub{background:var(--ubg);border-color:transparent}
+.box h3{margin-top:0}
+.box ul{margin:6px 0 0;padding-left:20px}
+.box li{margin:4px 0}
+.ex-list{list-style:none;padding:0;margin:10px 0}
+.ex-list li{padding:10px 0;border-top:1px dashed var(--ln)}
+.ex-list li:first-child{border-top:0}
+.ex-list .vi{display:block;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border-radius:999px;padding:5px 12px;font-size:15px;font-weight:500;white-space:nowrap}
+.chip.c{background:var(--cbg)}
+.chip.u{background:var(--ubg)}
+.note{border-left:4px solid var(--y);background:var(--sf);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-weight:700;background:var(--sf)}
+.err td:nth-child(1){color:var(--no)}
+.err td:nth-child(2){color:var(--ok);font-weight:600}
+.strike{text-decoration:line-through}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0 3px 6.5em}.stack td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;color:var(--mute);font-weight:500;font-size:13px}}
+/* exercises */
+.exhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-top:34px}
+.lvl{font-size:14px;font-weight:700;border-radius:8px;padding:3px 10px;background:var(--sf);border:1px solid var(--ln)}
+.score{font-weight:700;color:var(--c);white-space:nowrap}
+.q{border:1px solid var(--ln);border-radius:16px;padding:14px 16px;margin:12px 0;background:var(--bg)}
+.q .n{font-weight:800;color:var(--c);margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;cursor:pointer}
+.opt{min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--ln);background:var(--sf);color:var(--ink);font-weight:600}
+.opt:hover{border-color:var(--c)}
+.opt:focus-visible,.tok:focus-visible,input:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;font-size:15px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg)}
+.fb.bad{background:var(--nobg)}
+.fb b{display:block}
+.word{font-size:20px;font-weight:800}
+.fillrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+input[type=text]{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--ln);background:var(--sf);color:var(--ink);width:12em;min-height:44px}
+textarea{font:inherit;font-size:16px;width:100%;min-height:76px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--ln);background:var(--sf);color:var(--ink);margin-top:8px}
+.btn{min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--c);color:#fff;font-weight:700}
+:root[data-theme=dark] .btn{color:#0e1222}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#0e1222}}
+.btn.ghost{background:transparent;color:var(--c);border:1.5px solid var(--c)}
+.sent{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tok{min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--ln);background:var(--sf);color:var(--ink);font-size:17px}
+.tok.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.tok.wrong{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.hint{font-size:14.5px;color:var(--mute)}
+.total{margin-top:30px;border-radius:18px;padding:18px 20px;background:var(--cbg);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.total .big{font-size:clamp(30px,7vw,44px);font-weight:800;color:var(--c);line-height:1}
+.ws{display:none;margin-top:10px}
+.ws.show{display:block}
+footer{color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.fb.show{animation:pop .25s ease-out}@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<span class="tag">Bài 04 · Trình độ căn bản</span>
+<h1>Danh từ đếm được và không đếm được</h1>
+<p class="sub">Countable &amp; uncountable nouns. Học trong khoảng 20 phút, rồi làm 5 phần bài tập từ dễ đến khó ở cuối trang.</p>
+<div class="pic" aria-label="Hình minh họa: ba quả táo đếm được và sữa, gạo không đếm được">
+<svg viewBox="0 0 640 270" role="img">
+<defs>
+<g id="apple"><ellipse cx="0" cy="44" rx="30" ry="6" fill="#000" opacity=".1"/><path d="M0-30c-14-10-38-6-38 20 0 26 18 52 38 46 20 6 38-20 38-46 0-26-24-30-38-20z" fill="#5fb83a"/><path d="M-26-4c0-14 8-22 18-24" stroke="#bfe8a6" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M14 30c10-8 18-22 18-36" stroke="#3f8f24" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/><path d="M0-30q2-14 8-20" stroke="#6b4a2b" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M6-44q16-10 24 2q-14 8-24-2z" fill="#3f8f24"/></g>
+</defs>
+<rect x="0" y="0" width="320" height="270" fill="#e8eeff"/>
+<rect x="320" y="0" width="320" height="270" fill="#ffece8"/>
+<rect x="20" y="196" width="280" height="12" rx="6" fill="#c7d3fb"/>
+<rect x="340" y="196" width="280" height="12" rx="6" fill="#f8c9bf"/>
+<g transform="translate(78 150)"><use href="#apple"/></g>
+<g transform="translate(160 150)"><use href="#apple"/></g>
+<g transform="translate(242 150)"><use href="#apple"/></g>
+<g font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="20" text-anchor="middle" fill="#fff">
+<circle cx="78" cy="78" r="17" fill="#1f4fd8"/><text x="78" y="85">1</text>
+<circle cx="160" cy="78" r="17" fill="#1f4fd8"/><text x="160" y="85">2</text>
+<circle cx="242" cy="78" r="17" fill="#1f4fd8"/><text x="242" y="85">3</text>
+</g>
+<!-- glass of milk -->
+<path d="M386 88h64l-8 106h-48z" fill="#fff" stroke="#c9ced8" stroke-width="3"/>
+<path d="M390 112h56l-6 82h-44z" fill="#fdfdf6"/>
+<path d="M390 112h56" stroke="#e4e1d0" stroke-width="3"/>
+<path d="M398 120v60" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+<!-- rice pile -->
+<path d="M486 196c6-46 34-74 62-74s56 28 62 74z" fill="#f4ead2"/>
+<g fill="#fffaf0" opacity=".95">
+<ellipse cx="520" cy="170" rx="5" ry="2.5"/><ellipse cx="546" cy="150" rx="5" ry="2.5" transform="rotate(30 546 150)"/><ellipse cx="570" cy="176" rx="5" ry="2.5" transform="rotate(-20 570 176)"/><ellipse cx="536" cy="184" rx="5" ry="2.5"/><ellipse cx="558" cy="138" rx="5" ry="2.5" transform="rotate(-40 558 138)"/><ellipse cx="590" cy="186" rx="5" ry="2.5" transform="rotate(15 590 186)"/><ellipse cx="508" cy="188" rx="5" ry="2.5" transform="rotate(-10 508 188)"/>
+</g>
+<path d="M586 160c8 10 14 22 16 34" stroke="#e2d3ae" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="22" text-anchor="middle" fill="#fff">
+<circle cx="480" cy="66" r="19" fill="#d9452f"/><text x="480" y="74">?</text>
+</g>
+<g font-family="Be Vietnam Pro,sans-serif" text-anchor="middle">
+<text x="160" y="240" font-size="22" font-weight="800" fill="#1f4fd8">three apples</text>
+<text x="160" y="262" font-size="15" fill="#3a4466">đếm được: 1, 2, 3…</text>
+<text x="480" y="240" font-size="22" font-weight="800" fill="#d9452f">some milk, some rice</text>
+<text x="480" y="262" font-size="15" fill="#6b3a32">không đếm từng cái được</text>
+</g>
+</svg>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Mục lục">
+<a href="#khai-niem">1. Khái niệm</a><a href="#cach-dung">2. Cách dùng</a><a href="#dau-hieu">3. Dấu hiệu</a><a href="#loi-sai">4. Lỗi hay gặp</a><a href="#tom-tat">5. Tóm tắt</a><a href="#bai-tap" class="ex">Bài tập</a>
+</nav>
+
+<main>
+<section class="band" id="khai-niem"><div class="wrap">
+<h2>1. Khái niệm: đếm được hay không?</h2>
+<p>Cách thử đơn giản nhất: <b>hãy thử đếm "một, hai, ba"</b>. Nếu đếm được từng cái riêng lẻ thì đó là danh từ đếm được. Nếu không đếm từng cái được thì là danh từ không đếm được.</p>
+<div class="two">
+<div class="box cb">
+<h3 class="c">Đếm được (countable)</h3>
+<p>Là người, con vật, đồ vật đứng riêng từng cái. Có <b>số ít</b> (1 cái) và <b>số nhiều</b> (2 cái trở lên).</p>
+<div class="chips"><span class="chip c">a book</span><span class="chip c">two books</span><span class="chip c">an apple</span><span class="chip c">three cats</span><span class="chip c">a student</span><span class="chip c">five chairs</span></div>
+</div>
+<div class="box ub">
+<h3 class="u">Không đếm được (uncountable)</h3>
+<p>Là thứ ta coi như một khối chung, không chia ra từng cái. <b>Không có số nhiều</b>, không thêm -s.</p>
+<div class="chips"><span class="chip u">water</span><span class="chip u">milk</span><span class="chip u">rice</span><span class="chip u">money</span><span class="chip u">music</span><span class="chip u">advice</span></div>
+</div>
+</div>
+<h3>Những nhóm danh từ thường <span class="u">không đếm được</span></h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Nhóm</th><th>Ví dụ</th></tr></thead>
+<tbody>
+<tr><td>Chất lỏng</td><td>water (nước), milk (sữa), coffee (cà phê), tea (trà), juice (nước ép), oil (dầu)</td></tr>
+<tr><td>Hạt nhỏ, bột</td><td>rice (gạo, cơm), sugar (đường), salt (muối), sand (cát), flour (bột mì)</td></tr>
+<tr><td>Thực phẩm dạng khối</td><td>bread (bánh mì), meat (thịt), cheese (phô mai), butter (bơ)</td></tr>
+<tr><td>Khái niệm trừu tượng</td><td>love (tình yêu), time (thời gian), help (sự giúp đỡ), happiness (hạnh phúc)</td></tr>
+<tr><td>Môn học, hoạt động</td><td>English, math, music, homework (bài tập về nhà), work (công việc)</td></tr>
+<tr><td>Danh từ gọi chung</td><td>money (tiền), furniture (đồ đạc), information (thông tin), advice (lời khuyên), news (tin tức), luggage (hành lý)</td></tr>
+</tbody></table></div>
+<div class="note"><b>Mẹo nhớ:</b> tiếng Việt nói "một cái bàn" nhưng không nói "một cái nước". Tiếng Anh cũng vậy: <span class="en">a table</span> ✓, <span class="en">a water</span> ✗. Nhưng có vài từ tiếng Việt đếm được mà tiếng Anh thì không (như "một lời khuyên" nhưng tiếng Anh không nói <span class="strike">an advice</span>). Xem phần 4.</div>
+</div></section>
+
+<section class="band" id="cach-dung"><div class="wrap">
+<h2>2. Cách dùng</h2>
+<h3 class="c">Danh từ đếm được</h3>
+<ul class="ex-list">
+<li><b>Số ít phải có từ đứng trước</b> như a / an / the / my / this… Không được để danh từ đứng một mình.<br><span class="en">I have a dog.</span> <span class="vi">Tôi có một con chó. (không nói "I have dog")</span></li>
+<li><b>a</b> trước âm phụ âm, <b>an</b> trước âm nguyên âm (a, e, i, o, u):<br><span class="en">a cat, a book, an egg, an orange, an hour</span> <span class="vi">(hour đọc /aʊə/, bắt đầu bằng âm nguyên âm)</span></li>
+<li><b>Số nhiều thêm -s hoặc -es:</b> book → books, box → boxes, bus → buses, baby → babies.<br><span class="en">There are three books on the table.</span> <span class="vi">Có ba quyển sách trên bàn.</span></li>
+<li><b>Số nhiều bất quy tắc</b> (phải học thuộc): man → men, woman → women, child → children, person → people, foot → feet, tooth → teeth, mouse → mice.</li>
+<li><b>Động từ:</b> số ít dùng <b>is / has / was</b>, số nhiều dùng <b>are / have / were</b>.<br><span class="en">The apple is red. The apples are red.</span> <span class="vi">Quả táo màu đỏ. Những quả táo màu đỏ.</span></li>
+</ul>
+<h3 class="u">Danh từ không đếm được</h3>
+<ul class="ex-list">
+<li><b>Không dùng a / an</b> và <b>không thêm -s</b>.<br><span class="en">I drink milk every day.</span> <span class="vi">Tôi uống sữa mỗi ngày. (không nói "a milk", "milks")</span></li>
+<li><b>Động từ luôn chia số ít</b> (is / has / was).<br><span class="en">Water is important.</span> <span class="vi">Nước rất quan trọng.</span><br><span class="en">The news is good.</span> <span class="vi">Tin tức thì tốt. (news có -s nhưng vẫn là số ít)</span></li>
+<li><b>Muốn đếm thì dùng "đơn vị + of":</b></li>
+</ul>
+<div class="scroll"><table>
+<thead><tr><th>Đơn vị</th><th>Ví dụ</th><th>Nghĩa</th></tr></thead>
+<tbody>
+<tr><td>a glass of</td><td>a glass of water</td><td>một cốc nước</td></tr>
+<tr><td>a cup of</td><td>two cups of tea</td><td>hai tách trà</td></tr>
+<tr><td>a bottle of</td><td>a bottle of milk</td><td>một chai sữa</td></tr>
+<tr><td>a bowl of</td><td>a bowl of rice</td><td>một bát cơm</td></tr>
+<tr><td>a kilo of</td><td>a kilo of sugar</td><td>một cân đường</td></tr>
+<tr><td>a loaf of</td><td>a loaf of bread</td><td>một ổ bánh mì</td></tr>
+<tr><td>a slice of</td><td>a slice of cheese</td><td>một lát phô mai</td></tr>
+<tr><td>a piece of</td><td>a piece of advice / paper / information</td><td>một lời khuyên / tờ giấy / mẩu thông tin</td></tr>
+</tbody></table></div>
+<p class="hint" style="margin-top:8px">Số nhiều thì thêm -s vào <b>đơn vị</b>, không thêm vào danh từ: two glass<b>es</b> of water ✓, two glasses of water<span class="strike">s</span> ✗.</p>
+</div></section>
+
+<section class="band" id="dau-hieu"><div class="wrap">
+<h2>3. Dấu hiệu nhận biết</h2>
+<p>Nhìn từ đứng <b>trước</b> danh từ là biết danh từ đó thuộc loại nào.</p>
+<div class="two">
+<div class="box cb">
+<h3 class="c">Chỉ đi với đếm được</h3>
+<ul>
+<li><b>a / an</b> + số ít: <span class="en">a pen</span></li>
+<li><b>số đếm</b> 1, 2, 3…: <span class="en">two pens</span></li>
+<li><b>many</b> (nhiều): <span class="en">many friends</span></li>
+<li><b>a few</b> (một vài): <span class="en">a few eggs</span></li>
+<li><b>few</b> (rất ít, gần như không)</li>
+<li><b>these / those</b> + số nhiều</li>
+<li><b>How many…?</b> <span class="en">How many students are there?</span></li>
+</ul>
+</div>
+<div class="box ub">
+<h3 class="u">Chỉ đi với không đếm được</h3>
+<ul>
+<li><b>much</b> (nhiều): <span class="en">much time</span></li>
+<li><b>a little</b> (một chút): <span class="en">a little sugar</span></li>
+<li><b>little</b> (rất ít, gần như không)</li>
+<li><b>a piece of / a glass of…</b></li>
+<li><b>How much…?</b> <span class="en">How much water do you drink?</span></li>
+</ul>
+</div>
+</div>
+<div class="box">
+<h3 style="margin-top:0">Đi được với cả hai loại</h3>
+<p><b>some</b> (một vài, một ít), <b>any</b> (dùng trong câu phủ định, câu hỏi), <b>a lot of / lots of</b> (nhiều), <b>the</b>, <b>no</b> (không có).</p>
+<ul class="ex-list">
+<li><span class="en">I have some <span class="c">apples</span>. / I have some <span class="u">milk</span>.</span><span class="vi">Tôi có vài quả táo. / Tôi có một ít sữa.</span></li>
+<li><span class="en">She has a lot of <span class="c">books</span>. / She has a lot of <span class="u">money</span>.</span><span class="vi">Cô ấy có nhiều sách. / Cô ấy có nhiều tiền.</span></li>
+<li><span class="en">There aren't any <span class="c">eggs</span>. / There isn't any <span class="u">bread</span>.</span><span class="vi">Không còn quả trứng nào. / Không còn chút bánh mì nào.</span></li>
+</ul>
+</div>
+<div class="note"><b>Mẹo:</b> trong câu khẳng định, người bản xứ thường dùng <b>a lot of</b> thay cho much. <span class="en">I have a lot of time.</span> nghe tự nhiên hơn <span class="en">I have much time.</span> Còn <b>much</b> hay dùng trong câu phủ định và câu hỏi: <span class="en">I don't have much time.</span></div>
+</div></section>
+
+<section class="band" id="loi-sai"><div class="wrap">
+<h2>4. Lỗi người Việt hay gặp</h2>
+<p>Tiếng Việt không thêm -s cho số nhiều, nên ta hay quên -s, hoặc thêm -s nhầm vào danh từ không đếm được.</p>
+<div class="scroll"><table class="stack err">
+<thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead>
+<tbody>
+<tr><td>three book</td><td>three books</td><td>Có số đếm từ 2 trở lên thì phải thêm -s.</td></tr>
+<tr><td>informations</td><td>information</td><td>Không đếm được, không thêm -s.</td></tr>
+<tr><td>an advice</td><td>a piece of advice</td><td>advice không đếm được, không đi với a/an.</td></tr>
+<tr><td>homeworks</td><td>homework</td><td>homework không đếm được.</td></tr>
+<tr><td>furnitures</td><td>furniture</td><td>Đồ đạc nói chung, không đếm được.</td></tr>
+<tr><td>many money</td><td>much money / a lot of money</td><td>money không đếm được nên không dùng many.</td></tr>
+<tr><td>How much students</td><td>How many students</td><td>students đếm được, dùng How many.</td></tr>
+<tr><td>The news are bad.</td><td>The news is bad.</td><td>news có -s nhưng là số ít.</td></tr>
+<tr><td>She has a long hair.</td><td>She has long hair.</td><td>Tóc nói chung không đếm được. (a hair = một sợi tóc)</td></tr>
+<tr><td>People is friendly.</td><td>People are friendly.</td><td>people là số nhiều của person.</td></tr>
+<tr><td>I am student.</td><td>I am a student.</td><td>Danh từ đếm được số ít cần a/an.</td></tr>
+</tbody></table></div>
+<h3>Từ có hai nghĩa (vừa đếm được, vừa không)</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Từ</th><th>Không đếm được</th><th>Đếm được</th></tr></thead>
+<tbody>
+<tr><td>coffee</td><td>I like coffee. (cà phê nói chung)</td><td>Two coffees, please. (hai cốc cà phê)</td></tr>
+<tr><td>paper</td><td>a piece of paper (giấy)</td><td>a paper (một tờ báo)</td></tr>
+<tr><td>time</td><td>I don't have time. (thời gian)</td><td>three times (ba lần)</td></tr>
+<tr><td>chicken</td><td>I eat chicken. (thịt gà)</td><td>two chickens (hai con gà)</td></tr>
+<tr><td>glass</td><td>made of glass (thủy tinh)</td><td>a glass (cái cốc)</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="tom-tat"><div class="wrap">
+<h2>5. Bảng tóm tắt</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Điểm cần nhớ</th><th>Đếm được</th><th>Không đếm được</th></tr></thead>
+<tbody>
+<tr><td>Đếm 1, 2, 3?</td><td class="c">Được</td><td class="u">Không</td></tr>
+<tr><td>a / an</td><td>a book, an egg</td><td>Không dùng</td></tr>
+<tr><td>Số nhiều -s</td><td>books, boxes, children</td><td>Không có</td></tr>
+<tr><td>Động từ</td><td>is (số ít) / are (số nhiều)</td><td>Luôn is</td></tr>
+<tr><td>Nhiều</td><td>many, a lot of</td><td>much, a lot of</td></tr>
+<tr><td>Một ít</td><td>a few, some</td><td>a little, some</td></tr>
+<tr><td>Hỏi số lượng</td><td>How many…?</td><td>How much…?</td></tr>
+<tr><td>Muốn đếm</td><td>Đếm trực tiếp: two apples</td><td>Dùng đơn vị: two glasses of water</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="bai-tap" style="background:var(--sf)"><div class="wrap">
+<h2>Bài tập</h2>
+<p>Làm lần lượt từ Phần 1 đến Phần 5. Chọn hoặc gõ đáp án, trang sẽ chấm ngay và giải thích. Điểm tổng ở cuối trang.</p>
+
+<div class="exhead"><h3 style="margin:0">Phần 1. Nhận biết</h3><span class="lvl">Dễ</span></div>
+<p class="hint">Mỗi từ là đếm được hay không đếm được? <span class="score" id="s1"></span></p>
+<div id="p1"></div>
+
+<div class="exhead"><h3 style="margin:0">Phần 2. Chọn đáp án đúng</h3><span class="lvl">Dễ, trung bình</span></div>
+<p class="hint">Chọn từ đúng để điền vào chỗ trống. <span class="score" id="s2"></span></p>
+<div id="p2"></div>
+
+<div class="exhead"><h3 style="margin:0">Phần 3. Điền từ</h3><span class="lvl">Trung bình</span></div>
+<p class="hint">Gõ một từ vào ô trống, rồi bấm Kiểm tra. <span class="score" id="s3"></span></p>
+<div id="p3"></div>
+
+<div class="exhead"><h3 style="margin:0">Phần 4. Tìm và sửa lỗi</h3><span class="lvl">Khó</span></div>
+<p class="hint">Mỗi câu có <b>một</b> từ sai. Bấm vào từ sai. <span class="score" id="s4"></span></p>
+<div id="p4"></div>
+
+<div class="exhead"><h3 style="margin:0">Phần 5. Viết câu</h3><span class="lvl">Khó nhất</span></div>
+<p class="hint">Tự viết câu tiếng Anh theo yêu cầu. Bấm "Xem câu mẫu" để so sánh. Trang cũng sẽ nhắc nếu câu của bạn có lỗi hay gặp.</p>
+<div id="p5"></div>
+
+<div class="total">
+<div><div class="hint">Tổng điểm Phần 1 đến 4</div><div class="big" id="tot">0/42</div></div>
+<div id="msg" style="flex:1 1 220px">Bắt đầu từ Phần 1 nhé.</div>
+<button class="btn ghost" id="reset">Làm lại từ đầu</button>
+</div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">Bài tiếp theo: Bài 05, Tính từ sở hữu, đại từ sở hữu và sở hữu cách. Bài 08 sẽ học kỹ hơn về some, any, much và many.</div></footer>
+
+<script>
+{
+const P1=[["apple","c","Đếm được: one apple, two apples."],["water","u","Chất lỏng, không đếm được."],["chair","c","Đếm được: a chair, three chairs."],["rice","u","Hạt nhỏ, coi là một khối: some rice."],["student","c","Người, đếm được: two students."],["money","u","Tiền nói chung không đếm được (đếm được là dollar, đồng)."],["egg","c","Đếm được: an egg, six eggs."],["information","u","Không đếm được, không có informations."],["bottle","c","Cái chai, đếm được: two bottles."],["music","u","Âm nhạc nói chung, không đếm được."],["homework","u","Không đếm được, không có homeworks."],["banana","c","Đếm được: a banana, bananas."]];
+const P2=[["I need ___ umbrella.",["a","an","(không cần từ nào)"],1,"umbrella đếm được, bắt đầu bằng âm nguyên âm /ʌ/ nên dùng an."],["She drinks ___ milk every morning.",["a","an","(không cần từ nào)"],2,"milk không đếm được nên không dùng a/an."],["There ___ some water in the bottle.",["is","are"],0,"water không đếm được, động từ chia số ít: is."],["There ___ five books on the table.",["is","are"],1,"five books là số nhiều nên dùng are."],["How ___ apples do you want?",["much","many"],1,"apples đếm được, số nhiều: How many."],["How ___ money do you have?",["much","many"],0,"money không đếm được: How much."],["I have ___ friends in Hanoi.",["a few","a little"],0,"friends đếm được nên dùng a few."],["Can I have ___ sugar in my coffee?",["a few","a little"],1,"sugar không đếm được nên dùng a little."],["My teacher gave me some good ___.",["advice","advices"],0,"advice không đếm được, không thêm -s."],["The news ___ very interesting.",["is","are"],0,"news có -s nhưng là danh từ không đếm được, chia is."]];
+const P3=[["I have two ___.","child",["children"],"Số nhiều bất quy tắc: child → children."],["There are three ___ in the room.","box",["boxes"],"Từ tận cùng bằng -x thêm -es: boxes."],["My ___ hurt after the long walk.","foot",["feet"],"Số nhiều bất quy tắc: foot → feet."],["Can I have a ___ of water, please?","một cốc",["glass","cup"],"a glass of water (một cốc nước). a cup of water cũng được."],["She bought a ___ of bread.","một ổ",["loaf"],"a loaf of bread = một ổ bánh mì."],["Let me give you a ___ of advice.","một lời",["piece"],"advice không đếm được, muốn đếm dùng a piece of advice."],["There are many ___ at the bus stop.","person",["people"],"Số nhiều của person là people."],["How ___ rice do you need?","much / many",["much"],"rice không đếm được: How much."],["We don't have ___ time.","much / many",["much"],"time (thời gian) không đếm được: much time."],["I eat two ___ every day.","banana",["bananas"],"Số đếm two thì danh từ thêm -s: bananas."]];
+const P4=[["I need some informations about the course.",3,"I need some information about the course.","information không đếm được, không thêm -s."],["She has a long hair.",2,"She has long hair.","Tóc nói chung không đếm được, bỏ a."],["There are three cat in the garden.",3,"There are three cats in the garden.","Sau three phải là số nhiều: cats."],["How many money do you have?",1,"How much money do you have?","money không đếm được: How much."],["We bought new furnitures for our house.",3,"We bought new furniture for our house.","furniture không đếm được."],["My mother gave me an advice.",4,"My mother gave me a piece of advice.","advice không đi với a/an, dùng a piece of advice hoặc some advice."],["Water are very important for our health.",1,"Water is very important for our health.","Danh từ không đếm được chia động từ số ít: is."],["I have a lot of homeworks today.",5,"I have a lot of homework today.","homework không đếm được."],["There is many people in the park.",1,"There are many people in the park.","people là số nhiều nên dùng are."],["Can I have a bread, please?",3,"Can I have some bread, please?","bread không đếm được. Dùng some bread hoặc a piece of bread."]];
+const P5=[["Kể về đồ trong cặp của bạn. Dùng số đếm + danh từ số nhiều.","I have three pens and two notebooks in my bag."],["Viết câu về đồ uống buổi sáng, dùng a glass of hoặc a cup of.","I drink a glass of milk every morning."],["Hỏi một người bạn về tiền, dùng How much.","How much money do you spend on food every week?"],["Viết câu phủ định với many, nói về bạn bè hoặc anh chị em.","I don't have many friends at my new school."],["Viết câu với a piece of advice hoặc some information.","My teacher gave me a piece of advice about the IELTS test."],["Viết 2 câu: một câu có a few, một câu có a little.","I have a few eggs. There is a little milk in the fridge."]];
+const BAD=[[/\binformations\b/i,"information không thêm -s"],[/\badvices\b/i,"advice không thêm -s"],[/\bhomeworks\b/i,"homework không thêm -s"],[/\bfurnitures\b/i,"furniture không thêm -s"],[/\bmoneys\b/i,"money không thêm -s"],[/\ban advice\b/i,"không nói an advice, dùng a piece of advice"],[/\ba (water|milk|rice|bread|money|music|sugar|homework|information)\b/i,"danh từ không đếm được không đi với a"],[/\bmany (money|time|water|milk|rice|sugar|homework|information|advice)\b/i,"danh từ không đếm được dùng much hoặc a lot of"],[/\bhow much (students|people|books|friends|apples|eggs|pens)\b/i,"danh từ đếm được dùng How many"],[/\bpeople is\b/i,"people là số nhiều, dùng are"],[/\b(two|three|four|five|six|seven|eight|nine|ten) (pen|book|notebook|friend|egg|apple|cat|dog|student|banana)\b/i,"sau số đếm từ 2 trở lên cần thêm -s"],[/\ba little (eggs|friends|books|apples)\b/i,"danh từ đếm được dùng a few"],[/\ba few (milk|water|sugar|money|time|rice)\b/i,"danh từ không đếm được dùng a little"]];
+const st={1:{},2:{},3:{},4:{}};const N={1:P1.length,2:P2.length,3:P3.length,4:P4.length};
+const $=id=>document.getElementById(id);
+const fb=(el,ok,head,why)=>{el.className='fb show '+(ok?'ok':'bad');el.innerHTML='<b>'+head+'</b>'+why};
+const tally=()=>{let t=0,d=0;for(const k of [1,2,3,4]){const v=Object.values(st[k]);const r=v.filter(Boolean).length;t+=r;d+=v.length;$('s'+k).textContent=v.length?r+'/'+N[k]+' đúng':''}
+ const all=N[1]+N[2]+N[3]+N[4];$('tot').textContent=t+'/'+all;
+ $('msg').textContent=d<all?'Đã làm '+d+'/'+all+' câu. Cố lên!':t>=36?'Xuất sắc! Bạn đã nắm chắc bài này.':t>=28?'Khá tốt. Đọc lại phần 4 (lỗi hay gặp) rồi làm lại các câu sai.':'Hãy đọc lại phần 2 và 3, rồi bấm "Làm lại từ đầu".'};
+const build=()=>{
+ $('p1').innerHTML=P1.map((w,i)=>'<div class="q" data-i="'+i+'"><span class="n">'+(i+1)+'.</span><span class="word">'+w[0]+'</span><div class="opts"><button class="opt" data-a="c">Đếm được</button><button class="opt" data-a="u">Không đếm được</button></div><div class="fb"></div></div>').join('');
+ $('p2').innerHTML=P2.map((q,i)=>'<div class="q" data-i="'+i+'"><span class="n">'+(i+1)+'.</span>'+q[0].replace('___','<b>_____</b>')+'<div class="opts">'+q[1].map((o,j)=>'<button class="opt" data-a="'+j+'">'+o+'</button>').join('')+'</div><div class="fb"></div></div>').join('');
+ $('p3').innerHTML=P3.map((q,i)=>'<div class="q" data-i="'+i+'"><span class="n">'+(i+1)+'.</span>'+q[0].replace('___','<b>_____</b>')+' <span class="hint">('+q[1]+')</span><div class="fillrow"><input type="text" id="f3-'+i+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Đáp án câu '+(i+1)+'"><button class="btn" data-chk="'+i+'">Kiểm tra</button></div><div class="fb"></div></div>').join('');
+ $('p4').innerHTML=P4.map((q,i)=>'<div class="q" data-i="'+i+'"><span class="n">'+(i+1)+'.</span><span class="hint">Bấm vào từ sai</span><div class="sent">'+q[0].split(' ').map((w,j)=>'<button class="tok" data-a="'+j+'">'+w+'</button>').join('')+'</div><div class="fb"></div></div>').join('');
+ $('p5').innerHTML=P5.map((q,i)=>'<div class="q" data-i="'+i+'"><span class="n">'+(i+1)+'.</span>'+q[0]+'<textarea id="f5-'+i+'" aria-label="Câu của bạn, câu '+(i+1)+'" placeholder="Viết câu tiếng Anh của bạn ở đây"></textarea><div class="opts"><button class="btn" data-w="'+i+'">Kiểm tra lỗi hay gặp</button><button class="btn ghost" data-m="'+i+'">Xem câu mẫu</button></div><div class="fb"></div><div class="ws"><b>Câu mẫu:</b> '+q[1]+'</div></div>').join('');
+ for(const k of [1,2,3,4])st[k]={};tally()};
+const lockOpts=(q,pick,right)=>{q.querySelectorAll('.opt,.tok').forEach(b=>{b.disabled=true;if(b.dataset.a==right)b.classList.add('right')});if(pick.dataset.a!=right)pick.classList.add('wrong')};
+$('p1').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const q=b.closest('.q'),i=+q.dataset.i,w=P1[i],ok=b.dataset.a===w[1];lockOpts(q,b,w[1]);st[1][i]=ok;fb(q.querySelector('.fb'),ok,ok?'Đúng rồi!':'Chưa đúng.',' '+w[2]);tally()});
+$('p2').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const q=b.closest('.q'),i=+q.dataset.i,d=P2[i],ok=+b.dataset.a===d[2];lockOpts(q,b,String(d[2]));st[2][i]=ok;fb(q.querySelector('.fb'),ok,ok?'Đúng rồi!':'Chưa đúng. Đáp án: '+d[1][d[2]]+'.',' '+d[3]);tally()});
+const chk3=i=>{const inp=$('f3-'+i),q=inp.closest('.q'),d=P3[i],v=inp.value.trim().toLowerCase().replace(/\s+/g,' ');if(!v){inp.focus();return}const ok=d[2].includes(v);st[3][i]=ok;inp.style.borderColor=ok?'var(--ok)':'var(--no)';fb(q.querySelector('.fb'),ok,ok?'Đúng rồi!':'Chưa đúng. Đáp án: '+d[2].join(' hoặc ')+'.',' '+d[3]);tally()};
+$('p3').addEventListener('click',e=>{const b=e.target.closest('[data-chk]');if(b)chk3(+b.dataset.chk)});
+$('p3').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id?.startsWith('f3-'))chk3(+e.target.id.slice(3))});
+$('p4').addEventListener('click',e=>{const b=e.target.closest('.tok');if(!b||b.disabled)return;const q=b.closest('.q'),i=+q.dataset.i,d=P4[i],ok=+b.dataset.a===d[1];lockOpts(q,b,String(d[1]));st[4][i]=ok;fb(q.querySelector('.fb'),ok,(ok?'Đúng rồi! ':'Chưa đúng. ')+'Câu đúng: '+d[2],' '+d[3]);tally()});
+$('p5').addEventListener('click',e=>{const w=e.target.closest('[data-w]'),m=e.target.closest('[data-m]');
+ if(m){m.closest('.q').querySelector('.ws').classList.add('show');return}
+ if(!w)return;const i=+w.dataset.w,q=w.closest('.q'),v=$('f5-'+i).value.trim();
+ if(!v){fb(q.querySelector('.fb'),false,'Bạn chưa viết câu nào.','');return}
+ const hits=BAD.filter(r=>r[0].test(v)).map(r=>r[1]);
+ fb(q.querySelector('.fb'),!hits.length,hits.length?'Có thể có lỗi:':'Không thấy lỗi hay gặp nào.',hits.length?' '+hits.join('; ')+'.':' Hãy so sánh với câu mẫu và tự kiểm tra: số nhiều đã có -s chưa, many/much dùng đúng chưa.')});
+$('reset').addEventListener('click',()=>{build();$('bai-tap').scrollIntoView({behavior:'smooth'})});
+build();
+}
+</script>
+</body>
+</html>

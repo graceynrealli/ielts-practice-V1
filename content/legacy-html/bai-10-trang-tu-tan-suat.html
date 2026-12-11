@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trạng từ chỉ tần suất</title>
+<meta name="claude:search" content="Bài học tiếng Anh căn bản về trạng từ chỉ tần suất (adverbs of frequency: always, usually, often, sometimes, rarely, never) viết bằng tiếng Việt. Có thang mức độ dạng lịch tuần, quy tắc vị trí trong câu, dấu hiệu nhận biết, lỗi hay gặp, bảng tóm tắt và sáu phần bài tập tương tác từ dễ đến khó có đáp án và giải thích. Giống một trang sổ tay ngữ pháp kèm phiếu bài tập.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, friendly and clear for a beginner
+   IDEA a student's weekly planner: frequency = how many days of the week are ticked
+   PICTURE the frequency ladder: each adverb is a row of 7 day-dots, filled from 7 down to 0
+   COLOUR white ground, ink, planner blue field, highlighter yellow on adverbs, coral for mistakes
+   TYPE Be Vietnam Pro 800 for titles, Be Vietnam Pro for text (full Vietnamese support)
+   LAYOUT title over a full-width blue band holding the ladder; then one reading column of sections; phone stacks the same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#141a2a,#eef1f8);--mut:light-dark(#566079,#a7b0c6);--blue:light-dark(#1f56e0,#1a3a8f);--blue2:light-dark(#e8eefe,#16213d);--hl:light-dark(#ffe14a,#f5cf2a);--hlink:#141a2a;--red:light-dark(#d9432a,#ff7a62);--redbg:light-dark(#fff0ec,#331a16);--grn:light-dark(#13804a,#4fd08d);--grnbg:light-dark(#e9f8ef,#10291c);--line:light-dark(#dde2ee,#263049);--card:light-dark(#f6f8fd,#141b2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;margin:22px 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.sub{font-size:19px;color:var(--mut);margin:0}
+.lead{font-size:18px;max-width:62ch}
+mark{background:var(--hl);color:var(--hlink);padding:0 .2em;border-radius:3px;font-weight:700}
+.vi{display:block;color:var(--mut);font-size:15px}
+.ex{list-style:none;padding:0;margin:8px 0 16px}
+.ex li{padding:8px 0;border-bottom:1px solid var(--line)}
+.ex li:last-child{border:0}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.nav a:hover{border-color:var(--blue)}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:5}}
+.hero{background:var(--blue);color:#fff}
+.hero .sub{color:#d6e0ff}
+.ladder{margin-top:22px;display:grid;gap:8px}
+.rung{display:grid;grid-template-columns:minmax(0,9.5em) auto minmax(0,1fr) auto;align-items:center;gap:12px;background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px}
+.rung b{font-size:20px;font-weight:800}
+.rung .ipa{display:block;font-size:13px;color:#c9d6ff;font-weight:400}
+.dots{display:flex;gap:5px}
+.dots i{width:clamp(14px,3vw,22px);aspect-ratio:1;border-radius:50%;border:2px solid #fff;display:block}
+.dots i.on{background:var(--hl);border-color:var(--hl)}
+.rung .mean{font-size:15px;color:#eef2ff}
+.rung .pc{font-weight:800;font-size:18px;white-space:nowrap;text-align:right}
+.days{display:grid;grid-template-columns:minmax(0,9.5em) auto minmax(0,1fr) auto;gap:12px;padding:0 12px;font-size:12.5px;color:#c9d6ff}
+.days span.d{display:flex;gap:5px}
+.days span.d em{width:clamp(14px,3vw,22px);text-align:center;font-style:normal}
+.spk{background:none;border:0;color:#fff;cursor:pointer;padding:6px;margin-left:2px;vertical-align:middle;border-radius:6px}
+.spk:focus-visible{outline:2px solid var(--hl)}
+.note{font-size:14px;color:#d6e0ff;margin-top:14px}
+@media(max-width:600px){.rung,.days{grid-template-columns:minmax(0,1fr) auto}.rung .mean{grid-column:1/-1;order:3}.rung .dots{grid-column:1/-1;order:2}.days{display:none}.rung .pc{grid-column:2;grid-row:1}}
+.rule{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--card)}
+.rule h3{margin-top:0}
+.form{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chip{padding:6px 12px;border-radius:8px;font-weight:700;font-size:15px;border:2px solid var(--line);background:var(--bg)}
+.chip.a{background:var(--hl);border-color:var(--hl);color:var(--hlink)}
+.chip.v{border-color:var(--blue);color:var(--ink)}
+.chip.b{border-color:var(--red)}
+.tip{background:var(--blue2);border-radius:14px;padding:16px 18px;margin:16px 0;font-size:17px}
+.tip b{color:var(--blue)}
+:root[data-theme=dark] .tip b{color:#9db6ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tip b{color:#9db6ff}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:700}
+.bad{color:var(--red);text-decoration:line-through;text-decoration-thickness:1.5px}
+.good{color:var(--grn);font-weight:700}
+@media(max-width:600px){table{font-size:14.5px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--mut);font-weight:700}}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+/* exercises */
+.lvl{border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0;background:var(--bg)}
+.lvl header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}
+.lvl h3{margin:0}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--blue2);color:var(--ink);white-space:nowrap}
+.score{font-weight:700;color:var(--blue);white-space:nowrap}
+:root[data-theme=dark] .score{color:#9db6ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .score{color:#9db6ff}}
+.how{color:var(--mut);font-size:15px;margin-bottom:8px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q .n{font-weight:800;color:var(--blue);margin-right:6px}
+:root[data-theme=dark] .q .n{color:#9db6ff}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button.o,.tile{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.o:hover,.tile:hover{border-color:var(--blue)}
+button.o:focus-visible,.tile:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.o.ok{background:var(--grnbg);border-color:var(--grn);color:var(--grn);font-weight:700}
+button.o.no{background:var(--redbg);border-color:var(--red);color:var(--red)}
+button.o:disabled{cursor:default}
+.w{font:inherit;font-size:17px;background:none;border:0;border-bottom:2px dotted var(--line);color:var(--ink);padding:6px 4px;margin:2px 1px;min-height:40px;cursor:pointer}
+.w.ok{background:var(--hl);color:var(--hlink);border-radius:6px;border-color:transparent;font-weight:700}
+.w.no{color:var(--red);text-decoration:line-through}
+input.t,textarea{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input.t.sm{width:13em;max-width:100%}
+input.t.ok{border-color:var(--grn)}input.t.no{border-color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15.5px}
+.fb.ok{background:var(--grnbg)}.fb.no{background:var(--redbg)}.fb.info{background:var(--blue2)}
+.fb b.k{display:block}
+.line{min-height:52px;border:2px dashed var(--line);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tile.used{visibility:hidden}
+.week{margin:10px 0 4px}
+.week table{font-size:14.5px;min-width:520px}
+.week td,.week th{text-align:center;padding:7px 4px}
+.week td:first-child,.week th:first-child{text-align:left}
+.week .y{color:var(--grn);font-weight:800}
+.week .x{color:var(--line)}
+.total{position:sticky;bottom:0;background:var(--blue);color:#fff;padding:10px max(5vw,16px);display:flex;justify-content:space-between;gap:10px;font-weight:700;z-index:4;flex-wrap:wrap}
+.total .bar{flex:1 1 140px;height:10px;background:rgba(255,255,255,.25);border-radius:99px;align-self:center;overflow:hidden}
+.total .bar i{display:block;height:100%;background:var(--hl);width:0;transition:width .3s}
+@media(prefers-reduced-motion:reduce){.total .bar i{transition:none}}
+footer{color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+
+<section class="hero band">
+  <div class="wrap">
+    <h1>Trạng từ chỉ tần suất</h1>
+    <p class="sub">Adverbs of frequency · Bài 10, trình độ căn bản</p>
+    <div class="ladder" id="ladder" aria-label="Thang mức độ thường xuyên"></div>
+    <div class="days" aria-hidden="true"><span></span><span class="d"><em>T2</em><em>T3</em><em>T4</em><em>T5</em><em>T6</em><em>T7</em><em>CN</em></span><span></span><span></span></div>
+    <p class="note">Mỗi chấm là một ngày trong tuần. Chấm vàng là ngày có làm việc đó. Phần trăm chỉ là ước lượng để bạn dễ nhớ.</p>
+  </div>
+</section>
+
+<nav class="nav" aria-label="Mục lục">
+  <a href="#la-gi">Là gì?</a><a href="#vi-tri">Vị trí trong câu</a><a href="#dau-hieu">Dấu hiệu nhận biết</a><a href="#loi">Lỗi hay gặp</a><a href="#tom-tat">Tóm tắt</a><a href="#bai-tap">Bài tập</a>
+</nav>
+
+<section class="band" id="la-gi">
+  <div class="wrap">
+    <h2>Trạng từ tần suất dùng để nói “bạn làm việc đó thường xuyên đến mức nào”</h2>
+    <p class="lead">Khi ai đó hỏi <b>How often…?</b> (Bạn … bao lâu một lần? / Có hay … không?), bạn trả lời bằng trạng từ tần suất. Chúng hay đi với <b>thì hiện tại đơn</b> để nói về <b>thói quen</b> và việc lặp đi lặp lại.</p>
+    <ul class="ex">
+      <li>I <mark>always</mark> drink water in the morning.<span class="vi">Tôi luôn luôn uống nước vào buổi sáng. (ngày nào cũng uống)</span></li>
+      <li>She <mark>sometimes</mark> goes to the cinema.<span class="vi">Thỉnh thoảng cô ấy đi xem phim.</span></li>
+      <li>We <mark>never</mark> eat fast food.<span class="vi">Chúng tôi không bao giờ ăn đồ ăn nhanh.</span></li>
+    </ul>
+    <div class="tip"><b>Mẹo nhớ nghĩa:</b> xếp theo thứ tự từ nhiều xuống ít: <b>always › usually › often › sometimes › rarely › never</b>. Hãy nghĩ tới 7 ngày trong tuần ở hình phía trên.</div>
+  </div>
+</section>
+
+<section class="band alt" id="vi-tri">
+  <div class="wrap">
+    <h2>Vị trí: sau “to be”, trước động từ thường</h2>
+    <p>Đây là phần quan trọng nhất. Tiếng Việt và tiếng Anh xếp từ khác nhau ở chỗ này, nên người Việt hay sai.</p>
+
+    <div class="rule">
+      <h3>Quy tắc 1: Đứng TRƯỚC động từ thường</h3>
+      <div class="form"><span class="chip">Chủ ngữ</span><span class="chip a">trạng từ</span><span class="chip v">động từ thường</span><span class="chip">…</span></div>
+      <ul class="ex">
+        <li>I <mark>usually</mark> get up at 6.<span class="vi">Tôi thường dậy lúc 6 giờ.</span></li>
+        <li>He <mark>often</mark> plays football.<span class="vi">Anh ấy hay chơi bóng đá. (He/She/It: động từ vẫn thêm -s/-es)</span></li>
+      </ul>
+    </div>
+
+    <div class="rule">
+      <h3>Quy tắc 2: Đứng SAU động từ to be (am / is / are)</h3>
+      <div class="form"><span class="chip">Chủ ngữ</span><span class="chip b">am / is / are</span><span class="chip a">trạng từ</span><span class="chip">…</span></div>
+      <ul class="ex">
+        <li>She <b>is</b> <mark>never</mark> late.<span class="vi">Cô ấy không bao giờ đến muộn.</span></li>
+        <li>They <b>are</b> <mark>always</mark> busy.<span class="vi">Họ lúc nào cũng bận.</span></li>
+      </ul>
+    </div>
+
+    <div class="rule">
+      <h3>Quy tắc 3: Câu phủ định và câu hỏi</h3>
+      <p>Trạng từ đứng sau <b>don’t / doesn’t</b> và đứng sau chủ ngữ trong câu hỏi. Động từ trở về nguyên mẫu (không -s).</p>
+      <div class="form"><span class="chip">Chủ ngữ</span><span class="chip b">don’t / doesn’t</span><span class="chip a">trạng từ</span><span class="chip v">V nguyên mẫu</span></div>
+      <div class="form"><span class="chip b">Do / Does</span><span class="chip">chủ ngữ</span><span class="chip a">trạng từ</span><span class="chip v">V nguyên mẫu</span><span class="chip">…?</span></div>
+      <ul class="ex">
+        <li>I don’t <mark>often</mark> watch TV.<span class="vi">Tôi không hay xem TV.</span></li>
+        <li>Does he <mark>usually</mark> walk to work?<span class="vi">Anh ấy có thường đi bộ đi làm không?</span></li>
+        <li>Is she <mark>always</mark> happy?<span class="vi">Cô ấy có luôn vui vẻ không? (câu hỏi với to be)</span></li>
+      </ul>
+    </div>
+
+    <div class="tip"><b>Câu thần chú:</b> “Sau <b>BE</b>, trước <b>THƯỜNG</b>”. Thấy am/is/are thì đặt trạng từ phía sau. Thấy động từ thường (go, eat, play…) thì đặt trạng từ phía trước.</div>
+
+    <h3>Nâng cao một chút</h3>
+    <ul class="ex">
+      <li><b>Sometimes, usually, often</b> có thể đứng đầu câu: <mark>Sometimes</mark> I cook dinner.<span class="vi">Thỉnh thoảng tôi nấu bữa tối. (Không đặt always và never ở đầu câu thông thường.)</span></li>
+      <li>Sau <b>can, will, should</b>: I can <mark>never</mark> remember her name.<span class="vi">Tôi không bao giờ nhớ được tên cô ấy.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="dau-hieu">
+  <div class="wrap">
+    <h2>Dấu hiệu nhận biết</h2>
+    <p>Thấy những từ dưới đây trong câu, bạn biết ngay câu đang nói về <b>thói quen</b>, thường dùng <b>thì hiện tại đơn</b>.</p>
+    <h3>1. Các trạng từ một từ (đứng giữa câu)</h3>
+    <p><mark>always</mark> <mark>usually</mark> <mark>often</mark> <mark>sometimes</mark> <mark>rarely</mark> <mark>seldom</mark> <mark>hardly ever</mark> <mark>never</mark></p>
+    <h3>2. Cụm từ chỉ tần suất (thường đứng CUỐI câu)</h3>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Cụm từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><b>every day / week / month</b></td><td>mỗi ngày / tuần / tháng</td><td>I read books <b>every day</b>.</td></tr>
+        <tr><td><b>once a week</b></td><td>một lần một tuần</td><td>She calls her mum <b>once a week</b>.</td></tr>
+        <tr><td><b>twice a month</b></td><td>hai lần một tháng</td><td>We eat out <b>twice a month</b>.</td></tr>
+        <tr><td><b>three times a year</b></td><td>ba lần một năm (từ 3 trở lên dùng “times”)</td><td>He travels <b>three times a year</b>.</td></tr>
+        <tr><td><b>on Mondays / at weekends</b></td><td>vào các thứ Hai / vào cuối tuần</td><td>I play tennis <b>on Sundays</b>.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>3. Câu hỏi How often…?</h3>
+    <ul class="ex">
+      <li><b>How often</b> do you go swimming? – <mark>Twice a week.</mark><span class="vi">Bạn đi bơi bao lâu một lần? – Hai lần một tuần.</span></li>
+      <li><b>How often</b> does he visit his grandparents? – He <mark>rarely</mark> visits them.<span class="vi">Anh ấy thăm ông bà bao lâu một lần? – Anh ấy hiếm khi thăm họ.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt" id="loi">
+  <div class="wrap">
+    <h2>Lỗi người Việt hay gặp</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead>
+      <tbody id="errs"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" id="tom-tat">
+  <div class="wrap">
+    <h2>Bảng tóm tắt</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Loại câu</th><th>Công thức</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td>Khẳng định, động từ thường</td><td>S + <mark>adv</mark> + V(s/es)</td><td>She <mark>often</mark> reads books.</td></tr>
+        <tr><td>Khẳng định, to be</td><td>S + am/is/are + <mark>adv</mark></td><td>I am <mark>always</mark> hungry.</td></tr>
+        <tr><td>Phủ định</td><td>S + don’t/doesn’t + <mark>adv</mark> + V</td><td>He doesn’t <mark>usually</mark> cook.</td></tr>
+        <tr><td>Câu hỏi, động từ thường</td><td>Do/Does + S + <mark>adv</mark> + V?</td><td>Do you <mark>often</mark> walk?</td></tr>
+        <tr><td>Câu hỏi, to be</td><td>Am/Is/Are + S + <mark>adv</mark>…?</td><td>Is he <mark>always</mark> late?</td></tr>
+        <tr><td>Hỏi tần suất</td><td>How often + do/does + S + V?</td><td>How often do you swim?</td></tr>
+        <tr><td>Cụm tần suất</td><td>… + once/twice/3 times a week</td><td>I swim <b>twice a week</b>.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band alt" id="bai-tap">
+  <div class="wrap">
+    <h2>Bài tập: từ dễ đến khó</h2>
+    <p>Làm lần lượt từ Phần 1 đến Phần 6. Bấm vào đáp án để biết đúng hay sai ngay, kèm giải thích. Có nút “Làm lại” ở mỗi phần.</p>
+    <div id="ex"></div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Bài 10 · Trạng từ chỉ tần suất. Bài tiếp theo: Giới từ chỉ thời gian và nơi chốn.</div></footer>
+
+<div class="total" aria-live="polite"><span id="tt">Đã đúng 0 câu</span><span class="bar"><i id="tb"></i></span></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[.,!?;:]/g,' ').replace(/\s+/g,' ').trim();
+const canSpeak='speechSynthesis' in window;
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const spk='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+const ladder=[
+ ['always','/ˈɔːlweɪz/',7,'luôn luôn, lúc nào cũng','100%'],
+ ['usually','/ˈjuːʒuəli/',6,'thường thường, thường xuyên','90%'],
+ ['often','/ˈɒfn/',5,'hay, thường','70%'],
+ ['sometimes','/ˈsʌmtaɪmz/',3,'thỉnh thoảng, đôi khi','50%'],
+ ['rarely / seldom','/ˈreəli/ /ˈseldəm/',1,'hiếm khi (hardly ever cũng vậy)','10%'],
+ ['never','/ˈnevə/',0,'không bao giờ','0%']];
+document.getElementById('ladder').innerHTML=ladder.map(([w,ipa,n,m,p])=>`<div class="rung"><div><b>${w}</b>${canSpeak?`<button class="spk" data-say="${w.split(' / ')[0]}" aria-label="Nghe ${w}">${spk}</button>`:''}<span class="ipa">${ipa}</span></div><div class="dots">${Array.from({length:7},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><div class="mean">${m}</div><div class="pc">${p}</div></div>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+
+const errs=[
+ ['I go always to school by bike.','I always go to school by bike.','Go là động từ thường, trạng từ phải đứng TRƯỚC nó.'],
+ ['He always is late.','He is always late.','Is là to be, trạng từ đứng SAU nó.'],
+ ['She usually go to work at 8.','She usually goes to work at 8.','Có trạng từ thì động từ vẫn phải thêm -s/-es với He/She/It.'],
+ ['I don’t never eat meat.','I never eat meat.','Never đã mang nghĩa “không”. Thêm don’t là phủ định hai lần.'],
+ ['Always I drink coffee.','I always drink coffee.','Always và never không đứng đầu câu thông thường.'],
+ ['How often you go swimming?','How often do you go swimming?','Câu hỏi cần trợ động từ do/does.'],
+ ['I swim one time a week.','I swim once a week.','1 lần = once, 2 lần = twice, từ 3 lần = three times.'],
+ ['Dịch “thường” lúc nào cũng là usually','“thường” có thể là usually hoặc often','Usually ≈ gần như luôn luôn (90%), often ≈ hay (70%). Chọn theo mức độ.']];
+document.getElementById('errs').innerHTML=errs.map(([a,b,c])=>`<tr><td data-l="Sai"><span class="bad">${esc(a)}</span></td><td data-l="Đúng"><span class="good">${esc(b)}</span></td><td data-l="Vì sao">${esc(c)}</td></tr>`).join('');
+
+/* ---------- exercise data ---------- */
+const L=[
+{id:'p1',t:'Phần 1: Nhận biết',lv:'Rất dễ',how:'Chạm vào trạng từ chỉ tần suất trong mỗi câu.',type:'tap',items:[
+ ['I always drink coffee in the morning.','always','Tôi luôn uống cà phê vào buổi sáng.'],
+ ['She is often tired after work.','often','Cô ấy hay mệt sau giờ làm. (often đứng sau is)'],
+ ['They never eat meat.','never','Họ không bao giờ ăn thịt.'],
+ ['We sometimes play football on Sunday.','sometimes','Thỉnh thoảng chúng tôi chơi bóng đá vào Chủ nhật.'],
+ ['My father usually reads the news.','usually','Bố tôi thường đọc tin tức.'],
+ ['Tom is rarely late for class.','rarely','Tom hiếm khi đi học muộn.']]},
+{id:'p2',t:'Phần 2: Chọn đáp án đúng',lv:'Dễ',how:'Chọn một đáp án. Đọc giải thích sau mỗi câu.',type:'mcq',items:[
+ ['Mai ăn sáng 7/7 ngày.<br>Mai ___ has breakfast.',['never','always','sometimes'],1,'7/7 ngày là 100%, nên dùng always.'],
+ ['Nam không bao giờ uống cà phê.<br>Nam ___ drinks coffee.',['often','usually','never'],2,'0% là never. Never đã mang nghĩa phủ định, không cần thêm doesn’t.'],
+ ['Khoảng 3/7 ngày tôi nấu ăn.<br>I ___ cook.',['sometimes','always','rarely'],0,'Khoảng một nửa số ngày là sometimes (thỉnh thoảng).'],
+ ['Câu nào đúng?',['I get always up at 6.','I always get up at 6.','Always I get up at 6.'],1,'Get up là động từ thường, nên always đứng trước nó.'],
+ ['Câu nào đúng?',['She always happy.','Always she is happy.','She is always happy.'],2,'Is là to be, always đứng sau is. Câu đầu thiếu động từ is.'],
+ ['He ___ to school by bus.',['usually go','usually goes','goes usually'],1,'He đi với goes (thêm -es). Usually đứng trước động từ thường.'],
+ ['Does she often ___ TV?',['watch','watches','watching'],0,'Câu hỏi đã có Does, nên động từ để nguyên mẫu: watch.'],
+ ['___ do you go to the gym? – Twice a week.',['How much','How often','How many'],1,'Hỏi “bao lâu một lần” dùng How often.'],
+ ['They ___ late for work.',['are never','never are','don’t never be'],0,'Trạng từ đứng sau to be: are never.'],
+ ['I ___ eat fast food. It’s not healthy.',['always','usually','rarely'],2,'Vế sau nói đồ ăn nhanh không tốt, nên hợp lý nhất là rarely (hiếm khi).']]},
+{id:'p3',t:'Phần 3: Điền từ theo lịch tuần',lv:'Trung bình',how:'Nhìn lịch tuần của Linh. Viết trạng từ và chia động từ trong ngoặc. Ví dụ: always drinks.',type:'fill',week:[
+ ['drink milk',[1,1,1,1,1,1,1]],['walk to school',[1,1,1,1,1,1,0]],['watch TV',[1,1,1,0,1,0,1]],['cook dinner',[0,1,0,1,0,1,0]],['eat fast food',[0,0,0,0,0,1,0]],['be late for school',[0,0,0,0,0,0,0]]],items:[
+ ['Linh ___ (drink) milk for breakfast.',['always drinks'],'7/7 ngày → always. Linh (She) → drinks.'],
+ ['Linh ___ (walk) to school.',['usually walks'],'6/7 ngày → usually. Đừng quên -s: walks.'],
+ ['Linh ___ (watch) TV in the evening.',['often watches'],'5/7 ngày → often. Watch tận cùng -ch nên thêm -es: watches.'],
+ ['Linh ___ (cook) dinner.',['sometimes cooks'],'3/7 ngày → sometimes.'],
+ ['Linh ___ (eat) fast food.',['rarely eats','seldom eats','hardly ever eats'],'1/7 ngày → rarely (hoặc seldom, hardly ever).'],
+ ['Linh ___ (be) late for school.',['is never'],'0/7 ngày → never. Với to be, trạng từ đứng SAU: is never.']]},
+{id:'p4',t:'Phần 4: Sắp xếp thành câu đúng',lv:'Trung bình',how:'Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.',type:'order',items:[
+ [['I','always','have','breakfast'],'I always have breakfast.','Động từ thường have, always đứng trước.'],
+ [['she','is','never','late'],'She is never late.','To be is, never đứng sau.'],
+ [['my brother','usually','plays','football','after school'],'My brother usually plays football after school.','Usually trước động từ plays.'],
+ [['we','are','often','tired','on Monday'],'We are often tired on Monday.','Often sau to be are.'],
+ [['how often','do','you','go','swimming','?'],'How often do you go swimming?','How often + do + chủ ngữ + động từ.'],
+ [['do','you','usually','walk','to work','?'],'Do you usually walk to work?','Câu hỏi: Do + chủ ngữ + trạng từ + động từ.']]},
+{id:'p5',t:'Phần 5: Tìm và sửa lỗi sai',lv:'Khó',how:'Mỗi câu có MỘT lỗi. Sửa trực tiếp trong ô rồi bấm Kiểm tra.',type:'fix',items:[
+ ['I go always to the park.',['I always go to the park.'],'Always đứng trước động từ thường go.'],
+ ['She always is busy.',['She is always busy.'],'Always đứng sau to be is.'],
+ ['He usually drink tea.',['He usually drinks tea.'],'He → drinks (thêm -s).'],
+ ['They don’t never eat fish.',['They never eat fish.','They don\'t ever eat fish.'],'Không dùng don’t với never (hai lần phủ định).'],
+ ['Do you sometimes goes to the gym?',['Do you sometimes go to the gym?'],'Sau Do, động từ nguyên mẫu: go.'],
+ ['My mother cooks dinner every days.',['My mother cooks dinner every day.'],'Every đi với danh từ số ít: every day.'],
+ ['How often you play games?',['How often do you play games?'],'Câu hỏi cần trợ động từ do.'],
+ ['We are late often for class.',['We are often late for class.'],'Often đứng ngay sau to be are, trước late.']]},
+{id:'p6',t:'Phần 6: Dịch và viết câu',lv:'Khó nhất',how:'Dịch sang tiếng Anh rồi bấm Kiểm tra. Nếu khác câu mẫu, hãy tự so sánh: trạng từ có đúng chỗ không, có thêm -s chưa?',type:'write',items:[
+ ['Tôi luôn đánh răng trước khi đi ngủ.',['I always brush my teeth before bed.','I always brush my teeth before I go to bed.','I always brush my teeth before going to bed.'],'Always trước động từ brush.'],
+ ['Bố tôi thường đọc báo vào buổi sáng.',['My father usually reads the newspaper in the morning.','My dad usually reads the newspaper in the morning.','My father often reads the newspaper in the morning.','My father usually reads the news in the morning.'],'“Thường” ở đây dịch usually hoặc often đều được. Nhớ reads (có -s).'],
+ ['Họ hiếm khi đi du lịch.',['They rarely travel.','They seldom travel.','They hardly ever travel.','They rarely go travelling.','They rarely go traveling.'],'Hiếm khi = rarely / seldom / hardly ever.'],
+ ['Cô ấy không bao giờ đến muộn.',['She is never late.'],'“Đến muộn” = be late. Never đứng sau is.'],
+ ['Bạn có thường đi bơi không?',['Do you often go swimming?','Do you usually go swimming?'],'Câu hỏi: Do + you + often + go…?'],
+ ['Tôi tập thể dục ba lần một tuần.',['I exercise three times a week.','I do exercise three times a week.','I work out three times a week.'],'Cụm tần suất đứng cuối câu: three times a week.'],
+ ['Viết về bạn: Bạn có hay dậy sớm không?',null,'Câu mẫu: I usually get up at 6 o’clock. / I rarely get up early at weekends.'],
+ ['Viết về bạn: Bạn học tiếng Anh bao lâu một lần?',null,'Câu mẫu: I study English every day. / I often study English in the evening.'],
+ ['Viết về bạn: Có việc gì bạn không bao giờ làm?',null,'Câu mẫu: I never smoke. / I am never late for work.']]}
+];
+
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const shuffle=a=>{let b=a.map((x,i)=>[x,i]);do{b=b.map(x=>[x,rnd()]).sort((p,q)=>p[1]-q[1]).map(x=>x[0])}while(b.length>2&&b.every((x,i)=>x[1]===i));return b};
+
+const state={};
+const total=L.reduce((s,l)=>s+l.items.filter(i=>i[1]!==null).length,0);
+const upd=()=>{let ok=0;for(const l of L){const st=state[l.id]||{};const c=Object.values(st).filter(v=>v===true).length;ok+=c;const el=document.getElementById('s-'+l.id);const n=l.items.filter(i=>i[1]!==null).length;el.textContent=`Đúng ${c}/${n}`}
+ document.getElementById('tt').textContent=`Đã đúng ${ok}/${total} câu`;document.getElementById('tb').style.width=(ok/total*100)+'%'};
+const mark=(l,i,v)=>{state[l]=state[l]||{};if(state[l][i]===undefined||v===true&&state[l][i]!==false)state[l][i]=v;upd()};
+
+const fb=(ok,msg,ans)=>`<div class="fb ${ok===null?'info':ok?'ok':'no'}"><b class="k">${ok===null?'So sánh với câu mẫu':ok?'Đúng rồi!':'Chưa đúng.'}</b>${ans?`Đáp án: <b>${esc(ans)}</b><br>`:''}${esc(msg)}</div>`;
+
+const renderQ=(l,it,i)=>{
+ const n=`<span class="n">${i+1}.</span>`;
+ if(l.type==='tap'){const ws=it[0].split(' ');return `<div class="q" data-l="${l.id}" data-i="${i}">${n}${ws.map(w=>`<button class="w" data-w="${esc(w.replace(/[.,?]/g,''))}">${esc(w)}</button>`).join(' ')}<div class="f"></div></div>`}
+ if(l.type==='mcq')return `<div class="q" data-l="${l.id}" data-i="${i}">${n}${it[0]}<div class="opts">${it[1].map((o,j)=>`<button class="o" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="f"></div></div>`;
+ if(l.type==='fill'){const [a,b]=it[0].split('___');return `<div class="q" data-l="${l.id}" data-i="${i}">${n}${esc(a)}<input class="t sm" id="in-${l.id}-${i}" autocomplete="off" autocapitalize="off" aria-label="Điền vào chỗ trống câu ${i+1}">${esc(b)}<div class="row"><button class="btn" data-act="check">Kiểm tra</button><button class="btn ghost" data-act="show">Xem đáp án</button></div><div class="f"></div></div>`}
+ if(l.type==='order'){const tiles=shuffle(it[0]);return `<div class="q" data-l="${l.id}" data-i="${i}">${n}<span class="how">Ghép ${it[0].length} ô thành câu:</span><div class="line" aria-label="Câu của bạn"></div><div class="bank">${tiles.map(([w,k])=>`<button class="tile" data-k="${k}">${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn" data-act="check">Kiểm tra</button><button class="btn ghost" data-act="clear">Xoá</button></div><div class="f"></div></div>`}
+ if(l.type==='fix')return `<div class="q" data-l="${l.id}" data-i="${i}">${n}<span class="bad">${esc(it[0])}</span><input class="t" id="in-${l.id}-${i}" value="${esc(it[0])}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu đã sửa ${i+1}" style="margin-top:8px"><div class="row"><button class="btn" data-act="check">Kiểm tra</button><button class="btn ghost" data-act="show">Xem đáp án</button></div><div class="f"></div></div>`;
+ if(l.type==='write')return `<div class="q" data-l="${l.id}" data-i="${i}">${n}<b>${esc(it[0])}</b><textarea id="in-${l.id}-${i}" rows="2" autocapitalize="sentences" spellcheck="false" aria-label="Câu trả lời ${i+1}" style="margin-top:8px"></textarea><div class="row"><button class="btn" data-act="check">${it[1]?'Kiểm tra':'Xem câu mẫu'}</button>${it[1]?'<button class="btn ghost" data-act="show">Xem đáp án</button>':''}</div><div class="f"></div></div>`;
+};
+const weekTable=w=>`<div class="week scroll"><table><thead><tr><th>Lịch của Linh</th>${['T2','T3','T4','T5','T6','T7','CN'].map(d=>`<th>${d}</th>`).join('')}<th>Số ngày</th></tr></thead><tbody>${w.map(([a,d])=>`<tr><td>${a}</td>${d.map(x=>`<td class="${x?'y':'x'}">${x?'✓':'·'}</td>`).join('')}<td><b>${d.reduce((s,x)=>s+x,0)}/7</b></td></tr>`).join('')}</tbody></table></div>`;
+const renderL=l=>`<header><h3>${l.t}</h3><span class="tag">${l.lv}</span><span class="score" id="s-${l.id}"></span></header><p class="how">${l.how}</p>${l.week?weekTable(l.week):''}${l.items.map((it,i)=>renderQ(l,it,i)).join('')}<div class="row"><button class="btn ghost" data-act="reset">Làm lại phần này</button></div>`;
+const ex=document.getElementById('ex');
+ex.innerHTML=L.map(l=>`<div class="lvl" id="${l.id}">${renderL(l)}</div>`).join('');
+const byId=id=>L.find(l=>l.id===id);
+
+ex.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.act==='reset'){const box=b.closest('.lvl');const l=byId(box.id);delete state[l.id];seed=7+l.id.length+Date.now()%97;box.innerHTML=renderL(l);upd();return}
+ const q=b.closest('.q');if(!q)return;const l=byId(q.dataset.l),i=+q.dataset.i,it=l.items[i],f=q.querySelector('.f');
+ if(l.type==='tap'&&b.classList.contains('w')){if(q.dataset.done)return;const ok=b.dataset.w.toLowerCase()===it[1];b.classList.add(ok?'ok':'no');if(!ok){q.querySelectorAll('.w').forEach(x=>{if(x.dataset.w.toLowerCase()===it[1])x.classList.add('ok')})}q.dataset.done=1;f.innerHTML=fb(ok,it[2],ok?'':it[1]);mark(l.id,i,ok);return}
+ if(l.type==='mcq'&&b.classList.contains('o')){const j=+b.dataset.j,ok=j===it[2];q.querySelectorAll('.o').forEach((x,k)=>{x.disabled=true;if(k===it[2])x.classList.add('ok')});if(!ok)b.classList.add('no');f.innerHTML=fb(ok,it[3],ok?'':it[1][it[2]]);mark(l.id,i,ok);return}
+ if(l.type==='order'){
+  const line=q.querySelector('.line');
+  if(b.classList.contains('tile')&&b.parentElement.classList.contains('bank')){const c=document.createElement('button');c.className='tile';c.dataset.k=b.dataset.k;c.dataset.from='1';c.textContent=b.textContent;line.appendChild(c);b.classList.add('used');f.innerHTML='';return}
+  if(b.classList.contains('tile')&&b.dataset.from){q.querySelector(`.bank .tile[data-k="${b.dataset.k}"]`).classList.remove('used');b.remove();f.innerHTML='';return}
+  if(b.dataset.act==='clear'){line.innerHTML='';q.querySelectorAll('.bank .tile').forEach(x=>x.classList.remove('used'));f.innerHTML='';return}
+  if(b.dataset.act==='check'){const got=[...line.children].map(x=>x.textContent).join(' ');if([...line.children].length<it[0].length){f.innerHTML='<div class="fb info">Bạn chưa dùng hết các ô từ.</div>';return}const ok=norm(got)===norm(it[1]);f.innerHTML=fb(ok,it[2],ok?'':it[1]);mark(l.id,i,ok);return}
+ }
+ if(['fill','fix','write'].includes(l.type)){
+  const inp=q.querySelector('input,textarea'),acc=it[1];
+  if(b.dataset.act==='show'){f.innerHTML=fb(false,it[2],acc[0]).replace('Chưa đúng.','Đáp án');mark(l.id,i,false);return}
+  if(b.dataset.act==='check'){
+   if(!acc){f.innerHTML=fb(null,it[2]+' Kiểm tra: trạng từ có đúng vị trí chưa? Đã thêm -s với He/She/It chưa?');return}
+   const v=norm(inp.value);if(!v){f.innerHTML='<div class="fb info">Hãy viết câu trả lời trước nhé.</div>';return}
+   const ok=acc.some(a=>norm(a)===v);inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok&&l.type!=='write');
+   if(l.type==='write'&&!ok){f.innerHTML=fb(null,it[2]+' Nếu câu của bạn đúng ngữ pháp và đúng nghĩa thì vẫn được tính là đúng.',acc[0]);return}
+   f.innerHTML=fb(ok,it[2],ok?'':acc[0]);mark(l.id,i,ok);return}
+ }
+});
+ex.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.t')){e.preventDefault();e.target.closest('.q').querySelector('[data-act=check]').click()}});
+upd();
+}
+</script>
+</body>
+</html>
