@@ -13,7 +13,7 @@ Việc ghi `#7` cần PR #7 (màn Lộ trình web, mock auth) đã merge vì s�
 | T004-1 | 1 | FEAT-004 | backend | packages/shared (backend) | feature/feat-004-t1-grading-logic | — |  | ⬜ |
 | T005-2 | 1 | FEAT-005 | backend | packages/shared (backend) | feature/feat-005-t2-merge-progress | — |  | ⬜ |
 | T005-6 | 1 | FEAT-005 | grace | cấu hình (grace) | kèm PR khác | — |  | ⬜ |
-| T006-2 | 1 | FEAT-006 | content | content (content) | feature/feat-006-t2-batch-1-bai-04-06-09 | — |  | ⬜ |
+| T006-2 | 3 | FEAT-006 | content | content (content) | feature/feat-006-t2-batch-1-bai-04-06-09 | T006-1 |  | ⬜ |
 | T006-8 | 1 | FEAT-006 | reviewer | reviewer | kèm PR khác | — |  | ⬜ |
 | T008-1 | 1 | FEAT-008 | backend | packages/shared (backend) | feature/feat-008-t1-lesson-tracks | — |  | ⬜ |
 | T009-1 | 1 | FEAT-009 | frontend | mobile (frontend) | feature/feat-009-t1-expo-scaffold | — |  | ⬜ |
