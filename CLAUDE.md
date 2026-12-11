@@ -3,7 +3,7 @@
 Người dùng: người Việt trình độ thấp học tiếng Anh/IELTS. Nội dung tiếng Việt, ví dụ tiếng Anh.
 
 ## Trạng thái
-Giai đoạn nền tảng: chưa có code tính năng. Đọc docs/adr/0001-tech-stack.md (stack đề xuất) và docs/architecture.md. Không bắt đầu code tính năng khi ADR chưa Accepted.
+Giai đoạn nền tảng: chưa có code tính năng. Đọc docs/adr/0001-tech-stack.md (stack đề xuất) và docs/architecture.md. ADR 0001 đã Accepted, có thể bắt đầu code theo kế hoạch trong docs/architecture.md.
 
 ## Quy ước
 - Ngôn ngữ code, tên biến, commit: tiếng Anh. Tài liệu và nội dung bài: tiếng Việt.

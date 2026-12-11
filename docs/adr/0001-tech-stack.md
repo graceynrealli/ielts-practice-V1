@@ -1,6 +1,6 @@
 # ADR 0001: Tech stack cho app + web học IELTS
 
-- Trạng thái: **Proposed** (chờ grace duyệt)
+- Trạng thái: **Accepted** (grace duyệt 2026-12-11, chọn NestJS)
 - Ngày: 2026-12-11
 
 ## Bối cảnh
