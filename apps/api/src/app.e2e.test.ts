@@ -1,0 +1,128 @@
+import "reflect-metadata";
+import type { INestApplication } from "@nestjs/common";
+import { Test } from "@nestjs/testing";
+import request from "supertest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { join } from "node:path";
+import { AppModule } from "./app.module";
+import { GOOGLE_VERIFIER } from "./auth/google-verifier";
+import { MemoryStore } from "./store/memory-store";
+import { STORE } from "./store/store";
+
+const lessonsDir = join(__dirname, "../../../content/lessons");
+const LESSON_ID = "a1-05-so-huu";
+
+const fakeGoogle = {
+  verify: async (token: string) =>
+    token === "good-token" ? { sub: "google-123", email: "hoa@example.com", name: "Hoa" } : null,
+};
+
+describe("api", () => {
+  let app: INestApplication;
+  let store: MemoryStore;
+
+  beforeAll(() => {
+    process.env["JWT_SECRET"] = "test-secret-test-secret-test-secret-123";
+    process.env["GOOGLE_CLIENT_ID"] = "test-client";
+    process.env["LESSONS_DIR"] = lessonsDir;
+  });
+
+  beforeEach(async () => {
+    store = new MemoryStore();
+    const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
+      .overrideProvider(STORE).useValue(store)
+      .overrideProvider(GOOGLE_VERIFIER).useValue(fakeGoogle)
+      .compile();
+    app = moduleRef.createNestApplication();
+    await app.init();
+  });
+
+  afterAll(async () => {
+    await app?.close();
+  });
+
+  const login = async () => {
+    const res = await request(app.getHttpServer()).post("/auth/google").send({ idToken: "good-token" });
+    return res.body as { accessToken: string; refreshToken: string };
+  };
+
+  describe("auth", () => {
+    it("logs in with a valid Google token and creates the user once", async () => {
+      await login();
+      await login();
+      expect(store.users.size).toBe(1);
+    });
+
+    it("rejects an invalid Google token", async () => {
+      const res = await request(app.getHttpServer()).post("/auth/google").send({ idToken: "bad" });
+      expect(res.status).toBe(401);
+    });
+
+    it("rejects a malformed body", async () => {
+      const res = await request(app.getHttpServer()).post("/auth/google").send({});
+      expect(res.status).toBe(400);
+    });
+
+    it("rotates refresh tokens and refuses reuse", async () => {
+      const first = await login();
+      const second = await request(app.getHttpServer()).post("/auth/refresh").send({ refreshToken: first.refreshToken });
+      expect(second.status).toBe(200);
+      expect(second.body.refreshToken).not.toBe(first.refreshToken);
+      const reuse = await request(app.getHttpServer()).post("/auth/refresh").send({ refreshToken: first.refreshToken });
+      expect(reuse.status).toBe(401);
+    });
+  });
+
+  describe("content", () => {
+    it("returns a roadmap grouped by level", async () => {
+      const res = await request(app.getHttpServer()).get("/roadmap?track=grammar");
+      expect(res.status).toBe(200);
+      expect(res.body.levels[0].level).toBe("A1");
+      expect(res.body.levels[0].lessons[0].slug).toBe("so-huu");
+    });
+
+    it("returns an empty IELTS roadmap and rejects an unknown track", async () => {
+      expect((await request(app.getHttpServer()).get("/roadmap?track=ielts")).body.levels).toEqual([]);
+      expect((await request(app.getHttpServer()).get("/roadmap?track=toeic")).status).toBe(400);
+    });
+
+    it("returns a lesson by slug and 404 for unknown", async () => {
+      expect((await request(app.getHttpServer()).get("/lessons/so-huu")).body.id).toBe(LESSON_ID);
+      expect((await request(app.getHttpServer()).get("/lessons/nope")).status).toBe(404);
+    });
+  });
+
+  describe("progress", () => {
+    it("requires authentication", async () => {
+      expect((await request(app.getHttpServer()).get("/me/progress")).status).toBe(401);
+      const bad = await request(app.getHttpServer()).get("/me/progress").set("Authorization", "Bearer garbage");
+      expect(bad.status).toBe(401);
+    });
+
+    it("saves and lists progress for the current user only", async () => {
+      const { accessToken } = await login();
+      const auth = { Authorization: `Bearer ${accessToken}` };
+      const put = await request(app.getHttpServer()).put(`/me/progress/${LESSON_ID}`).set(auth).send({ status: "completed", score: 40 });
+      expect(put.status).toBe(200);
+      const list = await request(app.getHttpServer()).get("/me/progress").set(auth);
+      expect(list.body).toHaveLength(1);
+      expect(list.body[0]).toMatchObject({ lessonId: LESSON_ID, status: "completed", score: 40 });
+    });
+
+    it("rejects unknown lessons and bad bodies", async () => {
+      const { accessToken } = await login();
+      const auth = { Authorization: `Bearer ${accessToken}` };
+      expect((await request(app.getHttpServer()).put("/me/progress/nope").set(auth).send({ status: "completed" })).status).toBe(404);
+      expect((await request(app.getHttpServer()).put(`/me/progress/${LESSON_ID}`).set(auth).send({ status: "bogus" })).status).toBe(400);
+    });
+
+    it("records an attempt", async () => {
+      const { accessToken } = await login();
+      const res = await request(app.getHttpServer())
+        .post("/me/attempts").set({ Authorization: `Bearer ${accessToken}` })
+        .send({ lessonId: LESSON_ID, answers: { "1_0": 1 }, score: 30 });
+      expect(res.status).toBe(201);
+      expect(store.attempts).toHaveLength(1);
+    });
+  });
+});
