@@ -1,0 +1,44 @@
+name: Deploy web (Vercel)
+on:
+  pull_request:
+    paths: ['apps/web/**', 'packages/shared/**']
+  push:
+    branches: [main]
+    paths: ['apps/web/**', 'packages/shared/**']
+concurrency:
+  group: deploy-web-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  pull-requests: write
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+jobs:
+  deploy:
+    # Chỉ chạy khi đã có apps/web và PR không đến từ fork (fork không có secret).
+    if: github.event.pull_request.head.repo.fork != true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiểm tra điều kiện
+        id: gate
+        run: |
+          if [ -f apps/web/package.json ] && [ -n "${{ secrets.VERCEL_TOKEN }}" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "Bỏ qua: chưa có apps/web hoặc chưa cấu hình VERCEL_TOKEN"; fi
+      - uses: pnpm/action-setup@v4
+        if: steps.gate.outputs.go == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.go == 'true'
+        with: { node-version: 22, cache: pnpm }
+      - name: Preview (PR)
+        if: steps.gate.outputs.go == 'true' && github.event_name == 'pull_request'
+        run: |
+          npx vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
+          npx vercel build --token=${{ secrets.VERCEL_TOKEN }}
+          npx vercel deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }} | tee url.txt
+      - name: Production (main)
+        if: steps.gate.outputs.go == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          npx vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+          npx vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+          npx vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}

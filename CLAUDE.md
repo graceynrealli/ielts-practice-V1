@@ -20,3 +20,6 @@ new-lesson, write-adr, pre-pr-check, cộng superpowers (brainstorming, writing-
 
 ## Nội dung có sẵn
 content/legacy-html: 14 bài HTML tương tác (04-19), tiến độ lưu localStorage. Là nguồn chuyển sang JSON.
+
+## Deploy
+Skill `deploy`: preview qua PR, production chỉ khi merge vào main (GitHub Actions). Hook chặn deploy production bằng tay. Secret cần cấu hình: xem .claude/skills/deploy/SKILL.md.
