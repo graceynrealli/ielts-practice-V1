@@ -1,0 +1,674 @@
+{
+  "id": "a1-06-this-that-these-those",
+  "slug": "this-that-these-those",
+  "title": "Bài 06: Từ chỉ định: this, that, these, those",
+  "level": "A1",
+  "order": 6,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Hỏi 2 câu là chọn được từ đúng",
+      "body": "Chỉ cần hỏi 2 câu: **Vật ở gần hay xa?** và **Có 1 cái hay nhiều cái?** Trả lời xong là chọn được từ đúng."
+    },
+    {
+      "type": "table",
+      "title": "Bảng 4 ô: gần hay xa, một hay nhiều",
+      "headers": [
+        "Khoảng cách",
+        "1 cái (số ít)",
+        "Nhiều cái (số nhiều)"
+      ],
+      "rows": [
+        [
+          "Gần · here",
+          "this (cái này)",
+          "these (những cái này)"
+        ],
+        [
+          "Xa · there",
+          "that (cái kia / cái đó)",
+          "those (những cái kia)"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Từ chỉ định là gì?",
+      "body": "Từ chỉ định là từ dùng để **chỉ vào** một người hoặc một vật, giống như khi bạn giơ tay chỉ và nói \"cái **này**\", \"cái **kia**\".\nTiếng Việt dùng \"này / kia\" cho cả 1 cái lẫn nhiều cái. Tiếng Anh thì **khác**: phải đổi từ khi số lượng thay đổi."
+    },
+    {
+      "type": "example",
+      "en": "This cat is small.",
+      "vi": "Con mèo này nhỏ. (1 con, ở gần)"
+    },
+    {
+      "type": "example",
+      "en": "These cats are small.",
+      "vi": "Những con mèo này nhỏ. (nhiều con, ở gần)"
+    },
+    {
+      "type": "example",
+      "en": "That dog is big.",
+      "vi": "Con chó kia to. (1 con, ở xa)"
+    },
+    {
+      "type": "example",
+      "en": "Those dogs are big.",
+      "vi": "Những con chó kia to. (nhiều con, ở xa)"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Mẹo nhớ",
+      "body": "this → these (thêm chữ **e**, đọc dài ra: \"đi-i-z\"). That → those (chữ **a** thành **o**, đọc \"đâu-z\"). Cả hai từ số nhiều đều kết thúc bằng âm **/z/**."
+    },
+    {
+      "type": "text",
+      "title": "Cách 1: Đứng trước danh từ (làm tính từ chỉ định)",
+      "body": "Công thức: **this / that + danh từ số ít** và **these / those + danh từ số nhiều**."
+    },
+    {
+      "type": "example",
+      "en": "I like this shirt.",
+      "vi": "Tôi thích cái áo này."
+    },
+    {
+      "type": "example",
+      "en": "Those shoes are expensive.",
+      "vi": "Những đôi giày kia đắt."
+    },
+    {
+      "type": "text",
+      "title": "Cách 2: Đứng một mình (làm đại từ chỉ định)",
+      "body": "Không cần danh từ đi sau, vì người nghe đã thấy bạn chỉ vào cái gì."
+    },
+    {
+      "type": "example",
+      "en": "This is my phone.",
+      "vi": "Đây là điện thoại của tôi."
+    },
+    {
+      "type": "example",
+      "en": "Those are my friends.",
+      "vi": "Kia là các bạn của tôi."
+    },
+    {
+      "type": "text",
+      "title": "Cách 3: Giới thiệu người",
+      "body": "Khi giới thiệu ai đó đứng cạnh, dùng **This is…** (1 người) hoặc **These are…** (nhiều người). Khi gọi điện thoại, tự giới thiệu bằng **This is…**, không dùng \"I am\"."
+    },
+    {
+      "type": "example",
+      "en": "Mom, this is my teacher, Ms. Lan.",
+      "vi": "Mẹ ơi, đây là cô giáo của con, cô Lan."
+    },
+    {
+      "type": "example",
+      "en": "Hello, this is Minh speaking.",
+      "vi": "Alô, Minh đây. (trên điện thoại)"
+    },
+    {
+      "type": "text",
+      "title": "Cách 4: Gần và xa về thời gian",
+      "body": "**This / these** cho thời gian hiện tại, đang diễn ra. **That / those** cho thời gian đã qua, đã xa."
+    },
+    {
+      "type": "example",
+      "en": "I'm busy this week.",
+      "vi": "Tuần này tôi bận."
+    },
+    {
+      "type": "example",
+      "en": "These days, I drink a lot of coffee.",
+      "vi": "Dạo này tôi uống nhiều cà phê."
+    },
+    {
+      "type": "example",
+      "en": "I was ten years old that year.",
+      "vi": "Năm đó tôi 10 tuổi."
+    },
+    {
+      "type": "example",
+      "en": "In those days, we had no phones.",
+      "vi": "Hồi đó, chúng tôi không có điện thoại."
+    },
+    {
+      "type": "text",
+      "title": "Cách 5: That để nói về điều người khác vừa nói",
+      "body": "Dùng **That** để phản hồi điều người khác vừa nói."
+    },
+    {
+      "type": "example",
+      "en": "\"I got the job!\" — \"That's great!\"",
+      "vi": "\"Tôi được nhận việc rồi!\" — \"Tuyệt quá!\""
+    },
+    {
+      "type": "example",
+      "en": "\"I'm sorry.\" — \"That's OK.\"",
+      "vi": "\"Tôi xin lỗi.\" — \"Không sao đâu.\""
+    },
+    {
+      "type": "text",
+      "title": "Dấu hiệu nhận biết",
+      "body": "Khi làm bài, hãy tìm những \"manh mối\" này trong câu:"
+    },
+    {
+      "type": "table",
+      "title": "Manh mối trong câu",
+      "headers": [
+        "Manh mối trong câu",
+        "Gợi ý",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "**here**, in my hand, on my desk",
+          "gần → this / these",
+          "This bag here is mine."
+        ],
+        [
+          "**there**, **over there**, in the sky, far away",
+          "xa → that / those",
+          "Look at that bird over there."
+        ],
+        [
+          "**is**, **was**, danh từ không có -s",
+          "số ít → this / that",
+          "That car **is** new."
+        ],
+        [
+          "**are**, **were**, danh từ có -s / -es",
+          "số nhiều → these / those",
+          "These boxes **are** heavy."
+        ],
+        [
+          "Số nhiều đặc biệt: people, children, men, women, feet, teeth",
+          "số nhiều → these / those",
+          "Those children are happy."
+        ],
+        [
+          "Danh từ không đếm được: water, rice, money, milk",
+          "luôn coi là số ít → this / that",
+          "This water is cold."
+        ],
+        [
+          "today, now, week này, dạo này",
+          "hiện tại → this / these",
+          "this morning, these days"
+        ],
+        [
+          "last year, in 2010, hồi đó",
+          "quá khứ → that / those",
+          "that day, in those days"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Hỏi và đáp với từ chỉ định",
+      "body": "Quan trọng: khi **trả lời**, người ta dùng **it** (1 cái) hoặc **they** (nhiều cái), không lặp lại this / these."
+    },
+    {
+      "type": "example",
+      "en": "What is this? — It's a key.",
+      "vi": "Đây là cái gì? — Nó là cái chìa khóa."
+    },
+    {
+      "type": "example",
+      "en": "What are those? — They're birds.",
+      "vi": "Kia là những con gì? — Chúng là chim."
+    },
+    {
+      "type": "example",
+      "en": "Is that your bag? — Yes, it is. / No, it isn't.",
+      "vi": "Kia có phải túi của bạn không? — Đúng vậy. / Không phải."
+    },
+    {
+      "type": "example",
+      "en": "Are these your keys? — Yes, they are.",
+      "vi": "Đây có phải chìa khóa của bạn không? — Đúng vậy."
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "This books are new.",
+          "These books are new.",
+          "\"books\" có -s là số nhiều, nên phải dùng these."
+        ],
+        [
+          "These book is new.",
+          "This book is new.",
+          "Tiếng Việt nói \"mấy cuốn sách này\" không đổi từ, nên ta hay quên. Từ chỉ định, danh từ và động từ phải cùng số ít hoặc cùng số nhiều."
+        ],
+        [
+          "Those is my house.",
+          "That is my house.",
+          "\"is\" và \"house\" là số ít, nên dùng that."
+        ],
+        [
+          "This people are kind.",
+          "These people are kind.",
+          "\"people\" (mọi người) đã là số nhiều dù không có -s."
+        ],
+        [
+          "These water is dirty.",
+          "This water is dirty.",
+          "\"water\" không đếm được, luôn đi với this / that."
+        ],
+        [
+          "Is this your pen? — Yes, this is.",
+          "Is this your pen? — Yes, it is.",
+          "Câu trả lời dùng it / they."
+        ],
+        [
+          "Hello, I am Lan. (trên điện thoại)",
+          "Hello, this is Lan.",
+          "Người bản xứ tự giới thiệu qua điện thoại bằng \"This is…\"."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "warning",
+      "title": "Phát âm",
+      "body": "**this** /ðɪs/ đọc ngắn, cuối là âm \"s\". **these** /ðiːz/ đọc dài, cuối là âm \"z\". Nhiều người đọc hai từ giống nhau, người nghe sẽ không biết bạn nói 1 hay nhiều cái. Âm /ð/ đặt đầu lưỡi giữa hai hàm răng, không đọc thành \"d\" hay \"đ\"."
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Từ",
+        "Khoảng cách",
+        "Số lượng",
+        "Động từ",
+        "Nghĩa",
+        "Trả lời bằng"
+      ],
+      "rows": [
+        [
+          "**this**",
+          "gần",
+          "1 / không đếm được",
+          "is",
+          "này, đây",
+          "it"
+        ],
+        [
+          "**these**",
+          "gần",
+          "nhiều",
+          "are",
+          "những… này",
+          "they"
+        ],
+        [
+          "**that**",
+          "xa",
+          "1 / không đếm được",
+          "is",
+          "kia, đó",
+          "it"
+        ],
+        [
+          "**those**",
+          "xa",
+          "nhiều",
+          "are",
+          "những… kia",
+          "they"
+        ]
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "title": "Cấp 1 · Nhận biết (dễ)",
+      "instruction": "Đọc tình huống, chọn từ đúng. Hỏi: gần hay xa? 1 hay nhiều?",
+      "items": [
+        {
+          "prompt": "Một quyển sách bạn đang cầm trong tay",
+          "options": ["this", "that", "these", "those"],
+          "answer": 0,
+          "explanation": "Gần + 1 cái → this."
+        },
+        {
+          "prompt": "Ba con chó ở tận cuối đường",
+          "options": ["this", "that", "these", "those"],
+          "answer": 3,
+          "explanation": "Xa + nhiều cái → those."
+        },
+        {
+          "prompt": "Hai cái bút trên bàn ngay trước mặt bạn",
+          "options": ["this", "that", "these", "those"],
+          "answer": 2,
+          "explanation": "Gần + nhiều cái → these."
+        },
+        {
+          "prompt": "Một ngôi nhà ở bên kia sông",
+          "options": ["this", "that", "these", "those"],
+          "answer": 1,
+          "explanation": "Xa + 1 cái → that."
+        },
+        {
+          "prompt": "Đôi giày bạn đang mang (shoes)",
+          "options": ["this", "that", "these", "those"],
+          "answer": 2,
+          "explanation": "Gần + nhiều cái → these."
+        },
+        {
+          "prompt": "Những ngôi sao trên bầu trời",
+          "options": ["this", "that", "these", "those"],
+          "answer": 3,
+          "explanation": "Xa + nhiều cái → those."
+        },
+        {
+          "prompt": "Chiếc điện thoại bạn đang cầm",
+          "options": ["this", "that", "these", "those"],
+          "answer": 0,
+          "explanation": "Gần + 1 cái → this."
+        },
+        {
+          "prompt": "Một chiếc máy bay đang bay trên trời",
+          "options": ["this", "that", "these", "those"],
+          "answer": 1,
+          "explanation": "Xa + 1 cái → that."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "title": "Cấp 2 · Chọn đáp án",
+      "instruction": "Chọn từ đúng để điền vào chỗ trống. Chú ý manh mối: here, there, is, are, -s.",
+      "items": [
+        {
+          "prompt": "___ is my mother. (bà đứng ngay cạnh bạn)",
+          "options": ["This", "These"],
+          "answer": 0,
+          "explanation": "Một người, ở gần, động từ is → This."
+        },
+        {
+          "prompt": "Look at ___ birds in the sky!",
+          "options": ["that", "those"],
+          "answer": 1,
+          "explanation": "birds có -s (nhiều con) và ở trên trời (xa) → those."
+        },
+        {
+          "prompt": "___ apples are very sweet. (táo trong giỏ bạn đang cầm)",
+          "options": ["This", "These", "That"],
+          "answer": 1,
+          "explanation": "apples số nhiều, ở gần, động từ are → These."
+        },
+        {
+          "prompt": "Who is ___ man over there?",
+          "options": ["this", "that", "those"],
+          "answer": 1,
+          "explanation": "over there = xa; man là 1 người → that."
+        },
+        {
+          "prompt": "I like ___ shoes here.",
+          "options": ["this", "these", "that"],
+          "answer": 1,
+          "explanation": "here = gần; shoes số nhiều → these."
+        },
+        {
+          "prompt": "___ are my friends, Nam and Hoa. (hai bạn đứng cạnh bạn)",
+          "options": ["This", "These", "Those"],
+          "answer": 1,
+          "explanation": "Hai người, ở gần, động từ are → These."
+        },
+        {
+          "prompt": "Is ___ your pen? — Yes, it is. (cái bút trong tay bạn)",
+          "options": ["this", "these"],
+          "answer": 0,
+          "explanation": "is + 1 cái bút, câu trả lời dùng it → this."
+        },
+        {
+          "prompt": "___ children over there are playing football.",
+          "options": ["That", "Those", "These"],
+          "answer": 1,
+          "explanation": "children là số nhiều (không có -s), over there = xa → Those."
+        },
+        {
+          "prompt": "Hello, ___ is Lan speaking. (trên điện thoại)",
+          "options": ["I", "this", "that"],
+          "answer": 1,
+          "explanation": "Tự giới thiệu qua điện thoại: This is…"
+        },
+        {
+          "prompt": "I'm very busy ___ week. (tuần này)",
+          "options": ["this", "that"],
+          "answer": 0,
+          "explanation": "Thời gian hiện tại → this week."
+        },
+        {
+          "prompt": "Do you remember ___ day we met? (ngày gặp nhau từ năm ngoái)",
+          "options": ["this", "that"],
+          "answer": 1,
+          "explanation": "Thời gian đã qua → that day."
+        },
+        {
+          "prompt": "\"I passed the exam!\" — \"___'s great!\"",
+          "options": ["This", "That", "These"],
+          "answer": 1,
+          "explanation": "Nói về điều người khác vừa kể → That's great!"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "title": "Cấp 3 · Điền từ",
+      "instruction": "Gõ this, that, these hoặc those vào ô trống.",
+      "items": [
+        {
+          "prompt": "___ book is interesting. (gần)",
+          "answers": ["this"],
+          "explanation": "Gần + book (1 cuốn) → this."
+        },
+        {
+          "prompt": "___ house is very big. (xa)",
+          "answers": ["that"],
+          "explanation": "Xa + house (1 cái) → that."
+        },
+        {
+          "prompt": "___ flowers are beautiful. (gần)",
+          "answers": ["these"],
+          "explanation": "Gần + flowers (nhiều) → these."
+        },
+        {
+          "prompt": "___ cars are expensive. (xa)",
+          "answers": ["those"],
+          "explanation": "Xa + cars (nhiều) → those."
+        },
+        {
+          "prompt": "What are ___? — They are keys. (chìa khóa trong tay bạn)",
+          "answers": ["these"],
+          "explanation": "are + They (nhiều), trong tay (gần) → these."
+        },
+        {
+          "prompt": "Can you see ___ mountains? They are very far.",
+          "answers": ["those"],
+          "explanation": "mountains số nhiều, very far (rất xa) → those."
+        },
+        {
+          "prompt": "___ water is cold. (cốc nước bạn đang cầm)",
+          "answers": ["this"],
+          "explanation": "water không đếm được nên dùng như số ít; gần → this."
+        },
+        {
+          "prompt": "Who are ___ people over there?",
+          "answers": ["those"],
+          "explanation": "people là số nhiều, over there = xa → those."
+        },
+        {
+          "prompt": "I'm reading ___ book now. It's in my hand.",
+          "answers": ["this"],
+          "explanation": "in my hand (gần) + book (1 cuốn) → this."
+        },
+        {
+          "prompt": "In ___ days, my grandfather was a farmer. (hồi đó)",
+          "answers": ["those"],
+          "explanation": "Thời gian xa trong quá khứ, days số nhiều → in those days."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "title": "Cấp 4 · Tìm và sửa lỗi",
+      "instruction": "Mỗi câu có đúng 1 từ sai. Bấm vào từ sai để xem đáp án.",
+      "items": [
+        {
+          "sentence": "This books are very old.",
+          "wrongIndex": 0,
+          "correction": "These",
+          "explanation": "books và are đều là số nhiều → These books."
+        },
+        {
+          "sentence": "Those car is very fast.",
+          "wrongIndex": 0,
+          "correction": "That",
+          "explanation": "car và is đều là số ít → That car."
+        },
+        {
+          "sentence": "Those is my house over there.",
+          "wrongIndex": 0,
+          "correction": "That",
+          "explanation": "is là số ít → That is my house."
+        },
+        {
+          "sentence": "Look at that birds in the sky!",
+          "wrongIndex": 2,
+          "correction": "those",
+          "explanation": "birds số nhiều → those birds."
+        },
+        {
+          "sentence": "These water is very cold.",
+          "wrongIndex": 0,
+          "correction": "This",
+          "explanation": "water không đếm được, luôn dùng this / that."
+        },
+        {
+          "sentence": "Is that your bag? — Yes, that is.",
+          "wrongIndex": 6,
+          "correction": "it",
+          "explanation": "Câu trả lời dùng it: Yes, it is."
+        },
+        {
+          "sentence": "What are these? — These are pencils.",
+          "wrongIndex": 4,
+          "correction": "They",
+          "explanation": "Câu trả lời dùng they: They are pencils."
+        },
+        {
+          "sentence": "This children are my students.",
+          "wrongIndex": 0,
+          "correction": "These",
+          "explanation": "children là số nhiều → These children."
+        },
+        {
+          "sentence": "Do you remember this summer we went to Da Lat ten years ago?",
+          "wrongIndex": 3,
+          "correction": "that",
+          "explanation": "Chuyện đã qua lâu rồi (ten years ago) → that summer."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "title": "Cấp 5 · Sắp xếp câu",
+      "instruction": "Bấm lần lượt các từ để tạo câu đúng. Bấm vào từ đã chọn để bỏ ra.",
+      "items": [
+        {
+          "prompt": "Câu kết thúc bằng dấu \".\"",
+          "words": ["is", "This", "pen", "my"],
+          "answer": "This is my pen.",
+          "explanation": "This is… dùng để giới thiệu 1 vật ở gần: This is my pen."
+        },
+        {
+          "prompt": "Câu kết thúc bằng dấu \".\"",
+          "words": ["books", "These", "new", "are"],
+          "answer": "These books are new.",
+          "explanation": "books số nhiều, động từ are → These books are new. (Bản HTML cũ cũng chấp nhận: These are new books.)"
+        },
+        {
+          "prompt": "Câu kết thúc bằng dấu \"?\"",
+          "words": ["that", "Who", "man", "is"],
+          "answer": "Who is that man?",
+          "explanation": "man là 1 người, động từ is → Who is that man?"
+        },
+        {
+          "prompt": "Câu kết thúc bằng dấu \"?\"",
+          "words": ["your", "Are", "shoes", "those"],
+          "answer": "Are those your shoes?",
+          "explanation": "shoes số nhiều, động từ are → Are those your shoes?"
+        },
+        {
+          "prompt": "Câu kết thúc bằng dấu \".\"",
+          "words": ["was", "That", "great", "a", "day"],
+          "answer": "That was a great day.",
+          "explanation": "was và day là số ít → That was a great day."
+        },
+        {
+          "prompt": "Câu kết thúc bằng dấu \".\"",
+          "words": ["people", "kind", "Those", "very", "are"],
+          "answer": "Those people are very kind.",
+          "explanation": "people là số nhiều, động từ are → Those people are very kind."
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "title": "Cấp 6 · Tự viết câu (khó)",
+      "instruction": "Dịch câu tiếng Việt sang tiếng Anh.",
+      "items": [
+        {
+          "prompt": "Đây là bố tôi.",
+          "answers": ["this is my father", "this is my dad"],
+          "modelAnswer": "This is my father."
+        },
+        {
+          "prompt": "Những quả táo kia rất đỏ.",
+          "answers": ["those apples are very red"],
+          "modelAnswer": "Those apples are very red."
+        },
+        {
+          "prompt": "Mấy cái bút này là của bạn phải không?",
+          "answers": ["are these your pens", "are these pens yours"],
+          "modelAnswer": "Are these your pens?"
+        },
+        {
+          "prompt": "Cái túi kia màu gì?",
+          "answers": ["what colour is that bag", "what color is that bag"],
+          "modelAnswer": "What colour is that bag?"
+        },
+        {
+          "prompt": "Tuần này tôi rất bận.",
+          "answers": [
+            "i am very busy this week",
+            "i'm very busy this week",
+            "this week i am very busy",
+            "this week i'm very busy"
+          ],
+          "modelAnswer": "I am very busy this week."
+        },
+        {
+          "prompt": "Hồi đó, chúng tôi rất nghèo.",
+          "answers": [
+            "in those days we were very poor",
+            "in those days, we were very poor",
+            "we were very poor in those days"
+          ],
+          "modelAnswer": "In those days we were very poor."
+        }
+      ]
+    }
+  ]
+}

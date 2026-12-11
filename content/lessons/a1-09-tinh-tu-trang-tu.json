@@ -1,0 +1,660 @@
+{
+  "id": "a1-09-tinh-tu-trang-tu",
+  "slug": "tinh-tu-trang-tu",
+  "title": "Bài 09: Tính từ và trạng từ chỉ cách thức",
+  "level": "A1",
+  "order": 9,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Hiểu trong 30 giây",
+      "body": "Adjectives & adverbs. Một câu để nhớ: **tính từ** nói về **người, vật**; **trạng từ** nói về **cách làm một hành động**."
+    },
+    {
+      "type": "text",
+      "title": "Tính từ (adjective)",
+      "body": "Mô tả **người hoặc vật** (danh từ). Trả lời câu hỏi: người/vật đó như thế nào?\nVí dụ: big (to), happy (vui), careful (cẩn thận), good (tốt, giỏi)."
+    },
+    {
+      "type": "text",
+      "title": "Trạng từ chỉ cách thức (adverb of manner)",
+      "body": "Mô tả **một hành động** (động từ). Trả lời câu hỏi: làm việc đó như thế nào?\nVí dụ: slowly (chậm rãi), happily (vui vẻ), carefully (cẩn thận), well (giỏi, tốt)."
+    },
+    {
+      "type": "example",
+      "en": "a slow turtle",
+      "vi": "một con rùa chậm chạp",
+      "note": "Tính từ slow bổ nghĩa cho danh từ turtle."
+    },
+    {
+      "type": "example",
+      "en": "The turtle walks slowly.",
+      "vi": "Con rùa đi một cách chậm chạp.",
+      "note": "Trạng từ slowly bổ nghĩa cho động từ walks."
+    },
+    {
+      "type": "tip",
+      "kind": "warning",
+      "title": "Vì sao người Việt hay nhầm?",
+      "body": "Tiếng Việt dùng **cùng một từ**: “tài xế **cẩn thận**” và “lái xe **cẩn thận**”. Tiếng Anh thì **phải đổi dạng**:\nHe is a careful driver. (Anh ấy là tài xế cẩn thận.)\nHe drives carefully. (Anh ấy lái xe cẩn thận.)"
+    },
+    {
+      "type": "text",
+      "title": "Vị trí: tính từ đứng ở đâu?",
+      "body": "- **Trước danh từ.** Ngược với tiếng Việt! a red car (một chiếc xe màu đỏ). Không nói \"a car red\".\n- **Sau động từ “to be”** (am, is, are, was, were). The car is red. (Chiếc xe màu đỏ.)\n- **Sau động từ chỉ cảm giác, trạng thái**: look (trông), feel (cảm thấy), sound (nghe có vẻ), taste (có vị), smell (có mùi), seem (có vẻ), become / get (trở nên). You look tired. (Bạn trông mệt.) This soup tastes good. (Món súp này ngon.)\nLưu ý: tính từ **không bao giờ thêm -s**: two big dogs, không nói \"two bigs dogs\"."
+    },
+    {
+      "type": "text",
+      "title": "Vị trí: trạng từ cách thức đứng ở đâu?",
+      "body": "- **Ngay sau động từ.** She sings beautifully. (Cô ấy hát rất hay.)\n- **Nếu động từ có tân ngữ** (người/vật nhận hành động): trạng từ đứng **sau tân ngữ**. He speaks English well. (Anh ấy nói tiếng Anh giỏi.) Không nói \"He speaks well English.\" She closed the door quietly. (Cô ấy đóng cửa nhẹ nhàng.)"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Mẹo hỏi nhanh",
+      "body": "Từ cần điền nói về **ai / cái gì**? Dùng **tính từ**. Nói về **làm như thế nào**? Dùng **trạng từ**.\nNhìn chỗ trống: sau a / an / the và trước danh từ, hoặc sau is / are / look / feel → **tính từ**. Sau một động từ hành động (run, speak, drive, work…) → **trạng từ**."
+    },
+    {
+      "type": "table",
+      "title": "Cách tạo trạng từ: tính từ + -ly",
+      "headers": [
+        "Quy tắc",
+        "Tính từ → Trạng từ"
+      ],
+      "rows": [
+        [
+          "Đa số: thêm **-ly**",
+          "slow → slowly, quick → quickly, quiet → quietly, bad → badly, careful → carefully, beautiful → beautifully"
+        ],
+        [
+          "Tận cùng **-y**: đổi y thành **-ily**",
+          "easy → easily, happy → happily, angry → angrily, noisy → noisily"
+        ],
+        [
+          "Tận cùng **-le**: bỏ e, thêm **y**",
+          "gentle → gently, terrible → terribly, simple → simply"
+        ],
+        [
+          "Tận cùng **-ic**: thêm **-ally**",
+          "basic → basically, automatic → automatically"
+        ],
+        [
+          "Riêng **true**",
+          "true → truly (bỏ e)"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "body": "Chú ý chính tả: careful có 1 chữ l, thêm -ly thành **carefully** (2 chữ l)."
+    },
+    {
+      "type": "table",
+      "title": "Từ đặc biệt: không theo quy tắc -ly",
+      "headers": [
+        "Tính từ",
+        "Trạng từ",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "good",
+          "well",
+          "He is a good player. He plays well."
+        ],
+        [
+          "fast",
+          "fast",
+          "a fast car · She drives fast. (không nói \"fastly\")"
+        ],
+        [
+          "hard",
+          "hard",
+          "a hard worker · He works hard."
+        ],
+        [
+          "late",
+          "late",
+          "a late train · I got home late."
+        ],
+        [
+          "early",
+          "early",
+          "an early flight · She gets up early."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "warning",
+      "title": "Cẩn thận, nghĩa khác hẳn!",
+      "body": "**hardly** = hầu như không. I can **hardly** hear you. (Tôi hầu như không nghe thấy bạn.)\n**lately** = gần đây. I haven't seen him **lately**. (Gần đây tôi không gặp anh ấy.)\n**well** còn là tính từ nghĩa là **khỏe**: I'm **well**, thanks. / I don't feel **well**. (Tôi thấy không khỏe.)"
+    },
+    {
+      "type": "text",
+      "title": "Bẫy: có đuôi -ly nhưng lại là tính từ",
+      "body": "Không phải từ nào có **-ly** cũng là trạng từ. Những từ này là **tính từ**:\nfriendly (thân thiện), lovely (đáng yêu), lonely (cô đơn), ugly (xấu xí), silly (ngớ ngẩn), lively (sôi nổi), elderly (lớn tuổi)"
+    },
+    {
+      "type": "example",
+      "en": "She is a friendly girl.",
+      "vi": "Cô ấy là cô gái thân thiện.",
+      "note": "Không có \"friendlily\". Muốn nói một cách thân thiện, dùng in a friendly way."
+    },
+    {
+      "type": "example",
+      "en": "She smiled at me in a friendly way.",
+      "vi": "Cô ấy mỉm cười với tôi một cách thân thiện."
+    },
+    {
+      "type": "text",
+      "title": "look, feel, taste, smell, sound + tính từ",
+      "body": "Khi những động từ này mang nghĩa **“trông / cảm thấy / có vị / có mùi / nghe có vẻ”**, chúng nói về **chủ ngữ**, nên theo sau là **tính từ**.\nThe soup tastes good. (không nói \"tastes well\")\nI feel bad. (không nói \"feel badly\")\nThat idea sounds great.\nNhưng khi động từ là **một hành động thật** (ví dụ look at = nhìn vào), dùng **trạng từ**:"
+    },
+    {
+      "type": "example",
+      "en": "She looks angry.",
+      "vi": "Cô ấy trông có vẻ giận."
+    },
+    {
+      "type": "example",
+      "en": "She looked at me angrily.",
+      "vi": "Cô ấy nhìn tôi một cách giận dữ."
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "a car red",
+          "a red car",
+          "Tính từ đứng trước danh từ (tiếng Việt thì ngược lại)."
+        ],
+        [
+          "He drives careful.",
+          "He drives carefully.",
+          "Mô tả hành động “drives” nên cần trạng từ."
+        ],
+        [
+          "She speaks English very good.",
+          "She speaks English very well.",
+          "Trạng từ của good là well."
+        ],
+        [
+          "He speaks well English.",
+          "He speaks English well.",
+          "Trạng từ đứng sau tân ngữ (English)."
+        ],
+        [
+          "They are goods students.",
+          "They are good students.",
+          "Tính từ không thêm -s."
+        ],
+        [
+          "I feel badly.",
+          "I feel bad.",
+          "Sau feel (cảm thấy) dùng tính từ."
+        ],
+        [
+          "He works hardly.",
+          "He works hard.",
+          "hardly nghĩa là “hầu như không”."
+        ],
+        [
+          "She smiled friendly.",
+          "She smiled in a friendly way.",
+          "friendly là tính từ."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Điểm",
+        "Tính từ",
+        "Trạng từ cách thức"
+      ],
+      "rows": [
+        [
+          "**Mô tả**",
+          "người, vật (danh từ)",
+          "hành động (động từ)"
+        ],
+        [
+          "**Câu hỏi**",
+          "Người/vật như thế nào?",
+          "Làm như thế nào?"
+        ],
+        [
+          "**Vị trí**",
+          "trước danh từ; sau be, look, feel, taste, smell, sound, seem",
+          "sau động từ; sau tân ngữ nếu có"
+        ],
+        [
+          "**Hình dạng**",
+          "slow, careful, happy, good, fast",
+          "slowly, carefully, happily, well, fast"
+        ],
+        [
+          "**Ví dụ**",
+          "a slow walker",
+          "walks slowly"
+        ]
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "title": "Cấp 1 · Nhận biết",
+      "instruction": "Từ in đậm là tính từ hay trạng từ?",
+      "items": [
+        {
+          "prompt": "She has a **beautiful** voice.",
+          "options": ["Tính từ", "Trạng từ"],
+          "answer": 0,
+          "explanation": "beautiful đứng trước danh từ voice, mô tả giọng hát."
+        },
+        {
+          "prompt": "She sings **beautifully**.",
+          "options": ["Tính từ", "Trạng từ"],
+          "answer": 1,
+          "explanation": "beautifully đứng sau động từ sings, mô tả cách hát."
+        },
+        {
+          "prompt": "My brother is very **tall**.",
+          "options": ["Tính từ", "Trạng từ"],
+          "answer": 0,
+          "explanation": "tall đứng sau is, mô tả người anh."
+        },
+        {
+          "prompt": "Please speak **slowly**.",
+          "options": ["Tính từ", "Trạng từ"],
+          "answer": 1,
+          "explanation": "slowly mô tả cách nói (speak)."
+        },
+        {
+          "prompt": "This is an **easy** test.",
+          "options": ["Tính từ", "Trạng từ"],
+          "answer": 0,
+          "explanation": "easy đứng trước danh từ test."
+        },
+        {
+          "prompt": "He answered the question **correctly**.",
+          "options": ["Tính từ", "Trạng từ"],
+          "answer": 1,
+          "explanation": "correctly mô tả cách trả lời (answered), đứng sau tân ngữ the question."
+        },
+        {
+          "prompt": "The cake smells **good**.",
+          "options": ["Tính từ", "Trạng từ"],
+          "answer": 0,
+          "explanation": "smell = có mùi, nói về cái bánh, nên good là tính từ."
+        },
+        {
+          "prompt": "Tom runs **fast**.",
+          "options": ["Tính từ", "Trạng từ"],
+          "answer": 1,
+          "explanation": "fast vừa là tính từ vừa là trạng từ. Ở đây nó mô tả cách chạy (runs)."
+        },
+        {
+          "prompt": "She is a **friendly** girl.",
+          "options": ["Tính từ", "Trạng từ"],
+          "answer": 0,
+          "explanation": "friendly có đuôi -ly nhưng là tính từ, đứng trước danh từ girl."
+        },
+        {
+          "prompt": "They work **hard**.",
+          "options": ["Tính từ", "Trạng từ"],
+          "answer": 1,
+          "explanation": "hard mô tả cách làm việc (work), nên là trạng từ."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "title": "Cấp 2 · Biến đổi",
+      "instruction": "Viết trạng từ của tính từ cho sẵn.",
+      "items": [
+        {
+          "prompt": "**quick** → ?",
+          "answers": ["quickly"],
+          "explanation": "Thêm -ly."
+        },
+        {
+          "prompt": "**quiet** → ?",
+          "answers": ["quietly"],
+          "explanation": "Thêm -ly."
+        },
+        {
+          "prompt": "**happy** → ?",
+          "answers": ["happily"],
+          "explanation": "Tận cùng -y: đổi thành -ily."
+        },
+        {
+          "prompt": "**easy** → ?",
+          "answers": ["easily"],
+          "explanation": "Tận cùng -y: đổi thành -ily."
+        },
+        {
+          "prompt": "**careful** → ?",
+          "answers": ["carefully"],
+          "explanation": "Thêm -ly, nên có 2 chữ l."
+        },
+        {
+          "prompt": "**gentle** → ?",
+          "answers": ["gently"],
+          "explanation": "Tận cùng -le: bỏ e, thêm y."
+        },
+        {
+          "prompt": "**terrible** → ?",
+          "answers": ["terribly"],
+          "explanation": "Tận cùng -le: bỏ e, thêm y."
+        },
+        {
+          "prompt": "**good** → ?",
+          "answers": ["well"],
+          "explanation": "Bất quy tắc: good → well."
+        },
+        {
+          "prompt": "**fast** → ?",
+          "answers": ["fast"],
+          "explanation": "fast giữ nguyên, không có fastly."
+        },
+        {
+          "prompt": "**hard** → ?",
+          "answers": ["hard"],
+          "explanation": "hard giữ nguyên. hardly có nghĩa khác (hầu như không)."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "title": "Cấp 3 · Chọn đáp án",
+      "instruction": "Chọn từ đúng cho chỗ trống.",
+      "items": [
+        {
+          "prompt": "He is a ___ driver.",
+          "options": ["careful", "carefully"],
+          "answer": 0,
+          "explanation": "Trước danh từ driver dùng tính từ."
+        },
+        {
+          "prompt": "He drives ___.",
+          "options": ["careful", "carefully"],
+          "answer": 1,
+          "explanation": "Mô tả cách lái (drives) dùng trạng từ."
+        },
+        {
+          "prompt": "Your English is very ___.",
+          "options": ["good", "well"],
+          "answer": 0,
+          "explanation": "Sau is dùng tính từ: good."
+        },
+        {
+          "prompt": "Lan speaks English very ___.",
+          "options": ["good", "well"],
+          "answer": 1,
+          "explanation": "Mô tả cách nói (speaks) dùng trạng từ well."
+        },
+        {
+          "prompt": "The music is too ___. Please turn it down.",
+          "options": ["loud", "loudly"],
+          "answer": 0,
+          "explanation": "Sau is dùng tính từ: loud (to, ồn)."
+        },
+        {
+          "prompt": "Please don't talk so ___. The baby is sleeping.",
+          "options": ["loud", "loudly"],
+          "answer": 1,
+          "explanation": "Mô tả cách nói (talk) dùng trạng từ loudly."
+        },
+        {
+          "prompt": "This soup tastes ___.",
+          "options": ["delicious", "deliciously"],
+          "answer": 0,
+          "explanation": "taste = có vị, nói về món súp, nên dùng tính từ."
+        },
+        {
+          "prompt": "You look ___ today!",
+          "options": ["happy", "happily"],
+          "answer": 0,
+          "explanation": "look = trông có vẻ, nói về bạn, nên dùng tính từ."
+        },
+        {
+          "prompt": "She looked ___ at the photo.",
+          "options": ["careful", "carefully"],
+          "answer": 1,
+          "explanation": "look at = nhìn vào (hành động), nên dùng trạng từ."
+        },
+        {
+          "prompt": "He studied ___ for the test.",
+          "options": ["hard", "hardly"],
+          "answer": 0,
+          "explanation": "hard = chăm chỉ. hardly = hầu như không, sai nghĩa."
+        },
+        {
+          "prompt": "The train arrived ___.",
+          "options": ["late", "lately"],
+          "answer": 0,
+          "explanation": "late = muộn. lately = gần đây, sai nghĩa."
+        },
+        {
+          "prompt": "She smiled at me ___.",
+          "options": ["friendly", "in a friendly way"],
+          "answer": 1,
+          "explanation": "friendly là tính từ, không mô tả được hành động smiled."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "title": "Cấp 4 · Điền từ",
+      "instruction": "Viết dạng đúng của từ trong ngoặc: giữ nguyên tính từ hoặc đổi sang trạng từ.",
+      "items": [
+        {
+          "prompt": "The children are playing ___ in the garden. (happy)",
+          "answers": ["happily"],
+          "explanation": "Mô tả cách chơi (playing): happy → happily."
+        },
+        {
+          "prompt": "It was a ___ day. (sunny)",
+          "answers": ["sunny"],
+          "explanation": "Trước danh từ day: giữ tính từ."
+        },
+        {
+          "prompt": "The test was ___. (easy)",
+          "answers": ["easy"],
+          "explanation": "Sau was: dùng tính từ."
+        },
+        {
+          "prompt": "Mai answered all the questions ___. (easy)",
+          "answers": ["easily"],
+          "explanation": "Mô tả cách trả lời: easy → easily."
+        },
+        {
+          "prompt": "Please close the door ___. (quiet)",
+          "answers": ["quietly"],
+          "explanation": "Mô tả cách đóng cửa, đứng sau tân ngữ the door."
+        },
+        {
+          "prompt": "My dad is a ___ cook. (good)",
+          "answers": ["good"],
+          "explanation": "Trước danh từ cook (đầu bếp): tính từ good."
+        },
+        {
+          "prompt": "My dad cooks very ___. (good)",
+          "answers": ["well"],
+          "explanation": "Mô tả cách nấu (cooks): good → well."
+        },
+        {
+          "prompt": "He played ___ and lost the game. (bad)",
+          "answers": ["badly"],
+          "explanation": "Mô tả cách chơi: bad → badly."
+        },
+        {
+          "prompt": "She can run very ___. (fast)",
+          "answers": ["fast"],
+          "explanation": "fast giữ nguyên khi làm trạng từ."
+        },
+        {
+          "prompt": "The flowers smell ___. (sweet)",
+          "answers": ["sweet"],
+          "explanation": "smell = có mùi: dùng tính từ."
+        },
+        {
+          "prompt": "He speaks English ___. (perfect)",
+          "answers": ["perfectly"],
+          "explanation": "Mô tả cách nói, đứng sau tân ngữ English."
+        },
+        {
+          "prompt": "I don't feel ___. I think I'm sick. (good)",
+          "answers": ["well", "good"],
+          "explanation": "well ở đây là tính từ nghĩa “khỏe”. I don't feel well là cách nói chuẩn nhất."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "title": "Cấp 5 · Tìm lỗi sai",
+      "instruction": "Mỗi câu có một từ sai. Chạm vào từ đó.",
+      "items": [
+        {
+          "sentence": "She is a girl beautiful.",
+          "wrongIndex": 4,
+          "correction": "She is a beautiful girl.",
+          "explanation": "Tính từ phải đứng trước danh từ girl. Câu đúng: She is a beautiful girl."
+        },
+        {
+          "sentence": "He drives very careful.",
+          "wrongIndex": 3,
+          "correction": "carefully",
+          "explanation": "Mô tả cách lái nên cần trạng từ. Câu đúng: He drives very carefully."
+        },
+        {
+          "sentence": "They are goods students.",
+          "wrongIndex": 2,
+          "correction": "good",
+          "explanation": "Tính từ không thêm -s. Câu đúng: They are good students."
+        },
+        {
+          "sentence": "My mother cooks very good.",
+          "wrongIndex": 4,
+          "correction": "well",
+          "explanation": "Mô tả cách nấu: dùng well. Câu đúng: My mother cooks very well."
+        },
+        {
+          "sentence": "I feel badly today.",
+          "wrongIndex": 2,
+          "correction": "bad",
+          "explanation": "Sau feel (cảm thấy) dùng tính từ. Câu đúng: I feel bad today."
+        },
+        {
+          "sentence": "He works very hardly.",
+          "wrongIndex": 3,
+          "correction": "hard",
+          "explanation": "hardly = hầu như không. Chăm chỉ là hard. Câu đúng: He works very hard."
+        },
+        {
+          "sentence": "She speaks well English.",
+          "wrongIndex": 2,
+          "correction": "She speaks English well.",
+          "explanation": "Trạng từ đứng sau tân ngữ English. Câu đúng: She speaks English well."
+        },
+        {
+          "sentence": "The soup smells deliciously.",
+          "wrongIndex": 3,
+          "correction": "delicious",
+          "explanation": "smell = có mùi: dùng tính từ. Câu đúng: The soup smells delicious."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "title": "Cấp 6 · Sắp xếp câu",
+      "instruction": "Chạm vào các từ theo đúng thứ tự để tạo câu.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["beautifully", "sings", "she"],
+          "answer": "She sings beautifully.",
+          "explanation": "Chủ ngữ + động từ + trạng từ."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["driver", "is", "careful", "he", "a"],
+          "answer": "He is a careful driver.",
+          "explanation": "Tính từ careful đứng trước danh từ driver."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["well", "English", "Nam", "speaks"],
+          "answer": "Nam speaks English well.",
+          "explanation": "Trạng từ well đứng sau tân ngữ English."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["quickly", "the", "opened", "she", "door"],
+          "answer": "She opened the door quickly.",
+          "explanation": "Trạng từ đứng sau tân ngữ the door."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["tired", "mother", "today", "looks", "your"],
+          "answer": "Your mother looks tired today.",
+          "explanation": "look (trông) + tính từ tired."
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "title": "Cấp 7 · Viết câu",
+      "instruction": "Dịch sang tiếng Anh. Không cần viết dấu chấm cuối câu.",
+      "items": [
+        {
+          "prompt": "Cô ấy là một ca sĩ giỏi.",
+          "answers": ["she is a good singer", "she's a good singer"],
+          "modelAnswer": "She is a good singer."
+        },
+        {
+          "prompt": "Cô ấy hát hay.",
+          "answers": ["she sings well", "she sings beautifully"],
+          "modelAnswer": "She sings well."
+        },
+        {
+          "prompt": "Anh ấy chạy rất nhanh.",
+          "answers": ["he runs very fast", "he runs very quickly"],
+          "modelAnswer": "He runs very fast."
+        },
+        {
+          "prompt": "Xin hãy nói chậm.",
+          "answers": [
+            "please speak slowly",
+            "please talk slowly",
+            "speak slowly please",
+            "speak slowly, please"
+          ],
+          "modelAnswer": "Please speak slowly."
+        },
+        {
+          "prompt": "Bạn trông có vẻ mệt.",
+          "answers": ["you look tired", "you seem tired"],
+          "modelAnswer": "You look tired."
+        },
+        {
+          "prompt": "Họ làm việc chăm chỉ.",
+          "answers": ["they work hard", "they work very hard"],
+          "modelAnswer": "They work hard."
+        }
+      ]
+    }
+  ]
+}

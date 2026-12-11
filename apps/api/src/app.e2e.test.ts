@@ -105,7 +105,9 @@ describe("api", () => {
       const res = await request(app.getHttpServer()).get("/roadmap?track=grammar");
       expect(res.status).toBe(200);
       expect(res.body.levels[0].level).toBe("A1");
-      expect(res.body.levels[0].lessons[0].slug).toBe("so-huu");
+      const a1 = res.body.levels[0].lessons as { slug: string; order: number }[];
+      expect(a1.map((l) => l.slug)).toContain("so-huu");
+      expect(a1.map((l) => l.order)).toEqual([...a1.map((l) => l.order)].sort((x, y) => x - y));
     });
 
     it("returns an empty IELTS roadmap and rejects an unknown track", async () => {
