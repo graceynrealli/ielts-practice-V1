@@ -1,0 +1,174 @@
+import { describe, expect, it, vi } from "vitest";
+import { ApiError, createApiClient } from "./client";
+import type { AuthTokens } from "./api";
+
+const tokens: AuthTokens = { accessToken: "a1", refreshToken: "r1", expiresIn: 900 };
+const fresh: AuthTokens = { accessToken: "a2", refreshToken: "r2", expiresIn: 900 };
+
+const json = (body: unknown, status = 200): Response =>
+  new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+
+type Call = { url: string; init: RequestInit | undefined };
+
+const setup = (responses: Array<Response | Error>, withTokens: AuthTokens | null = tokens) => {
+  const calls: Call[] = [];
+  const queue = [...responses];
+  const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+    calls.push({ url, init });
+    const next = queue.shift();
+    if (!next) throw new Error("unexpected extra request");
+    if (next instanceof Error) throw next;
+    return next;
+  });
+  const onTokens = vi.fn();
+  const api = createApiClient({
+    baseUrl: "http://api.test/",
+    fetch: fetchMock,
+    getTokens: () => withTokens,
+    onTokens,
+  });
+  const auth = (i: number) => (calls[i]?.init?.headers as Record<string, string>)["Authorization"];
+  return { api, calls, onTokens, auth };
+};
+
+const progress = { lessonId: "l1", status: "completed", score: 90, updatedAt: "2026-01-01T00:00:00Z" };
+
+describe("api client", () => {
+  it("getRoadmap builds the URL without auth", async () => {
+    const { api, calls, auth } = setup([json({ track: "ielts", levels: [{ level: "A1", lessons: [{ id: "1", slug: "s", title: "T", order: 1 }] }] })]);
+    const r = await api.getRoadmap("ielts");
+    expect(r.levels[0]?.lessons[0]?.slug).toBe("s");
+    expect(calls[0]?.url).toBe("http://api.test/roadmap?track=ielts");
+    expect(calls[0]?.init?.method).toBe("GET");
+    expect(auth(0)).toBeUndefined();
+  });
+
+  it("getLesson returns null on 404 and encodes the slug", async () => {
+    const { api, calls } = setup([new Response("", { status: 404 })]);
+    expect(await api.getLesson("a b")).toBeNull();
+    expect(calls[0]?.url).toBe("http://api.test/lessons/a%20b");
+  });
+
+  it("getLesson throws ApiError on 500", async () => {
+    const { api } = setup([new Response("", { status: 500 })]);
+    await expect(api.getLesson("x")).rejects.toMatchObject({ status: 500 });
+  });
+
+  it("loginWithGoogle posts the idToken", async () => {
+    const { api, calls } = setup([json(tokens)]);
+    expect(await api.loginWithGoogle("g")).toEqual(tokens);
+    expect(calls[0]?.url).toBe("http://api.test/auth/google");
+    expect(calls[0]?.init?.method).toBe("POST");
+    expect(calls[0]?.init?.body).toBe(JSON.stringify({ idToken: "g" }));
+  });
+
+  it("refresh posts the refreshToken", async () => {
+    const { api, calls } = setup([json(fresh)]);
+    expect(await api.refresh("r1")).toEqual(fresh);
+    expect(calls[0]?.url).toBe("http://api.test/auth/refresh");
+    expect(calls[0]?.init?.body).toBe(JSON.stringify({ refreshToken: "r1" }));
+  });
+
+  it("logout accepts 204", async () => {
+    const { api, calls } = setup([new Response(null, { status: 204 })]);
+    await expect(api.logout("r1")).resolves.toBeUndefined();
+    expect(calls[0]?.url).toBe("http://api.test/auth/logout");
+    expect(calls[0]?.init?.method).toBe("POST");
+  });
+
+  it("getMe sends the bearer token", async () => {
+    const { api, calls, auth } = setup([json({ id: "u", email: "e@x.com", name: "N" })]);
+    expect((await api.getMe()).email).toBe("e@x.com");
+    expect(calls[0]?.url).toBe("http://api.test/me");
+    expect(auth(0)).toBe("Bearer a1");
+  });
+
+  it("authenticated call without tokens throws 401 and does not fetch", async () => {
+    const { api, calls } = setup([], null);
+    await expect(api.getMe()).rejects.toMatchObject({ status: 401 });
+    expect(calls).toHaveLength(0);
+  });
+
+  it("getProgress parses entries", async () => {
+    const { api, calls } = setup([json([progress])]);
+    expect(await api.getProgress()).toEqual([progress]);
+    expect(calls[0]?.url).toBe("http://api.test/me/progress");
+  });
+
+  it("putProgress uses PUT with encoded id and body", async () => {
+    const { api, calls } = setup([json(progress)]);
+    await api.putProgress("l/1", { status: "completed", score: 90 });
+    expect(calls[0]?.url).toBe("http://api.test/me/progress/l%2F1");
+    expect(calls[0]?.init?.method).toBe("PUT");
+    expect(calls[0]?.init?.body).toBe(JSON.stringify({ status: "completed", score: 90 }));
+  });
+
+  it("postAttempt returns the id", async () => {
+    const { api, calls } = setup([json({ id: "att1" }, 201)]);
+    const out = await api.postAttempt({ lessonId: "l1", answers: {}, score: 50 });
+    expect(out).toEqual({ id: "att1" });
+    expect(calls[0]?.url).toBe("http://api.test/me/attempts");
+    expect(calls[0]?.init?.method).toBe("POST");
+  });
+
+  it("getAttempts puts only defined params in the query", async () => {
+    const item = { id: "a", lessonId: "l1", score: 70, createdAt: "2026-01-01T00:00:00Z" };
+    const { api, calls } = setup([json([item]), json([])]);
+    expect(await api.getAttempts({ lessonId: "l1", limit: 5 })).toEqual([item]);
+    expect(calls[0]?.url).toBe("http://api.test/me/attempts?lessonId=l1&limit=5");
+    await api.getAttempts();
+    expect(calls[1]?.url).toBe("http://api.test/me/attempts");
+  });
+
+  it("getStats passes tzOffsetMinutes", async () => {
+    const stats = { currentStreakDays: 1, longestStreakDays: 2, completedLessons: 3, attemptsCount: 4 };
+    const { api, calls } = setup([json(stats)]);
+    expect(await api.getStats({ tzOffsetMinutes: 420 })).toEqual(stats);
+    expect(calls[0]?.url).toBe("http://api.test/me/stats?tzOffsetMinutes=420");
+  });
+
+  it("on 401 refreshes once, stores tokens, and retries with the new token", async () => {
+    const { api, calls, onTokens, auth } = setup([
+      new Response("", { status: 401 }),
+      json(fresh),
+      json({ id: "u", email: "e", name: "n" }),
+    ]);
+    await api.getMe();
+    expect(calls.map((c) => c.url)).toEqual(["http://api.test/me", "http://api.test/auth/refresh", "http://api.test/me"]);
+    expect(calls[1]?.init?.body).toBe(JSON.stringify({ refreshToken: "r1" }));
+    expect(onTokens).toHaveBeenCalledWith(fresh);
+    expect(auth(2)).toBe("Bearer a2");
+  });
+
+  it("does not retry more than once when the retry is also 401", async () => {
+    const { api, calls } = setup([new Response("", { status: 401 }), json(fresh), new Response("", { status: 401 })]);
+    await expect(api.getMe()).rejects.toMatchObject({ status: 401 });
+    expect(calls).toHaveLength(3);
+  });
+
+  it("failed refresh calls onTokens(null) and throws ApiError 401", async () => {
+    const { api, onTokens } = setup([new Response("", { status: 401 }), new Response("", { status: 401 })]);
+    const err = await api.getMe().catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(ApiError);
+    expect((err as ApiError).status).toBe(401);
+    expect(onTokens).toHaveBeenCalledWith(null);
+  });
+
+  it("network failure during refresh also signs out", async () => {
+    const { api, onTokens } = setup([new Response("", { status: 401 }), new Error("offline")]);
+    await expect(api.getMe()).rejects.toMatchObject({ status: 401 });
+    expect(onTokens).toHaveBeenCalledWith(null);
+  });
+
+  it("4xx and 5xx become ApiError with status", async () => {
+    const { api } = setup([new Response("", { status: 400 }), new Response("", { status: 503 })]);
+    await expect(api.getStats({ tzOffsetMinutes: 9999 })).rejects.toMatchObject({ status: 400 });
+    await expect(api.getProgress()).rejects.toMatchObject({ status: 503 });
+  });
+
+  it("response with the wrong shape gives a clear error", async () => {
+    const { api } = setup([json({ id: 1 }), new Response("not json", { status: 200 })]);
+    await expect(api.getMe()).rejects.toThrow(/\/me returned an unexpected shape/);
+    await expect(api.getMe()).rejects.toThrow(/non-JSON/);
+  });
+});
