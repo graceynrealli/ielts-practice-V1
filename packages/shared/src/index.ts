@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export * from "./lesson";
 export * from "./grading";
+export * from "./practice";
 export * from "./api";
 
 export const trackSchema = z.enum(["ielts", "cefr", "grammar"]);
