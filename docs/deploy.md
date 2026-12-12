@@ -2,7 +2,7 @@
 
 Tài liệu này dành cho người không rành DevOps. Làm lần lượt từ trên xuống. Phần nào là việc của bạn (tạo tài khoản, nhập secret) được đánh dấu **[Việc của bạn]**. Claude không tự đặt secret hay deploy production thay bạn.
 
-Tóm tắt kiến trúc: web Next.js chạy trên **Vercel**; API NestJS chạy trong container trên **Render** (miễn phí, để thử) hoặc **Fly.io** (trả phí, ổn định hơn); dữ liệu nằm trong **PostgreSQL** (Neon miễn phí, hoặc Fly Managed Postgres). Mỗi PR có link xem thử (preview) cho web; production chỉ lên khi PR được merge vào `main` (GitHub Actions, xem `.github/workflows/deploy-web.yml` và `deploy-api.yml`).
+Tóm tắt kiến trúc: web Next.js chạy trên **Vercel**; API NestJS chạy trong container trên **Render** (miễn phí, để thử) hoặc **Fly.io** (trả phí, ổn định hơn); dữ liệu nằm trong **PostgreSQL** (Neon miễn phí, hoặc Fly Managed Postgres). Mỗi PR có link xem thử (preview) cho web; production chỉ lên khi PR được merge vào `main` (Vercel/Render tự deploy theo Git, hoặc GitHub Actions: xem `.github/workflows/deploy-web.yml` và `deploy-api.yml`).
 
 ## Thứ tự làm và vì sao
 
@@ -34,11 +34,13 @@ Dùng chung các tên sau (đổi nếu bạn đặt tên khác):
    - Chưa cần điền biến môi trường lúc này.
 4. Bấm **Deploy**. Lần đầu có thể lỗi hoặc không gọi được API vì chưa có biến; không sao. Điều quan trọng là bạn có địa chỉ `https://....vercel.app` (xem ở **Domains**). Ghi lại, gọi là `WEB_URL`.
 
-### 1.2 Tắt deploy tự động của Vercel (tránh deploy trùng) **[Việc của bạn]**
-Repo đã có GitHub Actions deploy web. Nếu để Vercel tự deploy theo Git nữa thì mỗi lần đẩy code sẽ deploy hai lần.
-- Project -> **Settings** -> **Git** -> **Disconnect** (project và biến môi trường vẫn giữ nguyên; từ giờ chỉ Actions deploy).
+### 1.2 Chọn cách deploy web **[Việc của bạn]**
+Có hai cách, chỉ dùng **một** (dùng cả hai thì mỗi lần đẩy code sẽ deploy hai lần):
 
-### 1.3 Lấy 3 giá trị cho GitHub Actions **[Việc của bạn]**
+- **Cách A (đơn giản, nên dùng): để Vercel tự deploy theo Git.** Project đã nối với repo nên không cần làm gì thêm: mỗi PR có bản preview (Vercel gửi link vào bình luận của PR, bot `vercel[bot]`), merge vào `main` thì lên production. **Bỏ qua mục 1.3** và không thêm secret `VERCEL_*` ở Phần 4. Workflow `deploy-web.yml` thấy thiếu `VERCEL_TOKEN` nên tự bỏ qua. Kiểm tra: Settings -> **Git** -> **Production Branch** phải là `main`.
+- **Cách B: để GitHub Actions deploy.** Project -> **Settings** -> **Git** -> **Disconnect**, rồi làm mục 1.3 và thêm 3 secret `VERCEL_*` ở Phần 4.
+
+### 1.3 Lấy 3 giá trị cho GitHub Actions (chỉ khi dùng cách B) **[Việc của bạn]**
 | Tên secret | Lấy ở đâu |
 | --- | --- |
 | `VERCEL_TOKEN` | https://vercel.com/account/tokens -> **Create Token** (đặt tên `github-actions`, chọn đúng team/tài khoản, đặt hạn dùng). Sao chép ngay, chỉ hiện một lần. |
@@ -176,13 +178,13 @@ Không thêm các biến sau trên Vercel:
 
 ## Phần 4. Secret cho GitHub Actions **[Việc của bạn]**
 
-GitHub -> repo -> **Settings** -> **Secrets and variables** -> **Actions** -> **New repository secret**. Thêm 3 secret cho web (và thêm `FLY_API_TOKEN` nếu bạn dùng Fly ở Phần 2B; với Render thì không cần):
+GitHub -> repo -> **Settings** -> **Secrets and variables** -> **Actions** -> **New repository secret**. Chỉ cần khi dùng cách B ở mục 1.2 (web deploy bằng Actions) hoặc Fly ở Phần 2B. Nếu dùng cách A cho web và Render cho API thì **bỏ qua cả Phần này**. Các secret:
 
 | Tên | Giá trị |
 | --- | --- |
-| `VERCEL_TOKEN` | Mục 1.3 |
-| `VERCEL_ORG_ID` | Mục 1.3 |
-| `VERCEL_PROJECT_ID` | Mục 1.3 |
+| `VERCEL_TOKEN` | Mục 1.3 (cách B) |
+| `VERCEL_ORG_ID` | Mục 1.3 (cách B) |
+| `VERCEL_PROJECT_ID` | Mục 1.3 (cách B) |
 | `FLY_API_TOKEN` | Mục 2.6 (chỉ khi dùng Fly) |
 
 Tùy chọn nhưng nên làm: **Settings** -> **Environments** -> **production** -> bật **Required reviewers** và chọn chính bạn, để API production chỉ deploy sau khi bạn bấm duyệt.
@@ -190,8 +192,8 @@ Tùy chọn nhưng nên làm: **Settings** -> **Environments** -> **production**
 Workflow tự bỏ qua bước deploy khi thiếu token, nên chưa điền cũng không làm CI đỏ.
 
 Từ đây:
-- **Mỗi PR đụng vào `apps/web` hoặc `packages/shared`** có bản preview web; link nằm trong log của job **Deploy web (Vercel)** (bước "Preview (PR)", dòng cuối là địa chỉ `https://...vercel.app`). Preview web dùng API production.
-- **Merge vào `main`** thì web production được deploy bằng GitHub Actions. API production tự deploy bằng Render (Phần 2A) hoặc bằng Actions nếu dùng Fly (Phần 2B). API chưa có bản preview riêng.
+- **Mỗi PR** có bản preview web. Cách A: link nằm trong bình luận của `vercel[bot]` trên PR. Cách B: link nằm trong log của job **Deploy web (Vercel)** (bước "Preview (PR)", dòng cuối là địa chỉ `https://...vercel.app`). Preview web dùng API production.
+- **Merge vào `main`** thì web production được deploy (bởi Vercel với cách A, hoặc bởi GitHub Actions với cách B). API production tự deploy bằng Render (Phần 2A) hoặc bằng Actions nếu dùng Fly (Phần 2B). API chưa có bản preview riêng.
 
 ---
 
@@ -231,7 +233,7 @@ Làm theo [setup-google-oauth.md](setup-google-oauth.md), riêng với productio
 | Triệu chứng | Nguyên nhân thường gặp | Cách xử lý |
 | --- | --- | --- |
 | Job `Deploy API` hiện "Bỏ qua: chưa có fly.toml hoặc FLY_API_TOKEN" | Chưa thêm secret `FLY_API_TOKEN` | Làm mục 2.6 và Phần 4, rồi **Re-run** job. |
-| Job Vercel hiện "Bỏ qua... chưa cấu hình VERCEL_TOKEN" | Thiếu secret Vercel | Làm mục 1.3 và Phần 4. |
+| Job Vercel hiện "Bỏ qua... chưa cấu hình VERCEL_TOKEN" | Thiếu secret Vercel | Bình thường nếu bạn dùng cách A (Vercel tự deploy theo Git). Chỉ cần làm mục 1.3 và Phần 4 khi dùng cách B. |
 | Vercel build lỗi `Cannot find module '@ielts/shared'` hoặc không thấy `packages/shared` | Chưa bật "Include source files outside of the Root Directory" | Settings -> General, bật tùy chọn đó rồi deploy lại. |
 | Vercel build lỗi "No Next.js version detected" | Root Directory chưa là `apps/web` | Settings -> General -> Root Directory = `apps/web`. |
 | Web hiện lỗi hoặc trống ở màn Lộ trình | `NEXT_PUBLIC_API_URL`/`API_URL` sai hoặc thiếu; hoặc đã đổi biến mà chưa deploy lại | Sửa biến ở Vercel, rồi deploy lại (re-run job web; biến `NEXT_PUBLIC_*` chỉ có hiệu lực sau lần build mới). |
