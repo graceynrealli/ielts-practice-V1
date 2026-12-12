@@ -1,12 +1,16 @@
 import { useRouter } from "expo-router";
-import type { HistoryItem } from "@ielts/shared";
+import { PASS_SCORE, type HistoryItem } from "@ielts/shared";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { slugFromHref } from "../../lib/me-data";
-import { MIN_TOUCH, colors } from "../theme";
+import { Pill } from "../game/pill";
+import { GameButton } from "../practice/game-button";
+import { MIN_TAP, game } from "../theme";
 import { Card, cardStyles } from "./block";
-import { buttonStyle } from "./continue-card";
 
 export const EMPTY_HISTORY_TEXT = "Bạn chưa làm bài nào. Bắt đầu với bài đầu tiên.";
+
+/** A lesson passes only with a full score (the same rule as the result screen). */
+export const isPass = (score: number): boolean => score >= PASS_SCORE;
 
 /** `startSlug` is the first lesson to offer in the empty state; null hides the button. */
 export function HistoryList({ items, startSlug }: { items: readonly HistoryItem[]; startSlug: string | null }) {
@@ -17,27 +21,27 @@ export function HistoryList({ items, startSlug }: { items: readonly HistoryItem[
     return (
       <Card title="Lịch sử làm bài">
         <Text style={cardStyles.muted}>{EMPTY_HISTORY_TEXT}</Text>
-        {startSlug ? (
-          <Pressable style={styles.button} accessibilityRole="button" accessibilityLabel="Bắt đầu" onPress={() => open(startSlug)}>
-            <Text style={styles.buttonText}>Bắt đầu</Text>
-          </Pressable>
-        ) : null}
+        {startSlug ? <GameButton label="Bắt đầu" onPress={() => open(startSlug)} /> : null}
       </Card>
     );
   }
   return (
     <Card title="Lịch sử làm bài">
       {items.map((item) => {
+        const passed = isPass(item.score);
         const body = (
           <>
             <View style={styles.main}>
               <Text style={styles.title}>{item.title}</Text>
               <Text style={cardStyles.muted}>{item.when}</Text>
             </View>
-            <Text style={styles.score}>{item.score}%</Text>
+            <View style={styles.right}>
+              <Pill label={passed ? "✓ Đạt" : "Chưa đạt"} tone={passed ? "ok" : "no"} />
+              <Text style={styles.score}>{item.score}%</Text>
+            </View>
           </>
         );
-        const label = `${item.title}, ${item.score} phần trăm, ${item.when}`;
+        const label = `${item.title}, ${item.score} phần trăm, ${passed ? "đạt" : "chưa đạt"}, ${item.when}`;
         return item.href ? (
           <Pressable
             key={item.id}
@@ -64,14 +68,13 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    minHeight: MIN_TOUCH,
+    minHeight: MIN_TAP,
     paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
+    borderTopWidth: 2,
+    borderTopColor: game.line,
   },
   main: { flex: 1, gap: 2 },
-  title: { fontSize: 18, color: colors.text },
-  score: { fontSize: 18, fontWeight: "700", color: colors.primary },
-  button: { ...buttonStyle, justifyContent: "center", alignItems: "center" },
-  buttonText: { color: colors.primaryText, fontSize: 18, fontWeight: "600" },
+  title: { fontSize: 17, fontWeight: "800", color: game.ink },
+  right: { alignItems: "flex-end", gap: 2 },
+  score: { fontSize: 17, fontWeight: "900", color: game.ink },
 });

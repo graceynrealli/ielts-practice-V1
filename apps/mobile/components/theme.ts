@@ -1,3 +1,5 @@
+import { designTokens } from "@ielts/shared";
+
 export const colors = {
   bg: "#ffffff",
   text: "#111827",
@@ -12,34 +14,47 @@ export const colors = {
 };
 export const MIN_TOUCH = 44;
 
-/** Game-style palette for the practice screens (mint / sun / sky / red, with a darker "edge" for 3D buttons). */
+const t = designTokens.color;
+
+/**
+ * Game-style palette (mint / sun / sky / red, with a darker "edge" for 3D buttons). Colours that exist in
+ * `designTokens` come from there, so web and mobile share one source; the rest are mobile-only text inks.
+ * tests/theme.test.ts checks the two stay in step.
+ */
 export const game = {
-  bg: "#eef6ef",
-  card: "#ffffff",
-  ink: "#1e2b25",
+  bg: t.bg,
+  card: t.card,
+  ink: t.ink,
   muted: "#4f6258",
-  line: "#d8e3da",
+  line: t.line,
   lineDark: "#b9c8bf",
-  mint: "#22b573",
-  mintDark: "#128a54",
-  mintSoft: "#d6f5e5",
+  mint: t.mint,
+  mintDark: t.mintDark,
+  mintSoft: t.mintSoft,
   mintInk: "#0d6b3f",
-  sun: "#ffc21a",
-  sunDark: "#d99a00",
-  sunSoft: "#fff2c4",
+  sun: t.sun,
+  sunDark: t.sunDark,
+  sunSoft: t.sunSoft,
   sunInk: "#8a5a00",
-  sky: "#3aa0ff",
-  skyDark: "#1c72c4",
-  skySoft: "#dcedff",
-  red: "#ff5a4e",
-  redDark: "#c93a30",
-  redSoft: "#ffe1de",
+  sky: t.sky,
+  skyDark: t.skyDark,
+  skySoft: t.skySoft,
+  red: t.red,
+  redDark: t.redDark,
+  redSoft: t.redSoft,
   redInk: "#a82a21",
   brown: "#5a3a00",
+  /** Dark text for use on the bright fills (white on them does not reach AA contrast). */
+  onMint: "#06241a",
+  onSun: "#3a2500",
+  onSky: "#06203a",
+  onRed: "#2b0705",
 };
 
 export const radius = { button: 18, card: 16, pill: 999 };
 /** Game buttons and answer rows are at least this high (dp). */
 export const GAME_TOUCH = 56;
+/** Smallest tap target for secondary controls (dp), from the shared design tokens. */
+export const MIN_TAP = designTokens.minTap;
 /** Thickness of the darker bottom edge that gives buttons their 3D look. */
-export const EDGE = 5;
+export const EDGE: number = designTokens.edge;

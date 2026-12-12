@@ -1,8 +1,9 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { Track } from "@ielts/shared";
 import { TRACK_LABELS, TRACK_ORDER } from "../lib/roadmap";
-import { MIN_TOUCH, colors } from "./theme";
+import { MIN_TAP, game } from "./theme";
 
+/** IELTS / CEFR / Ngữ pháp as three chunky pills; the chosen one is sky blue. */
 export function TrackTabs({ value, onChange }: { value: Track; onChange: (track: Track) => void }) {
   return (
     <View style={styles.row} accessibilityRole="tablist">
@@ -11,7 +12,11 @@ export function TrackTabs({ value, onChange }: { value: Track; onChange: (track:
         return (
           <Pressable
             key={track}
-            style={[styles.tab, selected && styles.tabSelected]}
+            style={({ pressed }) => [
+              styles.tab,
+              selected && styles.tabSelected,
+              pressed && styles.tabPressed,
+            ]}
             accessibilityRole="tab"
             accessibilityLabel={TRACK_LABELS[track]}
             accessibilityState={{ selected }}
@@ -26,19 +31,22 @@ export function TrackTabs({ value, onChange }: { value: Track; onChange: (track:
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", gap: 8, padding: 12, flexWrap: "wrap" },
+  row: { flexDirection: "row", gap: 8, paddingHorizontal: 16, paddingTop: 4, paddingBottom: 8 },
   tab: {
-    flexGrow: 1,
-    minHeight: MIN_TOUCH,
-    paddingHorizontal: 12,
+    flex: 1,
+    minHeight: MIN_TAP,
+    paddingHorizontal: 8,
     paddingVertical: 8,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: colors.border,
+    borderRadius: 14,
+    borderWidth: 2,
+    borderBottomWidth: 4,
+    borderColor: game.line,
+    backgroundColor: game.card,
     justifyContent: "center",
     alignItems: "center",
   },
-  tabSelected: { backgroundColor: colors.primary, borderColor: colors.primary },
-  label: { fontSize: 18, fontWeight: "600", color: colors.text },
-  labelSelected: { color: colors.primaryText },
+  tabSelected: { backgroundColor: game.sky, borderColor: game.skyDark },
+  tabPressed: { borderBottomWidth: 2, marginTop: 2 },
+  label: { fontSize: 17, fontWeight: "900", color: game.ink },
+  labelSelected: { color: game.onSky },
 });

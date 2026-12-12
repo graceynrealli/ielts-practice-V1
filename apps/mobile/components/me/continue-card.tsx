@@ -1,46 +1,54 @@
-import { Link } from "expo-router";
+import { useRouter } from "expo-router";
 import type { NextLesson } from "@ielts/shared";
-import { StyleSheet, Text } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { LEVEL_LABELS } from "../../lib/roadmap";
-import { MIN_TOUCH, colors } from "../theme";
-import { Card, cardStyles } from "./block";
+import { GameCard } from "../game/card";
+import { GameButton } from "../practice/game-button";
+import { Mascot } from "../practice/mascot";
+import { game } from "../theme";
 
 export function ContinueCard({ next }: { next: NextLesson }) {
+  const router = useRouter();
   if (next.kind === "done") {
     return (
-      <Card title="Học tiếp">
-        <Text style={cardStyles.muted}>Bạn đã học hết các bài hiện có!</Text>
-      </Card>
+      <GameCard>
+        <View style={styles.row}>
+          <Mascot mood="cheer" size={56} />
+          <View style={styles.text}>
+            <Text style={styles.title} accessibilityRole="header">Học tiếp</Text>
+            <Text style={styles.sub}>Bạn đã học hết các bài hiện có!</Text>
+          </View>
+        </View>
+      </GameCard>
     );
   }
   const label = next.kind === "continue" ? "Học tiếp" : "Bắt đầu học";
   return (
-    <Card title="Học tiếp">
-      <Text style={cardStyles.strong}>{next.lesson.title}</Text>
-      <Text style={cardStyles.muted}>{LEVEL_LABELS[next.level]}</Text>
-      <Link
-        href={{ pathname: "/lessons/[slug]", params: { slug: next.lesson.slug } }}
-        style={styles.button}
-        accessibilityRole="link"
-        accessibilityLabel={`${label}: ${next.lesson.title}`}
-      >
-        {label}
-      </Link>
-    </Card>
+    <>
+      <GameCard>
+        <View style={styles.row}>
+          <Mascot mood="cheer" size={56} />
+          <View style={styles.text}>
+            <Text style={styles.title} accessibilityRole="header">Học tiếp</Text>
+            <Text style={styles.lesson}>{next.lesson.title}</Text>
+            <Text style={styles.sub}>{LEVEL_LABELS[next.level]}</Text>
+          </View>
+        </View>
+      </GameCard>
+      <GameButton
+        tone="sun"
+        label={label}
+        hint={next.lesson.title}
+        onPress={() => router.push({ pathname: "/lessons/[slug]", params: { slug: next.lesson.slug } })}
+      />
+    </>
   );
 }
 
-export const buttonStyle = {
-  backgroundColor: colors.primary,
-  color: colors.primaryText,
-  borderRadius: 8,
-  minHeight: MIN_TOUCH,
-  paddingVertical: 12,
-  paddingHorizontal: 20,
-  fontSize: 18,
-  fontWeight: "600",
-  textAlign: "center",
-  overflow: "hidden",
-} as const;
-
-const styles = StyleSheet.create({ button: buttonStyle });
+const styles = StyleSheet.create({
+  row: { flexDirection: "row", alignItems: "center", gap: 14 },
+  text: { flex: 1, gap: 2 },
+  title: { fontSize: 18, fontWeight: "900", color: game.ink },
+  lesson: { fontSize: 17, fontWeight: "800", color: game.ink },
+  sub: { fontSize: 15, fontWeight: "600", color: game.muted },
+});
