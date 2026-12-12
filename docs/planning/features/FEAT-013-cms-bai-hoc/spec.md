@@ -1,6 +1,6 @@
 # FEAT-013: CMS bài học (soạn, duyệt, xuất bản, phân quyền)
 
-Trạng thái: đề xuất, chờ grace chốt. Giai đoạn: sau MVP. Quyết định kiến trúc: [ADR 0003](../../../adr/0003-lesson-content-in-database.md).
+Trạng thái: đã duyệt (grace 2026-12-12), đã làm xong T013-1 đến T013-9 (PR #48, #49, #50 và PR tài liệu này). Giai đoạn: sau MVP. Quyết định kiến trúc: [ADR 0003](../../../adr/0003-lesson-content-in-database.md).
 
 ## 1. Mục tiêu
 Người được cấp quyền soạn câu hỏi, đáp án và chọn loại bài tập trên web, kiểm tra và xem trước như học viên, rồi xuất bản mà không cần Git hay deploy. Nhiều người soạn song song; học viên chỉ thấy bản đã xuất bản.
