@@ -1,0 +1,271 @@
+"use client";
+
+import { lessonSchema, type Exercise, type Lesson } from "@ielts/shared";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { adminApi, Conflict, ValidationFailed, type VersionDto } from "../../lib/admin-api";
+import {
+  LEVELS, TRACKS, blankExercise, blankLesson, draftIssues, move, removeAt, replaceAt, EXERCISE_TYPES,
+} from "../../lib/lesson-draft";
+import { SectionView } from "../lesson-sections";
+import { PracticeShell } from "../practice/practice-shell";
+import { useCan } from "./admin-shell";
+import { ExerciseEditor } from "./exercise-editor";
+import { Field, Issues, NumberField, SelectField } from "./fields";
+import { STATUS_LABEL } from "./lesson-list";
+import { SectionsEditor } from "./section-editor";
+
+type Tab = "info" | "theory" | "exercises" | "preview";
+const TABS: readonly { id: Tab; label: string }[] = [
+  { id: "info", label: "Thông tin" },
+  { id: "theory", label: "Lý thuyết" },
+  { id: "exercises", label: "Bài tập" },
+  { id: "preview", label: "Xem trước" },
+];
+
+type Loaded = { versions: VersionDto[]; current: VersionDto };
+
+const asDraft = (content: unknown): Lesson => {
+  const parsed = lessonSchema.safeParse(content);
+  // A stored draft is always valid, but never crash the editor on odd data: fall back to a blank lesson.
+  return parsed.success ? parsed.data : blankLesson();
+};
+
+const Preview = ({ lesson }: { lesson: Lesson }) => {
+  const valid = lessonSchema.safeParse(lesson).success;
+  if (!valid) return <p className="empty">Sửa hết lỗi trước khi xem trước.</p>;
+  return (
+    <div className="adm-preview">
+      <p className="muted">Xem trước như học viên thấy. Làm bài ở đây không ghi tiến độ.</p>
+      <h1>{lesson.title}</h1>
+      {lesson.sections.map((s, i) => <SectionView key={i} section={s} />)}
+      <h2>Bài tập</h2>
+      <PracticeShell lesson={lesson} />
+    </div>
+  );
+};
+
+export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | null; versionNumber?: number }) => {
+  const router = useRouter();
+  const canEdit = useCan("lesson.edit");
+  const canSubmit = useCan("lesson.submit");
+  const canPublish = useCan("lesson.publish");
+  const canArchive = useCan("lesson.archive");
+
+  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [draft, setDraft] = useState<Lesson>(blankLesson);
+  const [dirty, setDirty] = useState(false);
+  const [tab, setTab] = useState<Tab>("info");
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  const [serverIssues, setServerIssues] = useState<{ path: string; message: string }[]>([]);
+  const [conflict, setConflict] = useState<VersionDto | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  const open = useCallback((versions: VersionDto[], current: VersionDto) => {
+    setLoaded({ versions, current });
+    setDraft(asDraft(current.content));
+    setDirty(false);
+    setConflict(null);
+    setServerIssues([]);
+  }, []);
+
+  useEffect(() => {
+    if (lessonId === null) return;
+    adminApi
+      .versions(lessonId)
+      .then((versions) => {
+        const current = versions.find((v) => v.number === versionNumber) ?? versions[versions.length - 1];
+        if (current) open(versions, current);
+        else setFailed(true);
+      })
+      .catch(() => setFailed(true));
+  }, [lessonId, versionNumber, open]);
+
+  const issues = useMemo(() => [...draftIssues(draft), ...serverIssues], [draft, serverIssues]);
+  const editable = canEdit && (lessonId === null || loaded?.current.status === "draft" || loaded?.current.status === "in_review");
+  const status = loaded?.current.status;
+
+  const change = (next: Lesson) => {
+    setDraft(next);
+    setDirty(true);
+    setNotice(null);
+    setServerIssues([]);
+  };
+
+  const run = async (action: () => Promise<void>) => {
+    setBusy(true);
+    setNotice(null);
+    try {
+      await action();
+    } catch (error) {
+      if (error instanceof ValidationFailed) {
+        setServerIssues(error.errors);
+        setNotice({ kind: "error", text: "Nội dung chưa hợp lệ, xem các lỗi bên dưới." });
+      } else if (error instanceof Conflict) {
+        setConflict(error.latest);
+        setNotice({ kind: "error", text: error.latest ? "Bài này vừa được người khác sửa." : error.message });
+      } else {
+        setNotice({ kind: "error", text: "Có lỗi, thử lại sau." });
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const reload = async (id: string, number: number) => {
+    const versions = await adminApi.versions(id);
+    const current = versions.find((v) => v.number === number);
+    if (current) open(versions, current);
+  };
+
+  const save = () => run(async () => {
+    if (lessonId === null) {
+      const created = await adminApi.create(draft);
+      router.replace(`/admin/lessons/${encodeURIComponent(created.lessonId)}`);
+      return;
+    }
+    if (!loaded) return;
+    const saved = await adminApi.save(lessonId, loaded.current.number, draft, loaded.current.rowVersion);
+    await reload(lessonId, saved.number);
+    setNotice({ kind: "ok", text: "Đã lưu." });
+  });
+
+  const withSaved = (step: (id: string, number: number) => Promise<unknown>, okText: string) => () => run(async () => {
+    if (!loaded || lessonId === null) return;
+    if (dirty) await adminApi.save(lessonId, loaded.current.number, draft, loaded.current.rowVersion);
+    const number = loaded.current.number;
+    const result = await step(lessonId, number);
+    const resultNumber = typeof result === "object" && result !== null && "number" in result && typeof result.number === "number" ? result.number : number;
+    await reload(lessonId, resultNumber);
+    setNotice({ kind: "ok", text: okText });
+  });
+
+  const newDraft = () => run(async () => {
+    if (lessonId === null) return;
+    try {
+      const created = await adminApi.newDraft(lessonId);
+      await reload(lessonId, created.number);
+    } catch (error) {
+      if (error instanceof Conflict && error.latest) {
+        await reload(lessonId, error.latest.number);
+        setNotice({ kind: "ok", text: "Đang có bản nháp mở sẵn, đã chuyển tới đó." });
+        return;
+      }
+      throw error;
+    }
+  });
+
+  if (failed) return <p className="empty">Không tải được bài này.</p>;
+  if (lessonId !== null && !loaded) return <p className="empty">Đang tải…</p>;
+
+  const exercises = draft.exercises;
+  const setExercises = (next: Exercise[]) => change({ ...draft, exercises: next });
+  const typeLabel = (e: Exercise) => EXERCISE_TYPES.find((t) => t.type === e.type)?.label ?? e.type;
+
+  return (
+    <div>
+      <div className="adm-bar">
+        <div>
+          <Link href="/admin" className="back">← Bài học</Link>
+          <h1>{draft.title || (lessonId === null ? "Bài mới" : lessonId)}</h1>
+        </div>
+        <div className="adm-actions">
+          {status && <span className={`adm-status adm-${status}`}>{STATUS_LABEL[status]} v{loaded?.current.number}</span>}
+          {dirty && <span className="muted">Chưa lưu</span>}
+          {editable && <button type="button" className="btn" disabled={busy || (!dirty && lessonId !== null)} onClick={() => void save()}>Lưu</button>}
+          {editable && status === "draft" && canSubmit && (
+            <button type="button" className="btn btn-secondary" disabled={busy || issues.length > 0} onClick={() => void withSaved(adminApi.submit, "Đã gửi duyệt.")()}>Gửi duyệt</button>
+          )}
+          {lessonId !== null && (status === "draft" || status === "in_review") && canPublish && (
+            <button type="button" className="btn" disabled={busy || issues.length > 0} onClick={() => void withSaved(adminApi.publish, "Đã xuất bản. Học viên thấy ngay.")()}>Xuất bản</button>
+          )}
+          {lessonId !== null && (status === "published" || status === "superseded") && canEdit && (
+            <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => void newDraft()}>Sửa (tạo bản nháp mới)</button>
+          )}
+          {status === "superseded" && canPublish && (
+            <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => void withSaved(adminApi.publish, "Đã khôi phục bản này.")()}>Khôi phục bản này</button>
+          )}
+          {lessonId !== null && canArchive && (
+            <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => {
+              if (window.confirm("Lưu trữ bài này? Bài sẽ biến khỏi lộ trình của học viên.")) void run(async () => { await adminApi.archive(lessonId); router.replace("/admin"); });
+            }}>Lưu trữ</button>
+          )}
+        </div>
+      </div>
+
+      {loaded && loaded.versions.length > 1 && (
+        <label className="adm-versions">
+          Phiên bản:{" "}
+          <select value={loaded.current.number} onChange={(e) => router.push(`/admin/lessons/${encodeURIComponent(lessonId ?? "")}?v=${e.target.value}`)}>
+            {loaded.versions.map((v) => <option key={v.number} value={v.number}>v{v.number} · {STATUS_LABEL[v.status]}</option>)}
+          </select>
+        </label>
+      )}
+
+      {notice && <p role={notice.kind === "error" ? "alert" : "status"} className={notice.kind === "error" ? "adm-error" : "adm-ok"}>{notice.text}</p>}
+      {conflict && lessonId !== null && (
+        <p className="adm-error" role="alert">
+          Người khác đã lưu bản mới hơn.{" "}
+          <button type="button" className="btn btn-secondary btn-small" onClick={() => { void reload(lessonId, conflict.number); }}>Tải bản mới (bỏ thay đổi của bạn)</button>
+        </p>
+      )}
+      {issues.length > 0 && (
+        <details className="adm-summary" open={tab !== "preview"}>
+          <summary>{issues.length} chỗ cần sửa</summary>
+          <Issues issues={issues} />
+        </details>
+      )}
+
+      <div className="adm-tabs" role="tablist">
+        {TABS.map((t) => (
+          <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={`adm-tab${tab === t.id ? " adm-tab-on" : ""}`} onClick={() => setTab(t.id)}>{t.label}</button>
+        ))}
+      </div>
+
+      <fieldset className="adm-fieldset" disabled={!editable || busy}>
+        {tab === "info" && (
+          <div className="adm-grid">
+            <Field label="Mã bài (không đổi sau khi tạo)" value={draft.id} onChange={(id) => change({ ...draft, id })} />
+            <Field label="Slug (đường dẫn)" value={draft.slug} onChange={(slug) => change({ ...draft, slug })} />
+            <Field label="Tên bài" value={draft.title} onChange={(title) => change({ ...draft, title })} />
+            <SelectField label="Trình độ" value={draft.level} options={LEVELS.map((l) => ({ value: l, label: l }))} onChange={(level) => change({ ...draft, level })} />
+            <NumberField label="Thứ tự trong trình độ" value={draft.order} min={1} onChange={(order) => change({ ...draft, order })} />
+            <NumberField label="Phiên bản nội dung" value={draft.version} min={1} onChange={(version) => change({ ...draft, version })} />
+            <div className="adm-pick">
+              <span className="adm-label">Lộ trình</span>
+              <div className="chips" role="group" aria-label="Lộ trình">
+                {TRACKS.map((t) => {
+                  const on = draft.tracks.includes(t);
+                  return (
+                    <button key={t} type="button" aria-pressed={on} className={`chip${on ? " chip-chosen" : ""}`}
+                      onClick={() => change({ ...draft, tracks: on ? draft.tracks.filter((x) => x !== t) : [...draft.tracks, t] })}>{t}</button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+        {tab === "theory" && <SectionsEditor sections={draft.sections} issues={issues} onChange={(sections) => change({ ...draft, sections })} />}
+        {tab === "exercises" && (
+          <div>
+            {exercises.map((e, i) => (
+              <ExerciseEditor key={i} exercise={e} index={i} count={exercises.length} issues={issues}
+                onChange={(next) => setExercises(replaceAt(exercises, i, next))}
+                onMove={(d) => setExercises(move(exercises, i, d))}
+                onRemove={() => setExercises(removeAt(exercises, i))} />
+            ))}
+            <div className="chips" role="group" aria-label="Thêm cấp bài tập">
+              {EXERCISE_TYPES.map((t) => (
+                <button key={t.type} type="button" className="btn btn-secondary btn-small" onClick={() => setExercises([...exercises, blankExercise(t.type)])}>+ Cấp {t.label}</button>
+              ))}
+            </div>
+            <p className="muted">Các cấp hiện có: {exercises.map(typeLabel).join(", ")}.</p>
+          </div>
+        )}
+      </fieldset>
+      {tab === "preview" && <Preview lesson={draft} />}
+    </div>
+  );
+};

@@ -1,0 +1,83 @@
+"use client";
+
+import { ApiError, type Permission, type VersionStatus } from "@ielts/shared";
+
+/** Browser side of the admin calls; they go through the same-origin /api/admin proxy so no token is visible here. */
+
+export type VersionDto = {
+  lessonId: string;
+  number: number;
+  status: VersionStatus;
+  rowVersion: number;
+  content: unknown;
+  authorId: string | null;
+  updatedAt: string;
+};
+export type LessonSummary = {
+  id: string; slug: string; title: string; level: string; order: number;
+  publishedNumber: number | null; latestNumber: number; latestStatus: VersionStatus; archived: boolean;
+};
+export type AdminRole = { id: string; key: string | null; name: string; permissions: Permission[] };
+export type AdminUser = { id: string; email: string; name: string; roleIds: string[] };
+export type AuditEntry = { id: string; actorId: string | null; action: string; entity: string; entityId: string; createdAt: string };
+
+/** The API refused the content (400) with a list of problems. */
+export class ValidationFailed extends Error {
+  constructor(readonly errors: { path: string; message: string }[]) {
+    super("Nội dung chưa hợp lệ");
+  }
+}
+
+/** Someone else saved first (409): `latest` is the newer version the API returned, when it sent one. */
+export class Conflict extends Error {
+  constructor(readonly latest: VersionDto | null, message: string) {
+    super(message);
+  }
+}
+
+const isVersion = (v: unknown): v is VersionDto =>
+  typeof v === "object" && v !== null && "rowVersion" in v && "content" in v && "number" in v;
+
+const send = async (method: string, path: string, body?: unknown): Promise<unknown> => {
+  const res = await fetch(`/api/admin/${path}`, {
+    method,
+    credentials: "same-origin",
+    cache: "no-store",
+    ...(body === undefined ? {} : { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
+  });
+  const text = await res.text();
+  const json: unknown = text === "" ? null : JSON.parse(text);
+  if (res.ok) return json;
+  if (res.status === 400 && typeof json === "object" && json !== null && "errors" in json && Array.isArray(json.errors)) {
+    throw new ValidationFailed(json.errors as { path: string; message: string }[]);
+  }
+  if (res.status === 409) {
+    const message = typeof json === "object" && json !== null && "message" in json && typeof json.message === "string" ? json.message : "Xung đột";
+    throw new Conflict(isVersion(json) ? json : null, message);
+  }
+  throw new ApiError(res.status, `Admin API ${method} ${path} responded ${res.status}`);
+};
+
+const lessonPath = (id: string, number?: number): string =>
+  `lessons/${encodeURIComponent(id)}${number === undefined ? "" : `/versions/${number}`}`;
+
+export const adminApi = {
+  permissions: async (): Promise<Permission[]> => ((await send("GET", "me")) as { permissions: Permission[] }).permissions,
+  lessons: async () => (await send("GET", "lessons")) as LessonSummary[],
+  versions: async (id: string) => (await send("GET", `${lessonPath(id)}/versions`)) as VersionDto[],
+  create: async (content: unknown) => (await send("POST", "lessons", { content })) as VersionDto,
+  newDraft: async (id: string) => (await send("POST", `${lessonPath(id)}/versions`)) as VersionDto,
+  save: async (id: string, number: number, content: unknown, rowVersion: number) =>
+    (await send("PUT", lessonPath(id, number), { content, rowVersion })) as VersionDto,
+  submit: async (id: string, number: number) => (await send("POST", `${lessonPath(id, number)}/submit`)) as VersionDto,
+  publish: async (id: string, number: number) => (await send("POST", `${lessonPath(id, number)}/publish`)) as VersionDto,
+  archive: async (id: string) => void (await send("POST", `${lessonPath(id)}/archive`)),
+  users: async () => (await send("GET", "users")) as AdminUser[],
+  roles: async () => (await send("GET", "roles")) as AdminRole[],
+  setUserRoles: async (userId: string, roleIds: string[]) => void (await send("PUT", `users/${encodeURIComponent(userId)}/roles`, { roleIds })),
+  createRole: async (name: string, permissions: Permission[]) => (await send("POST", "roles", { name, permissions })) as AdminRole,
+  updateRole: async (id: string, name: string, permissions: Permission[]) =>
+    (await send("PUT", `roles/${encodeURIComponent(id)}`, { name, permissions })) as AdminRole,
+  audit: async (cursor?: string) =>
+    (await send("GET", `audit${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`)) as { items: AuditEntry[]; nextCursor: string | null },
+};
