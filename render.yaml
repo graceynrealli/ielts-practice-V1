@@ -12,9 +12,10 @@ services:
     dockerfilePath: ./apps/api/Dockerfile
     dockerContext: .
     healthCheckPath: /health
-    # Free services have no separate pre-deploy step here, so apply migrations (a no-op when up to date)
-    # before starting. Render sets PORT itself and the API reads it.
-    dockerCommand: sh -c "pnpm --filter @ielts/api db:migrate && node apps/api/dist/main.js"
+    # Free services have no separate pre-deploy step here, so this script applies migrations (a no-op when
+    # up to date) and then starts the API. No spaces in the command: Render did not run a quoted `sh -c "..."`.
+    # Render sets PORT itself and the API reads it.
+    dockerCommand: ./apps/api/docker-start.sh
     envVars:
       - key: NODE_ENV
         value: production
