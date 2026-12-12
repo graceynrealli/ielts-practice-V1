@@ -1,19 +1,10 @@
-import type { AttemptSummary, GuestAttempt, Roadmap } from "@ielts/shared";
+import type { AttemptSummary, Roadmap } from "./api";
+import type { GuestAttempt } from "./merge";
 
 /** All learner-facing times are shown in Vietnam time (UTC+7, no daylight saving). */
 export const VN_TIME_ZONE = "Asia/Ho_Chi_Minh";
 export const VN_TZ_OFFSET_MINUTES = 420;
 export const HISTORY_LIMIT = 20;
-
-const partsFormatter = new Intl.DateTimeFormat("en-GB", {
-  timeZone: VN_TIME_ZONE,
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-});
 
 interface VnParts {
   year: number;
@@ -23,9 +14,16 @@ interface VnParts {
   minute: string;
 }
 
+/** Fixed UTC+7 arithmetic instead of Intl time zones: works on every JS engine (Hermes included). */
 const vnParts = (date: Date): VnParts => {
-  const get = (type: string): string => partsFormatter.formatToParts(date).find((p) => p.type === type)?.value ?? "";
-  return { year: Number(get("year")), month: Number(get("month")), day: Number(get("day")), hour: get("hour"), minute: get("minute") };
+  const shifted = new Date(date.getTime() + VN_TZ_OFFSET_MINUTES * 60_000);
+  return {
+    year: shifted.getUTCFullYear(),
+    month: shifted.getUTCMonth() + 1,
+    day: shifted.getUTCDate(),
+    hour: String(shifted.getUTCHours()).padStart(2, "0"),
+    minute: String(shifted.getUTCMinutes()).padStart(2, "0"),
+  };
 };
 
 const dayNumber = (p: VnParts): number => Math.floor(Date.UTC(p.year, p.month - 1, p.day) / 86_400_000);

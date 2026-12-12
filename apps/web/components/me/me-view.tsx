@@ -1,10 +1,9 @@
 "use client";
 
-import { levelProgress, nextLesson, type Roadmap } from "@ielts/shared";
+import { buildHistory, levelProgress, nextLesson, type Roadmap } from "@ielts/shared";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
-import { buildHistory } from "../../lib/me-data";
 import { BlockError, BlockLoading } from "./block-states";
 import { ContinueCard } from "./continue-card";
 import { HistoryList } from "./history-list";

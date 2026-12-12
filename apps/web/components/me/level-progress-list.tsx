@@ -1,5 +1,4 @@
-import type { LevelProgress } from "@ielts/shared";
-import { levelProgressLabel } from "../../lib/me-data";
+import { levelProgressLabel, type LevelProgress } from "@ielts/shared";
 import { LEVEL_LABELS } from "../../lib/tracks";
 
 export const LevelProgressList = ({ items }: { items: readonly LevelProgress[] }) => (

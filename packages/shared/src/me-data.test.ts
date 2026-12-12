@@ -1,4 +1,4 @@
-import type { AttemptSummary, Roadmap } from "@ielts/shared";
+import type { AttemptSummary, Roadmap } from "./api";
 import { describe, expect, it } from "vitest";
 import { buildHistory, chooseSource, formatWhen, guestAttemptsToSummaries, levelProgressLabel, streakLabel } from "./me-data";
 
@@ -16,6 +16,8 @@ describe("formatWhen", () => {
     expect(formatWhen("2026-12-11T23:59:00Z", now)).toBe("hôm nay, 06:59");
     // 16:59 UTC on 11th is 23:59 on the 11th in Vietnam: yesterday.
     expect(formatWhen("2026-12-11T16:59:00Z", now)).toBe("hôm qua, 23:59");
+    // 17:00 UTC on 11th is exactly 00:00 on the 12th in Vietnam: today.
+    expect(formatWhen("2026-12-11T17:00:00Z", now)).toBe("hôm nay, 00:00");
   });
   it("shows the date for older attempts", () => {
     expect(formatWhen("2026-12-03T13:15:00Z", now)).toBe("03/12, 20:15");

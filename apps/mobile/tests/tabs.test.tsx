@@ -4,10 +4,10 @@ import { api } from "../lib/api";
 import RoadmapScreen from "../app/(tabs)/index";
 import MeScreen from "../app/(tabs)/me";
 
-jest.mock("../lib/api", () => ({ api: { getRoadmap: jest.fn(), getLesson: jest.fn() } }));
+jest.mock("../lib/api", () => ({ api: { getRoadmap: jest.fn(), getLesson: jest.fn(), getProgress: jest.fn().mockResolvedValue([]), getAttempts: jest.fn().mockResolvedValue([]), getStats: jest.fn().mockResolvedValue({ currentStreakDays: 0, longestStreakDays: 0 }) } }));
 jest.mock("expo-router", () => {
   const { Text } = jest.requireActual("react-native");
-  return { Link: ({ children }: { children: string }) => <Text>{children}</Text>, Stack: { Screen: () => null }, useLocalSearchParams: () => ({ slug: "x" }), useRouter: () => ({ push: jest.fn() }) };
+  return { Link: ({ children }: { children: string }) => <Text>{children}</Text>, Stack: { Screen: () => null }, useLocalSearchParams: () => ({ slug: "x" }), useRouter: () => ({ push: jest.fn() }), useFocusEffect: () => undefined };
 });
 
 const getRoadmap = api.getRoadmap as jest.Mock;
@@ -16,6 +16,7 @@ describe("tabs", () => {
   beforeEach(() => getRoadmap.mockReset());
 
   it("shows the Vietnamese title on the Của tôi screen", async () => {
+    getRoadmap.mockResolvedValue({ track: "grammar", levels: [] });
     await render(<MeScreen />);
     expect(screen.getByText("Của tôi")).toBeTruthy();
   });
