@@ -1,10 +1,7 @@
-import type { Exercise } from "@ielts/shared";
-import { scoreOf } from "@ielts/shared";
+import { scoreOf, type Exercise } from "@ielts/shared";
 import Link from "next/link";
 import { InlineText } from "../inline-text";
-import {
-  correctAnswerText, explanationText, promptText, responseText, wrongResults, type PracticeState,
-} from "./practice-state";
+import { correctAnswerText, explanationText, promptText, responseText, wrongResults, type PracticeState } from "@ielts/shared";
 
 interface Props {
   lessonSlug: string;

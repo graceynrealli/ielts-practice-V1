@@ -1,9 +1,9 @@
-import type { Exercise } from "@ielts/shared";
+import type { Exercise } from "./lesson";
 import { describe, expect, it } from "vitest";
 import {
   advance, check, correctAnswerText, initialState, levelTally, nextLessonSlug, nextLevel, responseText, selfMark,
   skip, splitWords, startRetry, wrongResults,
-} from "./practice-state";
+} from "./practice-flow";
 
 const exercises: Exercise[] = [
   {
@@ -19,7 +19,7 @@ const exercises: Exercise[] = [
   },
 ];
 
-describe("practice-state", () => {
+describe("practice-flow", () => {
   it("splits words on whitespace like the lesson schema", () => {
     expect(splitWords("  She  runs fast. ")).toEqual(["She", "runs", "fast."]);
   });
