@@ -82,7 +82,7 @@ describe("PracticeShell", () => {
     expect(screen.getByText("Cấp 1/3")).toBeTruthy();
     expect(screen.getByText("1 câu")).toBeTruthy();
     expect(screen.getByText("tối đa 20 giây mỗi câu")).toBeTruthy();
-    expect(screen.getByText("Đạt từ 70%")).toBeTruthy();
+    expect(screen.getByText("Đạt khi đúng hết")).toBeTruthy();
     await begin();
     expect(screen.getByText("Cấp 1/3 · Câu 1/1")).toBeTruthy();
     expect(screen.getByLabelText("Thoát về bài học")).toBeTruthy();
@@ -107,7 +107,7 @@ describe("PracticeShell", () => {
     const { onFinish, onRoadmap, onNext } = await setup(lesson, true);
     await play([true, false, true]);
     expect(screen.getByText("Gần được rồi!")).toBeTruthy();
-    expect(screen.getByText("✗ Chưa đạt (cần 70%)")).toBeTruthy();
+    expect(screen.getByText("✗ Chưa đạt (cần đúng hết)")).toBeTruthy();
     expect(screen.getByText("67%")).toBeTruthy();
     expect(screen.getByText("2/3")).toBeTruthy();
     expect(screen.getByText("+20")).toBeTruthy();

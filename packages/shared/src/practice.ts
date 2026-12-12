@@ -89,8 +89,8 @@ export const gradeItem = (exercise: Exercise, itemIndex: number, response: ItemR
   }
 };
 
-/** A lesson passes with at least this share of right answers; a timed-out item counts as wrong. */
-export const PASS_SCORE = 70;
+/** A lesson passes only when every gradable item is right (100%); a timed-out item counts as wrong. */
+export const PASS_SCORE = 100;
 
 /** Seconds allowed for one item of this type; null means no limit (`open` items are never timed). */
 export const timeLimitSeconds = (type: Exercise["type"]): number | null => {
@@ -135,10 +135,9 @@ export const timedOutResult = (exercise: Exercise, draft: ItemResponse | null): 
   timedOut: true,
 });
 
-/** true when the score reaches PASS_SCORE; a lesson with nothing gradable (only `open` items) always passes. */
+/** true when every gradable item is right (exact, not rounded); a lesson with nothing gradable (only `open` items) always passes. */
 export const isPassed = (results: readonly { correct: boolean | null }[]): boolean => {
-  const score = scoreOf(results);
-  return score === null || score >= PASS_SCORE;
+  return results.every((r) => r.correct !== false);
 };
 
 /** Only a full run that passes may complete the lesson; a retry of wrong items is review and never does. */

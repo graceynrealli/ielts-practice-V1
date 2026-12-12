@@ -1,4 +1,4 @@
-import { PASS_SCORE, timeLimitSeconds, type Exercise, type PracticeResult, type PracticeState } from "@ielts/shared";
+import { timeLimitSeconds, type Exercise, type PracticeResult, type PracticeState } from "@ielts/shared";
 import type { Urgency } from "../components/practice/countdown";
 import type { SheetTone } from "../components/practice/feedback-sheet";
 import type { Mood } from "../components/practice/mascot";
@@ -77,7 +77,7 @@ export const introFacts = (exercise: Exercise): { count: string; time: string; p
   return {
     count: `${exercise.items.length} câu`,
     time: limit === null ? "không tính giờ" : `tối đa ${limit} giây mỗi câu`,
-    pass: `Đạt từ ${PASS_SCORE}%`,
+    pass: "Đạt khi đúng hết",
   };
 };
 

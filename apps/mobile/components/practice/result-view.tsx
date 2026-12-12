@@ -1,5 +1,5 @@
 import {
-  PASS_SCORE, correctAnswerText, explanationText, isPassed, promptText, responseText, scoreOf, wrongResults,
+  correctAnswerText, explanationText, isPassed, promptText, responseText, scoreOf, wrongResults,
 } from "@ielts/shared";
 import type { Exercise, PracticeState } from "@ielts/shared";
 import { StyleSheet, Text, View } from "react-native";
@@ -37,7 +37,7 @@ export function ResultView({ exercises, state, firstRun }: Props) {
       {!retrying && (
         <View style={[styles.pill, passed ? styles.pass : styles.fail]} accessibilityLiveRegion="polite">
           <Text style={[styles.pillText, { color: passed ? game.mintInk : game.redInk }]}>
-            {passed ? "✓ Đạt" : `✗ Chưa đạt (cần ${PASS_SCORE}%)`}
+            {passed ? "✓ Đạt" : "✗ Chưa đạt (cần đúng hết)"}
           </Text>
         </View>
       )}

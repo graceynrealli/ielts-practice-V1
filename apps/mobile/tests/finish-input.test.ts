@@ -9,20 +9,19 @@ const result = (correct: boolean, index: number, extra: Partial<PracticeResult> 
 const run = (rights: boolean[]) => rights.map((ok, i) => result(ok, i));
 
 describe("finishInputFor", () => {
-  it("a full run at or above 70% completes the lesson", () => {
-    const input = finishInputFor("l1", "a", { mode: "full", results: run([true, true, true, false, true, true, true, true, true, false]) });
-    expect(input).toMatchObject({ lessonId: "l1", clientAttemptId: "a", score: 80, completes: true });
+  it("a full run with every answer right completes the lesson", () => {
+    const input = finishInputFor("l1", "a", { mode: "full", results: run([true, true, true, true]) });
+    expect(input).toMatchObject({ lessonId: "l1", clientAttemptId: "a", score: 100, completes: true });
   });
 
-  it("a full run below 70% is saved with its score but does not complete", () => {
+  it("a full run with any wrong answer is saved with its score but does not complete", () => {
     const input = finishInputFor("l1", "a", { mode: "full", results: run([true, false, false]) });
     expect(input.score).toBe(33);
     expect(input.completes).toBe(false);
   });
 
-  it("69% fails and 70% passes", () => {
-    expect(finishInputFor("l", "a", { mode: "full", results: run([true, true, true, true, true, true, true, false, false, false]) }).completes).toBe(true);
-    expect(finishInputFor("l", "a", { mode: "full", results: run([true, true, true, true, true, true, false, false, false]) }).completes).toBe(false);
+  it("one wrong answer in ten fails (90%)", () => {
+    expect(finishInputFor("l", "a", { mode: "full", results: run([true, true, true, true, true, true, true, true, true, false]) }).completes).toBe(false);
   });
 
   it("a timed-out item counts as wrong and is sent as an empty answer", () => {
