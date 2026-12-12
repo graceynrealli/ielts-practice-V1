@@ -13,7 +13,7 @@ describe("lesson schema", () => {
     const bad = {
       id: "a1-00-x", slug: "x", title: "x", level: "A1", order: 1, version: 1,
       sections: [{ type: "text", body: "x" }],
-      exercises: [{ type: "choice", title: "t", instruction: "i",
+      exercises: [{ type: "choice", difficulty: "easy", title: "t", instruction: "i",
         items: [{ prompt: "p", options: ["a", "b"], answer: 2, explanation: "e" }] }],
     };
     expect(lessonSchema.safeParse(bad).success).toBe(false);
@@ -23,7 +23,7 @@ describe("lesson schema", () => {
     const bad = {
       id: "a1-00-x", slug: "x", title: "x", level: "A1", order: 1, version: 1,
       sections: [{ type: "table", headers: ["a", "b"], rows: [["only-one"]] }],
-      exercises: [{ type: "fill", title: "t", instruction: "i",
+      exercises: [{ type: "fill", difficulty: "easy", title: "t", instruction: "i",
         items: [{ prompt: "p", answers: ["a"], explanation: "e" }] }],
     };
     expect(lessonSchema.safeParse(bad).success).toBe(false);
@@ -38,7 +38,7 @@ describe("lesson exercise extensions", () => {
   const lessonWith = (type: string, items: unknown[]) => ({
     id: "a1-00-x", slug: "x", title: "x", level: "A1", order: 1, version: 1,
     sections: [{ type: "text", body: "x" }],
-    exercises: [{ type, title: "t", instruction: "i", items }],
+    exercises: [{ type, difficulty: "easy", title: "t", instruction: "i", items }],
   });
   const ok = (type: string, item: unknown) => lessonSchema.safeParse(lessonWith(type, [item])).success;
 
@@ -104,7 +104,7 @@ describe("lesson tracks", () => {
   const base = {
     id: "a1-00-x", slug: "x", title: "x", level: "A1", order: 1, version: 1,
     sections: [{ type: "text", body: "x" }],
-    exercises: [{ type: "fill", title: "t", instruction: "i",
+    exercises: [{ type: "fill", difficulty: "easy", title: "t", instruction: "i",
       items: [{ prompt: "p", answers: ["a"], explanation: "e" }] }],
   };
 
@@ -171,7 +171,7 @@ const base = {
 describe("fix alsoWrong", () => {
   const exercise = (item: object) => ({
     ...base,
-    exercises: [{ type: "fix", title: "t", instruction: "i", items: [item] }],
+    exercises: [{ type: "fix", difficulty: "easy", title: "t", instruction: "i", items: [item] }],
   });
   const fix = { sentence: "She go to school every days", wrongIndex: 1, correction: "goes", explanation: "e" };
 
@@ -199,9 +199,9 @@ describe("lessonContentIssues", () => {
   it("flags duplicate options, order sentences with other words, and a correction equal to the wrong word", () => {
     const issues = lessonContentIssues(
       lesson([
-        { type: "choice", title: "t", instruction: "i", items: [{ prompt: "p", options: ["a", "A"], answer: 0, explanation: "e" }] },
-        { type: "order", title: "t", instruction: "i", items: [{ prompt: "p", words: ["I", "am", "ok"], answer: "I am fine", explanation: "e" }] },
-        { type: "fix", title: "t", instruction: "i", items: [{ sentence: "She go there", wrongIndex: 1, correction: "go", explanation: "e" }] },
+        { type: "choice", difficulty: "easy", title: "t", instruction: "i", items: [{ prompt: "p", options: ["a", "A"], answer: 0, explanation: "e" }] },
+        { type: "order", difficulty: "easy", title: "t", instruction: "i", items: [{ prompt: "p", words: ["I", "am", "ok"], answer: "I am fine", explanation: "e" }] },
+        { type: "fix", difficulty: "easy", title: "t", instruction: "i", items: [{ sentence: "She go there", wrongIndex: 1, correction: "go", explanation: "e" }] },
       ]),
     );
     expect(issues.map((i) => i.path)).toEqual([

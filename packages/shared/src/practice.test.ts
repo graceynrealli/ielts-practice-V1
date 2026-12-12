@@ -4,24 +4,28 @@ import { buildAnswers, gradeItem, canComplete, isPassed, scoreOf, timedOutResult
 
 const choice: Exercise = {
   type: "choice",
+  difficulty: "easy",
   title: "t",
   instruction: "i",
   items: [{ prompt: "p", options: ["a", "b", "c"], answer: 1, explanation: "e" }],
 };
 const fill: Exercise = {
   type: "fill",
+  difficulty: "easy",
   title: "t",
   instruction: "i",
   items: [{ prompt: "p", answers: ["Hello"], explanation: "e" }],
 };
 const fix: Exercise = {
   type: "fix",
+  difficulty: "easy",
   title: "t",
   instruction: "i",
   items: [{ sentence: "She go to school.", wrongIndex: 1, correction: "goes", explanation: "e" }],
 };
 const order: Exercise = {
   type: "order",
+  difficulty: "easy",
   title: "t",
   instruction: "i",
   items: [
@@ -30,18 +34,21 @@ const order: Exercise = {
 };
 const tap: Exercise = {
   type: "tap",
+  difficulty: "easy",
   title: "t",
   instruction: "i",
   items: [{ sentence: "She likes tea.", answerIndex: 1, explanation: "e" }],
 };
 const fixRemove: Exercise = {
   type: "fix",
+  difficulty: "easy",
   title: "t",
   instruction: "i",
   items: [{ sentence: "She has a long hair.", wrongIndex: 2, correction: "bỏ a", remove: true, explanation: "e" }],
 };
 const fixAccepted: Exercise = {
   type: "fix",
+  difficulty: "easy",
   title: "t",
   instruction: "i",
   items: [
@@ -56,6 +63,7 @@ const fixAccepted: Exercise = {
 };
 const orderAlso: Exercise = {
   type: "order",
+  difficulty: "easy",
   title: "t",
   instruction: "i",
   items: [
@@ -70,12 +78,14 @@ const orderAlso: Exercise = {
 };
 const translate: Exercise = {
   type: "translate",
+  difficulty: "easy",
   title: "t",
   instruction: "i",
   items: [{ prompt: "p", answers: ["This is my book"], modelAnswer: "This is my book." }],
 };
 const open: Exercise = {
   type: "open",
+  difficulty: "easy",
   title: "t",
   instruction: "i",
   items: [{ prompt: "p", rubric: "r" }],
@@ -266,7 +276,7 @@ describe("time limits and pass mark", () => {
   });
 
   it("builds a wrong timed-out result and sends an empty string as its value", () => {
-    const exercise: Exercise = { type: "choice", title: "A", instruction: "i", items: [{ prompt: "p", options: ["a", "b"], answer: 0, explanation: "e" }] };
+    const exercise: Exercise = { type: "choice", difficulty: "easy", title: "A", instruction: "i", items: [{ prompt: "p", options: ["a", "b"], answer: 0, explanation: "e" }] };
     const result = timedOutResult(exercise, { type: "choice", index: 0 });
     expect(result).toMatchObject({ correct: false, timedOut: true });
     expect(timedOutResult(exercise, null).response).toEqual({ type: "choice", index: -1 });
@@ -277,6 +287,7 @@ describe("time limits and pass mark", () => {
 describe("gradeItem fix with alsoWrong", () => {
   const exercise = {
     type: "fix" as const,
+    difficulty: "easy" as const,
     title: "t",
     instruction: "i",
     items: [
@@ -289,5 +300,22 @@ describe("gradeItem fix with alsoWrong", () => {
     expect(grade(5, "day")).toBe(true);
     expect(grade(5, "goes")).toBe(false);
     expect(grade(2, "goes")).toBe(false);
+  });
+});
+
+describe("buildAnswers with indexMap (AC26)", () => {
+  const results: PracticeResult[] = [
+    { levelIndex: 0, itemIndex: 1, response: { type: "choice", index: 2 }, correct: true },
+    { levelIndex: 1, itemIndex: 0, response: { type: "fill", text: "x" }, correct: false },
+  ];
+  it("translates filtered indexes back to the original lesson index", () => {
+    // Filtered exercise 0 is lesson exercise 3, filtered exercise 1 is lesson exercise 5.
+    expect(Object.keys(buildAnswers(results, [3, 5])).sort()).toEqual(["3:1", "5:0"]);
+  });
+  it("is unchanged without a map", () => {
+    expect(Object.keys(buildAnswers(results)).sort()).toEqual(["0:1", "1:0"]);
+  });
+  it("falls back to the given index when the map has no entry", () => {
+    expect(Object.keys(buildAnswers(results, [4])).sort()).toEqual(["1:0", "4:1"]);
   });
 });

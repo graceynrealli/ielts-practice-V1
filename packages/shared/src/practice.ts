@@ -171,14 +171,21 @@ const valueOf = (response: ItemResponse): AnswerRecord["value"] => {
   }
 };
 
-/** Shape sent to the API: key "<levelIndex>:<itemIndex>". A later result for the same key wins. */
-export const buildAnswers = (results: readonly PracticeResult[]): Record<string, AnswerRecord> => {
+/**
+ * Shape sent to the API: key "<levelIndex>:<itemIndex>". A later result for the same key wins.
+ * When the flow ran on a filtered list (`exercisesForDifficulty`), pass its `indexMap` so keys use
+ * the exercise index in the original lesson (AC26).
+ */
+export const buildAnswers = (
+  results: readonly PracticeResult[],
+  indexMap?: readonly number[],
+): Record<string, AnswerRecord> => {
   const answers: Record<string, AnswerRecord> = {};
   for (const r of results) {
     // A timed-out item has no real answer: send "" so the contract (number | string | object) holds.
     const record: AnswerRecord = { value: r.timedOut === true ? "" : valueOf(r.response), correct: r.correct };
     if (r.selfMarked === true) record.selfMarked = true;
-    answers[`${r.levelIndex}:${r.itemIndex}`] = record;
+    answers[`${indexMap?.[r.levelIndex] ?? r.levelIndex}:${r.itemIndex}`] = record;
   }
   return answers;
 };
