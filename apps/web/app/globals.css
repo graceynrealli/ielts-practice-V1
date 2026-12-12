@@ -81,3 +81,75 @@ th { background: #f1efe7; }
 .level-count { font-size: .9rem; font-weight: 400; color: #555; }
 .best-score { flex: none; font-size: .85rem; font-weight: 700; color: #1d6b34; }
 .lesson-status { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none; }
+
+/* FEAT-004: man hinh luyen tap, mot cau moi man hinh */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.practice-card { max-width: 640px; margin: 0 auto; padding: 16px 16px 24px; background: #fff; border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 8px 28px rgba(31, 27, 45, .07); }
+.practice-screen { display: flex; flex-direction: column; gap: 16px; min-height: min(560px, 80vh); }
+.practice-screen > h1 { margin: 0; }
+.topbar { display: flex; align-items: center; gap: 12px; }
+.topbar-label { font-weight: 700; color: #3d3a4d; font-size: .95rem; }
+.close-link { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; flex: none; border-radius: 50%; color: var(--ink); text-decoration: none; font-size: 1.2rem; background: #f1efe7; transition: background-color .15s; }
+.close-link:hover { background: var(--line); }
+.progress { position: relative; height: 10px; overflow: hidden; background: #ece9de; border-radius: 999px; }
+.progress-fill { position: absolute; inset: 0; background: linear-gradient(90deg, #2a5bd7, #5b86ee); border-radius: 999px; transform-origin: left center; transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
+.progress-ticks { position: absolute; inset: 0; display: flex; justify-content: space-evenly; pointer-events: none; }
+.progress-ticks span { width: 2px; background: #fff; opacity: .8; }
+.timer { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 14px; background: #eef2fd; color: #1c3f9e; font-weight: 700; }
+.timer-icon { font-size: 1.2rem; }
+.timer-num { min-width: 3.2ch; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.timer-label { font-size: .95rem; text-decoration: underline; }
+.timer-bar { flex: 1; height: 8px; overflow: hidden; background: rgba(28, 63, 158, .15); border-radius: 999px; }
+.timer-fill { display: block; height: 100%; background: currentColor; border-radius: 999px; transform-origin: left center; transition: transform .25s linear; }
+.timer-warn { background: #fff3cf; color: #7a4a00; }
+.timer-low { background: #ffe0da; color: #a11d00; border: 2px solid #a11d00; padding: 6px 12px; animation: timer-pulse 1s ease-in-out infinite; }
+.caption { margin: 0 0 6px; color: #5a5668; font-size: .9rem; }
+.question-card { padding: 4px; border-radius: 16px; animation: slide-in .35s cubic-bezier(.22, 1, .36, 1) both; }
+.question-card .q-prompt { margin: 4px 0 16px; font-size: 1.35rem; line-height: 1.4; }
+.option { transition: transform .12s, border-color .15s, background-color .15s; }
+.option:active:not(:has(input:disabled)) { transform: scale(.97); }
+.chip { transition: transform .12s, border-color .15s, background-color .15s; }
+.chip:active:not(:disabled) { transform: scale(.97); }
+.option:has(input:disabled) { cursor: default; }
+.btn { transition: transform .12s, opacity .15s; }
+.btn:active:not(:disabled) { transform: scale(.98); }
+.btn-block { width: 100%; }
+.actions-sticky { margin-top: auto; padding-top: 8px; }
+.actions-stack { flex-direction: column; align-items: stretch; }
+.actions-stack .note { margin: 0; text-align: center; font-size: .9rem; }
+.practice-card .feedback { margin-top: 0; padding: 16px; border-radius: 16px; border: 2px solid transparent; animation: slide-up .3s cubic-bezier(.22, 1, .36, 1) both; }
+.feedback-right { border-color: #1d6b34 !important; }
+.feedback-wrong { border-color: #a11d00 !important; }
+.feedback-timeout { border-style: dashed !important; }
+.feedback-title { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; }
+.feedback-title .pop { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; animation: pop .35s cubic-bezier(.34, 1.56, .64, 1) both; }
+.feedback-shake { animation: slide-up .3s cubic-bezier(.22, 1, .36, 1) both, shake .4s .3s both; }
+.timeout-tag { margin: 0 0 4px; font-weight: 700; color: #a11d00; }
+.intro-kicker { margin: 0; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; }
+.intro-text { font-size: 1.15rem; }
+.level-intro { margin: auto 0; animation: slide-in .4s cubic-bezier(.22, 1, .36, 1) both; }
+.level-intro h1 { font-size: 1.8rem; }
+.result-hero { display: grid; justify-items: center; gap: 8px; text-align: center; animation: slide-in .4s cubic-bezier(.22, 1, .36, 1) both; }
+.result-hero p { margin: 0; }
+.score-ring { display: grid; place-items: center; width: 140px; height: 140px; border-radius: 50%; background: conic-gradient(var(--ring) calc(var(--pct) * 1%), #ece9de 0); }
+.score-ring-pass { --ring: #1d8a3f; }
+.score-ring-fail { --ring: #c0392b; }
+.score-ring-num { display: grid; place-items: center; width: 108px; height: 108px; border-radius: 50%; background: #fff; font-size: 2rem; font-weight: 800; }
+.pass-badge { padding: 6px 16px; border-radius: 999px; font-weight: 800; font-size: 1.1rem; }
+.pass-yes { background: #c9f0d3; color: #0f4d22; }
+.pass-no { background: #ffe0da; color: #8a1800; }
+.practice-card .option { border-radius: 16px; min-height: 56px; }
+.practice-card .chip { min-height: 52px; border-radius: 14px; }
+.practice-card .field input, .practice-card .field textarea { border-radius: 14px; }
+.practice-card .field input:focus, .practice-card .field textarea:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 3px rgba(42, 91, 215, .25); }
+
+@keyframes slide-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes slide-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes timer-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .option:active, .chip:active, .btn:active { transform: none !important; }
+}

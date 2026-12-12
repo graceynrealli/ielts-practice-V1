@@ -1,5 +1,6 @@
-import { scoreOf, type Exercise } from "@ielts/shared";
+import { PASS_SCORE, isPassed, scoreOf, type Exercise } from "@ielts/shared";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { InlineText } from "../inline-text";
 import { correctAnswerText, explanationText, promptText, responseText, wrongResults, type PracticeState } from "@ielts/shared";
 
@@ -19,14 +20,39 @@ const scoreLine = (score: number | null): string => (score === null ? "Bạn đ�
 export const ResultView = ({ lessonSlug, exercises, state, firstRun, nextSlug, onRetryWrong, onRestart }: Props) => {
   const wrong = wrongResults(state);
   const retrying = state.mode === "retry";
+  const score = scoreOf(state.results);
+  const passed = isPassed(state.results);
+  const timedOutCount = state.results.filter((r) => r.timedOut === true).length;
+  const failedFull = !retrying && !passed;
+  const nextAction = nextSlug ? (
+    <Link href={`/lessons/${nextSlug}`} className="btn btn-secondary btn-block">Bài tiếp theo</Link>
+  ) : (
+    <Link href="/roadmap" className="btn btn-secondary btn-block">Về lộ trình</Link>
+  );
   return (
-    <div>
-      <Link href={`/lessons/${lessonSlug}`} className="back">← Về bài học</Link>
-      <h1>{retrying ? "Kết quả làm lại câu sai" : "Hoàn thành bài tập"}</h1>
-      <p className="score" role="status">{scoreLine(scoreOf(state.results))}</p>
-      {retrying && firstRun && (
-        <p className="muted">Điểm lần đầu vẫn giữ nguyên: {firstRun.results.length === 0 ? "—" : scoreLine(scoreOf(firstRun.results))}</p>
-      )}
+    <div className="practice-card practice-screen">
+      <div className="topbar">
+        <Link href={`/lessons/${lessonSlug}`} className="close-link" aria-label="Thoát về bài học"><span aria-hidden="true">✕</span></Link>
+        <span className="topbar-label">{retrying ? "Kết quả làm lại câu sai" : "Kết quả"}</span>
+      </div>
+      <h1 className="sr-only">{retrying ? "Kết quả làm lại câu sai" : "Hoàn thành bài tập"}</h1>
+
+      <div className="result-hero">
+        <div className={`score-ring ${score === null || passed ? "score-ring-pass" : "score-ring-fail"}`} style={{ "--pct": `${score ?? 100}` } as CSSProperties}>
+          <span className="score-ring-num">{score === null ? "✓" : `${score}%`}</span>
+        </div>
+        <p className="score" role="status">{scoreLine(score)}</p>
+        {!retrying && (
+          <p className={`pass-badge ${passed ? "pass-yes" : "pass-no"}`}>
+            <span aria-hidden="true">{passed ? "✓ " : "✗ "}</span>
+            {passed ? "Đạt" : `Chưa đạt (cần ${PASS_SCORE}%)`}
+          </p>
+        )}
+        {timedOutCount > 0 && <p className="muted">Hết giờ: {timedOutCount} câu</p>}
+        {retrying && firstRun && (
+          <p className="muted">Điểm lần đầu vẫn giữ nguyên: {firstRun.results.length === 0 ? "—" : scoreLine(scoreOf(firstRun.results))}</p>
+        )}
+      </div>
 
       {wrong.length === 0 ? (
         <p className="feedback feedback-right">✓ Bạn không sai câu nào.</p>
@@ -38,10 +64,13 @@ export const ResultView = ({ lessonSlug, exercises, state, firstRun, nextSlug, o
               const exercise = exercises[r.levelIndex];
               if (!exercise) return null;
               const explanation = explanationText(exercise, r.itemIndex);
+              const timedOut = r.timedOut === true;
+              const answer = responseText(exercise, r.itemIndex, r.response);
               return (
                 <li key={`${r.levelIndex}:${r.itemIndex}`} className="feedback feedback-wrong">
+                  {timedOut && <p className="timeout-tag"><span aria-hidden="true">⏰ </span>Hết giờ</p>}
                   <p><strong><InlineText text={promptText(exercise, r.itemIndex)} /></strong></p>
-                  <p>Bạn trả lời: {responseText(exercise, r.itemIndex, r.response) || "(trống)"}</p>
+                  <p>Bạn trả lời: {timedOut && answer === "" ? "(hết giờ)" : (answer || "(trống)")}</p>
                   <p>Đáp án đúng: <strong>{correctAnswerText(exercise, r.itemIndex)}</strong></p>
                   {explanation && <p><InlineText text={explanation} /></p>}
                 </li>
@@ -51,16 +80,26 @@ export const ResultView = ({ lessonSlug, exercises, state, firstRun, nextSlug, o
         </section>
       )}
 
-      <div className="actions">
-        {wrong.length > 0 && (
-          <button type="button" className="btn" onClick={onRetryWrong}>Làm lại câu sai</button>
-        )}
-        <button type="button" className="btn btn-secondary" onClick={onRestart}>Làm lại cả bài</button>
-        {nextSlug ? (
-          <Link href={`/lessons/${nextSlug}`} className="btn btn-secondary">Bài tiếp theo</Link>
+      <div className="actions actions-stack">
+        {failedFull ? (
+          <>
+            <button type="button" className="btn btn-block" onClick={onRestart}>Làm lại cả bài</button>
+            {wrong.length > 0 && (
+              <>
+                <button type="button" className="btn btn-secondary btn-block" onClick={onRetryWrong}>Làm lại câu sai</button>
+                <p className="muted note">Làm lại câu sai chỉ để ôn, không làm bài đạt.</p>
+              </>
+            )}
+          </>
         ) : (
-          <Link href="/roadmap" className="btn btn-secondary">Về lộ trình</Link>
+          <>
+            {wrong.length > 0 && (
+              <button type="button" className="btn btn-block" onClick={onRetryWrong}>Làm lại câu sai</button>
+            )}
+            <button type="button" className="btn btn-secondary btn-block" onClick={onRestart}>Làm lại cả bài</button>
+          </>
         )}
+        {nextAction}
       </div>
     </div>
   );
