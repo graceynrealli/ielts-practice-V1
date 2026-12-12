@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "./lesson";
-import { buildAnswers, gradeItem, scoreOf, type PracticeResult } from "./practice";
+import { buildAnswers, gradeItem, isPassed, scoreOf, timedOutResult, timeLimitSeconds, type PracticeResult } from "./practice";
 
 const choice: Exercise = {
   type: "choice",
@@ -232,5 +232,28 @@ describe("buildAnswers", () => {
     const a = entry(false);
     const b = { ...entry(true) };
     expect(buildAnswers([a, b])["0:0"]?.correct).toBe(true);
+  });
+});
+
+describe("time limits and pass mark", () => {
+  it("gives every timed type a limit and leaves open items untimed", () => {
+    expect(timeLimitSeconds("choice")).toBe(20);
+    expect(timeLimitSeconds("translate")).toBe(90);
+    expect(timeLimitSeconds("open")).toBeNull();
+  });
+
+  it("passes at exactly PASS_SCORE and fails below it", () => {
+    const mk = (right: number, total: number) => Array.from({ length: total }, (_, i) => ({ correct: i < right }));
+    expect(isPassed(mk(7, 10))).toBe(true);
+    expect(isPassed(mk(6, 10))).toBe(false);
+    expect(isPassed([{ correct: null }])).toBe(true);
+  });
+
+  it("builds a wrong timed-out result and sends an empty string as its value", () => {
+    const exercise: Exercise = { type: "choice", title: "A", instruction: "i", items: [{ prompt: "p", options: ["a", "b"], answer: 0, explanation: "e" }] };
+    const result = timedOutResult(exercise, { type: "choice", index: 0 });
+    expect(result).toMatchObject({ correct: false, timedOut: true });
+    expect(timedOutResult(exercise, null).response).toEqual({ type: "choice", index: -1 });
+    expect(buildAnswers([{ ...result, levelIndex: 0, itemIndex: 0 }])["0:0"]).toEqual({ value: "", correct: false });
   });
 });

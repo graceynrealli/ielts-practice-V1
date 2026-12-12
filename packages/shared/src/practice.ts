@@ -21,6 +21,8 @@ export interface ItemResult {
   correct: boolean | null;
   /** true only when a `translate` item counted as correct because the learner self-marked it. */
   selfMarked?: boolean;
+  /** true when the time limit ran out before the learner checked the answer: always wrong. */
+  timedOut?: boolean;
 }
 
 /** A graded item together with its position in the lesson. */
@@ -87,6 +89,58 @@ export const gradeItem = (exercise: Exercise, itemIndex: number, response: ItemR
   }
 };
 
+/** A lesson passes with at least this share of right answers; a timed-out item counts as wrong. */
+export const PASS_SCORE = 70;
+
+/** Seconds allowed for one item of this type; null means no limit (`open` items are never timed). */
+export const timeLimitSeconds = (type: Exercise["type"]): number | null => {
+  switch (type) {
+    case "choice":
+    case "tap":
+      return 20;
+    case "fill":
+      return 30;
+    case "fix":
+    case "order":
+      return 45;
+    case "translate":
+      return 90;
+    case "open":
+      return null;
+  }
+};
+
+/** Empty answer of the right shape, for an item nobody answered in time. */
+const emptyResponse = (type: Exercise["type"]): ItemResponse => {
+  switch (type) {
+    case "choice":
+      return { type, index: -1 };
+    case "tap":
+      return { type, wordIndex: -1 };
+    case "fix":
+      return { type, wordIndex: -1, text: "" };
+    case "order":
+      return { type, words: [] };
+    case "fill":
+    case "translate":
+    case "open":
+      return { type, text: "" };
+  }
+};
+
+/** Result for an item whose time ran out. `draft` is what the learner had so far; it is shown but never graded. */
+export const timedOutResult = (exercise: Exercise, draft: ItemResponse | null): ItemResult => ({
+  response: draft !== null && draft.type === exercise.type ? draft : emptyResponse(exercise.type),
+  correct: false,
+  timedOut: true,
+});
+
+/** true when the score reaches PASS_SCORE; a lesson with nothing gradable (only `open` items) always passes. */
+export const isPassed = (results: readonly { correct: boolean | null }[]): boolean => {
+  const score = scoreOf(results);
+  return score === null || score >= PASS_SCORE;
+};
+
 /** round(correct / gradable * 100). `open` items are not gradable; null when none are. */
 export const scoreOf = (results: readonly { correct: boolean | null }[]): number | null => {
   const gradable = results.filter((r) => r.correct !== null);
@@ -116,7 +170,8 @@ const valueOf = (response: ItemResponse): AnswerRecord["value"] => {
 export const buildAnswers = (results: readonly PracticeResult[]): Record<string, AnswerRecord> => {
   const answers: Record<string, AnswerRecord> = {};
   for (const r of results) {
-    const record: AnswerRecord = { value: valueOf(r.response), correct: r.correct };
+    // A timed-out item has no real answer: send "" so the contract (number | string | object) holds.
+    const record: AnswerRecord = { value: r.timedOut === true ? "" : valueOf(r.response), correct: r.correct };
     if (r.selfMarked === true) record.selfMarked = true;
     answers[`${r.levelIndex}:${r.itemIndex}`] = record;
   }

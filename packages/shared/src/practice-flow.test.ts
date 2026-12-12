@@ -2,7 +2,7 @@ import type { Exercise } from "./lesson";
 import { describe, expect, it } from "vitest";
 import {
   advance, check, correctAnswerText, initialState, levelTally, nextLessonSlug, nextLevel, responseText, selfMark,
-  skip, splitWords, startRetry, wrongResults,
+  skip, splitWords, startRetry, timeUp, wrongResults,
 } from "./practice-flow";
 
 const exercises: Exercise[] = [
@@ -146,5 +146,27 @@ describe("practice-flow", () => {
     expect(nextLessonSlug(roadmap, "a")).toBe("b-slug");
     expect(nextLessonSlug(roadmap, "b")).toBeNull();
     expect(nextLessonSlug(roadmap, "zzz")).toBeNull();
+  });
+});
+
+describe("timeUp", () => {
+  it("marks the current item wrong and moves to checked", () => {
+    const next = timeUp(initialState(exercises), exercises, { type: "choice", index: 1 });
+    expect(next.phase).toBe("checked");
+    expect(next.results[0]).toMatchObject({ correct: false, timedOut: true, levelIndex: 0, itemIndex: 0 });
+  });
+
+  it("does nothing once the item is checked, and a timed-out translate cannot be self-marked", () => {
+    const checked = timeUp(initialState(exercises), exercises);
+    expect(timeUp(checked, exercises)).toBe(checked);
+    const tr: Exercise[] = [{ type: "translate", title: "T", instruction: "i", items: [{ prompt: "p", answers: ["a"], modelAnswer: "a" }] }];
+    const t = timeUp(initialState(tr), tr);
+    expect(selfMark(t, tr, true)).toBe(t);
+  });
+
+  it("is a no-op for open items", () => {
+    const op: Exercise[] = [{ type: "open", title: "O", instruction: "i", items: [{ prompt: "p", rubric: "r" }] }];
+    const s = initialState(op);
+    expect(timeUp(s, op)).toBe(s);
   });
 });
