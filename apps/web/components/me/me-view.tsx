@@ -8,11 +8,12 @@ import { BlockError, BlockLoading } from "./block-states";
 import { ContinueCard } from "./continue-card";
 import { HistoryList } from "./history-list";
 import { LevelProgressList } from "./level-progress-list";
+import { Streak } from "./streak";
 import { useMeData } from "./use-me-data";
 
 /** `roadmap` is null when the server could not load it: the blocks that need it show the error state. */
 export const MeView = ({ roadmap }: { roadmap: Roadmap | null }) => {
-  const { source, progress, attempts, reload } = useMeData();
+  const { source, progress, attempts, guestAttempts, reload } = useMeData();
   const now = useMemo(() => new Date(), [attempts]);
 
   const firstLesson = roadmap ? nextLesson(roadmap, []) : null;
@@ -26,6 +27,8 @@ export const MeView = ({ roadmap }: { roadmap: Roadmap | null }) => {
           Bạn đang học với tư cách khách: tiến độ lưu trên máy này. Đăng nhập (góc trên) để lưu và đồng bộ.
         </p>
       ) : null}
+
+      <Streak source={source} guestAttempts={guestAttempts} />
 
       {!roadmap || progress.status === "error" ? (
         <BlockError onRetry={reload} />

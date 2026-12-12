@@ -89,3 +89,6 @@ export const buildHistory = (
 
 export const levelProgressLabel = (completed: number, total: number): string =>
   total === 0 ? "Đang soạn" : `${completed}/${total}`;
+
+/** AC8: "3 ngày liên tiếp"; null (hide the block) when there is no streak. */
+export const streakLabel = (days: number): string | null => (days > 0 ? `${days} ngày liên tiếp` : null);

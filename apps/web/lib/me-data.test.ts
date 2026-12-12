@@ -1,6 +1,6 @@
 import type { AttemptSummary, Roadmap } from "@ielts/shared";
 import { describe, expect, it } from "vitest";
-import { buildHistory, chooseSource, formatWhen, guestAttemptsToSummaries, levelProgressLabel } from "./me-data";
+import { buildHistory, chooseSource, formatWhen, guestAttemptsToSummaries, levelProgressLabel, streakLabel } from "./me-data";
 
 const now = new Date("2026-12-12T10:00:00Z"); // 17:00 in Vietnam
 
@@ -65,5 +65,12 @@ describe("guest attempts and labels", () => {
   it("labels empty levels as being written", () => {
     expect(levelProgressLabel(0, 0)).toBe("Đang soạn");
     expect(levelProgressLabel(2, 5)).toBe("2/5");
+  });
+});
+
+describe("streakLabel", () => {
+  it("hides when there is no streak", () => {
+    expect(streakLabel(0)).toBeNull();
+    expect(streakLabel(3)).toBe("3 ngày liên tiếp");
   });
 });
