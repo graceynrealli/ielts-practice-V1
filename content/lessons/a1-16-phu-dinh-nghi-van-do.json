@@ -1,0 +1,856 @@
+{
+  "id": "a1-16-phu-dinh-nghi-van-do",
+  "slug": "phu-dinh-nghi-van-do",
+  "title": "Bài 16: Phủ định và nghi vấn với do",
+  "level": "A1",
+  "order": 16,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "“Do” là người trợ giúp của động từ thường",
+      "body": "do / does / don’t / doesn’t. Trong tiếng Việt, muốn phủ định ta chỉ cần thêm chữ **“không”**, muốn hỏi ta thêm **“có … không?”**. Tiếng Anh thì khác: với **động từ thường** (like, play, work, eat…) ở thì hiện tại đơn, ta phải mượn một **trợ động từ** là **do** hoặc **does**."
+    },
+    {
+      "type": "table",
+      "title": "Ba dạng câu với động từ play",
+      "headers": [
+        "Dạng câu",
+        "Tiếng Anh",
+        "Nghĩa"
+      ],
+      "rows": [
+        [
+          "Khẳng định",
+          "She plays tennis.",
+          "Cô ấy chơi tennis."
+        ],
+        [
+          "Phủ định",
+          "She doesn’t play tennis.",
+          "Cô ấy không chơi tennis."
+        ],
+        [
+          "Nghi vấn",
+          "Does she play tennis?",
+          "Cô ấy có chơi tennis không?"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Chọn do hay does",
+      "headers": [
+        "Chủ ngữ",
+        "Trợ động từ"
+      ],
+      "rows": [
+        [
+          "I / You / We / They",
+          "do · don’t (= do not)"
+        ],
+        [
+          "He / She / It",
+          "does · doesn’t (= does not)"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Chữ -s “nhảy” từ động từ sang does",
+      "body": "Chữ **-s** “nhảy” từ động từ sang **does**. Động từ chính quay về nguyên mẫu: play, không phải plays."
+    },
+    {
+      "type": "example",
+      "en": "I like cats. → I don’t like cats.",
+      "vi": "Tôi thích mèo. → Tôi không thích mèo."
+    },
+    {
+      "type": "example",
+      "en": "He works here. → He doesn’t work here.",
+      "vi": "Anh ấy làm việc ở đây. → Anh ấy không làm việc ở đây."
+    },
+    {
+      "type": "example",
+      "en": "You speak English. → Do you speak English?",
+      "vi": "Bạn nói tiếng Anh. → Bạn có nói tiếng Anh không?"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Mẹo nhớ",
+      "body": "“Có **does** thì động từ **bỏ -s**.” Chữ -s chỉ xuất hiện **một lần** trong câu: hoặc ở động từ (She play**s**), hoặc ở does (She doe**s**n’t play)."
+    },
+    {
+      "type": "text",
+      "title": "Câu phủ định: don’t / doesn’t + động từ nguyên mẫu",
+      "body": "Công thức: **I / You / We / They** + **don’t** + V nguyên mẫu + …\n**He / She / It** + **doesn’t** + V nguyên mẫu + …"
+    },
+    {
+      "type": "example",
+      "en": "We don’t eat meat.",
+      "vi": "Chúng tôi không ăn thịt."
+    },
+    {
+      "type": "example",
+      "en": "My sister doesn’t drink coffee.",
+      "vi": "Chị gái tôi không uống cà phê.",
+      "note": "My sister = she → doesn’t"
+    },
+    {
+      "type": "example",
+      "en": "It doesn’t rain much here.",
+      "vi": "Ở đây trời không mưa nhiều."
+    },
+    {
+      "type": "text",
+      "body": "Dạng đầy đủ **do not / does not** dùng trong văn viết trang trọng (IELTS Writing). Dạng rút gọn **don’t / doesn’t** dùng khi nói (IELTS Speaking) và viết thân mật."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Chú ý",
+      "body": "Danh từ số ít (my mother, Lan, the shop) dùng như He/She/It → **doesn’t**. Danh từ số nhiều (my parents, students) dùng như They → **don’t**."
+    },
+    {
+      "type": "text",
+      "title": "Câu hỏi Yes/No: Do / Does đứng đầu câu",
+      "body": "Công thức: **Do** + I / you / we / they + V nguyên mẫu + …?\n**Does** + he / she / it + V nguyên mẫu + …?"
+    },
+    {
+      "type": "example",
+      "en": "Do you live in Hanoi?",
+      "vi": "Bạn có sống ở Hà Nội không?"
+    },
+    {
+      "type": "example",
+      "en": "Does your father work at night?",
+      "vi": "Bố bạn có làm việc ban đêm không?"
+    },
+    {
+      "type": "example",
+      "en": "Do your friends like football?",
+      "vi": "Bạn bè của bạn có thích bóng đá không?"
+    },
+    {
+      "type": "text",
+      "title": "Khi nào KHÔNG dùng do / does?",
+      "body": "**Với to be (am / is / are):** She **isn’t** busy. / **Are** you tired? Không nói “She doesn’t busy” hay “Do you tired?”\n**Với can, will, should…:** I **can’t** swim. / **Can** you cook? Không nói “I don’t can swim”.\n**“Have” là động từ thường**, nên vẫn dùng do: **Do** you have a car? I **don’t** have time. (Bạn có xe hơi không? Tôi không có thời gian.)"
+    },
+    {
+      "type": "text",
+      "title": "Trả lời ngắn: lặp lại trợ động từ",
+      "body": "Khi trả lời câu hỏi Do/Does, ta **không lặp lại động từ chính**. Ta dùng lại **do / does / don’t / doesn’t**."
+    },
+    {
+      "type": "table",
+      "title": "Trả lời ngắn",
+      "headers": [
+        "Câu hỏi",
+        "Có",
+        "Không"
+      ],
+      "rows": [
+        [
+          "Do you like tea?",
+          "Yes, I do.",
+          "No, I don’t."
+        ],
+        [
+          "Does she cook?",
+          "Yes, she does.",
+          "No, she doesn’t."
+        ],
+        [
+          "Do they have a dog?",
+          "Yes, they do.",
+          "No, they don’t."
+        ],
+        [
+          "Does your brother play games?",
+          "Yes, he does.",
+          "No, he doesn’t."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Mẹo IELTS Speaking Part 1",
+      "body": "Giám khảo hay hỏi “Do you like…?”, “Do you often…?”. Đừng chỉ nói “Yes.” Hãy trả lời ngắn rồi thêm một câu giải thích: “Yes, I do. I read books every evening.” / “No, I don’t. I don’t have much free time.”"
+    },
+    {
+      "type": "text",
+      "title": "Dấu hiệu nhận biết",
+      "body": "**1. Khi dịch từ tiếng Việt**\nCâu có **“không” + động từ thường** (không thích, không đi, không có…) → **don’t / doesn’t** + V. Ví dụ: Tôi không biết. → I don’t know.\nCâu hỏi **“có … không?”** với động từ thường → **Do / Does** … ? Ví dụ: Bạn có hiểu không? → Do you understand?\nNhưng “không” + tính từ (không bận, không mệt) → dùng **to be**: I’m not tired."
+    },
+    {
+      "type": "text",
+      "body": "**2. Câu nói về thói quen, sự thật**\nCâu có **every day, usually, often, at weekends, on Mondays** là thì hiện tại đơn, nên phủ định và câu hỏi dùng do/does."
+    },
+    {
+      "type": "example",
+      "en": "Do you usually get up early?",
+      "vi": "Bạn có thường dậy sớm không?"
+    },
+    {
+      "type": "example",
+      "en": "He doesn’t work at weekends.",
+      "vi": "Anh ấy không làm việc vào cuối tuần."
+    },
+    {
+      "type": "text",
+      "body": "**3. Nhìn chủ ngữ để chọn do hay does**\nChủ ngữ là **he, she, it, tên một người, danh từ số ít** → **does / doesn’t**. Còn lại → **do / don’t**."
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "She doesn’t likes cats.",
+          "She doesn’t like cats.",
+          "Có doesn’t rồi thì động từ bỏ -s. Chữ -s chỉ xuất hiện một lần."
+        ],
+        [
+          "Does he plays football?",
+          "Does he play football?",
+          "Sau Does, động từ về nguyên mẫu."
+        ],
+        [
+          "I not like vegetables.",
+          "I don’t like vegetables.",
+          "Tiếng Anh không đặt “not” ngay trước động từ thường. Phải có trợ động từ: don’t."
+        ],
+        [
+          "He don’t eat breakfast.",
+          "He doesn’t eat breakfast.",
+          "He / She / It đi với doesn’t."
+        ],
+        [
+          "Are you like music?",
+          "Do you like music?",
+          "“Bạn có thích…” không phải là “are”. Like là động từ thường → dùng Do."
+        ],
+        [
+          "You like coffee?",
+          "Do you like coffee?",
+          "Câu hỏi Yes/No cần Do/Does đứng đầu. Chỉ lên giọng là chưa đủ trong IELTS."
+        ],
+        [
+          "Yes, I like. / Yes, I have.",
+          "Yes, I do.",
+          "Trả lời ngắn lặp lại trợ động từ do/does, không lặp động từ chính."
+        ],
+        [
+          "She doesn’t busy.",
+          "She isn’t busy.",
+          "Busy là tính từ, câu dùng to be. To be không đi với do."
+        ],
+        [
+          "I don’t can swim.",
+          "I can’t swim.",
+          "Can tự phủ định được: can’t. Không thêm don’t."
+        ],
+        [
+          "My parents doesn’t live here.",
+          "My parents don’t live here.",
+          "My parents = they (số nhiều) → don’t."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Loại câu",
+        "I / You / We / They",
+        "He / She / It"
+      ],
+      "rows": [
+        [
+          "Khẳng định",
+          "I work.",
+          "She works."
+        ],
+        [
+          "Phủ định",
+          "S + don’t + V. Ví dụ: I don’t work.",
+          "S + doesn’t + V. Ví dụ: She doesn’t work."
+        ],
+        [
+          "Câu hỏi",
+          "Do + S + V? Ví dụ: Do you work?",
+          "Does + S + V? Ví dụ: Does she work?"
+        ],
+        [
+          "Trả lời Có",
+          "Yes, I do.",
+          "Yes, she does."
+        ],
+        [
+          "Trả lời Không",
+          "No, I don’t.",
+          "No, she doesn’t."
+        ],
+        [
+          "Không dùng do với",
+          "to be (am/is/are), can, will, should, must…",
+          "to be (am/is/are), can, will, should, must…"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng sở thích của Minh và Lan (dùng cho Cấp 3)",
+      "headers": [
+        "Sở thích",
+        "Minh",
+        "Lan"
+      ],
+      "rows": [
+        [
+          "like coffee",
+          "✓ (có)",
+          "✗ (không)"
+        ],
+        [
+          "play football",
+          "✓ (có)",
+          "✗ (không)"
+        ],
+        [
+          "read books",
+          "✗ (không)",
+          "✓ (có)"
+        ],
+        [
+          "get up early",
+          "✗ (không)",
+          "✓ (có)"
+        ],
+        [
+          "have a cat",
+          "✗ (không)",
+          "✗ (không)"
+        ]
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "title": "Cấp 1 · Nhận biết",
+      "instruction": "Chạm vào trợ động từ (do / does / don’t / doesn’t) trong mỗi câu.",
+      "items": [
+        {
+          "sentence": "I don’t like coffee.",
+          "answerIndex": 1,
+          "explanation": "Tôi không thích cà phê. I → don’t."
+        },
+        {
+          "sentence": "Does she work here?",
+          "answerIndex": 0,
+          "explanation": "Cô ấy có làm việc ở đây không? She → Does."
+        },
+        {
+          "sentence": "They do not eat meat.",
+          "answerIndex": 1,
+          "explanation": "Họ không ăn thịt. Do not là dạng đầy đủ của don’t."
+        },
+        {
+          "sentence": "He doesn’t play games.",
+          "answerIndex": 1,
+          "explanation": "Anh ấy không chơi game. He → doesn’t."
+        },
+        {
+          "sentence": "Do you speak English?",
+          "answerIndex": 0,
+          "explanation": "Bạn có nói tiếng Anh không? You → Do."
+        },
+        {
+          "sentence": "My cat doesn’t drink milk.",
+          "answerIndex": 2,
+          "explanation": "Con mèo của tôi không uống sữa. My cat = it → doesn’t."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "title": "Cấp 2 · Chọn đáp án đúng",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "___ you like tea?",
+          "options": [
+            "Do",
+            "Does",
+            "Are"
+          ],
+          "answer": 0,
+          "explanation": "You đi với Do. Like là động từ thường nên không dùng Are."
+        },
+        {
+          "prompt": "___ your brother live in Hanoi?",
+          "options": [
+            "Do",
+            "Does",
+            "Is"
+          ],
+          "answer": 1,
+          "explanation": "Your brother = he → Does."
+        },
+        {
+          "prompt": "She ___ like spicy food.",
+          "options": [
+            "don’t",
+            "doesn’t",
+            "isn’t"
+          ],
+          "answer": 1,
+          "explanation": "She → doesn’t. Like là động từ thường nên không dùng isn’t."
+        },
+        {
+          "prompt": "We ___ watch TV in the morning.",
+          "options": [
+            "doesn’t",
+            "don’t",
+            "aren’t"
+          ],
+          "answer": 1,
+          "explanation": "We → don’t."
+        },
+        {
+          "prompt": "Does he ___ to school by bus?",
+          "options": [
+            "go",
+            "goes",
+            "going"
+          ],
+          "answer": 0,
+          "explanation": "Sau Does, động từ để nguyên mẫu: go."
+        },
+        {
+          "prompt": "My parents ___ drink coffee.",
+          "options": [
+            "doesn’t",
+            "don’t",
+            "not"
+          ],
+          "answer": 1,
+          "explanation": "My parents = they (số nhiều) → don’t."
+        },
+        {
+          "prompt": "Do you have a car? – Yes, ___",
+          "options": [
+            "I do.",
+            "I have.",
+            "I am."
+          ],
+          "answer": 0,
+          "explanation": "Trả lời ngắn lặp lại trợ động từ: Yes, I do."
+        },
+        {
+          "prompt": "Does Lan cook? – No, ___",
+          "options": [
+            "she don’t.",
+            "she doesn’t.",
+            "she isn’t."
+          ],
+          "answer": 1,
+          "explanation": "Câu hỏi dùng Does → trả lời No, she doesn’t."
+        },
+        {
+          "prompt": "Câu nào đúng?",
+          "options": [
+            "He doesn’t works on Sunday.",
+            "He don’t work on Sunday.",
+            "He doesn’t work on Sunday."
+          ],
+          "answer": 2,
+          "explanation": "He → doesn’t, và động từ bỏ -s: work."
+        },
+        {
+          "prompt": "“Bạn có thích âm nhạc không?”",
+          "options": [
+            "Are you like music?",
+            "Do you like music?",
+            "You like music?"
+          ],
+          "answer": 1,
+          "explanation": "“Có … không” với động từ thường like → Do you like…?"
+        },
+        {
+          "prompt": "___ it rain a lot in Hue?",
+          "options": [
+            "Do",
+            "Does",
+            "Is"
+          ],
+          "answer": 1,
+          "explanation": "It → Does. Rain là động từ thường."
+        },
+        {
+          "prompt": "“Tôi không đói.” I ___ hungry.",
+          "options": [
+            "don’t",
+            "am not",
+            "doesn’t"
+          ],
+          "answer": 1,
+          "explanation": "Hungry là tính từ, câu dùng to be: I am not hungry. Không dùng do."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "title": "Cấp 3 · Điền theo bảng sở thích",
+      "instruction": "Nhìn bảng sở thích của Minh và Lan ở phần giải thích (✓ = có, ✗ = không): Minh thích cà phê và chơi bóng đá, không đọc sách, không dậy sớm; Lan không thích cà phê, không chơi bóng đá, đọc sách và dậy sớm; hai bạn đều không có mèo. Điền một hoặc hai từ vào chỗ trống. Ví dụ: doesn’t like.",
+      "items": [
+        {
+          "prompt": "Minh likes coffee, but Lan ___ (like) coffee.",
+          "answers": [
+            "doesn’t like",
+            "does not like"
+          ],
+          "explanation": "Lan = she → doesn’t + like (nguyên mẫu)."
+        },
+        {
+          "prompt": "Minh ___ (read) books.",
+          "answers": [
+            "doesn’t read",
+            "does not read"
+          ],
+          "explanation": "Minh không đọc sách (✗). Minh = he → doesn’t read."
+        },
+        {
+          "prompt": "Minh and Lan ___ (have) a cat.",
+          "answers": [
+            "don’t have",
+            "do not have"
+          ],
+          "explanation": "Minh and Lan = they → don’t have."
+        },
+        {
+          "prompt": "Does Lan get up early? – Yes, ___.",
+          "answers": [
+            "she does"
+          ],
+          "explanation": "Lan dậy sớm (✓). Trả lời ngắn: Yes, she does."
+        },
+        {
+          "prompt": "Does Minh read books? – No, ___.",
+          "answers": [
+            "he doesn’t",
+            "he does not"
+          ],
+          "explanation": "Minh không đọc sách (✗): No, he doesn’t."
+        },
+        {
+          "prompt": "___ Minh play football? – Yes, he does.",
+          "answers": [
+            "does"
+          ],
+          "explanation": "Minh = he → Does."
+        },
+        {
+          "prompt": "Do Minh and Lan have a cat? – No, ___.",
+          "answers": [
+            "they don’t",
+            "they do not"
+          ],
+          "explanation": "Hai bạn = they → No, they don’t."
+        },
+        {
+          "prompt": "___ Lan like coffee? – No, she doesn’t.",
+          "answers": [
+            "does"
+          ],
+          "explanation": "Lan = she → Does."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.",
+      "items": [
+        {
+          "prompt": "Ghép 4 ô thành câu:",
+          "words": [
+            "I",
+            "don’t",
+            "like",
+            "fish"
+          ],
+          "answer": "I don’t like fish.",
+          "explanation": "S + don’t + V."
+        },
+        {
+          "prompt": "Ghép 4 ô thành câu:",
+          "words": [
+            "she",
+            "doesn’t",
+            "drive",
+            "a car"
+          ],
+          "answer": "She doesn’t drive a car.",
+          "explanation": "She → doesn’t + drive (không -s)."
+        },
+        {
+          "prompt": "Ghép 5 ô thành câu:",
+          "words": [
+            "do",
+            "you",
+            "speak",
+            "English",
+            "?"
+          ],
+          "answer": "Do you speak English?",
+          "explanation": "Do + you + V…?"
+        },
+        {
+          "prompt": "Ghép 5 ô thành câu:",
+          "words": [
+            "does",
+            "your father",
+            "work",
+            "at night",
+            "?"
+          ],
+          "answer": "Does your father work at night?",
+          "explanation": "Does + chủ ngữ + V nguyên mẫu…?"
+        },
+        {
+          "prompt": "Ghép 4 ô thành câu:",
+          "words": [
+            "my friends",
+            "don’t",
+            "live",
+            "near here"
+          ],
+          "answer": "My friends don’t live near here.",
+          "explanation": "My friends = they → don’t."
+        },
+        {
+          "prompt": "Ghép 6 ô thành câu:",
+          "words": [
+            "does",
+            "it",
+            "rain",
+            "a lot",
+            "in winter",
+            "?"
+          ],
+          "answer": "Does it rain a lot in winter?",
+          "explanation": "It → Does. Rain giữ nguyên mẫu."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa (từ đúng hoặc cả câu đúng). Riêng câu thiếu từ, hãy chạm vào từ đứng sai chỗ rồi gõ cả cụm hoặc cả câu đã sửa.",
+      "items": [
+        {
+          "sentence": "She doesn’t likes cats.",
+          "wrongIndex": 2,
+          "correction": "She doesn’t like cats.",
+          "accepted": [
+            "like",
+            "She doesn’t like cats.",
+            "She does not like cats."
+          ],
+          "explanation": "Có doesn’t thì động từ bỏ -s: like."
+        },
+        {
+          "sentence": "Does he plays the guitar?",
+          "wrongIndex": 2,
+          "correction": "Does he play the guitar?",
+          "accepted": [
+            "play",
+            "Does he play the guitar?"
+          ],
+          "explanation": "Sau Does, động từ nguyên mẫu: play."
+        },
+        {
+          "sentence": "I not like vegetables.",
+          "wrongIndex": 1,
+          "correction": "I don’t like vegetables.",
+          "accepted": [
+            "don’t",
+            "do not",
+            "I don’t like vegetables.",
+            "I do not like vegetables."
+          ],
+          "explanation": "Phủ định động từ thường cần don’t."
+        },
+        {
+          "sentence": "He don’t eat breakfast.",
+          "wrongIndex": 1,
+          "correction": "He doesn’t eat breakfast.",
+          "accepted": [
+            "doesn’t",
+            "does not",
+            "He doesn’t eat breakfast.",
+            "He does not eat breakfast."
+          ],
+          "explanation": "He → doesn’t."
+        },
+        {
+          "sentence": "Do she work in a bank?",
+          "wrongIndex": 0,
+          "correction": "Does she work in a bank?",
+          "accepted": [
+            "Does",
+            "Does she work in a bank?"
+          ],
+          "explanation": "She → Does."
+        },
+        {
+          "sentence": "You like pizza?",
+          "wrongIndex": 0,
+          "correction": "Do you like pizza?",
+          "accepted": [
+            "Do you",
+            "Do you like pizza?",
+            "Do"
+          ],
+          "explanation": "Câu hỏi Yes/No cần Do ở đầu câu."
+        },
+        {
+          "sentence": "Are you live in Da Nang?",
+          "wrongIndex": 0,
+          "correction": "Do you live in Da Nang?",
+          "accepted": [
+            "Do",
+            "Do you live in Da Nang?",
+            "Do you live in Danang?"
+          ],
+          "explanation": "Live là động từ thường → Do, không phải Are."
+        },
+        {
+          "sentence": "Do you have a pen? – Yes, I have.",
+          "wrongIndex": 8,
+          "correction": "Do you have a pen? – Yes, I do.",
+          "accepted": [
+            "do",
+            "I do",
+            "Do you have a pen? – Yes, I do.",
+            "Do you have a pen? Yes, I do."
+          ],
+          "explanation": "Trả lời ngắn lặp lại trợ động từ: Yes, I do."
+        },
+        {
+          "sentence": "She doesn’t busy today.",
+          "wrongIndex": 1,
+          "correction": "She isn’t busy today.",
+          "accepted": [
+            "isn’t",
+            "is not",
+            "’s not",
+            "She isn’t busy today.",
+            "She is not busy today.",
+            "She’s not busy today."
+          ],
+          "explanation": "Busy là tính từ → dùng to be: She isn’t busy."
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "title": "Cấp 6 · Dịch sang tiếng Anh",
+      "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Nếu khác câu mẫu, hãy tự kiểm tra: đã có do/does chưa, động từ đã bỏ -s chưa?",
+      "items": [
+        {
+          "prompt": "Tôi không thích trà sữa.",
+          "answers": [
+            "I don’t like milk tea.",
+            "I do not like milk tea.",
+            "I don’t like bubble tea.",
+            "I do not like bubble tea."
+          ],
+          "hint": "I → don’t + like.",
+          "modelAnswer": "I don’t like milk tea."
+        },
+        {
+          "prompt": "Anh ấy không làm việc vào thứ Bảy.",
+          "answers": [
+            "He doesn’t work on Saturday.",
+            "He doesn’t work on Saturdays.",
+            "He does not work on Saturday.",
+            "He does not work on Saturdays."
+          ],
+          "hint": "He → doesn’t + work (không -s).",
+          "modelAnswer": "He doesn’t work on Saturday."
+        },
+        {
+          "prompt": "Bạn có nói tiếng Anh không?",
+          "answers": [
+            "Do you speak English?"
+          ],
+          "hint": "“Có … không” với động từ thường → Do you…?",
+          "modelAnswer": "Do you speak English?"
+        },
+        {
+          "prompt": "Mẹ bạn có nấu ăn mỗi ngày không?",
+          "answers": [
+            "Does your mother cook every day?",
+            "Does your mom cook every day?",
+            "Does your mum cook every day?"
+          ],
+          "hint": "Your mother = she → Does. Cook giữ nguyên mẫu.",
+          "modelAnswer": "Does your mother cook every day?"
+        },
+        {
+          "prompt": "Họ không sống ở Hà Nội.",
+          "answers": [
+            "They don’t live in Hanoi.",
+            "They do not live in Hanoi.",
+            "They don’t live in Ha Noi.",
+            "They do not live in Ha Noi."
+          ],
+          "hint": "They → don’t + live.",
+          "modelAnswer": "They don’t live in Hanoi."
+        },
+        {
+          "prompt": "Em gái tôi không có điện thoại.",
+          "answers": [
+            "My sister doesn’t have a phone.",
+            "My younger sister doesn’t have a phone.",
+            "My little sister doesn’t have a phone.",
+            "My sister does not have a phone."
+          ],
+          "hint": "Have là động từ thường. My sister = she → doesn’t have (không phải has).",
+          "modelAnswer": "My sister doesn’t have a phone."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "title": "Cấp 7 · Trả lời kiểu IELTS Speaking Part 1",
+      "instruction": "Ba câu hỏi IELTS Speaking Part 1: hãy trả lời ngắn rồi thêm một câu, sau đó so với câu mẫu. Tự kiểm tra: câu trả lời ngắn đã lặp lại do/does chưa? Động từ sau do/does/don’t/doesn’t đã bỏ -s chưa?",
+      "items": [
+        {
+          "prompt": "Trả lời: Do you like reading?",
+          "rubric": "Trả lời ngắn bằng Yes, I do. / No, I don’t. (lặp lại trợ động từ), rồi thêm một câu giải thích bằng hiện tại đơn.",
+          "sample": "Yes, I do. I read a few pages every evening. / No, I don’t. I prefer watching films."
+        },
+        {
+          "prompt": "Trả lời: Does your family live in a big city?",
+          "rubric": "Trả lời ngắn bằng Yes, it does. / No, it doesn’t. (family xem như “it”), rồi thêm một câu; động từ sau does/doesn’t bỏ -s.",
+          "sample": "Yes, it does. We live in Ho Chi Minh City. / No, it doesn’t. We live in a small town."
+        },
+        {
+          "prompt": "Trả lời: Do you often cook at home?",
+          "rubric": "Trả lời ngắn bằng Yes, I do. / No, I don’t., rồi thêm một câu giải thích; có thể dùng trạng từ tần suất (usually, most days).",
+          "sample": "Yes, I do. I cook dinner most days. / No, I don’t. I usually eat out with my friends."
+        }
+      ]
+    }
+  ]
+}
