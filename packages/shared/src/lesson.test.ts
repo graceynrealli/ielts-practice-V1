@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { lessonSchema } from "./lesson";
+import { catalogIssues, lessonContentIssues } from "./content-rules";
 import { trackSchema } from "./index";
 
 const lessonsDir = join(__dirname, "../../../content/lessons");
@@ -147,6 +148,10 @@ describe.each(files)("content/lessons/%s", (file) => {
     }
   });
 
+  it("passes the shared content rules", () => {
+    expect(lessonContentIssues(lesson)).toEqual([]);
+  });
+
   it("translate items list their model answer as accepted", () => {
     for (const ex of lesson.exercises) {
       if (ex.type !== "translate") continue;
@@ -155,5 +160,54 @@ describe.each(files)("content/lessons/%s", (file) => {
         expect(item.answers.map(norm)).toContain(norm(item.modelAnswer));
       }
     }
+  });
+});
+
+const base = {
+  id: "a1-00-x", slug: "x", title: "x", level: "A1", order: 1, version: 1,
+  sections: [{ type: "text", body: "x" }],
+};
+
+describe("fix alsoWrong", () => {
+  const exercise = (item: object) => ({
+    ...base,
+    exercises: [{ type: "fix", title: "t", instruction: "i", items: [item] }],
+  });
+  const fix = { sentence: "She go to school every days", wrongIndex: 1, correction: "goes", explanation: "e" };
+
+  it("accepts another wrong word with its own correction", () => {
+    const ok = lessonSchema.safeParse(exercise({ ...fix, alsoWrong: [{ index: 5, correction: "day" }] }));
+    expect(ok.success).toBe(true);
+  });
+
+  it("rejects an index that repeats the main one or points outside the sentence", () => {
+    expect(lessonSchema.safeParse(exercise({ ...fix, alsoWrong: [{ index: 1, correction: "x" }] })).success).toBe(false);
+    expect(lessonSchema.safeParse(exercise({ ...fix, alsoWrong: [{ index: 9, correction: "x" }] })).success).toBe(false);
+  });
+});
+
+describe("catalogIssues", () => {
+  it("flags duplicate id, slug and position", () => {
+    const a = { id: "a1-01-x", slug: "x", level: "A1", order: 1 };
+    expect(catalogIssues([a, { ...a }]).map((i) => i.path).sort()).toEqual(["id", "order", "slug"]);
+    expect(catalogIssues([a, { id: "a1-02-y", slug: "y", level: "A1", order: 2 }])).toEqual([]);
+  });
+});
+
+describe("lessonContentIssues", () => {
+  const lesson = (exercises: unknown) => lessonSchema.parse({ ...base, exercises });
+  it("flags duplicate options, order sentences with other words, and a correction equal to the wrong word", () => {
+    const issues = lessonContentIssues(
+      lesson([
+        { type: "choice", title: "t", instruction: "i", items: [{ prompt: "p", options: ["a", "A"], answer: 0, explanation: "e" }] },
+        { type: "order", title: "t", instruction: "i", items: [{ prompt: "p", words: ["I", "am", "ok"], answer: "I am fine", explanation: "e" }] },
+        { type: "fix", title: "t", instruction: "i", items: [{ sentence: "She go there", wrongIndex: 1, correction: "go", explanation: "e" }] },
+      ]),
+    );
+    expect(issues.map((i) => i.path)).toEqual([
+      "exercises.0.items.0.options",
+      "exercises.1.items.0.answer",
+      "exercises.2.items.0.correction",
+    ]);
   });
 });

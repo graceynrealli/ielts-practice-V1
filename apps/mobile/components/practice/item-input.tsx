@@ -1,4 +1,4 @@
-import { splitWords, type Exercise, type ItemResponse } from "@ielts/shared";
+import { fixTargets, splitWords, type Exercise, type ItemResponse } from "@ielts/shared";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { InlineText } from "../inline-text";
@@ -148,7 +148,7 @@ function FixInput({ exercise, itemIndex, locked, onChange }: SubProps<Of<"fix">>
             key={index}
             label={word}
             selected={picked === index}
-            status={locked ? (index === item.wrongIndex ? "right" : picked === index ? "wrong" : undefined) : undefined}
+            status={locked ? (fixTargets(item).some((t) => t.index === index) ? "right" : picked === index ? "wrong" : undefined) : undefined}
             disabled={locked}
             onPress={() => {
               setPicked(index);

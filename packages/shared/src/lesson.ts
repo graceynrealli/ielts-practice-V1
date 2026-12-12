@@ -60,10 +60,20 @@ export const fillItemSchema = z.object({
 const pointsAtWord = (sentence: string, index: number): boolean =>
   /[\p{L}\p{N}]/u.test(sentence.trim().split(/\s+/)[index] ?? "");
 
+/** Another plausible wrong word of a `fix` sentence, with the answer expected when the learner taps it. */
+export const fixAlternativeSchema = z.object({
+  index: z.number().int().nonnegative(),
+  correction: z.string().min(1),
+  /** Accepted typed answers; defaults to `[correction]`. Ignored when the item has `remove: true`. */
+  accepted: z.array(z.string().min(1)).min(1).optional(),
+});
+
 export const fixItemSchema = z
   .object({
     sentence: z.string().min(1),
     wrongIndex: z.number().int().nonnegative(),
+    /** Other words that are also acceptable to tap (a sentence can have two plausible wrong words). */
+    alsoWrong: z.array(fixAlternativeSchema).min(1).optional(),
     /** Shown to the learner; when `remove` is true it is display-only (nothing is typed). */
     correction: z.string().min(1),
     /** true: the learner only taps the wrong word, no text box. */
@@ -75,6 +85,19 @@ export const fixItemSchema = z
   })
   .refine((i) => pointsAtWord(i.sentence, i.wrongIndex), {
     message: "wrongIndex must point at a word of the sentence, not punctuation",
+  })
+  .superRefine((item, ctx) => {
+    const seen = new Set<number>([item.wrongIndex]);
+    (item.alsoWrong ?? []).forEach((alt, i) => {
+      const path = ["alsoWrong", i, "index"];
+      if (!pointsAtWord(item.sentence, alt.index)) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path, message: "alsoWrong index must point at a word of the sentence" });
+      }
+      if (seen.has(alt.index)) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path, message: "alsoWrong index repeats another wrong index" });
+      }
+      seen.add(alt.index);
+    });
   });
 
 /** Tap the right word of `sentence` (space-separated tokens). */
