@@ -58,7 +58,7 @@ Ngoài phạm vi:
 
 **Lưu kết quả**
 - AC13: Bấm bắt đầu cấp đầu tiên của bài thì bài thành "Đang học" (không hạ bài đã "Hoàn thành").
-- AC14: Xong bài, người đã đăng nhập: ghi một lần làm (`attempts`) và đặt tiến độ "Hoàn thành" với điểm; điểm hiển thị là điểm cao nhất.
+- AC14: Xong bài, người đã đăng nhập: ghi một lần làm (`attempts`) và đặt tiến độ "Hoàn thành" với điểm nếu bài đạt (AC27); chưa đạt thì chỉ ghi lần làm; điểm hiển thị là điểm cao nhất.
 - AC15: Khách: kết quả ghi trên máy, mở lại vẫn còn.
 - AC16: Gửi lên server lỗi (mất mạng, 5xx): không mất kết quả; hiện "Đã lưu trên máy, sẽ đồng bộ khi có mạng"; tự gửi lại khi mở app lần sau hoặc khi có mạng; không gửi trùng một lần làm hai lần.
 - AC17 (nên có): thoát giữa chừng rồi mở lại đúng bài trên cùng thiết bị thì hỏi "Tiếp tục từ câu đang làm?".
@@ -102,5 +102,5 @@ Ngoài phạm vi:
 | content | Không đổi |
 
 ## 8. Câu hỏi mở
-- Q2 và Q3 (brief) đã có mặc định như mục 4. Nếu grace muốn bài hoàn thành phải đạt ngưỡng (ví dụ 60%) thì đổi AC5/AC14.
+- Q2 và Q3 (brief) đã có mặc định như mục 4. Đã đổi ngày 2026-12-12: bài phải đạt 70% mới hoàn thành (AC27, AC28). Máy chủ chưa kiểm tra điều này (client gửi `completes`); ghi nhận là rủi ro đã biết.
 - Điểm do máy khách tự tính và gửi lên; server không chấm lại. Chấp nhận ở MVP vì không có bảng xếp hạng. Nếu sau này có, chấm lại ở server.

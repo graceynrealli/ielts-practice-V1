@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Exercise } from "./lesson";
-import { buildAnswers, gradeItem, isPassed, scoreOf, timedOutResult, timeLimitSeconds, type PracticeResult } from "./practice";
+import { buildAnswers, gradeItem, canComplete, isPassed, scoreOf, timedOutResult, timeLimitSeconds, type PracticeResult } from "./practice";
 
 const choice: Exercise = {
   type: "choice",
@@ -240,6 +240,20 @@ describe("time limits and pass mark", () => {
     expect(timeLimitSeconds("choice")).toBe(20);
     expect(timeLimitSeconds("translate")).toBe(90);
     expect(timeLimitSeconds("open")).toBeNull();
+  });
+
+  it("lists the whole time table", () => {
+    const types = ["choice", "tap", "fill", "fix", "order", "translate", "open"] as const;
+    expect(types.map((t) => timeLimitSeconds(t))).toEqual([20, 20, 30, 45, 45, 90, null]);
+  });
+
+  it("completes only on a passing full run", () => {
+    const pass = [{ correct: true }, { correct: true }];
+    const fail = [{ correct: true }, { correct: false }];
+    expect(canComplete("full", pass)).toBe(true);
+    expect(canComplete("full", fail)).toBe(false);
+    expect(canComplete("retry", pass)).toBe(false);
+    expect(isPassed([])).toBe(true);
   });
 
   it("passes at exactly PASS_SCORE and fails below it", () => {
