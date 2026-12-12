@@ -6,4 +6,10 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   { rules: { "@typescript-eslint/no-explicit-any": "error" } },
+  {
+    // Expo tooling (Metro, Babel, Jest) requires CommonJS config files.
+    files: ["apps/mobile/*.config.js"],
+    languageOptions: { globals: { module: "writable", require: "readonly", __dirname: "readonly" } },
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
 );
