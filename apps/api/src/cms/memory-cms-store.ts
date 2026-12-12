@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { Permission } from "@ielts/shared";
-import type { AdminUserRow, AuditRow, CmsStore, LessonRow, RoleRow, VersionPatch, VersionRow } from "./cms-store";
+import { DEFAULT_XP_CONFIG, type Permission, type XpValues } from "@ielts/shared";
+import type { AdminUserRow, AuditInput, AuditRow, CmsStore, LessonRow, RoleRow, VersionPatch, VersionRow, XpConfigRow } from "./cms-store";
 import type { MemoryStore } from "../store/memory-store";
 
 /** In-memory CmsStore for tests. `users` lets listUsers see the accounts of a MemoryStore. */
@@ -10,6 +10,7 @@ export class MemoryCmsStore implements CmsStore {
   private readonly roles = new Map<string, RoleRow>();
   private readonly userRoles = new Map<string, Set<string>>();
   readonly audit: AuditRow[] = [];
+  private ownXp: XpConfigRow = { ...DEFAULT_XP_CONFIG, rowVersion: 0, updatedBy: null, updatedAt: new Date() };
 
   constructor(private readonly users?: MemoryStore) {}
 
@@ -118,8 +119,22 @@ export class MemoryCmsStore implements CmsStore {
     return [...this.userRoles.values()].filter((s) => s.has(roleId)).length;
   }
 
-  async appendAudit(entry: { actorId: string | null; action: string; entity: string; entityId: string }): Promise<void> {
-    this.audit.unshift({ id: randomUUID(), createdAt: new Date(), ...entry });
+  async appendAudit(entry: AuditInput): Promise<void> {
+    this.audit.unshift({ id: randomUUID(), createdAt: new Date(), ...entry, detail: entry.detail ?? null });
+  }
+
+  /** Shares the row with the MemoryStore it was built with, so the learner side sees admin changes. */
+  async getXpConfig(): Promise<XpConfigRow> {
+    return { ...(this.users?.xpConfig ?? this.ownXp) };
+  }
+  async updateXpConfig(expected: number, values: XpValues, actorId: string, audit: AuditInput): Promise<XpConfigRow | null> {
+    const current = this.users?.xpConfig ?? this.ownXp;
+    if (current.rowVersion !== expected) return null;
+    const next: XpConfigRow = { ...values, rowVersion: current.rowVersion + 1, updatedBy: actorId, updatedAt: new Date() };
+    if (this.users) this.users.xpConfig = next;
+    else this.ownXp = next;
+    await this.appendAudit(audit);
+    return { ...next };
   }
   async listAudit(limit: number, before?: Date): Promise<AuditRow[]> {
     return this.audit.filter((a) => !before || a.createdAt < before).slice(0, limit);

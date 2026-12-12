@@ -54,4 +54,51 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaCmsStore (postgres)", () =>
     expect(newest?.action).toBe("a2");
     expect((await store.listAudit(5, newest?.createdAt)).map((a) => a.action)).toContain("a1");
   });
+
+  describe("xp config", () => {
+    const entry = (n: number) => ({ actorId: null, action: "xp.config.update", entity: "xp_config", entityId: "1", detail: { old: { easy: 10 }, new: { easy: n } } });
+
+    afterAll(async () => {
+      // Put the default row back for the other suites that share this database.
+      const row = await store.getXpConfig();
+      await store.updateXpConfig(row.rowVersion, { easy: 10, medium: 20, hard: 30 }, "restore", { actorId: null, action: "test.restore", entity: "xp_config", entityId: "1" });
+    });
+
+    it("reads the migrated row", async () => {
+      expect(await store.getXpConfig()).toMatchObject({ rowVersion: expect.any(Number) });
+    });
+
+    it("applies only at the expected version, bumps it, and writes the audit line with detail in the same transaction", async () => {
+      const before = await store.getXpConfig();
+      expect(await store.updateXpConfig(before.rowVersion + 5, { easy: 1, medium: 2, hard: 3 }, "u1", entry(1))).toBeNull();
+      expect(await store.getXpConfig()).toEqual(before);
+
+      const saved = await store.updateXpConfig(before.rowVersion, { easy: 11, medium: 22, hard: 33 }, "u1", entry(11));
+      expect(saved).toMatchObject({ easy: 11, medium: 22, hard: 33, rowVersion: before.rowVersion + 1, updatedBy: "u1" });
+      const newest = (await store.listAudit(50)).find((a) => a.action === "xp.config.update" && a.detail?.["new"] !== undefined && (a.detail["new"] as { easy: number }).easy === 11);
+      expect(newest?.detail).toEqual({ old: { easy: 10 }, new: { easy: 11 } });
+    });
+
+    it("rolls the config back when the audit line cannot be written", async () => {
+      const before = await store.getXpConfig();
+      const circular: Record<string, unknown> = {};
+      circular["self"] = circular;
+      await expect(
+        store.updateXpConfig(before.rowVersion, { easy: 7, medium: 7, hard: 7 }, "u1", { actorId: null, action: "xp.config.update", entity: "xp_config", entityId: "1", detail: circular }),
+      ).rejects.toThrow();
+      expect(await store.getXpConfig()).toEqual(before);
+    });
+
+    it("lets exactly one of several simultaneous updates from the same version win", async () => {
+      const before = await store.getXpConfig();
+      const results = await Promise.all([21, 22, 23, 24, 25, 26].map((n) => store.updateXpConfig(before.rowVersion, { easy: n, medium: 20, hard: 30 }, "u1", entry(n))));
+      expect(results.filter((r) => r !== null)).toHaveLength(1);
+      expect((await store.getXpConfig()).rowVersion).toBe(before.rowVersion + 1);
+    });
+
+    it("keeps plain audit lines without detail as null", async () => {
+      await store.appendAudit({ actorId: null, action: "plain", entity: "lesson", entityId: id });
+      expect((await store.listAudit(5))[0]).toMatchObject({ action: "plain", detail: null });
+    });
+  });
 });

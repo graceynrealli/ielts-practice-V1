@@ -1,7 +1,7 @@
 import { Injectable, OnModuleDestroy } from "@nestjs/common";
 import { Prisma, PrismaClient } from "@prisma/client";
-import { permissionSchema, versionStatusSchema, type Permission } from "@ielts/shared";
-import type { AdminUserRow, AuditRow, CmsStore, LessonRow, RoleRow, VersionPatch, VersionRow } from "./cms-store";
+import { permissionSchema, versionStatusSchema, type Permission, type XpValues } from "@ielts/shared";
+import type { AdminUserRow, AuditInput, AuditRow, CmsStore, LessonRow, RoleRow, VersionPatch, VersionRow, XpConfigRow } from "./cms-store";
 
 type LessonDb = { id: string; slug: string; level: string; order: number; tracks: string[]; publishedNumber: number | null; archivedAt: Date | null };
 type VersionDb = { lessonId: string; number: number; status: string; content: Prisma.JsonValue; rowVersion: number; authorId: string | null; updatedAt: Date; publishedAt: Date | null };
@@ -21,7 +21,17 @@ const toPermissions = (values: string[]): Permission[] =>
     return parsed.success ? [parsed.data] : [];
   });
 const toRole = (r: RoleDb): RoleRow => ({ id: r.id, key: r.key, name: r.name, permissions: toPermissions(r.permissions) });
+const toDetail = (value: Prisma.JsonValue | null): Record<string, unknown> | null =>
+  typeof value === "object" && value !== null && !Array.isArray(value) ? value : null;
+const toXpConfig = (r: { easyXp: number; mediumXp: number; hardXp: number; rowVersion: number; updatedBy: string | null; updatedAt: Date }): XpConfigRow => ({
+  easy: r.easyXp, medium: r.mediumXp, hard: r.hardXp, rowVersion: r.rowVersion, updatedBy: r.updatedBy, updatedAt: r.updatedAt,
+});
 const asJson = (value: unknown): Prisma.InputJsonValue => value as Prisma.InputJsonValue;
+
+const auditData = (entry: AuditInput): Prisma.AuditLogUncheckedCreateInput => ({
+  actorId: entry.actorId, action: entry.action, entity: entry.entity, entityId: entry.entityId,
+  ...(entry.detail ? { detail: asJson(entry.detail) } : {}),
+});
 
 @Injectable()
 export class PrismaCmsStore implements CmsStore, OnModuleDestroy {
@@ -136,14 +146,33 @@ export class PrismaCmsStore implements CmsStore, OnModuleDestroy {
     return this.db.userRole.count({ where: { roleId } });
   }
 
-  async appendAudit(entry: { actorId: string | null; action: string; entity: string; entityId: string }): Promise<void> {
-    await this.db.auditLog.create({ data: entry });
+  async appendAudit(entry: AuditInput): Promise<void> {
+    await this.db.auditLog.create({ data: auditData(entry) });
   }
+
+  async getXpConfig(): Promise<XpConfigRow> {
+    const row = await this.db.xpConfig.findUnique({ where: { id: 1 } });
+    if (!row) throw new Error("xp_config row is missing: run the migrations");
+    return toXpConfig(row);
+  }
+  async updateXpConfig(expected: number, values: XpValues, actorId: string, audit: AuditInput): Promise<XpConfigRow | null> {
+    return this.db.$transaction(async (tx) => {
+      const claimed = await tx.xpConfig.updateMany({
+        where: { id: 1, rowVersion: expected },
+        data: { easyXp: values.easy, mediumXp: values.medium, hardXp: values.hard, rowVersion: { increment: 1 }, updatedBy: actorId, updatedAt: new Date() },
+      });
+      if (claimed.count === 0) return null;
+      await tx.auditLog.create({ data: auditData(audit) });
+      return toXpConfig(await tx.xpConfig.findUniqueOrThrow({ where: { id: 1 } }));
+    });
+  }
+
   async listAudit(limit: number, before?: Date): Promise<AuditRow[]> {
-    return this.db.auditLog.findMany({
+    const rows = await this.db.auditLog.findMany({
       where: before ? { createdAt: { lt: before } } : {},
       orderBy: { createdAt: "desc" },
       take: limit,
     });
+    return rows.map((r) => ({ ...r, detail: toDetail(r.detail) }));
   }
 }

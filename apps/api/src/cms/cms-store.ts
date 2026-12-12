@@ -1,4 +1,4 @@
-import type { Permission, VersionStatus } from "@ielts/shared";
+import type { Permission, VersionStatus, XpValues } from "@ielts/shared";
 
 export type LessonRow = {
   id: string;
@@ -23,7 +23,18 @@ export type VersionRow = {
 
 export type RoleRow = { id: string; key: string | null; name: string; permissions: Permission[] };
 export type AdminUserRow = { id: string; email: string; name: string; roleIds: string[] };
-export type AuditRow = { id: string; actorId: string | null; action: string; entity: string; entityId: string; createdAt: Date };
+export type AuditInput = {
+  actorId: string | null;
+  action: string;
+  entity: string;
+  entityId: string;
+  /** Extra facts, e.g. `{ old, new }` of an XP change; null/absent for plain events. */
+  detail?: Record<string, unknown> | null;
+};
+export type AuditRow = { id: string; actorId: string | null; action: string; entity: string; entityId: string; detail: Record<string, unknown> | null; createdAt: Date };
+
+/** The single XP table row. */
+export type XpConfigRow = XpValues & { rowVersion: number; updatedBy: string | null; updatedAt: Date };
 
 export type VersionPatch = Partial<Pick<VersionRow, "status" | "content" | "publishedAt">>;
 
@@ -58,7 +69,13 @@ export type CmsStore = {
   permissionsOf(userId: string): Promise<Permission[]>;
   countUsersWithRole(roleId: string): Promise<number>;
 
-  appendAudit(entry: { actorId: string | null; action: string; entity: string; entityId: string }): Promise<void>;
+  appendAudit(entry: AuditInput): Promise<void>;
+  getXpConfig(): Promise<XpConfigRow>;
+  /**
+   * Compare-and-set: applies `values` and bumps `rowVersion` only if it still equals `expected`, and writes the
+   * audit entry in the same transaction (both or neither). Returns the new row, or null when the version differs.
+   */
+  updateXpConfig(expected: number, values: XpValues, actorId: string, audit: AuditInput): Promise<XpConfigRow | null>;
   /** Newest first; `before` is an exclusive createdAt bound. */
   listAudit(limit: number, before?: Date): Promise<AuditRow[]>;
 };
