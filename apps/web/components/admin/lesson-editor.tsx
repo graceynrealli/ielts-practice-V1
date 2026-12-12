@@ -26,10 +26,10 @@ const TABS: readonly { id: Tab; label: string }[] = [
 
 type Loaded = { versions: VersionDto[]; current: VersionDto };
 
-const asDraft = (content: unknown): Lesson => {
+/** null when stored content no longer matches the schema: the editor then refuses to open it rather than replace it with a blank lesson. */
+const asDraft = (content: unknown): Lesson | null => {
   const parsed = lessonSchema.safeParse(content);
-  // A stored draft is always valid, but never crash the editor on odd data: fall back to a blank lesson.
-  return parsed.success ? parsed.data : blankLesson();
+  return parsed.success ? parsed.data : null;
 };
 
 const Preview = ({ lesson }: { lesson: Lesson }) => {
@@ -64,8 +64,13 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
   const [failed, setFailed] = useState(false);
 
   const open = useCallback((versions: VersionDto[], current: VersionDto) => {
+    const parsed = asDraft(current.content);
+    if (!parsed) {
+      setFailed(true);
+      return;
+    }
     setLoaded({ versions, current });
-    setDraft(asDraft(current.content));
+    setDraft(parsed);
     setDirty(false);
     setConflict(null);
     setServerIssues([]);
@@ -82,6 +87,14 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
       })
       .catch(() => setFailed(true));
   }, [lessonId, versionNumber, open]);
+
+  // Closing the tab or leaving with unsaved edits would lose them: ask the browser to confirm.
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
 
   const issues = useMemo(() => [...draftIssues(draft), ...serverIssues], [draft, serverIssues]);
   const editable = canEdit && (lessonId === null || loaded?.current.status === "draft" || loaded?.current.status === "in_review");
@@ -157,7 +170,7 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
     }
   });
 
-  if (failed) return <p className="empty">Không tải được bài này.</p>;
+  if (failed) return <p className="empty">Không tải được bài này, hoặc nội dung đã lưu không còn khớp khuôn bài. Không mở để tránh ghi đè.</p>;
   if (lessonId !== null && !loaded) return <p className="empty">Đang tải…</p>;
 
   const exercises = draft.exercises;
@@ -198,7 +211,10 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
       {loaded && loaded.versions.length > 1 && (
         <label className="adm-versions">
           Phiên bản:{" "}
-          <select value={loaded.current.number} onChange={(e) => router.push(`/admin/lessons/${encodeURIComponent(lessonId ?? "")}?v=${e.target.value}`)}>
+          <select value={loaded.current.number} onChange={(e) => {
+            if (dirty && !window.confirm("Bạn có thay đổi chưa lưu. Rời đi sẽ mất chúng. Tiếp tục?")) return;
+            router.push(`/admin/lessons/${encodeURIComponent(lessonId ?? "")}?v=${e.target.value}`);
+          }}>
             {loaded.versions.map((v) => <option key={v.number} value={v.number}>v{v.number} · {STATUS_LABEL[v.status]}</option>)}
           </select>
         </label>
