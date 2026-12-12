@@ -83,7 +83,7 @@ describe("practice-view (game UI)", () => {
   });
 
   it("states the time limit in the level intro; open items have none", () => {
-    expect(introFacts(exercises[0] as Exercise)).toEqual({ count: "1 câu", time: "tối đa 20 giây mỗi câu", pass: "Đạt từ 70%" });
+    expect(introFacts(exercises[0] as Exercise)).toEqual({ count: "1 câu", time: "tối đa 20 giây mỗi câu", pass: "Đạt khi đúng hết" });
     const open = { type: "open", title: "O", instruction: "i", items: [{ prompt: "p", rubric: "r" }] } as unknown as Exercise;
     expect(introFacts(open).time).toBe("không tính giờ");
   });

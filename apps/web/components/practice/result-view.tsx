@@ -1,4 +1,4 @@
-import { PASS_SCORE, isPassed, scoreOf, type Exercise } from "@ielts/shared";
+import { isPassed, scoreOf, type Exercise } from "@ielts/shared";
 import Link from "next/link";
 import { InlineText } from "../inline-text";
 import { Confetti } from "./confetti";
@@ -50,7 +50,7 @@ export const ResultView = ({ lessonSlug, exercises, state, firstRun, nextSlug, o
         {!retrying && (
           <p className={`pr-pill ${passed ? "pr-pill-pass" : "pr-pill-fail"}`}>
             <span aria-hidden="true">{passed ? "✓ " : "✗ "}</span>
-            {passed ? "Đạt" : `Chưa đạt (cần ${PASS_SCORE}%)`}
+            {passed ? "Đạt" : "Chưa đạt (cần đúng hết)"}
           </p>
         )}
         <div className="pr-stats">

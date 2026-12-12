@@ -256,10 +256,12 @@ describe("time limits and pass mark", () => {
     expect(isPassed([])).toBe(true);
   });
 
-  it("passes at exactly PASS_SCORE and fails below it", () => {
+  it("passes only when every gradable item is right, even if the score rounds to 100", () => {
     const mk = (right: number, total: number) => Array.from({ length: total }, (_, i) => ({ correct: i < right }));
-    expect(isPassed(mk(7, 10))).toBe(true);
-    expect(isPassed(mk(6, 10))).toBe(false);
+    expect(isPassed(mk(10, 10))).toBe(true);
+    expect(isPassed(mk(9, 10))).toBe(false);
+    expect(isPassed(mk(199, 200))).toBe(false);
+    expect(isPassed([{ correct: true }, { correct: null }])).toBe(true);
     expect(isPassed([{ correct: null }])).toBe(true);
   });
 

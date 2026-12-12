@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  PASS_SCORE, advance, check, correctAnswerText, explanationText, initialState, isSupported, levelTally, nextLevel,
+  advance, check, correctAnswerText, explanationText, initialState, isSupported, levelTally, nextLevel,
   resultFor, responseText, selfMark, skip, startRetry, timeLimitSeconds, timeUp, type PracticeState,
   type ItemResponse, type Lesson, type PracticeResult,
 } from "@ielts/shared";
@@ -189,7 +189,7 @@ export const PracticeShell = ({ lesson, nextSlug = null, onStart, onFinish }: Pr
           <div className="pr-chips">
             <span className="pr-chip">{total} câu</span>
             <span className="pr-chip">{seconds === null ? "không giới hạn thời gian" : `tối đa ${seconds} giây mỗi câu`}</span>
-            <span className="pr-chip">Đạt từ {PASS_SCORE}%</span>
+            <span className="pr-chip">Đạt khi đúng hết</span>
           </div>
         </div>
         <div className="pr-foot">
