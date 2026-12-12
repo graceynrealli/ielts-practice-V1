@@ -1,13 +1,13 @@
 import { randomUUID } from "node:crypto";
 import type { ProgressStatus } from "@ielts/shared";
-import type { ProgressRecord, Store, UserRecord } from "./store";
+import type { AttemptRecord, ListAttemptsOptions, ProgressRecord, Store, UserCounts, UserRecord } from "./store";
 
 type TokenRow = { userId: string; expiresAt: Date; revoked: boolean };
 
 /** In-memory Store for tests and local experiments. */
 export class MemoryStore implements Store {
   readonly users = new Map<string, UserRecord>();
-  readonly attempts: { id: string; userId: string; lessonId: string; score: number; clientAttemptId?: string }[] = [];
+  readonly attempts: { id: string; userId: string; lessonId: string; score: number; createdAt: Date; clientAttemptId?: string }[] = [];
   private readonly tokens = new Map<string, TokenRow>();
   private readonly progress = new Map<string, ProgressRecord>();
 
@@ -63,7 +63,25 @@ export class MemoryStore implements Store {
       if (existing) return { id: existing.id };
     }
     const id = randomUUID();
-    this.attempts.push({ id, userId, lessonId, score, clientAttemptId });
+    this.attempts.push({ id, userId, lessonId, score, createdAt: new Date(), clientAttemptId });
     return { id };
+  }
+
+  async listAttempts(userId: string, { limit, lessonId }: ListAttemptsOptions): Promise<AttemptRecord[]> {
+    return this.attempts
+      .map((a, index) => ({ a, index }))
+      .filter(({ a }) => a.userId === userId && (lessonId === undefined || a.lessonId === lessonId))
+      .sort((x, y) => y.a.createdAt.getTime() - x.a.createdAt.getTime() || y.index - x.index)
+      .slice(0, limit)
+      .map(({ a }) => ({ id: a.id, lessonId: a.lessonId, score: a.score, createdAt: a.createdAt }));
+  }
+
+  async listAttemptDates(userId: string): Promise<Date[]> {
+    return this.attempts.filter((a) => a.userId === userId).map((a) => a.createdAt);
+  }
+
+  async countUserActivity(userId: string): Promise<UserCounts> {
+    const completed = [...this.progress.entries()].filter(([key, v]) => key.startsWith(`${userId}:`) && v.status === "completed");
+    return { attemptsCount: this.attempts.filter((a) => a.userId === userId).length, completedLessons: completed.length };
   }
 }
