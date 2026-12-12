@@ -1,9 +1,10 @@
 "use client";
 
 import type { Difficulty, Exercise, Lesson } from "@ielts/shared";
-import { buildAnswers, canComplete, scoreOf } from "@ielts/shared";
-import { useCallback } from "react";
+import { buildAnswers, canComplete, isPassed, scoreOf } from "@ielts/shared";
+import { useCallback, useState } from "react";
 import { PROGRESS_CHANGED_EVENT } from "../../lib/merge-guest";
+import { xpLineFor } from "../../lib/xp-line";
 import { ProgressProvider, useProgress, type SaveStatus } from "../progress-provider";
 import { PracticeShell, type FinishedRun } from "./practice-shell";
 
@@ -44,22 +45,41 @@ interface Props {
 }
 
 const Inner = ({ lesson, difficulty, exercises, indexMap, nextSlug }: Props) => {
-  const { markStarted, saveResult } = useProgress();
+  const { markStarted, saveResult, receipts, saveStatus } = useProgress();
+  /** The run being saved: its receipt (server or device) drives the XP line of the result screen. */
+  const [last, setLast] = useState<{ id: string; mode: "full" | "retry"; passed: boolean; saving: boolean } | null>(null);
   const onStart = useCallback(() => { void markStarted(lesson.id); }, [markStarted, lesson.id]);
   const onFinish = useCallback((run: FinishedRun) => {
     // The lesson score is the FIRST full run; a retry only adds an attempt of its own (AC6).
     // Tell the header (streak) and other readers once the attempt is stored or queued.
+    const id = newId();
+    const passed = isPassed(run.results);
+    setLast({ id, mode: run.mode, passed, saving: true });
     void saveResult({
       lessonId: lesson.id,
-      clientAttemptId: newId(),
+      clientAttemptId: id,
       score: scoreOf(run.results),
       answers: buildAnswers(run.results, indexMap),
       completes: canComplete(run.mode, run.results),
-    }).then(() => window.dispatchEvent(new Event(PROGRESS_CHANGED_EVENT)));
-  }, [saveResult, lesson.id, indexMap]);
+      difficulty,
+      mode: run.mode,
+      passed,
+    }).then(() => {
+      setLast((prev) => (prev?.id === id ? { ...prev, saving: false } : prev));
+      window.dispatchEvent(new Event(PROGRESS_CHANGED_EVENT));
+    });
+  }, [saveResult, lesson.id, indexMap, difficulty]);
+  const xpLine = last
+    ? xpLineFor({
+        mode: last.mode,
+        passed: last.passed,
+        receipt: receipts.get(last.id) ?? null,
+        sync: last.saving || saveStatus === "saving" ? "saving" : saveStatus === "queued" || saveStatus === "failed" ? "pending" : "idle",
+      })
+    : undefined;
   return (
     <>
-      <PracticeShell lesson={lesson} difficulty={difficulty} exercises={exercises} nextSlug={nextSlug} onStart={onStart} onFinish={onFinish} />
+      <PracticeShell lesson={lesson} xpLine={xpLine} difficulty={difficulty} exercises={exercises} nextSlug={nextSlug} onStart={onStart} onFinish={onFinish} />
       <SaveNotice />
     </>
   );

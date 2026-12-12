@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { xpLineFor, xpLineText } from "./xp-line";
+import { parseReceipt, xpLineFor, xpLineText } from "./xp-line";
 
 const base = { mode: "full", passed: true, receipt: null, sync: "idle" } as const;
 
@@ -25,5 +25,18 @@ describe("xpLineFor", () => {
     expect(xpLineText(xpLineFor({ ...base, sync: "saving" }))).toBe("Đang tính XP...");
     expect(xpLineText(xpLineFor({ ...base, sync: "pending" }))).toBe("XP sẽ cập nhật khi đồng bộ");
     expect(xpLineText(xpLineFor(base))).toBeNull();
+  });
+});
+
+describe("parseReceipt", () => {
+  it("reads a full response", () => {
+    expect(parseReceipt({ id: "1", xpAwarded: 20, firstPass: true, totalXp: 50 })).toEqual({ xpAwarded: 20, firstPass: true, totalXp: 50 });
+    expect(parseReceipt({ id: "1", xpAwarded: 0, firstPass: false })).toEqual({ xpAwarded: 0, firstPass: false, totalXp: null });
+  });
+  it("an older API (id only) or a bad body gives no receipt", () => {
+    expect(parseReceipt({ id: "1" })).toBeNull();
+    expect(parseReceipt({ id: "1", xpAwarded: -5, firstPass: true })).toBeNull();
+    expect(parseReceipt(null)).toBeNull();
+    expect(parseReceipt("x")).toBeNull();
   });
 });

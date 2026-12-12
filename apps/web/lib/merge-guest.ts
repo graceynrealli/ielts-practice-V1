@@ -1,4 +1,4 @@
-import { ApiError, mergeProgress, type AttemptCreate, type ProgressEntry, type ProgressUpdate } from "@ielts/shared";
+import { ApiError, guestTotalXp, mergeProgress, type AttemptCreate, type ProgressEntry, type ProgressUpdate } from "@ielts/shared";
 import { GUEST_KEY, readGuest, type StorageLike } from "./local-store";
 import { QUEUE_KEY, isRetryable } from "./sync-queue";
 
@@ -13,11 +13,19 @@ export interface MergeApi {
   fetchProgress: () => Promise<ProgressEntry[]>;
   putProgress: (lessonId: string, update: ProgressUpdate) => Promise<void>;
   postAttempt: (attempt: AttemptCreate) => Promise<void>;
+  /** Total XP of the account now; used to tell the learner how much the merge added (R10). Optional. */
+  fetchTotalXp?: () => Promise<number>;
+}
+
+/** XP of the merge: what the device showed, and what the account really gained (null when it could not be read). */
+export interface MergeXp {
+  guest: number;
+  gained: number | null;
 }
 
 export type MergeOutcome =
   | { status: "none" } // nothing on this device to merge
-  | { status: "merged"; lessons: number; skipped: number } // AC12: guest data removed; skipped = lessons the server refused for good
+  | { status: "merged"; lessons: number; skipped: number; xp?: MergeXp } // AC12: guest data removed; skipped = lessons the server refused for good
   | { status: "failed" }; // AC13: guest data kept, retried on next open
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -35,8 +43,27 @@ export const stableAttemptId = (id: string): string => {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-8${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
 };
 
-const toUpdate = (entry: ProgressEntry): ProgressUpdate =>
-  entry.score === null ? { status: entry.status } : { status: entry.status, score: Math.max(0, Math.min(100, Math.round(entry.score))) };
+/** Progress plus the per-level results (AC15, AC46): the server adds XP only for levels it has not passed yet. */
+export const toUpdate = (entry: ProgressEntry): ProgressUpdate => {
+  const update: ProgressUpdate =
+    entry.score === null ? { status: entry.status } : { status: entry.status, score: Math.max(0, Math.min(100, Math.round(entry.score))) };
+  if (entry.highestDifficulty) update.difficulty = entry.highestDifficulty;
+  const levels = (entry.levels ?? []).slice(0, 3).map((l) => ({
+    difficulty: l.difficulty,
+    status: l.status,
+    ...(l.bestScore == null ? {} : { score: Math.max(0, Math.min(100, Math.round(l.bestScore))) }),
+  }));
+  if (levels.length > 0) update.levels = levels;
+  return update;
+};
+
+const readTotal = async (api: MergeApi): Promise<number | null> => {
+  try {
+    return api.fetchTotalXp ? await api.fetchTotalXp() : null;
+  } catch {
+    return null;
+  }
+};
 
 /** 404 = lesson is not in the roadmap, other permanent 4xx = server will never accept it: skip, do not fail the merge. */
 const isSkippable = (error: unknown): boolean => error instanceof ApiError && !isRetryable(error);
@@ -52,12 +79,14 @@ export const mergeGuestIntoAccount = (storage: StorageLike, api: MergeApi): Prom
   if (inflight) return inflight;
   const run = (async (): Promise<MergeOutcome> => {
     const guest = readGuest(storage);
-    if (guest.progress.length === 0 && guest.attempts.length === 0) {
+    const guestLevels = guest.levels ?? [];
+    if (guest.progress.length === 0 && guest.attempts.length === 0 && guestLevels.length === 0) {
       clearGuest(storage); // damaged/empty leftovers
       return { status: "none" };
     }
     try {
       const remote = await api.fetchProgress();
+      const before = await readTotal(api);
       const { toUpload } = mergeProgress(guest.progress, remote);
       const unknown = new Set<string>();
       for (const entry of toUpload) {
@@ -77,6 +106,8 @@ export const mergeGuestIntoAccount = (storage: StorageLike, api: MergeApi): Prom
             clientAttemptId: stableAttemptId(attempt.clientAttemptId),
             score: Math.max(0, Math.min(100, Math.round(attempt.score))),
             answers: attempt.answers,
+            // After the PUT above, so the server already has the level: the attempt only adds history.
+            ...(attempt.difficulty ? { difficulty: attempt.difficulty, mode: attempt.mode ?? "full", passed: attempt.passed ?? false } : {}),
           });
         } catch (error) {
           if (!isSkippable(error)) throw error;
@@ -84,8 +115,12 @@ export const mergeGuestIntoAccount = (storage: StorageLike, api: MergeApi): Prom
         }
       }
       const lessons = new Set(guest.progress.map((p) => p.lessonId).filter((id) => !unknown.has(id))).size;
+      const guestXp = guestTotalXp(guestLevels);
+      const after = guestXp > 0 ? await readTotal(api) : null;
       clearGuest(storage);
-      return { status: "merged", lessons, skipped: unknown.size };
+      const merged: MergeOutcome = { status: "merged", lessons, skipped: unknown.size };
+      if (guestXp > 0) merged.xp = { guest: guestXp, gained: before !== null && after !== null ? after - before : null };
+      return merged;
     } catch {
       return { status: "failed" };
     }
@@ -130,5 +165,10 @@ export const claimQueue = (storage: StorageLike, userId: string): void => {
   }
 };
 
-export const mergeNotice = (lessons: number, skipped = 0): string =>
-  `Đã gộp tiến độ của bạn: ${lessons} bài.${skipped > 0 ? ` ${skipped} bài bị bỏ qua.` : ""}`;
+/** R10: the server decides the XP, so say so when its number differs from the one the device showed. */
+export const mergeNotice = (lessons: number, skipped = 0, xp?: MergeXp): string => {
+  const base = `Đã gộp tiến độ của bạn: ${lessons} bài.${skipped > 0 ? ` ${skipped} bài bị bỏ qua.` : ""}`;
+  if (!xp || xp.gained === null) return base;
+  if (xp.gained === xp.guest) return `${base} Đã cộng ${xp.gained} XP vào tài khoản.`;
+  return `${base} Đã cộng ${xp.gained} XP vào tài khoản (trên máy bạn là ${xp.guest} XP; hệ thống tính theo cấu hình hiện tại và XP tài khoản đã có).`;
+};

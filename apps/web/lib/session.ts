@@ -2,6 +2,7 @@
 
 import {
   ApiError,
+  VN_TZ_OFFSET_MINUTES,
   attemptSummarySchema,
   progressEntrySchema,
   statsSchema,
@@ -13,6 +14,7 @@ import {
   type Stats,
 } from "@ielts/shared";
 import type { SyncJob } from "./sync-queue";
+import { parseReceipt, type XpReceipt } from "./xp-line";
 
 /**
  * Web session (FEAT-005, AC8): tokens live only in httpOnly cookies set by Next's /api routes.
@@ -126,14 +128,19 @@ export const markStartedOnline = async (lessonId: string): Promise<void> => {
   ensureOk(await meRequest(path, jsonInit("PUT", update)), path);
 };
 
-/** AC14: POST /me/attempts (the server ignores a repeated clientAttemptId), then complete the lesson. */
-export const sendSyncJob = async (job: SyncJob): Promise<void> => {
+/**
+ * AC14: POST /me/attempts (the server ignores a repeated clientAttemptId and returns the receipt it stored),
+ * then complete the lesson (and raise the highest level). Returns the XP receipt, or null from an older API.
+ */
+export const sendSyncJob = async (job: SyncJob): Promise<XpReceipt | null> => {
   const attempt: AttemptCreate = job.attempt;
-  ensureOk(await meRequest("attempts", jsonInit("POST", attempt)), "attempts");
+  const res = ensureOk(await meRequest("attempts", jsonInit("POST", attempt)), "attempts");
+  const receipt = parseReceipt(await res.json().catch(() => null));
   if (job.progress) {
     const path = `progress/${encodeURIComponent(job.attempt.lessonId)}`;
     ensureOk(await meRequest(path, jsonInit("PUT", job.progress)), path);
   }
+  return receipt;
 };
 
 /** Strict version for the merge: any failure throws so the guest data is kept (AC13). */
@@ -148,6 +155,9 @@ export const putProgressOnline = async (lessonId: string, update: ProgressUpdate
   const path = `progress/${encodeURIComponent(lessonId)}`;
   ensureOk(await meRequest(path, jsonInit("PUT", update)), path);
 };
+
+/** Total XP of the signed-in learner, for the merge notice. Throws on any failure. */
+export const fetchTotalXp = async (): Promise<number> => (await fetchStats(VN_TZ_OFFSET_MINUTES)).totalXp;
 
 export const postAttemptOnline = async (attempt: AttemptCreate): Promise<void> => {
   ensureOk(await meRequest("attempts", jsonInit("POST", attempt)), "attempts");

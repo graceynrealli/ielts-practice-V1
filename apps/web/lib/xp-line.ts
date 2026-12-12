@@ -14,6 +14,18 @@ export type XpLine =
   | { kind: "already" }
   | { kind: "pending" };
 
+/**
+ * Reads the body of `POST /me/attempts`. An older API sends only `id`: that is "no receipt" (null), not
+ * "already received", so the result screen stays quiet instead of showing a wrong line.
+ */
+export const parseReceipt = (raw: unknown): XpReceipt | null => {
+  if (typeof raw !== "object" || raw === null) return null;
+  const body = raw as Record<string, unknown>;
+  const { xpAwarded, firstPass, totalXp } = body;
+  if (typeof firstPass !== "boolean" || typeof xpAwarded !== "number" || !Number.isInteger(xpAwarded) || xpAwarded < 0) return null;
+  return { xpAwarded, firstPass, totalXp: typeof totalXp === "number" && Number.isInteger(totalXp) && totalXp >= 0 ? totalXp : null };
+};
+
 export const NO_XP_LINE: XpLine = { kind: "none" };
 
 /**

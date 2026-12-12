@@ -1,5 +1,6 @@
 import { ApiError, type AttemptCreate, type ProgressUpdate } from "@ielts/shared";
 import type { StorageLike } from "./local-store";
+import type { XpReceipt } from "./xp-line";
 
 /** Results of a signed-in learner that the server has not confirmed yet (AC16). */
 export const QUEUE_KEY = "ielts-sync-queue-v1";
@@ -12,13 +13,16 @@ export interface SyncJob {
   progress: ProgressUpdate | null;
 }
 
-export type SendJob = (job: SyncJob) => Promise<void>;
+/** Resolves with the server's XP receipt, or null/undefined when the server sent none (an older API). */
+export type SendJob = (job: SyncJob) => Promise<XpReceipt | null | undefined | void>;
 
 export interface FlushResult {
   sent: number;
   /** Rejected for good (4xx other than 401/408/429): retrying cannot help, so the job is removed. */
   dropped: number;
   pending: number;
+  /** XP receipts of the jobs sent in this flush, by clientAttemptId (AC38). */
+  receipts: Record<string, XpReceipt>;
 }
 
 const isJob = (v: unknown): v is SyncJob =>
@@ -73,9 +77,11 @@ export const flushQueue = (storage: StorageLike, send: SendJob): Promise<FlushRe
   const run = (async (): Promise<FlushResult> => {
     let sent = 0;
     let dropped = 0;
+    const receipts: Record<string, XpReceipt> = {};
     for (const job of readQueue(storage)) {
       try {
-        await send(job);
+        const receipt = await send(job);
+        if (receipt) receipts[job.clientAttemptId] = receipt;
         sent += 1;
       } catch (error) {
         if (isRetryable(error)) break;
@@ -83,7 +89,7 @@ export const flushQueue = (storage: StorageLike, send: SendJob): Promise<FlushRe
       }
       remove(storage, job.clientAttemptId);
     }
-    return { sent, dropped, pending: readQueue(storage).length };
+    return { sent, dropped, pending: readQueue(storage).length, receipts };
   })().finally(() => {
     inflight = null;
   });
