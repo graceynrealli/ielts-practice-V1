@@ -74,9 +74,16 @@ export const mockLogin = async (): Promise<boolean> => {
   return res.ok;
 };
 
-export const logout = async (): Promise<void> => {
-  writeHint(false);
-  await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" }).catch(() => undefined);
+/** true only when the server confirmed the cookie is cleared; false on a network error or a non-2xx answer. */
+export const logout = async (): Promise<boolean> => {
+  try {
+    const res = await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
+    if (!res.ok) return false;
+    writeHint(false);
+    return true;
+  } catch {
+    return false;
+  }
 };
 
 export const loadProgress = async (): Promise<ProgressEntry[] | null> => {
@@ -116,4 +123,21 @@ export const sendSyncJob = async (job: SyncJob): Promise<void> => {
     const path = `progress/${encodeURIComponent(job.attempt.lessonId)}`;
     ensureOk(await meRequest(path, jsonInit("PUT", job.progress)), path);
   }
+};
+
+/** Strict version for the merge: any failure throws so the guest data is kept (AC13). */
+export const fetchProgressStrict = async (): Promise<ProgressEntry[]> => {
+  const res = ensureOk(await meRequest("progress"), "progress");
+  const data: unknown = await res.json();
+  if (!Array.isArray(data)) throw new ApiError(502, "progress is not a list");
+  return data.map((item) => progressEntrySchema.parse(item));
+};
+
+export const putProgressOnline = async (lessonId: string, update: ProgressUpdate): Promise<void> => {
+  const path = `progress/${encodeURIComponent(lessonId)}`;
+  ensureOk(await meRequest(path, jsonInit("PUT", update)), path);
+};
+
+export const postAttemptOnline = async (attempt: AttemptCreate): Promise<void> => {
+  ensureOk(await meRequest("attempts", jsonInit("POST", attempt)), "attempts");
 };

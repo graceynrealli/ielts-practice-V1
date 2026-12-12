@@ -1,0 +1,19 @@
+import type { Me } from "@ielts/shared";
+import { PROGRESS_CHANGED_EVENT, claimQueue, mergeGuestIntoAccount, type MergeOutcome } from "./merge-guest";
+import { fetchProgressStrict, postAttemptOnline, putProgressOnline } from "./session";
+
+/**
+ * Runs after sign-in and again whenever the app opens while signed in (AC13 retry).
+ * Never throws: the learner can keep using the app if the merge fails.
+ */
+export const syncAccount = async (me: Me): Promise<MergeOutcome> => {
+  const storage = window.localStorage;
+  claimQueue(storage, me.id);
+  const outcome = await mergeGuestIntoAccount(storage, {
+    fetchProgress: fetchProgressStrict,
+    putProgress: putProgressOnline,
+    postAttempt: postAttemptOnline,
+  });
+  if (outcome.status === "merged") window.dispatchEvent(new Event(PROGRESS_CHANGED_EVENT));
+  return outcome;
+};

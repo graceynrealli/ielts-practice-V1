@@ -4,8 +4,11 @@ import type { Me } from "@ielts/shared";
 import Script from "next/script";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { syncAccount } from "../lib/account-sync";
+import { mergeNotice } from "../lib/merge-guest";
+import { LOGOUT_ERROR_MESSAGE, flushBeforeLogout, logoutAndClear, unsentMessage } from "../lib/logout-flow";
 import { decideAuthMode, extractCredential, GSI_SCRIPT_SRC, LOGIN_ERROR_MESSAGE } from "../lib/auth-ui";
-import { fetchSession, loginWithGoogle, logout, MOCK_ENABLED, mockLogin } from "../lib/session";
+import { fetchSession, loginWithGoogle, logout, MOCK_ENABLED, mockLogin, sendSyncJob } from "../lib/session";
 
 type GoogleId = {
   initialize: (config: { client_id: string; callback: (response: unknown) => void }) => void;
@@ -26,19 +29,31 @@ export const AuthMenu = () => {
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [unsent, setUnsent] = useState<number | null>(null);
   const [scriptLoaded, setScriptLoaded] = useState(false);
   const buttonRef = useRef<HTMLDivElement>(null);
+
+  // AC12/AC13: merge guest data into the account; a failure keeps it and the next open tries again.
+  const merge = useCallback(async (me: Me) => {
+    const outcome = await syncAccount(me);
+    if (outcome.status === "merged") setNotice(mergeNotice(outcome.lessons, outcome.skipped));
+  }, []);
 
   useEffect(() => {
     let alive = true;
     fetchSession()
-      .then((me) => alive && setUser(me))
+      .then((me) => {
+        if (!alive) return;
+        setUser(me);
+        if (me) void merge(me);
+      })
       .catch(() => undefined)
       .finally(() => alive && setReady(true));
     return () => {
       alive = false;
     };
-  }, []);
+  }, [merge]);
 
   // AC2: stay on the same page; refresh so server-rendered parts see the new cookie.
   const onSignedIn = useCallback(
@@ -46,12 +61,12 @@ export const AuthMenu = () => {
       if (me) {
         setUser(me);
         setError(null);
-        router.refresh();
+        void merge(me).finally(() => router.refresh());
       } else {
         setError(LOGIN_ERROR_MESSAGE);
       }
     },
-    [router],
+    [router, merge],
   );
 
   const onCredential = useCallback(
@@ -88,15 +103,34 @@ export const AuthMenu = () => {
     }
   };
 
-  const onLogout = async () => {
+  const doLogout = async () => {
     setBusy(true);
+    setUnsent(null);
     try {
-      await logout();
-      setUser(null);
-      router.refresh();
+      if (await logoutAndClear(window.localStorage, logout)) {
+        setUser(null);
+        setNotice(null);
+        setError(null);
+        router.refresh();
+      } else {
+        setError(LOGOUT_ERROR_MESSAGE); // data is kept
+      }
     } finally {
       setBusy(false);
     }
+  };
+
+  const onLogout = async () => {
+    setBusy(true);
+    setError(null);
+    let left = 0;
+    try {
+      left = await flushBeforeLogout(window.localStorage, sendSyncJob);
+    } finally {
+      setBusy(false);
+    }
+    if (left > 0) setUnsent(left);
+    else await doLogout();
   };
 
   return (
@@ -105,9 +139,21 @@ export const AuthMenu = () => {
       {!ready ? null : user ? (
         <>
           <span className="auth-name">{user.name ?? user.email}</span>
-          <button type="button" className="btn btn-secondary btn-small" onClick={() => void onLogout()} disabled={busy}>
-            Đăng xuất
-          </button>
+          {unsent !== null ? (
+            <div role="alertdialog" aria-label="Xác nhận đăng xuất" className="auth-confirm">
+              <p>{unsentMessage(unsent)}</p>
+              <button type="button" className="btn btn-small" onClick={() => setUnsent(null)} disabled={busy}>
+                Ở lại
+              </button>
+              <button type="button" className="btn btn-secondary btn-small" onClick={() => void doLogout()} disabled={busy}>
+                Vẫn đăng xuất
+              </button>
+            </div>
+          ) : (
+            <button type="button" className="btn btn-secondary btn-small" onClick={() => void onLogout()} disabled={busy}>
+              Đăng xuất
+            </button>
+          )}
         </>
       ) : mode === "google" ? (
         <div ref={buttonRef} />
@@ -117,6 +163,11 @@ export const AuthMenu = () => {
         </button>
       ) : process.env.NODE_ENV === "development" ? (
         <span className="muted">Dev: chưa đặt NEXT_PUBLIC_GOOGLE_CLIENT_ID nên chưa có nút đăng nhập.</span>
+      ) : null}
+      {notice ? (
+        <p role="status" className="auth-notice">
+          {notice}
+        </p>
       ) : null}
       {error ? (
         <p role="alert" className="auth-error">
