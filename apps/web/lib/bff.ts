@@ -254,10 +254,20 @@ export const meProxyPath = (segments: readonly string[], search: string): string
   return `/me/${segments.map(encodeURIComponent).join("/")}${search}`;
 };
 
+/** Path under /api/admin/... to the API path, with the same dot-segment rule as `meProxyPath`. */
+export const adminProxyPath = (segments: readonly string[], search: string): string | null => {
+  if (segments.length === 0) return null;
+  for (const s of segments) if (s === "" || s === "." || s === ".." || s.includes("/") || s.includes("\\")) return null;
+  return `/admin/${segments.map(encodeURIComponent).join("/")}${search}`;
+};
+
 // ---- CSRF and body limits ------------------------------------------------------------------------
 
 /** Max request body the proxy forwards. */
 export const MAX_BODY_BYTES = 64 * 1024;
+
+/** Lesson content is bigger than a progress update, so the admin proxy allows more. */
+export const MAX_ADMIN_BODY_BYTES = 512 * 1024;
 
 /**
  * Cookie-authenticated mutations must come from our own origin. A missing Origin header (same-site or

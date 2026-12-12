@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ACCESS_COOKIE, REFRESH_COOKIE, callWithSession, clearCookieOps, getSession, isMockEnabled, login, logout,
-  meProxyPath, parseLoginBody, isAllowedOrigin, readLimitedBody, refreshOnce, MAX_BODY_BYTES, tokenCookieOps, type BffDeps,
+  meProxyPath, adminProxyPath, parseLoginBody, isAllowedOrigin, readLimitedBody, refreshOnce, MAX_BODY_BYTES, tokenCookieOps, type BffDeps,
 } from "./bff";
 
 type Call = { url: string; method: string; auth: string | null; body: string | null };
@@ -254,5 +254,16 @@ describe("meProxyPath", () => {
     expect(meProxyPath([], "")).toBeNull();
     expect(meProxyPath(["..", "auth"], "")).toBeNull();
     expect(meProxyPath(["a/b"], "")).toBeNull();
+  });
+});
+
+describe("adminProxyPath", () => {
+  it("maps segments to /admin and keeps the query", () => {
+    expect(adminProxyPath(["lessons", "a1-05", "versions", "2"], "?x=1")).toBe("/admin/lessons/a1-05/versions/2?x=1");
+  });
+  it("rejects empty and dot segments so the proxy cannot reach other routes", () => {
+    expect(adminProxyPath([], "")).toBeNull();
+    expect(adminProxyPath(["..", "me"], "")).toBeNull();
+    expect(adminProxyPath(["a/b"], "")).toBeNull();
   });
 });

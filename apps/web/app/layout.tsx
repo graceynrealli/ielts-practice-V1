@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AdminLink } from "../components/admin/admin-link";
 import { AuthMenu } from "../components/auth-menu";
 import "./globals.css";
 
@@ -14,6 +15,7 @@ const RootLayout = ({ children }: { children: ReactNode }) => (
         <nav className="site-nav" aria-label="Điều hướng chính">
           <a href="/roadmap">Lộ trình</a>
           <a href="/me">Của tôi</a>
+          <AdminLink />
         </nav>
         <AuthMenu />
       </header>

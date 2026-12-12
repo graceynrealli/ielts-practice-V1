@@ -1,0 +1,47 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { adminApi, type AuditEntry } from "../../lib/admin-api";
+
+const ACTION_LABEL: Record<string, string> = {
+  "lesson.create": "Tạo bài", "lesson.draft": "Tạo bản nháp", "lesson.save": "Lưu bản nháp", "lesson.submit": "Gửi duyệt",
+  "lesson.publish": "Xuất bản", "lesson.rollback": "Quay lại bản cũ", "lesson.archive": "Lưu trữ bài",
+  "role.create": "Tạo vai trò", "role.update": "Sửa vai trò", "user.roles": "Đổi vai trò người dùng",
+};
+
+export const AuditLog = () => {
+  const [items, setItems] = useState<AuditEntry[] | null>(null);
+  const [next, setNext] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    adminApi.audit().then((page) => { setItems(page.items); setNext(page.nextCursor); }).catch(() => setFailed(true));
+  }, []);
+
+  const more = async () => {
+    if (!next) return;
+    const page = await adminApi.audit(next);
+    setItems((cur) => [...(cur ?? []), ...page.items]);
+    setNext(page.nextCursor);
+  };
+
+  if (failed) return <p className="empty">Không tải được nhật ký.</p>;
+  if (!items) return <p className="empty">Đang tải…</p>;
+  return (
+    <div>
+      <h1>Nhật ký</h1>
+      {items.length === 0 ? <p className="empty">Chưa có thao tác nào.</p> : (
+        <ul className="adm-log">
+          {items.map((a) => (
+            <li key={a.id}>
+              <time dateTime={a.createdAt}>{new Date(a.createdAt).toLocaleString("vi-VN")}</time>
+              <span>{ACTION_LABEL[a.action] ?? a.action}</span>
+              <code>{a.entityId}</code>
+            </li>
+          ))}
+        </ul>
+      )}
+      {next && <button type="button" className="btn btn-secondary" onClick={() => void more()}>Xem thêm</button>}
+    </div>
+  );
+};
