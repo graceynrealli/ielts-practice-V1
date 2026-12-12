@@ -1,6 +1,17 @@
 "use client";
 
-import { ApiError, progressEntrySchema, type AttemptCreate, type Me, type ProgressEntry, type ProgressUpdate } from "@ielts/shared";
+import {
+  ApiError,
+  attemptSummarySchema,
+  progressEntrySchema,
+  statsSchema,
+  type AttemptCreate,
+  type AttemptSummary,
+  type Me,
+  type ProgressEntry,
+  type ProgressUpdate,
+  type Stats,
+} from "@ielts/shared";
 import type { SyncJob } from "./sync-queue";
 
 /**
@@ -140,4 +151,18 @@ export const putProgressOnline = async (lessonId: string, update: ProgressUpdate
 
 export const postAttemptOnline = async (attempt: AttemptCreate): Promise<void> => {
   ensureOk(await meRequest("attempts", jsonInit("POST", attempt)), "attempts");
+};
+
+/** FEAT-007: the newest attempts of the signed-in learner. Throws on any failure so the block shows an error. */
+export const fetchAttempts = async (limit: number): Promise<AttemptSummary[]> => {
+  const res = ensureOk(await meRequest(`attempts?limit=${limit}`), "attempts");
+  const data: unknown = await res.json();
+  if (!Array.isArray(data)) throw new ApiError(502, "attempts is not a list");
+  return data.map((item) => attemptSummarySchema.parse(item));
+};
+
+/** FEAT-007: streak and counters. `tzOffsetMinutes` 420 is Vietnam time. */
+export const fetchStats = async (tzOffsetMinutes: number): Promise<Stats> => {
+  const res = ensureOk(await meRequest(`stats?tzOffsetMinutes=${tzOffsetMinutes}`), "stats");
+  return statsSchema.parse(await res.json());
 };

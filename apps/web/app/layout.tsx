@@ -11,6 +11,10 @@ const RootLayout = ({ children }: { children: ReactNode }) => (
         <a href="/" className="site-title">
           IELTS Practice
         </a>
+        <nav className="site-nav" aria-label="Điều hướng chính">
+          <a href="/roadmap">Lộ trình</a>
+          <a href="/me">Của tôi</a>
+        </nav>
         <AuthMenu />
       </header>
       <main className="page">{children}</main>
