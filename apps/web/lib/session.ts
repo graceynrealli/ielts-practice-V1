@@ -28,7 +28,7 @@ const writeHint = (signedIn: boolean): void => {
 };
 
 /** Dev only: the Next route answers 404 unless AUTH_MOCK=true and NODE_ENV is development/test. */
-const MOCK_ENABLED = process.env["NEXT_PUBLIC_AUTH_MOCK"] === "true";
+export const MOCK_ENABLED = process.env["NEXT_PUBLIC_AUTH_MOCK"] === "true";
 
 const meRequest = async (path: string, init: RequestInit = {}): Promise<Response> => {
   const res = await fetch(`/api/me/${path}`, { ...init, credentials: "same-origin", cache: "no-store" });
@@ -68,7 +68,7 @@ export const loginWithGoogle = async (idToken: string): Promise<Me | null> => {
   return ((await res.json()) as { user: Me }).user;
 };
 
-const mockLogin = async (): Promise<boolean> => {
+export const mockLogin = async (): Promise<boolean> => {
   const res = await fetch("/api/auth/login", { ...jsonInit("POST", { mock: true }), credentials: "same-origin" });
   if (res.ok) writeHint(true);
   return res.ok;

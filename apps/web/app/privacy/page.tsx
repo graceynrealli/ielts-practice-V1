@@ -1,0 +1,29 @@
+export const metadata = { title: "Chính sách quyền riêng tư | IELTS Practice" };
+
+const PrivacyPage = () => (
+  <article>
+    <p className="tip tip-warning">Bản nháp chờ duyệt. Nội dung có thể thay đổi trước khi công bố.</p>
+    <h1>Chính sách quyền riêng tư</h1>
+
+    <h2>Chúng tôi lưu gì</h2>
+    <p>Khi bạn đăng nhập bằng Google, chúng tôi chỉ lưu:</p>
+    <ul>
+      <li>Mã tài khoản Google của bạn (để nhận ra bạn ở lần sau).</li>
+      <li>Email và tên hiển thị.</li>
+      <li>Tiến độ học của bạn.</li>
+      <li>Lịch sử làm bài của bạn.</li>
+    </ul>
+    <p>Nếu bạn không đăng nhập, tiến độ chỉ nằm trên máy của bạn và không gửi đi đâu.</p>
+
+    <h2>Chúng tôi dùng để làm gì</h2>
+    <p>Chỉ để lưu và đồng bộ tiến độ học của bạn giữa các thiết bị.</p>
+
+    <h2>Chúng tôi không làm gì</h2>
+    <p>Chúng tôi không bán dữ liệu của bạn và không chia sẻ cho bên quảng cáo.</p>
+
+    <h2>Xoá dữ liệu</h2>
+    <p>Bạn có thể yêu cầu xoá toàn bộ dữ liệu bằng cách gửi email tới [EMAIL LIÊN HỆ - grace điền]. Chúng tôi sẽ xoá tài khoản và dữ liệu liên quan của bạn.</p>
+  </article>
+);
+
+export default PrivacyPage;
