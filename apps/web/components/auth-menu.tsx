@@ -90,10 +90,13 @@ export const AuthMenu = () => {
 
   const onLogout = async () => {
     setBusy(true);
-    await logout();
-    setUser(null);
-    setBusy(false);
-    router.refresh();
+    try {
+      await logout();
+      setUser(null);
+      router.refresh();
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -107,7 +110,7 @@ export const AuthMenu = () => {
           </button>
         </>
       ) : mode === "google" ? (
-        <div ref={buttonRef} aria-label="Đăng nhập với Google" />
+        <div ref={buttonRef} />
       ) : mode === "mock" ? (
         <button type="button" className="btn btn-small" onClick={() => void onMock()} disabled={busy}>
           Đăng nhập thử (dev)

@@ -14,6 +14,7 @@ const RootLayout = ({ children }: { children: ReactNode }) => (
         <AuthMenu />
       </header>
       <main className="page">{children}</main>
+      <footer className="site-footer"><a href="/privacy">Chính sách quyền riêng tư</a></footer>
     </body>
   </html>
 );
