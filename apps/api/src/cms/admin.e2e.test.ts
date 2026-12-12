@@ -161,6 +161,16 @@ describe("admin CMS api", () => {
     expect((await http().post(`/admin/lessons/${LESSON}/versions`).set(as(boss))).status).toBe(409);
   });
 
+  it("keeps the live slug reserved while a draft renames it", async () => {
+    const boss = await login("boss");
+    const draft = (await http().post(`/admin/lessons/${LESSON}/versions`).set(as(boss))).body;
+    await http().put(`/admin/lessons/${LESSON}/versions/${draft.number}`).set(as(boss)).send({ content: { ...draft.content, slug: "so-huu-moi" }, rowVersion: draft.rowVersion });
+    expect((await http().get(`/lessons/${SLUG}`)).status).toBe(200);
+    const taken = await http().post("/admin/lessons").set(as(boss)).send({ content: { ...fileContent, id: "a1-98-x", slug: SLUG, order: 98 } });
+    expect(taken.status).toBe(400);
+    expect(taken.body.errors.map((e: { path: string }) => e.path)).toContain("slug");
+  });
+
   it("creates a new lesson, refuses a duplicate id/slug/position, and archives", async () => {
     const boss = await login("boss");
     const content = { ...fileContent, id: "a1-99-new", slug: "new", order: 99 };

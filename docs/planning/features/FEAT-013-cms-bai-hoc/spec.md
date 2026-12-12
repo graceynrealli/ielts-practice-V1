@@ -17,6 +17,8 @@ Người dùng admin là tài khoản Google đã đăng nhập và được gá
 | `user.manage` | Gán vai trò cho người dùng |
 | `role.manage` | Tạo, sửa vai trò (tập quyền) |
 | `audit.read` | Xem nhật ký |
+Lưu ý thiết kế: người có `user.manage` có thể gán vai trò Quản trị cho chính mình, và người có `role.manage` có thể cấp mọi quyền cho một vai trò. Hai quyền này vì vậy tương đương quyền quản trị; chỉ gán cho người tin cậy. Mọi thay đổi đều ghi nhật ký.
+
 Vai trò mặc định: **Quản trị** (mọi quyền), **Biên tập** (`read_draft`, `edit`, `submit`), **Duyệt bài** (`read_draft`, `publish`). Quyền xuất bản gán riêng theo vai trò (grace chọn 2026-12-12).
 
 ## 3. Phạm vi
