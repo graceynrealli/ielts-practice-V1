@@ -1,4 +1,5 @@
 import { lessonSchema, type Lesson, type Roadmap, type Track } from "@ielts/shared";
+import { withDifficulty } from "./lesson-compat";
 
 /** Server components call the API directly; the browser uses the public URL. */
 export const API_URL = process.env["NEXT_PUBLIC_API_URL"] ?? "http://localhost:3001";
@@ -22,7 +23,7 @@ export const fetchRoadmap = async (track: Track): Promise<Roadmap> => {
 
 export const fetchLesson = async (slug: string): Promise<Lesson | null> => {
   try {
-    return lessonSchema.parse(await getJson(`/lessons/${encodeURIComponent(slug)}`));
+    return lessonSchema.parse(withDifficulty(await getJson(`/lessons/${encodeURIComponent(slug)}`)));
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) return null;
     throw error;
