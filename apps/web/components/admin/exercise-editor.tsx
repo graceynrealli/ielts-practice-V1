@@ -1,9 +1,9 @@
 "use client";
 
-import type { ContentIssue, Exercise } from "@ielts/shared";
+import { DIFFICULTY_LABEL, type ContentIssue, type Exercise } from "@ielts/shared";
 import type { ReactNode } from "react";
 import {
-  blankItem, changeExerciseType, EXERCISE_TYPES, issuesUnder, move, removeAt, replaceAt, without, type ExerciseType, type Item,
+  blankItem, changeExerciseType, DIFFICULTY_OPTIONS, EXERCISE_TYPES, issuesUnder, move, removeAt, replaceAt, without, type ExerciseType, type Item,
 } from "../../lib/lesson-draft";
 import { BlockTools, Card, Field, Issues, StringList, WordPicker } from "./fields";
 
@@ -155,16 +155,38 @@ const ExerciseItems = ({ exercise, issues, path, onChange }: { exercise: Exercis
 };
 
 /** One level of exercises: pick its type, then edit its items with the form of that type. */
-export const ExerciseEditor = ({ exercise, index, count, issues, onChange, onMove, onRemove }: {
+export const ExerciseEditor = ({ exercise, index, count, issues, prefilled = false, onConfirm, onChange, onMove, onRemove }: {
   exercise: Exercise; index: number; count: number; issues: readonly ContentIssue[];
+  /** The difficulty was filled in by rule D1 and the author has not confirmed it yet. */
+  prefilled?: boolean;
+  onConfirm?: () => void;
   onChange: (e: Exercise) => void; onMove: (d: -1 | 1) => void; onRemove: () => void;
 }) => {
   const path = `exercises.${index}`;
   return (
     <section className="adm-level">
       <div className="adm-card-head">
-        <h2>Cấp {index + 1}</h2>
+        <h2>Cấp {index + 1}<span className="adm-tag">{DIFFICULTY_LABEL[exercise.difficulty]}</span></h2>
         <BlockTools index={index} count={count} removeDisabled={count <= 1} onMove={onMove} onRemove={onRemove} />
+      </div>
+      <div className="adm-diff">
+        <span className="adm-label" id={`${path}-diff`}>Mức độ (bắt buộc)</span>
+        <div className="adm-diff-pick" role="group" aria-labelledby={`${path}-diff`}>
+          {DIFFICULTY_OPTIONS.map((o) => (
+            <button key={o.value} type="button" aria-pressed={exercise.difficulty === o.value}
+              className={`chip${exercise.difficulty === o.value ? " chip-chosen" : ""}`}
+              onClick={() => onChange({ ...exercise, difficulty: o.value })}>
+              {o.label}
+            </button>
+          ))}
+        </div>
+        {prefilled && (
+          <p className="adm-flag" role="status">
+            Mức này được điền sẵn theo quy tắc chia đều ({DIFFICULTY_LABEL[exercise.difficulty]}). Hãy kiểm tra, rồi chọn lại mức hoặc bấm{" "}
+            <button type="button" className="btn btn-secondary btn-small" onClick={onConfirm}>Giữ mức này</button>
+          </p>
+        )}
+        <Issues issues={issuesUnder(issues, `${path}.difficulty`)} />
       </div>
       <div className="adm-pick">
         <span className="adm-label">Loại bài tập</span>
