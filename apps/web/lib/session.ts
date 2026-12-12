@@ -1,7 +1,8 @@
 "use client";
 
-import type { AuthTokens, ProgressEntry } from "@ielts/shared";
+import { createApiClient, type AuthTokens, type ProgressEntry } from "@ielts/shared";
 import { API_URL } from "./api";
+import type { SyncJob } from "./sync-queue";
 
 // Dev-only mock session. Real Google login must not keep tokens in localStorage (XSS-readable): use httpOnly cookies or memory.
 const STORAGE_KEY = "ielts-session-v1";
@@ -38,4 +39,37 @@ export const loadProgress = async (): Promise<ProgressEntry[] | null> => {
     res = await fetchWith(fresh);
   }
   return res.ok ? ((await res.json()) as ProgressEntry[]) : null;
+};
+
+/**
+ * The only place that knows where the access token lives. FEAT-005 replaces this body
+ * (real Google login, no token in localStorage); callers must keep using this function.
+ */
+export const getAccessToken = async (): Promise<string | null> => {
+  if (typeof window === "undefined") return null;
+  return readTokens()?.accessToken ?? null;
+};
+
+const client = createApiClient({
+  baseUrl: API_URL,
+  getTokens: async () => {
+    const accessToken = await getAccessToken();
+    if (!accessToken) return null;
+    return { accessToken, refreshToken: readTokens()?.refreshToken ?? "", expiresIn: 0 };
+  },
+  onTokens: (tokens) => {
+    if (tokens) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(tokens));
+    else window.localStorage.removeItem(STORAGE_KEY);
+  },
+});
+
+/** AC13 for a signed-in learner. Best effort: the finished result also completes the lesson. */
+export const markStartedOnline = async (lessonId: string): Promise<void> => {
+  await client.putProgress(lessonId, { status: "in_progress" });
+};
+
+/** AC14: POST /me/attempts (the server ignores a repeated clientAttemptId), then complete the lesson. */
+export const sendSyncJob = async (job: SyncJob): Promise<void> => {
+  await client.postAttempt(job.attempt);
+  if (job.progress) await client.putProgress(job.attempt.lessonId, job.progress);
 };

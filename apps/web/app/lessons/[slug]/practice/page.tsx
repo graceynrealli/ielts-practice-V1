@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PracticeShell } from "../../../../components/practice/practice-shell";
+import { PracticeWithSave } from "../../../../components/practice/practice-with-save";
 import { nextLessonSlug } from "../../../../components/practice/practice-state";
 import { fetchLesson, fetchRoadmap } from "../../../../lib/api";
 
@@ -25,7 +25,7 @@ const PracticePage = async ({ params }: { params: Promise<{ slug: string }> }) =
   } catch {
     nextSlug = null;
   }
-  return <PracticeShell lesson={lesson} nextSlug={nextSlug} />;
+  return <PracticeWithSave lesson={lesson} nextSlug={nextSlug} />;
 };
 
 export default PracticePage;

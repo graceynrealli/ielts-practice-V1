@@ -1,6 +1,6 @@
 "use client";
 
-import type { ItemResponse, Lesson } from "@ielts/shared";
+import type { ItemResponse, Lesson, PracticeResult } from "@ielts/shared";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { InlineText } from "../inline-text";
@@ -15,9 +15,21 @@ interface Props {
   lesson: Lesson;
   /** Slug of the next lesson in the roadmap; null sends the learner back to the roadmap. */
   nextSlug?: string | null;
+  /** Called once when the learner begins the first level (AC13). */
+  onStart?: () => void;
+  /** Called once each time a run ends. `results` are that run's own results. */
+  onFinish?: (run: FinishedRun) => void;
 }
 
-export const PracticeShell = ({ lesson, nextSlug = null }: Props) => {
+export interface FinishedRun {
+  /** "full": the whole lesson (or its restart). "retry": only the wrong items again (AC6). */
+  mode: "full" | "retry";
+  results: readonly PracticeResult[];
+  /** Results of the first full run, kept for the lesson score; null for a full run. */
+  firstRun: readonly PracticeResult[] | null;
+}
+
+export const PracticeShell = ({ lesson, nextSlug = null, onStart, onFinish }: Props) => {
   const exercises = lesson.exercises;
   const [state, setState] = useState<PracticeState>(() => initialState(exercises));
   /** The first full run, kept while the learner retries wrong items (its score is not replaced). */
@@ -39,6 +51,27 @@ export const PracticeShell = ({ lesson, nextSlug = null }: Props) => {
     if (state.phase === "checked") feedbackRef.current?.focus();
     else if (state.phase === "answering") questionRef.current?.focus();
   }, [state.phase, state.levelIndex, state.itemIndex, round]);
+
+  // Callbacks live in a ref so a new function identity never re-fires them.
+  const callbacks = useRef({ onStart, onFinish });
+  callbacks.current = { onStart, onFinish };
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    callbacks.current.onStart?.();
+  }, []);
+  const reportedRound = useRef(-1);
+  useEffect(() => {
+    if (state.phase !== "finished" || state.results.length === 0 || reportedRound.current === round) return;
+    reportedRound.current = round;
+    const retrying = state.mode === "retry";
+    callbacks.current.onFinish?.({
+      mode: state.mode,
+      results: state.results,
+      firstRun: retrying ? (firstRun?.results ?? null) : null,
+    });
+  }, [state, round, firstRun]);
 
   const move = (next: PracticeState) => { setState(next); setDraft(null); setSelfVerdict(null); };
   const restart = () => { setFirstRun(null); move(initialState(exercises)); setRound((r) => r + 1); };
