@@ -1,0 +1,127 @@
+openapi: 3.0.3
+info:
+  title: IELTS Practice API - FEAT-013 admin (BẢN NHÁP, chốt khi bắt đầu thực thi)
+  version: 0.7.0-draft
+  description: |
+    Chỉ thêm các điểm cuối `/admin/*`. `GET /roadmap` và `GET /lessons/:slug` giữ nguyên hình dạng, chỉ đổi nguồn đọc (bản `published` trong DB).
+    Mọi điểm cuối cần JWT; thiếu quyền trả 403. Nội dung bài (`content`) đúng `lessonSchema` trong `packages/shared`.
+servers:
+  - url: http://localhost:3001
+security:
+  - bearer: []
+paths:
+  /admin/lessons:
+    get:
+      summary: Danh sách bài (quyền lesson.read_draft)
+      responses:
+        '200': { description: Danh sách, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/LessonSummary' } } } } }
+    post:
+      summary: Tạo bài với bản nháp đầu (quyền lesson.edit)
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/SaveContent' } } } }
+      responses:
+        '201': { description: Đã tạo, content: { application/json: { schema: { $ref: '#/components/schemas/LessonVersion' } } } }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '409': { description: id hoặc slug đã có }
+  /admin/lessons/{id}/versions:
+    get:
+      summary: Các phiên bản của một bài (lesson.read_draft)
+      parameters: [ { $ref: '#/components/parameters/id' } ]
+      responses:
+        '200': { description: Danh sách, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/LessonVersion' } } } } }
+  /admin/lessons/{id}/versions/{number}:
+    get:
+      summary: Một phiên bản, dùng cho xem trước (lesson.read_draft)
+      parameters: [ { $ref: '#/components/parameters/id' }, { $ref: '#/components/parameters/number' } ]
+      responses:
+        '200': { description: Phiên bản, content: { application/json: { schema: { $ref: '#/components/schemas/LessonVersion' } } } }
+        '404': { description: Không có }
+    put:
+      summary: Lưu bản nháp, khóa lạc quan (lesson.edit)
+      parameters: [ { $ref: '#/components/parameters/id' }, { $ref: '#/components/parameters/number' } ]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/SaveContent' } } } }
+      responses:
+        '200': { description: Đã lưu, content: { application/json: { schema: { $ref: '#/components/schemas/LessonVersion' } } } }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '409': { description: rowVersion cũ; trả bản mới hơn, content: { application/json: { schema: { $ref: '#/components/schemas/LessonVersion' } } } }
+  /admin/lessons/{id}/versions/{number}/submit:
+    post:
+      summary: Gửi duyệt (lesson.submit)
+      parameters: [ { $ref: '#/components/parameters/id' }, { $ref: '#/components/parameters/number' } ]
+      responses: { '200': { description: Trạng thái in_review } }
+  /admin/lessons/{id}/versions/{number}/publish:
+    post:
+      summary: Xuất bản; hoặc quay lại bản cũ nếu số là bản superseded (lesson.publish)
+      parameters: [ { $ref: '#/components/parameters/id' }, { $ref: '#/components/parameters/number' } ]
+      responses:
+        '200': { description: Bản published mới, content: { application/json: { schema: { $ref: '#/components/schemas/LessonVersion' } } } }
+  /admin/lessons/{id}/archive:
+    post:
+      summary: Lưu trữ bài, ẩn khỏi lộ trình (lesson.archive)
+      parameters: [ { $ref: '#/components/parameters/id' } ]
+      responses: { '204': { description: Đã lưu trữ } }
+  /admin/users:
+    get:
+      summary: Người dùng và vai trò (user.manage)
+      responses: { '200': { description: Danh sách, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/AdminUser' } } } } } }
+  /admin/users/{userId}/roles:
+    put:
+      summary: Đặt vai trò cho người dùng; từ chối nếu bỏ Quản trị cuối cùng (user.manage)
+      parameters: [ { name: userId, in: path, required: true, schema: { type: string } } ]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [roleIds], properties: { roleIds: { type: array, items: { type: string } } } } } } }
+      responses: { '200': { description: Đã cập nhật }, '409': { description: Sẽ không còn Quản trị nào } }
+  /admin/roles:
+    get:
+      summary: Vai trò và quyền (role.manage)
+      responses: { '200': { description: Danh sách, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Role' } } } } } }
+    post:
+      summary: Tạo vai trò (role.manage)
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/RoleInput' } } } }
+      responses: { '201': { description: Đã tạo, content: { application/json: { schema: { $ref: '#/components/schemas/Role' } } } } }
+  /admin/roles/{roleId}:
+    put:
+      summary: Sửa vai trò; vai trò Quản trị luôn đủ quyền (role.manage)
+      parameters: [ { name: roleId, in: path, required: true, schema: { type: string } } ]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/RoleInput' } } } }
+      responses: { '200': { description: Đã sửa } }
+  /admin/audit:
+    get:
+      summary: Nhật ký, mới nhất trước (audit.read)
+      parameters: [ { name: cursor, in: query, schema: { type: string } } ]
+      responses: { '200': { description: Một trang, content: { application/json: { schema: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/AuditEntry' } }, nextCursor: { type: string, nullable: true } } } } } } }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  parameters:
+    id: { name: id, in: path, required: true, schema: { type: string } }
+    number: { name: number, in: path, required: true, schema: { type: integer, minimum: 1 } }
+  responses:
+    ValidationError:
+      description: Nội dung không hợp lệ
+      content: { application/json: { schema: { type: object, properties: { errors: { type: array, items: { type: object, properties: { path: { type: string }, message: { type: string } } } } } } } }
+  schemas:
+    Permission: { type: string, enum: [lesson.read_draft, lesson.edit, lesson.submit, lesson.publish, lesson.archive, user.manage, role.manage, audit.read] }
+    SaveContent:
+      type: object
+      required: [content]
+      properties:
+        content: { type: object, description: Đúng lessonSchema }
+        rowVersion: { type: integer, description: Bắt buộc khi sửa bản đã có }
+    LessonSummary:
+      type: object
+      properties: { id: { type: string }, slug: { type: string }, title: { type: string }, level: { type: string }, order: { type: integer }, publishedNumber: { type: integer, nullable: true }, latestNumber: { type: integer }, latestStatus: { type: string, enum: [draft, in_review, published, superseded] }, archived: { type: boolean } }
+    LessonVersion:
+      type: object
+      properties: { lessonId: { type: string }, number: { type: integer }, status: { type: string, enum: [draft, in_review, published, superseded] }, rowVersion: { type: integer }, content: { type: object }, authorId: { type: string }, updatedAt: { type: string, format: date-time } }
+    Role:
+      type: object
+      properties: { id: { type: string }, name: { type: string }, permissions: { type: array, items: { $ref: '#/components/schemas/Permission' } } }
+    RoleInput:
+      type: object
+      required: [name, permissions]
+      properties: { name: { type: string }, permissions: { type: array, items: { $ref: '#/components/schemas/Permission' } } }
+    AdminUser:
+      type: object
+      properties: { id: { type: string }, email: { type: string }, name: { type: string }, roleIds: { type: array, items: { type: string } } }
+    AuditEntry:
+      type: object
+      properties: { id: { type: string }, actorId: { type: string }, action: { type: string }, entity: { type: string }, entityId: { type: string }, createdAt: { type: string, format: date-time } }
