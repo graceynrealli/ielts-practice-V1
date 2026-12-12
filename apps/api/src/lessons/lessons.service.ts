@@ -23,12 +23,12 @@ export class LessonsService {
     return this.lessons.some((l) => l.id === lessonId);
   }
 
-  /** IELTS has no content yet, so it is empty. CEFR and grammar group the same lessons by level. */
+  /** Lists only lessons whose `tracks` include the requested track, grouped by level and ordered by `order`. */
   roadmap(track: Roadmap["track"]): Roadmap {
-    if (track === "ielts") return { track, levels: [] };
-    const levels = [...new Set(this.lessons.map((l) => l.level))].map((level) => ({
+    const inTrack = this.lessons.filter((l) => l.tracks.includes(track));
+    const levels = [...new Set(inTrack.map((l) => l.level))].map((level) => ({
       level,
-      lessons: this.lessons
+      lessons: inTrack
         .filter((l) => l.level === level)
         .map(({ id, slug, title, order }) => ({ id, slug, title, order })),
     }));
