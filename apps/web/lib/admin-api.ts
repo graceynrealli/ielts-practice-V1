@@ -1,6 +1,6 @@
 "use client";
 
-import { ApiError, type Permission, type VersionStatus } from "@ielts/shared";
+import { ApiError, xpConfigAdminSchema, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
 
 /** Browser side of the admin calls; they go through the same-origin /api/admin proxy so no token is visible here. */
 
@@ -19,7 +19,7 @@ export type LessonSummary = {
 };
 export type AdminRole = { id: string; key: string | null; name: string; permissions: Permission[] };
 export type AdminUser = { id: string; email: string; name: string; roleIds: string[] };
-export type AuditEntry = { id: string; actorId: string | null; action: string; entity: string; entityId: string; createdAt: string };
+export type AuditEntry = { id: string; actorId: string | null; action: string; entity: string; entityId: string; createdAt: string; detail?: Record<string, unknown> | null };
 
 /** The API refused the content (400) with a list of problems. */
 export class ValidationFailed extends Error {
@@ -28,12 +28,25 @@ export class ValidationFailed extends Error {
   }
 }
 
-/** Someone else saved first (409): `latest` is the newer version the API returned, when it sent one. */
+/** Someone else saved first (409): `latest` is the newer lesson version the API returned, when it sent one; `body` is the raw 409 body (the XP config has no version fields). */
 export class Conflict extends Error {
-  constructor(readonly latest: VersionDto | null, message: string) {
+  constructor(readonly latest: VersionDto | null, message: string, readonly body: unknown = null) {
     super(message);
   }
 }
+
+/** The API answered 2xx but the body is not the expected shape: the change may well have been saved. */
+export class UnexpectedResponse extends Error {
+  constructor() {
+    super("Phản hồi không đúng dạng mong đợi");
+  }
+}
+
+/** The newer XP config out of a 409, or null when the body is not one. */
+export const xpConflictConfig = (error: Conflict): XpConfigAdmin | null => {
+  const parsed = xpConfigAdminSchema.safeParse(error.body);
+  return parsed.success ? parsed.data : null;
+};
 
 const isVersion = (v: unknown): v is VersionDto =>
   typeof v === "object" && v !== null && "rowVersion" in v && "content" in v && "number" in v;
@@ -53,7 +66,7 @@ const send = async (method: string, path: string, body?: unknown): Promise<unkno
   }
   if (res.status === 409) {
     const message = typeof json === "object" && json !== null && "message" in json && typeof json.message === "string" ? json.message : "Xung đột";
-    throw new Conflict(isVersion(json) ? json : null, message);
+    throw new Conflict(isVersion(json) ? json : null, message, json);
   }
   throw new ApiError(res.status, `Admin API ${method} ${path} responded ${res.status}`);
 };
@@ -78,6 +91,12 @@ export const adminApi = {
   createRole: async (name: string, permissions: Permission[]) => (await send("POST", "roles", { name, permissions })) as AdminRole,
   updateRole: async (id: string, name: string, permissions: Permission[]) =>
     (await send("PUT", `roles/${encodeURIComponent(id)}`, { name, permissions })) as AdminRole,
+  xpConfig: async () => xpConfigAdminSchema.parse(await send("GET", "xp-config")),
+  saveXpConfig: async (update: XpConfigUpdate): Promise<XpConfigAdmin> => {
+    const parsed = xpConfigAdminSchema.safeParse(await send("PUT", "xp-config", update));
+    if (!parsed.success) throw new UnexpectedResponse();
+    return parsed.data;
+  },
   audit: async (cursor?: string) =>
     (await send("GET", `audit${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`)) as { items: AuditEntry[]; nextCursor: string | null },
 };

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  blankExercise, blankLesson, changeExerciseType, draftIssues, EXERCISE_TYPES, issuesUnder, move, removeAt, replaceAt, without,
+  blankExercise, blankLesson, changeExerciseType, difficultyGroups, draftIssues, EXERCISE_TYPES, isPublishBlocked, issuesUnder, move, prefillDifficulty, previewLevels, unconfirmedBlockText, unconfirmedLevels, removeAt, replaceAt, without,
 } from "./lesson-draft";
 
 describe("lesson draft helpers", () => {
@@ -51,5 +51,67 @@ describe("lesson draft helpers", () => {
     expect(draftIssues(lesson).map((i) => i.path)).toEqual(["exercises.0.items.0.options"]);
     const fixed = { ...lesson, exercises: [{ ...lesson.exercises[0], items: [{ prompt: "p", options: ["a", "b"], answer: 0, explanation: "e" }] }] };
     expect(draftIssues(fixed)).toEqual([]);
+  });
+});
+
+describe("prefillDifficulty (drafts from before FEAT-014)", () => {
+  const ex = (extra: object = {}) => ({ type: "open", title: "t", instruction: "i", items: [{ prompt: "p", rubric: "r" }], ...extra });
+  const levels = (c: unknown) => (c as { exercises: { difficulty?: string }[] }).exercises.map((e) => e.difficulty);
+
+  it("fills every missing level by rule D1 and lists them", () => {
+    const out = prefillDifficulty({ id: "x", exercises: Array.from({ length: 7 }, () => ex()) });
+    expect(levels(out.content)).toEqual(["easy", "easy", "medium", "medium", "medium", "hard", "hard"]);
+    expect(out.prefilled).toEqual([0, 1, 2, 3, 4, 5, 6]);
+  });
+
+  it("keeps a valid difficulty and only fills the rest; replaces an invalid one", () => {
+    const out = prefillDifficulty({ exercises: [ex({ difficulty: "hard" }), ex(), ex({ difficulty: "nope" })] });
+    expect(levels(out.content)).toEqual(["hard", "medium", "hard"]);
+    expect(out.prefilled).toEqual([1, 2]);
+  });
+
+  it("returns the same content when nothing is missing, and ignores other shapes", () => {
+    const full = { exercises: [ex({ difficulty: "easy" })] };
+    expect(prefillDifficulty(full)).toEqual({ content: full, prefilled: [] });
+    expect(prefillDifficulty(null)).toEqual({ content: null, prefilled: [] });
+    expect(prefillDifficulty({ exercises: "x" }).prefilled).toEqual([]);
+  });
+
+  it("does not mutate the input", () => {
+    const input = { exercises: [ex()] };
+    prefillDifficulty(input);
+    expect(input.exercises[0]).not.toHaveProperty("difficulty");
+  });
+});
+
+describe("publish block and groups", () => {
+  it("recognises the publish-blocked errors", () => {
+    expect(isPublishBlocked([{ path: "exercises", message: "m" }])).toBe(true);
+    expect(isPublishBlocked([{ path: "exercises.2.difficulty", message: "m" }])).toBe(true);
+    expect(isPublishBlocked([{ path: "exercises.2.title", message: "m" }])).toBe(false);
+  });
+
+  it("groups levels by difficulty and keeps empty groups", () => {
+    const a = { ...blankExercise("choice"), difficulty: "hard" as const };
+    const b = blankExercise("fill");
+    const groups = difficultyGroups([a, b, blankExercise("tap")]);
+    expect(groups.map((g) => [g.difficulty, g.levels, g.questions])).toEqual([["easy", [2, 3], 2], ["medium", [], 0], ["hard", [1], 1]]);
+  });
+});
+
+describe("unconfirmed levels", () => {
+  it("lists 1-based numbers of flagged levels within the count", () => {
+    expect(unconfirmedLevels([true, false, true, true], 3)).toEqual([1, 3]);
+    expect(unconfirmedLevels([], 2)).toEqual([]);
+  });
+
+  it("builds a blocking message per action, null when nothing is unconfirmed", () => {
+    expect(unconfirmedBlockText([], "publish")).toBeNull();
+    expect(unconfirmedBlockText([1, 3], "publish")).toMatch(/Chưa xuất bản được.*cấp 1, 3.*Giữ mức này/);
+    expect(unconfirmedBlockText([2], "submit")).toMatch(/Chưa gửi duyệt được.*cấp 2/);
+  });
+
+  it("hides preview levels with no questions", () => {
+    expect(previewLevels([{ questions: 0 }, { questions: 2 }])).toEqual([{ questions: 2 }]);
   });
 });
