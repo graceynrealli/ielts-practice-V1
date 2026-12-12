@@ -16,7 +16,7 @@ export function LevelIntro({ exercise, levelIndex, levelCount }: Props) {
   const facts = introFacts(exercise);
   return (
     <View style={styles.box}>
-      <Mascot mood="cheer" size={120} />
+      <Mascot mood="cheer" size={120} decorative />
       <Text style={styles.cap}>{`Cấp ${levelIndex + 1}/${levelCount}`}</Text>
       <Text style={styles.title} accessibilityRole="header">{exercise.title}</Text>
       <InlineText text={exercise.instruction} style={styles.sub} />

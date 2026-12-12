@@ -63,7 +63,10 @@ export default function PracticeScreen() {
             if (data.nextSlug) router.replace({ pathname: "/lessons/[slug]", params: { slug: data.nextSlug } });
           }}
           onRoadmap={() => router.dismissTo("/")}
-          onExit={() => router.replace({ pathname: "/lessons/[slug]", params: { slug: data.lesson.slug } })}
+          onExit={() => {
+            if (router.canGoBack()) router.back();
+            else router.replace({ pathname: "/lessons/[slug]", params: { slug: data.lesson.slug } });
+          }}
         />
       )}
       {data && <SaveNotice />}

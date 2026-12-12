@@ -22,13 +22,15 @@ const EYE = "#3a2500";
 interface Props {
   mood: Mood;
   size?: number;
+  /** Question screens hide the mascot from screen readers; the result screen keeps its label. */
+  decorative?: boolean;
 }
 
 /**
  * "Mầm", our own round sprout: a yellow body with two green leaves. Drawn with plain Views on a 100x100 grid
  * (no image or SVG dependency), so it scales with `size` and works offline.
  */
-export function Mascot({ mood, size = 78 }: Props) {
+export function Mascot({ mood, size = 78, decorative = false }: Props) {
   const reduce = useReduceMotion();
   const lift = useRef(new Animated.Value(0)).current;
   const bobs = mood === "happy" || mood === "cheer";
@@ -60,9 +62,11 @@ export function Mascot({ mood, size = 78 }: Props) {
 
   return (
     <Animated.View
-      accessible
-      accessibilityRole="image"
-      accessibilityLabel={MOOD_LABEL[mood]}
+      accessible={!decorative}
+      accessibilityRole={decorative ? undefined : "image"}
+      accessibilityLabel={decorative ? undefined : MOOD_LABEL[mood]}
+      importantForAccessibility={decorative ? "no-hide-descendants" : "auto"}
+      accessibilityElementsHidden={decorative}
       style={{ width: size, height: size, transform: [{ translateY: lift }] }}
     >
       {/* leaves and stem */}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { Animated, Easing, StyleSheet, Text, View } from "react-native";
+import { AccessibilityInfo, Animated, Easing, StyleSheet, Text, View } from "react-native";
 import { game } from "../theme";
 
 export type SheetTone = "right" | "wrong" | "out" | "neutral";
@@ -33,6 +33,12 @@ export function FeedbackSheet({ tone, title, accessibilityLabel, reduceMotion, c
     anim.start();
     return () => anim.stop();
   }, [reduceMotion, rise]);
+  // iOS ignores accessibilityLiveRegion, so announce the verdict once when the sheet appears.
+  const spoken = useRef(accessibilityLabel);
+  spoken.current = accessibilityLabel;
+  useEffect(() => {
+    AccessibilityInfo.announceForAccessibility(spoken.current);
+  }, []);
   const t = TONES[tone];
   const translateY = rise.interpolate({ inputRange: [0, 1], outputRange: [0, 320] });
   return (

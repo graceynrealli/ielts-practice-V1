@@ -58,3 +58,13 @@ describe("game UI pieces", () => {
     jest.useRealTimers();
   });
 });
+
+describe("Mascot accessibility", () => {
+  it("is hidden from screen readers when decorative, labelled otherwise", async () => {
+    const view = await render(<Mascot mood="happy" decorative />);
+    expect(screen.queryByLabelText(MOOD_LABEL.happy)).toBeNull();
+    await view.unmount();
+    await render(<Mascot mood="happy" />);
+    expect(screen.getByLabelText(MOOD_LABEL.happy)).toBeTruthy();
+  });
+});

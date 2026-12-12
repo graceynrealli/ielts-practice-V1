@@ -53,7 +53,7 @@ export function ResultView({ exercises, state, firstRun }: Props) {
           Điểm lần đầu vẫn giữ nguyên: {firstRun.results.length === 0 ? "—" : scoreLine(scoreOf(firstRun.results))}
         </Text>
       )}
-      {!retrying && !passed && <Text style={styles.sub}>Bài vẫn ở trạng thái "Đang học". Làm lại cả bài để đạt nhé.</Text>}
+      {!retrying && !passed && <Text style={styles.sub}>Chưa đạt, chưa tính hoàn thành lần này. Làm lại cả bài để đạt nhé.</Text>}
 
       {wrong.length === 0 ? (
         <View style={[styles.card, styles.cardRight]}><Text style={styles.cardText}>✓ Bạn không sai câu nào.</Text></View>

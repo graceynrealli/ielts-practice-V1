@@ -21,7 +21,10 @@ export interface CountdownValue {
 
 /** A Date.now deadline polled every 200 ms (immune to drift and to a throttled interval), cleared on unmount. */
 export function useCountdown({ limit, resetKey, running, onExpire }: CountdownOptions): CountdownValue {
-  const [value, setValue] = useState<CountdownValue>({ seconds: limit ?? 0, fraction: 1 });
+  const key = `${resetKey}|${limit}`;
+  const [tracked, setTracked] = useState<{ key: string; value: CountdownValue }>({ key, value: { seconds: limit ?? 0, fraction: 1 } });
+  // A new item or limit starts full on the very first render, never one frame of the previous item's value.
+  const value: CountdownValue = tracked.key === key ? tracked.value : { seconds: limit ?? 0, fraction: 1 };
   const expire = useRef(onExpire);
   expire.current = onExpire;
 
@@ -29,11 +32,11 @@ export function useCountdown({ limit, resetKey, running, onExpire }: CountdownOp
     if (limit === null || !running) return;
     const deadline = Date.now() + limit * 1000;
     const announced: Milestone[] = [];
-    setValue({ seconds: limit, fraction: 1 });
+    setTracked({ key, value: { seconds: limit, fraction: 1 } });
     const id = setInterval(() => {
       const now = Date.now();
       const seconds = remainingSeconds(deadline, now);
-      setValue({ seconds, fraction: remainingFraction(deadline, now, limit) });
+      setTracked({ key, value: { seconds, fraction: remainingFraction(deadline, now, limit) } });
       const due = nextAnnouncement(seconds, announced);
       if (due) {
         announced.push(due.milestone);
@@ -45,7 +48,7 @@ export function useCountdown({ limit, resetKey, running, onExpire }: CountdownOp
       }
     }, 200);
     return () => clearInterval(id);
-  }, [limit, running, resetKey]);
+  }, [limit, running, resetKey, key]);
 
   return value;
 }

@@ -273,3 +273,23 @@ describe("PracticeShell", () => {
     });
   });
 });
+
+describe("PracticeShell timeout race", () => {
+  afterEach(async () => {
+    await cleanup();
+    jest.useRealTimers();
+  });
+
+  it("keeps the checked result when Kiểm tra and the timeout land in the same moment", async () => {
+    jest.useFakeTimers();
+    await setup();
+    await fireEvent.press(screen.getByLabelText("Bắt đầu"));
+    await fireEvent.press(screen.getByLabelText("am"));
+    await act(async () => {
+      fireEvent.press(screen.getByLabelText("Kiểm tra"));
+      jest.advanceTimersByTime(60000);
+    });
+    expect(screen.queryByText("Hết giờ rồi!")).toBeNull();
+    expect(screen.getByText("Xong cấp này")).toBeTruthy();
+  });
+});

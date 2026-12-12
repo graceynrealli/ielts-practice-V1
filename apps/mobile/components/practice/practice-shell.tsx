@@ -114,7 +114,7 @@ export function PracticeShell({ lesson, hasNext, onNext, onRoadmap, onExit, onSt
     limit,
     resetKey: stageKey,
     running: answering && limit !== null,
-    onExpire: () => setState(timeUp(latest.current.state, exercises, latest.current.draft)),
+    onExpire: () => setState((s) => timeUp(s, exercises, latest.current.draft)),
   });
 
   const move = (next: PracticeState) => {
@@ -161,7 +161,7 @@ export function PracticeShell({ lesson, hasNext, onNext, onRoadmap, onExit, onSt
     return (
       <Frame footer={<GameButton label={last ? "Xem kết quả" : "Sang cấp tiếp"} onPress={() => move(nextLevel(state, exercises))} />}>
         <View style={styles.center}>
-          <Mascot mood="cheer" size={110} />
+          <Mascot mood="cheer" size={110} decorative />
           <Text style={styles.title} accessibilityRole="header">{exercise.title}</Text>
           <Text style={styles.score} accessibilityLiveRegion="polite">
             {total === 0 ? "Đã xong cấp này." : `Bạn đúng ${right}/${total} câu`}
@@ -283,7 +283,7 @@ export function PracticeShell({ lesson, hasNext, onNext, onRoadmap, onExit, onSt
       >
         <QuestionStage stageKey={stageKey} outcome={outcome} reduceMotion={reduceMotion}>
           <View style={styles.askRow}>
-            <Mascot mood={moodFor(result, urgency)} size={78} />
+            <Mascot mood={moodFor(result, urgency)} size={78} decorative />
             <View style={styles.bubble}>
               <Text style={styles.cap}>{exercise.title.toUpperCase()}</Text>
               <InlineText text={bubbleQuestion(exercise, state.itemIndex)} style={styles.question} />
