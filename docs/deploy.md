@@ -1,15 +1,15 @@
-# Hướng dẫn deploy từng bước (web trên Vercel, API trên Fly.io)
+# Hướng dẫn deploy từng bước (web trên Vercel, API trên Render hoặc Fly.io)
 
 Tài liệu này dành cho người không rành DevOps. Làm lần lượt từ trên xuống. Phần nào là việc của bạn (tạo tài khoản, nhập secret) được đánh dấu **[Việc của bạn]**. Claude không tự đặt secret hay deploy production thay bạn.
 
-Tóm tắt kiến trúc: web Next.js chạy trên **Vercel**; API NestJS chạy trong container trên **Fly.io**; dữ liệu nằm trong **PostgreSQL**. Mỗi PR có link xem thử (preview) cho web; production chỉ lên khi PR được merge vào `main` (GitHub Actions, xem `.github/workflows/deploy-web.yml` và `deploy-api.yml`).
+Tóm tắt kiến trúc: web Next.js chạy trên **Vercel**; API NestJS chạy trong container trên **Render** (miễn phí, để thử) hoặc **Fly.io** (trả phí, ổn định hơn); dữ liệu nằm trong **PostgreSQL** (Neon miễn phí, hoặc Fly Managed Postgres). Mỗi PR có link xem thử (preview) cho web; production chỉ lên khi PR được merge vào `main` (Vercel/Render tự deploy theo Git, hoặc GitHub Actions: xem `.github/workflows/deploy-web.yml` và `deploy-api.yml`).
 
 ## Thứ tự làm và vì sao
 
 Web cần địa chỉ API, còn API cần địa chỉ web, nên làm theo vòng này:
 
 1. Tạo project Vercel để có địa chỉ web (Phần 1).
-2. Tạo API + database trên Fly.io, điền địa chỉ web vào API (Phần 2).
+2. Tạo API + database, điền địa chỉ web vào API: phương án miễn phí **Render + Neon** (Phần 2A) hoặc **Fly.io** (Phần 2B). Chọn một trong hai.
 3. Quay lại Vercel điền địa chỉ API (Phần 3).
 4. Thêm secret vào GitHub để Actions tự deploy (Phần 4).
 5. Thêm địa chỉ web vào Google (Phần 5, chi tiết ở [setup-google-oauth.md](setup-google-oauth.md)).
@@ -17,7 +17,8 @@ Web cần địa chỉ API, còn API cần địa chỉ web, nên làm theo vòn
 
 Dùng chung các tên sau (đổi nếu bạn đặt tên khác):
 - Project Vercel: `ielts-practice` (địa chỉ web dạng `https://ielts-practice-xxxx.vercel.app`).
-- App Fly.io: `ielts-api` (địa chỉ API `https://ielts-api.fly.dev`). Tên app Fly là duy nhất toàn cầu; nếu bị trùng, đổi dòng `app = "..."` trong `apps/api/fly.toml` và dùng tên mới ở mọi chỗ bên dưới.
+- App API: `ielts-api` (Render cho địa chỉ dạng `https://ielts-api-xxxx.onrender.com`; Fly.io cho `https://ielts-api.fly.dev`). Ở mọi chỗ bên dưới ghi `https://ielts-api.fly.dev`, hãy thay bằng địa chỉ API thật của bạn.
+- Với Fly.io, tên app là duy nhất toàn cầu; nếu bị trùng, đổi dòng `app = "..."` trong `apps/api/fly.toml` và dùng tên mới ở mọi chỗ bên dưới.
 
 ---
 
@@ -27,17 +28,19 @@ Dùng chung các tên sau (đổi nếu bạn đặt tên khác):
 1. Vào https://vercel.com, bấm **Sign Up**, chọn **Continue with GitHub** (gói Hobby miễn phí đủ cho giai đoạn này).
 2. Bấm **Add New...** -> **Project**, chọn repo `graceynrealli/ielts-practice-V1` -> **Import**. (Nếu không thấy repo: bấm **Adjust GitHub App Permissions** và cho Vercel truy cập repo này.)
 3. Ở màn cấu hình:
-   - **Root Directory**: bấm **Edit**, chọn `apps/web`.
+   - **Root Directory**: bấm vào ô đang hiện `./` (hoặc nút **Edit** nếu giao diện có), chọn thư mục `apps/web` rồi xác nhận. Khi đó **Application Preset** tự chuyển thành **Next.js**; nếu vẫn là `Other`, chọn Next.js bằng tay.
    - **Framework Preset**: Next.js (tự nhận).
-   - Mở **Build and Output Settings**, giữ mặc định. Trong **Root Directory** (hoặc Settings -> General sau này) bảo đảm bật **Include source files outside of the Root Directory in the Build Step**, vì web dùng chung code `packages/shared` ở ngoài `apps/web`.
+   - Mở **Build and Output Settings**, giữ mặc định. Trong Settings -> General của project, bảo đảm bật **Include source files outside of the Root Directory in the Build Step**, vì web dùng chung code `packages/shared` ở ngoài `apps/web`.
    - Chưa cần điền biến môi trường lúc này.
 4. Bấm **Deploy**. Lần đầu có thể lỗi hoặc không gọi được API vì chưa có biến; không sao. Điều quan trọng là bạn có địa chỉ `https://....vercel.app` (xem ở **Domains**). Ghi lại, gọi là `WEB_URL`.
 
-### 1.2 Tắt deploy tự động của Vercel (tránh deploy trùng) **[Việc của bạn]**
-Repo đã có GitHub Actions deploy web. Nếu để Vercel tự deploy theo Git nữa thì mỗi lần đẩy code sẽ deploy hai lần.
-- Project -> **Settings** -> **Git** -> **Disconnect** (project và biến môi trường vẫn giữ nguyên; từ giờ chỉ Actions deploy).
+### 1.2 Chọn cách deploy web **[Việc của bạn]**
+Có hai cách, chỉ dùng **một** (dùng cả hai thì mỗi lần đẩy code sẽ deploy hai lần):
 
-### 1.3 Lấy 3 giá trị cho GitHub Actions **[Việc của bạn]**
+- **Cách A (đơn giản, nên dùng): để Vercel tự deploy theo Git.** Project đã nối với repo nên không cần làm gì thêm: mỗi PR có bản preview (Vercel gửi link vào bình luận của PR, bot `vercel[bot]`), merge vào `main` thì lên production. **Bỏ qua mục 1.3** và không thêm secret `VERCEL_*` ở Phần 4. Workflow `deploy-web.yml` thấy thiếu `VERCEL_TOKEN` nên tự bỏ qua. Kiểm tra: Settings -> **Git** -> **Production Branch** phải là `main`.
+- **Cách B: để GitHub Actions deploy.** Project -> **Settings** -> **Git** -> **Disconnect**, rồi làm mục 1.3 và thêm 3 secret `VERCEL_*` ở Phần 4.
+
+### 1.3 Lấy 3 giá trị cho GitHub Actions (chỉ khi dùng cách B) **[Việc của bạn]**
 | Tên secret | Lấy ở đâu |
 | --- | --- |
 | `VERCEL_TOKEN` | https://vercel.com/account/tokens -> **Create Token** (đặt tên `github-actions`, chọn đúng team/tài khoản, đặt hạn dùng). Sao chép ngay, chỉ hiện một lần. |
@@ -50,7 +53,44 @@ Chưa đưa vào GitHub vội; làm ở Phần 4 cùng các secret khác.
 
 ---
 
-## Phần 2. API và database trên Fly.io
+## Phần 2A. API miễn phí: Render + Neon
+
+Dùng để chạy thử, chưa có người dùng thật. Thông tin dưới đây lấy từ trang https://render.com/docs/free (đọc ngày 2026-12-12); chính sách gói miễn phí hay đổi, hãy xem lại trước khi dùng.
+
+Đánh đổi cần biết:
+- API Render miễn phí **tự tắt sau 15 phút không có truy cập**; lần gọi đầu sau đó mất khoảng **1 phút** để bật lại, trang web có thể báo lỗi ở lần đó. Mỗi tháng có 750 giờ miễn phí, đủ chạy một service cả tháng.
+- **Đừng dùng Postgres miễn phí của Render**: nó bị khóa sau 30 ngày và bị xóa dữ liệu sau thêm 14 ngày, không có backup. Dùng Postgres của **Neon** thay thế.
+- Render nói rõ gói miễn phí không dành cho production. Khi có người dùng thật, chuyển sang Phần 2B.
+
+### 2A.1 Postgres miễn phí trên Neon **[Việc của bạn]**
+1. Vào https://neon.com, đăng ký (có thể dùng GitHub hoặc email thật; nếu GitHub của bạn dùng email ẩn của Apple và không nhận được mã, dùng email thật).
+2. Tạo project, đặt tên `ielts`, chọn region gần nhất (Singapore nếu có).
+3. Ở màn **Connection details** (nút **Connect**), **tắt** công tắc **Connection pooling** để lấy chuỗi kết nối trực tiếp (host **không** có chữ `-pooler`), rồi sao chép chuỗi dạng `postgresql://...neon.tech/...?sslmode=require`. Chuỗi này là bí mật, chỉ dán vào Render, không gửi vào chat hay commit.
+4. Neon tự "ngủ" khi rảnh và tự bật lại khi có kết nối, nên lần gọi đầu có thể chậm thêm một chút.
+
+### 2A.2 Tạo API trên Render **[Việc của bạn]**
+1. Vào https://render.com, đăng ký bằng GitHub. Gói **Free** thường không cần thẻ, nhưng hãy xem màn đăng ký của Render.
+2. Chuẩn bị `GOOGLE_CLIENT_ID` (xem [setup-google-oauth.md](setup-google-oauth.md)). API **từ chối khởi động nếu thiếu biến này**. Nếu chưa tạo xong Google client, tạm điền chữ `chua-co` để API chạy được (nút Google sẽ chưa đăng nhập được, các bài học và luyện tập vẫn dùng bình thường), rồi sửa lại sau.
+3. Trên Render: **New** -> **Blueprint** -> chọn repo `graceynrealli/ielts-practice-V1`, nhánh `main`. Render đọc file `render.yaml` ở thư mục gốc repo (đã có sẵn) và hỏi giá trị cho các biến:
+
+| Biến | Giá trị |
+| --- | --- |
+| `DATABASE_URL` | Chuỗi kết nối Neon (mục 2A.1) |
+| `GOOGLE_CLIENT_ID` | Client id Web (cách nhau dấu phẩy nếu có thêm Android/iOS) hoặc `chua-co` tạm thời |
+| `WEB_ORIGIN` | Địa chỉ web Vercel, không có `/` cuối. Chưa có thì tạm điền `https://example.com`, sửa lại sau khi có |
+
+   `JWT_SECRET` do Render tự tạo (đủ dài), `NODE_ENV=production` đã có sẵn trong `render.yaml`. **Không đặt `AUTH_MOCK`.**
+4. Bấm **Apply**/**Create**. Render build image từ `apps/api/Dockerfile` (vài phút), chạy migration Prisma rồi khởi động API. Lần đầu có thể mất 5 đến 10 phút.
+5. Khi xong, copy địa chỉ API hiện trên trang service (dạng `https://ielts-api-xxxx.onrender.com`; nếu tên bị trùng Render sẽ thêm hậu tố). Dùng địa chỉ này cho `API_URL` và `NEXT_PUBLIC_API_URL` ở Phần 3.
+6. Sửa biến sau này ở service -> **Environment**; lưu xong Render tự deploy lại.
+
+Sau đó, mỗi lần merge vào `main` Render tự build và deploy API (không qua GitHub Actions). Bạn **không cần** `FLY_API_TOKEN`.
+
+Migration chạy mỗi lần API khởi động (không làm gì nếu schema đã mới), nên lần bật lại sau khi ngủ chậm hơn vài giây. Muốn kiểm tra bằng tay: xem **Logs** của service, phải thấy dòng `Nest application successfully started`.
+
+---
+
+## Phần 2B. API và database trên Fly.io (trả phí, ổn định hơn)
 
 ### 2.1 Cài flyctl và đăng nhập **[Việc của bạn]**
 - macOS: `brew install flyctl`. Linux/WSL: `curl -L https://fly.io/install.sh | sh`. Windows (PowerShell): `iwr https://fly.io/install.ps1 -useb | iex`.
@@ -138,22 +178,22 @@ Không thêm các biến sau trên Vercel:
 
 ## Phần 4. Secret cho GitHub Actions **[Việc của bạn]**
 
-GitHub -> repo -> **Settings** -> **Secrets and variables** -> **Actions** -> **New repository secret**. Thêm 4 secret:
+GitHub -> repo -> **Settings** -> **Secrets and variables** -> **Actions** -> **New repository secret**. Chỉ cần khi dùng cách B ở mục 1.2 (web deploy bằng Actions) hoặc Fly ở Phần 2B. Nếu dùng cách A cho web và Render cho API thì **bỏ qua cả Phần này**. Các secret:
 
 | Tên | Giá trị |
 | --- | --- |
-| `VERCEL_TOKEN` | Mục 1.3 |
-| `VERCEL_ORG_ID` | Mục 1.3 |
-| `VERCEL_PROJECT_ID` | Mục 1.3 |
-| `FLY_API_TOKEN` | Mục 2.6 |
+| `VERCEL_TOKEN` | Mục 1.3 (cách B) |
+| `VERCEL_ORG_ID` | Mục 1.3 (cách B) |
+| `VERCEL_PROJECT_ID` | Mục 1.3 (cách B) |
+| `FLY_API_TOKEN` | Mục 2.6 (chỉ khi dùng Fly) |
 
 Tùy chọn nhưng nên làm: **Settings** -> **Environments** -> **production** -> bật **Required reviewers** và chọn chính bạn, để API production chỉ deploy sau khi bạn bấm duyệt.
 
 Workflow tự bỏ qua bước deploy khi thiếu token, nên chưa điền cũng không làm CI đỏ.
 
 Từ đây:
-- **Mỗi PR đụng vào `apps/web` hoặc `packages/shared`** có bản preview web; link nằm trong log của job **Deploy web (Vercel)** (bước "Preview (PR)", dòng cuối là địa chỉ `https://...vercel.app`). Preview web dùng API production.
-- **Merge vào `main`** thì web production và API production được deploy. API chưa có bản preview riêng.
+- **Mỗi PR** có bản preview web. Cách A: link nằm trong bình luận của `vercel[bot]` trên PR. Cách B: link nằm trong log của job **Deploy web (Vercel)** (bước "Preview (PR)", dòng cuối là địa chỉ `https://...vercel.app`). Preview web dùng API production.
+- **Merge vào `main`** thì web production được deploy (bởi Vercel với cách A, hoặc bởi GitHub Actions với cách B). API production tự deploy bằng Render (Phần 2A) hoặc bằng Actions nếu dùng Fly (Phần 2B). API chưa có bản preview riêng.
 
 ---
 
@@ -169,33 +209,31 @@ Làm theo [setup-google-oauth.md](setup-google-oauth.md), riêng với productio
 ## Phần 6. Deploy lần đầu và kiểm tra
 
 1. Bảo đảm đã xong Phần 1 đến 5.
-2. Merge PR này vào `main`. Actions sẽ chạy `Deploy API (Fly.io)`: test, chạy migration (release command), rồi lên bản mới. Theo dõi ở tab **Actions**; nếu đã bật Required reviewers thì bấm **Review deployments** -> **Approve**.
+2. API:
+   - **Render (Phần 2A)**: API đã chạy từ lúc tạo Blueprint; các lần sau Render tự deploy khi có commit vào `main`. Theo dõi ở **Logs** của service.
+   - **Fly.io (Phần 2B)**: merge vào `main`, Actions chạy `Deploy API (Fly.io)`: test, chạy migration (release command), rồi lên bản mới. Theo dõi ở tab **Actions**; nếu đã bật Required reviewers thì bấm **Review deployments** -> **Approve**.
 3. Web production deploy ngay khi push lên `main` (job `Deploy web (Vercel)`). Nếu web deploy trước khi API sẵn sàng, chờ API xong rồi vào Actions -> chạy lại (**Re-run all jobs**) job web để web lấy đúng biến.
 4. Kiểm tra API:
    ```bash
    curl https://ielts-api.fly.dev/health                   # {"status":"ok"}
    curl "https://ielts-api.fly.dev/roadmap?track=grammar"  # JSON danh sách bài
-   fly status -a ielts-api                                 # máy ở trạng thái started
-   fly logs -a ielts-api                                   # không có lỗi đỏ
+   fly status -a ielts-api                                 # (chỉ Fly) máy ở trạng thái started
+   fly logs -a ielts-api                                   # (chỉ Fly) không có lỗi đỏ
    ```
-   Lần gọi đầu có thể chậm vài giây vì máy tự tắt khi rảnh và đang bật lại.
+   Thay địa chỉ bằng địa chỉ API thật của bạn. Lần gọi đầu có thể chậm vì máy tự tắt khi rảnh: vài giây trên Fly, khoảng 1 phút trên Render Free.
 5. Kiểm tra web (mở `WEB_URL` trong trình duyệt):
    - Màn Lộ trình hiện danh sách bài (nghĩa là web gọi được API).
    - Mở một bài, làm vài câu, xem màn kết quả.
    - Bấm **Đăng nhập với Google** bằng email trong Test users: đăng nhập được, vào trang "Của tôi" thấy tiến độ.
    - Tải lại trang vẫn còn đăng nhập; bấm đăng xuất hoạt động.
-6. Xác nhận database có bảng:
-   ```bash
-   fly mpg connect <CLUSTER_ID> -c '\dt'
-   ```
-   Phải thấy các bảng `users`, `progress`, `attempts`, `refresh_tokens` và `_prisma_migrations`.
+6. Xác nhận database có bảng. Fly: `fly mpg connect <CLUSTER_ID> -c '\dt'`. Neon: mở project -> **SQL Editor** -> chạy `select table_name from information_schema.tables where table_schema = 'public';`. Phải thấy các bảng `users`, `progress`, `attempts`, `refresh_tokens` và `_prisma_migrations`.
 
 ## Phần 7. Lỗi thường gặp
 
 | Triệu chứng | Nguyên nhân thường gặp | Cách xử lý |
 | --- | --- | --- |
 | Job `Deploy API` hiện "Bỏ qua: chưa có fly.toml hoặc FLY_API_TOKEN" | Chưa thêm secret `FLY_API_TOKEN` | Làm mục 2.6 và Phần 4, rồi **Re-run** job. |
-| Job Vercel hiện "Bỏ qua... chưa cấu hình VERCEL_TOKEN" | Thiếu secret Vercel | Làm mục 1.3 và Phần 4. |
+| Job Vercel hiện "Bỏ qua... chưa cấu hình VERCEL_TOKEN" | Thiếu secret Vercel | Bình thường nếu bạn dùng cách A (Vercel tự deploy theo Git). Chỉ cần làm mục 1.3 và Phần 4 khi dùng cách B. |
 | Vercel build lỗi `Cannot find module '@ielts/shared'` hoặc không thấy `packages/shared` | Chưa bật "Include source files outside of the Root Directory" | Settings -> General, bật tùy chọn đó rồi deploy lại. |
 | Vercel build lỗi "No Next.js version detected" | Root Directory chưa là `apps/web` | Settings -> General -> Root Directory = `apps/web`. |
 | Web hiện lỗi hoặc trống ở màn Lộ trình | `NEXT_PUBLIC_API_URL`/`API_URL` sai hoặc thiếu; hoặc đã đổi biến mà chưa deploy lại | Sửa biến ở Vercel, rồi deploy lại (re-run job web; biến `NEXT_PUBLIC_*` chỉ có hiệu lực sau lần build mới). |
@@ -209,13 +247,18 @@ Làm theo [setup-google-oauth.md](setup-google-oauth.md), riêng với productio
 | "Access blocked: app has not completed verification" | Email chưa ở danh sách Test users | Thêm email trong Google Cloud Console. |
 | Đăng nhập/lưu tiến độ trả 403 trên preview | Có đặt `WEB_ORIGIN` trên Vercel | Xóa biến `WEB_ORIGIN` trong Vercel. |
 | Gọi API từ trình duyệt bị chặn CORS | `WEB_ORIGIN` trên Fly không khớp địa chỉ web | Đặt lại đúng địa chỉ production, không có `/` cuối. |
+| Render: API báo `Missing required environment variable GOOGLE_CLIENT_ID` hoặc `DATABASE_URL` | Chưa điền biến khi tạo Blueprint | Service -> **Environment**, điền biến, lưu (Render tự deploy lại). |
+| Render: migration lỗi `P1001`/không kết nối được Neon | Chuỗi Neon sai hoặc dùng chuỗi `-pooler` | Dùng chuỗi trực tiếp, có `?sslmode=require`; kiểm tra project Neon còn hoạt động. |
+| Render: lần gọi đầu rất chậm hoặc web báo lỗi | API đang "ngủ" (Free) | Chờ khoảng 1 phút rồi tải lại. Muốn bớt: dùng dịch vụ ping miễn phí gọi `/health` mỗi 10 phút, hoặc chuyển sang Fly (Phần 2B). |
+| Render: build lỗi không thấy `packages/shared` | `dockerContext` sai | `render.yaml` phải có `dockerContext: .` và `dockerfilePath: ./apps/api/Dockerfile` (đã đúng sẵn; đừng sửa Root Directory trong Render). |
 | Request đầu tiên chậm hoặc timeout | Máy API đang tắt (auto stop) | Bình thường vài giây. Muốn luôn bật: đổi `min_machines_running = 1` trong `fly.toml` (tốn thêm chút phí). |
 | Deploy API xong nhưng `/health` không phản hồi | App lỗi lúc khởi động | `fly logs -a ielts-api` xem lỗi đầu tiên; lỗi biến môi trường thường nằm ở đây. |
 
 ## Quay lại bản trước (rollback)
 
 - **Web**: Vercel -> **Deployments** -> chọn bản tốt trước đó -> **...** -> **Promote to Production** (hoặc **Instant Rollback**).
-- **API**: `fly releases -a ielts-api` xem danh sách bản; lấy image của bản tốt rồi `fly deploy --image <image> -a ielts-api`. Rollback production cần bạn duyệt.
+- **API trên Render**: service -> **Events** hoặc **Deploys** -> chọn bản tốt trước đó -> **Rollback** (Free chỉ quay lại được 2 bản gần nhất).
+- **API trên Fly**: `fly releases -a ielts-api` xem danh sách bản; lấy image của bản tốt rồi `fly deploy --image <image> -a ielts-api`. Rollback production cần bạn duyệt.
 - **Database**: migration chỉ nên theo kiểu thêm (expand/contract), nên quay lại API bản cũ vẫn chạy được với schema mới. Đừng xóa cột/bảng trong cùng bản với code đang dùng chúng.
 
 ## Chạy migration bằng tay (khi cần)

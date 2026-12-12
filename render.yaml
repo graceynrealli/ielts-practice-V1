@@ -1,0 +1,33 @@
+# Render Blueprint for the API on the FREE plan (see docs/deploy.md, "Phương án miễn phí").
+# Render reads this file when you create a Blueprint from the repo; apps/api/Dockerfile builds the image.
+# Free web services sleep after 15 minutes without traffic (about 1 minute to wake up).
+# Use an external Postgres (Neon): Render's own free Postgres expires after 30 days.
+services:
+  - type: web
+    name: ielts-api
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    # Free services have no separate pre-deploy step here, so this script applies migrations (a no-op when
+    # up to date) and then starts the API. No spaces in the command: Render did not run a quoted `sh -c "..."`.
+    # Render sets PORT itself and the API reads it.
+    dockerCommand: ./apps/api/docker-start.sh
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Neon connection string, direct (non-pooled) endpoint. Entered in the Render dashboard, never committed.
+      - key: DATABASE_URL
+        sync: false
+      # Generated once by Render (256-bit, longer than the 32 characters the API requires).
+      - key: JWT_SECRET
+        generateValue: true
+      # Comma-separated Google OAuth client ids (web, Android, iOS). See docs/setup-google-oauth.md.
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      # Address of the web app, without a trailing slash.
+      - key: WEB_ORIGIN
+        sync: false
