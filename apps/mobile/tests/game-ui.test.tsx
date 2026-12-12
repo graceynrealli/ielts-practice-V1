@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, type StyleProp, type ViewStyle } from "react-native";
 import { GoogleButton } from "../components/game/google-button";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import { Confetti } from "../components/practice/confetti";
@@ -75,7 +75,7 @@ describe("GoogleButton disabled", () => {
   it("dims the coloured disc", async () => {
     await render(<GoogleButton label="Đăng nhập Google" disabled onPress={() => undefined} />);
     const btn = screen.getByLabelText("Đăng nhập Google");
-    const disc = btn.children[0] as unknown as { props: { style: unknown } };
-    expect(StyleSheet.flatten(disc.props.style).opacity).toBeLessThan(1);
+    const disc = btn.children[0] as unknown as { props: { style: StyleProp<ViewStyle> } };
+    expect(StyleSheet.flatten(disc.props.style)?.opacity).toBeLessThan(1);
   });
 });
