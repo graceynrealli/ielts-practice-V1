@@ -22,3 +22,10 @@ export const useAsync = <T,>(load: () => Promise<T>): { state: AsyncState<T>; re
   const retry = useCallback(() => setAttempt((n) => n + 1), []);
   return { state, retry };
 };
+
+/** Two blocks as one: error if either failed, loading until both are ready. */
+export const combineAsync = <A, B>(a: AsyncState<A>, b: AsyncState<B>): AsyncState<[A, B]> => {
+  if (a.status === "error" || b.status === "error") return { status: "error" };
+  if (a.status === "loading" || b.status === "loading") return { status: "loading" };
+  return { status: "ready", data: [a.data, b.data] };
+};

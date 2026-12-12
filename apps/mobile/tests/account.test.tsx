@@ -3,7 +3,15 @@ import MeScreen from "../app/(tabs)/me";
 import * as session from "../lib/session";
 import type { Session } from "../lib/session";
 
-jest.mock("../lib/api", () => ({ api: {} }));
+jest.mock("../lib/api", () => ({
+  api: {
+    getRoadmap: jest.fn().mockResolvedValue({ track: "grammar", levels: [] }),
+    getProgress: jest.fn().mockResolvedValue([]),
+    getAttempts: jest.fn().mockResolvedValue([]),
+    getStats: jest.fn().mockResolvedValue({ currentStreakDays: 0, longestStreakDays: 0 }),
+  },
+}));
+jest.mock("expo-router", () => ({ Link: () => null, useRouter: () => ({ push: jest.fn() }), useFocusEffect: () => undefined }));
 jest.mock("../lib/session", () => ({ useSession: jest.fn() }));
 
 const base: Session = {
