@@ -1,75 +1,119 @@
 "use client";
 
-import { createApiClient, type AuthTokens, type ProgressEntry } from "@ielts/shared";
-import { API_URL } from "./api";
+import { ApiError, progressEntrySchema, type AttemptCreate, type Me, type ProgressEntry, type ProgressUpdate } from "@ielts/shared";
 import type { SyncJob } from "./sync-queue";
 
-// Dev-only mock session. Real Google login must not keep tokens in localStorage (XSS-readable): use httpOnly cookies or memory.
-const STORAGE_KEY = "ielts-session-v1";
+/**
+ * Web session (FEAT-005, AC8): tokens live only in httpOnly cookies set by Next's /api routes.
+ * This file never sees a token. The only thing kept in localStorage is a non-secret hint that
+ * the learner was signed in, so an offline reload still queues results instead of treating them as guest.
+ */
+const HINT_KEY = "ielts-signed-in-hint-v1";
 
-const readTokens = (): AuthTokens | null => {
-  const raw = window.localStorage.getItem(STORAGE_KEY);
-  if (!raw) return null;
+const readHint = (): boolean => {
   try {
-    return JSON.parse(raw) as AuthTokens;
+    return window.localStorage.getItem(HINT_KEY) === "1";
   } catch {
-    window.localStorage.removeItem(STORAGE_KEY);
-    return null;
+    return false;
   }
 };
 
-/** Dev only: the API answers 404 here unless AUTH_MOCK=true. Replace with Google sign-in later. */
-const mockLogin = async (): Promise<AuthTokens | null> => {
-  const res = await fetch(`${API_URL}/auth/mock`, { method: "POST" });
+const writeHint = (signedIn: boolean): void => {
+  try {
+    if (signedIn) window.localStorage.setItem(HINT_KEY, "1");
+    else window.localStorage.removeItem(HINT_KEY);
+  } catch {
+    // Storage unavailable: the cookie is still the source of truth.
+  }
+};
+
+/** Dev only: the Next route answers 404 unless AUTH_MOCK=true and NODE_ENV is development/test. */
+const MOCK_ENABLED = process.env["NEXT_PUBLIC_AUTH_MOCK"] === "true";
+
+const meRequest = async (path: string, init: RequestInit = {}): Promise<Response> => {
+  const res = await fetch(`/api/me/${path}`, { ...init, credentials: "same-origin", cache: "no-store" });
+  if (res.status === 401) writeHint(false);
+  return res;
+};
+
+const jsonInit = (method: string, body: unknown): RequestInit => ({
+  method,
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(body),
+});
+
+const ensureOk = (res: Response, path: string): Response => {
+  if (!res.ok) throw new ApiError(res.status, `API /me/${path} responded ${res.status}`);
+  return res;
+};
+
+/** The signed-in user, or null for a guest. Throws only when the server cannot be reached. */
+export const fetchSession = async (): Promise<Me | null> => {
+  const res = await fetch("/api/session", { credentials: "same-origin", cache: "no-store" });
+  if (res.status === 401) {
+    writeHint(false);
+    return null;
+  }
+  if (!res.ok) throw new ApiError(res.status, `session responded ${res.status}`);
+  const body = (await res.json()) as { user: Me };
+  writeHint(true);
+  return body.user;
+};
+
+/** Exchange a Google ID token for a session cookie (T005-4 calls this). Returns the user or null when rejected. */
+export const loginWithGoogle = async (idToken: string): Promise<Me | null> => {
+  const res = await fetch("/api/auth/login", { ...jsonInit("POST", { idToken }), credentials: "same-origin" });
   if (!res.ok) return null;
-  const tokens = (await res.json()) as AuthTokens;
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(tokens));
-  return tokens;
+  writeHint(true);
+  return ((await res.json()) as { user: Me }).user;
+};
+
+const mockLogin = async (): Promise<boolean> => {
+  const res = await fetch("/api/auth/login", { ...jsonInit("POST", { mock: true }), credentials: "same-origin" });
+  if (res.ok) writeHint(true);
+  return res.ok;
+};
+
+export const logout = async (): Promise<void> => {
+  writeHint(false);
+  await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" }).catch(() => undefined);
 };
 
 export const loadProgress = async (): Promise<ProgressEntry[] | null> => {
-  const fetchWith = (tokens: AuthTokens) =>
-    fetch(`${API_URL}/me/progress`, { headers: { Authorization: `Bearer ${tokens.accessToken}` } });
-
-  const stored = readTokens();
-  let res = stored ? await fetchWith(stored) : null;
-  if (!res || res.status === 401) {
-    const fresh = await mockLogin();
-    if (!fresh) return null;
-    res = await fetchWith(fresh);
-  }
-  return res.ok ? ((await res.json()) as ProgressEntry[]) : null;
+  let res = await meRequest("progress");
+  if (res.status === 401 && MOCK_ENABLED && (await mockLogin())) res = await meRequest("progress");
+  if (!res.ok) return null;
+  writeHint(true);
+  const data: unknown = await res.json();
+  return Array.isArray(data) ? data.map((item) => progressEntrySchema.parse(item)) : null;
 };
 
 /**
- * The only place that knows where the access token lives. FEAT-005 replaces this body
- * (real Google login, no token in localStorage); callers must keep using this function.
+ * Whether the learner is signed in. Callers use it to choose server or device storage.
+ * If the server cannot be reached, fall back to the last known state so offline results are queued, not lost.
  */
-export const getAccessToken = async (): Promise<string | null> => {
-  if (typeof window === "undefined") return null;
-  return readTokens()?.accessToken ?? null;
+export const isSignedIn = async (): Promise<boolean> => {
+  if (typeof window === "undefined") return false;
+  try {
+    return (await fetchSession()) !== null;
+  } catch {
+    return readHint();
+  }
 };
-
-const client = createApiClient({
-  baseUrl: API_URL,
-  getTokens: async () => {
-    const accessToken = await getAccessToken();
-    if (!accessToken) return null;
-    return { accessToken, refreshToken: readTokens()?.refreshToken ?? "", expiresIn: 0 };
-  },
-  onTokens: (tokens) => {
-    if (tokens) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(tokens));
-    else window.localStorage.removeItem(STORAGE_KEY);
-  },
-});
 
 /** AC13 for a signed-in learner. Best effort: the finished result also completes the lesson. */
 export const markStartedOnline = async (lessonId: string): Promise<void> => {
-  await client.putProgress(lessonId, { status: "in_progress" });
+  const update: ProgressUpdate = { status: "in_progress" };
+  const path = `progress/${encodeURIComponent(lessonId)}`;
+  ensureOk(await meRequest(path, jsonInit("PUT", update)), path);
 };
 
 /** AC14: POST /me/attempts (the server ignores a repeated clientAttemptId), then complete the lesson. */
 export const sendSyncJob = async (job: SyncJob): Promise<void> => {
-  await client.postAttempt(job.attempt);
-  if (job.progress) await client.putProgress(job.attempt.lessonId, job.progress);
+  const attempt: AttemptCreate = job.attempt;
+  ensureOk(await meRequest("attempts", jsonInit("POST", attempt)), "attempts");
+  if (job.progress) {
+    const path = `progress/${encodeURIComponent(job.attempt.lessonId)}`;
+    ensureOk(await meRequest(path, jsonInit("PUT", job.progress)), path);
+  }
 };
