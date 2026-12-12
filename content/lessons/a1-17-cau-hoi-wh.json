@@ -1,0 +1,937 @@
+{
+  "id": "a1-17-cau-hoi-wh",
+  "slug": "cau-hoi-wh",
+  "title": "Bài 17: Câu hỏi Wh-",
+  "level": "A1",
+  "order": 17,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Câu hỏi Wh- là câu hỏi cần thông tin, không trả lời Yes/No",
+      "body": "Wh- questions. Câu hỏi Yes/No như **Do you live in Hanoi?** chỉ cần trả lời “Có” hoặc “Không”. Câu hỏi Wh- bắt đầu bằng một **từ để hỏi** (phần lớn có chữ **wh**) và người nghe phải đưa ra **thông tin**: ở đâu, khi nào, ai, tại sao…"
+    },
+    {
+      "type": "example",
+      "en": "Do you live in Hanoi? – Yes.",
+      "vi": "Bạn có sống ở Hà Nội không? – Có.",
+      "note": "câu hỏi Yes/No"
+    },
+    {
+      "type": "example",
+      "en": "Where do you live? – In Hanoi.",
+      "vi": "Bạn sống ở đâu? – Ở Hà Nội.",
+      "note": "câu hỏi Wh-"
+    },
+    {
+      "type": "table",
+      "title": "Các từ để hỏi",
+      "headers": [
+        "Từ để hỏi",
+        "Nghĩa",
+        "Hỏi về",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Where /weə/",
+          "ở đâu",
+          "nơi chốn",
+          "Where do you live? – I live in Hanoi. (Bạn sống ở đâu? – Tôi sống ở Hà Nội.)"
+        ],
+        [
+          "What /wɒt/",
+          "cái gì",
+          "sự vật, hành động",
+          "What do you do? – I’m a nurse. (Bạn làm nghề gì? – Tôi là y tá.)"
+        ],
+        [
+          "When /wen/",
+          "khi nào",
+          "thời gian",
+          "When does the class start? – At 7 p.m. (Lớp học bắt đầu khi nào? – Lúc 7 giờ tối.)"
+        ],
+        [
+          "Who /huː/",
+          "ai",
+          "người",
+          "Who is your teacher? – Ms. Hoa. (Giáo viên của bạn là ai? – Cô Hoa.)"
+        ],
+        [
+          "Why /waɪ/",
+          "tại sao",
+          "lý do",
+          "Why are you tired? – Because I work late. (Sao bạn mệt vậy? – Vì tôi làm việc muộn.)"
+        ],
+        [
+          "How /haʊ/",
+          "bằng cách nào, thế nào",
+          "cách thức, tình trạng",
+          "How does she go to school? – By bike. (Cô ấy đi học bằng gì? – Bằng xe đạp.)"
+        ],
+        [
+          "Which /wɪtʃ/",
+          "cái nào",
+          "chọn trong vài thứ",
+          "Which colour do you like? – Blue. (Bạn thích màu nào? – Màu xanh.)"
+        ],
+        [
+          "Whose /huːz/",
+          "của ai",
+          "người sở hữu",
+          "Whose bag is this? – It’s Nam’s. (Đây là túi của ai? – Của Nam.)"
+        ],
+        [
+          "How many /haʊ ˈmeni/",
+          "bao nhiêu (đếm được)",
+          "số lượng",
+          "How many brothers does he have? – He has two. (Anh ấy có mấy anh em trai? – Hai.)"
+        ],
+        [
+          "How much /haʊ mʌtʃ/",
+          "bao nhiêu (không đếm được, giá)",
+          "lượng, giá tiền",
+          "How much water do you drink? – Two litres a day. (Bạn uống bao nhiêu nước? – Hai lít mỗi ngày.)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Cụm từ để hỏi hay gặp",
+      "headers": [
+        "Cụm",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "What time",
+          "mấy giờ",
+          "What time do you get up? – At 6."
+        ],
+        [
+          "How old",
+          "bao nhiêu tuổi",
+          "How old are you? – I’m 20."
+        ],
+        [
+          "How often",
+          "bao lâu một lần (Bài 10)",
+          "How often do you swim? – Twice a week."
+        ],
+        [
+          "How long",
+          "bao lâu (thời gian kéo dài)",
+          "How long is the film? – Two hours."
+        ],
+        [
+          "How far",
+          "bao xa",
+          "How far is it to the station? – About 2 km."
+        ],
+        [
+          "What kind of",
+          "loại … gì",
+          "What kind of music do you like? – Pop."
+        ],
+        [
+          "What colour",
+          "màu gì",
+          "What colour is your bag? – Black."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Cấu trúc: từ để hỏi luôn đứng đầu, trợ động từ đứng ngay sau",
+      "body": "Tiếng Việt đặt từ để hỏi ở **cuối câu** (“Bạn sống **ở đâu**?”). Tiếng Anh đưa nó lên **đầu câu**, rồi cần thêm một trợ động từ. Đây là chỗ người Việt hay sai nhất."
+    },
+    {
+      "type": "text",
+      "title": "Quy tắc 1: Câu có động từ thường → dùng do / does",
+      "body": "Công thức: **Wh-** + **do / does** + chủ ngữ + **V nguyên mẫu** + …?"
+    },
+    {
+      "type": "example",
+      "en": "Where do you work?",
+      "vi": "Bạn làm việc ở đâu?",
+      "note": "I / you / we / they → do"
+    },
+    {
+      "type": "example",
+      "en": "What does she like?",
+      "vi": "Cô ấy thích gì?",
+      "note": "he / she / it → does, và động từ KHÔNG thêm -s: like, không phải likes"
+    },
+    {
+      "type": "example",
+      "en": "What do you do?",
+      "vi": "Bạn làm nghề gì?",
+      "note": "chữ do thứ nhất là trợ động từ, chữ do thứ hai là động từ “làm”"
+    },
+    {
+      "type": "text",
+      "title": "Quy tắc 2: Câu với to be → đảo am / is / are lên trước chủ ngữ",
+      "body": "Công thức: **Wh-** + **am / is / are** + chủ ngữ + …?"
+    },
+    {
+      "type": "example",
+      "en": "Where is the bank?",
+      "vi": "Ngân hàng ở đâu?"
+    },
+    {
+      "type": "example",
+      "en": "Why are you tired?",
+      "vi": "Sao bạn mệt vậy?"
+    },
+    {
+      "type": "example",
+      "en": "What is your name? = What’s your name?",
+      "vi": "Bạn tên gì?",
+      "note": "KHÔNG dùng do với to be: không nói “What do you are…”"
+    },
+    {
+      "type": "text",
+      "title": "Quy tắc 3: Who / What làm chủ ngữ → KHÔNG cần do / does",
+      "body": "Khi bạn hỏi **ai** hoặc **cái gì** làm hành động, từ để hỏi chính là chủ ngữ. Giữ nguyên thứ tự câu khẳng định, động từ chia như he/she/it (thêm -s).\nCông thức: **Who / What** + **V(s/es)** + …?"
+    },
+    {
+      "type": "example",
+      "en": "Who lives here? – Mr. Nam lives here.",
+      "vi": "Ai sống ở đây?",
+      "note": "hỏi người làm hành động"
+    },
+    {
+      "type": "example",
+      "en": "Who do you live with? – I live with my parents.",
+      "vi": "Bạn sống với ai?",
+      "note": "hỏi người nhận hành động, vẫn cần do"
+    },
+    {
+      "type": "example",
+      "en": "What makes you happy?",
+      "vi": "Điều gì làm bạn vui?"
+    },
+    {
+      "type": "text",
+      "title": "Quy tắc 4: Từ để hỏi + danh từ (which, whose, what, how many, how much)",
+      "body": "Công thức: **Wh- + danh từ** + **do / does / be** + chủ ngữ + **V** + …?"
+    },
+    {
+      "type": "example",
+      "en": "How many brothers do you have?",
+      "vi": "Bạn có mấy anh em trai?",
+      "note": "how many + danh từ số nhiều đếm được"
+    },
+    {
+      "type": "example",
+      "en": "How much money do you need?",
+      "vi": "Bạn cần bao nhiêu tiền?",
+      "note": "how much + danh từ không đếm được, xem Bài 04"
+    },
+    {
+      "type": "example",
+      "en": "Whose phone is this?",
+      "vi": "Đây là điện thoại của ai?"
+    },
+    {
+      "type": "example",
+      "en": "Which bus do you take, 32 or 34?",
+      "vi": "Bạn đi xe buýt nào, 32 hay 34?",
+      "note": "which: chọn trong vài lựa chọn có sẵn"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Câu thần chú",
+      "body": "“**Hỏi – Trợ – Chủ – Động**”. Từ để hỏi, rồi trợ động từ (do/does/am/is/are/can), rồi chủ ngữ, rồi động từ nguyên mẫu. Chỉ bỏ trợ động từ khi Who/What là chủ ngữ."
+    },
+    {
+      "type": "text",
+      "title": "Nâng cao một chút",
+      "body": "Với **can / will / should**, thì quá khứ và câu hỏi lịch sự:"
+    },
+    {
+      "type": "example",
+      "en": "What can you cook?",
+      "vi": "Bạn nấu được món gì?",
+      "note": "với can / will / should"
+    },
+    {
+      "type": "example",
+      "en": "Where did you go yesterday?",
+      "vi": "Hôm qua bạn đi đâu?",
+      "note": "thì quá khứ dùng did cho mọi chủ ngữ; sau did, động từ về nguyên mẫu: go, không phải went"
+    },
+    {
+      "type": "example",
+      "en": "Could you tell me where the bank is?",
+      "vi": "Bạn có thể cho tôi biết ngân hàng ở đâu không?",
+      "note": "hỏi lịch sự: trong câu hỏi lồng, KHÔNG đảo: where the bank is"
+    },
+    {
+      "type": "text",
+      "title": "Chọn từ để hỏi: nhìn vào thông tin bạn muốn biết",
+      "body": "Mẹo làm bài: nhìn câu trả lời, gạch chân phần thông tin, rồi hỏi “phần này nói về cái gì?”."
+    },
+    {
+      "type": "table",
+      "title": "Từ thông tin đến từ để hỏi",
+      "headers": [
+        "Câu trả lời có…",
+        "Hỏi bằng",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "nơi chốn: in Hue, at home",
+          "Where",
+          "She works in a bank. → Where does she work?"
+        ],
+        [
+          "thời gian: in May, on Monday",
+          "When",
+          "The test is on Friday. → When is the test?"
+        ],
+        [
+          "giờ: at 7 o’clock",
+          "What time",
+          "I get up at 6. → What time do you get up?"
+        ],
+        [
+          "người: my mum, Mr. Nam",
+          "Who",
+          "Lan is my teacher. → Who is your teacher?"
+        ],
+        [
+          "lý do: because…",
+          "Why",
+          "I’m late because of the rain. → Why are you late?"
+        ],
+        [
+          "cách thức: by bus, on foot",
+          "How",
+          "He goes to work by bus. → How does he go to work?"
+        ],
+        [
+          "người sở hữu: Nam’s, mine",
+          "Whose",
+          "It’s Nam’s bag. → Whose bag is it?"
+        ],
+        [
+          "số lượng đếm được",
+          "How many",
+          "I have two cats. → How many cats do you have?"
+        ],
+        [
+          "số lượng không đếm được, giá tiền",
+          "How much",
+          "It costs 50,000 đồng. → How much is it?"
+        ],
+        [
+          "sự vật, hành động, thông tin",
+          "What",
+          "She likes music. → What does she like?"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Trả lời câu hỏi Wh- thế nào?",
+      "body": "Trả lời ngắn là đủ trong hội thoại: **Where do you live? – In Da Nang.** Nhưng khi thi nói, hãy trả lời **câu đầy đủ** và thêm một ý: **I live in Da Nang. It’s a city by the sea.** Đừng trả lời Wh- bằng Yes/No."
+    },
+    {
+      "type": "text",
+      "title": "Trong IELTS Speaking Part 1, giám khảo hỏi toàn câu Wh-",
+      "body": "Phần 1 của bài thi nói là những câu hỏi ngắn về bản thân bạn. Nghe ra từ để hỏi là bạn biết cần trả lời thông tin gì."
+    },
+    {
+      "type": "example",
+      "en": "Where do you live?",
+      "vi": "Bạn sống ở đâu?"
+    },
+    {
+      "type": "example",
+      "en": "What do you do? Do you work or study?",
+      "vi": "Bạn làm nghề gì? Bạn đi làm hay đi học?"
+    },
+    {
+      "type": "example",
+      "en": "Why did you choose that job?",
+      "vi": "Vì sao bạn chọn công việc đó?"
+    },
+    {
+      "type": "example",
+      "en": "What do you like to do in your free time?",
+      "vi": "Lúc rảnh bạn thích làm gì?"
+    },
+    {
+      "type": "example",
+      "en": "How often do you use the internet?",
+      "vi": "Bạn dùng internet bao lâu một lần?"
+    },
+    {
+      "type": "example",
+      "en": "What kind of food do you like?",
+      "vi": "Bạn thích loại món ăn nào?"
+    },
+    {
+      "type": "example",
+      "en": "Who is your favourite singer?",
+      "vi": "Ca sĩ bạn thích nhất là ai?"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Bí quyết nghe",
+      "body": "Từ để hỏi luôn ở **đầu câu**. Tập trung nghe 1 đến 2 từ đầu tiên: **Where** → nơi chốn, **Why** → bắt đầu bằng “Because…”, **How often** → dùng trạng từ tần suất (Bài 10), **What kind of** → kể loại cụ thể.\nNếu nghe không rõ, hỏi lại: **Sorry, could you repeat the question?**"
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "You live where?",
+          "Where do you live?",
+          "Tiếng Việt để “ở đâu” cuối câu. Tiếng Anh đưa từ để hỏi lên đầu."
+        ],
+        [
+          "Where you live?",
+          "Where do you live?",
+          "Thiếu trợ động từ do. Câu có động từ thường phải có do/does."
+        ],
+        [
+          "Where does she lives?",
+          "Where does she live?",
+          "Đã có does thì động từ về nguyên mẫu, không thêm -s."
+        ],
+        [
+          "Where are you come from?",
+          "Where do you come from? / Where are you from?",
+          "Come là động từ thường, dùng do. Hoặc bỏ come và dùng be: Where are you from?"
+        ],
+        [
+          "What is your father do?",
+          "What does your father do?",
+          "Không dùng is với động từ thường do."
+        ],
+        [
+          "Why you are sad?",
+          "Why are you sad?",
+          "Với to be, phải đảo are lên trước chủ ngữ."
+        ],
+        [
+          "Who does live here?",
+          "Who lives here?",
+          "Who là chủ ngữ thì không cần does."
+        ],
+        [
+          "How many money do you have?",
+          "How much money do you have?",
+          "Money không đếm được, dùng how much."
+        ],
+        [
+          "Who is your name?",
+          "What is your name?",
+          "Hỏi tên dùng What, không dùng Who."
+        ],
+        [
+          "How old do you have?",
+          "How old are you?",
+          "Hỏi tuổi dùng to be (dịch kiểu “có bao nhiêu tuổi” là sai)."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Loại câu hỏi",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Động từ thường (I/you/we/they)",
+          "Wh + do + S + V?",
+          "Where do you live?"
+        ],
+        [
+          "Động từ thường (he/she/it)",
+          "Wh + does + S + V?",
+          "What does he do?"
+        ],
+        [
+          "To be",
+          "Wh + am/is/are + S…?",
+          "Why are you sad?"
+        ],
+        [
+          "Who/What là chủ ngữ",
+          "Who/What + V(s)…?",
+          "Who lives here?"
+        ],
+        [
+          "Có danh từ đi kèm",
+          "Which/Whose/How many + N + do/be + S…?",
+          "How many cats do you have?"
+        ],
+        [
+          "Can / will",
+          "Wh + can + S + V?",
+          "What can you cook?"
+        ],
+        [
+          "Quá khứ",
+          "Wh + did + S + V?",
+          "Where did you go?"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Ghi nhớ",
+      "body": "Ôn lại: Bài 10 (How often), Bài 04 (How much / How many)."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "title": "Cấp 1 · Chọn từ để hỏi",
+      "instruction": "Nhìn câu trả lời rồi chọn từ để hỏi đúng.",
+      "items": [
+        {
+          "prompt": "___ do you live? – In Can Tho.",
+          "options": ["What", "Where", "When"],
+          "answer": 1,
+          "explanation": "In Can Tho là nơi chốn → Where."
+        },
+        {
+          "prompt": "___ is your birthday? – In May.",
+          "options": ["Where", "Who", "When"],
+          "answer": 2,
+          "explanation": "In May là thời gian → When."
+        },
+        {
+          "prompt": "___ is that man? – He’s my teacher.",
+          "options": ["Who", "What", "Which"],
+          "answer": 0,
+          "explanation": "Hỏi về người → Who."
+        },
+        {
+          "prompt": "___ are you late? – Because I missed the bus.",
+          "options": ["How", "Why", "What"],
+          "answer": 1,
+          "explanation": "Câu trả lời có Because (vì) → Why."
+        },
+        {
+          "prompt": "___ is your name? – Lan.",
+          "options": ["What", "Who", "How"],
+          "answer": 0,
+          "explanation": "Hỏi tên luôn là What is your name? Người Việt hay nhầm thành Who."
+        },
+        {
+          "prompt": "___ do you go to work? – By motorbike.",
+          "options": ["How", "Where", "What"],
+          "answer": 0,
+          "explanation": "By motorbike là cách thức → How."
+        },
+        {
+          "prompt": "___ pen is this? – It’s Minh’s.",
+          "options": ["Who", "Whose", "Which"],
+          "answer": 1,
+          "explanation": "Minh’s (của Minh) là người sở hữu → Whose."
+        },
+        {
+          "prompt": "___ brothers do you have? – Two.",
+          "options": ["How much", "How many", "How old"],
+          "answer": 1,
+          "explanation": "Brothers đếm được, số nhiều → How many."
+        },
+        {
+          "prompt": "___ is this shirt? – 200,000 đồng.",
+          "options": ["How many", "How much", "How old"],
+          "answer": 1,
+          "explanation": "Hỏi giá tiền → How much."
+        },
+        {
+          "prompt": "___ do you want, tea or coffee? – Coffee.",
+          "options": ["Which", "Who", "Why"],
+          "answer": 0,
+          "explanation": "Chọn một trong hai thứ có sẵn (tea or coffee) → Which."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "title": "Cấp 2 · Trợ động từ và động từ",
+      "instruction": "Chọn từ hoặc câu đúng ngữ pháp.",
+      "items": [
+        {
+          "prompt": "Where ___ you live?",
+          "options": ["do", "does", "are"],
+          "answer": 0,
+          "explanation": "You + động từ thường live → do."
+        },
+        {
+          "prompt": "What ___ she do at the weekend?",
+          "options": ["do", "does", "is"],
+          "answer": 1,
+          "explanation": "She + động từ thường → does."
+        },
+        {
+          "prompt": "Where ___ your parents?",
+          "options": ["do", "is", "are"],
+          "answer": 2,
+          "explanation": "Không có động từ thường, chủ ngữ số nhiều → are."
+        },
+        {
+          "prompt": "What time does he ___ up?",
+          "options": ["get", "gets", "getting"],
+          "answer": 0,
+          "explanation": "Sau does, động từ nguyên mẫu: get."
+        },
+        {
+          "prompt": "Who ___ in this house?",
+          "options": ["does live", "lives", "live"],
+          "answer": 1,
+          "explanation": "Who là chủ ngữ → không dùng does, động từ thêm -s: lives."
+        },
+        {
+          "prompt": "Câu nào đúng?",
+          "options": [
+            "Where you are from?",
+            "Where are you from?",
+            "Where do you are from?"
+          ],
+          "answer": 1,
+          "explanation": "To be đảo lên trước chủ ngữ, không dùng do."
+        },
+        {
+          "prompt": "Câu nào đúng?",
+          "options": [
+            "What your name is?",
+            "What is your name?",
+            "What name you?"
+          ],
+          "answer": 1,
+          "explanation": "Wh + is + chủ ngữ."
+        },
+        {
+          "prompt": "Câu nào đúng?",
+          "options": [
+            "How much money do you need?",
+            "How many money do you need?",
+            "How much money you need?"
+          ],
+          "answer": 0,
+          "explanation": "Money không đếm được → How much, và cần do."
+        },
+        {
+          "prompt": "Why ___ he angry?",
+          "options": ["does", "is", "do"],
+          "answer": 1,
+          "explanation": "Angry là tính từ, đi với to be: is."
+        },
+        {
+          "prompt": "How many students ___ in your class?",
+          "options": ["are there", "there are", "do there"],
+          "answer": 0,
+          "explanation": "Câu hỏi đảo: are there…? (Có bao nhiêu học sinh…?)"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "title": "Cấp 3 · Điền từ còn thiếu",
+      "instruction": "Điền từ để hỏi và trợ động từ (1 đến 3 từ) dựa vào câu trả lời.",
+      "items": [
+        {
+          "prompt": "___ you live? – I live in Hue.",
+          "answers": ["where do"],
+          "explanation": "Nơi chốn → Where. You + live → do."
+        },
+        {
+          "prompt": "___ she work? – In a hospital.",
+          "answers": ["where does"],
+          "explanation": "She → does."
+        },
+        {
+          "prompt": "___ your favourite food? – Phở.",
+          "answers": ["what is", "what’s"],
+          "explanation": "Không có động từ thường → What is (What’s cũng đúng)."
+        },
+        {
+          "prompt": "___ the film start? – At 8 o’clock.",
+          "answers": ["what time does", "when does"],
+          "explanation": "Hỏi giờ → What time (When cũng được). The film = it → does."
+        },
+        {
+          "prompt": "___ you? – I’m 25.",
+          "answers": ["how old are"],
+          "explanation": "Hỏi tuổi: How old are you?"
+        },
+        {
+          "prompt": "___ you study English? – Because I want to work abroad.",
+          "answers": ["why do"],
+          "explanation": "Because → Why. You + study → do."
+        },
+        {
+          "prompt": "___ he go to school? – On foot.",
+          "answers": ["how does"],
+          "explanation": "On foot (đi bộ) là cách thức → How. He → does."
+        },
+        {
+          "prompt": "___ you drink coffee? – Twice a day.",
+          "answers": ["how often do"],
+          "explanation": "Twice a day là tần suất → How often (Bài 10)."
+        },
+        {
+          "prompt": "___ cousins do you have? – Five.",
+          "answers": ["how many"],
+          "explanation": "Cousins đếm được → How many."
+        },
+        {
+          "prompt": "___ umbrella is this? – It’s my sister’s.",
+          "answers": ["whose"],
+          "explanation": "My sister’s (của chị tôi) → Whose."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "title": "Cấp 4 · Sắp xếp thành câu hỏi",
+      "instruction": "Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.",
+      "items": [
+        {
+          "prompt": "Ghép 5 ô thành câu hỏi:",
+          "words": ["where", "do", "you", "live", "?"],
+          "answer": "Where do you live?",
+          "explanation": "Wh + do + chủ ngữ + động từ."
+        },
+        {
+          "prompt": "Ghép 5 ô thành câu hỏi:",
+          "words": ["what", "does", "your father", "do", "?"],
+          "answer": "What does your father do?",
+          "explanation": "Does là trợ động từ, do ở cuối là động từ “làm”."
+        },
+        {
+          "prompt": "Ghép 5 ô thành câu hỏi:",
+          "words": ["what time", "do", "you", "go to bed", "?"],
+          "answer": "What time do you go to bed?",
+          "explanation": "What time đứng đầu như một từ để hỏi."
+        },
+        {
+          "prompt": "Ghép 5 ô thành câu hỏi:",
+          "words": ["why", "is", "she", "sad", "?"],
+          "answer": "Why is she sad?",
+          "explanation": "To be is đứng trước chủ ngữ she."
+        },
+        {
+          "prompt": "Ghép 6 ô thành câu hỏi:",
+          "words": ["how many", "languages", "can", "you", "speak", "?"],
+          "answer": "How many languages can you speak?",
+          "explanation": "How many + danh từ, rồi can + chủ ngữ + động từ."
+        },
+        {
+          "prompt": "Ghép 4 ô thành câu hỏi:",
+          "words": ["who", "lives", "next door", "?"],
+          "answer": "Who lives next door?",
+          "explanation": "Who là chủ ngữ nên không có do/does."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Với câu cần đổi hoặc thêm nhiều chữ, hãy gõ cả câu đã sửa.",
+      "items": [
+        {
+          "sentence": "Where you live?",
+          "wrongIndex": 1,
+          "correction": "Where do you live?",
+          "accepted": [
+            "do you",
+            "Where do you live?"
+          ],
+          "explanation": "Thiếu trợ động từ do."
+        },
+        {
+          "sentence": "What does she likes?",
+          "wrongIndex": 3,
+          "correction": "What does she like?",
+          "accepted": [
+            "like",
+            "like?",
+            "What does she like?"
+          ],
+          "explanation": "Sau does, động từ nguyên mẫu: like."
+        },
+        {
+          "sentence": "Where are you come from?",
+          "wrongIndex": 1,
+          "correction": "Where do you come from?",
+          "accepted": [
+            "do",
+            "Where do you come from?",
+            "Where are you from?"
+          ],
+          "explanation": "Come là động từ thường → do. Hoặc bỏ come: Where are you from?"
+        },
+        {
+          "sentence": "What is your father do?",
+          "wrongIndex": 1,
+          "correction": "What does your father do?",
+          "accepted": [
+            "does",
+            "What does your father do?"
+          ],
+          "explanation": "Động từ thường do → trợ động từ does, không dùng is."
+        },
+        {
+          "sentence": "Who does live in this flat?",
+          "wrongIndex": 1,
+          "correction": "Who lives in this flat?",
+          "accepted": [
+            "Who lives in this flat?"
+          ],
+          "explanation": "Who là chủ ngữ → bỏ does, thêm -s: lives."
+        },
+        {
+          "sentence": "How many money do you have?",
+          "wrongIndex": 1,
+          "correction": "How much money do you have?",
+          "accepted": [
+            "much",
+            "How much money do you have?"
+          ],
+          "explanation": "Money không đếm được → How much."
+        },
+        {
+          "sentence": "Why you are tired?",
+          "wrongIndex": 1,
+          "correction": "Why are you tired?",
+          "accepted": [
+            "Why are you tired?"
+          ],
+          "explanation": "Đảo are lên trước you."
+        },
+        {
+          "sentence": "How old do you have?",
+          "wrongIndex": 2,
+          "correction": "How old are you?",
+          "accepted": [
+            "How old are you?"
+          ],
+          "explanation": "Hỏi tuổi dùng to be: How old are you?"
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "title": "Cấp 6 · Dịch sang tiếng Anh",
+      "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Nếu khác câu mẫu, hãy tự so sánh: từ để hỏi đã ở đầu câu chưa, có do/does/be chưa, động từ đã về nguyên mẫu chưa?",
+      "items": [
+        {
+          "prompt": "Bạn sống ở đâu?",
+          "answers": [
+            "Where do you live?"
+          ],
+          "hint": "Where + do + you + live.",
+          "modelAnswer": "Where do you live?"
+        },
+        {
+          "prompt": "Bạn làm nghề gì?",
+          "answers": [
+            "What do you do?",
+            "What is your job?",
+            "What’s your job?",
+            "What do you do for a living?"
+          ],
+          "hint": "Câu IELTS hay hỏi nhất: What do you do?",
+          "modelAnswer": "What do you do?"
+        },
+        {
+          "prompt": "Tại sao bạn học tiếng Anh?",
+          "answers": [
+            "Why do you study English?",
+            "Why do you learn English?",
+            "Why are you learning English?",
+            "Why are you studying English?"
+          ],
+          "hint": "Why + do + you + study.",
+          "modelAnswer": "Why do you study English?"
+        },
+        {
+          "prompt": "Bạn thường dậy lúc mấy giờ?",
+          "answers": [
+            "What time do you usually get up?",
+            "When do you usually get up?",
+            "What time do you get up?",
+            "What time do you usually wake up?"
+          ],
+          "hint": "Usually đứng sau chủ ngữ, trước động từ (Bài 10).",
+          "modelAnswer": "What time do you usually get up?"
+        },
+        {
+          "prompt": "Mẹ bạn bao nhiêu tuổi?",
+          "answers": [
+            "How old is your mother?",
+            "How old is your mom?",
+            "How old is your mum?"
+          ],
+          "hint": "How old + is + your mother.",
+          "modelAnswer": "How old is your mother?"
+        },
+        {
+          "prompt": "Ai nấu ăn trong gia đình bạn?",
+          "answers": [
+            "Who cooks in your family?",
+            "Who does the cooking in your family?",
+            "Who cooks for your family?"
+          ],
+          "hint": "Who là chủ ngữ → Who cooks, không có does.",
+          "modelAnswer": "Who cooks in your family?"
+        },
+        {
+          "prompt": "Bạn thích loại nhạc nào?",
+          "answers": [
+            "What kind of music do you like?",
+            "What type of music do you like?",
+            "What music do you like?",
+            "Which kind of music do you like?"
+          ],
+          "hint": "What kind of + danh từ + do you like.",
+          "modelAnswer": "What kind of music do you like?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Tự viết rồi so với câu mẫu. Tự kiểm tra: từ để hỏi ở đầu câu chưa, có do/does/be chưa, động từ sau do/does ở dạng nguyên mẫu chưa?",
+      "items": [
+        {
+          "prompt": "Trả lời bằng câu đầy đủ: Where do you live?",
+          "rubric": "Trả lời bằng câu đầy đủ (I live in …) rồi thêm một ý; không trả lời Wh- bằng Yes/No.",
+          "sample": "I live in Da Nang. It’s a beautiful city by the sea."
+        },
+        {
+          "prompt": "Trả lời bằng câu đầy đủ: What do you like to do in your free time?",
+          "rubric": "Trả lời bằng câu đầy đủ, nêu ít nhất một hoạt động; có thể thêm trạng từ tần suất (often, usually).",
+          "sample": "I like reading books and I often go jogging in the park."
+        },
+        {
+          "prompt": "Viết 2 câu hỏi Wh- để làm quen với một người bạn mới.",
+          "rubric": "Hai câu hỏi đều bắt đầu bằng từ để hỏi, có do/does hoặc am/is/are đúng chỗ; động từ sau do/does ở nguyên mẫu.",
+          "sample": "Where are you from? What do you do in your free time?"
+        }
+      ]
+    }
+  ]
+}

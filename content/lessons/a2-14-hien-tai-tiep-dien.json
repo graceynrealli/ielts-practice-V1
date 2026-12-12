@@ -1,0 +1,942 @@
+{
+  "id": "a2-14-hien-tai-tiep-dien",
+  "slug": "hien-tai-tiep-dien",
+  "title": "Bài 14: Thì hiện tại tiếp diễn",
+  "level": "A2",
+  "order": 14,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Hiện tại tiếp diễn nói về việc “đang” xảy ra",
+      "body": "Present continuous. Hãy tưởng tượng một camera trực tiếp (LIVE) quay con phố đang mưa. Camera chỉ quay những gì **đang xảy ra ngay lúc này**. Đó chính là thì hiện tại tiếp diễn: **am / is / are + V-ing**.\nTrong tiếng Việt ta chỉ cần thêm chữ “đang”. Tiếng Anh cần **hai phần**: động từ **am / is / are** và động từ chính thêm **-ing**. Thiếu một phần là sai."
+    },
+    {
+      "type": "text",
+      "title": "Cảnh phố mưa qua camera (bốn việc đang xảy ra)",
+      "body": "Trong cảnh có: trời mưa, một chiếc xe buýt đang chạy tới, một người phụ nữ cầm ô đang đi bộ và một con mèo đang ngủ. Bốn câu mô tả:"
+    },
+    {
+      "type": "example",
+      "en": "It is raining.",
+      "vi": "Trời đang mưa."
+    },
+    {
+      "type": "example",
+      "en": "The bus is coming.",
+      "vi": "Xe buýt đang tới."
+    },
+    {
+      "type": "example",
+      "en": "A woman is walking with an umbrella.",
+      "vi": "Một người phụ nữ đang cầm ô đi bộ."
+    },
+    {
+      "type": "example",
+      "en": "A cat is sleeping.",
+      "vi": "Một con mèo đang ngủ."
+    },
+    {
+      "type": "text",
+      "title": "Cách dùng 1: Việc đang xảy ra ngay lúc nói",
+      "body": "Dùng am / is / are + V-ing cho việc đang diễn ra ở thời điểm nói."
+    },
+    {
+      "type": "example",
+      "en": "I am reading a book now.",
+      "vi": "Bây giờ tôi đang đọc sách."
+    },
+    {
+      "type": "example",
+      "en": "Look! The bus is coming.",
+      "vi": "Nhìn kìa! Xe buýt đang tới."
+    },
+    {
+      "type": "text",
+      "title": "Cách dùng 2: Việc đang diễn ra trong giai đoạn này (tạm thời)",
+      "body": "Có thể không phải đúng lúc nói, nhưng là chuyện của “dạo này”, sẽ không kéo dài mãi."
+    },
+    {
+      "type": "example",
+      "en": "She is studying for the IELTS test this month.",
+      "vi": "Tháng này cô ấy đang ôn thi IELTS."
+    },
+    {
+      "type": "example",
+      "en": "I am staying with my aunt this week.",
+      "vi": "Tuần này tôi đang ở nhờ nhà dì.",
+      "note": "tạm thời"
+    },
+    {
+      "type": "text",
+      "title": "Cách dùng 3 (biết thêm): Kế hoạch đã hẹn trong tương lai gần",
+      "body": "Dùng am / is / are + V-ing cho việc đã hẹn, đã sắp xếp."
+    },
+    {
+      "type": "example",
+      "en": "I am meeting Lan tomorrow.",
+      "vi": "Ngày mai tôi gặp Lan.",
+      "note": "đã hẹn rồi"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Trong IELTS Speaking",
+      "body": "Giám khảo hay hỏi **“What are you studying at the moment?”** hoặc **“Are you working or studying?”**. Hãy trả lời bằng tiếp diễn: I’m studying English and I’m preparing for the IELTS test."
+    },
+    {
+      "type": "text",
+      "title": "Công thức: am / is / are + V-ing",
+      "body": "**Câu khẳng định:** Chủ ngữ + **am / is / are** + **V-ing** + …"
+    },
+    {
+      "type": "example",
+      "en": "I am (I’m) cooking.",
+      "vi": "Tôi đang nấu ăn."
+    },
+    {
+      "type": "example",
+      "en": "He / She / It is (he’s, she’s, it’s) sleeping.",
+      "vi": "Anh ấy / Cô ấy / Nó đang ngủ."
+    },
+    {
+      "type": "example",
+      "en": "You / We / They are (you’re, we’re, they’re) waiting.",
+      "vi": "Bạn / Chúng tôi / Họ đang đợi."
+    },
+    {
+      "type": "text",
+      "title": "Câu phủ định: thêm NOT sau am / is / are",
+      "body": "Công thức: Chủ ngữ + **am / is / are** + **not** + **V-ing**."
+    },
+    {
+      "type": "example",
+      "en": "I am not (I’m not) working today.",
+      "vi": "Hôm nay tôi không làm việc.",
+      "note": "không có “amn’t”"
+    },
+    {
+      "type": "example",
+      "en": "He isn’t watching TV.",
+      "vi": "Anh ấy không đang xem TV."
+    },
+    {
+      "type": "example",
+      "en": "They aren’t listening.",
+      "vi": "Họ không đang nghe."
+    },
+    {
+      "type": "text",
+      "title": "Câu hỏi: đưa am / is / are lên đầu",
+      "body": "Câu hỏi Yes/No: **Am / Is / Are** + chủ ngữ + **V-ing** + …?\nCâu hỏi có từ để hỏi: **What / Where / Why…** + **am / is / are** + chủ ngữ + **V-ing**?"
+    },
+    {
+      "type": "example",
+      "en": "Are you listening? – Yes, I am. / No, I’m not.",
+      "vi": "Bạn có đang nghe không? – Có. / Không."
+    },
+    {
+      "type": "example",
+      "en": "Is it raining? – Yes, it is. / No, it isn’t.",
+      "vi": "Trời có đang mưa không?",
+      "note": "trả lời “Yes” thì không viết tắt: Yes, it is."
+    },
+    {
+      "type": "example",
+      "en": "What are you doing?",
+      "vi": "Bạn đang làm gì vậy?"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Câu thần chú",
+      "body": "“**ĐANG** = **BE** + **-ING**”. Thấy chữ “đang” trong câu tiếng Việt, kiểm tra xem đã có đủ am/is/are và -ing chưa."
+    },
+    {
+      "type": "table",
+      "title": "Quy tắc thêm -ing",
+      "headers": [
+        "Động từ tận cùng",
+        "Cách làm",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Hầu hết động từ",
+          "Thêm -ing",
+          "play → playing, read → reading, study → studying"
+        ],
+        [
+          "-e câm (không đọc)",
+          "Bỏ e, thêm -ing",
+          "make → making, write → writing, come → coming"
+        ],
+        [
+          "-ee, hoặc be",
+          "Giữ nguyên, thêm -ing",
+          "see → seeing, agree → agreeing, be → being"
+        ],
+        [
+          "-ie",
+          "Đổi ie thành y, thêm -ing",
+          "lie → lying, die → dying, tie → tying"
+        ],
+        [
+          "1 âm tiết: phụ âm + 1 nguyên âm + phụ âm",
+          "Gấp đôi phụ âm cuối",
+          "run → running, sit → sitting, swim → swimming, get → getting"
+        ],
+        [
+          "-w, -x, -y",
+          "Không gấp đôi",
+          "snow → snowing, fix → fixing, play → playing"
+        ],
+        [
+          "2 âm tiết, nhấn âm cuối (nâng cao)",
+          "Gấp đôi phụ âm cuối",
+          "begin → beginning, forget → forgetting (nhưng visit → visiting)"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Lưu ý",
+      "body": "travel → **travelling** (Anh) hoặc **traveling** (Mỹ). Trong IELTS cả hai đều đúng, miễn bạn dùng thống nhất một kiểu."
+    },
+    {
+      "type": "text",
+      "title": "Dấu hiệu nhận biết",
+      "body": "**1. Từ chỉ “bây giờ”:** now, right now, at the moment, at present, currently.\n**2. Từ chỉ “dạo này, giai đoạn này”:** today, this week, this month, these days, nowadays.\n**3. Câu mệnh lệnh gây chú ý đứng trước:**"
+    },
+    {
+      "type": "example",
+      "en": "Look! The baby is smiling.",
+      "vi": "Nhìn kìa! Em bé đang cười."
+    },
+    {
+      "type": "example",
+      "en": "Listen! Someone is singing.",
+      "vi": "Nghe này! Có ai đó đang hát."
+    },
+    {
+      "type": "example",
+      "en": "Be quiet! Dad is sleeping.",
+      "vi": "Trật tự! Bố đang ngủ."
+    },
+    {
+      "type": "example",
+      "en": "Hurry up! The train is leaving.",
+      "vi": "Nhanh lên! Tàu sắp chạy rồi."
+    },
+    {
+      "type": "example",
+      "en": "Where’s Nam? – He’s playing football.",
+      "vi": "Nam đâu rồi? – Cậu ấy đang chơi bóng."
+    },
+    {
+      "type": "table",
+      "title": "So với hiện tại đơn: thói quen hay đang làm?",
+      "headers": [
+        "",
+        "Hiện tại đơn",
+        "Hiện tại tiếp diễn"
+      ],
+      "rows": [
+        [
+          "Nói về",
+          "Việc lặp lại, thói quen, sự thật, việc lâu dài.",
+          "Việc đang diễn ra lúc này hoặc tạm thời trong giai đoạn này."
+        ],
+        [
+          "Dấu hiệu",
+          "every day, usually, often, always, never…",
+          "now, at the moment, Look!, these days…"
+        ],
+        [
+          "Ví dụ",
+          "I drink tea every morning. (Sáng nào tôi cũng uống trà.)",
+          "I am drinking coffee now. (Bây giờ tôi đang uống cà phê.)"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Đặt cạnh nhau để thấy khác biệt",
+      "body": "Hiện tại đơn là việc lặp đi lặp lại. Hiện tại tiếp diễn là việc đang diễn ra."
+    },
+    {
+      "type": "example",
+      "en": "I usually drink tea, but today I’m drinking coffee.",
+      "vi": "Tôi thường uống trà, nhưng hôm nay tôi uống cà phê."
+    },
+    {
+      "type": "example",
+      "en": "He works in a bank. This week he’s working from home.",
+      "vi": "Anh ấy làm ở ngân hàng (lâu dài). Tuần này anh ấy làm ở nhà (tạm thời)."
+    },
+    {
+      "type": "example",
+      "en": "What do you do? – I’m a nurse.",
+      "vi": "Bạn làm nghề gì?"
+    },
+    {
+      "type": "example",
+      "en": "What are you doing? – I’m cooking.",
+      "vi": "Bạn đang làm gì?",
+      "note": "hai câu hỏi này rất hay bị nhầm"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Mẹo",
+      "body": "Hỏi “Việc này **lặp đi lặp lại** hay **đang diễn ra**?”. Lặp lại thì dùng hiện tại đơn. Đang diễn ra thì dùng tiếp diễn."
+    },
+    {
+      "type": "text",
+      "title": "Động từ thường KHÔNG chia tiếp diễn",
+      "body": "Đây là các động từ chỉ **trạng thái** (suy nghĩ, cảm xúc, sở hữu, giác quan), không phải hành động. Dù tiếng Việt nói “đang”, tiếng Anh vẫn dùng **hiện tại đơn**."
+    },
+    {
+      "type": "table",
+      "title": "Các nhóm động từ trạng thái",
+      "headers": [
+        "Nhóm",
+        "Động từ"
+      ],
+      "rows": [
+        [
+          "Thích, ghét, muốn",
+          "like, love, hate, want, need, prefer"
+        ],
+        [
+          "Suy nghĩ, hiểu biết",
+          "know, understand, believe, remember, forget, mean, agree"
+        ],
+        [
+          "Sở hữu",
+          "have (= có), own, belong"
+        ],
+        [
+          "Giác quan, trạng thái",
+          "see, hear, smell, taste, seem, look (= trông có vẻ)"
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "en": "I know the answer. (không nói: I am knowing the answer.)",
+      "vi": "Tôi biết câu trả lời."
+    },
+    {
+      "type": "example",
+      "en": "She wants a new bag. (không nói: She is wanting a new bag.)",
+      "vi": "Cô ấy muốn một cái túi mới."
+    },
+    {
+      "type": "text",
+      "title": "Ngoại lệ hay gặp: khi là hành động thì được dùng tiếp diễn",
+      "body": "Một số động từ trạng thái có nghĩa khác là hành động. Khi đó dùng tiếp diễn được."
+    },
+    {
+      "type": "example",
+      "en": "I have a car. / I’m having lunch.",
+      "vi": "Tôi có ô tô (sở hữu). / Tôi đang ăn trưa (hành động)."
+    },
+    {
+      "type": "example",
+      "en": "I think it’s a good idea. / I’m thinking about my test.",
+      "vi": "Tôi nghĩ (cho rằng) đó là ý hay. / Tôi đang suy nghĩ về bài thi."
+    },
+    {
+      "type": "tip",
+      "kind": "warning",
+      "title": "Đừng bắt chước quảng cáo",
+      "body": "“I’m loving it” là khẩu hiệu, cố tình phá luật. Trong bài thi hãy viết **I love it**."
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "I going to school now.",
+          "I am going to school now.",
+          "Thiếu am. “Đang” cần đủ hai phần: be + V-ing."
+        ],
+        [
+          "She is cook dinner.",
+          "She is cooking dinner.",
+          "Thiếu -ing. Có is thì động từ chính phải có -ing."
+        ],
+        [
+          "I am go to school every day.",
+          "I go to school every day.",
+          "Every day là thói quen, dùng hiện tại đơn."
+        ],
+        [
+          "I am wanting some water.",
+          "I want some water.",
+          "Want là động từ trạng thái, không chia tiếp diễn."
+        ],
+        [
+          "They are runing.",
+          "They are running.",
+          "Run: gấp đôi n trước khi thêm -ing."
+        ],
+        [
+          "He is makeing a cake.",
+          "He is making a cake.",
+          "Make tận cùng e câm: bỏ e."
+        ],
+        [
+          "What you are doing?",
+          "What are you doing?",
+          "Câu hỏi: đưa are lên trước chủ ngữ."
+        ],
+        [
+          "I am agree with you.",
+          "I agree with you.",
+          "Agree là động từ, không cần am."
+        ],
+        [
+          "Tôi đang sống ở Hà Nội → I am living in Hanoi.",
+          "I live in Hanoi.",
+          "Nếu sống lâu dài thì dùng hiện tại đơn. Chỉ dùng I’m living khi tạm thời."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Loại câu",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Khẳng định",
+          "S + am/is/are + V-ing",
+          "She is reading."
+        ],
+        [
+          "Phủ định",
+          "S + am/is/are + not + V-ing",
+          "They aren’t sleeping."
+        ],
+        [
+          "Câu hỏi Yes/No",
+          "Am/Is/Are + S + V-ing?",
+          "Is he working? – Yes, he is."
+        ],
+        [
+          "Câu hỏi có từ để hỏi",
+          "Wh- + am/is/are + S + V-ing?",
+          "Where are you going?"
+        ],
+        [
+          "Cách dùng",
+          "Đang xảy ra bây giờ; tạm thời dạo này; kế hoạch đã hẹn",
+          "I’m meeting Lan tomorrow."
+        ],
+        [
+          "Dấu hiệu",
+          "now, right now, at the moment, currently, these days, Look!, Listen!",
+          "Listen! The phone is ringing."
+        ],
+        [
+          "Không dùng với",
+          "know, like, want, need, understand, have (= có)…",
+          "I want water. (không: am wanting)"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Ghi nhớ",
+      "body": "Ôn lại hiện tại đơn và trạng từ tần suất ở Bài 10 để phân biệt hai thì cho chắc."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "title": "Cấp 1 · Thêm -ing cho đúng",
+      "instruction": "Chọn cách viết đúng của dạng V-ing.",
+      "items": [
+        {
+          "prompt": "make",
+          "options": ["makeing", "making", "makking"],
+          "answer": 1,
+          "explanation": "Tận cùng e câm: bỏ e rồi thêm -ing."
+        },
+        {
+          "prompt": "run",
+          "options": ["runing", "running", "runeing"],
+          "answer": 1,
+          "explanation": "Run có 1 âm tiết, dạng phụ âm + nguyên âm + phụ âm (r-u-n) nên gấp đôi n."
+        },
+        {
+          "prompt": "play",
+          "options": ["playing", "plaing", "playying"],
+          "answer": 0,
+          "explanation": "Tận cùng -y: giữ nguyên rồi thêm -ing. Không gấp đôi y."
+        },
+        {
+          "prompt": "lie (nằm)",
+          "options": ["lieing", "liing", "lying"],
+          "answer": 2,
+          "explanation": "Tận cùng -ie: đổi thành y rồi thêm -ing."
+        },
+        {
+          "prompt": "swim",
+          "options": ["swiming", "swimming", "swimeing"],
+          "answer": 1,
+          "explanation": "Swim: s-w-i-m, kết thúc bằng nguyên âm + phụ âm nên gấp đôi m."
+        },
+        {
+          "prompt": "study",
+          "options": ["studing", "studiing", "studying"],
+          "answer": 2,
+          "explanation": "Giữ y, thêm -ing. (Khác với thêm -s: studies.)"
+        },
+        {
+          "prompt": "see",
+          "options": ["seing", "seeing", "sing"],
+          "answer": 1,
+          "explanation": "Tận cùng -ee thì giữ nguyên: seeing."
+        },
+        {
+          "prompt": "sit",
+          "options": ["sitting", "siting", "sitteing"],
+          "answer": 0,
+          "explanation": "Sit: gấp đôi t."
+        },
+        {
+          "prompt": "fix",
+          "options": ["fixxing", "fixing", "fixeing"],
+          "answer": 1,
+          "explanation": "Không gấp đôi x, w, y."
+        },
+        {
+          "prompt": "write",
+          "options": ["writting", "writeing", "writing"],
+          "answer": 2,
+          "explanation": "Bỏ e câm: writing, chỉ một t."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "title": "Cấp 2 · Chọn đáp án đúng",
+      "instruction": "Chọn am / is / are và dạng động từ đúng.",
+      "items": [
+        {
+          "prompt": "I ___ my homework now.",
+          "options": ["am doing", "is doing", "are doing"],
+          "answer": 0,
+          "explanation": "I đi với am."
+        },
+        {
+          "prompt": "My mother ___ in the kitchen.",
+          "options": ["are cooking", "is cooking", "cooking"],
+          "answer": 1,
+          "explanation": "My mother = she nên dùng is. Không được bỏ is."
+        },
+        {
+          "prompt": "Look! The children ___ in the rain.",
+          "options": ["is playing", "play", "are playing"],
+          "answer": 2,
+          "explanation": "Look! báo hiệu việc đang xảy ra. The children là số nhiều nên dùng are."
+        },
+        {
+          "prompt": "He ___ TV at the moment. He is reading.",
+          "options": ["isn’t watching", "doesn’t watching", "not watching"],
+          "answer": 0,
+          "explanation": "Phủ định: is + not + V-ing. Không dùng doesn’t."
+        },
+        {
+          "prompt": "___ you listening to me?",
+          "options": ["Do", "Are", "Is"],
+          "answer": 1,
+          "explanation": "Câu hỏi: đưa be lên đầu. You đi với are."
+        },
+        {
+          "prompt": "What ___ she doing?",
+          "options": ["does", "is", "are"],
+          "answer": 1,
+          "explanation": "Wh- + is + she + doing?"
+        },
+        {
+          "prompt": "Is it raining? – Yes, ___.",
+          "options": ["it’s", "it is", "it raining"],
+          "answer": 1,
+          "explanation": "Câu trả lời ngắn “Yes” không viết tắt: Yes, it is."
+        },
+        {
+          "prompt": "Be quiet! The baby ___.",
+          "options": ["sleeps", "is sleeping", "sleeping"],
+          "answer": 1,
+          "explanation": "Be quiet! cho biết em bé đang ngủ ngay lúc này."
+        },
+        {
+          "prompt": "They ___ for the bus right now.",
+          "options": ["are waiting", "are wait", "waiting"],
+          "answer": 0,
+          "explanation": "Cần đủ hai phần: are + waiting."
+        },
+        {
+          "prompt": "Listen! Somebody ___ the piano.",
+          "options": ["are playing", "is playing", "plays"],
+          "answer": 1,
+          "explanation": "Somebody đi với động từ số ít: is."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "title": "Cấp 3 · Hiện tại đơn hay tiếp diễn?",
+      "instruction": "Đọc kỹ dấu hiệu trong câu rồi chọn thì đúng.",
+      "items": [
+        {
+          "prompt": "I ___ to school every day.",
+          "options": ["go", "am going"],
+          "answer": 0,
+          "explanation": "Every day là thói quen nên dùng hiện tại đơn."
+        },
+        {
+          "prompt": "Sorry, I can’t talk. I ___ to school now.",
+          "options": ["go", "am going"],
+          "answer": 1,
+          "explanation": "Now: việc đang diễn ra."
+        },
+        {
+          "prompt": "Water ___ at 100°C.",
+          "options": ["boils", "is boiling"],
+          "answer": 0,
+          "explanation": "Sự thật luôn đúng dùng hiện tại đơn."
+        },
+        {
+          "prompt": "Turn off the stove! The water ___.",
+          "options": ["boils", "is boiling"],
+          "answer": 1,
+          "explanation": "Nước đang sôi ngay lúc nói."
+        },
+        {
+          "prompt": "She usually ___ jeans, but today she ___ a dress.",
+          "options": ["wears / is wearing", "is wearing / wears", "wears / wears"],
+          "answer": 0,
+          "explanation": "Usually là thói quen. Today là việc hôm nay, khác thường lệ."
+        },
+        {
+          "prompt": "I ___ the answer to question 3.",
+          "options": ["know", "am knowing"],
+          "answer": 0,
+          "explanation": "Know là động từ trạng thái, không dùng tiếp diễn."
+        },
+        {
+          "prompt": "This soup ___ delicious.",
+          "options": ["tastes", "is tasting"],
+          "answer": 0,
+          "explanation": "Taste ở đây nghĩa là “có vị”, chỉ trạng thái."
+        },
+        {
+          "prompt": "What ___? – I’m a nurse.",
+          "options": ["do you do", "are you doing"],
+          "answer": 0,
+          "explanation": "What do you do? là hỏi nghề nghiệp. What are you doing? là hỏi đang làm gì."
+        },
+        {
+          "prompt": "I ___ a really good book these days.",
+          "options": ["read", "am reading"],
+          "answer": 1,
+          "explanation": "These days: việc tạm thời trong giai đoạn này."
+        },
+        {
+          "prompt": "My brother ___ a new phone. He bought it last week.",
+          "options": ["has", "is having"],
+          "answer": 0,
+          "explanation": "Have nghĩa là sở hữu thì không dùng tiếp diễn."
+        },
+        {
+          "prompt": "We ___ lunch now. Can I call you later?",
+          "options": ["have", "are having"],
+          "answer": 1,
+          "explanation": "Have lunch là hành động (ăn trưa) nên dùng tiếp diễn được."
+        },
+        {
+          "prompt": "Lan ___ in Hanoi. She was born there.",
+          "options": ["lives", "is living"],
+          "answer": 0,
+          "explanation": "Sống lâu dài, cố định thì dùng hiện tại đơn."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "title": "Cấp 4 · Điền vào đoạn hội thoại",
+      "instruction": "8 giờ tối. Minh gọi điện cho Lan. Chia động từ trong ngoặc. Chỉ viết phần còn thiếu, ví dụ: is cooking. Có câu dùng hiện tại đơn đấy!",
+      "items": [
+        {
+          "prompt": "Minh: Hi Lan! What ___ (you / do)?",
+          "answers": ["are you doing"],
+          "explanation": "Câu hỏi: What + are + you + doing?"
+        },
+        {
+          "prompt": "Lan: I ___ (watch) a film with my mum.",
+          "answers": ["am watching"],
+          "explanation": "I đi với am: am watching."
+        },
+        {
+          "prompt": "Minh: Is your brother with you? Lan: No, he ___ (not / watch) it.",
+          "answers": ["is not watching", "isn’t watching"],
+          "explanation": "Phủ định: is not (isn’t) + watching."
+        },
+        {
+          "prompt": "Lan: He ___ (play) games in his room.",
+          "answers": ["is playing"],
+          "explanation": "Đang diễn ra lúc nói chuyện."
+        },
+        {
+          "prompt": "Lan: He ___ (play) games every evening!",
+          "answers": ["plays"],
+          "explanation": "Every evening là thói quen nên dùng hiện tại đơn. He → plays."
+        },
+        {
+          "prompt": "Minh: I ___ (need) your help with my English homework.",
+          "answers": ["need"],
+          "explanation": "Need là động từ trạng thái, không dùng tiếp diễn."
+        },
+        {
+          "prompt": "Lan: OK! The film ___ (end) now.",
+          "answers": ["is ending"],
+          "explanation": "End tận cùng -d, thêm -ing bình thường: ending."
+        },
+        {
+          "prompt": "Minh: Great. I ___ (leave) my house right now. See you!",
+          "answers": ["am leaving"],
+          "explanation": "Right now. Leave bỏ e câm: leaving."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Với câu cần đổi nhiều chỗ (hoặc đổi cả cụm), hãy gõ cả câu đã sửa. Riêng câu có từ thừa, chỉ cần chạm vào từ thừa.",
+      "items": [
+        {
+          "sentence": "I going to the market now.",
+          "wrongIndex": 1,
+          "correction": "I am going to the market now.",
+          "accepted": [
+            "am going",
+            "I am going to the market now.",
+            "I’m going to the market now."
+          ],
+          "explanation": "Thiếu am."
+        },
+        {
+          "sentence": "She is cook dinner at the moment.",
+          "wrongIndex": 2,
+          "correction": "She is cooking dinner at the moment.",
+          "accepted": [
+            "cooking",
+            "She is cooking dinner at the moment.",
+            "She’s cooking dinner at the moment."
+          ],
+          "explanation": "Có is thì động từ phải có -ing."
+        },
+        {
+          "sentence": "They are runing in the park.",
+          "wrongIndex": 2,
+          "correction": "They are running in the park.",
+          "accepted": [
+            "running",
+            "They are running in the park.",
+            "They’re running in the park."
+          ],
+          "explanation": "Run → running (gấp đôi n)."
+        },
+        {
+          "sentence": "I am wanting a cup of tea.",
+          "wrongIndex": 2,
+          "correction": "I want a cup of tea.",
+          "accepted": [
+            "I want a cup of tea."
+          ],
+          "explanation": "Want là động từ trạng thái, không dùng tiếp diễn: bỏ am, đổi wanting thành want."
+        },
+        {
+          "sentence": "He is going to work by bus every day.",
+          "wrongIndex": 2,
+          "correction": "He goes to work by bus every day.",
+          "accepted": [
+            "He goes to work by bus every day."
+          ],
+          "explanation": "Every day là thói quen nên dùng hiện tại đơn: goes."
+        },
+        {
+          "sentence": "What you are doing?",
+          "wrongIndex": 1,
+          "correction": "What are you doing?",
+          "accepted": [
+            "What are you doing?"
+          ],
+          "explanation": "Câu hỏi: đưa are lên trước you."
+        },
+        {
+          "sentence": "Look! It snows.",
+          "wrongIndex": 2,
+          "correction": "Look! It is snowing.",
+          "accepted": [
+            "is snowing",
+            "It is snowing",
+            "It’s snowing",
+            "Look! It is snowing.",
+            "Look! It’s snowing."
+          ],
+          "explanation": "Look! cho biết tuyết đang rơi: is snowing."
+        },
+        {
+          "sentence": "I am agree with you.",
+          "wrongIndex": 1,
+          "correction": "bỏ am",
+          "remove": true,
+          "explanation": "Agree là động từ, không cần am: I agree with you."
+        },
+        {
+          "sentence": "Are you understanding me?",
+          "wrongIndex": 2,
+          "correction": "Do you understand me?",
+          "accepted": [
+            "Do you understand me?"
+          ],
+          "explanation": "Understand không dùng tiếp diễn. Câu hỏi hiện tại đơn dùng Do."
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "title": "Cấp 6 · Dịch sang tiếng Anh",
+      "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Viết tắt (I’m, isn’t) hay viết đủ đều được.",
+      "items": [
+        {
+          "prompt": "Tôi đang học tiếng Anh.",
+          "answers": [
+            "I am studying English.",
+            "I’m studying English.",
+            "I am learning English.",
+            "I’m learning English.",
+            "I am studying English now.",
+            "I’m studying English now.",
+            "I am learning English now.",
+            "I’m learning English now."
+          ],
+          "hint": "Am + studying / learning.",
+          "modelAnswer": "I am studying English."
+        },
+        {
+          "prompt": "Bây giờ trời đang mưa.",
+          "answers": [
+            "It is raining now.",
+            "It’s raining now.",
+            "It is raining right now.",
+            "It’s raining right now.",
+            "Now it is raining.",
+            "Now it’s raining.",
+            "It is raining at the moment.",
+            "It’s raining at the moment."
+          ],
+          "hint": "Thời tiết dùng chủ ngữ It: It is raining.",
+          "modelAnswer": "It is raining now."
+        },
+        {
+          "prompt": "Mẹ tôi không xem TV. Bà ấy đang đọc sách.",
+          "answers": [
+            "My mother is not watching TV. She is reading a book.",
+            "My mother is not watching TV. She’s reading a book.",
+            "My mother isn’t watching TV. She is reading a book.",
+            "My mother isn’t watching TV. She’s reading a book.",
+            "My mum is not watching TV. She is reading a book.",
+            "My mum is not watching TV. She’s reading a book.",
+            "My mum isn’t watching TV. She is reading a book.",
+            "My mum isn’t watching TV. She’s reading a book.",
+            "My mom is not watching TV. She is reading a book.",
+            "My mom is not watching TV. She’s reading a book.",
+            "My mom isn’t watching TV. She is reading a book.",
+            "My mom isn’t watching TV. She’s reading a book.",
+            "My mother is not watching TV. She is reading.",
+            "My mother is not watching TV. She’s reading.",
+            "My mother isn’t watching TV. She is reading.",
+            "My mother isn’t watching TV. She’s reading.",
+            "My mother is not watching TV. She is reading books.",
+            "My mother is not watching TV. She’s reading books.",
+            "My mother isn’t watching TV. She is reading books.",
+            "My mother isn’t watching TV. She’s reading books."
+          ],
+          "hint": "Phủ định: is not watching. Khẳng định: is reading.",
+          "modelAnswer": "My mother is not watching TV. She is reading a book."
+        },
+        {
+          "prompt": "Bạn đang làm gì vậy?",
+          "answers": [
+            "What are you doing?",
+            "What’re you doing?",
+            "What are you doing now?",
+            "What’re you doing now?"
+          ],
+          "hint": "What + are + you + doing?",
+          "modelAnswer": "What are you doing?"
+        },
+        {
+          "prompt": "Anh ấy có đang đợi xe buýt không?",
+          "answers": [
+            "Is he waiting for the bus?",
+            "Is he waiting for a bus?"
+          ],
+          "hint": "Câu hỏi: Is + he + waiting for…?",
+          "modelAnswer": "Is he waiting for the bus?"
+        },
+        {
+          "prompt": "Tôi thường uống trà, nhưng hôm nay tôi đang uống cà phê.",
+          "answers": [
+            "I usually drink tea, but today I am drinking coffee.",
+            "I usually drink tea, but today I’m drinking coffee.",
+            "I often drink tea, but today I am drinking coffee.",
+            "I often drink tea, but today I’m drinking coffee.",
+            "I usually drink tea, but I am drinking coffee today.",
+            "I usually drink tea, but I’m drinking coffee today."
+          ],
+          "hint": "Thói quen: drink (hiện tại đơn). Hôm nay: am drinking.",
+          "modelAnswer": "I usually drink tea, but today I am drinking coffee."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "title": "Cấp 7 · Viết câu kiểu IELTS",
+      "instruction": "Tự trả lời rồi so với câu mẫu. Tự kiểm tra: đã có am/is/are chưa? Động từ đã có -ing chưa?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking: “Do you work or are you a student? What are you studying at the moment?”",
+          "rubric": "Trả lời đúng câu hỏi; dùng hiện tại tiếp diễn cho việc đang học (am/is/are + V-ing); không dùng tiếp diễn với động từ trạng thái.",
+          "sample": "I’m a student. At the moment I’m studying English because I’m preparing for the IELTS test."
+        },
+        {
+          "prompt": "Viết về bạn: Ngay lúc này bạn đang ở đâu và đang làm gì?",
+          "rubric": "Có đủ am/is/are + V-ing cho việc đang làm; nêu nơi chốn; viết đúng chính tả -ing (bỏ e, gấp đôi phụ âm).",
+          "sample": "I’m sitting at home. I’m doing my English homework and I’m listening to music."
+        },
+        {
+          "prompt": "Tả lại cảnh phố mưa ở đầu bài (trời mưa, xe buýt đang tới, người phụ nữ cầm ô đang đi bộ, con mèo đang ngủ) bằng 2 đến 3 câu.",
+          "rubric": "Mỗi việc đang xảy ra dùng am/is/are + V-ing; chủ ngữ số ít dùng is, số nhiều dùng are; không bỏ is/are.",
+          "sample": "It is raining. A woman is walking with an umbrella. The bus is coming and a cat is sleeping."
+        }
+      ]
+    }
+  ]
+}
