@@ -1,5 +1,5 @@
 import type { Roadmap } from "@ielts/shared";
-import { buildAnswers, nextLessonSlug, scoreOf } from "@ielts/shared";
+import { nextLessonSlug } from "@ielts/shared";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback } from "react";
 import * as Crypto from "expo-crypto";
@@ -8,8 +8,9 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { SaveNotice } from "../../../components/practice/save-notice";
 import { PracticeShell, type FinishedRun } from "../../../components/practice/practice-shell";
 import { ErrorView, LoadingView, MessageView } from "../../../components/state-view";
-import { colors } from "../../../components/theme";
+import { colors, game } from "../../../components/theme";
 import { api } from "../../../lib/api";
+import { finishInputFor } from "../../../lib/save-result";
 import { useSession } from "../../../lib/session";
 import { useAsync } from "../../../lib/use-async";
 
@@ -41,20 +42,14 @@ export default function PracticeScreen() {
   }, [markStarted, lessonId]);
   const onFinish = useCallback((run: FinishedRun) => {
     if (!lessonId) return;
-    // The lesson score is the FIRST full run; a retry only adds an attempt of its own.
-    void saveResult({
-      lessonId,
-      clientAttemptId: Crypto.randomUUID(),
-      score: scoreOf(run.results),
-      answers: buildAnswers(run.results),
-      completes: run.mode === "full",
-    });
+    // Every run is saved as an attempt; only a full run that passes completes the lesson (canComplete).
+    void saveResult(finishInputFor(lessonId, Crypto.randomUUID(), run));
   }, [saveResult, lessonId]);
   const data = state.status === "ready" ? state.data : null;
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }} edges={["left", "right", "bottom"]}>
-      <Stack.Screen options={{ headerShown: true, title: "Làm bài tập", headerBackTitle: "Bài học" }} />
+    <SafeAreaView style={{ flex: 1, backgroundColor: data ? game.bg : colors.bg }} edges={data ? ["top", "left", "right", "bottom"] : ["left", "right", "bottom"]}>
+      <Stack.Screen options={{ headerShown: !data, title: "Làm bài tập", headerBackTitle: "Bài học" }} />
       {state.status === "loading" && <ScrollView><LoadingView label="Đang tải bài tập..." /></ScrollView>}
       {state.status === "error" && <ScrollView><ErrorView message="Không tải được bài tập." onRetry={retry} /></ScrollView>}
       {state.status === "ready" && !data && <ScrollView><MessageView title="Không tìm thấy bài học." /></ScrollView>}
@@ -68,6 +63,10 @@ export default function PracticeScreen() {
             if (data.nextSlug) router.replace({ pathname: "/lessons/[slug]", params: { slug: data.nextSlug } });
           }}
           onRoadmap={() => router.dismissTo("/")}
+          onExit={() => {
+            if (router.canGoBack()) router.back();
+            else router.replace({ pathname: "/lessons/[slug]", params: { slug: data.lesson.slug } });
+          }}
         />
       )}
       {data && <SaveNotice />}

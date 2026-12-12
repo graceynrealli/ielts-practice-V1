@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Text, View } from "react-native";
 import { Chip, shared } from "./ui";
 
-type TapItemData = { sentence: string };
+type TapItemData = { sentence: string; answerIndex: number };
 
 interface Props {
   item: TapItemData;
@@ -24,6 +24,7 @@ export function TapItem({ item, locked, onChange }: Props) {
             key={index}
             label={word}
             selected={picked === index}
+            status={locked ? (index === item.answerIndex ? "right" : picked === index ? "wrong" : undefined) : undefined}
             disabled={locked}
             onPress={() => {
               setPicked(index);
