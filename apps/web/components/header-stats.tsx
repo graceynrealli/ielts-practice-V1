@@ -12,9 +12,10 @@ export const XpChip = ({ ready, totalXp }: { ready: boolean; totalXp: number | n
   if (chip.kind === "hidden") return null;
   if (chip.kind === "loading") return <span className="stat-chip xp xp-wait" aria-hidden="true">&nbsp;</span>;
   return (
-    <span className="stat-chip xp" role="status" aria-label={chip.label} title={chip.label}>
+    <span className="stat-chip xp" role="status" title={chip.label}>
       <XpIcon />
-      <span aria-hidden="true">{chip.value} XP</span>
+      <span>{chip.value} XP</span>
+      <span className="sr-only"> ({chip.label})</span>
     </span>
   );
 };

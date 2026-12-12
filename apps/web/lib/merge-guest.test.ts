@@ -1,3 +1,4 @@
+import { XP_TOTAL_KEY } from "./xp-total";
 import { ApiError, type AttemptCreate, type ProgressEntry, type ProgressUpdate } from "@ielts/shared";
 import { describe, expect, it } from "vitest";
 import { GUEST_KEY, guestRecordResult, readGuest } from "./local-store";
@@ -138,6 +139,16 @@ describe("device cleanup", () => {
     claimQueue(s, "u2");
     expect(s.data.has(QUEUE_KEY)).toBe(false);
     expect(s.data.get(QUEUE_OWNER_KEY)).toBe("u2");
+  });
+
+  it("does not carry the cached XP total to another account", () => {
+    const s = createMemoryStorage();
+    claimQueue(s, "u1");
+    s.setItem(XP_TOTAL_KEY, "500");
+    claimQueue(s, "u1");
+    expect(s.data.get(XP_TOTAL_KEY)).toBe("500");
+    claimQueue(s, "u2");
+    expect(s.data.has(XP_TOTAL_KEY)).toBe(false);
   });
 
   it("formats the notice", () => {

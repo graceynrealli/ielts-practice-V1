@@ -152,7 +152,7 @@ export const clearDeviceData = (storage: StorageLike): void => {
 };
 
 /**
- * Call once the signed-in user is known. Waiting jobs of another account, or with no known owner, are dropped
+ * Call once the signed-in user is known. Waiting jobs and the cached XP total of another account, or with no known owner, are dropped
  * (they must never be sent as someone else's); the queue is tagged with this user only when it is empty.
  */
 export const claimQueue = (storage: StorageLike, userId: string): void => {
@@ -160,6 +160,7 @@ export const claimQueue = (storage: StorageLike, userId: string): void => {
     const owner = storage.getItem(QUEUE_OWNER_KEY);
     if (owner === userId) return;
     storage.removeItem(QUEUE_KEY);
+    storage.removeItem(XP_TOTAL_KEY); // the cached total belongs to the previous account
     storage.setItem(QUEUE_OWNER_KEY, userId);
   } catch {
     // ignore

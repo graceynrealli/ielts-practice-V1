@@ -45,9 +45,9 @@ const load = async (): Promise<Activity> => {
     fetchStats(VN_TZ_OFFSET_MINUTES).catch(() => null),
     fetchAttempts(HISTORY_LIMIT).catch(() => null),
   ]);
-  if (stats) cacheTotalXp(window.localStorage, stats.totalXp);
+  if (stats && stats.totalXp !== null) cacheTotalXp(window.localStorage, stats.totalXp);
   return {
-    totalXp: stats ? stats.totalXp : readCachedTotalXp(window.localStorage),
+    totalXp: stats ? stats.totalXp : readCachedTotalXp(window.localStorage), // stats answered without XP (old API): unknown
     xpByDifficulty: stats ? stats.xpByDifficulty : null,
     ready: true,
     signedIn: true,

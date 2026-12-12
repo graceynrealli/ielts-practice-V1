@@ -40,7 +40,7 @@ const Stars = ({ difficulty }: { difficulty: Difficulty }) => (
 );
 
 const Inner = ({ lessonId, slug, title, summary }: Props) => {
-  const { ready, source, byLesson, saveStatus, pending } = useProgress();
+  const { ready, signedIn, byLesson, saveStatus, pending } = useProgress();
   const xp = useXpConfig();
   const listRef = useRef<HTMLUListElement>(null);
   const levels: readonly LevelState[] = byLesson.get(lessonId)?.levels ?? [];
@@ -99,7 +99,7 @@ const Inner = ({ lessonId, slug, title, summary }: Props) => {
         </ul>
       )}
 
-      {ready && source === "device" && (
+      {ready && signedIn === false && (
         <p className="muted" role="note">Đăng nhập để giữ tiến độ trên mọi thiết bị.</p>
       )}
       {ready && waiting && <p className="muted" role="status">Đã lưu trên máy, sẽ đồng bộ khi có mạng</p>}

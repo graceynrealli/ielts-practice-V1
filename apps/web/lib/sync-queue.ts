@@ -66,19 +66,41 @@ export const isRetryable = (error: unknown): boolean => {
   return error.status >= 500 || error.status === 401 || error.status === 408 || error.status === 429;
 };
 
-let inflight: Promise<FlushResult> | null = null;
+interface Running {
+  promise: Promise<FlushResult>;
+  /** Jobs this run looked at; a job enqueued later is not in it. */
+  tried: Set<string>;
+}
+
+let inflight: Running | null = null;
+
+const merge = (a: FlushResult, b: FlushResult): FlushResult => ({
+  sent: a.sent + b.sent,
+  dropped: a.dropped + b.dropped,
+  pending: b.pending,
+  receipts: { ...a.receipts, ...b.receipts },
+});
 
 /**
  * Sends waiting jobs oldest first. Stops at the first retryable error so order is kept and a dead
  * network is not hammered. Only one flush runs at a time, so one job is never sent twice at once.
+ * A caller that joins a running flush waits for it, then flushes again if a job it did not see is waiting
+ * (so a result saved while a flush was running still gets sent, and its receipt returned).
  */
-export const flushQueue = (storage: StorageLike, send: SendJob): Promise<FlushResult> => {
-  if (inflight) return inflight;
-  const run = (async (): Promise<FlushResult> => {
+export const flushQueue = async (storage: StorageLike, send: SendJob): Promise<FlushResult> => {
+  if (inflight) {
+    const prev = inflight;
+    const first = await prev.promise;
+    if (!readQueue(storage).some((j) => !prev.tried.has(j.clientAttemptId))) return first;
+    return merge(first, await flushQueue(storage, send));
+  }
+  const tried = new Set<string>();
+  const promise = (async (): Promise<FlushResult> => {
     let sent = 0;
     let dropped = 0;
     const receipts: Record<string, XpReceipt> = {};
     for (const job of readQueue(storage)) {
+      tried.add(job.clientAttemptId);
       try {
         const receipt = await send(job);
         if (receipt) receipts[job.clientAttemptId] = receipt;
@@ -93,6 +115,6 @@ export const flushQueue = (storage: StorageLike, send: SendJob): Promise<FlushRe
   })().finally(() => {
     inflight = null;
   });
-  inflight = run;
-  return run;
+  inflight = { promise, tried };
+  return promise;
 };

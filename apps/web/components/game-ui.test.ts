@@ -137,7 +137,10 @@ describe("XP in the UI (AC43, AC44, AC48)", () => {
     const zero = renderToStaticMarkup(createElement(XpChip, { ready: true, totalXp: 0 }));
     expect(zero).toContain("0 XP");
     const chip = renderToStaticMarkup(createElement(XpChip, { ready: true, totalXp: 120 }));
-    expect(chip).toContain('aria-label="Tổng 120 điểm XP"');
+    expect(chip).toContain('class="sr-only"');
+    expect(chip).toContain("Tổng 120 điểm XP");
+    expect(chip).not.toContain("aria-label");
+    expect(chip).not.toContain("aria-hidden=\"true\">120");
     expect(renderToStaticMarkup(createElement(XpChip, { ready: true, totalXp: null }))).toBe("");
   });
 });

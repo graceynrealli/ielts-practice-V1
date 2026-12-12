@@ -35,6 +35,8 @@ interface ProgressState {
   ready: boolean;
   /** Where the progress came from: the account, or this device (guest or API down). null until loaded. */
   source: "server" | "device" | null;
+  /** false only when really signed out (a signed-in learner with the API down is true). null until loaded. */
+  signedIn: boolean | null;
   byLesson: Map<string, ProgressEntry>;
   /** XP receipts by clientAttemptId: from the server after sync, or from this device for a guest. */
   receipts: ReadonlyMap<string, XpReceipt>;
@@ -49,7 +51,7 @@ interface ProgressState {
 const noop = async (): Promise<void> => undefined;
 
 const ProgressContext = createContext<ProgressState>({
-  ready: false, source: null, byLesson: new Map(), receipts: new Map(), saveStatus: "idle", pending: 0,
+  ready: false, source: null, signedIn: null, byLesson: new Map(), receipts: new Map(), saveStatus: "idle", pending: 0,
   markStarted: noop, saveResult: noop, retrySync: noop,
 });
 
@@ -59,6 +61,7 @@ const apply = (map: Map<string, ProgressEntry>, entry: ProgressEntry): Map<strin
 export const ProgressProvider = ({ children }: { children: ReactNode }) => {
   const [ready, setReady] = useState(false);
   const [source, setSource] = useState<ProgressState["source"]>(null);
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [byLesson, setByLesson] = useState<Map<string, ProgressEntry>>(new Map());
   const [receipts, setReceipts] = useState<ReadonlyMap<string, XpReceipt>>(new Map());
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
@@ -78,6 +81,8 @@ export const ProgressProvider = ({ children }: { children: ReactNode }) => {
     const entries = server ?? readGuest(window.localStorage).progress;
     setByLesson(progressByLesson(entries));
     setSource(server ? "server" : "device");
+    setSignedIn(server ? true : await isSignedIn());
+    if (!alive.current) return;
     setReady(true);
   }, []);
 
@@ -200,8 +205,8 @@ export const ProgressProvider = ({ children }: { children: ReactNode }) => {
   }, [flush, show]);
 
   const value = useMemo<ProgressState>(
-    () => ({ ready, source, byLesson, receipts, saveStatus, pending, markStarted, saveResult, retrySync: flush }),
-    [ready, source, byLesson, receipts, saveStatus, pending, markStarted, saveResult, flush],
+    () => ({ ready, source, signedIn, byLesson, receipts, saveStatus, pending, markStarted, saveResult, retrySync: flush }),
+    [ready, source, signedIn, byLesson, receipts, saveStatus, pending, markStarted, saveResult, flush],
   );
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 };

@@ -9,6 +9,41 @@ const job = (id: string): SyncJob => ({
   progress: { status: "completed", score: 80 },
 });
 
+describe("flushQueue with a flush already running", () => {
+  it("sends a job enqueued after the running flush read the queue, and returns its receipt", async () => {
+    const s = createMemoryStorage();
+    enqueue(s, job("a"));
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((r) => { release = r; });
+    const sent: string[] = [];
+    const send = vi.fn(async (j: SyncJob) => {
+      sent.push(j.clientAttemptId);
+      if (j.clientAttemptId === "a") await gate;
+      return { xpAwarded: 10, firstPass: true, totalXp: sent.length * 10 };
+    });
+    const first = flushQueue(s, send);
+    enqueue(s, job("b"));
+    const second = flushQueue(s, send);
+    release();
+    await first;
+    const out = await second;
+    expect(sent).toEqual(["a", "b"]);
+    expect(out.receipts["b"]).toBeDefined();
+    expect(out.pending).toBe(0);
+  });
+
+  it("does not hammer a dead network: no second try when the running flush stopped on an error", async () => {
+    const s = createMemoryStorage();
+    enqueue(s, job("a"));
+    const send = vi.fn(async () => { throw new TypeError("offline"); });
+    const first = flushQueue(s, send);
+    const second = flushQueue(s, send);
+    await first;
+    expect((await second).pending).toBe(1);
+    expect(send).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("sync-queue", () => {
   it("does not queue the same clientAttemptId twice", () => {
     const s = createMemoryStorage();
