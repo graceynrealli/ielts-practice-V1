@@ -273,3 +273,21 @@ describe("time limits and pass mark", () => {
     expect(buildAnswers([{ ...result, levelIndex: 0, itemIndex: 0 }])["0:0"]).toEqual({ value: "", correct: false });
   });
 });
+
+describe("gradeItem fix with alsoWrong", () => {
+  const exercise = {
+    type: "fix" as const,
+    title: "t",
+    instruction: "i",
+    items: [
+      { sentence: "She go to school every days", wrongIndex: 1, correction: "goes", alsoWrong: [{ index: 5, correction: "day" }], explanation: "e" },
+    ],
+  };
+  const grade = (wordIndex: number, text: string) => gradeItem(exercise, 0, { type: "fix", wordIndex, text }).correct;
+  it("grades each plausible wrong word against its own correction", () => {
+    expect(grade(1, "goes")).toBe(true);
+    expect(grade(5, "day")).toBe(true);
+    expect(grade(5, "goes")).toBe(false);
+    expect(grade(2, "goes")).toBe(false);
+  });
+});

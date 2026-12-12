@@ -1,5 +1,6 @@
 import { gradeItem, timedOutResult, type ItemResponse, type PracticeResult } from "./practice";
 import type { Exercise } from "./lesson";
+import { fixTargets } from "./fix-targets";
 import type { Roadmap } from "./api";
 
 /** Exercise types this shell can play: all of them. */
@@ -166,8 +167,13 @@ export const correctAnswerText = (exercise: Exercise, itemIndex: number): string
     case "fix": {
       const item = exercise.items[itemIndex];
       if (!item) return "";
-      const wrong = splitWords(item.sentence)[item.wrongIndex] ?? "";
-      return item.remove === true ? `bỏ từ "${wrong}"` : `${wrong} → ${item.correction}`;
+      const words = splitWords(item.sentence);
+      return fixTargets(item)
+        .map((t) => {
+          const wrong = words[t.index] ?? "";
+          return item.remove === true ? `bỏ từ "${wrong}"` : `${wrong} → ${t.correction}`;
+        })
+        .join(" / ");
     }
     case "translate":
       return exercise.items[itemIndex]?.modelAnswer ?? "";

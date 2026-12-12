@@ -1,5 +1,6 @@
 import { isTextAnswerCorrect, normalizeAnswer } from "./grading";
 import type { Exercise } from "./lesson";
+import { fixTargets } from "./fix-targets";
 
 /** What the learner submitted for one item, one shape per exercise type. */
 export type ItemResponse =
@@ -59,9 +60,10 @@ export const gradeItem = (exercise: Exercise, itemIndex: number, response: ItemR
     case "fix": {
       const item = exercise.items[itemIndex];
       if (!item || response.type !== "fix") throw new TypeError("type mismatch");
-      if (response.wordIndex !== item.wrongIndex) return { response, correct: false };
+      const target = fixTargets(item).find((t) => t.index === response.wordIndex);
+      if (!target) return { response, correct: false };
       if (item.remove === true) return { response, correct: true };
-      return { response, correct: isTextAnswerCorrect(response.text, item.accepted ?? [item.correction]) };
+      return { response, correct: isTextAnswerCorrect(response.text, target.accepted) };
     }
     case "tap": {
       const item = exercise.items[itemIndex];

@@ -1,6 +1,6 @@
 # ADR 0003: Nội dung bài học chuyển từ file JSON sang PostgreSQL, soạn qua trang admin có phân quyền
 
-- Trạng thái: **Proposed** (chờ grace duyệt)
+- Trạng thái: **Accepted** (grace duyệt 2026-12-12)
 - Ngày: 2026-12-12
 
 ## Bối cảnh
