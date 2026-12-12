@@ -214,6 +214,7 @@
   "exercises": [
     {
       "type": "tap",
+      "difficulty": "easy",
       "title": "Cấp 1 · Nhận biết",
       "instruction": "Chạm vào trạng từ chỉ tần suất trong mỗi câu.",
       "items": [
@@ -251,6 +252,7 @@
     },
     {
       "type": "choice",
+      "difficulty": "easy",
       "title": "Cấp 2 · Chọn đáp án đúng",
       "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
       "items": [
@@ -318,6 +320,7 @@
     },
     {
       "type": "fill",
+      "difficulty": "medium",
       "title": "Cấp 3 · Điền từ theo lịch tuần",
       "instruction": "Nhìn lịch tuần của Linh trong bảng ở phần bài học (drink milk 7/7, walk to school 6/7, watch TV 5/7, cook dinner 3/7, eat fast food 1/7, be late for school 0/7). Viết trạng từ và chia động từ trong ngoặc. Ví dụ: always drinks.",
       "items": [
@@ -355,6 +358,7 @@
     },
     {
       "type": "order",
+      "difficulty": "medium",
       "title": "Cấp 4 · Sắp xếp thành câu đúng",
       "instruction": "Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.",
       "items": [
@@ -398,6 +402,7 @@
     },
     {
       "type": "fix",
+      "difficulty": "medium",
       "title": "Cấp 5 · Tìm và sửa lỗi sai",
       "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa (từ đúng hoặc cả câu đúng).",
       "items": [
@@ -461,6 +466,7 @@
     },
     {
       "type": "translate",
+      "difficulty": "hard",
       "title": "Cấp 6 · Dịch và viết câu",
       "instruction": "Dịch sang tiếng Anh. Nếu khác câu mẫu, hãy tự so sánh: trạng từ có đúng chỗ không, có thêm -s chưa?",
       "items": [
@@ -526,6 +532,7 @@
     },
     {
       "type": "open",
+      "difficulty": "hard",
       "title": "Cấp 7 · Viết về bạn",
       "instruction": "Viết câu trả lời của riêng bạn rồi xem câu mẫu để so sánh. Tự kiểm tra: trạng từ có đúng vị trí chưa? Đã thêm -s với He/She/It chưa?",
       "items": [

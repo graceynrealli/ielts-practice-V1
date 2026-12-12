@@ -254,6 +254,7 @@
   "exercises": [
     {
       "type": "choice",
+      "difficulty": "easy",
       "title": "Cấp 1 · Nhận biết",
       "instruction": "Từ in đậm là tính từ hay trạng từ?",
       "items": [
@@ -321,6 +322,7 @@
     },
     {
       "type": "fill",
+      "difficulty": "easy",
       "title": "Cấp 2 · Biến đổi",
       "instruction": "Viết trạng từ của tính từ cho sẵn.",
       "items": [
@@ -378,6 +380,7 @@
     },
     {
       "type": "choice",
+      "difficulty": "medium",
       "title": "Cấp 3 · Chọn đáp án",
       "instruction": "Chọn từ đúng cho chỗ trống.",
       "items": [
@@ -457,6 +460,7 @@
     },
     {
       "type": "fill",
+      "difficulty": "medium",
       "title": "Cấp 4 · Điền từ",
       "instruction": "Viết dạng đúng của từ trong ngoặc: giữ nguyên tính từ hoặc đổi sang trạng từ.",
       "items": [
@@ -524,6 +528,7 @@
     },
     {
       "type": "fix",
+      "difficulty": "medium",
       "title": "Cấp 5 · Tìm lỗi sai",
       "instruction": "Mỗi câu có một từ sai. Chạm vào từ đó.",
       "items": [
@@ -581,6 +586,7 @@
     },
     {
       "type": "order",
+      "difficulty": "hard",
       "title": "Cấp 6 · Sắp xếp câu",
       "instruction": "Chạm vào các từ theo đúng thứ tự để tạo câu.",
       "items": [
@@ -618,6 +624,7 @@
     },
     {
       "type": "translate",
+      "difficulty": "hard",
       "title": "Cấp 7 · Viết câu",
       "instruction": "Dịch sang tiếng Anh. Không cần viết dấu chấm cuối câu.",
       "items": [

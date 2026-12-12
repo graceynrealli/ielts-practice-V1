@@ -432,6 +432,7 @@
   "exercises": [
     {
       "type": "tap",
+      "difficulty": "easy",
       "title": "Cấp 1 · Nhận biết",
       "instruction": "Chạm vào động từ dạng V-ing đứng sau từ chỉ cảm xúc.",
       "items": [
@@ -469,6 +470,7 @@
     },
     {
       "type": "choice",
+      "difficulty": "easy",
       "title": "Cấp 2 · Chọn đáp án đúng",
       "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
       "items": [
@@ -576,6 +578,7 @@
     },
     {
       "type": "fill",
+      "difficulty": "medium",
       "title": "Cấp 3 · Điền vào đoạn văn",
       "instruction": "Đọc đoạn văn của Minh (Hi, I’m Minh). Bảy câu dưới đây nối tiếp nhau thành một đoạn. Viết dạng đúng của từ trong ngoặc.",
       "items": [
@@ -634,6 +637,7 @@
     },
     {
       "type": "fix",
+      "difficulty": "medium",
       "title": "Cấp 4 · Tìm và sửa lỗi sai",
       "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa (từ đúng hoặc cả câu đúng).",
       "items": [
@@ -728,6 +732,7 @@
     },
     {
       "type": "order",
+      "difficulty": "medium",
       "title": "Cấp 5 · Sắp xếp thành câu đúng",
       "instruction": "Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.",
       "items": [
@@ -805,6 +810,7 @@
     },
     {
       "type": "translate",
+      "difficulty": "hard",
       "title": "Cấp 6 · Dịch sang tiếng Anh",
       "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Nếu khác câu mẫu, hãy tự so sánh: đã dùng V-ing chưa, có thêm -s với He/She chưa?",
       "items": [
@@ -891,6 +897,7 @@
     },
     {
       "type": "open",
+      "difficulty": "hard",
       "title": "Cấp 7 · IELTS Speaking Part 1: nói về sở thích",
       "instruction": "Ba câu hỏi IELTS thật: viết 2 đến 3 câu về bạn rồi đọc to, sau đó so với câu mẫu. Tự kiểm tra: đã dùng V-ing sau love / like / enjoy chưa? Có lý do hoặc ví dụ chưa?",
       "items": [

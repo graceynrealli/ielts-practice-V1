@@ -84,7 +84,7 @@ describe("StatCards", () => {
 });
 
 describe("HistoryList", () => {
-  const item = (id: string, score: number): HistoryItem => ({ id, title: "Bài 05", href: "/lessons/x", score, when: "hôm nay" });
+  const item = (id: string, score: number): HistoryItem => ({ id, title: "Bài 05", href: "/lessons/x", score, when: "hôm nay", difficulty: null, xpAwarded: 0 });
 
   it("labels 100% as Đạt and anything lower as Chưa đạt", () => {
     const html = renderToStaticMarkup(createElement(HistoryList, { items: [item("1", 100), item("2", 76)], startHref: null }));

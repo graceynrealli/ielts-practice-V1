@@ -58,7 +58,7 @@ describe("Của tôi pieces", () => {
   });
 
   it("WeekCard lists the days with attempts; hidden on error", async () => {
-    const attempts: AttemptSummary[] = [{ id: "a", lessonId: "l1", score: 100, createdAt: "2026-12-07T05:00:00Z" }];
+    const attempts: AttemptSummary[] = [{ id: "a", lessonId: "l1", score: 100, createdAt: "2026-12-07T05:00:00Z", difficulty: null, xpAwarded: 0 }];
     const now = new Date("2026-12-10T03:00:00Z");
     const { unmount } = await render(<WeekCard attempts={ready(attempts)} now={now} />);
     expect(screen.getByLabelText("Tuần này: đã học T2")).toBeTruthy();
@@ -71,8 +71,8 @@ describe("Của tôi pieces", () => {
     expect(isPass(100)).toBe(true);
     expect(isPass(99)).toBe(false);
     const items: HistoryItem[] = [
-      { id: "1", title: "Bài một", score: 100, when: "hôm nay", href: "/lessons/one" },
-      { id: "2", title: "Bài hai", score: 60, when: "hôm qua", href: "/lessons/two" },
+      { id: "1", title: "Bài một", score: 100, when: "hôm nay", href: "/lessons/one", difficulty: null, xpAwarded: 0 },
+      { id: "2", title: "Bài hai", score: 60, when: "hôm qua", href: "/lessons/two", difficulty: null, xpAwarded: 0 },
     ];
     await render(<HistoryList items={items} startSlug={null} />);
     expect(screen.getByText("✓ Đạt")).toBeTruthy();

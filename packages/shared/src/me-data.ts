@@ -1,4 +1,5 @@
 import type { AttemptSummary, Roadmap } from "./api";
+import type { Difficulty } from "./difficulty";
 import type { GuestAttempt } from "./merge";
 
 /** All learner-facing times are shown in Vietnam time (UTC+7, no daylight saving). */
@@ -47,7 +48,14 @@ export const chooseSource = (signedIn: boolean): DataSource => (signedIn ? "serv
 
 /** Guest attempts have no server id; the client id is stable and unique. */
 export const guestAttemptsToSummaries = (attempts: readonly GuestAttempt[]): AttemptSummary[] =>
-  attempts.map((a) => ({ id: a.clientAttemptId, lessonId: a.lessonId, score: a.score, createdAt: a.createdAt }));
+  attempts.map((a) => ({
+    id: a.clientAttemptId,
+    lessonId: a.lessonId,
+    score: a.score,
+    createdAt: a.createdAt,
+    difficulty: a.difficulty ?? null,
+    xpAwarded: a.xpAwarded ?? 0,
+  }));
 
 export interface HistoryItem {
   id: string;
@@ -56,6 +64,8 @@ export interface HistoryItem {
   href: string | null;
   score: number;
   when: string;
+  difficulty: Difficulty | null;
+  xpAwarded: number;
 }
 
 /** AC4: newest first, at most `limit` rows, title and link looked up in the roadmap. */
@@ -81,6 +91,8 @@ export const buildHistory = (
         href: lesson ? `/lessons/${lesson.slug}` : null,
         score: a.score,
         when: formatWhen(a.createdAt, now),
+        difficulty: a.difficulty ?? null,
+        xpAwarded: a.xpAwarded ?? 0,
       };
     });
 };

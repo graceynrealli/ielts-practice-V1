@@ -96,30 +96,79 @@ describe("api client", () => {
 
   it("getProgress parses entries", async () => {
     const { api, calls } = setup([json([progress])]);
-    expect(await api.getProgress()).toEqual([progress]);
+    // An API from before FEAT-014 omits the new fields: they default.
+    expect(await api.getProgress()).toEqual([{ ...progress, highestDifficulty: null, levels: [] }]);
     expect(calls[0]?.url).toBe("http://api.test/me/progress");
+  });
+
+  it("getProgress keeps highestDifficulty and per-level states", async () => {
+    const entry = {
+      ...progress,
+      highestDifficulty: "medium",
+      levels: [{ difficulty: "easy", status: "passed", bestScore: 100 }, { difficulty: "medium", status: "attempted", bestScore: null }],
+    };
+    const { api } = setup([json([entry])]);
+    expect(await api.getProgress()).toEqual([entry]);
+  });
+
+  it("getProgress rejects an unknown difficulty", async () => {
+    const { api } = setup([json([{ ...progress, highestDifficulty: "expert" }])]);
+    await expect(api.getProgress()).rejects.toBeInstanceOf(ApiError);
   });
 
   it("putProgress uses PUT with encoded id and body", async () => {
     const { api, calls } = setup([json(progress)]);
-    await api.putProgress("l/1", { status: "completed", score: 90 });
+    const out = await api.putProgress("l/1", { status: "completed", score: 90 });
     expect(calls[0]?.url).toBe("http://api.test/me/progress/l%2F1");
     expect(calls[0]?.init?.method).toBe("PUT");
     expect(calls[0]?.init?.body).toBe(JSON.stringify({ status: "completed", score: 90 }));
+    expect(out.xpAwarded).toBe(0);
   });
 
-  it("postAttempt returns the id", async () => {
+  it("putProgress sends difficulty and levels and returns the XP granted by the call", async () => {
+    const { api, calls } = setup([json({ ...progress, highestDifficulty: "hard", levels: [], xpAwarded: 30 })]);
+    const update = {
+      status: "completed" as const,
+      difficulty: "hard" as const,
+      levels: [{ difficulty: "hard" as const, status: "passed" as const, score: 100 }],
+    };
+    const out = await api.putProgress("l1", update);
+    expect(calls[0]?.init?.body).toBe(JSON.stringify(update));
+    expect(out).toMatchObject({ xpAwarded: 30, highestDifficulty: "hard" });
+  });
+
+  it("postAttempt returns the id; an old server sends only the id and XP defaults to 0", async () => {
     const { api, calls } = setup([json({ id: "att1" }, 201)]);
     const out = await api.postAttempt({ lessonId: "l1", answers: {}, score: 50 });
-    expect(out).toEqual({ id: "att1" });
+    expect(out).toEqual({ id: "att1", xpAwarded: 0, firstPass: false });
     expect(calls[0]?.url).toBe("http://api.test/me/attempts");
     expect(calls[0]?.init?.method).toBe("POST");
+  });
+
+  it("postAttempt sends difficulty, mode and passed and returns the XP receipt", async () => {
+    const { api, calls } = setup([json({ id: "att2", xpAwarded: 20, firstPass: true, totalXp: 120 }, 201)]);
+    const attempt = { lessonId: "l1", answers: {}, score: 100, difficulty: "medium" as const, mode: "full" as const, passed: true };
+    const out = await api.postAttempt(attempt);
+    expect(calls[0]?.init?.body).toBe(JSON.stringify(attempt));
+    expect(out).toEqual({ id: "att2", xpAwarded: 20, firstPass: true, totalXp: 120 });
+  });
+
+  it("getXpConfig is public and parses the three values", async () => {
+    const { api, calls, auth } = setup([json({ easy: 10, medium: 20, hard: 30 })]);
+    expect(await api.getXpConfig()).toEqual({ easy: 10, medium: 20, hard: 30 });
+    expect(calls[0]?.url).toBe("http://api.test/xp-config");
+    expect(auth(0)).toBeUndefined();
+  });
+
+  it("getXpConfig rejects a malformed body", async () => {
+    const { api } = setup([json({ easy: 10, medium: "x", hard: 30 })]);
+    await expect(api.getXpConfig()).rejects.toBeInstanceOf(ApiError);
   });
 
   it("getAttempts puts only defined params in the query", async () => {
     const item = { id: "a", lessonId: "l1", score: 70, createdAt: "2026-01-01T00:00:00Z" };
     const { api, calls } = setup([json([item]), json([])]);
-    expect(await api.getAttempts({ lessonId: "l1", limit: 5 })).toEqual([item]);
+    expect(await api.getAttempts({ lessonId: "l1", limit: 5 })).toEqual([{ ...item, difficulty: null, xpAwarded: 0 }]);
     expect(calls[0]?.url).toBe("http://api.test/me/attempts?lessonId=l1&limit=5");
     await api.getAttempts();
     expect(calls[1]?.url).toBe("http://api.test/me/attempts");
@@ -128,8 +177,21 @@ describe("api client", () => {
   it("getStats passes tzOffsetMinutes", async () => {
     const stats = { currentStreakDays: 1, longestStreakDays: 2, completedLessons: 3, attemptsCount: 4 };
     const { api, calls } = setup([json(stats)]);
-    expect(await api.getStats({ tzOffsetMinutes: 420 })).toEqual(stats);
+    expect(await api.getStats({ tzOffsetMinutes: 420 })).toEqual({
+      ...stats,
+      totalXp: 0,
+      xpByDifficulty: { easy: 0, medium: 0, hard: 0 },
+    });
     expect(calls[0]?.url).toBe("http://api.test/me/stats?tzOffsetMinutes=420");
+  });
+
+  it("getStats parses totalXp and xpByDifficulty (not capped at 1000)", async () => {
+    const stats = {
+      currentStreakDays: 1, longestStreakDays: 2, completedLessons: 3, attemptsCount: 4,
+      totalXp: 2500, xpByDifficulty: { easy: 1000, medium: 1200, hard: 300 },
+    };
+    const { api } = setup([json(stats)]);
+    expect(await api.getStats()).toEqual(stats);
   });
 
   it("on 401 refreshes once, stores tokens, and retries with the new token", async () => {

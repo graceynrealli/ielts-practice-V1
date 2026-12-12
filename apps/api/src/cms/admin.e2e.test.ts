@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { readFileSync } from "node:fs";
 import type { INestApplication } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
+import { ALL_PERMISSIONS } from "@ielts/shared";
 import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { AppModule } from "../app.module";
@@ -139,7 +140,7 @@ describe("admin CMS api", () => {
     const draft = (await http().post(`/admin/lessons/${LESSON}/versions`).set(as(boss))).body;
     const broken = {
       ...draft.content,
-      exercises: [{ type: "choice", title: "t", instruction: "i", items: [{ prompt: "p", options: ["a", "a"], answer: 0, explanation: "e" }] }],
+      exercises: [{ type: "choice", difficulty: "easy", title: "t", instruction: "i", items: [{ prompt: "p", options: ["a", "a"], answer: 0, explanation: "e" }] }],
     };
     const res = await http().put(`/admin/lessons/${LESSON}/versions/${draft.number}`).set(as(boss)).send({ content: broken, rowVersion: draft.rowVersion });
     expect(res.status).toBe(400);
@@ -194,7 +195,7 @@ describe("admin CMS api", () => {
     const adminRole = await cms.findRoleByKey("admin");
     const upd = await http().put(`/admin/roles/${adminRole?.id}`).set(as(boss)).send({ name: "x", permissions: [] });
     expect(upd.status).toBe(200);
-    expect(upd.body.permissions).toHaveLength(8);
+    expect(upd.body.permissions).toHaveLength(ALL_PERMISSIONS.length);
     expect(upd.body.name).toBe("Quản trị");
   });
 

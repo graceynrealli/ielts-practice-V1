@@ -457,6 +457,7 @@
   "exercises": [
     {
       "type": "tap",
+      "difficulty": "easy",
       "title": "Cấp 1 · Nhận biết (rất dễ)",
       "instruction": "Chạm vào ĐỘNG TỪ CHÍNH (động từ nguyên mẫu) trong mỗi câu. Không chạm vào can, could, don’t, let’s.",
       "items": [
@@ -494,6 +495,7 @@
     },
     {
       "type": "choice",
+      "difficulty": "easy",
       "title": "Cấp 2 · Chọn đáp án đúng (dễ)",
       "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
       "items": [
@@ -601,6 +603,7 @@
     },
     {
       "type": "fill",
+      "difficulty": "medium",
       "title": "Cấp 3 · Điền theo bảng (trung bình)",
       "instruction": "Nhìn bảng về Minh lúc 5 tuổi và bây giờ (✓ là làm được, ✗ là không): swim ✓ / ✓; ride a bike ✗ / ✓; read ✗ / ✓; cook ✗ / ✗; speak English ✗ / ✓; sing ✓ / ✓. Viết can / can’t / could / couldn’t cùng động từ. Ví dụ: could swim.",
       "items": [
@@ -654,6 +657,7 @@
     },
     {
       "type": "order",
+      "difficulty": "medium",
       "title": "Cấp 4 · Sắp xếp thành câu đúng (trung bình)",
       "instruction": "Chạm vào các ô theo đúng thứ tự. Chạm ô ở dòng trên để bỏ ra.",
       "items": [
@@ -731,6 +735,7 @@
     },
     {
       "type": "fix",
+      "difficulty": "medium",
       "title": "Cấp 5 · Tìm và sửa lỗi sai (khó)",
       "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa (câu chỉ cần bỏ “to” thì chỉ cần chạm). Với câu cần đổi hoặc thêm nhiều chữ, hãy gõ cả câu đã sửa.",
       "items": [
@@ -812,6 +817,7 @@
     },
     {
       "type": "translate",
+      "difficulty": "hard",
       "title": "Cấp 6 · Dịch sang tiếng Anh (khó nhất)",
       "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Nếu khác câu mẫu, tự so sánh: có “to” thừa không? Động từ đã nguyên mẫu chưa?",
       "items": [
@@ -894,6 +900,7 @@
     },
     {
       "type": "open",
+      "difficulty": "hard",
       "title": "Cấp 7 · Viết về bạn",
       "instruction": "Tự viết rồi so với câu mẫu. Tự kiểm tra: sau can/could/don’t/let’s động từ đã nguyên mẫu chưa? Có “to” thừa không?",
       "items": [

@@ -304,6 +304,7 @@
   "exercises": [
     {
       "type": "choice",
+      "difficulty": "easy",
       "title": "Cấp 1 · Câu nào đúng thứ tự?",
       "instruction": "Chọn câu đúng trong hai câu.",
       "items": [
@@ -362,6 +363,7 @@
     },
     {
       "type": "tap",
+      "difficulty": "easy",
       "title": "Cấp 2 · Tìm từ đứng sai chỗ",
       "instruction": "Mỗi câu có MỘT từ đứng sai chỗ. Chạm vào từ đó.",
       "items": [
@@ -409,6 +411,7 @@
     },
     {
       "type": "order",
+      "difficulty": "medium",
       "title": "Cấp 3 · Xếp câu ngắn",
       "instruction": "Chạm vào các ô từ theo đúng thứ tự để tạo câu.",
       "items": [
@@ -459,6 +462,7 @@
     },
     {
       "type": "order",
+      "difficulty": "medium",
       "title": "Cấp 4 · Xếp câu dài",
       "instruction": "Câu dài hơn, có nơi chốn, thời gian, nhiều tính từ. Chạm các ô theo thứ tự.",
       "items": [
@@ -517,6 +521,7 @@
     },
     {
       "type": "fix",
+      "difficulty": "medium",
       "title": "Cấp 5 · Sửa câu sai",
       "instruction": "Mỗi câu có một lỗi về trật tự từ hoặc thiếu từ. Chạm vào từ sai (hoặc từ đầu của cụm đứng sai chỗ), rồi gõ cả câu đã sửa.",
       "items": [
@@ -596,6 +601,7 @@
     },
     {
       "type": "translate",
+      "difficulty": "hard",
       "title": "Cấp 6 · Dịch và viết câu",
       "instruction": "Dịch sang tiếng Anh. Nếu khác câu mẫu, tự kiểm tra: có chủ ngữ chưa, tính từ đã đứng trước danh từ chưa, nơi chốn đã trước thời gian chưa?",
       "items": [
@@ -673,6 +679,7 @@
     },
     {
       "type": "open",
+      "difficulty": "hard",
       "title": "Cấp 7 · IELTS Speaking: viết về bạn",
       "instruction": "Viết câu trả lời của riêng bạn rồi xem câu mẫu để so sánh. Tự kiểm tra: có chủ ngữ và động từ chưa? Tính từ có đứng trước danh từ không? Nơi chốn có trước thời gian không?",
       "items": [

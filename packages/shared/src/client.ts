@@ -1,21 +1,26 @@
 import { z, type ZodType, type ZodTypeDef } from "zod";
 import {
+  attemptCreatedSchema,
   attemptSummarySchema,
   authTokensSchema,
   meSchema,
   progressEntrySchema,
+  progressPutResultSchema,
   roadmapSchema,
   statsSchema,
   type AttemptCreate,
+  type AttemptCreated,
   type AttemptSummary,
   type AuthTokens,
   type Me,
   type ProgressEntry,
+  type ProgressPutResult,
   type ProgressUpdate,
   type Roadmap,
   type Stats,
 } from "./api";
 import { lessonSchema, type Lesson } from "./lesson";
+import { xpValuesSchema, type XpValues } from "./xp";
 import type { Track } from "./index";
 
 export class ApiError extends Error {
@@ -153,15 +158,18 @@ export const createApiClient = (options: ApiClientOptions) => {
     getProgress: (): Promise<ProgressEntry[]> =>
       getJson("/me/progress", z.array(progressEntrySchema), { auth: true }),
 
-    putProgress: (lessonId: string, update: ProgressUpdate): Promise<ProgressEntry> =>
-      getJson(`/me/progress/${encodeURIComponent(lessonId)}`, progressEntrySchema, {
+    putProgress: (lessonId: string, update: ProgressUpdate): Promise<ProgressPutResult> =>
+      getJson(`/me/progress/${encodeURIComponent(lessonId)}`, progressPutResultSchema, {
         method: "PUT",
         body: update,
         auth: true,
       }),
 
-    postAttempt: (attempt: AttemptCreate): Promise<{ id: string }> =>
-      getJson("/me/attempts", z.object({ id: z.string() }), { method: "POST", body: attempt, auth: true }),
+    postAttempt: (attempt: AttemptCreate): Promise<AttemptCreated> =>
+      getJson("/me/attempts", attemptCreatedSchema, { method: "POST", body: attempt, auth: true }),
+
+    /** Public (no sign-in): XP per difficulty for "tối đa +X XP" and guest XP (AC45). */
+    getXpConfig: (): Promise<XpValues> => getJson("/xp-config", xpValuesSchema),
 
     getAttempts: (params: { lessonId?: string; limit?: number } = {}): Promise<AttemptSummary[]> =>
       getJson(`/me/attempts${query(params)}`, z.array(attemptSummarySchema), { auth: true }),

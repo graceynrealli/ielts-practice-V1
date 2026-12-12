@@ -386,6 +386,7 @@
   "exercises": [
     {
       "type": "choice",
+      "difficulty": "easy",
       "title": "Cấp 1 · Is hay are? (rất dễ)",
       "instruction": "Chọn is hoặc are. Nhìn danh từ đứng ngay sau chỗ trống.",
       "items": [
@@ -465,6 +466,7 @@
     },
     {
       "type": "choice",
+      "difficulty": "easy",
       "title": "Cấp 2 · Chọn đáp án đúng (dễ)",
       "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
       "items": [
@@ -572,6 +574,7 @@
     },
     {
       "type": "fill",
+      "difficulty": "medium",
       "title": "Cấp 3 · Điền từ theo phòng của Minh (trung bình)",
       "instruction": "Nhìn đồ đạc trong phòng Minh: a bed 1, a desk 1, chairs 2, books 6, a lamp 0, plants 0, water (trong chai) một ít. Điền is / are / isn’t / aren’t vào chỗ trống.",
       "items": [
@@ -645,6 +648,7 @@
     },
     {
       "type": "order",
+      "difficulty": "medium",
       "title": "Cấp 4 · Sắp xếp thành câu đúng (trung bình)",
       "instruction": "Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.",
       "items": [
@@ -726,6 +730,7 @@
     },
     {
       "type": "fix",
+      "difficulty": "medium",
       "title": "Cấp 5 · Tìm và sửa lỗi sai (khó)",
       "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Với câu cần đổi hoặc thêm nhiều chữ, hãy gõ cả câu đã sửa.",
       "items": [
@@ -834,6 +839,7 @@
     },
     {
       "type": "translate",
+      "difficulty": "hard",
       "title": "Cấp 6 · Dịch sang tiếng Anh kiểu IELTS (khó nhất)",
       "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Nếu khác câu mẫu, hãy tự so sánh: is hay are, có dùng have sai không, a/some/any đúng chưa?",
       "items": [
@@ -903,6 +909,7 @@
     },
     {
       "type": "open",
+      "difficulty": "hard",
       "title": "Cấp 7 · Viết về bạn",
       "instruction": "Tự viết rồi so với câu mẫu. Tự kiểm tra: is hay are đã hợp với danh từ chưa? Có lỡ dùng have thay cho there is không?",
       "items": [

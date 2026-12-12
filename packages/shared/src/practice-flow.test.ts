@@ -7,14 +7,14 @@ import {
 
 const exercises: Exercise[] = [
   {
-    type: "choice", title: "A", instruction: "i",
+    type: "choice", difficulty: "easy", title: "A", instruction: "i",
     items: [
       { prompt: "p1", options: ["a", "b"], answer: 1, explanation: "e1" },
       { prompt: "p2", options: ["a", "b"], answer: 0, explanation: "e2" },
     ],
   },
   {
-    type: "tap", title: "B", instruction: "i",
+    type: "tap", difficulty: "easy", title: "B", instruction: "i",
     items: [{ sentence: "She runs fast.", answerIndex: 1, explanation: "e3" }],
   },
 ];
@@ -60,9 +60,9 @@ describe("practice-flow", () => {
 
   it("skips levels without items", () => {
     const withEmpty: Exercise[] = [
-      { type: "open", title: "E", instruction: "i", items: [] } as unknown as Exercise,
+      { type: "open", difficulty: "easy", title: "E", instruction: "i", items: [] } as unknown as Exercise,
       exercises[0]!,
-      { type: "open", title: "E2", instruction: "i", items: [] } as unknown as Exercise,
+      { type: "open", difficulty: "easy", title: "E2", instruction: "i", items: [] } as unknown as Exercise,
     ];
     const s = initialState(withEmpty);
     expect(s).toMatchObject({ levelIndex: 1, phase: "answering" });
@@ -110,7 +110,7 @@ describe("practice-flow", () => {
 
   it("translate: self-marking right turns a wrong result into correct, wrong keeps it", () => {
     const tr: Exercise[] = [{
-      type: "translate", title: "T", instruction: "i",
+      type: "translate", difficulty: "easy", title: "T", instruction: "i",
       items: [{ prompt: "p", answers: ["I am a student"], modelAnswer: "I am a student." }],
     }];
     const wrong = check(initialState(tr), tr, { type: "translate", text: "me student" });
@@ -123,8 +123,8 @@ describe("practice-flow", () => {
 
   it("fix and open texts", () => {
     const fx: Exercise[] = [
-      { type: "fix", title: "F", instruction: "i", items: [{ sentence: "She go home.", wrongIndex: 1, correction: "goes", explanation: "e" }] },
-      { type: "open", title: "O", instruction: "i", items: [{ prompt: "p", rubric: "r", sample: "s" }] },
+      { type: "fix", difficulty: "easy", title: "F", instruction: "i", items: [{ sentence: "She go home.", wrongIndex: 1, correction: "goes", explanation: "e" }] },
+      { type: "open", difficulty: "easy", title: "O", instruction: "i", items: [{ prompt: "p", rubric: "r", sample: "s" }] },
     ];
     expect(correctAnswerText(fx[0]!, 0)).toBe("go → goes");
     expect(responseText(fx[0]!, 0, { type: "fix", wordIndex: 1, text: "went" })).toBe("go → went");
@@ -159,13 +159,13 @@ describe("timeUp", () => {
   it("does nothing once the item is checked, and a timed-out translate cannot be self-marked", () => {
     const checked = timeUp(initialState(exercises), exercises);
     expect(timeUp(checked, exercises)).toBe(checked);
-    const tr: Exercise[] = [{ type: "translate", title: "T", instruction: "i", items: [{ prompt: "p", answers: ["a"], modelAnswer: "a" }] }];
+    const tr: Exercise[] = [{ type: "translate", difficulty: "easy", title: "T", instruction: "i", items: [{ prompt: "p", answers: ["a"], modelAnswer: "a" }] }];
     const t = timeUp(initialState(tr), tr);
     expect(selfMark(t, tr, true)).toBe(t);
   });
 
   it("is a no-op for open items", () => {
-    const op: Exercise[] = [{ type: "open", title: "O", instruction: "i", items: [{ prompt: "p", rubric: "r" }] }];
+    const op: Exercise[] = [{ type: "open", difficulty: "easy", title: "O", instruction: "i", items: [{ prompt: "p", rubric: "r" }] }];
     const s = initialState(op);
     expect(timeUp(s, op)).toBe(s);
   });

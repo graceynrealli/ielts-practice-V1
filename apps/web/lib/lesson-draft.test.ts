@@ -29,6 +29,12 @@ describe("lesson draft helpers", () => {
     expect(Object.keys(fix.items[0] ?? {})).toContain("sentence");
   });
 
+  it("a blank exercise defaults to easy, and changing the type keeps difficulty", () => {
+    expect(blankExercise("choice").difficulty).toBe("easy");
+    const hard = { ...blankExercise("choice"), difficulty: "hard" as const };
+    expect(changeExerciseType(hard, "fix").difficulty).toBe("hard");
+  });
+
   it("a blank lesson is invalid until filled, and issues point at paths", () => {
     const issues = draftIssues(blankLesson());
     expect(issues.length).toBeGreaterThan(0);
@@ -40,7 +46,7 @@ describe("lesson draft helpers", () => {
     const lesson = {
       ...blankLesson(), id: "a1-01-x", slug: "x", title: "X",
       sections: [{ type: "text" as const, body: "b" }],
-      exercises: [{ type: "choice" as const, title: "t", instruction: "i", items: [{ prompt: "p", options: ["a", "a"], answer: 0, explanation: "e" }] }],
+      exercises: [{ type: "choice" as const, difficulty: "easy" as const, title: "t", instruction: "i", items: [{ prompt: "p", options: ["a", "a"], answer: 0, explanation: "e" }] }],
     };
     expect(draftIssues(lesson).map((i) => i.path)).toEqual(["exercises.0.items.0.options"]);
     const fixed = { ...lesson, exercises: [{ ...lesson.exercises[0], items: [{ prompt: "p", options: ["a", "b"], answer: 0, explanation: "e" }] }] };

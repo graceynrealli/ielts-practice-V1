@@ -1,4 +1,5 @@
 import type { Lesson } from "./lesson";
+import { difficultySchema } from "./difficulty";
 import { normalizeAnswer } from "./grading";
 import { fixTargets } from "./fix-targets";
 
@@ -11,9 +12,18 @@ export interface ContentIssue {
 const sortedWords = (sentence: string): string =>
   normalizeAnswer(sentence).split(/\s+/).filter(Boolean).sort().join(" ");
 
+/**
+ * Publish gate (AC21): at least one exercise must carry a valid difficulty. Takes loose input so it
+ * also works on drafts that predate FEAT-014. Drafts may still be saved without passing this.
+ */
+export const publishIssues = (lesson: { exercises?: readonly { difficulty?: unknown }[] }): ContentIssue[] =>
+  (lesson.exercises ?? []).some((e) => difficultySchema.safeParse(e.difficulty).success)
+    ? []
+    : [{ path: "exercises", message: "Bài chưa có mức nào có cấp bài tập" }];
+
 /** Rules a schema cannot express; the admin editor and the content tests both run them. */
 export const lessonContentIssues = (lesson: Lesson): ContentIssue[] => {
-  const issues: ContentIssue[] = [];
+  const issues: ContentIssue[] = publishIssues(lesson);
   lesson.exercises.forEach((exercise, e) => {
     const add = (i: number, field: string, message: string) =>
       issues.push({ path: `exercises.${e}.items.${i}.${field}`, message });
