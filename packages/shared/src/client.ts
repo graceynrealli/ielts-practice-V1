@@ -1,0 +1,174 @@
+import { z, type ZodType, type ZodTypeDef } from "zod";
+import {
+  attemptSummarySchema,
+  authTokensSchema,
+  meSchema,
+  progressEntrySchema,
+  roadmapSchema,
+  statsSchema,
+  type AttemptCreate,
+  type AttemptSummary,
+  type AuthTokens,
+  type Me,
+  type ProgressEntry,
+  type ProgressUpdate,
+  type Roadmap,
+  type Stats,
+} from "./api";
+import { lessonSchema, type Lesson } from "./lesson";
+import type { Track } from "./index";
+
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+  ) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
+export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
+
+export type ApiClientOptions = {
+  baseUrl: string;
+  /** Defaults to the global fetch (web, React Native, Node 18+). */
+  fetch?: FetchLike;
+  /** Returns the current tokens, or null when signed out. */
+  getTokens?: () => AuthTokens | null | Promise<AuthTokens | null>;
+  /** Called with new tokens after a refresh, or null when the refresh failed (caller should sign out). */
+  onTokens?: (tokens: AuthTokens | null) => void | Promise<void>;
+};
+
+type RequestOptions = { method?: string; body?: unknown; auth?: boolean };
+
+const trimSlash = (url: string): string => url.replace(/\/+$/, "");
+
+export const createApiClient = (options: ApiClientOptions) => {
+  const baseUrl = trimSlash(options.baseUrl);
+  const doFetch: FetchLike = options.fetch ?? ((input, init) => fetch(input, init));
+
+  const send = (path: string, opts: RequestOptions, accessToken: string | null): Promise<Response> => {
+    const headers: Record<string, string> = { Accept: "application/json" };
+    if (opts.body !== undefined) headers["Content-Type"] = "application/json";
+    if (accessToken) headers["Authorization"] = `Bearer ${accessToken}`;
+    const init: RequestInit = { method: opts.method ?? "GET", headers };
+    if (opts.body !== undefined) init.body = JSON.stringify(opts.body);
+    return doFetch(`${baseUrl}${path}`, init);
+  };
+
+  const parseBody = async <T>(res: Response, path: string, schema: ZodType<T, ZodTypeDef, unknown>): Promise<T> => {
+    let json: unknown;
+    try {
+      json = await res.json();
+    } catch {
+      throw new ApiError(res.status, `API ${path} returned a non-JSON body`);
+    }
+    const parsed = schema.safeParse(json);
+    if (!parsed.success) {
+      throw new ApiError(res.status, `API ${path} returned an unexpected shape: ${parsed.error.message}`);
+    }
+    return parsed.data;
+  };
+
+  // Single-flight: the server rotates refresh tokens, so concurrent 401s must share one refresh call.
+  let inflightRefresh: Promise<AuthTokens> | null = null;
+
+  const refreshTokens = (current: AuthTokens): Promise<AuthTokens> => {
+    if (!inflightRefresh) {
+      const run = doRefresh(current).finally(() => {
+        if (inflightRefresh === run) inflightRefresh = null;
+      });
+      inflightRefresh = run;
+    }
+    return inflightRefresh;
+  };
+
+  // Only a definitive rejection of the refresh token ends the session. Network errors, 5xx and 429
+  // are transient: keep the tokens so the user can retry later.
+  const REFRESH_REJECTED = new Set([400, 401, 403]);
+
+  const doRefresh = async (current: AuthTokens): Promise<AuthTokens> => {
+    const res = await send("/auth/refresh", { method: "POST", body: { refreshToken: current.refreshToken } }, null);
+    if (REFRESH_REJECTED.has(res.status)) {
+      await options.onTokens?.(null);
+      throw new ApiError(401, "Session expired");
+    }
+    if (!res.ok) throw new ApiError(res.status, `API /auth/refresh responded ${res.status}`);
+    const fresh = await parseBody(res, "/auth/refresh", authTokensSchema);
+    await options.onTokens?.(fresh);
+    return fresh;
+  };
+
+  /** Performs the request; returns the raw OK response, or the 404 response when allowed. */
+  const request = async (path: string, opts: RequestOptions = {}, allow404 = false): Promise<Response> => {
+    let tokens: AuthTokens | null = null;
+    if (opts.auth) {
+      tokens = (await options.getTokens?.()) ?? null;
+      if (!tokens) throw new ApiError(401, "Not signed in");
+    }
+    let res = await send(path, opts, tokens?.accessToken ?? null);
+    if (res.status === 401 && tokens) {
+      // Another request may have refreshed already (refresh tokens rotate): reuse its token, never refresh twice.
+      const latest = (await options.getTokens?.()) ?? null;
+      const next = latest && latest.accessToken !== tokens.accessToken ? latest : await refreshTokens(tokens);
+      res = await send(path, opts, next.accessToken);
+    }
+    if (res.ok || (allow404 && res.status === 404)) return res;
+    throw new ApiError(res.status, `API ${path} responded ${res.status}`);
+  };
+
+  const getJson = async <T>(path: string, schema: ZodType<T, ZodTypeDef, unknown>, opts: RequestOptions = {}): Promise<T> =>
+    parseBody(await request(path, opts), path, schema);
+
+  const query = (params: Record<string, string | number | undefined>): string => {
+    const search = new URLSearchParams();
+    for (const [key, value] of Object.entries(params)) if (value !== undefined) search.set(key, String(value));
+    const text = search.toString();
+    return text ? `?${text}` : "";
+  };
+
+  return {
+    getRoadmap: (track: Track): Promise<Roadmap> => getJson(`/roadmap${query({ track })}`, roadmapSchema),
+
+    getLesson: async (slug: string): Promise<Lesson | null> => {
+      const path = `/lessons/${encodeURIComponent(slug)}`;
+      const res = await request(path, {}, true);
+      if (res.status === 404) return null;
+      return parseBody(res, path, lessonSchema);
+    },
+
+    loginWithGoogle: (idToken: string): Promise<AuthTokens> =>
+      getJson("/auth/google", authTokensSchema, { method: "POST", body: { idToken } }),
+
+    refresh: (refreshToken: string): Promise<AuthTokens> =>
+      getJson("/auth/refresh", authTokensSchema, { method: "POST", body: { refreshToken } }),
+
+    logout: async (refreshToken: string): Promise<void> => {
+      await request("/auth/logout", { method: "POST", body: { refreshToken } });
+    },
+
+    getMe: (): Promise<Me> => getJson("/me", meSchema, { auth: true }),
+
+    getProgress: (): Promise<ProgressEntry[]> =>
+      getJson("/me/progress", z.array(progressEntrySchema), { auth: true }),
+
+    putProgress: (lessonId: string, update: ProgressUpdate): Promise<ProgressEntry> =>
+      getJson(`/me/progress/${encodeURIComponent(lessonId)}`, progressEntrySchema, {
+        method: "PUT",
+        body: update,
+        auth: true,
+      }),
+
+    postAttempt: (attempt: AttemptCreate): Promise<{ id: string }> =>
+      getJson("/me/attempts", z.object({ id: z.string() }), { method: "POST", body: attempt, auth: true }),
+
+    getAttempts: (params: { lessonId?: string; limit?: number } = {}): Promise<AttemptSummary[]> =>
+      getJson(`/me/attempts${query(params)}`, z.array(attemptSummarySchema), { auth: true }),
+
+    getStats: (params: { tzOffsetMinutes?: number } = {}): Promise<Stats> =>
+      getJson(`/me/stats${query(params)}`, statsSchema, { auth: true }),
+  };
+};
+
+export type ApiClient = ReturnType<typeof createApiClient>;

@@ -56,22 +56,45 @@ export const fillItemSchema = z.object({
   explanation,
 });
 
+/** True when `index` points at a space-separated token of `sentence` that contains a letter or digit. */
+const pointsAtWord = (sentence: string, index: number): boolean =>
+  /[\p{L}\p{N}]/u.test(sentence.trim().split(/\s+/)[index] ?? "");
+
 export const fixItemSchema = z
   .object({
     sentence: z.string().min(1),
     wrongIndex: z.number().int().nonnegative(),
+    /** Shown to the learner; when `remove` is true it is display-only (nothing is typed). */
     correction: z.string().min(1),
+    /** true: the learner only taps the wrong word, no text box. */
+    remove: z.boolean().optional(),
+    /** Accepted typed answers; defaults to `[correction]`. */
+    accepted: z.array(z.string().min(1)).min(1).optional(),
     explanation,
     hint: z.string().optional(),
   })
-  .refine((i) => /[\p{L}\p{N}]/u.test(i.sentence.trim().split(/\s+/)[i.wrongIndex] ?? ""), {
+  .refine((i) => pointsAtWord(i.sentence, i.wrongIndex), {
     message: "wrongIndex must point at a word of the sentence, not punctuation",
+  });
+
+/** Tap the right word of `sentence` (space-separated tokens). */
+export const tapItemSchema = z
+  .object({
+    sentence: z.string().min(1),
+    answerIndex: z.number().int().nonnegative(),
+    explanation,
+  })
+  .refine((i) => pointsAtWord(i.sentence, i.answerIndex), {
+    message: "answerIndex must point at a word of the sentence, not punctuation or outside it",
   });
 
 export const orderItemSchema = z.object({
   prompt: z.string().min(1),
   words: z.array(z.string().min(1)).min(2),
+  /** Canonical sentence, used for display. */
   answer: z.string().min(1),
+  /** Other correct sentences. */
+  alsoAccept: z.array(z.string().min(1)).optional(),
   explanation,
 });
 
@@ -102,10 +125,15 @@ export const exerciseSchema = z.discriminatedUnion("type", [
   level("fill", fillItemSchema),
   level("fix", fixItemSchema),
   level("order", orderItemSchema),
+  level("tap", tapItemSchema),
   level("translate", translateItemSchema),
   level("open", openItemSchema),
 ]);
 export type Exercise = z.infer<typeof exerciseSchema>;
+
+// Same values as `trackSchema` in index.ts (a test keeps them in sync). Not imported from there:
+// index.ts re-exports this file, so importing it back would be a circular runtime import.
+const lessonTrackSchema = z.enum(["ielts", "cefr", "grammar"]);
 
 export const lessonSchema = z
   .object({
@@ -115,6 +143,7 @@ export const lessonSchema = z
   level: levelSchema,
   order: z.number().int().positive(),
   version: z.number().int().positive(),
+  tracks: z.array(lessonTrackSchema).min(1).default(["grammar", "cefr"]),
   sections: z.array(sectionSchema).min(1),
   exercises: z.array(exerciseSchema).min(1),
 })

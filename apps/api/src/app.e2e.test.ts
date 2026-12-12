@@ -145,6 +145,61 @@ describe("api", () => {
       expect((await request(app.getHttpServer()).put(`/me/progress/${LESSON_ID}`).set(auth).send({ status: "bogus" })).status).toBe(400);
     });
 
+    it("rejects score above 100", async () => {
+      const { accessToken } = await login();
+      const auth = { Authorization: `Bearer ${accessToken}` };
+      expect((await request(app.getHttpServer()).put(`/me/progress/${LESSON_ID}`).set(auth).send({ status: "completed", score: 101 })).status).toBe(400);
+      const res = await request(app.getHttpServer()).post("/me/attempts").set(auth).send({ lessonId: LESSON_ID, answers: {}, score: 101 });
+      expect(res.status).toBe(400);
+    });
+
+    it("never lowers completed back to in_progress", async () => {
+      const { accessToken } = await login();
+      const auth = { Authorization: `Bearer ${accessToken}` };
+      await request(app.getHttpServer()).put(`/me/progress/${LESSON_ID}`).set(auth).send({ status: "completed", score: 50 });
+      const res = await request(app.getHttpServer()).put(`/me/progress/${LESSON_ID}`).set(auth).send({ status: "in_progress" });
+      expect(res.status).toBe(200);
+      expect(res.body).toMatchObject({ status: "completed", score: 50 });
+    });
+
+    it("keeps the max score and ignores a missing score", async () => {
+      const { accessToken } = await login();
+      const auth = { Authorization: `Bearer ${accessToken}` };
+      const put = (body: object) => request(app.getHttpServer()).put(`/me/progress/${LESSON_ID}`).set(auth).send(body);
+      expect((await put({ status: "in_progress", score: 60 })).body.score).toBe(60);
+      expect((await put({ status: "in_progress", score: 40 })).body.score).toBe(60);
+      expect((await put({ status: "in_progress" })).body.score).toBe(60);
+      const up = await put({ status: "completed", score: 90 });
+      expect(up.body).toMatchObject({ status: "completed", score: 90 });
+      const list = await request(app.getHttpServer()).get("/me/progress").set(auth);
+      expect(list.body[0]).toMatchObject({ status: "completed", score: 90 });
+    });
+
+    it("rejects answers larger than 64 KB with 413 and accepts small ones", async () => {
+      const { accessToken } = await login();
+      const auth = { Authorization: `Bearer ${accessToken}` };
+      const big = { "0:0": { value: "x".repeat(70 * 1024), correct: true } };
+      const res = await request(app.getHttpServer()).post("/me/attempts").set(auth).send({ lessonId: LESSON_ID, answers: big, score: 10 });
+      expect(res.status).toBe(413);
+      expect(store.attempts).toHaveLength(0);
+      const ok = { "0:0": { value: "x".repeat(60 * 1024), correct: true } };
+      expect((await request(app.getHttpServer()).post("/me/attempts").set(auth).send({ lessonId: LESSON_ID, answers: ok, score: 10 })).status).toBe(201);
+    });
+
+    it("returns the same attempt for a repeated clientAttemptId", async () => {
+      const { accessToken } = await login();
+      const auth = { Authorization: `Bearer ${accessToken}` };
+      const body = { lessonId: LESSON_ID, answers: {}, score: 10, clientAttemptId: "7b1f3c52-0a3e-4a43-9b7e-2f6f4f0d9c11" };
+      const a = await request(app.getHttpServer()).post("/me/attempts").set(auth).send(body);
+      const b = await request(app.getHttpServer()).post("/me/attempts").set(auth).send(body);
+      expect(a.status).toBe(201);
+      expect(b.status).toBe(201);
+      expect(b.body.id).toBe(a.body.id);
+      expect(store.attempts).toHaveLength(1);
+      const bad = await request(app.getHttpServer()).post("/me/attempts").set(auth).send({ ...body, clientAttemptId: "not-a-uuid" });
+      expect(bad.status).toBe(400);
+    });
+
     it("records an attempt", async () => {
       const { accessToken } = await login();
       const res = await request(app.getHttpServer())
