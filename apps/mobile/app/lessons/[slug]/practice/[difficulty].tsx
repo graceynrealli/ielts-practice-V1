@@ -94,7 +94,10 @@ export default function PracticeLevelScreen() {
           onFinish={onFinish}
           hasNext={data.nextSlug !== null}
           onNext={() => {
-            if (data.nextSlug) router.replace({ pathname: "/lessons/[slug]", params: { slug: data.nextSlug } });
+            if (!data.nextSlug) return;
+            // Back to the roadmap first so the old lesson and level picker leave the back stack, then open the next lesson.
+            router.dismissTo("/");
+            router.push({ pathname: "/lessons/[slug]", params: { slug: data.nextSlug } });
           }}
           onRoadmap={() => router.dismissTo("/")}
           onOtherLevel={toPicker}

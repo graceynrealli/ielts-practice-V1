@@ -1,8 +1,8 @@
 import { ApiError, type AttemptCreated, type PracticeResult, type ProgressEntry } from "@ielts/shared";
 import { guestEntries, readGuest } from "../lib/local-store";
-import { mergeGuestIntoAccount, mergeNotice, type MergeApi } from "../lib/merge-guest";
+import { clearDeviceData, mergeGuestIntoAccount, mergeNotice, type MergeApi } from "../lib/merge-guest";
 import { finishInputFor, receiptFromServer, saveResult } from "../lib/save-result";
-import { QUEUE_KEY, readQueue } from "../lib/sync-queue";
+import { QUEUE_KEY, enqueue, flushQueue, readQueue } from "../lib/sync-queue";
 import { XP_CONFIG_KEY, loadXpConfig, readCachedXpConfig } from "../lib/xp-config";
 import { XP_CACHE_KEY, loadXp, loadProgress } from "../lib/me-data";
 import { memoryStore } from "./helpers";
@@ -213,15 +213,50 @@ describe("xp config and totals", () => {
   it("loadXp: guest total from the device; account from /me/stats, remembered for offline", async () => {
     const store = memoryStore();
     await saveResult({ store, signedIn: false, send: jest.fn() }, finish("a", [true]));
-    expect(await loadXp("local", store, { getStats: jest.fn() } as never)).toEqual({ total: 20, byDifficulty: { easy: 0, medium: 20, hard: 0 } });
+    expect(await loadXp("local", store, { getStats: jest.fn() } as never)).toMatchObject({ total: 20, byDifficulty: { easy: 0, medium: 20, hard: 0 } });
 
     const acct = memoryStore();
     const stats = { totalXp: 70, xpByDifficulty: { easy: 10, medium: 20, hard: 40 } };
-    expect((await loadXp("server", acct, { getStats: async () => stats } as never)).total).toBe(70);
+    expect((await loadXp("server", acct, { getStats: async () => stats } as never, "u1")).total).toBe(70);
     expect(acct.data.has(XP_CACHE_KEY)).toBe(true);
     const offline = { getStats: async (): Promise<never> => { throw new TypeError("offline"); } } as never;
-    expect(await loadXp("server", acct, offline)).toEqual({ total: 70, byDifficulty: stats.xpByDifficulty });
-    await expect(loadXp("server", memoryStore(), offline)).rejects.toThrow();
+    expect(await loadXp("server", acct, offline, "u1")).toMatchObject({ total: 70, byDifficulty: stats.xpByDifficulty });
+    await expect(loadXp("server", memoryStore(), offline, "u1")).rejects.toThrow();
+    // another account never reads u1's remembered number
+    await expect(loadXp("server", acct, offline, "u2")).rejects.toThrow();
+  });
+
+  it("loadXp: an old server without totalXp is unknown (null), not 0, and is not remembered", async () => {
+    const acct = memoryStore();
+    const old = { getStats: async () => ({ currentStreakDays: 0 }) } as never;
+    expect((await loadXp("server", acct, old, "u1")).total).toBeNull();
+    expect(acct.data.has(XP_CACHE_KEY)).toBe(false);
+  });
+
+  it("clearDeviceData removes the remembered XP", async () => {
+    const store = memoryStore({ [XP_CACHE_KEY]: "{}" });
+    await clearDeviceData(store);
+    expect(store.data.has(XP_CACHE_KEY)).toBe(false);
+  });
+
+  it("saveResult goes again when an earlier flush in flight did not include the new job", async () => {
+    const store = memoryStore();
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => { release = r; });
+    const created = (id: string) => ({ id, xpAwarded: 20, firstPass: true, totalXp: 20 });
+    const first = { clientAttemptId: "old", attempt: { lessonId: "a", clientAttemptId: "old", score: 1, answers: {} }, progress: null };
+    await enqueue(store, first);
+    const send = jest.fn(async (job: { clientAttemptId: string }) => {
+      if (job.clientAttemptId === "old") await gate;
+      return created(job.clientAttemptId);
+    });
+    const earlier = flushQueue(store, send); // in flight, has read only "old"
+    const saving = saveResult({ store, signedIn: true, userId: "u1", send }, finish("a", [true]));
+    release();
+    await earlier;
+    const out = await saving;
+    expect(out.receipt).toMatchObject({ kind: "got", xpAwarded: 20 });
+    expect(out.status).toBe("synced");
   });
 });
 

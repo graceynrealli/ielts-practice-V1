@@ -42,4 +42,26 @@ describe("XP in the header and Của tôi", () => {
     expect(screen.getByText("Hoàn thành một mức trong bài luyện tập để nhận XP.")).toBeTruthy();
     expect(screen.getByText(/Đăng nhập để giữ XP/)).toBeTruthy();
   });
+
+  it("an old server without totalXp: chip hidden and the card shows no number", async () => {
+    mocked.getStats.mockResolvedValue({ currentStreakDays: 0, longestStreakDays: 0, completedLessons: 0, attemptsCount: 0 });
+    await render(<HeaderXp />);
+    await waitFor(() => expect(screen.queryByLabelText("Đang tải điểm XP")).toBeNull());
+    expect(screen.queryByText(/XP/)).toBeNull();
+    await render(<XpCard xp={{ total: null, byDifficulty: { easy: 0, medium: 0, hard: 0 } }} guest={false} />);
+    expect(screen.getByText("Chưa có dữ liệu XP.")).toBeTruthy();
+    expect(screen.queryByText("0 XP")).toBeNull();
+  });
+
+  it("the header does not keep the previous user's number after the user changes", async () => {
+    const useSession = session.useSession as jest.Mock;
+    useSession.mockReturnValue({ ...base, user: { id: "a", name: "A", email: "a@b.c" } });
+    mocked.getStats.mockResolvedValue({ totalXp: 45, xpByDifficulty: { easy: 45, medium: 0, hard: 0 } });
+    const { rerender } = await render(<HeaderXp />);
+    await waitFor(() => expect(screen.getByLabelText("Tổng 45 điểm XP")).toBeTruthy());
+    mocked.getStats.mockReturnValue(new Promise(() => {}));
+    useSession.mockReturnValue({ ...base, user: { id: "b", name: "B", email: "b@b.c" } });
+    await rerender(<HeaderXp />);
+    expect(screen.queryByLabelText("Tổng 45 điểm XP")).toBeNull();
+  });
 });

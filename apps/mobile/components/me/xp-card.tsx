@@ -7,10 +7,18 @@ import { game } from "../theme";
 import { Card, cardStyles } from "./block";
 
 export const XP_EMPTY_TEXT = "Hoàn thành một mức trong bài luyện tập để nhận XP.";
+export const XP_UNKNOWN_TEXT = "Chưa có dữ liệu XP.";
 export const XP_GUEST_TEXT = "XP đang lưu trên máy này. Đăng nhập để giữ XP trên mọi thiết bị.";
 
 /** Total XP and the XP received at each difficulty (AC44). `guest` adds the sign-in hint. */
 export function XpCard({ xp, guest }: { xp: XpSummary; guest: boolean }) {
+  if (xp.total === null) {
+    return (
+      <Card title="Điểm XP">
+        <Text style={cardStyles.muted}>{XP_UNKNOWN_TEXT}</Text>
+      </Card>
+    );
+  }
   return (
     <Card title="Điểm XP">
       <View accessible accessibilityLabel={xpChipLabel(xp.total)}>

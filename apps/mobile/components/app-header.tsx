@@ -2,6 +2,7 @@ import { streakLabel } from "@ielts/shared";
 import { useRef } from "react";
 import { StyleSheet, View } from "react-native";
 import { Text } from "./text";
+import { useSession } from "../lib/session";
 import { useStreakBlock, useXpBlock } from "../lib/use-progress";
 import { xpChipLabel, xpChipText } from "../lib/xp-view";
 import { Mascot } from "./practice/mascot";
@@ -41,13 +42,18 @@ export function XpChip({ total }: { total: number }) {
  */
 export function HeaderXp() {
   const { state } = useXpBlock();
-  const last = useRef<number | null>(null);
-  if (state.status === "ready") last.current = state.data.total;
-  if (last.current !== null) return <XpChip total={last.current} />;
+  const { user } = useSession();
+  const userId = user?.id ?? null;
+  // The last number belongs to one learner: a different user (or sign-out) starts again.
+  const last = useRef<{ userId: string | null; total: number | null }>({ userId, total: null });
+  if (last.current.userId !== userId) last.current = { userId, total: null };
+  // An answer read for another user (not yet replaced after a user change) is ignored.
+  if (state.status === "ready" && (state.data.owner ?? null) === userId) last.current.total = state.data.total;
+  if (last.current.total !== null) return <XpChip total={last.current.total} />;
   if (state.status === "loading") {
     return <View style={[styles.chip, styles.placeholder]} accessible accessibilityLabel="Đang tải điểm XP" />;
   }
-  return null;
+  return null; // error, or XP unknown (old server)
 }
 
 /** Right side of the tab header: XP, then the streak. */

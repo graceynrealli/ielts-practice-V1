@@ -37,4 +37,8 @@ const useSourceBlock = <T,>(load: (source: DataSource) => Promise<T>): { state: 
 export const useProgressBlock = () => useSourceBlock((s) => loadProgress(s, deviceStore, api));
 export const useAttemptsBlock = () => useSourceBlock((s) => loadAttempts(s, deviceStore, api));
 export const useStreakBlock = () => useSourceBlock((s) => loadStreakDays(s, deviceStore, api, new Date()));
-export const useXpBlock = () => useSourceBlock((s) => loadXp(s, deviceStore, api));
+export const useXpBlock = () => {
+  const { user } = useSession();
+  const userId = user?.id ?? null;
+  return useSourceBlock((s) => loadXp(s, deviceStore, api, userId));
+};

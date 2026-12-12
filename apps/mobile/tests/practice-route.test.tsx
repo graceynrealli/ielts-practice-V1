@@ -6,6 +6,8 @@ import * as session from "../lib/session";
 
 const mockBack = jest.fn();
 const mockReplace = jest.fn();
+const mockDismissTo = jest.fn();
+const mockPush = jest.fn();
 let mockDifficulty = "medium";
 jest.mock("../lib/api", () => ({ api: { getLesson: jest.fn(), getRoadmap: jest.fn() } }));
 jest.mock("../lib/session", () => ({ useSession: jest.fn() }));
@@ -14,7 +16,7 @@ jest.mock("../components/practice/save-notice", () => ({ SaveNotice: () => null 
 jest.mock("expo-router", () => ({
   Stack: { Screen: () => null },
   useLocalSearchParams: () => ({ slug: "x", difficulty: mockDifficulty }),
-  useRouter: () => ({ back: mockBack, canGoBack: () => true, replace: mockReplace, push: jest.fn(), dismissTo: jest.fn() }),
+  useRouter: () => ({ back: mockBack, canGoBack: () => true, replace: mockReplace, push: mockPush, dismissTo: mockDismissTo }),
 }));
 
 const choice = (difficulty: string, prompt: string) => ({
@@ -32,7 +34,7 @@ const asSession = () => (session.useSession as jest.Mock).mockReturnValue({ mark
 
 beforeEach(() => {
   mockDifficulty = "medium";
-  [mockBack, mockReplace, markStarted, saveResult].forEach((m) => m.mockReset());
+  [mockBack, mockReplace, mockDismissTo, mockPush, markStarted, saveResult].forEach((m) => m.mockReset());
   saveResult.mockResolvedValue({ kind: "got", xpAwarded: 20, firstPass: true });
   (api.getLesson as jest.Mock).mockResolvedValue(lesson);
   (api.getRoadmap as jest.Mock).mockRejectedValue(new Error("offline"));
@@ -76,5 +78,24 @@ describe("practice by difficulty", () => {
     (api.getLesson as jest.Mock).mockResolvedValue({ ...lesson, exercises: [choice("easy", "e1")] });
     await render(<RunScreen />);
     expect(await screen.findByText("Mức này chưa có bài tập.")).toBeTruthy();
+  });
+
+  it("Bài tiếp theo clears the picker from the back stack, then opens the next lesson", async () => {
+    (api.getRoadmap as jest.Mock).mockResolvedValue({
+      track: "grammar", levels: [{ level: "A1", lessons: [{ id: "l1", slug: "x", title: "X", order: 1 }, { id: "l2", slug: "y", title: "Y", order: 2 }] }],
+    });
+    await render(<RunScreen />);
+    await fireEvent.press(await screen.findByLabelText("Bắt đầu"));
+    for (const last of [false, true]) {
+      await fireEvent.press(screen.getByLabelText("right"));
+      await fireEvent.press(screen.getByLabelText("Kiểm tra"));
+      await fireEvent.press(screen.getByLabelText("Xong cấp này"));
+      await fireEvent.press(screen.getByLabelText(last ? "Xem kết quả" : "Sang cấp tiếp"));
+      if (!last) await fireEvent.press(screen.getByLabelText("Bắt đầu"));
+    }
+    await fireEvent.press(await screen.findByLabelText("Bài tiếp theo"));
+    expect(mockDismissTo).toHaveBeenCalledWith("/");
+    expect(mockPush).toHaveBeenCalledWith({ pathname: "/lessons/[slug]", params: { slug: "y" } });
+    expect(mockReplace).not.toHaveBeenCalled();
   });
 });

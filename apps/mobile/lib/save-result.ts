@@ -134,9 +134,23 @@ export const saveResult = async (deps: SaveDeps, input: FinishInput): Promise<Sa
   };
   if (deps.userId) await claimQueue(deps.store, deps.userId);
   if (!(await enqueue(deps.store, job))) return { status: "failed", receipt: { kind: "unknown" } };
-  const { sent, dropped, pending, receipts } = await flushQueue(deps.store, deps.send);
+  // A flush already running may have read the queue before this job was added and return without it:
+  // go again while it still waits and the last round made progress, so this result gets its own receipt.
+  let sent = 0;
+  let dropped = 0;
+  let pending = 0;
+  const receipts: Record<string, AttemptCreated> = {};
+  for (;;) {
+    const round = await flushQueue(deps.store, deps.send);
+    sent += round.sent;
+    dropped += round.dropped;
+    pending = round.pending;
+    Object.assign(receipts, round.receipts);
+    const mine = receipts[input.clientAttemptId] !== undefined;
+    if (mine || pending === 0 || round.sent + round.dropped === 0) break;
+  }
   const status = statusAfterFlush(pending, sent, dropped);
-  return { status, receipt: receiptFromServer(receipts?.[input.clientAttemptId], status === "queued") };
+  return { status, receipt: receiptFromServer(receipts[input.clientAttemptId], status === "queued") };
 };
 
 /** Marks the lesson "in_progress". Best effort; the server and the guest store both keep a completed lesson completed. */

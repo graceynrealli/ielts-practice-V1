@@ -117,10 +117,11 @@ export const statsSchema = z.object({
   longestStreakDays: z.number().int().min(0),
   completedLessons: z.number().int().min(0),
   attemptsCount: z.number().int().min(0),
-  totalXp: z.number().int().min(0).default(0),
-  /** XP received per difficulty; not capped at 1000 (it is a sum). */
+  /** Absent from an old server: clients treat XP as unknown, not 0. */
+  totalXp: z.number().int().min(0).optional(),
+  /** XP received per difficulty; not capped at 1000 (it is a sum). Absent from an old server. */
   xpByDifficulty: z
     .object({ easy: z.number().int().min(0), medium: z.number().int().min(0), hard: z.number().int().min(0) })
-    .default({ easy: 0, medium: 0, hard: 0 }),
+    .optional(),
 });
 export type Stats = z.infer<typeof statsSchema>;

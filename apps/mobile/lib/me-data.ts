@@ -54,47 +54,57 @@ export const highestBadge = (entry: ProgressEntry | undefined): string | null =>
 export const slugFromHref = (href: string): string => href.replace(/^\/lessons\//, "");
 
 export interface XpSummary {
-  total: number;
+  /** null = unknown (an old server sends no XP): show nothing, not 0. */
+  total: number | null;
   /** XP received per difficulty. */
   byDifficulty: XpValues;
+  /** Account the numbers were read for (null for a guest); lets a screen ignore a stale answer after the user changed. */
+  owner?: string | null;
 }
 
 /** Last XP total the account showed, kept so the header chip still has a number offline (spec section 7). */
 export const XP_CACHE_KEY = "ielts-xp-last-v1";
 
-const readXpCache = async (store: KeyValueStore): Promise<XpSummary | null> => {
+const ZERO_XP: XpValues = { easy: 0, medium: 0, hard: 0 };
+
+/** The remembered total belongs to one account: another user id never reads it. */
+const readXpCache = async (store: KeyValueStore, userId: string): Promise<XpSummary | null> => {
   try {
     const raw = await store.getItem(XP_CACHE_KEY);
     if (!raw) return null;
-    const v: unknown = JSON.parse(raw);
-    const o = v as { total?: unknown; byDifficulty?: Partial<Record<keyof XpValues, unknown>> };
+    const o = JSON.parse(raw) as { userId?: unknown; total?: unknown; byDifficulty?: Partial<Record<keyof XpValues, unknown>> };
+    if (o.userId !== userId) return null;
     const n = (x: unknown): number => (typeof x === "number" && Number.isFinite(x) && x >= 0 ? Math.floor(x) : 0);
-    return { total: n(o.total), byDifficulty: { easy: n(o.byDifficulty?.easy), medium: n(o.byDifficulty?.medium), hard: n(o.byDifficulty?.hard) } };
+    return { total: n(o.total), byDifficulty: { easy: n(o.byDifficulty?.easy), medium: n(o.byDifficulty?.medium), hard: n(o.byDifficulty?.hard) }, owner: userId };
   } catch {
     return null;
   }
 };
 
 /**
- * AC43, AC44, AC47: an account reads `/me/stats` (and remembers the answer); when that fails it shows the last
- * remembered total, and only throws when there is none. A guest reads the XP kept on this device.
+ * AC43, AC44, AC47: an account reads `/me/stats` (and remembers the answer for that user); when that fails it shows
+ * the last remembered total of the same user, and only throws when there is none. A guest reads the XP kept on this device.
+ * An old server without `totalXp` gives an unknown total (null) and nothing is remembered.
  */
-export const loadXp = async (source: DataSource, store: KeyValueStore, api: MeApi): Promise<XpSummary> => {
+export const loadXp = async (source: DataSource, store: KeyValueStore, api: MeApi, userId?: string | null): Promise<XpSummary> => {
   if (source === "local") {
     const { levels } = await readGuest(store);
-    return { total: guestTotalXp(levels ?? []), byDifficulty: guestXpByDifficulty(levels ?? []) };
+    return { total: guestTotalXp(levels ?? []), byDifficulty: guestXpByDifficulty(levels ?? []), owner: null };
   }
   try {
     const stats = await api.getStats({ tzOffsetMinutes: VN_TZ_OFFSET_MINUTES });
-    const summary: XpSummary = { total: stats.totalXp ?? 0, byDifficulty: stats.xpByDifficulty ?? { easy: 0, medium: 0, hard: 0 } };
-    try {
-      await store.setItem(XP_CACHE_KEY, JSON.stringify(summary));
-    } catch {
-      // Not remembered.
+    if (stats.totalXp === undefined) return { total: null, byDifficulty: stats.xpByDifficulty ?? ZERO_XP, owner: userId ?? null };
+    const summary: XpSummary = { total: stats.totalXp, byDifficulty: stats.xpByDifficulty ?? ZERO_XP, owner: userId ?? null };
+    if (userId) {
+      try {
+        await store.setItem(XP_CACHE_KEY, JSON.stringify({ userId, total: summary.total, byDifficulty: summary.byDifficulty }));
+      } catch {
+        // Not remembered.
+      }
     }
     return summary;
   } catch (error) {
-    const cached = await readXpCache(store);
+    const cached = userId ? await readXpCache(store, userId) : null;
     if (cached) return cached;
     throw error;
   }
