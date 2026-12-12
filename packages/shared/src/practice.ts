@@ -141,6 +141,10 @@ export const isPassed = (results: readonly { correct: boolean | null }[]): boole
   return score === null || score >= PASS_SCORE;
 };
 
+/** Only a full run that passes may complete the lesson; a retry of wrong items is review and never does. */
+export const canComplete = (mode: "full" | "retry", results: readonly { correct: boolean | null }[]): boolean =>
+  mode === "full" && isPassed(results);
+
 /** round(correct / gradable * 100). `open` items are not gradable; null when none are. */
 export const scoreOf = (results: readonly { correct: boolean | null }[]): number | null => {
   const gradable = results.filter((r) => r.correct !== null);
