@@ -1,0 +1,803 @@
+{
+  "id": "a1-18-there-is-there-are",
+  "slug": "there-is-there-are",
+  "title": "Bài 18: There is và there are",
+  "level": "A1",
+  "order": 18,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Nhìn căn phòng: nói “có cái gì ở đâu”",
+      "body": "Hình căn phòng: một cửa sổ, một cái đèn và hai cái cốc trên bàn, ba quyển sách trên kệ, một con mèo dưới gầm bàn. Một vật → **there is**. Nhiều vật → **there are**."
+    },
+    {
+      "type": "example",
+      "en": "There is a window.",
+      "vi": "Có một cái cửa sổ.",
+      "note": "1 vật → is"
+    },
+    {
+      "type": "example",
+      "en": "There is a lamp on the table.",
+      "vi": "Trên bàn có một cái đèn.",
+      "note": "1 vật → is"
+    },
+    {
+      "type": "example",
+      "en": "There are two cups on the table.",
+      "vi": "Trên bàn có hai cái cốc.",
+      "note": "2 vật trở lên → are"
+    },
+    {
+      "type": "example",
+      "en": "There are three books on the shelf.",
+      "vi": "Trên kệ có ba quyển sách.",
+      "note": "2 vật trở lên → are"
+    },
+    {
+      "type": "example",
+      "en": "There is a cat under the table.",
+      "vi": "Dưới gầm bàn có một con mèo.",
+      "note": "1 vật → is"
+    },
+    {
+      "type": "example",
+      "en": "There isn’t a TV.",
+      "vi": "Không có TV.",
+      "note": "phủ định số ít → isn’t"
+    },
+    {
+      "type": "text",
+      "title": "There is / there are nghĩa là “có” cái gì đó ở một nơi nào đó",
+      "body": "Tiếng Việt nói “Trên bàn **có** một quyển sách”. Tiếng Anh không dùng **have** ở đây, mà dùng **there is** (một vật) hoặc **there are** (nhiều vật). Chữ **there** ở đây **không** có nghĩa là “ở đó”, nó chỉ là chủ ngữ giả để mở đầu câu."
+    },
+    {
+      "type": "example",
+      "en": "There is a book on the table.",
+      "vi": "Có một quyển sách trên bàn."
+    },
+    {
+      "type": "example",
+      "en": "There are two cats in the garden.",
+      "vi": "Có hai con mèo trong vườn."
+    },
+    {
+      "type": "example",
+      "en": "There is a hospital near my house.",
+      "vi": "Gần nhà tôi có một bệnh viện."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "“Có” của người Việt có hai nghĩa",
+      "body": "**Sở hữu** (Tôi có một chiếc xe → I **have** a car) và **tồn tại, hiện diện** (Trong phòng có một chiếc xe → **There is** a car in the room). Hỏi mình: “có” ở đây là ai đó sở hữu, hay có mặt ở một nơi? Nếu là có mặt ở một nơi → dùng there is / there are."
+    },
+    {
+      "type": "text",
+      "title": "Is hay are? Nhìn danh từ đứng ngay phía sau",
+      "body": "**There is** (= There’s): dùng với **một** vật đếm được, hoặc danh từ **không đếm được** (water, milk, rice, traffic, money…).\nCông thức: **There is** + a / an / one + danh từ số ít.\nCông thức: **There is** + some / a lot of / much + danh từ không đếm được."
+    },
+    {
+      "type": "example",
+      "en": "There is an apple in my bag.",
+      "vi": "Trong cặp tôi có một quả táo.",
+      "note": "apple bắt đầu bằng nguyên âm → an"
+    },
+    {
+      "type": "example",
+      "en": "There is some milk in the fridge.",
+      "vi": "Có một ít sữa trong tủ lạnh.",
+      "note": "milk không đếm được → is"
+    },
+    {
+      "type": "example",
+      "en": "There’s a lot of traffic today.",
+      "vi": "Hôm nay đường đông xe quá."
+    },
+    {
+      "type": "text",
+      "body": "**There are**: dùng với danh từ đếm được **số nhiều** (thêm -s/-es, hoặc dạng đặc biệt như people, children).\nCông thức: **There are** + two / some / many / a lot of + danh từ số nhiều."
+    },
+    {
+      "type": "example",
+      "en": "There are three bedrooms in my house.",
+      "vi": "Nhà tôi có ba phòng ngủ."
+    },
+    {
+      "type": "example",
+      "en": "There are some eggs in the box.",
+      "vi": "Có vài quả trứng trong hộp."
+    },
+    {
+      "type": "example",
+      "en": "There are many people at the market.",
+      "vi": "Ở chợ có rất đông người.",
+      "note": "people đã là số nhiều"
+    },
+    {
+      "type": "text",
+      "title": "Nhiều thứ khác nhau trong cùng một câu",
+      "body": "Chia **is/are theo danh từ đứng gần nhất** phía sau."
+    },
+    {
+      "type": "example",
+      "en": "There is a pen and two books on the desk.",
+      "vi": "Trên bàn có một cây bút và hai quyển sách.",
+      "note": "gần nhất là “a pen” → is"
+    },
+    {
+      "type": "example",
+      "en": "There are two books and a pen on the desk.",
+      "vi": "Cùng nghĩa, nhưng “two books” đứng gần nhất → are."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Câu thần chú",
+      "body": "“**Một** hoặc **không đếm được** → **is**. **Từ hai trở lên** → **are**.” Vị trí (on the table, in my room, near here…) thường đứng ở **cuối** câu."
+    },
+    {
+      "type": "text",
+      "title": "There is … và It is … khác nhau thế nào?",
+      "body": "**There is** giới thiệu vật mới, **It is** nói thêm về vật đó."
+    },
+    {
+      "type": "example",
+      "en": "There is a cat under the table. It is black.",
+      "vi": "Dưới gầm bàn có một con mèo. Nó màu đen."
+    },
+    {
+      "type": "text",
+      "title": "Phủ định và câu hỏi: thêm not, hoặc đảo is/are lên đầu",
+      "body": "**Phủ định: không có**\nCông thức: **There isn’t** + a / an / any + danh từ.\nCông thức: **There aren’t** + any + danh từ số nhiều."
+    },
+    {
+      "type": "example",
+      "en": "There isn’t a TV in my room.",
+      "vi": "Phòng tôi không có TV."
+    },
+    {
+      "type": "example",
+      "en": "There isn’t any milk.",
+      "vi": "Không có chút sữa nào.",
+      "note": "câu khẳng định dùng some, phủ định đổi thành any"
+    },
+    {
+      "type": "example",
+      "en": "There aren’t any shops near here.",
+      "vi": "Gần đây không có cửa hàng nào."
+    },
+    {
+      "type": "text",
+      "body": "Cách khác, nghĩa giống nhau: **There is no** milk. / **There are no** shops near here. Đã có **no** thì **không** thêm not nữa."
+    },
+    {
+      "type": "text",
+      "title": "Câu hỏi Yes/No: có … không?",
+      "body": "Công thức: **Is there** + a / an / any + danh từ…?\nCông thức: **Are there** + any + danh từ số nhiều…?"
+    },
+    {
+      "type": "example",
+      "en": "Is there a bank near here? – Yes, there is. / No, there isn’t.",
+      "vi": "Gần đây có ngân hàng không? – Có. / Không."
+    },
+    {
+      "type": "example",
+      "en": "Are there any students in the classroom? – Yes, there are. / No, there aren’t.",
+      "vi": "Trong lớp có học sinh nào không? – Có. / Không."
+    },
+    {
+      "type": "tip",
+      "kind": "warning",
+      "title": "Trả lời ngắn “Yes” không viết tắt",
+      "body": "Nói **Yes, there is.** chứ không nói “Yes, there’s.” (sai)."
+    },
+    {
+      "type": "text",
+      "title": "Hỏi số lượng: có bao nhiêu?",
+      "body": "Công thức: **How many** + danh từ số nhiều + **are there** …?\nCông thức: **How much** + danh từ không đếm được + **is there** …?"
+    },
+    {
+      "type": "example",
+      "en": "How many people are there in your family? – There are four.",
+      "vi": "Gia đình bạn có mấy người? – Có bốn người."
+    },
+    {
+      "type": "example",
+      "en": "How much water is there in the bottle?",
+      "vi": "Trong chai có bao nhiêu nước?"
+    },
+    {
+      "type": "table",
+      "title": "Dấu hiệu nhận biết",
+      "headers": [
+        "Dấu hiệu",
+        "Ví dụ",
+        "Gợi ý"
+      ],
+      "rows": [
+        [
+          "Cụm chỉ nơi chốn: **in, on, under, near, next to, in front of…**",
+          "There is a park **near my house**.",
+          "Cụm nơi chốn đặt cuối câu"
+        ],
+        [
+          "**a / an / one** hoặc danh từ không đếm được",
+          "There is **an** egg. / There is **some** rice.",
+          "→ is"
+        ],
+        [
+          "Số đếm từ 2, **many, a lot of, some** + danh từ số nhiều",
+          "There are **a lot of** trees.",
+          "→ are"
+        ],
+        [
+          "**any** trong câu phủ định / câu hỏi",
+          "Are there **any** questions?",
+          "any + danh từ số nhiều hoặc không đếm được"
+        ],
+        [
+          "**How many … ? / How much … ?**",
+          "**How many** rooms are there?",
+          "many → are, much → is"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "body": "Khi câu tiếng Việt có dạng “**[ở nơi nào đó] có [cái gì]**”, gần như chắc chắn bạn cần there is / there are."
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "In my room have a bed.",
+          "There is a bed in my room.",
+          "“Có” ở đây là có mặt ở một nơi, không phải sở hữu. Câu tiếng Anh cần chủ ngữ: There."
+        ],
+        [
+          "There have many trees in my village.",
+          "There are many trees in my village.",
+          "Không bao giờ ghép there với have/has."
+        ],
+        [
+          "There is two books on the desk.",
+          "There are two books on the desk.",
+          "Two books là số nhiều → are."
+        ],
+        [
+          "There are a lot of traffic.",
+          "There is a lot of traffic.",
+          "Traffic không đếm được → is, dù có a lot of."
+        ],
+        [
+          "There are some milk in the fridge.",
+          "There is some milk in the fridge.",
+          "Milk không đếm được → is."
+        ],
+        [
+          "Is there any books?",
+          "Are there any books?",
+          "Books số nhiều → Are there."
+        ],
+        [
+          "There aren’t some eggs.",
+          "There aren’t any eggs.",
+          "Câu phủ định dùng any, không dùng some."
+        ],
+        [
+          "There isn’t no water.",
+          "There is no water. / There isn’t any water.",
+          "Đã có not thì không thêm no (phủ định hai lần)."
+        ],
+        [
+          "Is there a lift? – Yes, there’s.",
+          "Yes, there is.",
+          "Câu trả lời ngắn khẳng định không viết tắt."
+        ],
+        [
+          "My family has four people. (nghe không tự nhiên)",
+          "There are four people in my family.",
+          "Câu giới thiệu gia đình quen thuộc trong IELTS Speaking."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "warning",
+      "title": "Lỗi số một",
+      "body": "Lỗi số một là dịch từng chữ “có” thành **have**. Câu tiếng Anh luôn cần chủ ngữ, nên “Trong phòng có…” không thể bắt đầu bằng “In the room have…”."
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Loại câu",
+        "Một vật / không đếm được",
+        "Nhiều vật"
+      ],
+      "rows": [
+        [
+          "Khẳng định",
+          "**There is** a / an / some + N. Ví dụ: There is a cat.",
+          "**There are** two / some / many + N(s). Ví dụ: There are two cats."
+        ],
+        [
+          "Phủ định",
+          "**There isn’t** a / any + N = There is no + N",
+          "**There aren’t** any + N(s) = There are no + N(s)"
+        ],
+        [
+          "Câu hỏi",
+          "**Is there** a / any + N?",
+          "**Are there** any + N(s)?"
+        ],
+        [
+          "Trả lời ngắn",
+          "Yes, there is. / No, there isn’t.",
+          "Yes, there are. / No, there aren’t."
+        ],
+        [
+          "Hỏi số lượng",
+          "How much + N **is there**?",
+          "How many + N(s) **are there**?"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Dùng trong IELTS: Speaking Part 1 – nói về quê hương, nhà ở",
+      "body": "Hai ví dụ trả lời câu hỏi về nhà ở và quê hương."
+    },
+    {
+      "type": "example",
+      "en": "Do you live in a house or an apartment? – I live in a small house. There are three bedrooms and there is a tiny garden at the back.",
+      "vi": "Tôi sống trong một ngôi nhà nhỏ. Có ba phòng ngủ và một khu vườn nhỏ phía sau."
+    },
+    {
+      "type": "example",
+      "en": "What is your hometown like? – It’s quite busy. There are lots of cafés, but there aren’t many parks.",
+      "vi": "Quê tôi khá nhộn nhịp. Có rất nhiều quán cà phê nhưng không có nhiều công viên."
+    },
+    {
+      "type": "text",
+      "title": "Dùng trong IELTS: Writing Task 1 – mô tả bản đồ",
+      "body": "Dùng there is / there are để nói bản đồ có gì ở đâu."
+    },
+    {
+      "type": "example",
+      "en": "There is a hospital in the north of the town.",
+      "vi": "Có một bệnh viện ở phía bắc thị trấn."
+    },
+    {
+      "type": "example",
+      "en": "In 1990, there were only two schools.",
+      "vi": "Vào năm 1990 chỉ có hai trường học.",
+      "note": "Nâng cao: nói về quá khứ thì đổi is → was, are → were"
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "title": "Cấp 1 · Is hay are? (rất dễ)",
+      "instruction": "Chọn is hoặc are. Nhìn danh từ đứng ngay sau chỗ trống.",
+      "items": [
+        {
+          "prompt": "There ___ a cat on the sofa.",
+          "options": ["is", "are"],
+          "answer": 0,
+          "explanation": "A cat là một con → is."
+        },
+        {
+          "prompt": "There ___ two cups on the table.",
+          "options": ["is", "are"],
+          "answer": 1,
+          "explanation": "Two cups là số nhiều → are."
+        },
+        {
+          "prompt": "There ___ some milk in the fridge.",
+          "options": ["is", "are"],
+          "answer": 0,
+          "explanation": "Milk không đếm được → is."
+        },
+        {
+          "prompt": "There ___ many students in my class.",
+          "options": ["is", "are"],
+          "answer": 1,
+          "explanation": "Many students là số nhiều → are."
+        },
+        {
+          "prompt": "There ___ an apple in my bag.",
+          "options": ["is", "are"],
+          "answer": 0,
+          "explanation": "An apple là một quả → is."
+        },
+        {
+          "prompt": "There ___ a lot of people at the market.",
+          "options": ["is", "are"],
+          "answer": 1,
+          "explanation": "People đã là số nhiều (nhiều người) → are."
+        },
+        {
+          "prompt": "There ___ some rice in the bowl.",
+          "options": ["is", "are"],
+          "answer": 0,
+          "explanation": "Rice (gạo, cơm) không đếm được → is."
+        },
+        {
+          "prompt": "There ___ a pen and two books on the desk.",
+          "options": ["is", "are"],
+          "answer": 0,
+          "explanation": "Danh từ đứng gần nhất là a pen → is."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "title": "Cấp 2 · Chọn đáp án đúng (dễ)",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "There is ___ egg in the box.",
+          "options": ["a", "an", "some"],
+          "answer": 1,
+          "explanation": "Egg bắt đầu bằng nguyên âm e → an."
+        },
+        {
+          "prompt": "There are ___ chairs in the room.",
+          "options": ["a", "any", "some"],
+          "answer": 2,
+          "explanation": "Câu khẳng định, danh từ số nhiều → some."
+        },
+        {
+          "prompt": "There aren’t ___ bananas.",
+          "options": ["some", "any", "a"],
+          "answer": 1,
+          "explanation": "Câu phủ định → any."
+        },
+        {
+          "prompt": "___ there a bank near here?",
+          "options": ["Is", "Are", "Have"],
+          "answer": 0,
+          "explanation": "A bank số ít → Is there…?"
+        },
+        {
+          "prompt": "Are there any shops near your house? – Yes, ___.",
+          "options": ["they are", "there are", "there is"],
+          "answer": 1,
+          "explanation": "Hỏi Are there → trả lời Yes, there are."
+        },
+        {
+          "prompt": "Is there a lift in this building? – No, ___.",
+          "options": ["there isn’t", "there aren’t", "it isn’t"],
+          "answer": 0,
+          "explanation": "Hỏi Is there → trả lời No, there isn’t."
+        },
+        {
+          "prompt": "How many rooms ___ in your house?",
+          "options": ["is there", "are there", "there are"],
+          "answer": 1,
+          "explanation": "How many + N số nhiều + are there?"
+        },
+        {
+          "prompt": "How much water ___ in the bottle?",
+          "options": ["is there", "are there", "there is"],
+          "answer": 0,
+          "explanation": "How much + N không đếm được + is there?"
+        },
+        {
+          "prompt": "Ở Hà Nội có rất nhiều quán cà phê.",
+          "options": [
+            "In Hanoi have many cafés.",
+            "There are many cafés in Hanoi.",
+            "There have many cafés in Hanoi."
+          ],
+          "answer": 1,
+          "explanation": "“Có” chỉ sự có mặt → There are. (Hanoi has many cafés cũng đúng, nhưng “In Hanoi have…” thiếu chủ ngữ.)"
+        },
+        {
+          "prompt": "I can’t drink this coffee. There is ___ sugar in it.",
+          "options": ["no", "any", "a"],
+          "answer": 0,
+          "explanation": "There is no sugar = There isn’t any sugar. Không nói “There is any”."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "title": "Cấp 3 · Điền từ theo phòng của Minh (trung bình)",
+      "instruction": "Nhìn đồ đạc trong phòng Minh: a bed 1, a desk 1, chairs 2, books 6, a lamp 0, plants 0, water (trong chai) một ít. Điền is / are / isn’t / aren’t vào chỗ trống.",
+      "items": [
+        {
+          "prompt": "There ___ a bed in Minh’s room.",
+          "answers": ["is"],
+          "explanation": "Một cái giường → is."
+        },
+        {
+          "prompt": "There ___ two chairs.",
+          "answers": ["are"],
+          "explanation": "Hai cái ghế → are."
+        },
+        {
+          "prompt": "There ___ six books on the shelf.",
+          "answers": ["are"],
+          "explanation": "Sáu quyển sách → are."
+        },
+        {
+          "prompt": "There ___ a lamp. (không có)",
+          "answers": ["isn’t", "is not"],
+          "explanation": "Không có đèn, số ít → isn’t (is not)."
+        },
+        {
+          "prompt": "There ___ any plants. (không có)",
+          "answers": ["aren’t", "are not"],
+          "explanation": "Không có cây, số nhiều + any → aren’t."
+        },
+        {
+          "prompt": "___ there a desk? – Yes, there is.",
+          "answers": ["is"],
+          "explanation": "A desk số ít → Is there…?"
+        },
+        {
+          "prompt": "Are there any plants? – No, there ___.",
+          "answers": ["aren’t", "are not"],
+          "explanation": "Hỏi Are there → No, there aren’t."
+        },
+        {
+          "prompt": "How many books ___ there? – Six.",
+          "answers": ["are"],
+          "explanation": "How many books are there?"
+        },
+        {
+          "prompt": "There ___ some water in the bottle.",
+          "answers": ["is"],
+          "explanation": "Water không đếm được → is."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng (trung bình)",
+      "instruction": "Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.",
+      "items": [
+        {
+          "prompt": "Ghép 5 ô thành câu:",
+          "words": ["there", "is", "a cat", "under", "the table"],
+          "answer": "There is a cat under the table.",
+          "explanation": "There is + vật + nơi chốn ở cuối."
+        },
+        {
+          "prompt": "Ghép 5 ô thành câu:",
+          "words": ["there", "are", "three", "bedrooms", "in my house"],
+          "answer": "There are three bedrooms in my house.",
+          "explanation": "Three bedrooms số nhiều → are."
+        },
+        {
+          "prompt": "Ghép 6 ô thành câu:",
+          "words": ["is", "there", "a park", "near", "your house", "?"],
+          "answer": "Is there a park near your house?",
+          "explanation": "Câu hỏi: đảo is lên trước there."
+        },
+        {
+          "prompt": "Ghép 5 ô thành câu:",
+          "words": ["there", "aren’t", "any", "eggs", "in the fridge"],
+          "answer": "There aren’t any eggs in the fridge.",
+          "explanation": "Phủ định số nhiều: aren’t any."
+        },
+        {
+          "prompt": "Ghép 6 ô thành câu:",
+          "words": ["how many", "students", "are", "there", "in your class", "?"],
+          "answer": "How many students are there in your class?",
+          "explanation": "How many + N + are there + nơi chốn?"
+        },
+        {
+          "prompt": "Ghép 5 ô thành câu:",
+          "words": ["there", "is", "some", "milk", "in the glass"],
+          "answer": "There is some milk in the glass.",
+          "explanation": "Milk không đếm được → is some."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai (khó)",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Với câu cần đổi hoặc thêm nhiều chữ, hãy gõ cả câu đã sửa.",
+      "items": [
+        {
+          "sentence": "In my room have a big window.",
+          "wrongIndex": 3,
+          "correction": "There is a big window in my room.",
+          "accepted": [
+            "there is",
+            "there’s",
+            "There is a big window in my room.",
+            "There’s a big window in my room.",
+            "In my room there is a big window.",
+            "In my room there’s a big window.",
+            "My room has a big window."
+          ],
+          "explanation": "“Có” chỉ sự có mặt → There is…, hoặc nói My room has…"
+        },
+        {
+          "sentence": "There have two parks near my house.",
+          "wrongIndex": 1,
+          "correction": "There are two parks near my house.",
+          "accepted": [
+            "are",
+            "There are two parks near my house."
+          ],
+          "explanation": "Không dùng there have → There are."
+        },
+        {
+          "sentence": "There is three people in my family.",
+          "wrongIndex": 1,
+          "correction": "There are three people in my family.",
+          "accepted": [
+            "are",
+            "There are three people in my family."
+          ],
+          "explanation": "Three people số nhiều → are."
+        },
+        {
+          "sentence": "There are a lot of traffic in the city.",
+          "wrongIndex": 1,
+          "correction": "There is a lot of traffic in the city.",
+          "accepted": [
+            "is",
+            "There is a lot of traffic in the city.",
+            "There’s a lot of traffic in the city."
+          ],
+          "explanation": "Traffic không đếm được → is."
+        },
+        {
+          "sentence": "Is there any books on the shelf?",
+          "wrongIndex": 0,
+          "correction": "Are there any books on the shelf?",
+          "accepted": [
+            "are",
+            "Are there any books on the shelf?"
+          ],
+          "explanation": "Books số nhiều → Are there."
+        },
+        {
+          "sentence": "There aren’t some shops here.",
+          "wrongIndex": 2,
+          "correction": "There aren’t any shops here.",
+          "accepted": [
+            "any",
+            "There aren’t any shops here.",
+            "There are not any shops here.",
+            "There are no shops here."
+          ],
+          "explanation": "Phủ định dùng any."
+        },
+        {
+          "sentence": "Are there a bank near here?",
+          "wrongIndex": 0,
+          "correction": "Is there a bank near here?",
+          "accepted": [
+            "is",
+            "Is there a bank near here?"
+          ],
+          "explanation": "A bank số ít → Is there."
+        },
+        {
+          "sentence": "There isn’t no milk.",
+          "wrongIndex": 2,
+          "correction": "There isn’t any milk.",
+          "accepted": [
+            "any",
+            "There isn’t any milk.",
+            "There is not any milk.",
+            "There is no milk.",
+            "There’s no milk."
+          ],
+          "explanation": "Chỉ phủ định một lần: isn’t any hoặc is no."
+        },
+        {
+          "sentence": "How many chairs is there in the room?",
+          "wrongIndex": 3,
+          "correction": "How many chairs are there in the room?",
+          "accepted": [
+            "are",
+            "How many chairs are there in the room?"
+          ],
+          "explanation": "Chairs số nhiều → are there."
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "title": "Cấp 6 · Dịch sang tiếng Anh kiểu IELTS (khó nhất)",
+      "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Nếu khác câu mẫu, hãy tự so sánh: is hay are, có dùng have sai không, a/some/any đúng chưa?",
+      "items": [
+        {
+          "prompt": "Nhà tôi có ba phòng ngủ.",
+          "answers": [
+            "There are three bedrooms in my house.",
+            "My house has three bedrooms.",
+            "There are three bedrooms in my home."
+          ],
+          "hint": "Có mặt trong nhà → There are + số nhiều. (My house has… cũng đúng.)",
+          "modelAnswer": "There are three bedrooms in my house."
+        },
+        {
+          "prompt": "Trong tủ lạnh không có sữa.",
+          "answers": [
+            "There isn’t any milk in the fridge.",
+            "There is not any milk in the fridge.",
+            "There is no milk in the fridge.",
+            "There’s no milk in the fridge.",
+            "There isn’t milk in the fridge.",
+            "There is not milk in the fridge."
+          ],
+          "hint": "Milk không đếm được → isn’t any / is no.",
+          "modelAnswer": "There isn’t any milk in the fridge."
+        },
+        {
+          "prompt": "Gần nhà bạn có siêu thị không?",
+          "answers": [
+            "Is there a supermarket near your house?",
+            "Is there a supermarket near your home?"
+          ],
+          "hint": "A supermarket số ít → Is there…?",
+          "modelAnswer": "Is there a supermarket near your house?"
+        },
+        {
+          "prompt": "Lớp bạn có bao nhiêu học sinh?",
+          "answers": [
+            "How many students are there in your class?"
+          ],
+          "hint": "How many + students + are there + in your class?",
+          "modelAnswer": "How many students are there in your class?"
+        },
+        {
+          "prompt": "Gia đình tôi có bốn người.",
+          "answers": [
+            "There are four people in my family.",
+            "There are four members in my family."
+          ],
+          "hint": "Câu giới thiệu gia đình rất hay gặp trong IELTS Speaking Part 1.",
+          "modelAnswer": "There are four people in my family."
+        },
+        {
+          "prompt": "(Bản đồ) Có một bệnh viện ở phía bắc thị trấn.",
+          "answers": [
+            "There is a hospital in the north of the town.",
+            "There’s a hospital in the north of the town.",
+            "There is a hospital to the north of the town.",
+            "There’s a hospital to the north of the town.",
+            "In the north of the town there is a hospital.",
+            "In the north of the town there’s a hospital."
+          ],
+          "hint": "Mô tả bản đồ Writing Task 1: There is + vật + vị trí.",
+          "modelAnswer": "There is a hospital in the north of the town."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "title": "Cấp 7 · Viết về bạn",
+      "instruction": "Tự viết rồi so với câu mẫu. Tự kiểm tra: is hay are đã hợp với danh từ chưa? Có lỡ dùng have thay cho there is không?",
+      "items": [
+        {
+          "prompt": "Viết về bạn: Quê bạn có gì? (2 câu)",
+          "rubric": "Dùng there is / there are đúng với danh từ số ít hoặc số nhiều; không dùng have thay cho there is; có thể dùng there aren’t (any).",
+          "sample": "There are many small cafés in my hometown. There is also a beautiful river, but there aren’t many parks."
+        },
+        {
+          "prompt": "Viết về bạn: Phòng của bạn có gì?",
+          "rubric": "Dùng there is / there are đúng; thử một câu phủ định (there isn’t / there aren’t); a/some/any dùng đúng chỗ.",
+          "sample": "There is a bed and a desk in my room. There are some books on the shelf, but there isn’t a TV."
+        }
+      ]
+    }
+  ]
+}
