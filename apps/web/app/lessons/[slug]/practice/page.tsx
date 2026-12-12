@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PracticeShell } from "../../../../components/practice/practice-shell";
-import { fetchLesson } from "../../../../lib/api";
+import { nextLessonSlug } from "../../../../components/practice/practice-state";
+import { fetchLesson, fetchRoadmap } from "../../../../lib/api";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +15,17 @@ const PracticePage = async ({ params }: { params: Promise<{ slug: string }> }) =
       </div>
     );
   }
-  return <PracticeShell lesson={lesson} />;
+  // "Bài tiếp theo" is a nicety: if the roadmap cannot be loaded, the result screen offers "Về lộ trình".
+  let nextSlug: string | null = null;
+  try {
+    for (const track of lesson.tracks) {
+      nextSlug = nextLessonSlug(await fetchRoadmap(track), lesson.id);
+      if (nextSlug) break;
+    }
+  } catch {
+    nextSlug = null;
+  }
+  return <PracticeShell lesson={lesson} nextSlug={nextSlug} />;
 };
 
 export default PracticePage;

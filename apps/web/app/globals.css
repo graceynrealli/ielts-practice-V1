@@ -34,10 +34,12 @@ th { background: #f1efe7; }
 .muted { color: #666; }
 .q-prompt { font-size: 1.2rem; font-weight: 600; }
 .options { display: grid; gap: 10px; }
-.option { min-height: 52px; padding: 12px 16px; font: inherit; font-size: 1.05rem; text-align: left; background: #fff; border: 2px solid var(--line); border-radius: 12px; cursor: pointer; }
+.option { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 12px 16px; font-size: 1.05rem; text-align: left; background: #fff; border: 2px solid var(--line); border-radius: 12px; cursor: pointer; }
+.option input { width: 24px; height: 24px; flex: none; accent-color: var(--blue); }
+.option:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
 .option-picked { border-color: var(--blue); background: #e8eefc; }
 .field { display: grid; gap: 6px; }
-.field input { min-height: 52px; padding: 10px 14px; font: inherit; font-size: 1.1rem; border: 2px solid var(--line); border-radius: 12px; }
+.field input, .field textarea { min-height: 52px; padding: 10px 14px; font: inherit; font-size: 1.1rem; border: 2px solid var(--line); border-radius: 12px; }
 .chips, .answer-line { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
 .answer-line { min-height: 60px; padding: 8px; background: #fff; border: 2px dashed var(--line); border-radius: 12px; align-items: center; }
 .chip { min-height: 48px; min-width: 48px; padding: 8px 16px; font: inherit; font-size: 1.1rem; background: #fff; border: 2px solid var(--line); border-radius: 12px; cursor: pointer; }
@@ -47,6 +49,14 @@ th { background: #f1efe7; }
 .feedback p { margin: 6px 0; }
 .feedback-right { background: #c9f0d3; }
 .feedback-wrong { background: #ffd9d2; }
+.feedback-neutral { background: #e8eefc; }
+.focus-target:focus { outline: none; }
+.field textarea { resize: vertical; width: 100%; }
+.field input { width: 100%; }
+.btn-small { min-height: 44px; margin-top: 8px; font-size: 1rem; }
+.hint { padding: 10px 14px; background: var(--yellow); border-radius: 10px; }
+.wrong-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.wrong-list .feedback { margin-top: 0; }
 .score { font-size: 1.6rem; font-weight: 700; }
 .level-intro { margin-bottom: 12px; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
