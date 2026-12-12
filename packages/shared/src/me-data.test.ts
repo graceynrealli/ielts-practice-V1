@@ -45,6 +45,8 @@ describe("buildHistory", () => {
     lessonId,
     score: i,
     createdAt: new Date(Date.UTC(2026, 11, 1, 0, i)).toISOString(),
+    difficulty: null,
+    xpAwarded: 0,
   });
   it("sorts newest first and caps at 20", () => {
     const items = buildHistory(Array.from({ length: 30 }, (_, i) => mk(i)), roadmap, now);
@@ -62,7 +64,23 @@ describe("guest attempts and labels", () => {
   it("maps guest attempts to summaries", () => {
     expect(
       guestAttemptsToSummaries([{ clientAttemptId: "c1", lessonId: "l1", score: 80, answers: {}, createdAt: "2026-12-01T00:00:00Z" }]),
-    ).toEqual([{ id: "c1", lessonId: "l1", score: 80, createdAt: "2026-12-01T00:00:00Z" }]);
+    ).toEqual([
+      { id: "c1", lessonId: "l1", score: 80, createdAt: "2026-12-01T00:00:00Z", difficulty: null, xpAwarded: 0 },
+    ]);
+  });
+  it("carries difficulty and xpAwarded of a guest attempt", () => {
+    const [s] = guestAttemptsToSummaries([
+      { clientAttemptId: "c2", lessonId: "l1", score: 100, answers: {}, createdAt: "2026-12-01T00:00:00Z", difficulty: "hard", xpAwarded: 30 },
+    ]);
+    expect(s).toMatchObject({ difficulty: "hard", xpAwarded: 30 });
+  });
+  it("history rows carry difficulty and xp", () => {
+    const [row] = buildHistory(
+      [{ id: "a", lessonId: "l1", score: 100, createdAt: "2026-12-01T00:00:00Z", difficulty: "medium", xpAwarded: 20 }],
+      roadmap,
+      now,
+    );
+    expect(row).toMatchObject({ difficulty: "medium", xpAwarded: 20 });
   });
   it("labels empty levels as being written", () => {
     expect(levelProgressLabel(0, 0)).toBe("Đang soạn");

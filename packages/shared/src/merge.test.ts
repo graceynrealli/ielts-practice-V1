@@ -68,3 +68,81 @@ describe("mergeProgress", () => {
     expect(remote).toEqual(m);
   });
 });
+
+describe("mergeProgress levels and highestDifficulty (AC15)", () => {
+  const withLevels = (
+    base: ProgressEntry,
+    levels: NonNullable<ProgressEntry["levels"]>,
+    highestDifficulty: ProgressEntry["highestDifficulty"] = null,
+  ): ProgressEntry => ({ ...base, levels, highestDifficulty });
+
+  it("passed beats attempted per difficulty and best score is the max, nothing is lost", () => {
+    const local = withLevels(e("a", "completed", 100), [
+      { difficulty: "easy", status: "passed", bestScore: 100 },
+      { difficulty: "hard", status: "attempted", bestScore: 40 },
+    ], "easy");
+    const remote = withLevels(e("a", "completed", 100), [
+      { difficulty: "easy", status: "attempted", bestScore: 70 },
+      { difficulty: "medium", status: "passed", bestScore: 100 },
+      { difficulty: "hard", status: "attempted", bestScore: 60 },
+    ], "medium");
+    const r = mergeProgress([local], [remote]);
+    expect(r.merged[0]?.levels).toEqual([
+      { difficulty: "easy", status: "passed", bestScore: 100 },
+      { difficulty: "medium", status: "passed", bestScore: 100 },
+      { difficulty: "hard", status: "attempted", bestScore: 60 },
+    ]);
+    expect(r.merged[0]?.highestDifficulty).toBe("medium");
+    expect(r.toUpload).toHaveLength(1);
+  });
+
+  it("highestDifficulty only goes up", () => {
+    const local = withLevels(e("a", "completed", 100), [], "easy");
+    const remote = withLevels(e("a", "completed", 100), [], "hard");
+    const r = mergeProgress([local], [remote]);
+    expect(r.merged[0]?.highestDifficulty).toBe("hard");
+    expect(r.toUpload).toEqual([]);
+    expect(mergeProgress([remote], [local]).merged[0]?.highestDifficulty).toBe("hard");
+  });
+
+  it("a guest-only lesson keeps its levels and is uploaded", () => {
+    const local = withLevels(e("a", "completed", 100), [{ difficulty: "easy", status: "passed", bestScore: 100 }], "easy");
+    const r = mergeProgress([local], []);
+    expect(r.merged).toEqual([local]);
+    expect(r.toUpload).toEqual([local]);
+  });
+
+  it("uploads when only the local levels add something (same status and score)", () => {
+    const local = withLevels(e("a", "completed", 100), [{ difficulty: "hard", status: "passed", bestScore: 100 }], "hard");
+    const remote = e("a", "completed", 100);
+    const r = mergeProgress([local], [remote]);
+    expect(r.toUpload).toHaveLength(1);
+    expect(r.merged[0]).toMatchObject({ highestDifficulty: "hard", levels: [{ difficulty: "hard", status: "passed" }] });
+  });
+
+  it("merging is idempotent: a second run uploads nothing and gives the same result", () => {
+    const local = withLevels(e("a", "completed", 100), [{ difficulty: "easy", status: "passed", bestScore: 100 }], "easy");
+    const remote = withLevels(e("a", "in_progress", 50), [{ difficulty: "medium", status: "attempted", bestScore: 50 }]);
+    const first = mergeProgress([local], [remote]);
+    const second = mergeProgress([local], first.merged);
+    expect(second.merged).toEqual(first.merged);
+    expect(second.toUpload).toEqual([]);
+  });
+
+  it("entries without the new fields (old data) merge as before and gain none", () => {
+    const r = mergeProgress([e("a", "completed", 5)], [e("a", "in_progress", 5)]);
+    expect(r.merged[0]).not.toHaveProperty("levels");
+    expect(r.merged[0]).not.toHaveProperty("highestDifficulty");
+  });
+
+  it("does not mutate level arrays of the inputs", () => {
+    const local = withLevels(e("a", "completed", 5), [{ difficulty: "easy", status: "passed", bestScore: 5 }], "easy");
+    const remote = withLevels(e("a", "in_progress", 1), [{ difficulty: "easy", status: "attempted", bestScore: 1 }]);
+    const l = structuredClone(local);
+    const m = structuredClone(remote);
+    mergeProgress([local], [remote]);
+    expect(local).toEqual(l);
+    expect(remote).toEqual(m);
+  });
+});
+
