@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { API_URL } from "./api";
-import { ACCESS_COOKIE, REFRESH_COOKIE, type BffDeps, type BffResult, type SessionCookies } from "./bff";
+import { ACCESS_COOKIE, REFRESH_COOKIE, isAllowedOrigin, type BffDeps, type BffResult, type SessionCookies } from "./bff";
 
 /** Server-only glue between route handlers and the pure logic in bff.ts. */
 export const bffDeps = (): BffDeps => ({
@@ -25,3 +25,9 @@ export const toResponse = (result: BffResult): NextResponse => {
   }
   return res;
 };
+
+/** CSRF guard for cookie-authenticated mutations: a 403 response, or null when the request may proceed. */
+export const csrfGuard = (req: NextRequest): NextResponse | null =>
+  isAllowedOrigin(req.method, req.headers.get("origin"), req.nextUrl.origin, process.env["WEB_ORIGIN"])
+    ? null
+    : NextResponse.json({ message: "Forbidden" }, { status: 403 });

@@ -115,6 +115,11 @@ const doRefresh = async (deps: BffDeps, refreshToken: string): Promise<RefreshOu
   return parsed.success ? { kind: "ok", tokens: parsed.data } : { kind: "unavailable" };
 };
 
+/** Forgets the cached refresh result for a token (called on logout). */
+export const forgetRefresh = (refreshToken: string): void => {
+  recent.delete(refreshToken);
+};
+
 export const refreshOnce = (deps: BffDeps, refreshToken: string, now: number = Date.now()): Promise<RefreshOutcome> => {
   for (const [key, entry] of recent) if (now - entry.at > REUSE_MS) recent.delete(key);
   const existing = recent.get(refreshToken);
@@ -181,6 +186,8 @@ export const callWithSession = async (deps: BffDeps, session: SessionCookies, re
     res = await send();
     if (!res) return UNAVAILABLE;
   }
+  // Still 401 with a freshly rotated token: the session is over, drop the cookies.
+  if (res.status === 401 && ops.length > 0) return SESSION_EXPIRED(deps.secure);
   return relay(res, ops);
 };
 
@@ -190,7 +197,13 @@ export const callWithSession = async (deps: BffDeps, session: SessionCookies, re
 export const getSession = async (deps: BffDeps, session: SessionCookies): Promise<BffResult> => {
   const result = await callWithSession(deps, session, { method: "GET", path: "/me" });
   if (result.status !== 200) return result;
-  const user = meSchema.safeParse(JSON.parse(result.body) as unknown);
+  let data: unknown;
+  try {
+    data = JSON.parse(result.body) as unknown;
+  } catch {
+    return { ...json(502, { message: "Bad response from API" }), ops: result.ops }; // keep rotated cookies
+  }
+  const user = meSchema.safeParse(data);
   if (!user.success) return { ...json(502, { message: "Bad response from API" }), ops: result.ops };
   return { ...json(200, { user: user.data }), ops: result.ops };
 };
@@ -228,6 +241,7 @@ export const login = async (deps: BffDeps, input: LoginInput, mockAllowed: boole
 /** Revokes the refresh token on the API (best effort) and always clears the cookies (AC7). */
 export const logout = async (deps: BffDeps, session: SessionCookies): Promise<BffResult> => {
   if (session.refresh) {
+    forgetRefresh(session.refresh);
     await callApi(deps, "/auth/logout", { method: "POST", body: JSON.stringify({ refreshToken: session.refresh }) });
   }
   return { status: 204, body: "", contentType: null, ops: clearCookieOps(deps.secure) };
@@ -238,4 +252,57 @@ export const meProxyPath = (segments: readonly string[], search: string): string
   if (segments.length === 0) return null;
   for (const s of segments) if (s === "" || s === "." || s === ".." || s.includes("/") || s.includes("\\")) return null;
   return `/me/${segments.map(encodeURIComponent).join("/")}${search}`;
+};
+
+// ---- CSRF and body limits ------------------------------------------------------------------------
+
+/** Max request body the proxy forwards. */
+export const MAX_BODY_BYTES = 64 * 1024;
+
+/**
+ * Cookie-authenticated mutations must come from our own origin. A missing Origin header (same-site or
+ * non-browser client) passes; a present one must equal the request origin or WEB_ORIGIN when set.
+ */
+export const isAllowedOrigin = (
+  method: string,
+  origin: string | null,
+  requestOrigin: string,
+  webOrigin?: string | undefined,
+): boolean => {
+  if (method === "GET" || method === "HEAD") return true;
+  if (origin === null) return true;
+  return origin === (webOrigin ? webOrigin.replace(/\/+$/, "") : requestOrigin);
+};
+
+export type BodyRead = { ok: true; text: string } | { ok: false };
+
+/** Reads a request body, failing once it exceeds `max` bytes. */
+export const readLimitedBody = async (
+  stream: ReadableStream<Uint8Array> | null,
+  contentLength: string | null,
+  max: number = MAX_BODY_BYTES,
+): Promise<BodyRead> => {
+  const declared = contentLength === null ? NaN : Number(contentLength);
+  if (Number.isFinite(declared) && declared > max) return { ok: false };
+  if (!stream) return { ok: true, text: "" };
+  const reader = stream.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > max) {
+      await reader.cancel().catch(() => undefined);
+      return { ok: false };
+    }
+    chunks.push(value);
+  }
+  const all = new Uint8Array(total);
+  let at = 0;
+  for (const c of chunks) {
+    all.set(c, at);
+    at += c.byteLength;
+  }
+  return { ok: true, text: new TextDecoder().decode(all) };
 };

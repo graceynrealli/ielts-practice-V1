@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ACCESS_COOKIE, REFRESH_COOKIE, callWithSession, clearCookieOps, getSession, isMockEnabled, login, logout,
-  meProxyPath, parseLoginBody, tokenCookieOps, type BffDeps,
+  meProxyPath, parseLoginBody, isAllowedOrigin, readLimitedBody, refreshOnce, MAX_BODY_BYTES, tokenCookieOps, type BffDeps,
 } from "./bff";
 
 type Call = { url: string; method: string; auth: string | null; body: string | null };
@@ -118,6 +118,14 @@ describe("callWithSession", () => {
     expect(calls.filter((c) => c.url === "/auth/refresh")).toHaveLength(1);
   });
 
+  it("clears the cookies when the retry after a refresh is still 401", async () => {
+    const { deps } = fake((url) => (url === "/auth/refresh" ? reply(200, tokens(7)) : reply(401)));
+    const r = await callWithSession(deps, { access: "old", refresh: "rt-still401" }, { method: "GET", path: "/me/x" });
+    expect(r.status).toBe(401);
+    expect(r.ops).toHaveLength(2);
+    expect(r.ops.every((o) => o.kind === "clear")).toBe(true);
+  });
+
   it("answers 503 when the API is unreachable", async () => {
     const deps: BffDeps = { apiUrl: "http://api.test", secure: false, fetch: async () => { throw new Error("down"); } };
     const r = await callWithSession(deps, { access: "a", refresh: "r" }, { method: "GET", path: "/me/x" });
@@ -135,6 +143,46 @@ describe("getSession", () => {
   it("returns 401 for a guest", async () => {
     const { deps } = fake(() => reply(200, me));
     expect((await getSession(deps, {})).status).toBe(401);
+  });
+});
+
+describe("getSession with a broken body", () => {
+  it("answers 502 and keeps the rotated cookies", async () => {
+    const { deps } = fake((url, c) => {
+      if (url === "/auth/refresh") return reply(200, tokens(8));
+      if (c.auth === "Bearer at8") return new Response("not json", { status: 200 });
+      return reply(401);
+    });
+    const r = await getSession(deps, { access: "old", refresh: "rt-broken" });
+    expect(r.status).toBe(502);
+    expect(r.ops.map((o) => o.kind)).toEqual(["set", "set"]);
+  });
+});
+
+describe("isAllowedOrigin", () => {
+  it("lets safe methods and missing Origin through", () => {
+    expect(isAllowedOrigin("GET", "https://evil.test", "https://a.test")).toBe(true);
+    expect(isAllowedOrigin("POST", null, "https://a.test")).toBe(true);
+  });
+  it("requires a matching Origin on mutations", () => {
+    expect(isAllowedOrigin("POST", "https://a.test", "https://a.test")).toBe(true);
+    expect(isAllowedOrigin("PUT", "https://evil.test", "https://a.test")).toBe(false);
+  });
+  it("prefers WEB_ORIGIN when set", () => {
+    expect(isAllowedOrigin("POST", "https://web.test", "http://internal:3000", "https://web.test/")).toBe(true);
+    expect(isAllowedOrigin("POST", "http://internal:3000", "http://internal:3000", "https://web.test")).toBe(false);
+  });
+});
+
+describe("readLimitedBody", () => {
+  const streamOf = (text: string) => new Response(text).body;
+  it("reads small bodies", async () => {
+    expect(await readLimitedBody(streamOf("hello"), "5")).toEqual({ ok: true, text: "hello" });
+  });
+  it("rejects by declared length and by actual size", async () => {
+    expect(await readLimitedBody(streamOf("x"), String(MAX_BODY_BYTES + 1))).toEqual({ ok: false });
+    expect(await readLimitedBody(streamOf("x".repeat(MAX_BODY_BYTES + 1)), null)).toEqual({ ok: false });
+    expect((await readLimitedBody(streamOf("x".repeat(MAX_BODY_BYTES)), null)).ok).toBe(true);
   });
 });
 
@@ -181,6 +229,13 @@ describe("logout", () => {
     expect(r.ops.every((o) => o.kind === "clear")).toBe(true);
     expect(calls[0]).toMatchObject({ url: "/auth/logout", method: "POST" });
     expect(JSON.parse(calls[0]?.body ?? "{}")).toEqual({ refreshToken: "rt1" });
+  });
+  it("drops the cached refresh result for that token", async () => {
+    const { deps, calls } = fake((url) => (url === "/auth/refresh" ? reply(200, tokens(9)) : reply(204)));
+    await refreshOnce(deps, "rt-cache");
+    await logout(deps, { refresh: "rt-cache" });
+    await refreshOnce(deps, "rt-cache");
+    expect(calls.filter((c) => c.url === "/auth/refresh")).toHaveLength(2);
   });
   it("still clears cookies when the API is down or there is no cookie", async () => {
     const down: BffDeps = { apiUrl: "http://api.test", secure: true, fetch: async () => { throw new Error("down"); } };
