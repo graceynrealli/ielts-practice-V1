@@ -1,5 +1,6 @@
 import type { Section } from "@ielts/shared";
 import { InlineText } from "./inline-text";
+import { Mascot } from "./practice/mascot";
 
 /** One block of lesson theory. Used by the learner page and the admin preview. */
 export const SectionView = ({ section }: { section: Section }) => {
@@ -38,8 +39,11 @@ export const SectionView = ({ section }: { section: Section }) => {
     case "tip":
       return (
         <aside className={`tip tip-${section.kind}`}>
-          {section.title && <strong>{section.title}</strong>}
-          <p className="prose"><InlineText text={section.body} /></p>
+          <Mascot mood={section.kind === "warning" ? "worry" : "happy"} size={44} />
+          <div>
+            {section.title && <strong>{section.title}</strong>}
+            <p className="prose"><InlineText text={section.body} /></p>
+          </div>
         </aside>
       );
   }

@@ -1,9 +1,14 @@
+import { Mascot } from "../../components/practice/mascot";
+
 export const metadata = { title: "Chính sách quyền riêng tư | IELTS Practice" };
 
 const PrivacyPage = () => (
-  <article>
+  <article className="card prose2">
+    <header className="les-head">
+      <Mascot mood="happy" size={56} />
+      <h1>Chính sách quyền riêng tư</h1>
+    </header>
     <p className="tip tip-warning">Bản nháp chờ duyệt. Nội dung có thể thay đổi trước khi công bố.</p>
-    <h1>Chính sách quyền riêng tư</h1>
 
     <h2>Chúng tôi lưu gì</h2>
     <p>Khi bạn đăng nhập bằng Google, chúng tôi chỉ lưu:</p>

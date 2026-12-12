@@ -1,5 +1,6 @@
+import type { ProgressEntry } from "@ielts/shared";
 import { describe, expect, it } from "vitest";
-import { parseTrack, progressByLesson, statusOf } from "./tracks";
+import { nodeLabel, nodeState, parseTrack, pathOffset, progressByLesson, statusOf } from "./tracks";
 
 describe("parseTrack", () => {
   it("accepts known tracks", () => {
@@ -20,5 +21,32 @@ describe("progress helpers", () => {
   it("reports not_started when there is no entry", () => {
     expect(statusOf(undefined)).toBe("not_started");
     expect(statusOf(entry)).toBe("completed");
+  });
+});
+
+describe("path nodes", () => {
+  const entry = (status: ProgressEntry["status"]): ProgressEntry => ({ lessonId: "a", status, score: null, updatedAt: "2026-01-01T00:00:00Z" });
+
+  it("completed is done even when it is the next lesson", () => {
+    expect(nodeState(entry("completed"), true)).toBe("done");
+  });
+
+  it("the next lesson is current, everything else is todo", () => {
+    expect(nodeState(undefined, true)).toBe("current");
+    expect(nodeState(entry("in_progress"), true)).toBe("current");
+    expect(nodeState(entry("in_progress"), false)).toBe("learning");
+    expect(nodeState(undefined, false)).toBe("todo");
+  });
+
+  it("labels follow real progress", () => {
+    expect(nodeLabel("done", entry("completed"))).toBe("Đã xong");
+    expect(nodeLabel("learning", entry("in_progress"))).toBe("Đang học");
+    expect(nodeLabel("current", entry("in_progress"))).toBe("Đang học");
+    expect(nodeLabel("current", undefined)).toBe("Bài tiếp theo");
+    expect(nodeLabel("todo", undefined)).toBe("Chưa học");
+  });
+
+  it("winds the path and repeats every six nodes", () => {
+    expect([0, 1, 2, 3, 4, 5, 6, 7].map(pathOffset)).toEqual([0, -46, 46, -30, 30, 0, 0, -46]);
   });
 });
