@@ -50,7 +50,7 @@ th { background: #f1efe7; }
 .feedback-right { background: #c9f0d3; }
 .feedback-wrong { background: #ffd9d2; }
 .feedback-neutral { background: #e8eefc; }
-.focus-target:focus { outline: none; }
+.focus-target:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .field textarea { resize: vertical; width: 100%; }
 .field input { width: 100%; }
 .btn-small { min-height: 44px; margin-top: 8px; font-size: 1rem; }

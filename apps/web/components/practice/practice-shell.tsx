@@ -30,7 +30,12 @@ export const PracticeShell = ({ lesson, nextSlug = null }: Props) => {
 
   // Keyboard and screen reader users: follow the screen. After "Kiểm tra" go to the feedback,
   // after "Câu tiếp" go to the new question.
+  const mounted = useRef(false);
   useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
     if (state.phase === "checked") feedbackRef.current?.focus();
     else if (state.phase === "answering") questionRef.current?.focus();
   }, [state.phase, state.levelIndex, state.itemIndex, round]);
