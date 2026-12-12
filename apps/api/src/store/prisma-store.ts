@@ -1,7 +1,7 @@
 import { Injectable, OnModuleDestroy } from "@nestjs/common";
 import { Prisma, PrismaClient } from "@prisma/client";
 import { progressStatusSchema, type ProgressStatus } from "@ielts/shared";
-import type { ProgressRecord, Store, UserRecord } from "./store";
+import type { AttemptRecord, ListAttemptsOptions, ProgressRecord, Store, UserCounts, UserRecord } from "./store";
 
 @Injectable()
 export class PrismaStore implements Store, OnModuleDestroy {
@@ -88,5 +88,27 @@ export class PrismaStore implements Store, OnModuleDestroy {
       }
       throw error;
     }
+  }
+
+  async listAttempts(userId: string, { limit, lessonId }: ListAttemptsOptions): Promise<AttemptRecord[]> {
+    return this.db.attempt.findMany({
+      where: { userId, ...(lessonId === undefined ? {} : { lessonId }) },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      take: limit,
+      select: { id: true, lessonId: true, score: true, createdAt: true },
+    });
+  }
+
+  async listAttemptDates(userId: string): Promise<Date[]> {
+    const rows = await this.db.attempt.findMany({ where: { userId }, select: { createdAt: true } });
+    return rows.map((r) => r.createdAt);
+  }
+
+  async countUserActivity(userId: string): Promise<UserCounts> {
+    const [attemptsCount, completedLessons] = await Promise.all([
+      this.db.attempt.count({ where: { userId } }),
+      this.db.progress.count({ where: { userId, status: "completed" } }),
+    ]);
+    return { attemptsCount, completedLessons };
   }
 }

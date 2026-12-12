@@ -73,4 +73,21 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaStore (postgres)", () => {
     ]);
     expect(x.id).toBe(y.id);
   });
+
+  it("lists attempts newest first per user, filters by lesson, counts activity", async () => {
+    const mine = await store.upsertUserByGoogle(`${sub}-l1`, "l1@example.com", "L1");
+    const other = await store.upsertUserByGoogle(`${sub}-l2`, "l2@example.com", "L2");
+    expect(await store.listAttempts(mine.id, { limit: 20 })).toEqual([]);
+    const a = await store.createAttempt(mine.id, "lesson-x", {}, 10);
+    await new Promise((r) => setTimeout(r, 5));
+    const b = await store.createAttempt(mine.id, "lesson-y", {}, 20);
+    await store.createAttempt(other.id, "lesson-x", {}, 99);
+    expect((await store.listAttempts(mine.id, { limit: 20 })).map((r) => r.id)).toEqual([b.id, a.id]);
+    expect((await store.listAttempts(mine.id, { limit: 1 })).map((r) => r.id)).toEqual([b.id]);
+    expect((await store.listAttempts(mine.id, { limit: 20, lessonId: "lesson-x" })).map((r) => r.id)).toEqual([a.id]);
+    expect(await store.listAttemptDates(mine.id)).toHaveLength(2);
+    await store.upsertProgress(mine.id, "lesson-x", "completed", 10);
+    await store.upsertProgress(mine.id, "lesson-y", "in_progress", null);
+    expect(await store.countUserActivity(mine.id)).toEqual({ attemptsCount: 2, completedLessons: 1 });
+  });
 });

@@ -3,6 +3,10 @@ import type { ProgressStatus } from "@ielts/shared";
 export type UserRecord = { id: string; googleSub: string; email: string; name: string };
 export type ProgressRecord = { lessonId: string; status: ProgressStatus; score: number | null; updatedAt: Date };
 
+export type AttemptRecord = { id: string; lessonId: string; score: number; createdAt: Date };
+export type ListAttemptsOptions = { limit: number; lessonId?: string };
+export type UserCounts = { attemptsCount: number; completedLessons: number };
+
 export type Store = {
   upsertUserByGoogle(googleSub: string, email: string, name: string): Promise<UserRecord>;
   findUser(id: string): Promise<UserRecord | null>;
@@ -22,6 +26,11 @@ export type Store = {
     score: number,
     clientAttemptId?: string,
   ): Promise<{ id: string }>;
+  /** Only the caller's attempts (no answers), newest first. */
+  listAttempts(userId: string, options: ListAttemptsOptions): Promise<AttemptRecord[]>;
+  /** Creation times of all the caller's attempts (for streaks). */
+  listAttemptDates(userId: string): Promise<Date[]>;
+  countUserActivity(userId: string): Promise<UserCounts>;
 };
 
 export const STORE = Symbol("STORE");

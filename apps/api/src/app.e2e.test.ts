@@ -239,5 +239,63 @@ describe("api", () => {
       expect(res.status).toBe(201);
       expect(store.attempts).toHaveLength(1);
     });
+
+    describe("attempts and stats", () => {
+      const getAs = (path: string, token?: string) => {
+        const req = request(app.getHttpServer()).get(path);
+        return token ? req.set({ Authorization: `Bearer ${token}` }) : req;
+      };
+
+      it("requires a token", async () => {
+        expect((await getAs("/me/attempts")).status).toBe(401);
+        expect((await getAs("/me/stats")).status).toBe(401);
+      });
+
+      it("returns empty list and zero stats for a new user", async () => {
+        const { accessToken } = await login();
+        const list = await getAs("/me/attempts", accessToken);
+        expect(list.status).toBe(200);
+        expect(list.body).toEqual([]);
+        const stats = await getAs("/me/stats", accessToken);
+        expect(stats.body).toEqual({ currentStreakDays: 0, longestStreakDays: 0, completedLessons: 0, attemptsCount: 0 });
+      });
+
+      it("lists newest first, filters, limits and never leaks other users", async () => {
+        const { accessToken } = await login();
+        const me = (await getAs("/me", accessToken)).body as { id: string };
+        const post = (score: number, lessonId = LESSON_ID) =>
+          request(app.getHttpServer()).post("/me/attempts").set({ Authorization: `Bearer ${accessToken}` }).send({ lessonId, answers: {}, score });
+        await post(10);
+        await post(20);
+        await post(30);
+        store.attempts[0]!.createdAt = new Date(Date.now() - 3000);
+        store.attempts[1]!.createdAt = new Date(Date.now() - 2000);
+        store.attempts[2]!.createdAt = new Date(Date.now() - 1000);
+        store.attempts.push({ id: "other", userId: "someone-else", lessonId: LESSON_ID, score: 99, createdAt: new Date() });
+
+        const list = await getAs("/me/attempts", accessToken);
+        expect(list.body.map((a: { score: number }) => a.score)).toEqual([30, 20, 10]);
+        expect(JSON.stringify(list.body)).not.toContain("other");
+        expect(list.body[0]).not.toHaveProperty("answers");
+        expect(me.id).not.toBe("someone-else");
+
+        expect((await getAs("/me/attempts?limit=2", accessToken)).body).toHaveLength(2);
+        expect((await getAs("/me/attempts?lessonId=unknown", accessToken)).body).toEqual([]);
+        expect((await getAs(`/me/attempts?lessonId=${LESSON_ID}`, accessToken)).body).toHaveLength(3);
+        for (const bad of ["limit=0", "limit=51", "limit=abc"]) {
+          expect((await getAs(`/me/attempts?${bad}`, accessToken)).status).toBe(400);
+        }
+        const stats = await getAs("/me/stats", accessToken);
+        expect(stats.body).toMatchObject({ attemptsCount: 3, currentStreakDays: 1, longestStreakDays: 1 });
+        expect((await getAs("/me/stats?tzOffsetMinutes=900", accessToken)).status).toBe(400);
+        expect((await getAs("/me/stats?tzOffsetMinutes=0", accessToken)).status).toBe(200);
+      });
+
+      it("counts completed lessons", async () => {
+        const { accessToken } = await login();
+        await request(app.getHttpServer()).put(`/me/progress/${LESSON_ID}`).set({ Authorization: `Bearer ${accessToken}` }).send({ status: "completed", score: 80 });
+        expect((await getAs("/me/stats", accessToken)).body.completedLessons).toBe(1);
+      });
+    });
   });
 });

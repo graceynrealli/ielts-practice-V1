@@ -47,6 +47,7 @@ model Attempt {
 
   @@unique([userId, clientAttemptId])
   @@index([userId, lessonId])
+  @@index([userId, createdAt])
   @@map("attempts")
 }
 
