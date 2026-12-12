@@ -27,9 +27,9 @@ Dùng chung các tên sau (đổi nếu bạn đặt tên khác):
 1. Vào https://vercel.com, bấm **Sign Up**, chọn **Continue with GitHub** (gói Hobby miễn phí đủ cho giai đoạn này).
 2. Bấm **Add New...** -> **Project**, chọn repo `graceynrealli/ielts-practice-V1` -> **Import**. (Nếu không thấy repo: bấm **Adjust GitHub App Permissions** và cho Vercel truy cập repo này.)
 3. Ở màn cấu hình:
-   - **Root Directory**: bấm **Edit**, chọn `apps/web`.
+   - **Root Directory**: bấm vào ô đang hiện `./` (hoặc nút **Edit** nếu giao diện có), chọn thư mục `apps/web` rồi xác nhận. Khi đó **Application Preset** tự chuyển thành **Next.js**; nếu vẫn là `Other`, chọn Next.js bằng tay.
    - **Framework Preset**: Next.js (tự nhận).
-   - Mở **Build and Output Settings**, giữ mặc định. Trong **Root Directory** (hoặc Settings -> General sau này) bảo đảm bật **Include source files outside of the Root Directory in the Build Step**, vì web dùng chung code `packages/shared` ở ngoài `apps/web`.
+   - Mở **Build and Output Settings**, giữ mặc định. Trong Settings -> General của project, bảo đảm bật **Include source files outside of the Root Directory in the Build Step**, vì web dùng chung code `packages/shared` ở ngoài `apps/web`.
    - Chưa cần điền biến môi trường lúc này.
 4. Bấm **Deploy**. Lần đầu có thể lỗi hoặc không gọi được API vì chưa có biến; không sao. Điều quan trọng là bạn có địa chỉ `https://....vercel.app` (xem ở **Domains**). Ghi lại, gọi là `WEB_URL`.
 
