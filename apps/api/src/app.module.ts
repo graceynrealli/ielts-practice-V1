@@ -16,6 +16,7 @@ import { HealthController } from "./health.controller";
 import { LessonsController } from "./lessons/lessons.controller";
 import { LessonsService } from "./lessons/lessons.service";
 import { MeController } from "./me/me.controller";
+import { XpConfigService } from "./xp/xp-config.service";
 import { XpController } from "./xp/xp.controller";
 import { PrismaStore } from "./store/prisma-store";
 import { STORE } from "./store/store";
@@ -36,6 +37,7 @@ import { STORE } from "./store/store";
     AuthService,
     LessonsService,
     CmsService,
+    XpConfigService,
     JwtAuthGuard,
     PermissionGuard,
     { provide: APP_GUARD, useClass: ThrottlerGuard },

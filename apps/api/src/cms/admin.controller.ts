@@ -3,6 +3,7 @@ import { z } from "zod";
 import { roleInputSchema, saveContentSchema, type Permission } from "@ielts/shared";
 import { parseBody } from "../auth/parse";
 import { JwtAuthGuard, type AuthedRequest } from "../auth/jwt-auth.guard";
+import { XpConfigService } from "../xp/xp-config.service";
 import { CmsService } from "./cms.service";
 import { AnySignedInUser, PermissionGuard, RequirePermission } from "./permission.guard";
 
@@ -17,7 +18,10 @@ const createLessonSchema = z.object({ content: z.unknown() });
 @Controller("admin")
 @UseGuards(JwtAuthGuard, PermissionGuard)
 export class AdminController {
-  constructor(private readonly cms: CmsService) {}
+  constructor(
+    private readonly cms: CmsService,
+    private readonly xp: XpConfigService,
+  ) {}
 
   @Get("me")
   @AnySignedInUser()
@@ -112,6 +116,18 @@ export class AdminController {
   @RequirePermission("role.manage")
   updateRole(@Req() request: AuthedRequest, @Param("roleId") roleId: string, @Body() body: unknown) {
     return this.cms.updateRole(roleId, parseBody(roleInputSchema, body), actor(request));
+  }
+
+  @Get("xp-config")
+  @RequirePermission("xp.manage")
+  xpConfig() {
+    return this.xp.get();
+  }
+
+  @Put("xp-config")
+  @RequirePermission("xp.manage")
+  saveXpConfig(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.xp.update(body, actor(request));
   }
 
   @Get("audit")
