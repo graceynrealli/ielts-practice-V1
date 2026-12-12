@@ -24,6 +24,7 @@ import { LOGOUT_ERROR_MESSAGE, performLogout, unsentMessage } from "./logout-flo
 import { claimQueue, mergeNotice } from "./merge-guest";
 import { markStarted as markStartedImpl, pendingCount, saveResult as saveResultImpl, statusAfterFlush, type FinishInput, type SaveStatus } from "./save-result";
 import { deviceStore } from "./storage";
+import type { XpReceipt } from "./xp-view";
 import { flushQueue } from "./sync-queue";
 import { tokenStore } from "./token-store";
 
@@ -47,7 +48,10 @@ export interface Session {
   saveStatus: SaveStatus;
   pending: number;
   markStarted: (lessonId: string) => Promise<void>;
-  saveResult: (input: FinishInput) => Promise<void>;
+  /** Saves a finished run; resolves with the XP the result screen shows. */
+  saveResult: (input: FinishInput) => Promise<XpReceipt>;
+  /** Counts up on every save: lets the XP chip reload at once, even when the save status did not change. */
+  savedCount: number;
   retrySync: () => Promise<void>;
 }
 
@@ -57,7 +61,7 @@ const noop = async (): Promise<void> => {};
 const GUEST_SESSION: Session = {
   ready: true, user: null, notice: null, dismissNotice: () => {}, error: null, busy: false,
   googleConfigured: false, mockEnabled: false, signInGoogle: () => {}, signInMock: () => {}, signOut: () => {},
-  saveStatus: "idle", pending: 0, markStarted: noop, saveResult: noop, retrySync: noop,
+  saveStatus: "idle", pending: 0, markStarted: noop, saveResult: async () => ({ kind: "unknown" }), savedCount: 0, retrySync: noop,
 };
 
 const SessionContext = createContext<Session>(GUEST_SESSION);
@@ -107,6 +111,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [busy, setBusy] = useState(false);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   const [pending, setPending] = useState(0);
+  const [savedCount, setSavedCount] = useState(0);
   const userRef = useRef<Me | null>(null);
   const promptRef = useRef<(() => Promise<unknown>) | null>(null);
 
@@ -122,8 +127,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const sync = useCallback(async (me: Me): Promise<void> => {
     const { merge, flush } = await syncAccount(deviceStore, me, mergeApi, sendSyncJob);
     if (userRef.current?.id !== me.id) return; // signed out meanwhile
-    if (merge.status === "merged") setNotice(mergeNotice(merge.lessons, merge.skipped));
+    if (merge.status === "merged") setNotice(mergeNotice(merge.lessons, merge.skipped, { server: merge.xp, guest: merge.guestXp }));
     setPending(flush.pending);
+    if (flush.sent > 0 || merge.status === "merged") setSavedCount((n) => n + 1);
     if (flush.dropped > 0) setSaveStatus("dropped");
     else if (flush.pending > 0) setSaveStatus("queued");
   }, []);
@@ -227,10 +233,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     await markStartedImpl({ ...deps(), putProgress: async (id, update) => { await api.putProgress(id, update); } }, lessonId);
   }, [deps]);
 
-  const saveResult = useCallback(async (input: FinishInput): Promise<void> => {
-    const status = await saveResultImpl(deps(), input);
+  const saveResult = useCallback(async (input: FinishInput): Promise<XpReceipt> => {
+    const { status, receipt } = await saveResultImpl(deps(), input);
     setSaveStatus(status);
     setPending(await pendingCount(deviceStore));
+    setSavedCount((n) => n + 1);
+    return receipt;
   }, [deps]);
 
   const retrySync = useCallback(async (): Promise<void> => {
@@ -240,12 +248,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const { sent, dropped, pending: left } = await flushQueue(deviceStore, sendSyncJob);
     setPending(left);
     setSaveStatus(statusAfterFlush(left, sent, dropped));
+    if (sent > 0) setSavedCount((n) => n + 1);
   }, []);
 
   const value = useMemo<Session>(() => ({
     ready, user, notice, dismissNotice: () => setNotice(null), error, busy, googleConfigured, mockEnabled: MOCK_ENABLED,
-    signInGoogle, signInMock, signOut, saveStatus, pending, markStarted, saveResult, retrySync,
-  }), [ready, user, notice, error, busy, googleConfigured, signInGoogle, signInMock, signOut, saveStatus, pending, markStarted, saveResult, retrySync]);
+    signInGoogle, signInMock, signOut, saveStatus, pending, markStarted, saveResult, savedCount, retrySync,
+  }), [ready, user, notice, error, busy, googleConfigured, signInGoogle, signInMock, signOut, saveStatus, pending, markStarted, saveResult, savedCount, retrySync]);
 
   return (
     <SessionContext.Provider value={value}>

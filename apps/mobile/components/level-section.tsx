@@ -2,7 +2,7 @@ import { useRouter } from "expo-router";
 import { levelProgressLabel, type LevelProgress, type ProgressEntry } from "@ielts/shared";
 import { StyleSheet, View } from "react-native";
 import { Text } from "./text";
-import { STATUS_LABELS, bestScoreLabel, statusOf } from "../lib/me-data";
+import { STATUS_LABELS, bestScoreLabel, highestBadge, statusOf } from "../lib/me-data";
 import { nodeState, pathOffset } from "../lib/path-layout";
 import { LEVEL_LABELS, LEVEL_ORDER, type LevelRow } from "../lib/roadmap";
 import { PathNode } from "./path-node";
@@ -43,6 +43,7 @@ export function LevelSection({ row, summary, progress, currentId = null, current
           const entry = progress?.get(lesson.id);
           const status = progress ? statusOf(entry) : null;
           const best = bestScoreLabel(entry);
+          const badge = highestBadge(entry);
           const state = nodeState(lesson.id, currentId, progress ?? null);
           return (
             <PathNode
@@ -50,9 +51,10 @@ export function LevelSection({ row, summary, progress, currentId = null, current
               state={state}
               title={lesson.title}
               detail={best}
+              badge={badge}
               bubble={currentKind === "continue" ? "HỌC TIẾP" : "BẮT ĐẦU"}
               offset={pathOffset(index, width)}
-              accessibilityLabel={`Bài: ${lesson.title}${status ? `, ${STATUS_LABELS[status]}` : ""}${best ? `, ${best}` : ""}${state === "current" ? ", bài tiếp theo" : ""}`}
+              accessibilityLabel={`Bài: ${lesson.title}${status ? `, ${STATUS_LABELS[status]}` : ""}${best ? `, ${best}` : ""}${badge ? `, mức cao nhất đã đạt: ${badge.replace("Mức ", "")}` : ""}${state === "current" ? ", bài tiếp theo" : ""}`}
               onPress={() => router.push({ pathname: "/lessons/[slug]", params: { slug: lesson.slug } })}
             />
           );

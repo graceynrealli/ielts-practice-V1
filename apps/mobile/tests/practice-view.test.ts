@@ -1,7 +1,7 @@
 import { initialState, startRetry, type Exercise, type PracticeResult } from "@ielts/shared";
 import {
   bubbleQuestion, continueLabel, introFacts, lastAnswerWrong, moodFor, progressFraction, progressLabel, scoreLine,
-  sheetTitle, sheetTone, timedOutCount, verdictLabel, xpOf,
+  sheetTitle, sheetTone, timedOutCount, verdictLabel,
 } from "../lib/practice-view";
 
 const exercises: Exercise[] = [
@@ -88,8 +88,7 @@ describe("practice-view (game UI)", () => {
     expect(introFacts(open).time).toBe("không tính giờ");
   });
 
-  it("counts display-only XP and timeouts", () => {
-    expect(xpOf([res(true), res(true), res(false), res(null)])).toBe(20);
+  it("counts timeouts", () => {
     expect(timedOutCount([res(false), withFlags({ timedOut: true })])).toBe(1);
   });
 

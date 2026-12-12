@@ -17,7 +17,7 @@ jest.mock("../lib/session", () => ({ useSession: jest.fn() }));
 const base: Session = {
   ready: true, user: null, notice: null, dismissNotice: jest.fn(), error: null, busy: false,
   googleConfigured: true, mockEnabled: false, signInGoogle: jest.fn(), signInMock: jest.fn(), signOut: jest.fn(),
-  saveStatus: "idle", pending: 0, markStarted: jest.fn(), saveResult: jest.fn(), retrySync: jest.fn(),
+  saveStatus: "idle", pending: 0, markStarted: jest.fn(), saveResult: jest.fn(), retrySync: jest.fn(), savedCount: 0,
 };
 const use = (over: Partial<Session>) => (session.useSession as jest.Mock).mockReturnValue({ ...base, ...over });
 

@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react-
 import { AccessibilityInfo } from "react-native";
 import type { Lesson } from "@ielts/shared";
 import { PracticeShell } from "../components/practice/practice-shell";
+import type { XpReceipt } from "../lib/xp-view";
 
 const lesson = {
   id: "x", slug: "x", title: "Bài X", level: "A1", order: 1, version: 1, tracks: ["grammar"], sections: [],
@@ -33,14 +34,15 @@ const mixed = {
   ],
 } as unknown as Lesson;
 
-const setup = async (l: Lesson = lesson, hasNext = false) => {
+const setup = async (l: Lesson = lesson, hasNext = false, xp: XpReceipt | null = null) => {
+  const onOtherLevel = jest.fn();
   const onFinish = jest.fn();
   const onStart = jest.fn();
   const onNext = jest.fn();
   const onRoadmap = jest.fn();
   const onExit = jest.fn();
-  await render(<PracticeShell lesson={l} hasNext={hasNext} onNext={onNext} onRoadmap={onRoadmap} onExit={onExit} onStart={onStart} onFinish={onFinish} />);
-  return { onFinish, onStart, onNext, onRoadmap, onExit };
+  await render(<PracticeShell exercises={l.exercises} difficulty="easy" xp={xp} onOtherLevel={onOtherLevel} hasNext={hasNext} onNext={onNext} onRoadmap={onRoadmap} onExit={onExit} onStart={onStart} onFinish={onFinish} />);
+  return { onFinish, onStart, onNext, onRoadmap, onExit, onOtherLevel };
 };
 
 const begin = () => fireEvent.press(screen.getByLabelText("Bắt đầu"));
@@ -85,7 +87,7 @@ describe("PracticeShell", () => {
     expect(screen.getByText("Đạt khi đúng hết")).toBeTruthy();
     await begin();
     expect(screen.getByText("Cấp 1/3 · Câu 1/1")).toBeTruthy();
-    expect(screen.getByLabelText("Thoát về bài học")).toBeTruthy();
+    expect(screen.getByLabelText("Thoát, chọn lại mức")).toBeTruthy();
   });
 
   it("keeps 'Kiểm tra' disabled until the learner answers", async () => {
@@ -99,40 +101,87 @@ describe("PracticeShell", () => {
   it("the close button leaves to the lesson", async () => {
     const { onExit } = await setup();
     await begin();
-    await fireEvent.press(screen.getByLabelText("Thoát về bài học"));
+    await fireEvent.press(screen.getByLabelText("Thoát, chọn lại mức"));
     expect(onExit).toHaveBeenCalledTimes(1);
   });
 
-  it("a failed full run: 'Chưa đạt', primary 'Làm lại cả bài', review-only retry, no next lesson", async () => {
+  it("a failed full run: 'Chưa đạt', primary 'Làm lại mức này', review-only retry, other level, no next lesson", async () => {
     const { onFinish, onRoadmap, onNext } = await setup(lesson, true);
     await play([true, false, true]);
     expect(screen.getByText("Gần được rồi!")).toBeTruthy();
-    expect(screen.getByText("✗ Chưa đạt (cần đúng hết)")).toBeTruthy();
+    expect(screen.getByText("✗ Mức Dễ: Chưa đạt (cần đúng hết)")).toBeTruthy();
     expect(screen.getByText("67%")).toBeTruthy();
     expect(screen.getByText("2/3")).toBeTruthy();
-    expect(screen.getByText("+20")).toBeTruthy();
+    expect(screen.queryByText(/XP/)).toBeNull(); // a failed run shows no XP line
     expect(screen.getByText("Câu sai (1)")).toBeTruthy();
-    expect(screen.getByLabelText("Làm lại cả bài")).toBeTruthy();
+    expect(screen.getByLabelText("Làm lại mức này")).toBeTruthy();
     expect(screen.getByLabelText("Làm lại câu sai")).toBeTruthy();
+    expect(screen.getByLabelText("Chọn mức khác")).toBeTruthy();
     expect(screen.getByText("Làm lại câu sai chỉ để ôn, không tính điểm.")).toBeTruthy();
     expect(screen.queryByLabelText("Bài tiếp theo")).toBeNull();
     expect(onFinish).toHaveBeenCalledTimes(1);
     expect(onFinish.mock.calls[0][0]).toMatchObject({ mode: "full", firstRun: null });
     expect(onFinish.mock.calls[0][0].results).toHaveLength(3);
-    await fireEvent.press(screen.getByLabelText("Về lộ trình"));
-    expect(onRoadmap).toHaveBeenCalled();
+    expect(screen.queryByLabelText("Về lộ trình")).toBeNull(); // only after a pass
+    expect(onRoadmap).not.toHaveBeenCalled();
     expect(onNext).not.toHaveBeenCalled();
   });
 
   it("a passed run: 'Đạt' and the next lesson is the primary button", async () => {
     const { onNext } = await setup(lesson, true);
     await play([true, true, true]);
-    expect(screen.getByText("Bài hoàn thành!")).toBeTruthy();
-    expect(screen.getByText("✓ Đạt")).toBeTruthy();
+    expect(screen.getByText("Xong mức Dễ!")).toBeTruthy();
+    expect(screen.getByText("✓ Mức Dễ: Đạt")).toBeTruthy();
     expect(screen.getByText("100%")).toBeTruthy();
     expect(screen.queryByLabelText("Làm lại câu sai")).toBeNull();
+    expect(screen.queryByLabelText("Làm lại mức này")).toBeNull();
+    expect(screen.getByLabelText("Chọn mức khác")).toBeTruthy();
     await fireEvent.press(screen.getByLabelText("Bài tiếp theo"));
     expect(onNext).toHaveBeenCalled();
+  });
+
+  it("a passed run without a next lesson ends with 'Về lộ trình'", async () => {
+    const { onRoadmap, onOtherLevel } = await setup(lesson, false);
+    await play([true, true, true]);
+    expect(screen.queryByLabelText("Bài tiếp theo")).toBeNull();
+    await fireEvent.press(screen.getByLabelText("Chọn mức khác"));
+    expect(onOtherLevel).toHaveBeenCalledTimes(1);
+    await fireEvent.press(screen.getByLabelText("Về lộ trình"));
+    expect(onRoadmap).toHaveBeenCalledTimes(1);
+  });
+
+  describe("XP line on the result", () => {
+    it("first pass shows the real +X XP, read as points", async () => {
+      await setup(lesson, false, { kind: "got", xpAwarded: 20, firstPass: true });
+      await play([true, true, true]);
+      expect(screen.getByText("+20 XP")).toBeTruthy();
+      expect(screen.getByLabelText("Nhận thêm 20 điểm XP")).toBeTruthy();
+      expect(screen.queryByText("+10 XP")).toBeNull();
+    });
+
+    it("shows 'Đang tính XP...' while saving, and a note when the number comes later", async () => {
+      await setup(lesson, false, null);
+      await play([true, true, true]);
+      expect(screen.getByText("Đang tính XP...")).toBeTruthy();
+    });
+
+    it("passing a level again says the XP was already received; a failed run has no XP line", async () => {
+      await setup(lesson, false, { kind: "got", xpAwarded: 0, firstPass: false });
+      await play([true, true, true]);
+      expect(screen.getByText("Bạn đã nhận XP của mức này rồi")).toBeTruthy();
+    });
+
+    it("signed in but not synced: the XP follows later", async () => {
+      await setup(lesson, false, { kind: "later" });
+      await play([true, true, true]);
+      expect(screen.getByText("XP sẽ cập nhật khi đồng bộ")).toBeTruthy();
+    });
+
+    it("a failed run never shows XP even when a receipt exists", async () => {
+      await setup(lesson, false, { kind: "got", xpAwarded: 20, firstPass: true });
+      await play([true, false, true]);
+      expect(screen.queryByText(/XP/)).toBeNull();
+    });
   });
 
   it("shows the verdict sheet with the right answer after a wrong answer", async () => {
@@ -160,8 +209,8 @@ describe("PracticeShell", () => {
     expect(onFinish).toHaveBeenCalledTimes(2);
     expect(onFinish.mock.calls[1][0].mode).toBe("retry");
     expect(onFinish.mock.calls[1][0].firstRun).toHaveLength(3);
-    // The first run failed, so redoing the whole lesson stays the main way forward.
-    expect(screen.getByLabelText("Làm lại cả bài")).toBeTruthy();
+    // The first run failed, so redoing the whole level stays the main way forward.
+    expect(screen.getByLabelText("Làm lại mức này")).toBeTruthy();
     expect(screen.queryByLabelText("Bài tiếp theo")).toBeNull();
   });
 
@@ -263,7 +312,7 @@ describe("PracticeShell", () => {
       const set = jest.spyOn(globalThis, "setInterval");
       const clear = jest.spyOn(globalThis, "clearInterval");
       const { unmount } = await render(
-        <PracticeShell lesson={lesson} hasNext={false} onNext={jest.fn()} onRoadmap={jest.fn()} />,
+        <PracticeShell exercises={lesson.exercises} difficulty="easy" xp={null} onOtherLevel={jest.fn()} hasNext={false} onNext={jest.fn()} onRoadmap={jest.fn()} />,
       );
       await begin();
       const ids = set.mock.results.map((r) => r.value);

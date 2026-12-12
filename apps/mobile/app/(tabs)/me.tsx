@@ -9,11 +9,12 @@ import { HistoryList } from "../../components/me/history-list";
 import { LevelProgressList } from "../../components/me/level-progress-list";
 import { StatCards } from "../../components/me/stat-cards";
 import { WeekCard } from "../../components/me/week-card";
+import { XpCard } from "../../components/me/xp-card";
 import { game } from "../../components/theme";
 import { api } from "../../lib/api";
 import { DEFAULT_TRACK } from "../../lib/roadmap";
 import { useSession } from "../../lib/session";
-import { useAttemptsBlock, useProgressBlock, useStreakBlock } from "../../lib/use-progress";
+import { useAttemptsBlock, useProgressBlock, useStreakBlock, useXpBlock } from "../../lib/use-progress";
 import { combineAsync, useAsync } from "../../lib/use-async";
 
 export default function MeScreen() {
@@ -23,6 +24,7 @@ export default function MeScreen() {
   const progress = useProgressBlock();
   const attempts = useAttemptsBlock();
   const streak = useStreakBlock();
+  const xp = useXpBlock();
   const progressState = combineAsync(roadmap.state, progress.state);
   const historyState = combineAsync(roadmap.state, attempts.state);
   // A failed roadmap is retried together with the block that needed it.
@@ -38,6 +40,9 @@ export default function MeScreen() {
       ) : null}
       <AccountSection />
       <StatCards streak={streak.state} progress={progressState} />
+      <Block state={xp.state} label="điểm XP" onRetry={xp.retry}>
+        {(summary) => <XpCard xp={summary} guest={ready && user === null} />}
+      </Block>
       <WeekCard attempts={attempts.state} now={now} />
       <Block state={progressState} label="tiến độ" onRetry={retryProgress}>
         {([rm, entries]) => (

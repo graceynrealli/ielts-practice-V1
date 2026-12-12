@@ -25,7 +25,7 @@ describe("guest store", () => {
     await guestRecordResult(store, r);
     await guestRecordResult(store, r);
     expect((await readGuest(store)).attempts).toHaveLength(1);
-    expect(await readGuest(memoryStore({ [GUEST_KEY]: "{oops" }))).toEqual({ progress: [], attempts: [] });
+    expect(await readGuest(memoryStore({ [GUEST_KEY]: "{oops" }))).toEqual({ progress: [], attempts: [], levels: [] });
   });
 });
 
@@ -38,9 +38,9 @@ describe("sync queue", () => {
     expect(await readQueue(store)).toHaveLength(2);
     const sent: string[] = [];
     let res = await flushQueue(store, async (j) => { if (j.clientAttemptId === "b") throw new TypeError("offline"); sent.push(j.clientAttemptId); });
-    expect(res).toEqual({ sent: 1, dropped: 0, pending: 1 });
+    expect(res).toMatchObject({ sent: 1, dropped: 0, pending: 1 });
     res = await flushQueue(store, async () => { throw new ApiError(400, "bad"); });
-    expect(res).toEqual({ sent: 0, dropped: 1, pending: 0 });
+    expect(res).toMatchObject({ sent: 0, dropped: 1, pending: 0 });
     expect(store.data.has(QUEUE_KEY)).toBe(false);
   });
 
@@ -56,8 +56,8 @@ describe("save result", () => {
   it("guest: writes on device; first-run completion keeps the best score", async () => {
     const store = memoryStore();
     const deps = { store, signedIn: false, send: jest.fn() };
-    expect(await saveResult(deps, { lessonId: "l1", clientAttemptId: "a", score: 60, answers: {}, completes: true })).toBe("device");
-    expect(await saveResult(deps, { lessonId: "l1", clientAttemptId: "b", score: 100, answers: {}, completes: false })).toBe("device");
+    expect(await saveResult(deps, { lessonId: "l1", clientAttemptId: "a", score: 60, answers: {}, completes: true, mode: "full", passed: true })).toMatchObject({ status: "device" });
+    expect(await saveResult(deps, { lessonId: "l1", clientAttemptId: "b", score: 100, answers: {}, completes: false, mode: "full", passed: false })).toMatchObject({ status: "device" });
     const g = await readGuest(store);
     expect(g.attempts).toHaveLength(2);
     expect(g.progress[0]).toMatchObject({ status: "completed", score: 60 });
@@ -67,16 +67,16 @@ describe("save result", () => {
   it("signed in: queues then sends; a retry only posts an attempt", async () => {
     const store = memoryStore();
     const send = jest.fn(async () => {});
-    expect(await saveResult({ store, signedIn: true, send }, { lessonId: "l1", clientAttemptId: "a", score: 70, answers: {}, completes: true })).toBe("synced");
+    expect(await saveResult({ store, signedIn: true, send }, { lessonId: "l1", clientAttemptId: "a", score: 70, answers: {}, completes: true, mode: "full", passed: true })).toMatchObject({ status: "synced" });
     expect(send).toHaveBeenCalledWith(expect.objectContaining({ progress: { status: "completed", score: 70 } }));
-    await saveResult({ store, signedIn: true, send }, { lessonId: "l1", clientAttemptId: "b", score: 100, answers: {}, completes: false });
+    await saveResult({ store, signedIn: true, send }, { lessonId: "l1", clientAttemptId: "b", score: 100, answers: {}, completes: false, mode: "full", passed: false });
     expect(send).toHaveBeenLastCalledWith(expect.objectContaining({ progress: null }));
   });
 
   it("signed in offline: stays queued", async () => {
     const store = memoryStore();
     const send = jest.fn(async () => { throw new TypeError("offline"); });
-    expect(await saveResult({ store, signedIn: true, send }, { lessonId: "l1", clientAttemptId: "a", score: null, answers: {}, completes: true })).toBe("queued");
+    expect(await saveResult({ store, signedIn: true, send }, { lessonId: "l1", clientAttemptId: "a", score: null, answers: {}, completes: true, mode: "full", passed: true })).toMatchObject({ status: "queued" });
     expect(await readQueue(store)).toHaveLength(1);
     expect((await readQueue(store))[0]?.attempt.score).toBe(0);
   });
@@ -112,7 +112,7 @@ describe("merge guest into account", () => {
     const store = await seedGuest();
     const a = api();
     const out = await mergeGuestIntoAccount(store, a);
-    expect(out).toEqual({ status: "merged", lessons: 1, skipped: 0 });
+    expect(out).toEqual({ status: "merged", lessons: 1, skipped: 0, xp: 0, guestXp: 0 });
     expect(a.putProgress).toHaveBeenCalledWith("l1", { status: "completed", score: 90 });
     expect(store.data.has(GUEST_KEY)).toBe(false);
   });
@@ -141,7 +141,7 @@ describe("merge guest into account", () => {
   it("skips a lesson the server refuses for good", async () => {
     const store = await seedGuest();
     const a = api({ putProgress: async () => { throw new ApiError(404, "no lesson"); } });
-    expect(await mergeGuestIntoAccount(store, a)).toEqual({ status: "merged", lessons: 0, skipped: 1 });
+    expect(await mergeGuestIntoAccount(store, a)).toEqual({ status: "merged", lessons: 0, skipped: 1, xp: 0, guestXp: 0 });
     expect(a.postAttempt).not.toHaveBeenCalled();
   });
 

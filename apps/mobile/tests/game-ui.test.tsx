@@ -5,7 +5,6 @@ import { Confetti } from "../components/practice/confetti";
 import { CountdownBar, GameProgress } from "../components/practice/game-bars";
 import { GameButton } from "../components/practice/game-button";
 import { MOOD_LABEL, Mascot, type Mood } from "../components/practice/mascot";
-import { XpFloat } from "../components/practice/feedback-sheet";
 
 describe("game UI pieces", () => {
   it("labels the mascot for every mood", async () => {
@@ -44,16 +43,8 @@ describe("game UI pieces", () => {
     expect(screen.getByRole("progressbar").props.accessibilityValue).toMatchObject({ now: 50 });
   });
 
-  it("shows no +10 XP label under reduced motion", async () => {
-    await render(<XpFloat reduceMotion />);
-    expect(screen.queryByText("+10 XP")).toBeNull();
-  });
-
-  it("renders the +10 XP label and the confetti when motion is allowed", async () => {
+  it("renders the confetti when motion is allowed, and no fake +10 XP anywhere", async () => {
     jest.useFakeTimers();
-    await render(<XpFloat reduceMotion={false} />);
-    expect(screen.getByText("+10 XP")).toBeTruthy();
-    await act(async () => { jest.advanceTimersByTime(1500); });
     const confetti = await render(<Confetti />);
     await act(async () => { jest.advanceTimersByTime(3000); });
     await confetti.unmount();

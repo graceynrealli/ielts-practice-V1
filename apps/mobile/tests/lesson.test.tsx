@@ -26,7 +26,7 @@ describe("lesson screen", () => {
     expect(screen.getByText("I am happy")).toBeTruthy();
     expect(screen.getByText("Cẩn thận")).toBeTruthy();
     expect(screen.getByText("B")).toBeTruthy();
-    expect(screen.queryByLabelText("Làm bài tập")).toBeNull();
+    expect(screen.queryByLabelText("Luyện tập")).toBeNull();
   });
 
   it("shows not-found for a missing lesson", async () => {

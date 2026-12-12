@@ -1,7 +1,7 @@
 import {
   advance, check, correctAnswerText, explanationText, initialState, isPassed, isSupported, levelTally, nextLevel,
   resultFor, responseText, selfMark, skip, startRetry, timeLimitSeconds, timeUp,
-  type ItemResponse, type Lesson, type PracticeResult, type PracticeState,
+  type Difficulty, type Exercise, type ItemResponse, type PracticeResult, type PracticeState,
 } from "@ielts/shared";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
@@ -15,7 +15,8 @@ import { InlineText } from "../inline-text";
 import { game, radius } from "../theme";
 import { Confetti } from "./confetti";
 import { urgencyOf } from "./countdown";
-import { FeedbackSheet, XpFloat } from "./feedback-sheet";
+import type { XpReceipt } from "../../lib/xp-view";
+import { FeedbackSheet } from "./feedback-sheet";
 import { GameButton } from "./game-button";
 import { CountdownBar, GameProgress } from "./game-bars";
 import { ItemInput } from "./item-input";
@@ -33,7 +34,13 @@ export interface FinishedRun {
 }
 
 interface Props {
-  lesson: Lesson;
+  /** Only the exercises of the chosen difficulty, in lesson order (`exercisesForDifficulty`). */
+  exercises: readonly Exercise[];
+  difficulty: Difficulty;
+  /** XP of the run on the result screen: null while it is being saved. */
+  xp: XpReceipt | null;
+  /** "Chọn mức khác": back to the level picker. */
+  onOtherLevel: () => void;
   /** true when the roadmap has a lesson after this one. */
   hasNext: boolean;
   onNext: () => void;
@@ -64,8 +71,7 @@ function Frame({ children, footer, overlay }: { children: ReactNode; footer?: Re
   );
 }
 
-export function PracticeShell({ lesson, hasNext, onNext, onRoadmap, onExit, onStart, onFinish }: Props) {
-  const exercises = lesson.exercises;
+export function PracticeShell({ exercises, difficulty, xp, onOtherLevel, hasNext, onNext, onRoadmap, onExit, onStart, onFinish }: Props) {
   const reduceMotion = useReduceMotion();
   const { height: windowHeight } = useWindowDimensions();
   const [state, setState] = useState<PracticeState>(() => initialState(exercises));
@@ -144,10 +150,10 @@ export function PracticeShell({ lesson, hasNext, onNext, onRoadmap, onExit, onSt
 
   if (state.phase === "finished") {
     const celebrate = state.mode === "full" && isPassed(state.results) && state.results.length > 0 && !reduceMotion;
-    const actions = { exercises, state, firstRun, hasNext, onRetryWrong: retryWrong, onRestart: restart, onNext, onRoadmap };
+    const actions = { exercises, state, firstRun, difficulty, xp, hasNext, onRetryWrong: retryWrong, onRestart: restart, onOtherLevel, onNext, onRoadmap };
     return (
       <Frame footer={<ResultActions {...actions} />} overlay={celebrate ? <Confetti /> : null}>
-        <ResultView exercises={exercises} state={state} firstRun={firstRun} />
+        <ResultView exercises={exercises} state={state} firstRun={firstRun} difficulty={difficulty} xp={xp} />
       </Frame>
     );
   }
@@ -262,7 +268,7 @@ export function PracticeShell({ lesson, hasNext, onNext, onRoadmap, onExit, onSt
   return (
     <KeyboardAvoidingView style={styles.flex} behavior="padding">
       <View style={styles.top}>
-        <Pressable style={styles.close} accessibilityRole="button" accessibilityLabel="Thoát về bài học" onPress={onExit}>
+        <Pressable style={styles.close} accessibilityRole="button" accessibilityLabel="Thoát, chọn lại mức" onPress={onExit}>
           <Text style={styles.closeText}>✕</Text>
         </Pressable>
         <GameProgress fraction={progressFraction(state, exercises)} bad={lastAnswerWrong(state)} reduceMotion={reduceMotion} />
@@ -309,9 +315,6 @@ export function PracticeShell({ lesson, hasNext, onNext, onRoadmap, onExit, onSt
         </FeedbackSheet>
       ) : footer ? (
         <View style={styles.footer}>{footer}</View>
-      ) : null}
-      {checked && result?.correct === true && result.selfMarked !== true ? (
-        <XpFloat key={`xp-${state.results.length}`} reduceMotion={reduceMotion} />
       ) : null}
     </KeyboardAvoidingView>
   );

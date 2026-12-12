@@ -55,11 +55,11 @@ describe("lesson stepper", () => {
   it("last step is Bài tập and opens practice", async () => {
     await render(<LessonScreen />);
     await screen.findByRole("header", { name: "Khái niệm" });
-    expect(screen.queryByLabelText("Làm bài tập")).toBeNull();
+    expect(screen.queryByLabelText("Luyện tập")).toBeNull();
     await fireEvent.press(screen.getByLabelText("Phần 4: Bài tập, chưa xem"));
     expect(screen.getByText("Sẵn sàng làm bài tập?")).toBeTruthy();
     expect(screen.queryByLabelText(/^Tiếp: /)).toBeNull();
-    await fireEvent.press(screen.getByLabelText("Làm bài tập"));
+    await fireEvent.press(screen.getByLabelText("Luyện tập"));
     expect(mockPush).toHaveBeenCalledWith({ pathname: "/lessons/[slug]/practice", params: { slug: "x" } });
   });
 

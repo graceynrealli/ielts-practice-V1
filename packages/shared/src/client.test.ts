@@ -177,11 +177,8 @@ describe("api client", () => {
   it("getStats passes tzOffsetMinutes", async () => {
     const stats = { currentStreakDays: 1, longestStreakDays: 2, completedLessons: 3, attemptsCount: 4 };
     const { api, calls } = setup([json(stats)]);
-    expect(await api.getStats({ tzOffsetMinutes: 420 })).toEqual({
-      ...stats,
-      totalXp: 0,
-      xpByDifficulty: { easy: 0, medium: 0, hard: 0 },
-    });
+    // An old server sends no XP: it stays absent (unknown), it is not turned into 0.
+    expect(await api.getStats({ tzOffsetMinutes: 420 })).toEqual(stats);
     expect(calls[0]?.url).toBe("http://api.test/me/stats?tzOffsetMinutes=420");
   });
 

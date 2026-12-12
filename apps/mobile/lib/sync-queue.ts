@@ -1,4 +1,4 @@
-import { ApiError, type AttemptCreate, type ProgressUpdate } from "@ielts/shared";
+import { ApiError, type AttemptCreate, type AttemptCreated, type ProgressUpdate } from "@ielts/shared";
 import type { KeyValueStore } from "./storage";
 
 /** Results of a signed-in learner that the server has not confirmed yet. */
@@ -8,17 +8,23 @@ export interface SyncJob {
   /** Same id as `attempt.clientAttemptId`: the server and this queue both use it to ignore repeats. */
   clientAttemptId: string;
   attempt: AttemptCreate;
-  /** Set for a full run: completes the lesson on the server. null for a retry. */
+  /**
+   * Set for a full run that passed: completes the lesson on the server (with the difficulty). null otherwise.
+   * Jobs queued before FEAT-014 have no difficulty on `attempt`; they are sent as they are (the server gives them no XP).
+   */
   progress: ProgressUpdate | null;
 }
 
-export type SendJob = (job: SyncJob) => Promise<void>;
+/** Returns what the server answered to the attempt (XP and so on); older senders may return nothing. */
+export type SendJob = (job: SyncJob) => Promise<AttemptCreated | void>;
 
 export interface FlushResult {
   sent: number;
   /** Rejected for good (4xx other than 401/408/429): retrying cannot help, so the job is removed. */
   dropped: number;
   pending: number;
+  /** What the server said for each job sent in this flush, by clientAttemptId (the result screen reads its XP here). */
+  receipts?: Record<string, AttemptCreated>;
 }
 
 const isJob = (v: unknown): v is SyncJob =>
@@ -73,9 +79,11 @@ export const flushQueue = (store: KeyValueStore, send: SendJob): Promise<FlushRe
   const run = (async (): Promise<FlushResult> => {
     let sent = 0;
     let dropped = 0;
+    const receipts: Record<string, AttemptCreated> = {};
     for (const job of await readQueue(store)) {
       try {
-        await send(job);
+        const created = await send(job);
+        if (created) receipts[job.clientAttemptId] = created;
         sent += 1;
       } catch (error) {
         if (isRetryable(error)) break;
@@ -83,7 +91,7 @@ export const flushQueue = (store: KeyValueStore, send: SendJob): Promise<FlushRe
       }
       await remove(store, job.clientAttemptId);
     }
-    return { sent, dropped, pending: (await readQueue(store)).length };
+    return { sent, dropped, pending: (await readQueue(store)).length, receipts };
   })().finally(() => {
     inflight = null;
   });

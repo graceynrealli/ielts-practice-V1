@@ -48,7 +48,7 @@ const load = async (): Promise<Activity> => {
   if (stats && stats.totalXp !== null) cacheTotalXp(window.localStorage, stats.totalXp);
   return {
     totalXp: stats ? stats.totalXp : readCachedTotalXp(window.localStorage), // stats answered without XP (old API): unknown
-    xpByDifficulty: stats ? stats.xpByDifficulty : null,
+    xpByDifficulty: stats ? stats.xpByDifficulty ?? null : null,
     ready: true,
     signedIn: true,
     streak: stats ? stats.currentStreakDays : null,

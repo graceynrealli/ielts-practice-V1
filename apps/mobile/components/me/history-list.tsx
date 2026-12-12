@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { PASS_SCORE, type HistoryItem } from "@ielts/shared";
+import { DIFFICULTY_LABEL, PASS_SCORE, type HistoryItem } from "@ielts/shared";
 import { Pressable, StyleSheet, View } from "react-native";
 import { Text } from "../text";
 import { slugFromHref } from "../../lib/me-data";
@@ -34,15 +34,18 @@ export function HistoryList({ items, startSlug }: { items: readonly HistoryItem[
           <>
             <View style={styles.main}>
               <Text style={styles.title}>{item.title}</Text>
-              <Text style={cardStyles.muted}>{item.when}</Text>
+              <Text style={cardStyles.muted}>{item.difficulty ? `Mức ${DIFFICULTY_LABEL[item.difficulty]} · ${item.when}` : item.when}</Text>
             </View>
             <View style={styles.right}>
               <Pill label={passed ? "✓ Đạt" : "Chưa đạt"} tone={passed ? "ok" : "no"} />
               <Text style={styles.score}>{item.score}%</Text>
+              {item.xpAwarded > 0 ? <Text style={styles.xp}>{`+${item.xpAwarded} XP`}</Text> : null}
             </View>
           </>
         );
-        const label = `${item.title}, ${item.score} phần trăm, ${passed ? "đạt" : "chưa đạt"}, ${item.when}`;
+        const level = item.difficulty ? `, mức ${DIFFICULTY_LABEL[item.difficulty]}` : "";
+        const gain = item.xpAwarded > 0 ? `, nhận thêm ${item.xpAwarded} điểm XP` : "";
+        const label = `${item.title}${level}, ${item.score} phần trăm, ${passed ? "đạt" : "chưa đạt"}${gain}, ${item.when}`;
         return item.href ? (
           <Pressable
             key={item.id}
@@ -77,5 +80,6 @@ const styles = StyleSheet.create({
   main: { flex: 1, gap: 2 },
   title: { fontSize: 17, fontWeight: "800", color: game.ink },
   right: { alignItems: "flex-end", gap: 2 },
+  xp: { fontSize: 15, fontWeight: "900", color: game.sunInk },
   score: { fontSize: 17, fontWeight: "900", color: game.ink },
 });
