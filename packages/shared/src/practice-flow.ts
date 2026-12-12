@@ -1,4 +1,6 @@
-import { gradeItem, type Exercise, type ItemResponse, type PracticeResult, type Roadmap } from "@ielts/shared";
+import { gradeItem, type ItemResponse, type PracticeResult } from "./practice";
+import type { Exercise } from "./lesson";
+import type { Roadmap } from "./api";
 
 /** Exercise types this shell can play: all of them. */
 export const SUPPORTED_TYPES: readonly Exercise["type"][] = ["choice", "fill", "fix", "order", "tap", "translate", "open"];

@@ -1,15 +1,15 @@
 "use client";
 
-import type { ItemResponse, Lesson, PracticeResult } from "@ielts/shared";
+import {
+  advance, check, correctAnswerText, explanationText, initialState, isSupported, levelTally, nextLevel,
+  resultFor, responseText, selfMark, skip, startRetry, type PracticeState,
+  type ItemResponse, type Lesson, type PracticeResult,
+} from "@ielts/shared";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { InlineText } from "../inline-text";
 import { ItemInput } from "./item-input";
 import { ResultView } from "./result-view";
-import {
-  advance, check, correctAnswerText, explanationText, initialState, isSupported, levelTally, nextLevel,
-  resultFor, responseText, selfMark, skip, startRetry, type PracticeState,
-} from "./practice-state";
 
 interface Props {
   lesson: Lesson;

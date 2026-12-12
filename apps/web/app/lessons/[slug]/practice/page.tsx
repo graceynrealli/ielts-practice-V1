@@ -1,6 +1,6 @@
+import { nextLessonSlug } from "@ielts/shared";
 import Link from "next/link";
 import { PracticeWithSave } from "../../../../components/practice/practice-with-save";
-import { nextLessonSlug } from "../../../../components/practice/practice-state";
 import { fetchLesson, fetchRoadmap } from "../../../../lib/api";
 
 export const dynamic = "force-dynamic";

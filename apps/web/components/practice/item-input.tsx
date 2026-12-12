@@ -3,7 +3,7 @@
 import type { Exercise, ItemResponse } from "@ielts/shared";
 import { useState } from "react";
 import { InlineText } from "../inline-text";
-import { splitWords } from "./practice-state";
+import { splitWords } from "@ielts/shared";
 
 interface Props {
   exercise: Exercise;

@@ -4,7 +4,7 @@ import LessonScreen from "../app/lessons/[slug]";
 import { api } from "../lib/api";
 
 jest.mock("../lib/api", () => ({ api: { getRoadmap: jest.fn(), getLesson: jest.fn() } }));
-jest.mock("expo-router", () => ({ Stack: { Screen: () => null }, useLocalSearchParams: () => ({ slug: "x" }) }));
+jest.mock("expo-router", () => ({ Stack: { Screen: () => null }, useLocalSearchParams: () => ({ slug: "x" }), useRouter: () => ({ push: jest.fn() }) }));
 
 const lesson = {
   id: "x", slug: "x", title: "Bài X", level: "A1", order: 1, version: 1, tracks: ["grammar"],
