@@ -62,10 +62,13 @@ const LessonPage = async ({ params }: { params: Promise<{ slug: string }> }) => 
       {lesson.sections.map((section, index) => (
         <SectionView key={index} section={section} />
       ))}
-      <section className="block">
-        <h2>Bài tập</h2>
-        <p>{lesson.exercises.length} cấp, {questionCount} câu. Màn luyện tập sẽ có ở bước sau.</p>
-      </section>
+      {questionCount > 0 && (
+        <section className="block">
+          <h2>Bài tập</h2>
+          <p>{lesson.exercises.length} cấp, {questionCount} câu.</p>
+          <Link href={`/lessons/${lesson.slug}/practice`} className="btn">Làm bài tập</Link>
+        </section>
+      )}
     </article>
   );
 };
