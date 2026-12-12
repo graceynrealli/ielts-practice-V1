@@ -1,8 +1,9 @@
 "use client";
 
-import { computeStreak, HISTORY_LIMIT, VN_TZ_OFFSET_MINUTES } from "@ielts/shared";
+import { computeStreak, guestXpByDifficulty, HISTORY_LIMIT, VN_TZ_OFFSET_MINUTES, type XpValues } from "@ielts/shared";
 import { useEffect, useSyncExternalStore } from "react";
 import { readGuest } from "./local-store";
+import { cacheTotalXp, readCachedTotalXp } from "./xp-total";
 import { PROGRESS_CHANGED_EVENT } from "./merge-guest";
 import { fetchAttempts, fetchStats, isSignedIn } from "./session";
 
@@ -16,15 +17,23 @@ export interface Activity {
   attemptsCount: number | null;
   /** ISO dates of recent attempts; null when unknown (the week and daily goal are then left out). */
   attemptDates: readonly string[] | null;
+  /** Total XP: the account's (or the last known one when offline), or the guest's on this device. null when unknown. */
+  totalXp: number | null;
+  /** XP received per difficulty; null when unknown. */
+  xpByDifficulty: XpValues | null;
 }
 
-const EMPTY: Activity = { ready: false, signedIn: false, streak: null, attemptsCount: null, attemptDates: null };
+const EMPTY: Activity = { ready: false, signedIn: false, streak: null, attemptsCount: null, attemptDates: null, totalXp: null, xpByDifficulty: null };
 
 const load = async (): Promise<Activity> => {
   const signedIn = await isSignedIn().catch(() => false);
   if (!signedIn) {
-    const dates = readGuest(window.localStorage).attempts.map((a) => a.createdAt);
+    const snapshot = readGuest(window.localStorage);
+    const dates = snapshot.attempts.map((a) => a.createdAt);
+    const byDifficulty = guestXpByDifficulty(snapshot.levels ?? []);
     return {
+      totalXp: byDifficulty.easy + byDifficulty.medium + byDifficulty.hard,
+      xpByDifficulty: byDifficulty,
       ready: true,
       signedIn: false,
       streak: computeStreak(dates, new Date(), VN_TZ_OFFSET_MINUTES).currentStreakDays,
@@ -36,7 +45,10 @@ const load = async (): Promise<Activity> => {
     fetchStats(VN_TZ_OFFSET_MINUTES).catch(() => null),
     fetchAttempts(HISTORY_LIMIT).catch(() => null),
   ]);
+  if (stats) cacheTotalXp(window.localStorage, stats.totalXp);
   return {
+    totalXp: stats ? stats.totalXp : readCachedTotalXp(window.localStorage),
+    xpByDifficulty: stats ? stats.xpByDifficulty : null,
     ready: true,
     signedIn: true,
     streak: stats ? stats.currentStreakDays : null,
@@ -74,6 +86,11 @@ export const createActivityStore = (fetchActivity: () => Promise<Activity>) => {
 
   return {
     getState: (): Activity => state,
+    /** Shows a value right away (e.g. the total XP from a save response) without waiting for the next refresh. */
+    patch: (change: Partial<Activity>): void => {
+      state = { ...state, ...change };
+      listeners.forEach((l) => l());
+    },
     refresh,
     /** Loads once if nothing has been loaded or requested yet. */
     ensureLoaded: (): void => {
@@ -87,6 +104,11 @@ export const createActivityStore = (fetchActivity: () => Promise<Activity>) => {
 };
 
 const store = createActivityStore(load);
+
+/** AC43: the chip changes at once after a pass, from `totalXp` in the save response. */
+export const reportTotalXp = (totalXp: number): void => {
+  if (store.getState().ready) store.patch({ totalXp });
+};
 let wired = false;
 
 /**

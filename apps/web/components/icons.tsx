@@ -30,3 +30,9 @@ export const AttemptsIcon = () => (
     <path d="M8 9h8M8 13h8M8 17h5" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
   </svg>
 );
+
+export const XpIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M13.5 2L4 14h6.5L9.5 22 20 9.5h-6.8z" fill="#ffc21a" stroke="#d99a00" strokeWidth="1.5" strokeLinejoin="round" />
+  </svg>
+);

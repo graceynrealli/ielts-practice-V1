@@ -1,6 +1,7 @@
 import { ApiError, guestTotalXp, mergeProgress, type AttemptCreate, type ProgressEntry, type ProgressUpdate } from "@ielts/shared";
 import { GUEST_KEY, readGuest, type StorageLike } from "./local-store";
 import { QUEUE_KEY, isRetryable } from "./sync-queue";
+import { XP_TOTAL_KEY } from "./xp-total";
 
 /** Which account the sync queue belongs to, so one person's waiting results never reach another account. */
 export const QUEUE_OWNER_KEY = "ielts-sync-owner-v1";
@@ -141,7 +142,7 @@ export const clearGuest = (storage: StorageLike): void => {
 
 /** AC14: back to an empty guest device (guest data, waiting jobs and their owner). */
 export const clearDeviceData = (storage: StorageLike): void => {
-  for (const key of [GUEST_KEY, QUEUE_KEY, QUEUE_OWNER_KEY]) {
+  for (const key of [GUEST_KEY, QUEUE_KEY, QUEUE_OWNER_KEY, XP_TOTAL_KEY]) {
     try {
       storage.removeItem(key);
     } catch {

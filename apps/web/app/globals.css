@@ -455,3 +455,12 @@ a.hrow:hover .hist-title { text-decoration: underline; }
 .lv-badge { display: inline-block; padding: 1px 8px; font-size: .75rem; font-weight: 900; color: var(--amber-ink); background: var(--sun-soft); border: 2px solid var(--sun); border-radius: 999px; }
 .lv-badge-easy { color: var(--green-ink); background: var(--mint-soft); border-color: var(--mint); }
 .lv-badge-hard { color: var(--red-ink); background: var(--red-soft); border-color: var(--red); }
+
+/* XP (FEAT-014) */
+.stat-chip.xp { color: var(--amber-ink); }
+.stat-chip.xp-wait { min-width: 72px; background: var(--line); border-color: var(--line); animation: lv-pulse 1.2s ease-in-out infinite; }
+.tri-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .tri-four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.xp-split { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 8px 0 0; padding: 0; list-style: none; }
+.xp-split li { display: flex; align-items: center; gap: 8px; }
+.hist-xp { font-weight: 900; color: var(--amber-ink); }

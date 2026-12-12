@@ -2,8 +2,9 @@
 
 import type { Difficulty, Exercise, Lesson } from "@ielts/shared";
 import { buildAnswers, canComplete, isPassed, scoreOf } from "@ielts/shared";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { PROGRESS_CHANGED_EVENT } from "../../lib/merge-guest";
+import { reportTotalXp } from "../../lib/use-activity";
 import { xpLineFor } from "../../lib/xp-line";
 import { ProgressProvider, useProgress, type SaveStatus } from "../progress-provider";
 import { PracticeShell, type FinishedRun } from "./practice-shell";
@@ -69,6 +70,11 @@ const Inner = ({ lesson, difficulty, exercises, indexMap, nextSlug }: Props) => 
       window.dispatchEvent(new Event(PROGRESS_CHANGED_EVENT));
     });
   }, [saveResult, lesson.id, indexMap, difficulty]);
+  // AC43: the header chip updates at once from the total in the save response.
+  const lastTotal = last ? (receipts.get(last.id)?.totalXp ?? null) : null;
+  useEffect(() => {
+    if (lastTotal !== null) reportTotalXp(lastTotal);
+  }, [lastTotal]);
   const xpLine = last
     ? xpLineFor({
         mode: last.mode,

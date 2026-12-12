@@ -1,12 +1,15 @@
 import type { HistoryItem } from "@ielts/shared";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 import { buildSteps, initialStepState, stepReducer } from "../lib/lesson-steps";
+import { XpChip } from "./header-stats";
 import { LessonRow } from "./lesson-row";
 import { LessonStepper } from "./lesson-stepper";
 import { HistoryList } from "./me/history-list";
-import { StatCards } from "./me/stat-cards";
+import { StatCards, XpByDifficulty } from "./me/stat-cards";
 import { WeekDots } from "./week-dots";
 
 const lesson = { id: "a", slug: "so-huu", title: "Tính từ sở hữu", order: 1 };
@@ -74,6 +77,9 @@ describe("StatCards", () => {
     const html = renderToStaticMarkup(createElement(StatCards, { streak: null, completed: null, total: null, attempts: null }));
     expect(html.match(/–/g)).toHaveLength(3);
     expect(html).not.toContain("XP");
+    const withXp = renderToStaticMarkup(createElement(StatCards, { streak: null, completed: null, total: null, attempts: null, totalXp: null }));
+    expect(withXp.match(/–/g)).toHaveLength(4);
+    expect(withXp).toContain("điểm XP");
   });
 
   it("shows the real numbers", () => {
@@ -100,5 +106,38 @@ describe("WeekDots", () => {
     const html = renderToStaticMarkup(createElement(WeekDots, { dates: ["2026-12-09T01:00:00Z"], now, tzOffsetMinutes: 420 }));
     expect(html.match(/<li/g)).toHaveLength(7);
     expect(html).toContain("T4 (hôm nay): có học");
+  });
+});
+
+describe("XP in the UI (AC43, AC44, AC48)", () => {
+  it("StatCards shows the real total, 0 included", () => {
+    expect(renderToStaticMarkup(createElement(StatCards, { streak: 1, completed: 1, total: 2, attempts: 3, totalXp: 120 }))).toContain("120");
+    expect(renderToStaticMarkup(createElement(StatCards, { streak: 1, completed: 1, total: 2, attempts: 3, totalXp: 0 }))).toContain(">0<");
+  });
+
+  it("XpByDifficulty lists each level and hides when there is no XP or no split", () => {
+    const html = renderToStaticMarkup(createElement(XpByDifficulty, { xp: { easy: 10, medium: 20, hard: 0 } }));
+    expect(html).toContain("Mức Dễ: 10 điểm XP");
+    expect(html).toContain("Mức Vừa: 20 điểm XP");
+    expect(renderToStaticMarkup(createElement(XpByDifficulty, { xp: { easy: 0, medium: 0, hard: 0 } }))).toBe("");
+    expect(renderToStaticMarkup(createElement(XpByDifficulty, { xp: null }))).toBe("");
+  });
+
+  it("HistoryList shows level and +XP for screen readers too, and nothing for 0 XP", () => {
+    const item = (id: string, xp: number): HistoryItem => ({ id, title: "Bài 05", href: null, score: 100, when: "hôm nay", difficulty: "hard", xpAwarded: xp });
+    const html = renderToStaticMarkup(createElement(HistoryList, { items: [item("a", 30), item("b", 0)], startHref: null }));
+    expect(html).toContain("Mức Khó");
+    expect(html).toContain("+30 XP");
+    expect(html).toContain("Nhận thêm 30 điểm XP");
+    expect(html.match(/hist-xp/g)).toHaveLength(1);
+  });
+
+  it("XpChip: placeholder, 0 XP, labelled total, hidden when unknown", () => {
+    expect(renderToStaticMarkup(createElement(XpChip, { ready: false, totalXp: null }))).toContain("xp-wait");
+    const zero = renderToStaticMarkup(createElement(XpChip, { ready: true, totalXp: 0 }));
+    expect(zero).toContain("0 XP");
+    const chip = renderToStaticMarkup(createElement(XpChip, { ready: true, totalXp: 120 }));
+    expect(chip).toContain('aria-label="Tổng 120 điểm XP"');
+    expect(renderToStaticMarkup(createElement(XpChip, { ready: true, totalXp: null }))).toBe("");
   });
 });
