@@ -1,0 +1,585 @@
+{
+  "id": "a1-11-gioi-tu",
+  "slug": "gioi-tu",
+  "title": "Bài 11: Giới từ in, on, at",
+  "level": "A1",
+  "order": 11,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Giới từ là gì? Mẹo nhớ trong 1 phút",
+      "body": "Giới từ là từ nhỏ đứng **trước** danh từ để nói **khi nào** hoặc **ở đâu**. Tiếng Việt chỉ cần nói “vào”, “lúc”, “ở”, nhưng tiếng Anh phải chọn giữa **in**, **on**, **at**."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Mẹo tam giác ngược",
+      "body": "Hãy tự hỏi “khoảng này **to hay nhỏ**?”. To nhất (cả tháng, cả năm, cả thành phố) dùng **IN**. Vừa (một ngày, một mặt phẳng) dùng **ON**. Nhỏ nhất, chính xác như một cái chấm (7 giờ, trạm xe buýt) dùng **AT**."
+    },
+    {
+      "type": "example",
+      "en": "in 2025 → in May → on May 5th → at 7 p.m.",
+      "vi": "năm 2025 → tháng 5 → ngày 5 tháng 5 → lúc 7 giờ tối"
+    },
+    {
+      "type": "example",
+      "en": "in Vietnam → in Hanoi → on Tran Phu Street → at 25 Tran Phu Street",
+      "vi": "ở Việt Nam → ở Hà Nội → trên phố Trần Phú → ở số 25 phố Trần Phú"
+    },
+    {
+      "type": "text",
+      "title": "AT: một điểm chính xác",
+      "body": "Dịch là “lúc” (thời gian) hoặc “ở, tại” (nơi chốn). Hãy nghĩ tới một cái chấm trên bản đồ hoặc trên đồng hồ.\n**Thời gian: dấu hiệu nhận biết**\n- Giờ: **at 7 o'clock, at 9:30, at 6 a.m.**\n- Thời điểm trong ngày: **at noon** (12 giờ trưa), **at midnight** (nửa đêm), **at night** (ban đêm)\n- Lúc ăn: **at lunchtime, at breakfast**\n- Kỳ nghỉ lễ (cả dịp): **at Christmas, at Tet**\n- **at the weekend** (Anh) = **on the weekend** (Mỹ)\n- **at the moment** (lúc này), **at the same time** (cùng lúc)\n**Nơi chốn: dấu hiệu nhận biết**\n- Địa chỉ có số nhà: **at 25 Le Loi Street**\n- Một điểm cụ thể: **at the bus stop, at the door, at the corner**\n- Nơi làm một việc quen thuộc: **at home, at work, at school, at university**\n- Sự kiện: **at a party, at a concert, at the meeting**\n- Nơi công cộng (nói như một điểm hẹn): **at the airport, at the station, at the cinema**"
+    },
+    {
+      "type": "example",
+      "en": "I get up at 6 a.m.",
+      "vi": "Tôi thức dậy lúc 6 giờ sáng."
+    },
+    {
+      "type": "example",
+      "en": "She is at home now.",
+      "vi": "Bây giờ cô ấy đang ở nhà."
+    },
+    {
+      "type": "example",
+      "en": "Let's meet at the bus stop at noon.",
+      "vi": "Hãy gặp nhau ở trạm xe buýt lúc 12 giờ trưa."
+    },
+    {
+      "type": "example",
+      "en": "I can't sleep at night.",
+      "vi": "Tôi không ngủ được vào ban đêm."
+    },
+    {
+      "type": "text",
+      "title": "ON: một ngày, một bề mặt",
+      "body": "Dịch là “vào” (ngày) hoặc “trên” (bề mặt). Hãy nghĩ tới một tờ lịch hoặc một cái bàn.\n**Thời gian: dấu hiệu nhận biết**\n- Thứ trong tuần: **on Monday, on Sundays**\n- Ngày tháng: **on May 5th, on 2nd September**\n- Ngày đặc biệt có chữ “Day” hoặc của riêng ai: **on Christmas Day, on New Year's Day, on my birthday**\n- Thứ + buổi: **on Monday morning, on Friday night**\n**Nơi chốn: dấu hiệu nhận biết**\n- Trên bề mặt, có tiếp xúc: **on the table, on the wall, on the floor**\n- Tầng nhà: **on the 3rd floor**\n- Tên đường (không có số nhà): **on Le Loi Street**\n- Phương tiện lớn, đứng được, đi chung: **on the bus, on the train, on a plane, on a bike**\n- Phía: **on the left, on the right**\n- Thiết bị, phương tiện truyền thông: **on TV, on the phone, on the internet**"
+    },
+    {
+      "type": "example",
+      "en": "We have English class on Tuesday.",
+      "vi": "Chúng tôi có lớp tiếng Anh vào thứ Ba."
+    },
+    {
+      "type": "example",
+      "en": "My birthday is on June 10th.",
+      "vi": "Sinh nhật tôi vào ngày 10 tháng 6."
+    },
+    {
+      "type": "example",
+      "en": "There is a clock on the wall.",
+      "vi": "Có một cái đồng hồ trên tường."
+    },
+    {
+      "type": "example",
+      "en": "I read books on the bus.",
+      "vi": "Tôi đọc sách trên xe buýt."
+    },
+    {
+      "type": "text",
+      "title": "IN: khoảng lớn, bên trong",
+      "body": "Dịch là “vào” (khoảng thời gian dài) hoặc “ở, trong” (khu vực, không gian kín). Hãy nghĩ tới một cái hộp hoặc một vùng trên bản đồ.\n**Thời gian: dấu hiệu nhận biết**\n- Tháng: **in July**\n- Năm, thập niên, thế kỷ: **in 2025, in the 1990s, in the 21st century**\n- Mùa: **in summer, in (the) winter**\n- Buổi trong ngày: **in the morning, in the afternoon, in the evening** (nhưng **at** night!)\n- Sau một khoảng thời gian nữa: **in 10 minutes, in two days** (10 phút nữa, 2 ngày nữa)\n**Nơi chốn: dấu hiệu nhận biết**\n- Thành phố, tỉnh, quốc gia, châu lục: **in Hanoi, in Da Nang, in Vietnam, in Asia**\n- Bên trong không gian kín: **in the room, in the box, in my bag**\n- Xe nhỏ, ngồi bên trong: **in a car, in a taxi**\n- Nước, thiên nhiên: **in the sea, in the park, in the garden**\n- Hình ảnh, sách: **in the picture, in the book**\n- **in bed** (nằm trên giường), **in hospital** (nằm viện)"
+    },
+    {
+      "type": "example",
+      "en": "I was born in 2001.",
+      "vi": "Tôi sinh năm 2001."
+    },
+    {
+      "type": "example",
+      "en": "We often go to the beach in summer.",
+      "vi": "Chúng tôi thường đi biển vào mùa hè."
+    },
+    {
+      "type": "example",
+      "en": "My parents live in Can Tho.",
+      "vi": "Bố mẹ tôi sống ở Cần Thơ."
+    },
+    {
+      "type": "example",
+      "en": "The keys are in my bag.",
+      "vi": "Chìa khóa ở trong túi của tôi."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Cùng một nơi, khác giới từ",
+      "body": "**in** the car (ngồi trong xe hơi) nhưng **on** the bus (đi xe buýt). **in** the morning nhưng **on** Monday morning: khi có **thứ / ngày** đi kèm thì dùng **on**."
+    },
+    {
+      "type": "text",
+      "title": "Khi nào KHÔNG dùng giới từ",
+      "body": "Trước các từ dưới đây, **bỏ hẳn** in / on / at. Đây là lỗi người Việt hay mắc nhất, vì tiếng Việt vẫn nói “vào tuần sau”, “vào ngày mai”.\n- **this / next / last / every**: this morning, next week, last year, every day, every Sunday\n- **today / tomorrow / yesterday / tonight**: tomorrow morning, yesterday afternoon, tonight"
+    },
+    {
+      "type": "example",
+      "en": "See you next week.",
+      "vi": "Hẹn gặp bạn tuần sau.",
+      "note": "Không nói \"in next week\"."
+    },
+    {
+      "type": "example",
+      "en": "I went to Da Lat last month.",
+      "vi": "Tôi đi Đà Lạt tháng trước."
+    },
+    {
+      "type": "example",
+      "en": "We'll call you tomorrow.",
+      "vi": "Chúng tôi sẽ gọi cho bạn vào ngày mai."
+    },
+    {
+      "type": "text",
+      "title": "Không dùng giới từ chỉ nơi chốn",
+      "body": "Với **home** sau động từ chỉ di chuyển: **go home, come home, get home** (không có \"to\"). Nhưng khi ở yên thì vẫn là **at home**. Với **here / there / downtown / abroad**: **come here, live abroad**."
+    },
+    {
+      "type": "table",
+      "title": "Các giới từ vị trí và thời gian khác",
+      "headers": [
+        "Giới từ",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        ["**under**", "bên dưới", "The cat is under the table. (Con mèo ở dưới gầm bàn.)"],
+        ["**above / over**", "phía trên (không chạm)", "The lamp is above the bed. (Cái đèn ở phía trên giường.)"],
+        ["**next to / beside**", "bên cạnh", "The bank is next to the school. (Ngân hàng ở cạnh trường học.)"],
+        ["**near**", "gần", "I live near the market. (Tôi sống gần chợ.)"],
+        ["**between … and …**", "ở giữa hai vật", "The shop is between the café and the bank. (Cửa hàng ở giữa quán cà phê và ngân hàng.)"],
+        ["**in front of**", "phía trước", "There is a tree in front of my house. (Có một cái cây trước nhà tôi.)"],
+        ["**behind**", "phía sau", "The car park is behind the hotel. (Bãi đỗ xe ở sau khách sạn.)"],
+        ["**opposite**", "đối diện", "The pharmacy is opposite the hospital. (Hiệu thuốc ở đối diện bệnh viện.)"],
+        ["**before / after**", "trước / sau (thời gian)", "Wash your hands before lunch. (Rửa tay trước bữa trưa.)"],
+        ["**from … to / until …**", "từ … đến …", "I work from 8 a.m. to 5 p.m. (Tôi làm việc từ 8 giờ sáng đến 5 giờ chiều.)"],
+        ["**during**", "trong suốt (một sự kiện)", "Don't talk during the test. (Đừng nói chuyện trong lúc làm bài kiểm tra.)"]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng trong IELTS Writing Task 1 (mô tả biểu đồ)",
+      "body": "**in 2010** (năm), **from 2010 to 2020** / **between 2010 and 2020** (khoảng năm), **by 2030** (trước hoặc vào năm 2030). Ví dụ: In 2010, sales reached 50%. (Vào năm 2010, doanh số đạt 50%.)"
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        ["in Monday", "on Monday", "Thứ trong tuần luôn đi với on."],
+        ["on 1998", "in 1998", "Năm là khoảng lớn, dùng in."],
+        ["in 7 o'clock", "at 7 o'clock", "Giờ là một điểm chính xác, dùng at."],
+        ["in night", "at night", "Ngoại lệ: in the morning, nhưng at night."],
+        ["in Monday morning", "on Monday morning", "Có thứ đi kèm thì theo thứ, dùng on."],
+        ["at Hanoi", "in Hanoi", "Thành phố, quốc gia là khu vực lớn, dùng in."],
+        ["in home", "at home", "Cụm cố định: at home, at work, at school."],
+        ["go to home", "go home", "Sau động từ di chuyển, home không cần to."],
+        ["in next week", "next week", "Trước this / next / last / every thì bỏ giới từ."],
+        ["on tomorrow", "tomorrow", "Tomorrow, yesterday, today không có giới từ."],
+        ["arrive to Hanoi", "arrive in Hanoi", "arrive in + thành phố, arrive at + địa điểm nhỏ (arrive at the airport)."],
+        ["in the table", "on the table", "Nằm trên mặt bàn, dùng on. (in the drawer = trong ngăn kéo)"]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Giới từ",
+        "Thời gian",
+        "Nơi chốn"
+      ],
+      "rows": [
+        [
+          "**AT** (điểm chính xác)",
+          "giờ (at 7:00), at noon, at night, at midnight, at the weekend (Anh), at Christmas",
+          "địa chỉ có số nhà, at home / work / school, at the bus stop, at the door, at a party"
+        ],
+        [
+          "**ON** (ngày, bề mặt)",
+          "thứ (on Monday), ngày tháng (on May 5th), on my birthday, on Christmas Day, on Monday morning",
+          "on the table, on the wall, on the 2nd floor, tên đường, on the bus / train, on the left"
+        ],
+        [
+          "**IN** (khoảng lớn, bên trong)",
+          "tháng, năm, mùa, thập niên, in the morning / afternoon / evening, in 10 minutes",
+          "thành phố, quốc gia, in the room, in my bag, in a car, in the picture, in bed"
+        ],
+        [
+          "**Không giới từ**",
+          "this / next / last / every …, today, tomorrow, yesterday, tonight",
+          "go home, come here, live abroad"
+        ]
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "choice",
+      "title": "Cấp 1 · Nhận biết",
+      "instruction": "Chọn in, on hay at cho mỗi cụm từ.",
+      "items": [
+        {
+          "prompt": "___ 7 o'clock",
+          "options": ["in", "on", "at"],
+          "answer": 2,
+          "explanation": "Giờ là một điểm chính xác."
+        },
+        {
+          "prompt": "___ Monday",
+          "options": ["in", "on", "at"],
+          "answer": 1,
+          "explanation": "Thứ trong tuần dùng on."
+        },
+        {
+          "prompt": "___ July",
+          "options": ["in", "on", "at"],
+          "answer": 0,
+          "explanation": "Tháng là khoảng lớn."
+        },
+        {
+          "prompt": "___ 2025",
+          "options": ["in", "on", "at"],
+          "answer": 0,
+          "explanation": "Năm dùng in."
+        },
+        {
+          "prompt": "___ the morning",
+          "options": ["in", "on", "at"],
+          "answer": 0,
+          "explanation": "Buổi sáng / chiều / tối dùng in."
+        },
+        {
+          "prompt": "___ night",
+          "options": ["in", "on", "at"],
+          "answer": 2,
+          "explanation": "Ngoại lệ cần nhớ: at night."
+        },
+        {
+          "prompt": "___ my birthday",
+          "options": ["in", "on", "at"],
+          "answer": 1,
+          "explanation": "Một ngày cụ thể của riêng ai dùng on."
+        },
+        {
+          "prompt": "___ summer",
+          "options": ["in", "on", "at"],
+          "answer": 0,
+          "explanation": "Mùa dùng in."
+        },
+        {
+          "prompt": "___ the bus stop",
+          "options": ["in", "on", "at"],
+          "answer": 2,
+          "explanation": "Một điểm cụ thể dùng at."
+        },
+        {
+          "prompt": "___ the table",
+          "options": ["in", "on", "at"],
+          "answer": 1,
+          "explanation": "Trên bề mặt dùng on."
+        },
+        {
+          "prompt": "___ Vietnam",
+          "options": ["in", "on", "at"],
+          "answer": 0,
+          "explanation": "Quốc gia dùng in."
+        },
+        {
+          "prompt": "___ noon",
+          "options": ["in", "on", "at"],
+          "answer": 2,
+          "explanation": "Thời điểm chính xác (12 giờ trưa) dùng at."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "title": "Cấp 2 · Chọn đáp án",
+      "instruction": "Chọn giới từ đúng để hoàn thành câu.",
+      "items": [
+        {
+          "prompt": "I get up ___ 6 a.m.",
+          "options": ["in", "on", "at"],
+          "answer": 2,
+          "explanation": "Tôi thức dậy lúc 6 giờ sáng. Giờ dùng at."
+        },
+        {
+          "prompt": "We have English class ___ Tuesday.",
+          "options": ["in", "on", "at"],
+          "answer": 1,
+          "explanation": "Chúng tôi học tiếng Anh vào thứ Ba. Thứ dùng on."
+        },
+        {
+          "prompt": "My sister was born ___ 2001.",
+          "options": ["in", "on", "at"],
+          "answer": 0,
+          "explanation": "Chị tôi sinh năm 2001. Năm dùng in."
+        },
+        {
+          "prompt": "The cat is sleeping ___ the sofa.",
+          "options": ["in", "on", "at"],
+          "answer": 1,
+          "explanation": "Con mèo đang ngủ trên ghế sofa. Trên bề mặt dùng on."
+        },
+        {
+          "prompt": "My parents live ___ Da Nang.",
+          "options": ["in", "on", "at"],
+          "answer": 0,
+          "explanation": "Bố mẹ tôi sống ở Đà Nẵng. Thành phố dùng in."
+        },
+        {
+          "prompt": "Please wait for me ___ the bus stop.",
+          "options": ["in", "on", "at"],
+          "answer": 2,
+          "explanation": "Đợi tôi ở trạm xe buýt. Một điểm cụ thể dùng at."
+        },
+        {
+          "prompt": "I usually read books ___ the evening.",
+          "options": ["in", "on", "at"],
+          "answer": 0,
+          "explanation": "Tôi thường đọc sách vào buổi tối. in the evening."
+        },
+        {
+          "prompt": "She is ___ home now.",
+          "options": ["in", "on", "at"],
+          "answer": 2,
+          "explanation": "Bây giờ cô ấy ở nhà. Cụm cố định at home."
+        },
+        {
+          "prompt": "Tet is usually ___ January or February.",
+          "options": ["in", "on", "at"],
+          "answer": 0,
+          "explanation": "Tết thường vào tháng Một hoặc tháng Hai. Tháng dùng in."
+        },
+        {
+          "prompt": "There is a picture ___ the wall.",
+          "options": ["in", "on", "at"],
+          "answer": 1,
+          "explanation": "Có một bức tranh trên tường. Trên bề mặt dùng on."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "title": "Cấp 3 · Điền từ",
+      "instruction": "Gõ in, on hoặc at. Nếu câu không cần giới từ, gõ x. Có 2 câu bẫy!",
+      "items": [
+        {
+          "prompt": "The shop opens ___ 8:30.",
+          "answers": ["at"],
+          "explanation": "Giờ dùng at."
+        },
+        {
+          "prompt": "I met him ___ Friday night.",
+          "answers": ["on"],
+          "explanation": "Có thứ đi kèm (Friday) nên dùng on, dù có chữ night."
+        },
+        {
+          "prompt": "We often go to the beach ___ summer.",
+          "answers": ["in"],
+          "explanation": "Mùa dùng in."
+        },
+        {
+          "prompt": "My office is ___ the third floor.",
+          "answers": ["on"],
+          "explanation": "Tầng nhà dùng on."
+        },
+        {
+          "prompt": "He is studying ___ London.",
+          "answers": ["in"],
+          "explanation": "Thành phố dùng in."
+        },
+        {
+          "prompt": "See you ___ next week.",
+          "answers": ["x", "-", "0", "none", "khong", "không", "bo", "bỏ"],
+          "explanation": "Trước next thì không dùng giới từ."
+        },
+        {
+          "prompt": "Her wedding is ___ 15th May.",
+          "answers": ["on"],
+          "explanation": "Ngày tháng cụ thể dùng on."
+        },
+        {
+          "prompt": "They are waiting ___ the airport.",
+          "answers": ["at"],
+          "explanation": "Sân bay như một điểm hẹn: at the airport."
+        },
+        {
+          "prompt": "She got married ___ the 1990s.",
+          "answers": ["in"],
+          "explanation": "Thập niên dùng in."
+        },
+        {
+          "prompt": "I went to Hue ___ last month.",
+          "answers": ["x", "-", "0", "none", "khong", "không", "bo", "bỏ"],
+          "explanation": "Trước last thì không dùng giới từ."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "title": "Cấp 4 · Tìm và sửa lỗi",
+      "instruction": "Mỗi câu có 1 lỗi giới từ. Viết lại cả câu cho đúng.",
+      "items": [
+        {
+          "prompt": "Câu sai: I was born on 1998. Viết lại cả câu cho đúng.",
+          "answers": ["I was born in 1998"],
+          "explanation": "on → in. Năm dùng in."
+        },
+        {
+          "prompt": "Câu sai: We will meet in Monday. Viết lại cả câu cho đúng.",
+          "answers": ["We will meet on Monday", "We'll meet on Monday"],
+          "explanation": "in → on. Thứ dùng on."
+        },
+        {
+          "prompt": "Câu sai: The film starts on 8 p.m. Viết lại cả câu cho đúng.",
+          "answers": [
+            "The film starts at 8 pm",
+            "The film starts at 8pm",
+            "The film starts at 8 p.m."
+          ],
+          "explanation": "on → at. Giờ dùng at."
+        },
+        {
+          "prompt": "Câu sai: My brother lives at Ho Chi Minh City. Viết lại cả câu cho đúng.",
+          "answers": ["My brother lives in Ho Chi Minh City"],
+          "explanation": "at → in. Thành phố dùng in."
+        },
+        {
+          "prompt": "Câu sai: I am in home now. Viết lại cả câu cho đúng.",
+          "answers": ["I am at home now", "I'm at home now"],
+          "explanation": "in → at. Cụm cố định at home."
+        },
+        {
+          "prompt": "Câu sai: I'll call you on tomorrow. Viết lại cả câu cho đúng.",
+          "answers": ["I'll call you tomorrow", "I will call you tomorrow"],
+          "explanation": "Bỏ on. Tomorrow không có giới từ."
+        },
+        {
+          "prompt": "Câu sai: She does yoga at the morning. Viết lại cả câu cho đúng.",
+          "answers": ["She does yoga in the morning"],
+          "explanation": "at → in. in the morning."
+        },
+        {
+          "prompt": "Câu sai: We have a party in Christmas Day. Viết lại cả câu cho đúng.",
+          "answers": ["We have a party on Christmas Day"],
+          "explanation": "in → on. Ngày có chữ “Day” dùng on."
+        },
+        {
+          "prompt": "Câu sai: He arrived to Hanoi last night. Viết lại cả câu cho đúng.",
+          "answers": ["He arrived in Hanoi last night"],
+          "explanation": "to → in. arrive in + thành phố."
+        },
+        {
+          "prompt": "Câu sai: The keys are in the table. Viết lại cả câu cho đúng.",
+          "answers": ["The keys are on the table"],
+          "explanation": "in → on. Nằm trên mặt bàn dùng on."
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "title": "Cấp 5 · Dịch và viết câu",
+      "instruction": "Dịch sang tiếng Anh. Câu trả lời khác đáp án mẫu vẫn có thể đúng, hãy so sánh phần giới từ.",
+      "items": [
+        {
+          "prompt": "Tôi thức dậy lúc 6 giờ sáng.",
+          "answers": [
+            "I get up at 6 am",
+            "I get up at 6 a.m.",
+            "I wake up at 6 am",
+            "I wake up at 6 a.m.",
+            "I get up at six am",
+            "I wake up at six am",
+            "I get up at six a.m.",
+            "I wake up at six a.m.",
+            "I get up at 6 in the morning",
+            "I wake up at 6 in the morning",
+            "I get up at six o'clock in the morning",
+            "I wake up at six o'clock in the morning",
+            "I get up at 6 o'clock in the morning",
+            "I wake up at 6 o'clock in the morning",
+            "I get up at six oclock in the morning",
+            "I wake up at six oclock in the morning",
+            "I get up at 6 oclock in the morning",
+            "I wake up at 6 oclock in the morning"
+          ],
+          "hint": "Giờ → at.",
+          "modelAnswer": "I get up at 6 a.m."
+        },
+        {
+          "prompt": "Sinh nhật tôi vào ngày 3 tháng 9.",
+          "answers": [
+            "My birthday is on September 3rd",
+            "My birthday is on 3rd September",
+            "My birthday is on September 3",
+            "My birthday is on 3 September",
+            "My birthday is on the 3rd of September"
+          ],
+          "hint": "Ngày tháng → on.",
+          "modelAnswer": "My birthday is on September 3rd."
+        },
+        {
+          "prompt": "Chúng tôi sống ở Hà Nội.",
+          "answers": ["We live in Hanoi", "We live in Ha Noi"],
+          "hint": "Thành phố → in.",
+          "modelAnswer": "We live in Hanoi."
+        },
+        {
+          "prompt": "Cuốn sách ở trên bàn.",
+          "answers": ["The book is on the table"],
+          "hint": "Trên bề mặt → on.",
+          "modelAnswer": "The book is on the table."
+        },
+        {
+          "prompt": "Tôi thường xem TV vào buổi tối.",
+          "answers": [
+            "I usually watch TV in the evening",
+            "I often watch TV in the evening",
+            "I usually watch TV in the evenings",
+            "I often watch TV in the evenings"
+          ],
+          "hint": "Buổi tối → in the evening.",
+          "modelAnswer": "I usually watch TV in the evening."
+        },
+        {
+          "prompt": "Hẹn gặp bạn ở trạm xe buýt vào thứ Bảy.",
+          "answers": ["See you at the bus stop on Saturday"],
+          "hint": "Điểm cụ thể → at, thứ → on.",
+          "modelAnswer": "See you at the bus stop on Saturday."
+        },
+        {
+          "prompt": "Tuần sau tôi sẽ đi Đà Nẵng.",
+          "answers": [
+            "I will go to Da Nang next week",
+            "I'll go to Da Nang next week",
+            "I am going to Da Nang next week",
+            "I'm going to Da Nang next week",
+            "Next week I will go to Da Nang",
+            "Next week I'll go to Da Nang",
+            "I will go to Danang next week",
+            "I'm going to Danang next week"
+          ],
+          "hint": "next week → không có giới từ.",
+          "modelAnswer": "I will go to Da Nang next week."
+        },
+        {
+          "prompt": "(IELTS) Năm 2020, số học sinh đã tăng.",
+          "answers": [
+            "In 2020 the number of students increased",
+            "The number of students increased in 2020",
+            "In 2020 the number of students rose",
+            "The number of students rose in 2020"
+          ],
+          "hint": "Năm → in.",
+          "modelAnswer": "In 2020, the number of students increased."
+        }
+      ]
+    }
+  ]
+}
