@@ -121,7 +121,7 @@ describe("queue ownership", () => {
     await enqueue(store, job("old-job"));
     const sent: string[] = [];
     const send = jest.fn(async (j: SyncJob) => { sent.push(j.clientAttemptId); });
-    await saveResult({ store, signedIn: true, userId: "new", send }, { lessonId: "l", clientAttemptId: "mine", score: 5, answers: {}, completes: false });
+    await saveResult({ store, signedIn: true, userId: "new", send }, { lessonId: "l", clientAttemptId: "mine", score: 5, answers: {}, completes: false, mode: "full", passed: false });
     expect(sent).toEqual(["mine"]);
   });
 });
@@ -136,6 +136,6 @@ describe("dropped jobs are reported", () => {
   it("saveResult returns dropped when the server rejects for good", async () => {
     const store = memoryStore();
     const send = jest.fn(async () => { throw new ApiError(422, "no"); });
-    expect(await saveResult({ store, signedIn: true, userId: "u", send }, { lessonId: "l", clientAttemptId: "a", score: 5, answers: {}, completes: true })).toBe("dropped");
+    expect(await saveResult({ store, signedIn: true, userId: "u", send }, { lessonId: "l", clientAttemptId: "a", score: 5, answers: {}, completes: true, mode: "full", passed: true })).toMatchObject({ status: "dropped" });
   });
 });

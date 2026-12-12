@@ -46,7 +46,7 @@ describe("saving a failed run", () => {
   it("a guest failed run is stored as an attempt and the lesson stays not completed", async () => {
     const store = memoryStore();
     const input = finishInputFor("l1", "fail-1", { mode: "full", results: run([true, false, false]) });
-    expect(await saveResult({ store, signedIn: false, send: jest.fn() }, input)).toBe("device");
+    expect(await saveResult({ store, signedIn: false, send: jest.fn() }, input)).toMatchObject({ status: "device" });
     const saved = await readGuest(store);
     expect(saved.attempts.map((a) => a.clientAttemptId)).toEqual(["fail-1"]);
     expect(saved.attempts[0]).toMatchObject({ score: 33 });

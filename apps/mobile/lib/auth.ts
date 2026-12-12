@@ -1,4 +1,4 @@
-import { ApiError, authTokensSchema, type AuthTokens, type Me } from "@ielts/shared";
+import { ApiError, authTokensSchema, type AttemptCreated, type AuthTokens, type Me } from "@ielts/shared";
 import { Platform } from "react-native";
 import { API_URL, api } from "./api";
 import type { MergeApi } from "./merge-guest";
@@ -90,15 +90,17 @@ export const revokeSession = async (): Promise<void> => {
 export const mergeApi: MergeApi = {
   fetchProgress: () => api.getProgress(),
   putProgress: async (lessonId, update) => {
-    await api.putProgress(lessonId, update);
+    const result = await api.putProgress(lessonId, update);
+    return { xpAwarded: result.xpAwarded };
   },
   postAttempt: async (attempt) => {
     await api.postAttempt(attempt);
   },
 };
 
-/** POST /me/attempts (the server ignores a repeated clientAttemptId), then complete the lesson. */
-export const sendSyncJob = async (job: SyncJob): Promise<void> => {
-  await api.postAttempt(job.attempt);
+/** POST /me/attempts (the server ignores a repeated clientAttemptId), then complete the lesson. Returns the server's answer (XP). */
+export const sendSyncJob = async (job: SyncJob): Promise<AttemptCreated> => {
+  const created = await api.postAttempt(job.attempt);
   if (job.progress) await api.putProgress(job.attempt.lessonId, job.progress);
+  return created;
 };
