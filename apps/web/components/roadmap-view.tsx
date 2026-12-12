@@ -28,7 +28,7 @@ const Rail = ({ roadmap }: { roadmap: Roadmap }) => {
           <section className="card goal">
             <h3>Mục tiêu hôm nay</h3>
             <p className="sub">Làm {DAILY_GOAL} bài tập trong ngày ({Math.min(today, DAILY_GOAL)}/{DAILY_GOAL})</p>
-            <div className="thick" role="progressbar" aria-valuemin={0} aria-valuemax={DAILY_GOAL} aria-valuenow={Math.min(today, DAILY_GOAL)} aria-label="Mục tiêu hôm nay">
+            <div className="thick" role="progressbar" aria-valuemin={0} aria-valuemax={DAILY_GOAL} aria-valuenow={Math.min(today, DAILY_GOAL)} aria-valuetext={`${Math.min(today, DAILY_GOAL)} / ${DAILY_GOAL} bài`} aria-label="Mục tiêu hôm nay">
               <i style={{ width: `${(Math.min(today, DAILY_GOAL) / DAILY_GOAL) * 100}%` }} />
             </div>
           </section>
@@ -77,6 +77,7 @@ export const RoadmapView = ({ roadmap, track }: { roadmap: Roadmap; track: Track
                       lesson={lesson}
                       state={state}
                       offset={pathOffset(index)}
+                      entry={entry}
                       score={entry?.score ?? null}
                       pointer={state === "current"}
                     />

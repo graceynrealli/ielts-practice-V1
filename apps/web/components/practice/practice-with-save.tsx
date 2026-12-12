@@ -3,6 +3,7 @@
 import type { Lesson } from "@ielts/shared";
 import { buildAnswers, canComplete, scoreOf } from "@ielts/shared";
 import { useCallback } from "react";
+import { PROGRESS_CHANGED_EVENT } from "../../lib/merge-guest";
 import { ProgressProvider, useProgress, type SaveStatus } from "../progress-provider";
 import { PracticeShell, type FinishedRun } from "./practice-shell";
 
@@ -38,13 +39,14 @@ const Inner = ({ lesson, nextSlug }: { lesson: Lesson; nextSlug: string | null }
   const onStart = useCallback(() => { void markStarted(lesson.id); }, [markStarted, lesson.id]);
   const onFinish = useCallback((run: FinishedRun) => {
     // The lesson score is the FIRST full run; a retry only adds an attempt of its own (AC6).
+    // Tell the header (streak) and other readers once the attempt is stored or queued.
     void saveResult({
       lessonId: lesson.id,
       clientAttemptId: newId(),
       score: scoreOf(run.results),
       answers: buildAnswers(run.results),
       completes: canComplete(run.mode, run.results),
-    });
+    }).then(() => window.dispatchEvent(new Event(PROGRESS_CHANGED_EVENT)));
   }, [saveResult, lesson.id]);
   return (
     <>

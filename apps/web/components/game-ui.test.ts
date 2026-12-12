@@ -16,7 +16,7 @@ describe("LessonRow", () => {
     const html = renderToStaticMarkup(createElement(LessonRow, { lesson, state: "done", offset: 0, score: 100 }));
     expect(html).toContain('href="/lessons/so-huu"');
     expect(html).toContain("lnode done");
-    expect(html).toContain("Hoàn thành");
+    expect(html).toContain("Đã xong");
     expect(html).toContain("Cao nhất: 100%");
     expect(html).not.toContain("BẮT ĐẦU");
   });
@@ -33,6 +33,19 @@ describe("LessonRow", () => {
     expect(html).toContain("lnode todo");
     expect(html).toContain("Chưa học");
     expect(html).not.toContain("Cao nhất");
+  });
+
+  const entry = (status: "in_progress") => ({ lessonId: "a", status, score: null, updatedAt: "2026-01-01T00:00:00Z" }) as const;
+
+  it("says the real progress: next lesson, learning lesson that is not next, and next that was started", () => {
+    const next = renderToStaticMarkup(createElement(LessonRow, { lesson, state: "current", offset: 0, pointer: true }));
+    expect(next).toContain("Bài tiếp theo");
+    const started = renderToStaticMarkup(createElement(LessonRow, { lesson, state: "learning", offset: 0, entry: entry("in_progress") }));
+    expect(started).toContain("lnode learning");
+    expect(started).toContain("Đang học");
+    expect(started).not.toContain("BẮT ĐẦU");
+    const nextStarted = renderToStaticMarkup(createElement(LessonRow, { lesson, state: "current", offset: 0, entry: entry("in_progress") }));
+    expect(nextStarted).toContain("Đang học");
   });
 });
 

@@ -39,11 +39,21 @@ export const STATUS_LABELS = {
 export const statusOf = (entry: ProgressEntry | undefined): keyof typeof STATUS_LABELS =>
   entry?.status ?? "not_started";
 
-export type NodeState = "done" | "current" | "todo";
+/** done: completed. current: the lesson "Học tiếp" points at. learning: started but not the next one. todo: waits. */
+export type NodeState = "done" | "current" | "learning" | "todo";
 
-/** Path node look: completed is done, the lesson "Học tiếp" points at is current, the rest wait. */
-export const nodeState = (entry: ProgressEntry | undefined, isNext: boolean): NodeState =>
-  entry?.status === "completed" ? "done" : isNext ? "current" : "todo";
+export const nodeState = (entry: ProgressEntry | undefined, isNext: boolean): NodeState => {
+  if (entry?.status === "completed") return "done";
+  if (isNext) return "current";
+  return entry?.status === "in_progress" ? "learning" : "todo";
+};
+
+/** Words for the node (screen readers): real progress, not just the look. */
+export const nodeLabel = (state: NodeState, entry: ProgressEntry | undefined): string => {
+  if (state === "done") return "Đã xong";
+  if (entry?.status === "in_progress") return STATUS_LABELS.in_progress;
+  return state === "current" ? "Bài tiếp theo" : STATUS_LABELS.not_started;
+};
 
 /** Sideways shift of each node so the path winds (in px, repeats every 6). */
 export const PATH_OFFSETS: readonly number[] = [0, -46, 46, -30, 30, 0];

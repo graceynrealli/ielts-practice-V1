@@ -19,6 +19,7 @@ export const LevelProgressList = ({ items }: { items: readonly LevelProgress[] }
               aria-valuemin={0}
               aria-valuemax={total}
               aria-valuenow={completed}
+              aria-valuetext={`${completed} / ${total} bài`}
               aria-label={`${completed} trên ${total} bài`}
             >
               <i style={{ width: `${Math.round((completed / total) * 100)}%` }} />

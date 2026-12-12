@@ -51,6 +51,11 @@ export const LessonViewer = ({ slug, title, levelLabel, sections, practice }: Pr
     if (window.location.hash !== hash) window.history.replaceState(null, "", hash);
     window.scrollTo({ top: 0 });
     headingRef.current?.focus({ preventScroll: true });
+    // Keep the current pill visible in the horizontally scrolling stepper (no animation when the user prefers less motion).
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document
+      .querySelector(".segs [aria-current='step']")
+      ?.scrollIntoView({ inline: "center", block: "nearest", behavior: reduce ? "auto" : "smooth" });
   }, [state.current]);
 
   const go = useCallback((action: Parameters<typeof dispatch>[0]) => {
@@ -83,6 +88,7 @@ export const LessonViewer = ({ slug, title, levelLabel, sections, practice }: Pr
             aria-valuemin={0}
             aria-valuemax={steps.length}
             aria-valuenow={state.current + 1}
+            aria-valuetext={`Phần ${state.current + 1} / ${steps.length}`}
           >
             <b style={{ width: `${Math.round(stepFraction(state) * 100)}%` }} />
           </div>

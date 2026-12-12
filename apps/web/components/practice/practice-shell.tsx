@@ -232,6 +232,7 @@ export const PracticeShell = ({ lesson, nextSlug = null, onStart, onFinish }: Pr
           aria-valuemin={0}
           aria-valuemax={segments}
           aria-valuenow={done + (checked ? 1 : 0)}
+          aria-valuetext={`Câu ${Math.min(done + (checked ? 1 : 0), segments)} / ${segments}`}
         >
           <span className={`pr-bar-fill${lastWrong ? " pr-bar-bad" : ""}`} style={{ width: `${Math.round(progress * 100)}%` }} />
         </div>
