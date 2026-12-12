@@ -18,6 +18,7 @@ model User {
   attempts      Attempt[]
   refreshTokens RefreshToken[]
   roles         UserRole[]
+  levelProgress LevelProgress[]
 
   @@map("users")
 }
@@ -27,6 +28,8 @@ model Progress {
   lessonId  String   @map("lesson_id")
   status    String
   score     Int?
+  /// Highest difficulty passed (easy | medium | hard); only goes up. NULL for lessons completed before FEAT-014.
+  highestDifficulty String? @map("highest_difficulty")
   updatedAt DateTime @updatedAt @map("updated_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -42,6 +45,13 @@ model Attempt {
   answers   Json
   score     Int
   clientAttemptId String? @map("client_attempt_id")
+  /// NULL for attempts from clients that predate FEAT-014.
+  difficulty String?
+  /// NULL = full; "retry" never changes a level or gives XP.
+  mode      String?
+  passed    Boolean?
+  xpAwarded Int      @default(0) @map("xp_awarded")
+  firstPass Boolean  @default(false) @map("first_pass")
   createdAt DateTime @default(now()) @map("created_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -50,6 +60,37 @@ model Attempt {
   @@index([userId, lessonId])
   @@index([userId, createdAt])
   @@map("attempts")
+}
+
+/// One row per (user, lesson, difficulty): the card status and the gate that awards XP once (FEAT-014).
+model LevelProgress {
+  userId     String    @map("user_id")
+  lessonId   String    @map("lesson_id")
+  difficulty String
+  status     String
+  bestScore  Int?      @map("best_score")
+  xpAwarded  Int       @default(0) @map("xp_awarded")
+  passedAt   DateTime? @map("passed_at")
+  updatedAt  DateTime  @default(now()) @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, lessonId, difficulty])
+  @@index([userId])
+  @@map("level_progress")
+}
+
+/// Single row (id = 1). CHECK constraints (id = 1, 0..1000) live in migration 0005.
+model XpConfig {
+  id         Int      @id
+  easyXp     Int      @map("easy_xp")
+  mediumXp   Int      @map("medium_xp")
+  hardXp     Int      @map("hard_xp")
+  rowVersion Int      @default(0) @map("row_version")
+  updatedBy  String?  @map("updated_by")
+  updatedAt  DateTime @default(now()) @map("updated_at")
+
+  @@map("xp_config")
 }
 
 model RefreshToken {
@@ -125,6 +166,7 @@ model AuditLog {
   action    String
   entity    String
   entityId  String   @map("entity_id")
+  detail    Json?
   createdAt DateTime @default(now()) @map("created_at")
 
   @@index([createdAt])
