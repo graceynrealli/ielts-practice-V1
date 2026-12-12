@@ -391,49 +391,73 @@
       "items": [
         {
           "prompt": "There ___ a cat on the sofa.",
-          "options": ["is", "are"],
+          "options": [
+            "is",
+            "are"
+          ],
           "answer": 0,
           "explanation": "A cat là một con → is."
         },
         {
           "prompt": "There ___ two cups on the table.",
-          "options": ["is", "are"],
+          "options": [
+            "is",
+            "are"
+          ],
           "answer": 1,
           "explanation": "Two cups là số nhiều → are."
         },
         {
           "prompt": "There ___ some milk in the fridge.",
-          "options": ["is", "are"],
+          "options": [
+            "is",
+            "are"
+          ],
           "answer": 0,
           "explanation": "Milk không đếm được → is."
         },
         {
           "prompt": "There ___ many students in my class.",
-          "options": ["is", "are"],
+          "options": [
+            "is",
+            "are"
+          ],
           "answer": 1,
           "explanation": "Many students là số nhiều → are."
         },
         {
           "prompt": "There ___ an apple in my bag.",
-          "options": ["is", "are"],
+          "options": [
+            "is",
+            "are"
+          ],
           "answer": 0,
           "explanation": "An apple là một quả → is."
         },
         {
           "prompt": "There ___ a lot of people at the market.",
-          "options": ["is", "are"],
+          "options": [
+            "is",
+            "are"
+          ],
           "answer": 1,
           "explanation": "People đã là số nhiều (nhiều người) → are."
         },
         {
           "prompt": "There ___ some rice in the bowl.",
-          "options": ["is", "are"],
+          "options": [
+            "is",
+            "are"
+          ],
           "answer": 0,
           "explanation": "Rice (gạo, cơm) không đếm được → is."
         },
         {
           "prompt": "There ___ a pen and two books on the desk.",
-          "options": ["is", "are"],
+          "options": [
+            "is",
+            "are"
+          ],
           "answer": 0,
           "explanation": "Danh từ đứng gần nhất là a pen → is."
         }
@@ -446,49 +470,81 @@
       "items": [
         {
           "prompt": "There is ___ egg in the box.",
-          "options": ["a", "an", "some"],
+          "options": [
+            "a",
+            "an",
+            "some"
+          ],
           "answer": 1,
           "explanation": "Egg bắt đầu bằng nguyên âm e → an."
         },
         {
           "prompt": "There are ___ chairs in the room.",
-          "options": ["a", "any", "some"],
+          "options": [
+            "a",
+            "any",
+            "some"
+          ],
           "answer": 2,
           "explanation": "Câu khẳng định, danh từ số nhiều → some."
         },
         {
           "prompt": "There aren’t ___ bananas.",
-          "options": ["some", "any", "a"],
+          "options": [
+            "some",
+            "any",
+            "a"
+          ],
           "answer": 1,
           "explanation": "Câu phủ định → any."
         },
         {
           "prompt": "___ there a bank near here?",
-          "options": ["Is", "Are", "Have"],
+          "options": [
+            "Is",
+            "Are",
+            "Have"
+          ],
           "answer": 0,
           "explanation": "A bank số ít → Is there…?"
         },
         {
           "prompt": "Are there any shops near your house? – Yes, ___.",
-          "options": ["they are", "there are", "there is"],
+          "options": [
+            "they are",
+            "there are",
+            "there is"
+          ],
           "answer": 1,
           "explanation": "Hỏi Are there → trả lời Yes, there are."
         },
         {
           "prompt": "Is there a lift in this building? – No, ___.",
-          "options": ["there isn’t", "there aren’t", "it isn’t"],
+          "options": [
+            "there isn’t",
+            "there aren’t",
+            "it isn’t"
+          ],
           "answer": 0,
           "explanation": "Hỏi Is there → trả lời No, there isn’t."
         },
         {
           "prompt": "How many rooms ___ in your house?",
-          "options": ["is there", "are there", "there are"],
+          "options": [
+            "is there",
+            "are there",
+            "there are"
+          ],
           "answer": 1,
           "explanation": "How many + N số nhiều + are there?"
         },
         {
           "prompt": "How much water ___ in the bottle?",
-          "options": ["is there", "are there", "there is"],
+          "options": [
+            "is there",
+            "are there",
+            "there is"
+          ],
           "answer": 0,
           "explanation": "How much + N không đếm được + is there?"
         },
@@ -504,7 +560,11 @@
         },
         {
           "prompt": "I can’t drink this coffee. There is ___ sugar in it.",
-          "options": ["no", "any", "a"],
+          "options": [
+            "no",
+            "any",
+            "a"
+          ],
           "answer": 0,
           "explanation": "There is no sugar = There isn’t any sugar. Không nói “There is any”."
         }
@@ -517,47 +577,68 @@
       "items": [
         {
           "prompt": "There ___ a bed in Minh’s room.",
-          "answers": ["is"],
+          "answers": [
+            "is"
+          ],
           "explanation": "Một cái giường → is."
         },
         {
           "prompt": "There ___ two chairs.",
-          "answers": ["are"],
+          "answers": [
+            "are"
+          ],
           "explanation": "Hai cái ghế → are."
         },
         {
           "prompt": "There ___ six books on the shelf.",
-          "answers": ["are"],
+          "answers": [
+            "are"
+          ],
           "explanation": "Sáu quyển sách → are."
         },
         {
           "prompt": "There ___ a lamp. (không có)",
-          "answers": ["isn’t", "is not"],
+          "answers": [
+            "isn’t",
+            "is not"
+          ],
           "explanation": "Không có đèn, số ít → isn’t (is not)."
         },
         {
           "prompt": "There ___ any plants. (không có)",
-          "answers": ["aren’t", "are not"],
+          "answers": [
+            "aren’t",
+            "are not"
+          ],
           "explanation": "Không có cây, số nhiều + any → aren’t."
         },
         {
           "prompt": "___ there a desk? – Yes, there is.",
-          "answers": ["is"],
+          "answers": [
+            "is"
+          ],
           "explanation": "A desk số ít → Is there…?"
         },
         {
           "prompt": "Are there any plants? – No, there ___.",
-          "answers": ["aren’t", "are not"],
+          "answers": [
+            "aren’t",
+            "are not"
+          ],
           "explanation": "Hỏi Are there → No, there aren’t."
         },
         {
           "prompt": "How many books ___ there? – Six.",
-          "answers": ["are"],
+          "answers": [
+            "are"
+          ],
           "explanation": "How many books are there?"
         },
         {
           "prompt": "There ___ some water in the bottle.",
-          "answers": ["is"],
+          "answers": [
+            "is"
+          ],
           "explanation": "Water không đếm được → is."
         }
       ]
@@ -569,37 +650,75 @@
       "items": [
         {
           "prompt": "Ghép 5 ô thành câu:",
-          "words": ["there", "is", "a cat", "under", "the table"],
+          "words": [
+            "there",
+            "is",
+            "a cat",
+            "under",
+            "the table"
+          ],
           "answer": "There is a cat under the table.",
           "explanation": "There is + vật + nơi chốn ở cuối."
         },
         {
           "prompt": "Ghép 5 ô thành câu:",
-          "words": ["there", "are", "three", "bedrooms", "in my house"],
+          "words": [
+            "there",
+            "are",
+            "three",
+            "bedrooms",
+            "in my house"
+          ],
           "answer": "There are three bedrooms in my house.",
           "explanation": "Three bedrooms số nhiều → are."
         },
         {
           "prompt": "Ghép 6 ô thành câu:",
-          "words": ["is", "there", "a park", "near", "your house", "?"],
+          "words": [
+            "is",
+            "there",
+            "a park",
+            "near",
+            "your house",
+            "?"
+          ],
           "answer": "Is there a park near your house?",
           "explanation": "Câu hỏi: đảo is lên trước there."
         },
         {
           "prompt": "Ghép 5 ô thành câu:",
-          "words": ["there", "aren’t", "any", "eggs", "in the fridge"],
+          "words": [
+            "there",
+            "aren’t",
+            "any",
+            "eggs",
+            "in the fridge"
+          ],
           "answer": "There aren’t any eggs in the fridge.",
           "explanation": "Phủ định số nhiều: aren’t any."
         },
         {
           "prompt": "Ghép 6 ô thành câu:",
-          "words": ["how many", "students", "are", "there", "in your class", "?"],
+          "words": [
+            "how many",
+            "students",
+            "are",
+            "there",
+            "in your class",
+            "?"
+          ],
           "answer": "How many students are there in your class?",
           "explanation": "How many + N + are there + nơi chốn?"
         },
         {
           "prompt": "Ghép 5 ô thành câu:",
-          "words": ["there", "is", "some", "milk", "in the glass"],
+          "words": [
+            "there",
+            "is",
+            "some",
+            "milk",
+            "in the glass"
+          ],
           "answer": "There is some milk in the glass.",
           "explanation": "Milk không đếm được → is some."
         }

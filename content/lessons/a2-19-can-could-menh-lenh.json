@@ -499,61 +499,101 @@
       "items": [
         {
           "prompt": "My brother ___ play the piano.",
-          "options": ["can", "cans", "can to"],
+          "options": [
+            "can",
+            "cans",
+            "can to"
+          ],
           "answer": 0,
           "explanation": "Can không đổi theo chủ ngữ và không đi với to."
         },
         {
           "prompt": "She can ___ very fast.",
-          "options": ["runs", "run", "running"],
+          "options": [
+            "runs",
+            "run",
+            "running"
+          ],
           "answer": 1,
           "explanation": "Sau can là động từ nguyên mẫu: run."
         },
         {
           "prompt": "Tôi không biết lái xe.\nI ___ drive.",
-          "options": ["don’t can", "can’t", "not can"],
+          "options": [
+            "don’t can",
+            "can’t",
+            "not can"
+          ],
           "answer": 1,
           "explanation": "Phủ định của can là can’t (cannot)."
         },
         {
           "prompt": "___ you speak Japanese?",
-          "options": ["Do", "Are", "Can"],
+          "options": [
+            "Do",
+            "Are",
+            "Can"
+          ],
           "answer": 2,
           "explanation": "Hỏi về khả năng: Can you…? Không dùng Do you can…?"
         },
         {
           "prompt": "When I was six, I ___ swim.",
-          "options": ["can’t", "couldn’t", "don’t"],
+          "options": [
+            "can’t",
+            "couldn’t",
+            "don’t"
+          ],
           "answer": 1,
           "explanation": "When I was six là quá khứ, nên dùng couldn’t."
         },
         {
           "prompt": "Bạn nói với giáo viên, lịch sự:\n___ you explain that again, please?",
-          "options": ["Could", "Do", "Are"],
+          "options": [
+            "Could",
+            "Do",
+            "Are"
+          ],
           "answer": 0,
           "explanation": "Nhờ lịch sự dùng Could you…, please?"
         },
         {
           "prompt": "___ the door. It’s cold.",
-          "options": ["You closing", "Close", "To close"],
+          "options": [
+            "You closing",
+            "Close",
+            "To close"
+          ],
           "answer": 1,
           "explanation": "Câu mệnh lệnh bắt đầu bằng động từ nguyên mẫu: Close."
         },
         {
           "prompt": "___ late for the exam!",
-          "options": ["Don’t be", "Not be", "Don’t is"],
+          "options": [
+            "Don’t be",
+            "Not be",
+            "Don’t is"
+          ],
           "answer": 0,
           "explanation": "Late là tính từ nên dùng be: Don’t be late."
         },
         {
           "prompt": "It’s sunny. Let’s ___ to the beach.",
-          "options": ["going", "to go", "go"],
+          "options": [
+            "going",
+            "to go",
+            "go"
+          ],
           "answer": 2,
           "explanation": "Let’s + V nguyên mẫu: Let’s go."
         },
         {
           "prompt": "Could I use your phone? – ___",
-          "options": ["Yes, you could.", "Sure, go ahead.", "No, I couldn’t."],
+          "options": [
+            "Yes, you could.",
+            "Sure, go ahead.",
+            "No, I couldn’t."
+          ],
           "answer": 1,
           "explanation": "Đồng ý khi ai xin phép: Sure / Of course / Yes, you can. Không trả lời “Yes, you could”."
         }
@@ -566,32 +606,48 @@
       "items": [
         {
           "prompt": "When Minh was five, he ___ (swim).",
-          "answers": ["could swim"],
+          "answers": [
+            "could swim"
+          ],
           "explanation": "Lúc 5 tuổi: ✓ → could swim."
         },
         {
           "prompt": "When Minh was five, he ___ (ride) a bike.",
-          "answers": ["couldn’t ride", "could not ride"],
+          "answers": [
+            "couldn’t ride",
+            "could not ride"
+          ],
           "explanation": "Lúc 5 tuổi: ✗ → couldn’t ride."
         },
         {
           "prompt": "Now Minh ___ (ride) a bike.",
-          "answers": ["can ride"],
+          "answers": [
+            "can ride"
+          ],
           "explanation": "Bây giờ: ✓ → can ride."
         },
         {
           "prompt": "Minh ___ (cook) now.",
-          "answers": ["can’t cook", "cannot cook", "can not cook"],
+          "answers": [
+            "can’t cook",
+            "cannot cook",
+            "can not cook"
+          ],
           "explanation": "Bây giờ: ✗ → can’t cook."
         },
         {
           "prompt": "When he was five, Minh ___ (read).",
-          "answers": ["couldn’t read", "could not read"],
+          "answers": [
+            "couldn’t read",
+            "could not read"
+          ],
           "explanation": "Lúc 5 tuổi: ✗ → couldn’t read."
         },
         {
           "prompt": "Now he ___ (speak) English.",
-          "answers": ["can speak"],
+          "answers": [
+            "can speak"
+          ],
           "explanation": "Bây giờ: ✓ → can speak. Không thêm -s vào speak."
         }
       ]
@@ -603,37 +659,71 @@
       "items": [
         {
           "prompt": "Ghép 4 ô thành câu:",
-          "words": ["my mother", "can", "speak", "French"],
+          "words": [
+            "my mother",
+            "can",
+            "speak",
+            "French"
+          ],
           "answer": "My mother can speak French.",
           "explanation": "S + can + V."
         },
         {
           "prompt": "Ghép 5 ô thành câu:",
-          "words": ["can", "you", "play", "the guitar", "?"],
+          "words": [
+            "can",
+            "you",
+            "play",
+            "the guitar",
+            "?"
+          ],
           "answer": "Can you play the guitar?",
           "explanation": "Câu hỏi: Can + S + V?"
         },
         {
           "prompt": "Ghép 6 ô thành câu:",
-          "words": ["could", "you", "help", "me", ", please", "?"],
+          "words": [
+            "could",
+            "you",
+            "help",
+            "me",
+            ", please",
+            "?"
+          ],
           "answer": "Could you help me, please?",
           "explanation": "Nhờ lịch sự: Could you + V…, please?"
         },
         {
           "prompt": "Ghép 4 ô thành câu:",
-          "words": ["I", "couldn’t", "sleep", "last night"],
+          "words": [
+            "I",
+            "couldn’t",
+            "sleep",
+            "last night"
+          ],
           "answer": "I couldn’t sleep last night.",
           "explanation": "Quá khứ: couldn’t + V nguyên mẫu."
         },
         {
           "prompt": "Ghép 4 ô thành câu:",
-          "words": ["don’t", "forget", "your", "umbrella"],
+          "words": [
+            "don’t",
+            "forget",
+            "your",
+            "umbrella"
+          ],
           "answer": "Don’t forget your umbrella.",
           "explanation": "Don’t + V."
         },
         {
           "prompt": "Ghép 5 ô thành câu:",
-          "words": ["let’s", "not", "go", "out", "tonight"],
+          "words": [
+            "let’s",
+            "not",
+            "go",
+            "out",
+            "tonight"
+          ],
           "answer": "Let’s not go out tonight.",
           "explanation": "Phủ định của Let’s là Let’s not + V."
         }
@@ -666,7 +756,8 @@
           "wrongIndex": 0,
           "correction": "Can you drive?",
           "accepted": [
-            "Can you drive?"
+            "Can you drive?",
+            "Can"
           ],
           "explanation": "Câu hỏi với can: đưa can lên đầu, bỏ do."
         },
