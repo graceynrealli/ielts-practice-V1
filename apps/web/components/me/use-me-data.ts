@@ -1,8 +1,7 @@
 "use client";
 
-import type { AttemptSummary, GuestAttempt, ProgressEntry } from "@ielts/shared";
+import { chooseSource, guestAttemptsToSummaries, HISTORY_LIMIT, type AttemptSummary, type GuestAttempt, type ProgressEntry } from "@ielts/shared";
 import { useCallback, useEffect, useState } from "react";
-import { chooseSource, guestAttemptsToSummaries, HISTORY_LIMIT } from "../../lib/me-data";
 import { readGuest } from "../../lib/local-store";
 import { PROGRESS_CHANGED_EVENT } from "../../lib/merge-guest";
 import { fetchAttempts, fetchProgressStrict, isSignedIn } from "../../lib/session";

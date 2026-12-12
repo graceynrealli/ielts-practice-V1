@@ -1,4 +1,4 @@
-import type { AttemptSummary, Roadmap } from "@ielts/shared";
+import type { AttemptSummary, Roadmap } from "./api";
 import { describe, expect, it } from "vitest";
 import { buildHistory, chooseSource, formatWhen, guestAttemptsToSummaries, levelProgressLabel, streakLabel } from "./me-data";
 

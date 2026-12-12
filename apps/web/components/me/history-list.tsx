@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { HistoryItem } from "../../lib/me-data";
+import type { HistoryItem } from "@ielts/shared";
 
 export const HistoryList = ({ items, startHref }: { items: readonly HistoryItem[]; startHref: string | null }) => {
   if (items.length === 0) {

@@ -1,7 +1,6 @@
 "use client";
 
-import { levelProgress, type Level, type Roadmap } from "@ielts/shared";
-import { levelProgressLabel } from "../lib/me-data";
+import { levelProgress, levelProgressLabel, type Level, type Roadmap } from "@ielts/shared";
 import { LEVEL_LABELS } from "../lib/tracks";
 import { useProgress } from "./progress-provider";
 

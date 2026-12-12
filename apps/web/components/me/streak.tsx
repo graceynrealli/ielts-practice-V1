@@ -1,8 +1,7 @@
 "use client";
 
-import { computeStreak, type GuestAttempt } from "@ielts/shared";
+import { computeStreak, streakLabel, VN_TZ_OFFSET_MINUTES, type GuestAttempt } from "@ielts/shared";
 import { useEffect, useState } from "react";
-import { streakLabel, VN_TZ_OFFSET_MINUTES } from "../../lib/me-data";
 import { fetchStats } from "../../lib/session";
 
 /**
