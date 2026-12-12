@@ -49,7 +49,7 @@ export const blankItem = (type: ExerciseType): Exercise["items"][number] => {
 };
 
 export const blankExercise = (type: ExerciseType): Exercise =>
-  ({ type, title: "", instruction: "", items: [blankItem(type)] }) as Exercise;
+  ({ type, difficulty: "easy", title: "", instruction: "", items: [blankItem(type)] }) as Exercise;
 
 export const blankLesson = (): Lesson => ({
   id: "", slug: "", title: "", level: "A1", order: 1, version: 1, tracks: ["grammar", "cefr"],
@@ -72,9 +72,9 @@ export const move = <T,>(list: readonly T[], index: number, delta: -1 | 1): T[] 
   return copy;
 };
 
-/** Changing a level's type starts it again with one blank item of the new type. */
+/** Changing a level's type starts it again with one blank item of the new type; title, instruction and difficulty stay. */
 export const changeExerciseType = (exercise: Exercise, type: ExerciseType): Exercise =>
-  type === exercise.type ? exercise : ({ ...blankExercise(type), title: exercise.title, instruction: exercise.instruction } as Exercise);
+  type === exercise.type ? exercise : ({ ...blankExercise(type), title: exercise.title, instruction: exercise.instruction, difficulty: exercise.difficulty } as Exercise);
 
 /** Every problem of a draft: schema errors first, then the content rules (only when the schema passes). */
 export const draftIssues = (draft: unknown): ContentIssue[] => {

@@ -53,11 +53,18 @@ export class CmsService implements OnModuleInit {
     private readonly lessons: LessonsService,
   ) {}
 
-  /** Creates the default roles on first start; an existing role keeps whatever permissions it has. */
+  /**
+   * Creates the default roles on first start; an existing role keeps whatever permissions it has,
+   * except the built-in admin role, which is reset to ALL_PERMISSIONS on every start (new permissions reach it).
+   */
   async onModuleInit(): Promise<void> {
     for (const role of DEFAULT_ROLES) {
-      if (!(await this.store.findRoleByKey(role.key))) {
+      const existing = await this.store.findRoleByKey(role.key);
+      if (!existing) {
         await this.store.createRole({ key: role.key, name: role.name, permissions: [...role.permissions] });
+      } else if (role.key === ADMIN_ROLE_KEY) {
+        const complete = ALL_PERMISSIONS.every((p) => existing.permissions.includes(p)) && existing.permissions.length === ALL_PERMISSIONS.length;
+        if (!complete) await this.store.updateRole(existing.id, { name: existing.name, permissions: [...ALL_PERMISSIONS] });
       }
     }
   }

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Inject, Injectable, Logger, OnModuleDestroy, OnModuleInit, Optional } from "@nestjs/common";
-import { lessonSchema, type Lesson, type Roadmap } from "@ielts/shared";
+import { assignDifficultyByRule, lessonSchema, type Lesson, type Roadmap } from "@ielts/shared";
 import { APP_CONFIG, type AppConfig } from "../config";
 import { CMS_STORE, type CmsStore } from "../cms/cms-store";
 
@@ -47,7 +47,8 @@ export class LessonsService implements OnModuleInit, OnModuleDestroy {
     if (!this.store) return;
     try {
       const published = await this.store.listPublished();
-      const parsed = published.flatMap((content) => {
+      const parsed = published.flatMap((raw) => {
+        const content = this.withDifficulty(raw);
         const result = lessonSchema.safeParse(content);
         if (!result.success) this.logger.error("Skipping a published lesson that no longer matches the schema");
         return result.success ? [result.data] : [];
@@ -93,6 +94,18 @@ export class LessonsService implements OnModuleInit, OnModuleDestroy {
         .map(({ id, slug, title, order }) => ({ id, slug, title, order })),
     }));
     return { track, levels };
+  }
+
+  /** Legacy lessons saved before `difficulty` was required get it by rule D1, so they stay served. */
+  private withDifficulty(content: unknown): unknown {
+    if (typeof content !== "object" || content === null) return content;
+    const record = content as { id?: unknown; exercises?: unknown };
+    if (!Array.isArray(record.exercises)) return content;
+    const items: unknown[] = record.exercises;
+    const missing = items.some((e) => typeof e === "object" && e !== null && !("difficulty" in e));
+    if (!missing) return content;
+    this.logger.warn(`Lesson ${typeof record.id === "string" ? record.id : "?"} has exercises without difficulty; assigned by rule`);
+    return { ...content, exercises: assignDifficultyByRule(items.filter((e): e is object => typeof e === "object" && e !== null)) };
   }
 
   private loadFiles(): Lesson[] {

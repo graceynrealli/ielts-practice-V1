@@ -270,7 +270,7 @@ describe("api", () => {
         expect(list.status).toBe(200);
         expect(list.body).toEqual([]);
         const stats = await getAs("/me/stats", accessToken);
-        expect(stats.body).toEqual({ currentStreakDays: 0, longestStreakDays: 0, completedLessons: 0, attemptsCount: 0 });
+        expect(stats.body).toEqual({ currentStreakDays: 0, longestStreakDays: 0, completedLessons: 0, attemptsCount: 0, totalXp: 0, xpByDifficulty: { easy: 0, medium: 0, hard: 0 } });
       });
 
       it("lists newest first, filters, limits and never leaks other users", async () => {
