@@ -1,7 +1,7 @@
 "use client";
 
 import type { Lesson } from "@ielts/shared";
-import { buildAnswers, scoreOf } from "@ielts/shared";
+import { buildAnswers, canComplete, scoreOf } from "@ielts/shared";
 import { useCallback } from "react";
 import { ProgressProvider, useProgress, type SaveStatus } from "../progress-provider";
 import { PracticeShell, type FinishedRun } from "./practice-shell";
@@ -43,7 +43,7 @@ const Inner = ({ lesson, nextSlug }: { lesson: Lesson; nextSlug: string | null }
       clientAttemptId: newId(),
       score: scoreOf(run.results),
       answers: buildAnswers(run.results),
-      completes: run.mode === "full",
+      completes: canComplete(run.mode, run.results),
     });
   }, [saveResult, lesson.id]);
   return (

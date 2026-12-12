@@ -1,7 +1,11 @@
 import { nextLessonSlug } from "@ielts/shared";
+import { Nunito } from "next/font/google";
 import Link from "next/link";
 import { PracticeWithSave } from "../../../../components/practice/practice-with-save";
 import { fetchLesson, fetchRoadmap } from "../../../../lib/api";
+
+// Rounded game-style font for the practice route only; system-ui is the fallback.
+const nunito = Nunito({ subsets: ["latin", "vietnamese"], weight: ["600", "700", "800", "900"], display: "swap", variable: "--font-nunito" });
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +29,7 @@ const PracticePage = async ({ params }: { params: Promise<{ slug: string }> }) =
   } catch {
     nextSlug = null;
   }
-  return <PracticeWithSave lesson={lesson} nextSlug={nextSlug} />;
+  return <div className={nunito.variable}><PracticeWithSave lesson={lesson} nextSlug={nextSlug} /></div>;
 };
 
 export default PracticePage;
