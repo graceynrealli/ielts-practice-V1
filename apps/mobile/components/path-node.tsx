@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import { Animated, Easing, Pressable, StyleSheet, Text, View } from "react-native";
+import { Animated, Easing, Pressable, StyleSheet, View } from "react-native";
+import { Text } from "./text";
 import { mascotSide, NODE_WIDTH, type NodeState } from "../lib/path-layout";
 import { useReduceMotion } from "../lib/use-reduce-motion";
 import { Mascot } from "./practice/mascot";

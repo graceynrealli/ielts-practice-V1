@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from "react-native";
+import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from "react-native";
+import { Text } from "../text";
 import { EDGE, GAME_TOUCH, MIN_TOUCH, colors, game } from "../theme";
 
 interface ButtonProps {

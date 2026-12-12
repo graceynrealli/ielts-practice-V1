@@ -2,7 +2,8 @@ import {
   correctAnswerText, explanationText, isPassed, promptText, responseText, scoreOf, wrongResults,
 } from "@ielts/shared";
 import type { Exercise, PracticeState } from "@ielts/shared";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "../text";
 import { scoreLine, timedOutCount, xpOf } from "../../lib/practice-view";
 import { InlineText } from "../inline-text";
 import { game } from "../theme";

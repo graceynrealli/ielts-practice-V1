@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text } from "react-native";
+import { Pressable, StyleSheet } from "react-native";
+import { Text } from "../text";
 import { EDGE, GAME_TOUCH, game, radius } from "../theme";
 
 export type ButtonTone = "mint" | "sun" | "sky" | "red" | "plain" | "ghost";

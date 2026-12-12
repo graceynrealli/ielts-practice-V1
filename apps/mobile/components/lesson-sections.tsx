@@ -1,4 +1,5 @@
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "./text";
 import type { Section } from "@ielts/shared";
 import { groupSections } from "../lib/lesson-view";
 import { GameCard } from "./game/card";

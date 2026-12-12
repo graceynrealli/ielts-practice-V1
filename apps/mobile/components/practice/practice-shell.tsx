@@ -4,9 +4,8 @@ import {
   type ItemResponse, type Lesson, type PracticeResult, type PracticeState,
 } from "@ielts/shared";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import {
-  KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions,
-} from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
+import { Text } from "../text";
 import {
   bubbleQuestion, continueLabel, lastAnswerWrong, moodFor, progressFraction, progressLabel, sheetTitle, sheetTone, verdictLabel,
 } from "../../lib/practice-view";

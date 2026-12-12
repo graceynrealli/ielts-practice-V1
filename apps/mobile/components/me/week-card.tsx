@@ -1,5 +1,6 @@
 import { VN_TZ_OFFSET_MINUTES, type AttemptSummary } from "@ielts/shared";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "../text";
 import type { AsyncState } from "../../lib/use-async";
 import { WEEK_DAYS, todayIndex, weekActivity } from "../../lib/week";
 import { GameCard } from "../game/card";

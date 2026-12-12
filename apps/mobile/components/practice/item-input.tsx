@@ -1,6 +1,7 @@
 import { fixTargets, splitWords, type Exercise, type ItemResponse } from "@ielts/shared";
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "../text";
 import { InlineText } from "../inline-text";
 import { GameButton } from "./game-button";
 import { EDGE, GAME_TOUCH, game } from "../theme";

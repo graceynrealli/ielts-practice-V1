@@ -1,5 +1,6 @@
 import { levelProgress, streakLabel, type ProgressEntry, type Roadmap } from "@ielts/shared";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "../text";
 import type { AsyncState } from "../../lib/use-async";
 import { bestScore } from "../../lib/week";
 import { game } from "../theme";

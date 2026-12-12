@@ -1,6 +1,7 @@
 import { buildHistory, levelProgress, nextLesson } from "@ielts/shared";
 import { useCallback, useMemo } from "react";
-import { ScrollView, StyleSheet, Text } from "react-native";
+import { ScrollView, StyleSheet } from "react-native";
+import { Text } from "../../components/text";
 import { AccountSection } from "../../components/account-section";
 import { Block } from "../../components/me/block";
 import { ContinueCard } from "../../components/me/continue-card";

@@ -1,5 +1,6 @@
 import { streakLabel } from "@ielts/shared";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "./text";
 import { useStreakBlock } from "../lib/use-progress";
 import { Mascot } from "./practice/mascot";
 import { game } from "./theme";

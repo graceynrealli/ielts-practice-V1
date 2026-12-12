@@ -1,4 +1,5 @@
-import { Text, type StyleProp, type TextStyle } from "react-native";
+import { type StyleProp, type TextStyle } from "react-native";
+import { Text } from "./text";
 import { splitBold } from "../lib/inline-text";
 
 /** Renders `**bold**` markers as bold text. */
