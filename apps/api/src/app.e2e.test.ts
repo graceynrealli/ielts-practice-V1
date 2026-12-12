@@ -73,6 +73,37 @@ describe("api", () => {
     });
   });
 
+  describe("logout and /me", () => {
+    it("revokes the refresh token so refresh returns 401", async () => {
+      const t = await login();
+      const out = await request(app.getHttpServer()).post("/auth/logout").send({ refreshToken: t.refreshToken });
+      expect(out.status).toBe(204);
+      const res = await request(app.getHttpServer()).post("/auth/refresh").send({ refreshToken: t.refreshToken });
+      expect(res.status).toBe(401);
+    });
+
+    it("is idempotent and returns 204 for unknown tokens", async () => {
+      const t = await login();
+      for (const refreshToken of [t.refreshToken, t.refreshToken, "never-issued"]) {
+        const res = await request(app.getHttpServer()).post("/auth/logout").send({ refreshToken });
+        expect(res.status).toBe(204);
+      }
+    });
+
+    it("rejects a logout body without refreshToken", async () => {
+      const res = await request(app.getHttpServer()).post("/auth/logout").send({});
+      expect(res.status).toBe(400);
+    });
+
+    it("GET /me needs a token and returns the profile", async () => {
+      expect((await request(app.getHttpServer()).get("/me")).status).toBe(401);
+      const t = await login();
+      const res = await request(app.getHttpServer()).get("/me").set("Authorization", `Bearer ${t.accessToken}`);
+      expect(res.status).toBe(200);
+      expect(Object.keys(res.body as object).sort()).toEqual(["email", "id", "name"]);
+    });
+  });
+
   describe("mock auth", () => {
     it("is hidden (404) unless AUTH_MOCK=true", async () => {
       expect((await request(app.getHttpServer()).post("/auth/mock")).status).toBe(404);

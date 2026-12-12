@@ -40,6 +40,10 @@ export class PrismaStore implements Store, OnModuleDestroy {
     });
   }
 
+  async revokeRefreshToken(tokenHash: string, now: Date): Promise<void> {
+    await this.db.refreshToken.updateMany({ where: { tokenHash, revokedAt: null }, data: { revokedAt: now } });
+  }
+
   async listProgress(userId: string): Promise<ProgressRecord[]> {
     const rows = await this.db.progress.findMany({ where: { userId } });
     return rows.map((r) => ({ lessonId: r.lessonId, status: progressStatusSchema.parse(r.status), score: r.score, updatedAt: r.updatedAt }));

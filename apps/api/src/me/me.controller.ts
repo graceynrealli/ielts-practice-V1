@@ -1,8 +1,9 @@
-import { Body, Controller, Get, NotFoundException, Param, PayloadTooLargeException, Post, Put, Req, UseGuards } from "@nestjs/common";
+import { Body, Controller, Get, NotFoundException, Param, PayloadTooLargeException, Post, Put, Req, UnauthorizedException, UseGuards } from "@nestjs/common";
 import { Inject } from "@nestjs/common";
 import {
   attemptCreateSchema,
   progressUpdateSchema,
+  type Me,
   type ProgressEntry,
 } from "@ielts/shared";
 import { parseBody } from "../auth/parse";
@@ -25,6 +26,13 @@ export class MeController {
     @Inject(STORE) private readonly store: Store,
     private readonly lessons: LessonsService,
   ) {}
+
+  @Get()
+  async me(@Req() request: AuthedRequest): Promise<Me> {
+    const user = await this.store.findUser(requireUserId(request));
+    if (!user) throw new UnauthorizedException();
+    return { id: user.id, email: user.email, name: user.name };
+  }
 
   @Get("progress")
   async progress(@Req() request: AuthedRequest): Promise<ProgressEntry[]> {

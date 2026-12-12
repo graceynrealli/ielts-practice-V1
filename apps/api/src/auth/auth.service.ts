@@ -43,6 +43,10 @@ export class AuthService {
     return this.issueTokens(userId);
   }
 
+  async logout(refreshToken: string): Promise<void> {
+    await this.store.revokeRefreshToken(hashToken(refreshToken), new Date());
+  }
+
   private async issueTokens(userId: string): Promise<AuthTokens> {
     const accessToken = await this.jwt.signAsync({ sub: userId }, { expiresIn: this.config.accessTtlSeconds });
     const refreshToken = randomBytes(32).toString("base64url");
