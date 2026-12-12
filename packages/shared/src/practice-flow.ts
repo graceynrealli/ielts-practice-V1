@@ -1,4 +1,4 @@
-import { gradeItem, type ItemResponse, type PracticeResult } from "./practice";
+import { gradeItem, timedOutResult, type ItemResponse, type PracticeResult } from "./practice";
 import type { Exercise } from "./lesson";
 import type { Roadmap } from "./api";
 
@@ -50,6 +50,15 @@ export const check = (state: PracticeState, exercises: readonly Exercise[], resp
   return { ...state, phase: "checked", results: [...state.results, result] };
 };
 
+/** The time limit ran out: the current item counts as wrong. `draft` is kept for display only. No-op unless answering. */
+export const timeUp = (state: PracticeState, exercises: readonly Exercise[], draft: ItemResponse | null = null): PracticeState => {
+  if (state.phase !== "answering") return state;
+  const exercise = exercises[state.levelIndex];
+  if (!exercise || exercise.type === "open") return state;
+  const result: PracticeResult = { ...timedOutResult(exercise, draft), levelIndex: state.levelIndex, itemIndex: state.itemIndex };
+  return { ...state, phase: "checked", results: [...state.results, result] };
+};
+
 /** Skip the current item without grading (used for types not supported yet). */
 export const skip = (state: PracticeState, exercises: readonly Exercise[]): PracticeState =>
   state.phase === "answering" ? advance({ ...state, phase: "checked" }, exercises) : state;
@@ -98,6 +107,7 @@ export const selfMark = (state: PracticeState, exercises: readonly Exercise[], r
   const exercise = exercises[state.levelIndex];
   const current = resultFor(state, state.levelIndex, state.itemIndex);
   if (!exercise || exercise.type !== "translate" || !current || current.response.type !== "translate") return state;
+  if (current.timedOut === true) return state;
   const graded = gradeItem(exercise, state.itemIndex, { ...current.response, selfMarked: true });
   return {
     ...state,

@@ -37,7 +37,7 @@ Ngoài phạm vi:
 
 - Điểm bài = `round(số câu đúng / số câu chấm được * 100)`. Câu `open` không nằm trong mẫu số.
 - Bài chỉ có `open`: không có điểm; hoàn thành khi đã đối chiếu mọi câu.
-- Bài "Hoàn thành" khi đã trả lời mọi câu chấm được (không cần đúng hết). Điểm cao nhất được giữ ở `progress`; mọi lần làm được giữ ở `attempts`.
+- Bài "Hoàn thành" khi đã trả lời mọi câu chấm được **và đạt** (xem AC27, AC28; trước đây không cần đúng hết). Điểm cao nhất được giữ ở `progress`; mọi lần làm được giữ ở `attempts`.
 
 ## 5. Tiêu chí chấp nhận
 **Luồng**
@@ -72,6 +72,15 @@ Ngoài phạm vi:
 **Chất lượng**
 - AC22: Dùng được bằng bàn phím trên web; nút chạm tối thiểu 44 px trên mobile; phản hồi đúng/sai đọc được bằng trình đọc màn hình.
 - AC23: Logic chấm là hàm thuần trong `packages/shared`, có test cho cả 6 loại, dùng chung web và mobile.
+
+### Giới hạn thời gian và điều kiện đạt (bổ sung 2026-12-12, theo yêu cầu của grace)
+- AC24: Mỗi lần chỉ hiện một câu, toàn màn hình: thanh tiến độ, đồng hồ đếm ngược, câu hỏi, ô trả lời, nút. Tiêu đề cấp và hướng dẫn chỉ hiện ở màn chuyển cấp, không lặp trên mỗi câu.
+- AC25: Mỗi câu có thời gian tối đa, đếm ngược từ lúc câu hiện ra: `choice` và `tap` 20 giây, `fill` 30 giây, `fix` và `order` 45 giây, `translate` 90 giây. `open` không giới hạn. Bảng này nằm ở `timeLimitSeconds` trong `packages/shared` để web và mobile dùng chung.
+- AC26: Hết giờ trước khi bấm "Kiểm tra" thì câu đó tính là **sai** (`timedOut`), hiện "Hết giờ" cùng đáp án đúng và giải thích; đáp án gõ dở không được chấm. Câu `translate` hết giờ không được tự đánh giá "đúng ý".
+- AC27: Bài **đạt** khi điểm >= 70% (`PASS_SCORE`); câu hết giờ nằm trong mẫu số như câu sai. Bài chỉ có `open` luôn đạt. Điểm 70% là mặc định, grace có thể đổi.
+- AC28: Bài **chưa đạt** thì không chuyển sang "Hoàn thành" (vẫn "Đang học"), nhưng lần làm vẫn được ghi vào `attempts` kèm điểm. Màn kết quả báo "Chưa đạt" và nút chính là "Làm lại cả bài". "Làm lại câu sai" chỉ để ôn, không làm bài đạt.
+- AC29: Hết giờ gửi lên server là `value: ""`, `correct: false`; không đổi `api-contract.yaml`.
+- AC30: Đồng hồ nhìn được (số giây và vòng/thanh), đổi màu khi còn dưới 5 giây và không chỉ dựa vào màu; máy bật "giảm chuyển động" thì tắt animation, đồng hồ vẫn đếm. Hiệu ứng chuyển câu, đúng/sai và thanh tiến độ dùng transform/opacity.
 
 ## 6. Trạng thái màn hình
 | Trạng thái | Hiển thị |
