@@ -1,0 +1,520 @@
+openapi: 3.0.3
+info:
+  title: IELTS Practice API - thay đổi của FEAT-014 (mức độ Dễ/Vừa/Khó và điểm XP)
+  version: 0.8.0-draft
+  description: |
+    Chỉ ghi phần **đổi hoặc mới** so với code hiện tại và FEAT-004/FEAT-013. Bản nháp, chốt khi grace duyệt trước khi code.
+    Nhãn "đã có" ghi `file:dòng` của code thật. Đăng nhập: `Authorization: Bearer <accessToken>`
+    (`apps/api/src/auth/jwt-auth.guard.ts`). Web gọi qua BFF cookie: `/api/me/*` và `/api/admin/*` đã chuyển tiếp mọi đường dẫn con
+    (`apps/web/lib/bff.ts:251-262`), nên **không cần sửa BFF** cho các endpoint `/me/*` và `/admin/*` mới; riêng `GET /xp-config` công khai
+    cần một route Next mới (xem tasks T014-8).
+
+    ## Quyết định kỹ thuật đã chốt trong hợp đồng này
+    1. **Khóa `answers`**: giữ nguyên `"<levelIndex>:<itemIndex>"`, `levelIndex` là chỉ số của cấp trong `lesson.exercises` **của bài gốc**
+       (không phải thứ tự trong mức). Client chạy luyện tập trên danh sách đã lọc nhưng ghi khóa theo chỉ số gốc
+       (`buildAnswers(results, indexMap)` trong `packages/shared`). Server không đọc khóa, nên không có đổi hợp đồng ở đây ngoài việc ghi rõ.
+    2. **Tổng XP không phải cột trên `users`**. Nguồn thật là bảng `level_progress` (mỗi dòng một cặp người dùng, bài, mức; cột `xp_awarded`).
+       `totalXp` = `SUM(level_progress.xp_awarded)` tính lúc đọc (chỉ mục theo `user_id`; số dòng tối đa = số bài x 3).
+       `attempts.xp_awarded` vẫn lưu số XP của lần làm đó (để hiện ở kết quả và lịch sử) nhưng **không** dùng để cộng tổng,
+       vì gộp tiến độ khách (`PUT /me/progress`) cũng cộng XP mà không có lần làm. Lệch nhẹ so với câu "tổng = tổng xpAwarded của lần làm" ở AC39 (ghi ở báo cáo).
+    3. **Cộng XP đúng một lần** được quyết ở server trong một giao dịch: `level_progress` có khóa chính `(user_id, lesson_id, difficulty)`;
+       chuyển trạng thái `attempted -> passed` bằng một câu `UPDATE ... WHERE status <> 'passed'`, ai thắng thì được cộng (AC42).
+       Số XP lấy từ `xp_config` trong cùng giao dịch (D10).
+    4. **Hiển thị cấu hình XP cho client**: endpoint công khai riêng `GET /xp-config` (không đăng nhập), không nhúng vào `GET /lessons/:slug`
+       (tránh gắn dữ liệu đổi nhanh vào nội dung bài được cache). Trả ba giá trị, không trả `rowVersion`. `Cache-Control: public, max-age=30`.
+    5. **Client cũ vẫn chạy**: mọi trường mới ở yêu cầu đều tùy chọn; ở phản hồi là thêm trường (client cũ bỏ qua). Lần làm không có `difficulty` là
+       "lần làm cũ": ghi như trước, `xpAwarded = 0`, không đụng `level_progress`.
+    6. **Dữ liệu bài cũ trong DB** (bản đã xuất bản chưa có `difficulty`) không được làm mất bài: `LessonsService` gán `difficulty` theo D1 khi đọc
+       nếu thiếu (ghi log cảnh báo), và lệnh `content migrate-difficulty` ghi bản mới đã xuất bản (xem tasks T014-5).
+servers:
+  - url: http://localhost:3001
+security:
+  - bearer: []
+paths:
+  /lessons/{slug}:
+    get:
+      summary: Bài học, mỗi cấp bài tập có `difficulty` (ĐỔI HÌNH DẠNG, thêm trường)
+      description: |
+        Đã có: `apps/api/src/lessons/lessons.controller.ts:15-20`. Công khai.
+        Đổi: mỗi phần tử của `exercises` có thêm `difficulty` (bắt buộc ở phản hồi; API luôn điền, kể cả bài cũ qua quy tắc D1).
+        Số câu mỗi mức **client tự đếm** từ `exercises` (hàm `difficultySummary` trong `packages/shared`); API không trả sẵn (AC24, câu `open` tính vào, D6).
+        `GET /roadmap` không đổi (không chứa tiến độ).
+      security: []
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: Bài học
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Lesson' }
+        '404': { description: Không có bài }
+  /xp-config:
+    get:
+      summary: Điểm XP của ba mức (MỚI, công khai)
+      description: |
+        Cho màn chọn mức ("tối đa +X XP") và khách tính XP trên máy (AC45). Không cần đăng nhập, không phải thông tin nhạy cảm.
+        Web: route Next `/api/xp-config` chuyển tiếp (T014-8). Mobile gọi thẳng API.
+        Client giữ bản tải gần nhất trên máy; khi chưa tải được thì dùng `DEFAULT_XP_CONFIG` (10/20/30) nhúng trong `packages/shared`.
+      security: []
+      responses:
+        '200':
+          description: Giá trị hiện tại
+          headers:
+            Cache-Control: { schema: { type: string, example: 'public, max-age=30' } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/XpValues' }
+  /me/progress:
+    get:
+      summary: Tiến độ của tôi, kèm trạng thái từng mức (ĐỔI HÌNH DẠNG, thêm trường)
+      description: |
+        Đã có: `apps/api/src/me/me.controller.ts:55-59`. Mỗi `ProgressEntry` có thêm `highestDifficulty` và `levels` (AC25).
+        `levels` chỉ liệt kê mức đã có kết quả đầy đủ ("Chưa làm" = không có trong danh sách).
+        Bài hoàn thành từ trước FEAT-014: `highestDifficulty = null` (không hiện huy hiệu), còn `levels` có đủ ba mức `passed`
+        do migration điền (xem `components.schemas.LevelState` và mô tả bảng `level_progress` ở dưới).
+      responses:
+        '200':
+          description: Danh sách
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/ProgressEntry' } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /me/progress/{lessonId}:
+    put:
+      summary: Ghi tiến độ một bài (ĐỔI, thêm trường tùy chọn)
+      description: |
+        Đã có: `apps/api/src/me/me.controller.ts:61-71` (FEAT-004 đã đổi: chỉ đi lên, điểm lấy max).
+        Thêm, đều tùy chọn:
+        - `difficulty`: mức vừa đạt (chỉ có nghĩa khi `status = completed`). Server đặt `highestDifficulty = max(cũ, difficulty)`; không bao giờ hạ.
+          Không cộng XP ở đây (XP cộng ở `POST /me/attempts`).
+        - `levels`: danh sách kết quả theo mức từ máy khách, dùng khi **gộp tiến độ khách** (AC15, AC46). Với mỗi phần tử `passed`
+          mà server chưa có `passed` cho `(bài, mức)` đó, server ghi `passed`, cộng XP **theo cấu hình hiện tại** (Q12) và cũng nâng `highestDifficulty`.
+          Phần tử `attempted` chỉ ghi nếu server chưa có gì cho mức đó. Lặp lại cùng yêu cầu không đổi kết quả (idempotent, AC46).
+          Mức mà bài hiện không có cấp nào bị bỏ qua (không lỗi, không XP). Tối đa 3 phần tử, mỗi mức một lần.
+        Phản hồi là trạng thái sau khi áp dụng, thêm `xpAwarded` = XP **mới** cộng bởi lần gọi này (0 nếu không).
+        Server không tin XP từ client: không có trường XP ở yêu cầu.
+      parameters:
+        - { name: lessonId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProgressUpdate' }
+      responses:
+        '200':
+          description: Trạng thái tiến độ sau khi áp dụng
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProgressPutResult' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { description: Bài không tồn tại }
+  /me/attempts:
+    post:
+      summary: Ghi một lần làm bài, kèm mức; server quyết định XP (ĐỔI)
+      description: |
+        Đã có: `apps/api/src/me/me.controller.ts:73-82`; lưu: `apps/api/src/store/prisma-store.ts:67-91`.
+        Thêm vào yêu cầu (đều tùy chọn, client cũ không gửi vẫn được 201):
+        - `difficulty`: mức đã làm. Không có = lần làm cũ, `xpAwarded = 0`.
+        - `mode`: `full` (mặc định) hoặc `retry` ("Làm lại câu sai"). `retry` không bao giờ đổi trạng thái mức và không cộng XP (AC4, AC9, AC38).
+        - `passed`: kết quả "đạt" do máy khách tính (đúng hết, FEAT-004 AC27). **Cần thêm trường này** vì không suy ra được từ `score`:
+          mức chỉ có câu `open` gửi `score = 0` nhưng vẫn "đạt" (`apps/web/components/progress-provider.tsx:135`). Thiếu `passed` mà có `difficulty`
+          thì server coi `passed = (score == 100)`. Rủi ro tin client: spec R4.
+        Quy tắc server (một giao dịch):
+        1. `difficulty` có mà bài hiện xuất bản không có cấp nào ở mức đó (R2/R8: người soạn đổi bài khi hàng đợi còn chờ): **vẫn ghi 201**,
+           `xpAwarded = 0`, không đổi `level_progress` (không trả 4xx để hàng đợi client không bỏ kết quả).
+        2. `mode = full`: nâng `level_progress` của `(bài, mức)` lên `attempted` (nếu chưa có) và cập nhật `best_score = max`.
+        3. `mode = full` và `passed = true` và `level_progress.status` chưa là `passed`: chuyển sang `passed`, `xp_awarded` = XP của mức trong `xp_config`
+           tại thời điểm này (D10, có thể 0 theo D11), `attempts.xp_awarded` = cùng số, `attempts.first_pass = true`. Hai yêu cầu đồng thời chỉ một bên thắng (AC42).
+        4. Còn lại: `xpAwarded = 0`, `firstPass = false`.
+        5. Cùng `clientAttemptId` gửi lại: trả đúng lần làm đã tạo (id, `xpAwarded`, `firstPass` đã lưu), không cộng thêm (AC39); `totalXp` là giá trị hiện tại.
+        Phản hồi thêm `xpAwarded`, `firstPass`, `totalXp` (để chip đầu trang cập nhật ngay, AC43). Client cũ chỉ đọc `id`.
+        Màn kết quả: `passed && mode=full && !firstPass` => "Bạn đã nhận XP của mức này rồi"; `xpAwarded = 0` => không có dòng "+ XP" (D11).
+        Khóa `answers`: xem mục "Quyết định kỹ thuật" số 1. Giới hạn 64 KB và `score` 0..100 như FEAT-004.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AttemptCreate' }
+      responses:
+        '201':
+          description: Đã ghi (hoặc đã có từ lần gửi trước với cùng clientAttemptId)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AttemptCreated' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { description: Bài không tồn tại }
+        '413': { description: answers quá lớn }
+    get:
+      summary: Lần làm gần đây, kèm mức và XP (ĐỔI HÌNH DẠNG, thêm trường)
+      description: |
+        Đã có: `apps/api/src/me/me.controller.ts:84-89`. Mỗi phần tử thêm `difficulty` (null với lần làm cũ) và `xpAwarded` (0 với lần làm cũ, D9).
+        Không trả `answers`.
+      parameters:
+        - { name: lessonId, in: query, schema: { type: string } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+      responses:
+        '200':
+          description: Mới nhất trước
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/AttemptSummary' } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /me/stats:
+    get:
+      summary: Thống kê, thêm tổng XP (ĐỔI HÌNH DẠNG, thêm trường)
+      description: |
+        Đã có: `apps/api/src/me/me.controller.ts:91-97`. Thêm `totalXp` và `xpByDifficulty` (AC43, AC44).
+        Tính từ `level_progress` (xem quyết định số 2). Người chưa có XP: 0.
+      parameters:
+        - { name: tzOffsetMinutes, in: query, schema: { type: integer, minimum: -720, maximum: 840, default: 420 } }
+      responses:
+        '200':
+          description: Thống kê
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Stats' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /admin/xp-config:
+    get:
+      summary: Đọc cấu hình XP (quyền xp.manage) (MỚI)
+      description: |
+        Trang `/admin/xp` (web). Trả thêm `rowVersion`, `updatedBy`, `updatedAt`.
+        Thiếu token: 401. Có token nhưng thiếu `xp.manage`: 403 (guard `apps/api/src/cms/permission.guard.ts`, AC34).
+      responses:
+        '200':
+          description: Cấu hình hiện tại
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/XpConfigAdmin' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    put:
+      summary: Sửa cấu hình XP, khóa lạc quan (quyền xp.manage) (MỚI)
+      description: |
+        Nhận đủ cả ba mức và `rowVersion` (bắt buộc). Mỗi mức là **số nguyên 0..1000** (AC35); chuỗi, thập phân, âm, null, >1000, thiếu mức, trường lạ đều bị 400
+        kèm lỗi theo trường (`errors[].path` là `easy|medium|hard|rowVersion`); không lưu gì.
+        - `rowVersion` khác bản hiện tại => 409, thân phản hồi là cấu hình **mới hơn** (như FEAT-013 AC5), không ghi đè (AC37).
+          Ngoại lệ: nếu ba giá trị gửi lên bằng đúng giá trị hiện tại thì trả 200 cấu hình hiện tại, không 409.
+        - Không giá trị nào đổi: 200, không tăng `rowVersion`, **không ghi nhật ký** (AC36).
+        - Có đổi: tăng `rowVersion`, ghi `updatedBy/updatedAt`, ghi một dòng `audit_logs` (`action = xp.config.update`, `entity = xp_config`,
+          `entityId = "1"`, `detail = { old: {easy,medium,hard}, new: {easy,medium,hard} }`) trong cùng giao dịch. Cần thêm cột `detail JSONB` (null được) vào `audit_logs`.
+        Không thay đổi lịch sử: `xp_awarded` của lần làm và `level_progress` cũ giữ nguyên (D10). Cache `GET /xp-config` hết hạn trong tối đa 30 giây.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/XpConfigUpdate' }
+      responses:
+        '200':
+          description: Đã lưu (hoặc không có gì đổi)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/XpConfigAdmin' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409':
+          description: Có người vừa sửa; trả cấu hình mới hơn
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/XpConfigAdmin' }
+  /admin/me:
+    get:
+      summary: Quyền của tôi (ĐỔI GIÁ TRỊ, không đổi hình dạng)
+      description: |
+        Đã có: `apps/api/src/cms/admin.controller.ts:22-26`. `permissions` có thể chứa `xp.manage`. Web dùng để hiện menu "Điểm XP".
+      responses:
+        '200':
+          description: Quyền
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [permissions]
+                properties:
+                  permissions: { type: array, items: { $ref: '#/components/schemas/Permission' } }
+  /admin/roles:
+    get:
+      summary: Vai trò và quyền (không đổi hình dạng; `permissions` có thể chứa `xp.manage`)
+      description: |
+        Đã có: `apps/api/src/cms/admin.controller.ts:99-103`. Vai trò `admin` phải có `xp.manage`. `CmsService.onModuleInit`
+        (`apps/api/src/cms/cms.service.ts:57-63`) hiện chỉ tạo vai trò khi chưa có, nên DB đang chạy **sẽ không** có `xp.manage` cho Quản trị.
+        Việc cần làm (T014-4): khi khởi động, đặt `permissions` của vai trò `admin` = `ALL_PERMISSIONS` (idempotent). `updateRole` đã làm vậy
+        (`cms.service.ts:198`). `editor` và `reviewer` không có `xp.manage` (D/Q7 mặc định).
+      responses:
+        '200':
+          description: Danh sách
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Role' } }
+  /admin/audit:
+    get:
+      summary: Nhật ký, thêm `detail` (ĐỔI HÌNH DẠNG, thêm trường tùy chọn)
+      description: |
+        Đã có: `apps/api/src/cms/admin.controller.ts:117-122`. Mỗi phần tử thêm `detail` (object hoặc null). Chỉ dòng `xp.config.update` có `detail`
+        (giá trị cũ/mới của từng mức, AC36). Dòng cũ: `detail = null`. Quyền vẫn là `audit.read`.
+      parameters:
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: Một trang
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/AuditEntry' } }
+                  nextCursor: { type: string, nullable: true }
+  /admin/lessons/{id}/versions/{number}:
+    put:
+      summary: Lưu bản nháp, kiểm `difficulty` (ĐỔI VALIDATE, không đổi hình dạng)
+      description: |
+        Đã có: `apps/api/src/cms/admin.controller.ts:58-63`. `content` kiểm bằng `lessonSchema` mới: mỗi cấp **bắt buộc** `difficulty` thuộc `easy|medium|hard`.
+        Thiếu hoặc ngoài ba mức: 400, `errors[].path` dạng `exercises.2.difficulty` (AC20). Bản nháp không có mức nào đủ cấp vẫn lưu được (AC21).
+        Đổi mức không đổi `type`/nội dung cấp. Bản nháp cũ trong DB chưa có `difficulty`: editor điền sẵn theo D1 nhưng vẫn phải lưu lại (server không tự sửa nháp).
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: number, in: path, required: true, schema: { type: integer, minimum: 1 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content, rowVersion]
+              properties:
+                content: { $ref: '#/components/schemas/Lesson' }
+                rowVersion: { type: integer }
+      responses:
+        '200': { description: Đã lưu }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '409': { description: rowVersion cũ (FEAT-013) }
+  /admin/lessons/{id}/versions/{number}/publish:
+    post:
+      summary: Xuất bản, chặn khi không có mức nào có cấp (ĐỔI VALIDATE)
+      description: |
+        Đã có: `apps/api/src/cms/admin.controller.ts:72-77`, quyền `lesson.publish`. Thêm quy tắc xuất bản (AC21): bài phải có **ít nhất một cấp**
+        (với `lessonSchema` hiện `exercises.min(1)` nên điều kiện này đã đúng sau khi mọi cấp có `difficulty` hợp lệ). Quy tắc rõ ràng hơn để chặn dữ liệu cũ:
+        nếu không cấp nào có `difficulty` hợp lệ trả 400 với `errors: [{ path: "exercises", message: "Bài chưa có mức nào có cấp bài tập" }]`.
+        Xuất bản đồng thời các mức còn thiếu vẫn được (D2: ẩn thẻ mức không có cấp).
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: number, in: path, required: true, schema: { type: integer, minimum: 1 } }
+      responses:
+        '200': { description: Bản published mới }
+        '400': { $ref: '#/components/responses/ValidationError' }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  responses:
+    Unauthorized: { description: Thiếu hoặc sai token }
+    Forbidden: { description: Thiếu quyền (xp.manage) }
+    ValidationError:
+      description: Dữ liệu không hợp lệ
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              errors:
+                type: array
+                items:
+                  type: object
+                  properties: { path: { type: string }, message: { type: string } }
+  schemas:
+    Difficulty:
+      type: string
+      enum: [easy, medium, hard]
+      description: Dễ, Vừa, Khó. Thứ tự tăng dần dùng cho "mức cao nhất".
+    Permission:
+      type: string
+      enum: [lesson.read_draft, lesson.edit, lesson.submit, lesson.publish, lesson.archive, user.manage, role.manage, audit.read, xp.manage]
+      description: '`xp.manage` MỚI (so với FEAT-013).'
+    Lesson:
+      type: object
+      description: |
+        Đúng `lessonSchema` (`packages/shared/src/lesson.ts:161-183`). Chỉ ghi phần đổi: mỗi phần tử `exercises[]` có thêm `difficulty`.
+      properties:
+        exercises:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [type, title, instruction, items, difficulty]
+            properties:
+              type: { type: string, enum: [choice, fill, fix, order, tap, translate, open] }
+              difficulty: { $ref: '#/components/schemas/Difficulty' }
+              title: { type: string }
+              instruction: { type: string }
+              items: { type: array, minItems: 1, items: { type: object } }
+    XpValues:
+      type: object
+      required: [easy, medium, hard]
+      properties:
+        easy: { type: integer, minimum: 0, maximum: 1000, example: 10 }
+        medium: { type: integer, minimum: 0, maximum: 1000, example: 20 }
+        hard: { type: integer, minimum: 0, maximum: 1000, example: 30 }
+    XpConfigAdmin:
+      allOf:
+        - $ref: '#/components/schemas/XpValues'
+        - type: object
+          required: [rowVersion, updatedAt]
+          properties:
+            rowVersion: { type: integer, minimum: 0, description: Khởi đầu 0 sau migration }
+            updatedBy: { type: string, nullable: true, description: id người sửa gần nhất; null khi chưa ai sửa }
+            updatedAt: { type: string, format: date-time }
+    XpConfigUpdate:
+      allOf:
+        - $ref: '#/components/schemas/XpValues'
+        - type: object
+          required: [rowVersion]
+          properties:
+            rowVersion: { type: integer, minimum: 0 }
+    LevelState:
+      type: object
+      required: [difficulty, status]
+      properties:
+        difficulty: { $ref: '#/components/schemas/Difficulty' }
+        status:
+          type: string
+          enum: [attempted, passed]
+          description: |
+            `attempted` = có lần làm đầy đủ nhưng chưa đạt ("Chưa đạt"); `passed` = đã đạt ("Đạt"). Không có phần tử = "Chưa làm" (AC4).
+            Lần "Làm lại câu sai" không đổi trạng thái. Theo R2, trạng thái tính theo lần làm đã lưu, không tính lại khi bài đổi.
+        bestScore: { type: integer, minimum: 0, maximum: 100, nullable: true }
+    ProgressEntry:
+      type: object
+      required: [lessonId, status, score, updatedAt]
+      properties:
+        lessonId: { type: string }
+        status: { type: string, enum: [in_progress, completed] }
+        score: { type: integer, nullable: true, minimum: 0, maximum: 100 }
+        updatedAt: { type: string, format: date-time }
+        highestDifficulty:
+          allOf: [{ $ref: '#/components/schemas/Difficulty' }]
+          nullable: true
+          description: Mức cao nhất đã đạt; chỉ đi lên; null nếu chưa đạt mức nào hoặc bài hoàn thành từ trước FEAT-014 (Q3). Optional ở client để chịu API cũ (mặc định null).
+        levels:
+          type: array
+          items: { $ref: '#/components/schemas/LevelState' }
+          description: Optional ở client (mặc định []).
+    ProgressUpdate:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [in_progress, completed] }
+        score: { type: integer, minimum: 0, maximum: 100 }
+        difficulty: { $ref: '#/components/schemas/Difficulty' }
+        levels:
+          type: array
+          maxItems: 3
+          items:
+            type: object
+            required: [difficulty, status]
+            properties:
+              difficulty: { $ref: '#/components/schemas/Difficulty' }
+              status: { type: string, enum: [attempted, passed] }
+              score: { type: integer, minimum: 0, maximum: 100 }
+    ProgressPutResult:
+      allOf:
+        - $ref: '#/components/schemas/ProgressEntry'
+        - type: object
+          properties:
+            xpAwarded:
+              type: integer
+              minimum: 0
+              description: XP mới cộng bởi lần gọi này (chỉ khác 0 khi gộp `levels`). Optional ở client.
+    AttemptCreate:
+      type: object
+      required: [lessonId, answers, score]
+      properties:
+        lessonId: { type: string }
+        clientAttemptId: { type: string, format: uuid }
+        score: { type: integer, minimum: 0, maximum: 100 }
+        difficulty: { $ref: '#/components/schemas/Difficulty' }
+        mode: { type: string, enum: [full, retry], default: full }
+        passed: { type: boolean }
+        answers:
+          type: object
+          description: Khóa `"<chỉ số cấp trong bài gốc>:<chỉ số câu>"`, ví dụ `"4:2"` là câu 2 của cấp thứ 5 của bài, dù cấp đó là cấp thứ 2 của mức Vừa. Giá trị như FEAT-004 `AnswerRecord`.
+          additionalProperties: { type: object }
+    AttemptCreated:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string }
+        xpAwarded: { type: integer, minimum: 0, description: XP của lần làm này; 0 nếu không cộng. }
+        firstPass: { type: boolean, description: true khi lần này là lần đầu đạt cặp (bài, mức). }
+        totalXp: { type: integer, minimum: 0, description: Tổng XP của người dùng sau lần ghi này. }
+    AttemptSummary:
+      type: object
+      required: [id, lessonId, score, createdAt]
+      properties:
+        id: { type: string }
+        lessonId: { type: string }
+        score: { type: integer, minimum: 0, maximum: 100 }
+        createdAt: { type: string, format: date-time }
+        difficulty: { allOf: [{ $ref: '#/components/schemas/Difficulty' }], nullable: true }
+        xpAwarded: { type: integer, minimum: 0 }
+    Stats:
+      type: object
+      required: [currentStreakDays, longestStreakDays, completedLessons, attemptsCount]
+      properties:
+        currentStreakDays: { type: integer, minimum: 0 }
+        longestStreakDays: { type: integer, minimum: 0 }
+        completedLessons: { type: integer, minimum: 0 }
+        attemptsCount: { type: integer, minimum: 0 }
+        totalXp: { type: integer, minimum: 0 }
+        xpByDifficulty: { $ref: '#/components/schemas/XpValues', description: Cùng hình dạng ba khóa nhưng là XP đã nhận theo mức (không giới hạn 1000). }
+    Role:
+      type: object
+      properties:
+        id: { type: string }
+        key: { type: string, nullable: true }
+        name: { type: string }
+        permissions: { type: array, items: { $ref: '#/components/schemas/Permission' } }
+    AuditEntry:
+      type: object
+      properties:
+        id: { type: string }
+        actorId: { type: string, nullable: true }
+        action: { type: string }
+        entity: { type: string }
+        entityId: { type: string }
+        createdAt: { type: string, format: date-time }
+        detail:
+          type: object
+          nullable: true
+          description: 'Với `xp.config.update`: `{ "old": {easy,medium,hard}, "new": {easy,medium,hard} }`.'
+x-database-changes:
+  description: |
+    Migration `0005_difficulty_xp` (Prisma, chạy được lặp lại và trên dữ liệu đang có, AC41). Mô tả để kiểm hợp đồng; code thật ở `apps/api/prisma/`.
+  attempts:
+    add:
+      - 'difficulty TEXT NULL'
+      - "mode TEXT NULL (null = full)"
+      - 'passed BOOLEAN NULL'
+      - 'xp_awarded INTEGER NOT NULL DEFAULT 0'
+      - 'first_pass BOOLEAN NOT NULL DEFAULT false'
+  progress:
+    add: ['highest_difficulty TEXT NULL']
+  level_progress:
+    create: |
+      user_id TEXT, lesson_id TEXT, difficulty TEXT, status TEXT ('attempted'|'passed'), best_score INT NULL,
+      xp_awarded INT NOT NULL DEFAULT 0, passed_at TIMESTAMP NULL, updated_at TIMESTAMP,
+      PRIMARY KEY (user_id, lesson_id, difficulty), FK user_id -> users ON DELETE CASCADE, INDEX (user_id)
+    backfill: |
+      Với mỗi dòng `progress` có status='completed' (hoàn thành từ trước FEAT-014): chèn 3 dòng (easy, medium, hard) status='passed',
+      xp_awarded=0, `ON CONFLICT DO NOTHING`. Hệ quả: học viên cũ thấy ba thẻ "Đạt", làm lại không có XP (D9), `highest_difficulty` giữ NULL (Q3). Xem báo cáo, mục không nhất quán.
+  xp_config:
+    create: |
+      id INT PRIMARY KEY CHECK (id = 1), easy_xp INT, medium_xp INT, hard_xp INT (mỗi cột CHECK 0..1000), row_version INT NOT NULL DEFAULT 0,
+      updated_by TEXT NULL, updated_at TIMESTAMP.
+    seed: "INSERT (1, 10, 20, 30, 0, NULL, now()) ON CONFLICT (id) DO NOTHING trong chính migration; seed ứng dụng không bao giờ UPDATE (AC32)."
+  audit_logs:
+    add: ['detail JSONB NULL']
+  roles:
+    data: "Không đổi bằng SQL; code khởi động đặt vai trò `admin` = ALL_PERMISSIONS (có `xp.manage`)."
