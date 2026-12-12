@@ -1,6 +1,6 @@
 import { Body, Controller, HttpCode, Post } from "@nestjs/common";
 import { Throttle } from "@nestjs/throttler";
-import { googleLoginSchema, refreshSchema, type AuthTokens } from "@ielts/shared";
+import { googleLoginSchema, logoutSchema, refreshSchema, type AuthTokens } from "@ielts/shared";
 import { AuthService } from "./auth.service";
 import { parseBody } from "./parse";
 
@@ -27,5 +27,12 @@ export class AuthController {
   @HttpCode(200)
   refresh(@Body() body: unknown): Promise<AuthTokens> {
     return this.auth.refresh(parseBody(refreshSchema, body).refreshToken);
+  }
+
+  /** No access token needed (it may have expired); always 204 so unknown tokens are not revealed. */
+  @Post("logout")
+  @HttpCode(204)
+  async logout(@Body() body: unknown): Promise<void> {
+    await this.auth.logout(parseBody(logoutSchema, body).refreshToken);
   }
 }

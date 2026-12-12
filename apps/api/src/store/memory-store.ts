@@ -33,6 +33,11 @@ export class MemoryStore implements Store {
     return row.userId;
   }
 
+  async revokeRefreshToken(tokenHash: string): Promise<void> {
+    const row = this.tokens.get(tokenHash);
+    if (row) row.revoked = true;
+  }
+
   async listProgress(userId: string): Promise<ProgressRecord[]> {
     return [...this.progress.entries()].filter(([key]) => key.startsWith(`${userId}:`)).map(([, v]) => v);
   }

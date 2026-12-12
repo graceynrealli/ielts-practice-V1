@@ -26,6 +26,16 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaStore (postgres)", () => {
     expect(await store.consumeRefreshToken(`hash-old-${sub}`, new Date())).toBeNull();
   });
 
+  it("revokes a refresh token idempotently", async () => {
+    const sub = `sub-${Date.now()}-rv`;
+    const user = await store.upsertUserByGoogle(sub, "rv@example.com", "Rv");
+    await store.saveRefreshToken(user.id, `hash-rv-${sub}`, new Date(Date.now() + 60_000));
+    await store.revokeRefreshToken(`hash-rv-${sub}`, new Date());
+    await store.revokeRefreshToken(`hash-rv-${sub}`, new Date());
+    await store.revokeRefreshToken(`hash-none-${sub}`, new Date());
+    expect(await store.consumeRefreshToken(`hash-rv-${sub}`, new Date())).toBeNull();
+  });
+
   it("stores progress and attempts", async () => {
     const user = await store.upsertUserByGoogle(sub, "a@example.com", "A");
     await store.upsertProgress(user.id, "a1-05-so-huu", "in_progress", null);
