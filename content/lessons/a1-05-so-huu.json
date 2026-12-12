@@ -283,6 +283,7 @@
   "exercises": [
     {
       "type": "choice",
+      "difficulty": "easy",
       "title": "Cấp 1 · Rất dễ",
       "instruction": "Nhận biết: từ in đậm thuộc loại nào?",
       "items": [
@@ -390,6 +391,7 @@
     },
     {
       "type": "choice",
+      "difficulty": "easy",
       "title": "Cấp 2 · Dễ",
       "instruction": "Chọn đáp án đúng",
       "items": [
@@ -517,6 +519,7 @@
     },
     {
       "type": "fill",
+      "difficulty": "medium",
       "title": "Cấp 3 · Trung bình",
       "instruction": "Điền dạng sở hữu đúng của từ trong ngoặc",
       "items": [
@@ -609,6 +612,7 @@
     },
     {
       "type": "fix",
+      "difficulty": "medium",
       "title": "Cấp 4 · Khó",
       "instruction": "Tìm lỗi sai: bấm vào từ bị sai",
       "items": [
@@ -678,6 +682,7 @@
     },
     {
       "type": "translate",
+      "difficulty": "hard",
       "title": "Cấp 5 · Khó nhất",
       "instruction": "Viết câu: viết lại hoặc dịch sang tiếng Anh",
       "items": [

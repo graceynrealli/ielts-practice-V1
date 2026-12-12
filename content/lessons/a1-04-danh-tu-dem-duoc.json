@@ -363,6 +363,7 @@
   "exercises": [
     {
       "type": "choice",
+      "difficulty": "easy",
       "title": "Cấp 1 · Dễ",
       "instruction": "Nhận biết: mỗi từ là đếm được hay không đếm được?",
       "items": [
@@ -442,6 +443,7 @@
     },
     {
       "type": "choice",
+      "difficulty": "easy",
       "title": "Cấp 2 · Dễ, trung bình",
       "instruction": "Chọn từ đúng để điền vào chỗ trống.",
       "items": [
@@ -509,6 +511,7 @@
     },
     {
       "type": "fill",
+      "difficulty": "medium",
       "title": "Cấp 3 · Trung bình",
       "instruction": "Gõ một từ vào chỗ trống.",
       "items": [
@@ -566,6 +569,7 @@
     },
     {
       "type": "fix",
+      "difficulty": "medium",
       "title": "Cấp 4 · Khó",
       "instruction": "Mỗi câu có một từ sai. Bấm vào từ sai.",
       "items": [
@@ -634,6 +638,7 @@
     },
     {
       "type": "open",
+      "difficulty": "hard",
       "title": "Cấp 5 · Khó nhất",
       "instruction": "Tự viết câu tiếng Anh theo yêu cầu. Xem câu mẫu để so sánh. Tự kiểm tra: số nhiều đã có -s chưa, many/much dùng đúng chưa.",
       "items": [

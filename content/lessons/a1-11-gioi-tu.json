@@ -220,6 +220,7 @@
   "exercises": [
     {
       "type": "choice",
+      "difficulty": "easy",
       "title": "Cấp 1 · Nhận biết",
       "instruction": "Chọn in, on hay at cho mỗi cụm từ.",
       "items": [
@@ -299,6 +300,7 @@
     },
     {
       "type": "choice",
+      "difficulty": "easy",
       "title": "Cấp 2 · Chọn đáp án",
       "instruction": "Chọn giới từ đúng để hoàn thành câu.",
       "items": [
@@ -366,6 +368,7 @@
     },
     {
       "type": "fill",
+      "difficulty": "medium",
       "title": "Cấp 3 · Điền từ",
       "instruction": "Gõ in, on hoặc at. Nếu câu không cần giới từ, gõ x. Có 2 câu bẫy!",
       "items": [
@@ -423,6 +426,7 @@
     },
     {
       "type": "fill",
+      "difficulty": "medium",
       "title": "Cấp 4 · Tìm và sửa lỗi",
       "instruction": "Mỗi câu có 1 lỗi giới từ. Viết lại cả câu cho đúng.",
       "items": [
@@ -484,6 +488,7 @@
     },
     {
       "type": "translate",
+      "difficulty": "hard",
       "title": "Cấp 5 · Dịch và viết câu",
       "instruction": "Dịch sang tiếng Anh. Câu trả lời khác đáp án mẫu vẫn có thể đúng, hãy so sánh phần giới từ.",
       "items": [

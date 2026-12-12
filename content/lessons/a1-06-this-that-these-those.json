@@ -331,6 +331,7 @@
   "exercises": [
     {
       "type": "choice",
+      "difficulty": "easy",
       "title": "Cấp 1 · Nhận biết (dễ)",
       "instruction": "Đọc tình huống, chọn từ đúng. Hỏi: gần hay xa? 1 hay nhiều?",
       "items": [
@@ -386,6 +387,7 @@
     },
     {
       "type": "choice",
+      "difficulty": "easy",
       "title": "Cấp 2 · Chọn đáp án",
       "instruction": "Chọn từ đúng để điền vào chỗ trống. Chú ý manh mối: here, there, is, are, -s.",
       "items": [
@@ -465,6 +467,7 @@
     },
     {
       "type": "fill",
+      "difficulty": "medium",
       "title": "Cấp 3 · Điền từ",
       "instruction": "Gõ this, that, these hoặc those vào ô trống.",
       "items": [
@@ -522,6 +525,7 @@
     },
     {
       "type": "fix",
+      "difficulty": "medium",
       "title": "Cấp 4 · Tìm và sửa lỗi",
       "instruction": "Mỗi câu có đúng 1 từ sai. Bấm vào từ sai để xem đáp án.",
       "items": [
@@ -583,6 +587,7 @@
     },
     {
       "type": "order",
+      "difficulty": "hard",
       "title": "Cấp 5 · Sắp xếp câu",
       "instruction": "Bấm lần lượt các từ để tạo câu đúng. Bấm vào từ đã chọn để bỏ ra.",
       "items": [
@@ -627,6 +632,7 @@
     },
     {
       "type": "translate",
+      "difficulty": "hard",
       "title": "Cấp 6 · Tự viết câu (khó)",
       "instruction": "Dịch câu tiếng Việt sang tiếng Anh.",
       "items": [

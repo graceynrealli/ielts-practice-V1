@@ -344,6 +344,7 @@
   "exercises": [
     {
       "type": "tap",
+      "difficulty": "easy",
       "title": "Cấp 1 · Nhận biết",
       "instruction": "Chạm vào trợ động từ (do / does / don’t / doesn’t) trong mỗi câu.",
       "items": [
@@ -381,6 +382,7 @@
     },
     {
       "type": "choice",
+      "difficulty": "easy",
       "title": "Cấp 2 · Chọn đáp án đúng",
       "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
       "items": [
@@ -508,6 +510,7 @@
     },
     {
       "type": "fill",
+      "difficulty": "medium",
       "title": "Cấp 3 · Điền theo bảng sở thích",
       "instruction": "Nhìn bảng sở thích của Minh và Lan ở phần giải thích (✓ = có, ✗ = không): Minh thích cà phê và chơi bóng đá, không đọc sách, không dậy sớm; Lan không thích cà phê, không chơi bóng đá, đọc sách và dậy sớm; hai bạn đều không có mèo. Điền một hoặc hai từ vào chỗ trống. Ví dụ: doesn’t like.",
       "items": [
@@ -576,6 +579,7 @@
     },
     {
       "type": "order",
+      "difficulty": "medium",
       "title": "Cấp 4 · Sắp xếp thành câu đúng",
       "instruction": "Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.",
       "items": [
@@ -653,6 +657,7 @@
     },
     {
       "type": "fix",
+      "difficulty": "medium",
       "title": "Cấp 5 · Tìm và sửa lỗi sai",
       "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa (từ đúng hoặc cả câu đúng). Riêng câu thiếu từ, hãy chạm vào từ đứng sai chỗ rồi gõ cả cụm hoặc cả câu đã sửa.",
       "items": [
@@ -763,6 +768,7 @@
     },
     {
       "type": "translate",
+      "difficulty": "hard",
       "title": "Cấp 6 · Dịch sang tiếng Anh",
       "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Nếu khác câu mẫu, hãy tự kiểm tra: đã có do/does chưa, động từ đã bỏ -s chưa?",
       "items": [
@@ -832,6 +838,7 @@
     },
     {
       "type": "open",
+      "difficulty": "hard",
       "title": "Cấp 7 · Trả lời kiểu IELTS Speaking Part 1",
       "instruction": "Ba câu hỏi IELTS Speaking Part 1: hãy trả lời ngắn rồi thêm một câu, sau đó so với câu mẫu. Tự kiểm tra: câu trả lời ngắn đã lặp lại do/does chưa? Động từ sau do/does/don’t/doesn’t đã bỏ -s chưa?",
       "items": [
