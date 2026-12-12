@@ -1,6 +1,6 @@
 # ADR 0002: App mobile Expo: Metro dùng `@ielts/shared`, điều hướng, Expo Go và development build
 
-- Trạng thái: **Proposed** (chờ grace duyệt)
+- Trạng thái: **Accepted** (grace duyệt 2026-12-12)
 - Ngày: 2026-12-11
 
 ## Bối cảnh
