@@ -1,0 +1,241 @@
+import { authTokensSchema, googleLoginSchema, meSchema, type AuthTokens, type Me } from "@ielts/shared";
+
+/**
+ * Pure logic of the thin backend-for-frontend (FEAT-005, AC5-AC8). The browser talks to Next's /api/...;
+ * tokens live only in httpOnly cookies and are attached here. Nothing in this file logs a token.
+ */
+
+export const ACCESS_COOKIE = "ielts_at";
+export const REFRESH_COOKIE = "ielts_rt";
+/** Browser-side cap only; the API decides when a refresh token really expires. */
+export const REFRESH_COOKIE_MAX_AGE = 30 * 24 * 60 * 60;
+
+export interface CookieOptions {
+  httpOnly: true;
+  secure: boolean;
+  sameSite: "lax";
+  path: string;
+  maxAge: number;
+}
+
+export type CookieOp =
+  | { kind: "set"; name: string; value: string; options: CookieOptions }
+  | { kind: "clear"; name: string; options: CookieOptions };
+
+export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
+
+export interface BffDeps {
+  fetch: FetchLike;
+  /** Base URL of the Nest API, no trailing slash needed. */
+  apiUrl: string;
+  /** true in production: cookies get the Secure flag. */
+  secure: boolean;
+}
+
+export interface SessionCookies {
+  access?: string | undefined;
+  refresh?: string | undefined;
+}
+
+export interface BffResult {
+  status: number;
+  body: string;
+  contentType: string | null;
+  ops: CookieOp[];
+}
+
+const COOKIE_PATH = "/api";
+
+export const cookieOptions = (secure: boolean, maxAge: number): CookieOptions => ({
+  httpOnly: true,
+  secure,
+  sameSite: "lax",
+  path: COOKIE_PATH,
+  maxAge,
+});
+
+export const tokenCookieOps = (tokens: AuthTokens, secure: boolean): CookieOp[] => [
+  { kind: "set", name: ACCESS_COOKIE, value: tokens.accessToken, options: cookieOptions(secure, Math.max(1, Math.floor(tokens.expiresIn))) },
+  { kind: "set", name: REFRESH_COOKIE, value: tokens.refreshToken, options: cookieOptions(secure, REFRESH_COOKIE_MAX_AGE) },
+];
+
+export const clearCookieOps = (secure: boolean): CookieOp[] => [
+  { kind: "clear", name: ACCESS_COOKIE, options: cookieOptions(secure, 0) },
+  { kind: "clear", name: REFRESH_COOKIE, options: cookieOptions(secure, 0) },
+];
+
+/** Mock login works only when AUTH_MOCK=true and the app runs in development or test (AC8). */
+export const isMockEnabled = (env: { AUTH_MOCK?: string | undefined; NODE_ENV?: string | undefined }): boolean =>
+  env.AUTH_MOCK === "true" && (env.NODE_ENV === "development" || env.NODE_ENV === "test");
+
+const json = (status: number, value: unknown, ops: CookieOp[] = []): BffResult => ({
+  status,
+  body: JSON.stringify(value),
+  contentType: "application/json",
+  ops,
+});
+
+const trimSlash = (url: string): string => url.replace(/\/+$/, "");
+
+const callApi = async (
+  deps: BffDeps,
+  path: string,
+  init: { method: string; accessToken?: string | undefined; body?: string | undefined; contentType?: string | null | undefined },
+): Promise<Response | null> => {
+  const headers: Record<string, string> = { Accept: "application/json" };
+  if (init.accessToken) headers["Authorization"] = `Bearer ${init.accessToken}`;
+  if (init.body !== undefined) headers["Content-Type"] = init.contentType ?? "application/json";
+  const req: RequestInit = { method: init.method, headers };
+  if (init.body !== undefined) req.body = init.body;
+  try {
+    return await deps.fetch(`${trimSlash(deps.apiUrl)}${path}`, req);
+  } catch {
+    return null; // API unreachable
+  }
+};
+
+// ---- refresh (single-flight) ------------------------------------------------------------------
+
+type RefreshOutcome =
+  | { kind: "ok"; tokens: AuthTokens }
+  | { kind: "rejected" } // the API says the refresh token is dead: the session is over
+  | { kind: "unavailable" }; // network error, 5xx, 429: keep the cookies and try later
+
+const REFRESH_REJECTED = new Set([400, 401, 403]);
+/** Refresh tokens rotate: parallel requests with the same cookie must share one call, and late ones reuse its result. */
+const REUSE_MS = 10_000;
+const recent = new Map<string, { at: number; promise: Promise<RefreshOutcome> }>();
+
+const doRefresh = async (deps: BffDeps, refreshToken: string): Promise<RefreshOutcome> => {
+  const res = await callApi(deps, "/auth/refresh", { method: "POST", body: JSON.stringify({ refreshToken }) });
+  if (!res) return { kind: "unavailable" };
+  if (REFRESH_REJECTED.has(res.status)) return { kind: "rejected" };
+  if (!res.ok) return { kind: "unavailable" };
+  const parsed = authTokensSchema.safeParse(await res.json().catch(() => null));
+  return parsed.success ? { kind: "ok", tokens: parsed.data } : { kind: "unavailable" };
+};
+
+export const refreshOnce = (deps: BffDeps, refreshToken: string, now: number = Date.now()): Promise<RefreshOutcome> => {
+  for (const [key, entry] of recent) if (now - entry.at > REUSE_MS) recent.delete(key);
+  const existing = recent.get(refreshToken);
+  if (existing) return existing.promise;
+  const promise = doRefresh(deps, refreshToken);
+  recent.set(refreshToken, { at: now, promise });
+  // Do not remember failures: a transient error must be retryable right away.
+  void promise.then((outcome) => {
+    if (outcome.kind !== "ok" && recent.get(refreshToken)?.promise === promise) recent.delete(refreshToken);
+  });
+  return promise;
+};
+
+// ---- authenticated call with one refresh-and-retry -----------------------------------------------
+
+export interface BffRequest {
+  method: string;
+  /** Path and query on the API, e.g. "/me/progress?x=1". */
+  path: string;
+  body?: string | undefined;
+  contentType?: string | null | undefined;
+}
+
+const SESSION_EXPIRED = (secure: boolean): BffResult => json(401, { message: "Session expired" }, clearCookieOps(secure));
+const UNAVAILABLE: BffResult = { status: 503, body: JSON.stringify({ message: "Service unavailable" }), contentType: "application/json", ops: [] };
+
+const relay = async (res: Response, ops: CookieOp[]): Promise<BffResult> => ({
+  status: res.status,
+  body: res.status === 204 || res.status === 205 ? "" : await res.text(),
+  contentType: res.headers.get("content-type"),
+  ops,
+});
+
+/**
+ * Calls the API with the cookie's access token. No access token (cookie expired) or a 401: refresh once,
+ * rotate the cookies, retry once. A rejected refresh clears the cookies (AC6).
+ */
+export const callWithSession = async (deps: BffDeps, session: SessionCookies, req: BffRequest): Promise<BffResult> => {
+  let access = session.access;
+  let ops: CookieOp[] = [];
+
+  const refresh = async (): Promise<BffResult | null> => {
+    if (!session.refresh) return SESSION_EXPIRED(deps.secure);
+    const outcome = await refreshOnce(deps, session.refresh);
+    if (outcome.kind === "rejected") return SESSION_EXPIRED(deps.secure);
+    if (outcome.kind === "unavailable") return UNAVAILABLE;
+    access = outcome.tokens.accessToken;
+    ops = tokenCookieOps(outcome.tokens, deps.secure);
+    return null;
+  };
+
+  if (!access) {
+    if (!session.refresh) return json(401, { message: "Not signed in" });
+    const failed = await refresh();
+    if (failed) return failed;
+  }
+
+  const send = () => callApi(deps, req.path, { method: req.method, accessToken: access, body: req.body, contentType: req.contentType });
+  let res = await send();
+  if (!res) return UNAVAILABLE;
+  if (res.status === 401 && ops.length === 0) {
+    const failed = await refresh();
+    if (failed) return failed;
+    res = await send();
+    if (!res) return UNAVAILABLE;
+  }
+  return relay(res, ops);
+};
+
+// ---- session, login, logout ---------------------------------------------------------------------
+
+/** GET /api/session: {user} or 401 (AC5). */
+export const getSession = async (deps: BffDeps, session: SessionCookies): Promise<BffResult> => {
+  const result = await callWithSession(deps, session, { method: "GET", path: "/me" });
+  if (result.status !== 200) return result;
+  const user = meSchema.safeParse(JSON.parse(result.body) as unknown);
+  if (!user.success) return { ...json(502, { message: "Bad response from API" }), ops: result.ops };
+  return { ...json(200, { user: user.data }), ops: result.ops };
+};
+
+export type LoginInput = { kind: "google"; idToken: string } | { kind: "mock" };
+
+/** Reads the login request body. Anything else is rejected (null). */
+export const parseLoginBody = (raw: unknown): LoginInput | null => {
+  if (typeof raw !== "object" || raw === null) return null;
+  if ((raw as { mock?: unknown }).mock === true) return { kind: "mock" };
+  const parsed = googleLoginSchema.safeParse(raw);
+  return parsed.success ? { kind: "google", idToken: parsed.data.idToken } : null;
+};
+
+export const login = async (deps: BffDeps, input: LoginInput, mockAllowed: boolean): Promise<BffResult> => {
+  if (input.kind === "mock" && !mockAllowed) return json(404, { message: "Not found" });
+  const res =
+    input.kind === "mock"
+      ? await callApi(deps, "/auth/mock", { method: "POST" })
+      : await callApi(deps, "/auth/google", { method: "POST", body: JSON.stringify({ idToken: input.idToken }) });
+  if (!res) return UNAVAILABLE;
+  if (res.status === 400 || res.status === 401) return json(401, { message: "Login rejected" });
+  if (res.status === 404 || res.status === 429) return json(res.status, { message: "Login unavailable" });
+  if (!res.ok) return json(502, { message: "Login failed" });
+  const tokens = authTokensSchema.safeParse(await res.json().catch(() => null));
+  if (!tokens.success) return json(502, { message: "Bad response from API" });
+  const meRes = await callApi(deps, "/me", { method: "GET", accessToken: tokens.data.accessToken });
+  if (!meRes || !meRes.ok) return json(502, { message: "Login failed" });
+  const me = meSchema.safeParse(await meRes.json().catch(() => null));
+  if (!me.success) return json(502, { message: "Bad response from API" });
+  const user: Me = me.data;
+  return json(200, { user }, tokenCookieOps(tokens.data, deps.secure));
+};
+
+/** Revokes the refresh token on the API (best effort) and always clears the cookies (AC7). */
+export const logout = async (deps: BffDeps, session: SessionCookies): Promise<BffResult> => {
+  if (session.refresh) {
+    await callApi(deps, "/auth/logout", { method: "POST", body: JSON.stringify({ refreshToken: session.refresh }) });
+  }
+  return { status: 204, body: "", contentType: null, ops: clearCookieOps(deps.secure) };
+};
+
+/** Path under /api/me/... to the API path. Rejects dot segments so the proxy cannot reach other API routes. */
+export const meProxyPath = (segments: readonly string[], search: string): string | null => {
+  if (segments.length === 0) return null;
+  for (const s of segments) if (s === "" || s === "." || s === ".." || s.includes("/") || s.includes("\\")) return null;
+  return `/me/${segments.map(encodeURIComponent).join("/")}${search}`;
+};

@@ -4,7 +4,7 @@ import { mergeProgress, type ProgressEntry } from "@ielts/shared";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { guestMarkStarted, guestRecordResult, readGuest, type GuestResult } from "../lib/local-store";
 import { flushQueue, enqueue, readQueue, type SyncJob } from "../lib/sync-queue";
-import { getAccessToken, loadProgress, markStartedOnline, sendSyncJob } from "../lib/session";
+import { isSignedIn, loadProgress, markStartedOnline, sendSyncJob } from "../lib/session";
 import { progressByLesson } from "../lib/tracks";
 
 /**
@@ -67,7 +67,7 @@ export const ProgressProvider = ({ children }: { children: ReactNode }) => {
 
   const flush = useCallback(async (): Promise<void> => {
     if (readQueue(window.localStorage).length === 0) return;
-    if ((await getAccessToken()) === null) return;
+    if (!(await isSignedIn())) return;
     show("saving", readQueue(window.localStorage).length);
     const { sent, pending: left } = await flushQueue(window.localStorage, sendSyncJob);
     if (left > 0) show("queued", left);
@@ -91,7 +91,7 @@ export const ProgressProvider = ({ children }: { children: ReactNode }) => {
   const markStarted = useCallback(async (lessonId: string): Promise<void> => {
     const entry: ProgressEntry = { lessonId, status: "in_progress", score: null, updatedAt: new Date().toISOString() };
     setByLesson((prev) => apply(prev, entry));
-    if ((await getAccessToken()) === null) {
+    if (!(await isSignedIn())) {
       guestMarkStarted(window.localStorage, lessonId);
       return;
     }
@@ -109,7 +109,7 @@ export const ProgressProvider = ({ children }: { children: ReactNode }) => {
     }
     // An open-only lesson has no score; the API wants an integer, so its attempt carries 0.
     const attemptScore = input.score ?? 0;
-    if ((await getAccessToken()) === null) {
+    if (!(await isSignedIn())) {
       const result: GuestResult = {
         lessonId: input.lessonId,
         clientAttemptId: input.clientAttemptId,
