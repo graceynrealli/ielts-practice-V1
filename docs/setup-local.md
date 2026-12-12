@@ -10,3 +10,6 @@
 
 ## Chạy web
 `NEXT_PUBLIC_API_URL=http://localhost:3001 pnpm --filter @ielts/web dev` rồi mở http://localhost:3000.
+
+## Trang quản trị bài học (/admin)
+Đặt `ADMIN_EMAILS` (email Google của bạn; khi dùng đăng nhập thử là `demo@example.com`) trong môi trường của API rồi đăng nhập: tài khoản đó tự có vai trò Quản trị. Lần khởi động đầu với database trống, API tự nhập 14 bài từ `content/lessons`. Từ trang `/admin` gán vai trò cho người khác ở mục "Người dùng và quyền". Trên Fly.io đặt `ADMIN_EMAILS` bằng `fly secrets set ADMIN_EMAILS=... -a ielts-api`.

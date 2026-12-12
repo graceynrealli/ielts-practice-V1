@@ -78,6 +78,7 @@ Dùng để chạy thử, chưa có người dùng thật. Thông tin dưới đ
 | `DATABASE_URL` | Chuỗi kết nối Neon (mục 2A.1) |
 | `GOOGLE_CLIENT_ID` | Client id Web (cách nhau dấu phẩy nếu có thêm Android/iOS) hoặc `chua-co` tạm thời |
 | `WEB_ORIGIN` | Địa chỉ web Vercel, không có `/` cuối. Chưa có thì tạm điền `https://example.com`, sửa lại sau khi có |
+| `ADMIN_EMAILS` | Email Google (cách nhau dấu phẩy) tự thành Quản trị khi đăng nhập | Để vào trang `/admin` soạn bài (FEAT-013). Đặt email của bạn. Lần khởi động đầu với database trống, API tự nhập 14 bài từ `content/lessons`. |
 
    `JWT_SECRET` do Render tự tạo (đủ dài), `NODE_ENV=production` đã có sẵn trong `render.yaml`. **Không đặt `AUTH_MOCK`.**
 4. Bấm **Apply**/**Create**. Render build image từ `apps/api/Dockerfile` (vài phút), chạy migration Prisma rồi khởi động API. Lần đầu có thể mất 5 đến 10 phút.

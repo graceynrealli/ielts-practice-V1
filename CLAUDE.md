@@ -20,7 +20,7 @@ Giai đoạn nền tảng: chưa có code tính năng. Đọc docs/adr/0001-tech
 | `apps/web` | Next.js |
 | `apps/mobile` | Expo/React Native (stub) |
 | `packages/shared` | kiểu TS, zod, client API |
-| `content/` | bài học JSON; `legacy-html` là nguồn chuyển |
+| `content/` | bài học JSON làm dữ liệu gốc (nhập vào DB; bài đang chạy soạn ở `/admin`); `legacy-html` là nguồn chuyển |
 | `docs/` | ADR, kiến trúc, `docs/planning/features/FEAT-<số>-<tên>/` |
 | `.agents/`, `.claude/` | quy trình agent, skill, hook |
 

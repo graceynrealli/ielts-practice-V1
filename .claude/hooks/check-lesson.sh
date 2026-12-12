@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sau khi sửa bài học: kiểm tra nhanh cấu trúc. Chỉ cảnh báo (exit 2 để Claude sửa).
+# Sau khi sửa file bài học gốc (content/lessons, dữ liệu nhập vào DB; bài đang chạy soạn ở /admin): kiểm tra nhanh cấu trúc. Chỉ cảnh báo (exit 2 để Claude sửa).
 f=$(jq -r '.tool_input.file_path // ""')
 case "$f" in
   */content/lessons/*.json)
