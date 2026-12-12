@@ -43,8 +43,6 @@ export const PracticeShell = ({ lesson, nextSlug = null, onStart, onFinish }: Pr
   const [introDone, setIntroDone] = useState<string | null>(null);
   const draftRef = useRef<ItemResponse | null>(null);
   draftRef.current = draft;
-  const stateRef = useRef(state);
-  stateRef.current = state;
   const feedbackRef = useRef<HTMLDivElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
   const questionRef = useRef<HTMLDivElement>(null);
@@ -95,8 +93,7 @@ export const PracticeShell = ({ lesson, nextSlug = null, onStart, onFinish }: Pr
     active: state.phase === "answering" && !showIntro,
     resetKey: `${round}:${state.levelIndex}:${state.itemIndex}:${state.cursor}`,
     onExpire: () => {
-      const current = stateRef.current;
-      setState(timeUp(current, exercises, draftRef.current));
+      setState((prev) => timeUp(prev, exercises, draftRef.current));
     },
   });
 
@@ -142,7 +139,14 @@ export const PracticeShell = ({ lesson, nextSlug = null, onStart, onFinish }: Pr
     );
   }
 
-  if (!exercise) return <p className="empty">Bài này chưa có bài tập.</p>;
+  if (!exercise) {
+    return (
+      <div className="practice-root">
+        {backLink}
+        <p className="empty">Bài này chưa có bài tập.</p>
+      </div>
+    );
+  }
 
   const retrying = state.mode === "retry";
   const count = exercise.items.length;

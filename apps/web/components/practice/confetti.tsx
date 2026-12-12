@@ -16,8 +16,12 @@ export const Confetti = () => {
     if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    const w = (canvas.width = window.innerWidth);
-    const h = (canvas.height = window.innerHeight);
+    const dpr = window.devicePixelRatio || 1;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.scale(dpr, dpr);
     const pieces: Piece[] = Array.from({ length: 90 }, (_, k) => ({
       x: w / 2, y: h * 0.35,
       vx: (Math.random() - 0.5) * 11, vy: -Math.random() * 11 - 3,

@@ -33,22 +33,19 @@ interface Options {
 
 /** Counts down from `limit` seconds while `active`. Returns seconds left, or null when there is no timer. */
 export const useCountdown = ({ limit, active, resetKey, onExpire }: Options): number | null => {
-  const [remaining, setRemaining] = useState<number | null>(limit);
+  // The value is tagged with the key it belongs to, so a new item never renders the previous remaining.
+  const tag = `${resetKey}|${limit ?? "none"}`;
+  const [tick, setTick] = useState<{ tag: string; value: number } | null>(null);
   const expire = useRef(onExpire);
   expire.current = onExpire;
 
   useEffect(() => {
-    if (limit === null) {
-      setRemaining(null);
-      return;
-    }
-    setRemaining(limit);
-    if (!active) return;
+    if (limit === null || !active) return;
     const deadline = Date.now() + limit * 1000;
     let fired = false;
     const id = setInterval(() => {
       const left = remainingSeconds(deadline, Date.now());
-      setRemaining(left);
+      setTick({ tag, value: left });
       if (left === 0 && !fired) {
         fired = true;
         clearInterval(id);
@@ -56,7 +53,8 @@ export const useCountdown = ({ limit, active, resetKey, onExpire }: Options): nu
       }
     }, TICK_MS);
     return () => clearInterval(id);
-  }, [limit, active, resetKey]);
+  }, [limit, active, tag]);
 
-  return limit === null ? null : remaining;
+  if (limit === null) return null;
+  return tick !== null && tick.tag === tag ? tick.value : limit;
 };
