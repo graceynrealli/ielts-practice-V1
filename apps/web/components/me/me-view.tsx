@@ -2,6 +2,7 @@
 
 import { levelProgress, nextLesson, type Roadmap } from "@ielts/shared";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import { buildHistory } from "../../lib/me-data";
 import { BlockError, BlockLoading } from "./block-states";
@@ -13,7 +14,10 @@ import { useMeData } from "./use-me-data";
 
 /** `roadmap` is null when the server could not load it: the blocks that need it show the error state. */
 export const MeView = ({ roadmap }: { roadmap: Roadmap | null }) => {
-  const { source, progress, attempts, guestAttempts, reload } = useMeData();
+  const router = useRouter();
+  const { source, progress, attempts, guestAttempts, reload: reloadData } = useMeData();
+  // Without a roadmap, retrying must reload the server-rendered page, not just the client data.
+  const reload = () => (roadmap ? reloadData() : router.refresh());
   const now = useMemo(() => new Date(), [attempts]);
 
   const firstLesson = roadmap ? nextLesson(roadmap, []) : null;
