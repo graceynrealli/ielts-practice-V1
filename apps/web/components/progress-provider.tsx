@@ -2,9 +2,11 @@
 
 import { mergeProgress, type ProgressEntry } from "@ielts/shared";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { syncAccount } from "../lib/account-sync";
+import { PROGRESS_CHANGED_EVENT } from "../lib/merge-guest";
 import { guestMarkStarted, guestRecordResult, readGuest, type GuestResult } from "../lib/local-store";
 import { flushQueue, enqueue, readQueue, type SyncJob } from "../lib/sync-queue";
-import { isSignedIn, loadProgress, markStartedOnline, sendSyncJob } from "../lib/session";
+import { fetchSession, isSignedIn, loadProgress, markStartedOnline, sendSyncJob } from "../lib/session";
 import { progressByLesson } from "../lib/tracks";
 
 /**
@@ -79,12 +81,22 @@ export const ProgressProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     alive.current = true;
-    void reload().then(flush); // AC16: try again when the app is opened
+    // Signed in: claim the queue and merge leftover guest data first (AC13), then show server progress.
+    const start = async () => {
+      const me = await fetchSession().catch(() => null);
+      if (me) await syncAccount(me);
+      await reload();
+      await flush(); // AC16: try again when the app is opened
+    };
+    void start();
     const onOnline = () => { void flush(); }; // ...and when the network comes back
+    const onMerged = () => { void reload(); }; // AuthMenu merged guest data after sign-in
     window.addEventListener("online", onOnline);
+    window.addEventListener(PROGRESS_CHANGED_EVENT, onMerged);
     return () => {
       alive.current = false;
       window.removeEventListener("online", onOnline);
+      window.removeEventListener(PROGRESS_CHANGED_EVENT, onMerged);
     };
   }, [reload, flush]);
 

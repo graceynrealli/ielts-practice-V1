@@ -117,3 +117,20 @@ export const sendSyncJob = async (job: SyncJob): Promise<void> => {
     ensureOk(await meRequest(path, jsonInit("PUT", job.progress)), path);
   }
 };
+
+/** Strict version for the merge: any failure throws so the guest data is kept (AC13). */
+export const fetchProgressStrict = async (): Promise<ProgressEntry[]> => {
+  const res = ensureOk(await meRequest("progress"), "progress");
+  const data: unknown = await res.json();
+  if (!Array.isArray(data)) throw new ApiError(502, "progress is not a list");
+  return data.map((item) => progressEntrySchema.parse(item));
+};
+
+export const putProgressOnline = async (lessonId: string, update: ProgressUpdate): Promise<void> => {
+  const path = `progress/${encodeURIComponent(lessonId)}`;
+  ensureOk(await meRequest(path, jsonInit("PUT", update)), path);
+};
+
+export const postAttemptOnline = async (attempt: AttemptCreate): Promise<void> => {
+  ensureOk(await meRequest("attempts", jsonInit("POST", attempt)), "attempts");
+};

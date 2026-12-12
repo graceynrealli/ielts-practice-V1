@@ -4,6 +4,8 @@ import type { Me } from "@ielts/shared";
 import Script from "next/script";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { syncAccount } from "../lib/account-sync";
+import { clearDeviceData, mergeNotice } from "../lib/merge-guest";
 import { decideAuthMode, extractCredential, GSI_SCRIPT_SRC, LOGIN_ERROR_MESSAGE } from "../lib/auth-ui";
 import { fetchSession, loginWithGoogle, logout, MOCK_ENABLED, mockLogin } from "../lib/session";
 
@@ -26,19 +28,30 @@ export const AuthMenu = () => {
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
   const [scriptLoaded, setScriptLoaded] = useState(false);
   const buttonRef = useRef<HTMLDivElement>(null);
+
+  // AC12/AC13: merge guest data into the account; a failure keeps it and the next open tries again.
+  const merge = useCallback(async (me: Me) => {
+    const outcome = await syncAccount(me);
+    if (outcome.status === "merged") setNotice(mergeNotice(outcome.lessons));
+  }, []);
 
   useEffect(() => {
     let alive = true;
     fetchSession()
-      .then((me) => alive && setUser(me))
+      .then((me) => {
+        if (!alive) return;
+        setUser(me);
+        if (me) void merge(me);
+      })
       .catch(() => undefined)
       .finally(() => alive && setReady(true));
     return () => {
       alive = false;
     };
-  }, []);
+  }, [merge]);
 
   // AC2: stay on the same page; refresh so server-rendered parts see the new cookie.
   const onSignedIn = useCallback(
@@ -46,12 +59,12 @@ export const AuthMenu = () => {
       if (me) {
         setUser(me);
         setError(null);
-        router.refresh();
+        void merge(me).finally(() => router.refresh());
       } else {
         setError(LOGIN_ERROR_MESSAGE);
       }
     },
-    [router],
+    [router, merge],
   );
 
   const onCredential = useCallback(
@@ -92,7 +105,9 @@ export const AuthMenu = () => {
     setBusy(true);
     try {
       await logout();
+      clearDeviceData(window.localStorage); // AC14: empty guest device
       setUser(null);
+      setNotice(null);
       router.refresh();
     } finally {
       setBusy(false);
@@ -117,6 +132,11 @@ export const AuthMenu = () => {
         </button>
       ) : process.env.NODE_ENV === "development" ? (
         <span className="muted">Dev: chưa đặt NEXT_PUBLIC_GOOGLE_CLIENT_ID nên chưa có nút đăng nhập.</span>
+      ) : null}
+      {notice ? (
+        <p role="status" className="auth-notice">
+          {notice}
+        </p>
       ) : null}
       {error ? (
         <p role="alert" className="auth-error">
