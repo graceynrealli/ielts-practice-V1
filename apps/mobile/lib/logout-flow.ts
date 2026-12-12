@@ -1,4 +1,5 @@
 import { ApiError } from "@ielts/shared";
+import { readGuest } from "./local-store";
 import { clearDeviceData } from "./merge-guest";
 import type { KeyValueStore } from "./storage";
 import { flushQueue, readQueue, type SendJob } from "./sync-queue";
@@ -9,7 +10,7 @@ export const LOGOUT_ERROR_MESSAGE = "Không đăng xuất được. Hãy kiểm 
 export const unsentMessage = (count: number): string =>
   `Còn ${count} kết quả chưa lưu lên máy chủ. Đăng xuất sẽ mất chúng.`;
 
-/** Tries to send waiting jobs for up to `timeoutMs`; returns how many are still unsent. Never throws. */
+/** Tries to send waiting jobs for up to `timeoutMs`; returns how many results are still unsent (queued jobs plus unmerged guest data). Never throws. */
 export const flushBeforeLogout = async (
   store: KeyValueStore,
   send: SendJob,
@@ -28,7 +29,8 @@ export const flushBeforeLogout = async (
   } finally {
     if (timer !== undefined) clearTimeout(timer);
   }
-  return (await readQueue(store)).length;
+  const guest = await readGuest(store); // guest data still waiting to be merged would be erased too
+  return (await readQueue(store)).length + Math.max(guest.attempts.length, guest.progress.length);
 };
 
 export type LogoutOutcome = "done" | "cancelled" | "failed";
@@ -45,9 +47,9 @@ export interface LogoutDeps {
   flushTimeoutMs?: number;
 }
 
-/** A 4xx other than 408/429 means the server no longer knows this session: nothing left to revoke. */
+/** Only 401/403 mean the server no longer accepts this session: nothing left to revoke. 400/404/other 4xx keep the data and report an error. */
 const sessionAlreadyGone = (error: unknown): boolean =>
-  error instanceof ApiError && error.status >= 400 && error.status < 500 && error.status !== 408 && error.status !== 429;
+  error instanceof ApiError && (error.status === 401 || error.status === 403);
 
 /**
  * Flush waiting results, ask if some remain, end the session on the server, and only then clear this device.

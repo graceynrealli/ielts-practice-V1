@@ -5,7 +5,7 @@ import * as WebBrowser from "expo-web-browser";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Alert, AppState, Platform } from "react-native";
 import { api } from "./api";
-import { syncAccount } from "./account-sync";
+import { activateUser, syncAccount } from "./account-sync";
 import {
   GOOGLE_NOT_CONFIGURED_MESSAGE,
   MOCK_ENABLED,
@@ -21,7 +21,7 @@ import {
   type GoogleClientIds,
 } from "./auth";
 import { LOGOUT_ERROR_MESSAGE, performLogout, unsentMessage } from "./logout-flow";
-import { mergeNotice } from "./merge-guest";
+import { claimQueue, mergeNotice } from "./merge-guest";
 import { markStarted as markStartedImpl, pendingCount, saveResult as saveResultImpl, statusAfterFlush, type FinishInput, type SaveStatus } from "./save-result";
 import { deviceStore } from "./storage";
 import { flushQueue } from "./sync-queue";
@@ -124,7 +124,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     if (userRef.current?.id !== me.id) return; // signed out meanwhile
     if (merge.status === "merged") setNotice(mergeNotice(merge.lessons, merge.skipped));
     setPending(flush.pending);
-    if (flush.pending > 0) setSaveStatus("queued");
+    if (flush.dropped > 0) setSaveStatus("dropped");
+    else if (flush.pending > 0) setSaveStatus("queued");
   }, []);
 
   useEffect(() => {
@@ -137,7 +138,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         me = null;
       }
       if (!alive) return;
-      applyUser(me);
+      if (me) await activateUser(deviceStore, me, applyUser);
+      else applyUser(null);
+      if (!alive) return;
       setReady(true);
       if (me) await sync(me);
     })();
@@ -171,7 +174,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setError(null);
     try {
       const me = await login();
-      applyUser(me);
+      await activateUser(deviceStore, me, applyUser);
       setSaveStatus("idle");
       await sync(me);
     } catch (e) {
@@ -218,7 +221,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     })();
   }, [busy, applyUser]);
 
-  const deps = useCallback(() => ({ store: deviceStore, signedIn: userRef.current !== null, send: sendSyncJob }), []);
+  const deps = useCallback(() => ({ store: deviceStore, signedIn: userRef.current !== null, ...(userRef.current ? { userId: userRef.current.id } : {}), send: sendSyncJob }), []);
 
   const markStarted = useCallback(async (lessonId: string): Promise<void> => {
     await markStartedImpl({ ...deps(), putProgress: async (id, update) => { await api.putProgress(id, update); } }, lessonId);
@@ -231,10 +234,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [deps]);
 
   const retrySync = useCallback(async (): Promise<void> => {
-    if (!userRef.current) return;
-    const { sent, pending: left } = await flushQueue(deviceStore, sendSyncJob);
+    const me = userRef.current;
+    if (!me) return;
+    await claimQueue(deviceStore, me.id);
+    const { sent, dropped, pending: left } = await flushQueue(deviceStore, sendSyncJob);
     setPending(left);
-    setSaveStatus(statusAfterFlush(left, sent));
+    setSaveStatus(statusAfterFlush(left, sent, dropped));
   }, []);
 
   const value = useMemo<Session>(() => ({

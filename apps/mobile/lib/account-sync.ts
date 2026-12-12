@@ -3,6 +3,12 @@ import { claimQueue, mergeGuestIntoAccount, type MergeApi, type MergeOutcome } f
 import type { KeyValueStore } from "./storage";
 import { flushQueue, type FlushResult, type SendJob } from "./sync-queue";
 
+/** Claims the queue for `me` and only then makes them the active user, so no send can use the new token for another account's jobs. */
+export const activateUser = async (store: KeyValueStore, me: Me, applyUser: (me: Me) => void): Promise<void> => {
+  await claimQueue(store, me.id);
+  applyUser(me);
+};
+
 export interface AccountSyncResult {
   merge: MergeOutcome;
   flush: FlushResult;

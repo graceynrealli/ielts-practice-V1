@@ -33,7 +33,7 @@ export const LOGIN_FAILED_MESSAGE = "Đăng nhập không thành công. Hãy th�
 export const LOGIN_OFFLINE_MESSAGE = "Không kết nối được máy chủ. Hãy kiểm tra mạng rồi thử lại.";
 
 /** Dev only: needs the API to run with AUTH_MOCK=true (POST /auth/mock answers 404 otherwise). */
-export const MOCK_ENABLED = process.env.EXPO_PUBLIC_AUTH_MOCK === "true";
+export const MOCK_ENABLED = __DEV__ && process.env.EXPO_PUBLIC_AUTH_MOCK === "true";
 
 /** Stores the tokens, then loads and caches the profile. Throws when the server refuses or cannot be reached. */
 const finishLogin = async (tokens: AuthTokens): Promise<Me> => {
@@ -52,6 +52,7 @@ const finishLogin = async (tokens: AuthTokens): Promise<Me> => {
 export const loginWithGoogleIdToken = async (idToken: string): Promise<Me> => finishLogin(await api.loginWithGoogle(idToken));
 
 export const loginWithMock = async (): Promise<Me> => {
+  if (!__DEV__) throw new ApiError(403, "Mock login is only available in development builds");
   const res = await fetch(`${API_URL.replace(/\/+$/, "")}/auth/mock`, { method: "POST", headers: { Accept: "application/json" } });
   if (!res.ok) throw new ApiError(res.status, `API /auth/mock responded ${res.status}`);
   return finishLogin(authTokensSchema.parse(await res.json()));
@@ -72,8 +73,8 @@ export const restoreSession = async (): Promise<Me | null> => {
     await tokenStore.writeMe(me);
     return me;
   } catch (error) {
-    if (error instanceof ApiError && error.status < 500 && error.status !== 408 && error.status !== 429) {
-      await tokenStore.endSession(); // rejected for good
+    if (error instanceof ApiError && (error.status === 400 || error.status === 401 || error.status === 403)) {
+      await tokenStore.endSession(); // the server no longer accepts this session; other 4xx keep it
       return null;
     }
     return tokenStore.readMe();

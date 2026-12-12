@@ -83,9 +83,9 @@ describe("performLogout", () => {
     expect(store.data.has(GUEST_KEY)).toBe(true);
   });
 
-  it("treats a permanent 4xx from logout as already signed out", async () => {
+  it("treats 401 from logout as already signed out", async () => {
     const store = await setup(false);
-    const deps = { ...base(store), revoke: jest.fn(async () => { throw new ApiError(400, "bad"); }) };
+    const deps = { ...base(store), revoke: jest.fn(async () => { throw new ApiError(401, "bad"); }) };
     expect(await performLogout(deps)).toBe("done");
   });
 });
