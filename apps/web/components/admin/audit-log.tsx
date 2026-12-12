@@ -34,18 +34,21 @@ export const AuditLog = () => {
       <h1>Nhật ký</h1>
       {items.length === 0 ? <p className="empty">Chưa có thao tác nào.</p> : (
         <ul className="adm-log">
-          {items.map((a) => (
+          {items.map((a) => {
+            const detail = describeXpDetail(a.detail);
+            return (
             <li key={a.id}>
               <time dateTime={a.createdAt}>{new Date(a.createdAt).toLocaleString("vi-VN")}</time>
               <span>{ACTION_LABEL[a.action] ?? a.action}</span>
               <code>{a.entityId}</code>
-              {describeXpDetail(a.detail) && (
+              {detail && detail.length > 0 && (
                 <ul className="adm-log-detail" aria-label="Giá trị cũ và mới">
-                  {describeXpDetail(a.detail)?.map((line) => <li key={line}>{line}</li>)}
+                  {detail.map((line) => <li key={line}>{line}</li>)}
                 </ul>
               )}
             </li>
-          ))}
+            );
+          })}
         </ul>
       )}
       {next && <button type="button" className="btn btn-secondary" onClick={() => void more()}>Xem thêm</button>}

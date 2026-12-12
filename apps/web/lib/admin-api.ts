@@ -35,6 +35,13 @@ export class Conflict extends Error {
   }
 }
 
+/** The API answered 2xx but the body is not the expected shape: the change may well have been saved. */
+export class UnexpectedResponse extends Error {
+  constructor() {
+    super("Phản hồi không đúng dạng mong đợi");
+  }
+}
+
 /** The newer XP config out of a 409, or null when the body is not one. */
 export const xpConflictConfig = (error: Conflict): XpConfigAdmin | null => {
   const parsed = xpConfigAdminSchema.safeParse(error.body);
@@ -85,7 +92,11 @@ export const adminApi = {
   updateRole: async (id: string, name: string, permissions: Permission[]) =>
     (await send("PUT", `roles/${encodeURIComponent(id)}`, { name, permissions })) as AdminRole,
   xpConfig: async () => xpConfigAdminSchema.parse(await send("GET", "xp-config")),
-  saveXpConfig: async (update: XpConfigUpdate) => xpConfigAdminSchema.parse(await send("PUT", "xp-config", update)),
+  saveXpConfig: async (update: XpConfigUpdate): Promise<XpConfigAdmin> => {
+    const parsed = xpConfigAdminSchema.safeParse(await send("PUT", "xp-config", update));
+    if (!parsed.success) throw new UnexpectedResponse();
+    return parsed.data;
+  },
   audit: async (cursor?: string) =>
     (await send("GET", `audit${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`)) as { items: AuditEntry[]; nextCursor: string | null },
 };

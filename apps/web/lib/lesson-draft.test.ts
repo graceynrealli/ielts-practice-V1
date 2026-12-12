@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  blankExercise, blankLesson, changeExerciseType, difficultyGroups, draftIssues, EXERCISE_TYPES, isPublishBlocked, issuesUnder, move, prefillDifficulty, removeAt, replaceAt, without,
+  blankExercise, blankLesson, changeExerciseType, difficultyGroups, draftIssues, EXERCISE_TYPES, isPublishBlocked, issuesUnder, move, prefillDifficulty, previewLevels, unconfirmedBlockText, unconfirmedLevels, removeAt, replaceAt, without,
 } from "./lesson-draft";
 
 describe("lesson draft helpers", () => {
@@ -96,5 +96,22 @@ describe("publish block and groups", () => {
     const b = blankExercise("fill");
     const groups = difficultyGroups([a, b, blankExercise("tap")]);
     expect(groups.map((g) => [g.difficulty, g.levels, g.questions])).toEqual([["easy", [2, 3], 2], ["medium", [], 0], ["hard", [1], 1]]);
+  });
+});
+
+describe("unconfirmed levels", () => {
+  it("lists 1-based numbers of flagged levels within the count", () => {
+    expect(unconfirmedLevels([true, false, true, true], 3)).toEqual([1, 3]);
+    expect(unconfirmedLevels([], 2)).toEqual([]);
+  });
+
+  it("builds a blocking message per action, null when nothing is unconfirmed", () => {
+    expect(unconfirmedBlockText([], "publish")).toBeNull();
+    expect(unconfirmedBlockText([1, 3], "publish")).toMatch(/Chưa xuất bản được.*cấp 1, 3.*Giữ mức này/);
+    expect(unconfirmedBlockText([2], "submit")).toMatch(/Chưa gửi duyệt được.*cấp 2/);
+  });
+
+  it("hides preview levels with no questions", () => {
+    expect(previewLevels([{ questions: 0 }, { questions: 2 }])).toEqual([{ questions: 2 }]);
   });
 });

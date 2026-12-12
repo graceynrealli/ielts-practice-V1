@@ -141,3 +141,16 @@ export const difficultyGroups = (exercises: readonly Exercise[]): DifficultyGrou
     const picked = exercises.flatMap((e, i) => (e.difficulty === difficulty ? [{ n: i + 1, items: e.items.length }] : []));
     return { difficulty, levels: picked.map((p) => p.n), questions: picked.reduce((sum, p) => sum + p.items, 0) };
   });
+
+/** 1-based numbers of the levels whose difficulty still comes from rule D1 and was not confirmed by the author. */
+export const unconfirmedLevels = (flags: readonly boolean[], count: number): number[] =>
+  Array.from({ length: count }, (_, i) => i).filter((i) => flags[i] === true).map((i) => i + 1);
+
+/** Blocking message for submitting or publishing while some levels are still unconfirmed; null when there are none. */
+export const unconfirmedBlockText = (levels: readonly number[], action: "submit" | "publish"): string | null =>
+  levels.length === 0
+    ? null
+    : `Chưa ${action === "publish" ? "xuất bản" : "gửi duyệt"} được: mức của cấp ${levels.join(", ")} được điền sẵn và chưa xác nhận. Hãy chọn lại mức hoặc bấm "Giữ mức này" ở từng cấp đó. Bạn vẫn có thể bấm Lưu để lưu bản nháp.`;
+
+/** Level cards shown in the admin preview: a difficulty whose levels hold no questions would open an empty practice, so it is hidden. */
+export const previewLevels = <T extends { questions: number }>(summary: readonly T[]): T[] => summary.filter((s) => s.questions > 0);

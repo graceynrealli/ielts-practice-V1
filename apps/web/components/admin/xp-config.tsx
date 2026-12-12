@@ -2,11 +2,12 @@
 
 import { DIFFICULTIES, DIFFICULTY_LABEL, type Difficulty, type XpConfigAdmin } from "@ielts/shared";
 import { useCallback, useEffect, useState } from "react";
-import { adminApi, Conflict, ValidationFailed, xpConflictConfig } from "../../lib/admin-api";
-import { isZero, parseXpForm, sameValues, serverFieldErrors, toFormText, type XpFieldErrors, type XpFormText } from "../../lib/xp-form";
+import { ApiError } from "@ielts/shared";
+import { adminApi, Conflict, UnexpectedResponse, ValidationFailed, xpConflictConfig } from "../../lib/admin-api";
+import { hasRowVersionError, isZero, parseXpForm, sameValues, serverFieldErrors, toFormText, type XpFieldErrors, type XpFormText } from "../../lib/xp-form";
 import { useCan } from "./admin-shell";
 
-type Load = { status: "loading" } | { status: "error" } | { status: "ready"; config: XpConfigAdmin };
+type Load = { status: "loading" } | { status: "error"; forbidden: boolean } | { status: "ready"; config: XpConfigAdmin };
 
 export const XpConfig = () => {
   const allowed = useCan("xp.manage");
@@ -29,7 +30,7 @@ export const XpConfig = () => {
 
   const fetchConfig = useCallback(() => {
     setLoad({ status: "loading" });
-    adminApi.xpConfig().then(apply).catch(() => setLoad({ status: "error" }));
+    adminApi.xpConfig().then(apply).catch((error: unknown) => setLoad({ status: "error", forbidden: error instanceof ApiError && error.status === 403 }));
   }, [apply]);
 
   useEffect(() => {
@@ -48,8 +49,8 @@ export const XpConfig = () => {
   if (load.status === "error") {
     return (
       <div>
-        <p className="empty" role="alert">Không tải được điểm XP.</p>
-        <button type="button" className="btn" onClick={fetchConfig}>Thử lại</button>
+        <p className="empty" role="alert">{load.forbidden ? "Bạn chưa được cấp quyền xem điểm XP." : "Không tải được điểm XP."}</p>
+        {!load.forbidden && <button type="button" className="btn" onClick={fetchConfig}>Thử lại</button>}
       </div>
     );
   }
@@ -81,8 +82,17 @@ export const XpConfig = () => {
         setConflict({ newer: xpConflictConfig(error) });
         setMessage("Có người vừa sửa cấu hình XP.");
       } else if (error instanceof ValidationFailed) {
-        setErrors(serverFieldErrors(error.errors));
-        setMessage("Giá trị chưa hợp lệ.");
+        if (hasRowVersionError(error.errors)) {
+          setConflict({ newer: null });
+          setMessage("Cấu hình đã đổi từ lúc bạn mở trang. Tải lại rồi nhập lại giá trị.");
+        } else {
+          setErrors(serverFieldErrors(error.errors));
+          setMessage("Giá trị chưa hợp lệ.");
+        }
+      } else if (error instanceof UnexpectedResponse) {
+        // The server answered OK, so the save may have gone through: show what is stored instead of claiming failure.
+        setMessage("Chưa đọc được phản hồi của máy chủ, nên chưa rõ đã lưu hay chưa. Đang tải lại giá trị hiện tại, hãy kiểm tra.");
+        fetchConfig();
       } else {
         setMessage("Không lưu được. Kiểm tra mạng rồi thử lại. Giá trị bạn nhập vẫn còn đó.");
       }
@@ -99,7 +109,9 @@ export const XpConfig = () => {
     setMessage(null);
   };
 
-  const unchanged = sameValues(config, { easy: Number(text.easy), medium: Number(text.medium), hard: Number(text.hard) });
+  const newer = conflict?.newer ?? null;
+  const parsedForm = parseXpForm(text, config.rowVersion);
+  const unchanged = parsedForm.ok && sameValues(config, parsedForm.body);
 
   return (
     <div>
@@ -143,12 +155,12 @@ export const XpConfig = () => {
       {conflict && (
         <div className="adm-error" role="alert">
           <p>{message ?? "Có người vừa sửa cấu hình XP."}</p>
-          {conflict.newer && <p>Giá trị mới: {DIFFICULTIES.map((d) => `${DIFFICULTY_LABEL[d]} ${conflict.newer?.[d]}`).join(" · ")}</p>}
+          {newer && <p>Giá trị mới: {DIFFICULTIES.map((d) => `${DIFFICULTY_LABEL[d]} ${newer[d]}`).join(" · ")}</p>}
           <div className="adm-actions">
-            {conflict.newer
-              ? <button type="button" className="btn btn-secondary btn-small" onClick={() => apply(conflict.newer as XpConfigAdmin)}>Tải giá trị mới (bỏ thay đổi của bạn)</button>
+            {newer
+              ? <button type="button" className="btn btn-secondary btn-small" onClick={() => apply(newer)}>Tải giá trị mới (bỏ thay đổi của bạn)</button>
               : <button type="button" className="btn btn-secondary btn-small" onClick={fetchConfig}>Tải lại</button>}
-            {conflict.newer && <button type="button" className="btn btn-secondary btn-small" onClick={reapply}>Giữ giá trị của tôi và lưu lại</button>}
+            {newer && <button type="button" className="btn btn-secondary btn-small" onClick={reapply}>Giữ giá trị của tôi và lưu lại</button>}
           </div>
         </div>
       )}

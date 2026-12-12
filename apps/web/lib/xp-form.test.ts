@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeXpDetail, isZero, parseXpForm, serverFieldErrors, toFormText, XP_FIELD_ERROR } from "./xp-form";
+import { describeXpDetail, hasRowVersionError, isZero, parseXpForm, serverFieldErrors, toFormText, XP_FIELD_ERROR } from "./xp-form";
 
 const ok = { easy: "10", medium: "20", hard: "30" };
 
@@ -43,5 +43,12 @@ describe("describeXpDetail", () => {
   it("returns null for missing or unrelated detail", () => {
     expect(describeXpDetail(null)).toBeNull();
     expect(describeXpDetail({ foo: 1 })).toBeNull();
+  });
+});
+
+describe("hasRowVersionError", () => {
+  it("detects a stale row version among field errors", () => {
+    expect(hasRowVersionError([{ path: "easy" }, { path: "rowVersion" }])).toBe(true);
+    expect(hasRowVersionError([{ path: "easy" }])).toBe(false);
   });
 });

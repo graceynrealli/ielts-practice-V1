@@ -44,6 +44,9 @@ export const serverFieldErrors = (errors: readonly { path: string; message: stri
   return out;
 };
 
+/** The 400 says the row version is stale (`rowVersion` path): the form must reload, not just fix a field. */
+export const hasRowVersionError = (errors: readonly { path: string }[]): boolean => errors.some((e) => e.path.split(".")[0] === "rowVersion");
+
 /** Levels whose value is 0 (valid; the level gives no XP), for the note under the field. */
 export const isZero = (raw: string): boolean => WHOLE.test(raw.trim()) && Number(raw.trim()) === 0;
 

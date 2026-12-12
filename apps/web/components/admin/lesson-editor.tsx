@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { adminApi, Conflict, ValidationFailed, type VersionDto } from "../../lib/admin-api";
 import {
   LEVELS, TRACKS, blankExercise, blankLesson, difficultyGroups, draftIssues, isPublishBlocked, move, prefillDifficulty, PUBLISH_BLOCKED_TEXT,
-  removeAt, replaceAt, EXERCISE_TYPES,
+  removeAt, replaceAt, EXERCISE_TYPES, previewLevels, unconfirmedBlockText, unconfirmedLevels,
 } from "../../lib/lesson-draft";
 import { SectionView } from "../lesson-sections";
 import { PracticeShell } from "../practice/practice-shell";
@@ -40,7 +40,7 @@ const Preview = ({ lesson }: { lesson: Lesson }) => {
   const [picked, setPicked] = useState<Difficulty | null>(null);
   const valid = lessonSchema.safeParse(lesson).success;
   if (!valid) return <p className="empty">Sửa hết lỗi trước khi xem trước.</p>;
-  const summary = difficultySummary(lesson);
+  const summary = previewLevels(difficultySummary(lesson));
   const run = picked ? exercisesForDifficulty(lesson, picked) : null;
   return (
     <div className="adm-preview">
@@ -119,16 +119,19 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
       .catch(() => setFailed(true));
   }, [lessonId, versionNumber, open]);
 
+  const editable = canEdit && (lessonId === null || loaded?.current.status === "draft" || loaded?.current.status === "in_review");
+  /** Unsaved changes only exist in a version the author can edit; a read-only version never looks unsaved. */
+  const unsaved = editable && dirty;
+
   // Closing the tab or leaving with unsaved edits would lose them: ask the browser to confirm.
   useEffect(() => {
-    if (!dirty) return;
+    if (!unsaved) return;
     const warn = (e: BeforeUnloadEvent) => e.preventDefault();
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
-  }, [dirty]);
+  }, [unsaved]);
 
   const issues = useMemo(() => [...draftIssues(draft), ...serverIssues], [draft, serverIssues]);
-  const editable = canEdit && (lessonId === null || loaded?.current.status === "draft" || loaded?.current.status === "in_review");
   const status = loaded?.current.status;
 
   const change = (next: Lesson) => {
@@ -176,9 +179,19 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
     setNotice({ kind: "ok", text: "Đã lưu." });
   });
 
+  /** Submitting or publishing with levels the author never confirmed would publish a guess: stop and say which. */
+  const blockedByUnconfirmed = (action: "submit" | "publish"): boolean => {
+    if (!editable) return false;
+    const text = unconfirmedBlockText(unconfirmedLevels(unconfirmed, draft.exercises.length), action);
+    if (!text) return false;
+    setTab("exercises");
+    setNotice({ kind: "error", text });
+    return true;
+  };
+
   const withSaved = (step: (id: string, number: number) => Promise<unknown>, okText: string) => () => run(async () => {
     if (!loaded || lessonId === null) return;
-    if (dirty) await adminApi.save(lessonId, loaded.current.number, draft, loaded.current.rowVersion);
+    if (unsaved) await adminApi.save(lessonId, loaded.current.number, draft, loaded.current.rowVersion);
     const number = loaded.current.number;
     const result = await step(lessonId, number);
     const resultNumber = typeof result === "object" && result !== null && "number" in result && typeof result.number === "number" ? result.number : number;
@@ -222,13 +235,13 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
         </div>
         <div className="adm-actions">
           {status && <span className={`adm-status adm-${status}`}>{STATUS_LABEL[status]} v{loaded?.current.number}</span>}
-          {dirty && <span className="muted">Chưa lưu</span>}
-          {editable && <button type="button" className="btn" disabled={busy || (!dirty && lessonId !== null)} onClick={() => void save()}>Lưu</button>}
+          {unsaved && <span className="muted">Chưa lưu</span>}
+          {editable && <button type="button" className="btn" disabled={busy || (!unsaved && lessonId !== null)} onClick={() => void save()}>Lưu</button>}
           {editable && status === "draft" && canSubmit && (
-            <button type="button" className="btn btn-secondary" disabled={busy || issues.length > 0} onClick={() => void withSaved(adminApi.submit, "Đã gửi duyệt.")()}>Gửi duyệt</button>
+            <button type="button" className="btn btn-secondary" disabled={busy || issues.length > 0} onClick={() => { if (!blockedByUnconfirmed("submit")) void withSaved(adminApi.submit, "Đã gửi duyệt.")(); }}>Gửi duyệt</button>
           )}
           {lessonId !== null && (status === "draft" || status === "in_review") && canPublish && (
-            <button type="button" className="btn" disabled={busy || issues.length > 0} onClick={() => void withSaved(adminApi.publish, "Đã xuất bản. Học viên thấy ngay.")()}>Xuất bản</button>
+            <button type="button" className="btn" disabled={busy || issues.length > 0} onClick={() => { if (!blockedByUnconfirmed("publish")) void withSaved(adminApi.publish, "Đã xuất bản. Học viên thấy ngay.")(); }}>Xuất bản</button>
           )}
           {lessonId !== null && (status === "published" || status === "superseded") && canEdit && (
             <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => void newDraft()}>Sửa (tạo bản nháp mới)</button>
@@ -248,7 +261,7 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
         <label className="adm-versions">
           Phiên bản:{" "}
           <select value={loaded.current.number} onChange={(e) => {
-            if (dirty && !window.confirm("Bạn có thay đổi chưa lưu. Rời đi sẽ mất chúng. Tiếp tục?")) return;
+            if (unsaved && !window.confirm("Bạn có thay đổi chưa lưu. Rời đi sẽ mất chúng. Tiếp tục?")) return;
             router.push(`/admin/lessons/${encodeURIComponent(lessonId ?? "")}?v=${e.target.value}`);
           }}>
             {loaded.versions.map((v) => <option key={v.number} value={v.number}>v{v.number} · {STATUS_LABEL[v.status]}</option>)}
@@ -311,7 +324,7 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
               ))}
             </ul>
             {exercises.map((e, i) => (
-              <ExerciseEditor key={i} exercise={e} index={i} count={exercises.length} issues={issues} prefilled={unconfirmed[i] === true}
+              <ExerciseEditor key={i} exercise={e} index={i} count={exercises.length} issues={issues} prefilled={editable && unconfirmed[i] === true}
                 onConfirm={() => setUnconfirmed(replaceAt(unconfirmed, i, false))}
                 onChange={(next) => setExercises(replaceAt(exercises, i, next), next.difficulty !== e.difficulty ? replaceAt(unconfirmed, i, false) : unconfirmed)}
                 onMove={(d) => setExercises(move(exercises, i, d), move(unconfirmed, i, d))}
