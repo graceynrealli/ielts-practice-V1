@@ -194,5 +194,6 @@ export type ActivityStats = Omit<Stats, "totalXp" | "xpByDifficulty"> & {
 export const parseStats = (raw: unknown): ActivityStats => {
   const stats = statsSchema.parse(raw);
   const known = typeof raw === "object" && raw !== null && typeof (raw as { totalXp?: unknown }).totalXp === "number";
-  return known ? stats : { ...stats, totalXp: null, xpByDifficulty: null };
+  if (!known || stats.totalXp === undefined) return { ...stats, totalXp: null, xpByDifficulty: null };
+  return { ...stats, totalXp: stats.totalXp, xpByDifficulty: stats.xpByDifficulty ?? null };
 };
