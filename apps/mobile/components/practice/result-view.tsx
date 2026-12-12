@@ -1,10 +1,12 @@
 import {
   correctAnswerText, explanationText, isPassed, promptText, responseText, scoreOf, wrongResults,
 } from "@ielts/shared";
-import type { Exercise, PracticeState } from "@ielts/shared";
+import { DIFFICULTY_LABEL, type Difficulty, type Exercise, type PracticeState } from "@ielts/shared";
 import { StyleSheet, View } from "react-native";
 import { Text } from "../text";
-import { scoreLine, timedOutCount, xpOf } from "../../lib/practice-view";
+import { RESULT_BUTTON_LABEL, resultButtons, verdictText, type ResultButton } from "../../lib/difficulty-view";
+import { scoreLine, timedOutCount } from "../../lib/practice-view";
+import { xpLine, type XpReceipt } from "../../lib/xp-view";
 import { InlineText } from "../inline-text";
 import { game } from "../theme";
 import { GameButton } from "./game-button";
@@ -15,13 +17,17 @@ interface Props {
   state: PracticeState;
   /** Results of the first full run, when `state` is a retry of it. */
   firstRun: PracticeState | null;
+  /** The difficulty that was run. */
+  difficulty: Difficulty;
+  /** XP of this run; null while it is being saved. */
+  xp: XpReceipt | null;
 }
 
 /** The first full run decides the lesson; a retry never changes that verdict. */
 const lessonPassed = (state: PracticeState, firstRun: PracticeState | null): boolean =>
   isPassed(state.mode === "retry" && firstRun ? firstRun.results : state.results);
 
-export function ResultView({ exercises, state, firstRun }: Props) {
+export function ResultView({ exercises, state, firstRun, difficulty, xp }: Props) {
   const wrong = wrongResults(state);
   const retrying = state.mode === "retry";
   const passed = isPassed(state.results);
@@ -29,21 +35,31 @@ export function ResultView({ exercises, state, firstRun }: Props) {
   const graded = state.results.filter((r) => r.correct !== null);
   const right = graded.filter((r) => r.correct === true).length;
   const timedOut = timedOutCount(state.results);
+  const xpText = xpLine({ passed, retry: retrying }, xp);
   return (
     <View style={styles.box}>
       <Mascot mood={passed ? "cheer" : "sad"} size={130} />
       <Text style={styles.title} accessibilityRole="header">
-        {retrying ? "Kết quả làm lại câu sai" : passed ? "Bài hoàn thành!" : "Gần được rồi!"}
+        {retrying ? "Kết quả làm lại câu sai" : passed ? `Xong mức ${DIFFICULTY_LABEL[difficulty]}!` : "Gần được rồi!"}
       </Text>
       {!retrying && (
         <View style={[styles.pill, passed ? styles.pass : styles.fail]} accessibilityLiveRegion="polite">
           <Text style={[styles.pillText, { color: passed ? game.mintInk : game.redInk }]}>
-            {passed ? "✓ Đạt" : "✗ Chưa đạt (cần đúng hết)"}
+            {`${passed ? "✓" : "✗"} ${verdictText(difficulty, passed)}`}
           </Text>
         </View>
       )}
+      {xpText && (
+        <View
+          style={[styles.xpLine, xpText.gain && styles.xpGain]}
+          accessible
+          accessibilityLabel={xpText.accessibilityLabel}
+          accessibilityLiveRegion="polite"
+        >
+          <Text style={[styles.xpText, xpText.gain && styles.xpTextGain]}>{xpText.text}</Text>
+        </View>
+      )}
       <View style={styles.stats}>
-        <Stat head="XP" value={`+${xpOf(state.results)}`} color={game.sunInk} />
         <Stat head="ĐÚNG" value={`${right}/${graded.length}`} color={game.mintDark} />
         <Stat head="ĐIỂM" value={score === null ? "—" : `${score}%`} color={game.skyDark} />
       </View>
@@ -54,7 +70,7 @@ export function ResultView({ exercises, state, firstRun }: Props) {
           Điểm lần đầu vẫn giữ nguyên: {firstRun.results.length === 0 ? "—" : scoreLine(scoreOf(firstRun.results))}
         </Text>
       )}
-      {!retrying && !passed && <Text style={styles.sub}>Chưa đạt, chưa tính hoàn thành lần này. Làm lại cả bài để đạt nhé.</Text>}
+      {!retrying && !passed && <Text style={styles.sub}>Chưa đạt, chưa tính hoàn thành lần này. Làm lại mức này để đạt nhé.</Text>}
 
       {wrong.length === 0 ? (
         <View style={[styles.card, styles.cardRight]}><Text style={styles.cardText}>✓ Bạn không sai câu nào.</Text></View>
@@ -105,37 +121,31 @@ interface ActionProps extends Props {
   /** true when a next lesson exists; otherwise the pass button goes back to the roadmap. */
   hasNext: boolean;
   onRetryWrong: () => void;
+  /** "Làm lại mức này": the whole difficulty again. */
   onRestart: () => void;
+  onOtherLevel: () => void;
   onNext: () => void;
   onRoadmap: () => void;
 }
 
-/** Buttons under the result. A failed lesson leads with "Làm lại cả bài"; the wrong-only retry is review. */
-export function ResultActions({ state, firstRun, hasNext, onRetryWrong, onRestart, onNext, onRoadmap }: ActionProps) {
+/** Buttons under the result, in the order of AC10 (see `resultButtons`). The main one is first and filled. */
+export function ResultActions({ state, firstRun, hasNext, onRetryWrong, onRestart, onOtherLevel, onNext, onRoadmap }: ActionProps) {
   const hasWrong = wrongResults(state).length > 0;
   const passed = lessonPassed(state, firstRun);
-  const forward = hasNext
-    ? <GameButton label="Bài tiếp theo" onPress={onNext} />
-    : <GameButton label="Về lộ trình" onPress={onRoadmap} />;
-  if (passed) {
-    return (
-      <View style={styles.actions}>
-        {forward}
-        <GameButton label="Làm lại cả bài" tone="plain" onPress={onRestart} />
-        {hasWrong && <GameButton label="Làm lại câu sai" tone="plain" onPress={onRetryWrong} />}
-      </View>
-    );
-  }
+  const press: Record<ResultButton, () => void> = {
+    "retry-level": onRestart,
+    "retry-wrong": onRetryWrong,
+    "other-level": onOtherLevel,
+    next: onNext,
+    roadmap: onRoadmap,
+  };
+  const buttons = resultButtons({ passed, hasWrong, hasNext });
   return (
     <View style={styles.actions}>
-      <GameButton label="Làm lại cả bài" onPress={onRestart} />
-      {hasWrong && (
-        <>
-          <GameButton label="Làm lại câu sai" tone="plain" onPress={onRetryWrong} />
-          <Text style={styles.note}>Làm lại câu sai chỉ để ôn, không tính điểm.</Text>
-        </>
-      )}
-      <GameButton label="Về lộ trình" tone="ghost" onPress={onRoadmap} />
+      {buttons.map((button, index) => (
+        <GameButton key={button} label={RESULT_BUTTON_LABEL[button]} tone={index === 0 ? "mint" : "plain"} onPress={press[button]} />
+      ))}
+      {!passed && hasWrong && <Text style={styles.note}>Làm lại câu sai chỉ để ôn, không tính điểm.</Text>}
     </View>
   );
 }
@@ -147,6 +157,10 @@ const styles = StyleSheet.create({
   pass: { backgroundColor: game.mintSoft },
   fail: { backgroundColor: game.redSoft },
   pillText: { fontSize: 16, fontWeight: "900" },
+  xpLine: { paddingHorizontal: 18, paddingVertical: 6, borderRadius: 999, minHeight: 36, justifyContent: "center" },
+  xpGain: { backgroundColor: game.sunSoft, borderWidth: 2, borderColor: game.sun },
+  xpText: { fontSize: 16, fontWeight: "800", color: game.muted, textAlign: "center" },
+  xpTextGain: { fontSize: 24, fontWeight: "900", color: game.sunInk },
   stats: { flexDirection: "row", gap: 10, alignSelf: "stretch" },
   stat: { flex: 1, borderWidth: 2, borderColor: game.line, borderRadius: 16, overflow: "hidden", backgroundColor: game.card },
   statHead: { fontSize: 12, fontWeight: "900", letterSpacing: 1, color: "#ffffff", textAlign: "center", paddingVertical: 4 },

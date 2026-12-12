@@ -20,6 +20,8 @@ interface Props {
   title: string;
   /** "Cao nhất: 90%" or null. */
   detail: string | null;
+  /** "Mức Khó": the highest difficulty passed, or null. */
+  badge?: string | null;
   /** "BẮT ĐẦU" / "HỌC TIẾP" bubble over the current node. */
   bubble: string;
   /** Sideways shift on the winding path, in dp. */
@@ -64,7 +66,7 @@ function Bubble({ text }: { text: string }) {
 }
 
 /** One lesson on the path: a round 3D node (check / star / book), its name, and for the current one a bubble and a cheering mascot. */
-export function PathNode({ state, title, detail, bubble, offset, accessibilityLabel, onPress }: Props) {
+export function PathNode({ state, title, detail, badge = null, bubble, offset, accessibilityLabel, onPress }: Props) {
   const f = FILL[state];
   const current = state === "current";
   const side = mascotSide(offset);
@@ -98,6 +100,7 @@ export function PathNode({ state, title, detail, bubble, offset, accessibilityLa
           </View>
           <Text style={styles.name}>{title}</Text>
           {detail ? <Text style={styles.detail}>{detail}</Text> : null}
+          {badge ? <Text style={styles.badge}>{`★ ${badge}`}</Text> : null}
         </>
       )}
     </Pressable>
@@ -120,6 +123,17 @@ const styles = StyleSheet.create({
   page: { width: 13, height: 22 },
   name: { marginTop: 10, maxWidth: 190, fontSize: 15, fontWeight: "800", color: game.ink, textAlign: "center" },
   detail: { fontSize: 14, fontWeight: "700", color: game.muted, textAlign: "center" },
+  badge: {
+    marginTop: 2,
+    paddingHorizontal: 10,
+    paddingVertical: 2,
+    borderRadius: 999,
+    overflow: "hidden",
+    fontSize: 13,
+    fontWeight: "900",
+    color: game.sunInk,
+    backgroundColor: game.sunSoft,
+  },
   mascot: { position: "absolute", top: -6 },
   bubbleBox: { position: "absolute", top: -40, left: -40, right: -40, alignItems: "center" },
   bubble: {

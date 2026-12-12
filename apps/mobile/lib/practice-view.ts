@@ -81,10 +81,5 @@ export const introFacts = (exercise: Exercise): { count: string; time: string; p
   };
 };
 
-/** XP is display only: +10 per right answer. Nothing is stored. */
-export const XP_PER_RIGHT = 10;
-export const xpOf = (results: readonly { correct: boolean | null }[]): number =>
-  results.filter((r) => r.correct === true).length * XP_PER_RIGHT;
-
 export const timedOutCount = (results: readonly { timedOut?: boolean }[]): number =>
   results.filter((r) => r.timedOut === true).length;

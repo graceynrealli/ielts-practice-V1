@@ -90,7 +90,7 @@ export default function LessonScreen() {
               <GameCard style={styles.practice}>
                 <Mascot mood="cheer" size={110} />
                 <Text style={styles.practiceTitle} accessibilityRole="header">Sẵn sàng làm bài tập?</Text>
-                <Text style={styles.practiceText}>Mỗi câu có đồng hồ. Làm hết bài để hoàn thành bài học.</Text>
+                <Text style={styles.practiceText}>Chọn mức Dễ, Vừa hoặc Khó. Mỗi câu có đồng hồ. Đúng hết các câu của mức là đạt.</Text>
               </GameCard>
             )}
           </>
@@ -103,7 +103,7 @@ export default function LessonScreen() {
           </View>
           <View style={styles.next}>
             {step?.kind === "practice" ? (
-              <GameButton small tone="sun" label="Làm bài tập" onPress={openPractice} />
+              <GameButton small tone="sun" label="Luyện tập" onPress={openPractice} />
             ) : (
               <GameButton
                 small

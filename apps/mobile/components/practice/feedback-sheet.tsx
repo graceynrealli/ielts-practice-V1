@@ -52,29 +52,7 @@ export function FeedbackSheet({ tone, title, accessibilityLabel, reduceMotion, c
   );
 }
 
-/** "+10 XP" rises and fades. Cosmetic only: nothing is stored. */
-export function XpFloat({ reduceMotion }: { reduceMotion: boolean }) {
-  const progress = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    if (reduceMotion) return;
-    const anim = Animated.timing(progress, { toValue: 1, duration: 1000, easing: Easing.out(Easing.quad), useNativeDriver: true });
-    anim.start();
-    return () => anim.stop();
-  }, [reduceMotion, progress]);
-  if (reduceMotion) return null;
-  const translateY = progress.interpolate({ inputRange: [0, 1], outputRange: [10, -70] });
-  const opacity = progress.interpolate({ inputRange: [0, 0.2, 1], outputRange: [0, 1, 0] });
-  const scale = progress.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1.2] });
-  return (
-    <Animated.View pointerEvents="none" style={[styles.xp, { opacity, transform: [{ translateY }, { scale }] }]}>
-      <Text style={styles.xpText} importantForAccessibility="no">+10 XP</Text>
-    </Animated.View>
-  );
-}
-
 const styles = StyleSheet.create({
   sheet: { padding: 16, paddingBottom: 18, gap: 10, borderTopWidth: 3 },
   title: { fontSize: 22, fontWeight: "900" },
-  xp: { position: "absolute", left: 0, right: 0, top: "34%", alignItems: "center" },
-  xpText: { fontSize: 28, fontWeight: "900", color: game.sunInk },
 });
