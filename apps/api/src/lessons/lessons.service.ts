@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Inject, Injectable, Logger, OnModuleDestroy, OnModuleInit, Optional } from "@nestjs/common";
-import { assignDifficultyByRule, lessonSchema, type Lesson, type Roadmap } from "@ielts/shared";
+import { assignDifficultyByRule, lessonSchema, type Difficulty, type Lesson, type Roadmap } from "@ielts/shared";
 import { APP_CONFIG, type AppConfig } from "../config";
 import { CMS_STORE, type CmsStore } from "../cms/cms-store";
 
@@ -84,6 +84,20 @@ export class LessonsService implements OnModuleInit, OnModuleDestroy {
 
   exists(lessonId: string): boolean {
     return this.lessons.some((l) => l.id === lessonId);
+  }
+
+  findById(lessonId: string): Lesson | undefined {
+    return this.lessons.find((l) => l.id === lessonId);
+  }
+
+  /** true when the published lesson has at least one exercise at this difficulty. */
+  hasDifficulty(lessonId: string, difficulty: Difficulty): boolean {
+    return this.findById(lessonId)?.exercises.some((e) => e.difficulty === difficulty) ?? false;
+  }
+
+  /** The difficulties the published lesson has exercises for (empty when the lesson does not exist). */
+  difficultiesOf(lessonId: string): Difficulty[] {
+    return [...new Set(this.findById(lessonId)?.exercises.map((e) => e.difficulty) ?? [])];
   }
 
   /** Lists only lessons whose `tracks` include the requested track, grouped by level and ordered by `order`. */

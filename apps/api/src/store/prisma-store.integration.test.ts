@@ -4,6 +4,10 @@ import { PrismaClient } from "@prisma/client";
 import { afterAll, describe, expect, it } from "vitest";
 import { PrismaStore } from "./prisma-store";
 
+/** Old-style attempt: no difficulty, so no level change and no XP. */
+const attempt = (store: PrismaStore, userId: string, lessonId: string, answers: Record<string, unknown>, score: number, clientAttemptId?: string) =>
+  store.recordAttempt({ userId, lessonId, answers, score, passed: false, levelExists: false, ...(clientAttemptId === undefined ? {} : { clientAttemptId }) });
+
 const migrationSql = readFileSync(join(__dirname, "../../prisma/migrations/0005_difficulty_xp/migration.sql"), "utf8");
 /** Statements are separated by blank lines in the migration; comment-only chunks are dropped. */
 const migrationStatements = migrationSql
@@ -53,8 +57,8 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaStore (postgres)", () => {
     const rows = await store.listProgress(user.id);
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({ status: "completed", score: 40 });
-    const attempt = await store.createAttempt(user.id, "a1-05-so-huu", { a: 1 }, 40);
-    expect(attempt.id).toBeTruthy();
+    const created = await attempt(store, user.id, "a1-05-so-huu", { a: 1 }, 40);
+    expect(created.id).toBeTruthy();
   });
 
   it("keeps progress monotonic: completed stays, score is the max, null keeps old", async () => {
@@ -72,14 +76,14 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaStore (postgres)", () => {
     const user = await store.upsertUserByGoogle(`${sub}-cid`, "c@example.com", "C");
     const other = await store.upsertUserByGoogle(`${sub}-cid2`, "c2@example.com", "C2");
     const cid = "7b1f3c52-0a3e-4a43-9b7e-2f6f4f0d9c22";
-    const a = await store.createAttempt(user.id, "a1-05-so-huu", {}, 10, cid);
-    const b = await store.createAttempt(user.id, "a1-05-so-huu", {}, 10, cid);
-    const c = await store.createAttempt(other.id, "a1-05-so-huu", {}, 10, cid);
+    const a = await attempt(store, user.id, "a1-05-so-huu", {}, 10, cid);
+    const b = await attempt(store, user.id, "a1-05-so-huu", {}, 10, cid);
+    const c = await attempt(store, other.id, "a1-05-so-huu", {}, 10, cid);
     expect(b.id).toBe(a.id);
     expect(c.id).not.toBe(a.id);
     const [x, y] = await Promise.all([
-      store.createAttempt(user.id, "a1-05-so-huu", {}, 10, "7b1f3c52-0a3e-4a43-9b7e-2f6f4f0d9c33"),
-      store.createAttempt(user.id, "a1-05-so-huu", {}, 10, "7b1f3c52-0a3e-4a43-9b7e-2f6f4f0d9c33"),
+      attempt(store, user.id, "a1-05-so-huu", {}, 10, "7b1f3c52-0a3e-4a43-9b7e-2f6f4f0d9c33"),
+      attempt(store, user.id, "a1-05-so-huu", {}, 10, "7b1f3c52-0a3e-4a43-9b7e-2f6f4f0d9c33"),
     ]);
     expect(x.id).toBe(y.id);
   });
@@ -88,10 +92,10 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaStore (postgres)", () => {
     const mine = await store.upsertUserByGoogle(`${sub}-l1`, "l1@example.com", "L1");
     const other = await store.upsertUserByGoogle(`${sub}-l2`, "l2@example.com", "L2");
     expect(await store.listAttempts(mine.id, { limit: 20 })).toEqual([]);
-    const a = await store.createAttempt(mine.id, "lesson-x", {}, 10);
+    const a = await attempt(store, mine.id, "lesson-x", {}, 10);
     await new Promise((r) => setTimeout(r, 5));
-    const b = await store.createAttempt(mine.id, "lesson-y", {}, 20);
-    await store.createAttempt(other.id, "lesson-x", {}, 99);
+    const b = await attempt(store, mine.id, "lesson-y", {}, 20);
+    await attempt(store, other.id, "lesson-x", {}, 99);
     expect((await store.listAttempts(mine.id, { limit: 20 })).map((r) => r.id)).toEqual([b.id, a.id]);
     expect((await store.listAttempts(mine.id, { limit: 1 })).map((r) => r.id)).toEqual([b.id]);
     expect((await store.listAttempts(mine.id, { limit: 20, lessonId: "lesson-x" })).map((r) => r.id)).toEqual([a.id]);

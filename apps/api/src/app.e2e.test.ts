@@ -284,7 +284,7 @@ describe("api", () => {
         store.attempts[0]!.createdAt = new Date(Date.now() - 3000);
         store.attempts[1]!.createdAt = new Date(Date.now() - 2000);
         store.attempts[2]!.createdAt = new Date(Date.now() - 1000);
-        store.attempts.push({ id: "other", userId: "someone-else", lessonId: LESSON_ID, score: 99, createdAt: new Date() });
+        store.attempts.push({ id: "other", userId: "someone-else", lessonId: LESSON_ID, score: 99, createdAt: new Date(), difficulty: null, mode: null, passed: null, xpAwarded: 0, firstPass: false });
 
         const list = await getAs("/me/attempts", accessToken);
         expect(list.body.map((a: { score: number }) => a.score)).toEqual([30, 20, 10]);

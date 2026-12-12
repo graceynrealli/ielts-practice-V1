@@ -1,11 +1,65 @@
-import type { ProgressStatus } from "@ielts/shared";
+import type { Difficulty, LevelState, ProgressStatus, XpValues } from "@ielts/shared";
 
 export type UserRecord = { id: string; googleSub: string; email: string; name: string };
-export type ProgressRecord = { lessonId: string; status: ProgressStatus; score: number | null; updatedAt: Date };
 
-export type AttemptRecord = { id: string; lessonId: string; score: number; createdAt: Date };
+export type ProgressRecord = {
+  lessonId: string;
+  status: ProgressStatus;
+  score: number | null;
+  updatedAt: Date;
+  /** Highest difficulty passed; only goes up; null for lessons completed before FEAT-014. */
+  highestDifficulty: Difficulty | null;
+  /** Difficulties with a full result, easy to hard; a missing difficulty means "Chưa làm". */
+  levels: LevelState[];
+};
+
+export type AttemptRecord = {
+  id: string;
+  lessonId: string;
+  score: number;
+  createdAt: Date;
+  /** null for attempts recorded before FEAT-014 or by old clients. */
+  difficulty: Difficulty | null;
+  xpAwarded: number;
+};
 export type ListAttemptsOptions = { limit: number; lessonId?: string };
 export type UserCounts = { attemptsCount: number; completedLessons: number };
+
+/** XP table as stored: a single row with an optimistic-lock version. */
+export type XpConfigRecord = XpValues & { rowVersion: number; updatedBy: string | null; updatedAt: Date };
+
+export type XpTotals = { totalXp: number; xpByDifficulty: XpValues };
+
+export type RecordAttemptInput = {
+  userId: string;
+  lessonId: string;
+  answers: Record<string, unknown>;
+  score: number;
+  clientAttemptId?: string;
+  /** Absent = an old client: the attempt is stored as before, no level is touched, no XP. */
+  difficulty?: Difficulty;
+  /** `retry` never changes a level and never gives XP; absent means `full`. */
+  mode?: "full" | "retry";
+  /** Already decided by the server (never the client's word alone). Only read when `difficulty` is set. */
+  passed: boolean;
+  /** false when the published lesson has no exercise at `difficulty` any more: stored, but no level change, XP 0. */
+  levelExists: boolean;
+};
+
+export type AttemptCreatedRecord = { id: string; xpAwarded: number; firstPass: boolean; totalXp: number };
+
+export type LevelEntry = { difficulty: Difficulty; status: "attempted" | "passed"; score?: number };
+
+export type ProgressExtras = {
+  /** Difficulty just passed; counts only with status `completed`. */
+  difficulty?: Difficulty;
+  /** Guest merge: per-difficulty results. */
+  levels?: readonly LevelEntry[];
+  /** Difficulties the published lesson really has; anything else is ignored. */
+  availableDifficulties: readonly Difficulty[];
+};
+
+export type ProgressPutRecord = ProgressRecord & { xpAwarded: number };
 
 export type Store = {
   upsertUserByGoogle(googleSub: string, email: string, name: string): Promise<UserRecord>;
@@ -16,21 +70,32 @@ export type Store = {
   /** Marks the token revoked if it exists and is not revoked yet. Unknown tokens are a no-op. */
   revokeRefreshToken(tokenHash: string, now: Date): Promise<void>;
   listProgress(userId: string): Promise<ProgressRecord[]>;
-  /** Progress only moves up: completed is kept, score = max(old, new), null new score keeps the old one. */
-  upsertProgress(userId: string, lessonId: string, status: ProgressStatus, score: number | null): Promise<ProgressRecord>;
-  /** Same (userId, clientAttemptId) returns the existing attempt instead of creating a duplicate. */
-  createAttempt(
+  /**
+   * Progress only moves up: completed is kept, score = max(old, new), null new score keeps the old one,
+   * highest difficulty never goes down. `extras.levels` can pass levels (guest merge): each (lesson,
+   * difficulty) pair gives XP once, at the current config, so repeating the call changes nothing.
+   */
+  upsertProgress(
     userId: string,
     lessonId: string,
-    answers: Record<string, unknown>,
-    score: number,
-    clientAttemptId?: string,
-  ): Promise<{ id: string }>;
+    status: ProgressStatus,
+    score: number | null,
+    extras?: ProgressExtras,
+  ): Promise<ProgressPutRecord>;
+  /**
+   * One transaction. Same (userId, clientAttemptId) returns the attempt stored the first time (same XP,
+   * no new award). A full pass of a (lesson, difficulty) pair that is not passed yet awards the XP of
+   * that difficulty, read from the config in the same transaction; two concurrent requests award once.
+   */
+  recordAttempt(input: RecordAttemptInput): Promise<AttemptCreatedRecord>;
   /** Only the caller's attempts (no answers), newest first. */
   listAttempts(userId: string, options: ListAttemptsOptions): Promise<AttemptRecord[]>;
   /** Creation times of all the caller's attempts (for streaks). */
   listAttemptDates(userId: string): Promise<Date[]>;
   countUserActivity(userId: string): Promise<UserCounts>;
+  /** Sum of the XP kept in `level_progress`, in total and per difficulty. */
+  xpTotals(userId: string): Promise<XpTotals>;
+  getXpConfig(): Promise<XpConfigRecord>;
 };
 
 export const STORE = Symbol("STORE");
