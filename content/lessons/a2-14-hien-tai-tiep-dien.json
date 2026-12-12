@@ -470,61 +470,101 @@
       "items": [
         {
           "prompt": "make",
-          "options": ["makeing", "making", "makking"],
+          "options": [
+            "makeing",
+            "making",
+            "makking"
+          ],
           "answer": 1,
           "explanation": "Tận cùng e câm: bỏ e rồi thêm -ing."
         },
         {
           "prompt": "run",
-          "options": ["runing", "running", "runeing"],
+          "options": [
+            "runing",
+            "running",
+            "runeing"
+          ],
           "answer": 1,
           "explanation": "Run có 1 âm tiết, dạng phụ âm + nguyên âm + phụ âm (r-u-n) nên gấp đôi n."
         },
         {
           "prompt": "play",
-          "options": ["playing", "plaing", "playying"],
+          "options": [
+            "playing",
+            "plaing",
+            "playying"
+          ],
           "answer": 0,
           "explanation": "Tận cùng -y: giữ nguyên rồi thêm -ing. Không gấp đôi y."
         },
         {
           "prompt": "lie (nằm)",
-          "options": ["lieing", "liing", "lying"],
+          "options": [
+            "lieing",
+            "liing",
+            "lying"
+          ],
           "answer": 2,
           "explanation": "Tận cùng -ie: đổi thành y rồi thêm -ing."
         },
         {
           "prompt": "swim",
-          "options": ["swiming", "swimming", "swimeing"],
+          "options": [
+            "swiming",
+            "swimming",
+            "swimeing"
+          ],
           "answer": 1,
           "explanation": "Swim: s-w-i-m, kết thúc bằng nguyên âm + phụ âm nên gấp đôi m."
         },
         {
           "prompt": "study",
-          "options": ["studing", "studiing", "studying"],
+          "options": [
+            "studing",
+            "studiing",
+            "studying"
+          ],
           "answer": 2,
           "explanation": "Giữ y, thêm -ing. (Khác với thêm -s: studies.)"
         },
         {
           "prompt": "see",
-          "options": ["seing", "seeing", "sing"],
+          "options": [
+            "seing",
+            "seeing",
+            "sing"
+          ],
           "answer": 1,
           "explanation": "Tận cùng -ee thì giữ nguyên: seeing."
         },
         {
           "prompt": "sit",
-          "options": ["sitting", "siting", "sitteing"],
+          "options": [
+            "sitting",
+            "siting",
+            "sitteing"
+          ],
           "answer": 0,
           "explanation": "Sit: gấp đôi t."
         },
         {
           "prompt": "fix",
-          "options": ["fixxing", "fixing", "fixeing"],
+          "options": [
+            "fixxing",
+            "fixing",
+            "fixeing"
+          ],
           "answer": 1,
           "explanation": "Không gấp đôi x, w, y."
         },
         {
           "prompt": "write",
-          "options": ["writting", "writeing", "writing"],
+          "options": [
+            "writting",
+            "writeing",
+            "writing"
+          ],
           "answer": 2,
           "explanation": "Bỏ e câm: writing, chỉ một t."
         }
@@ -537,61 +577,101 @@
       "items": [
         {
           "prompt": "I ___ my homework now.",
-          "options": ["am doing", "is doing", "are doing"],
+          "options": [
+            "am doing",
+            "is doing",
+            "are doing"
+          ],
           "answer": 0,
           "explanation": "I đi với am."
         },
         {
           "prompt": "My mother ___ in the kitchen.",
-          "options": ["are cooking", "is cooking", "cooking"],
+          "options": [
+            "are cooking",
+            "is cooking",
+            "cooking"
+          ],
           "answer": 1,
           "explanation": "My mother = she nên dùng is. Không được bỏ is."
         },
         {
           "prompt": "Look! The children ___ in the rain.",
-          "options": ["is playing", "play", "are playing"],
+          "options": [
+            "is playing",
+            "play",
+            "are playing"
+          ],
           "answer": 2,
           "explanation": "Look! báo hiệu việc đang xảy ra. The children là số nhiều nên dùng are."
         },
         {
           "prompt": "He ___ TV at the moment. He is reading.",
-          "options": ["isn’t watching", "doesn’t watching", "not watching"],
+          "options": [
+            "isn’t watching",
+            "doesn’t watching",
+            "not watching"
+          ],
           "answer": 0,
           "explanation": "Phủ định: is + not + V-ing. Không dùng doesn’t."
         },
         {
           "prompt": "___ you listening to me?",
-          "options": ["Do", "Are", "Is"],
+          "options": [
+            "Do",
+            "Are",
+            "Is"
+          ],
           "answer": 1,
           "explanation": "Câu hỏi: đưa be lên đầu. You đi với are."
         },
         {
           "prompt": "What ___ she doing?",
-          "options": ["does", "is", "are"],
+          "options": [
+            "does",
+            "is",
+            "are"
+          ],
           "answer": 1,
           "explanation": "Wh- + is + she + doing?"
         },
         {
           "prompt": "Is it raining? – Yes, ___.",
-          "options": ["it’s", "it is", "it raining"],
+          "options": [
+            "it’s",
+            "it is",
+            "it raining"
+          ],
           "answer": 1,
           "explanation": "Câu trả lời ngắn “Yes” không viết tắt: Yes, it is."
         },
         {
           "prompt": "Be quiet! The baby ___.",
-          "options": ["sleeps", "is sleeping", "sleeping"],
+          "options": [
+            "sleeps",
+            "is sleeping",
+            "sleeping"
+          ],
           "answer": 1,
           "explanation": "Be quiet! cho biết em bé đang ngủ ngay lúc này."
         },
         {
           "prompt": "They ___ for the bus right now.",
-          "options": ["are waiting", "are wait", "waiting"],
+          "options": [
+            "are waiting",
+            "are wait",
+            "waiting"
+          ],
           "answer": 0,
           "explanation": "Cần đủ hai phần: are + waiting."
         },
         {
           "prompt": "Listen! Somebody ___ the piano.",
-          "options": ["are playing", "is playing", "plays"],
+          "options": [
+            "are playing",
+            "is playing",
+            "plays"
+          ],
           "answer": 1,
           "explanation": "Somebody đi với động từ số ít: is."
         }
@@ -604,73 +684,110 @@
       "items": [
         {
           "prompt": "I ___ to school every day.",
-          "options": ["go", "am going"],
+          "options": [
+            "go",
+            "am going"
+          ],
           "answer": 0,
           "explanation": "Every day là thói quen nên dùng hiện tại đơn."
         },
         {
           "prompt": "Sorry, I can’t talk. I ___ to school now.",
-          "options": ["go", "am going"],
+          "options": [
+            "go",
+            "am going"
+          ],
           "answer": 1,
           "explanation": "Now: việc đang diễn ra."
         },
         {
           "prompt": "Water ___ at 100°C.",
-          "options": ["boils", "is boiling"],
+          "options": [
+            "boils",
+            "is boiling"
+          ],
           "answer": 0,
           "explanation": "Sự thật luôn đúng dùng hiện tại đơn."
         },
         {
           "prompt": "Turn off the stove! The water ___.",
-          "options": ["boils", "is boiling"],
+          "options": [
+            "boils",
+            "is boiling"
+          ],
           "answer": 1,
           "explanation": "Nước đang sôi ngay lúc nói."
         },
         {
           "prompt": "She usually ___ jeans, but today she ___ a dress.",
-          "options": ["wears / is wearing", "is wearing / wears", "wears / wears"],
+          "options": [
+            "wears / is wearing",
+            "is wearing / wears",
+            "wears / wears"
+          ],
           "answer": 0,
           "explanation": "Usually là thói quen. Today là việc hôm nay, khác thường lệ."
         },
         {
           "prompt": "I ___ the answer to question 3.",
-          "options": ["know", "am knowing"],
+          "options": [
+            "know",
+            "am knowing"
+          ],
           "answer": 0,
           "explanation": "Know là động từ trạng thái, không dùng tiếp diễn."
         },
         {
           "prompt": "This soup ___ delicious.",
-          "options": ["tastes", "is tasting"],
+          "options": [
+            "tastes",
+            "is tasting"
+          ],
           "answer": 0,
           "explanation": "Taste ở đây nghĩa là “có vị”, chỉ trạng thái."
         },
         {
           "prompt": "What ___? – I’m a nurse.",
-          "options": ["do you do", "are you doing"],
+          "options": [
+            "do you do",
+            "are you doing"
+          ],
           "answer": 0,
           "explanation": "What do you do? là hỏi nghề nghiệp. What are you doing? là hỏi đang làm gì."
         },
         {
           "prompt": "I ___ a really good book these days.",
-          "options": ["read", "am reading"],
+          "options": [
+            "read",
+            "am reading"
+          ],
           "answer": 1,
           "explanation": "These days: việc tạm thời trong giai đoạn này."
         },
         {
           "prompt": "My brother ___ a new phone. He bought it last week.",
-          "options": ["has", "is having"],
+          "options": [
+            "has",
+            "is having"
+          ],
           "answer": 0,
           "explanation": "Have nghĩa là sở hữu thì không dùng tiếp diễn."
         },
         {
           "prompt": "We ___ lunch now. Can I call you later?",
-          "options": ["have", "are having"],
+          "options": [
+            "have",
+            "are having"
+          ],
           "answer": 1,
           "explanation": "Have lunch là hành động (ăn trưa) nên dùng tiếp diễn được."
         },
         {
           "prompt": "Lan ___ in Hanoi. She was born there.",
-          "options": ["lives", "is living"],
+          "options": [
+            "lives",
+            "is living"
+          ],
           "answer": 0,
           "explanation": "Sống lâu dài, cố định thì dùng hiện tại đơn."
         }
@@ -683,42 +800,59 @@
       "items": [
         {
           "prompt": "Minh: Hi Lan! What ___ (you / do)?",
-          "answers": ["are you doing"],
+          "answers": [
+            "are you doing"
+          ],
           "explanation": "Câu hỏi: What + are + you + doing?"
         },
         {
           "prompt": "Lan: I ___ (watch) a film with my mum.",
-          "answers": ["am watching"],
+          "answers": [
+            "am watching"
+          ],
           "explanation": "I đi với am: am watching."
         },
         {
           "prompt": "Minh: Is your brother with you? Lan: No, he ___ (not / watch) it.",
-          "answers": ["is not watching", "isn’t watching"],
+          "answers": [
+            "is not watching",
+            "isn’t watching"
+          ],
           "explanation": "Phủ định: is not (isn’t) + watching."
         },
         {
           "prompt": "Lan: He ___ (play) games in his room.",
-          "answers": ["is playing"],
+          "answers": [
+            "is playing"
+          ],
           "explanation": "Đang diễn ra lúc nói chuyện."
         },
         {
           "prompt": "Lan: He ___ (play) games every evening!",
-          "answers": ["plays"],
+          "answers": [
+            "plays"
+          ],
           "explanation": "Every evening là thói quen nên dùng hiện tại đơn. He → plays."
         },
         {
           "prompt": "Minh: I ___ (need) your help with my English homework.",
-          "answers": ["need"],
+          "answers": [
+            "need"
+          ],
           "explanation": "Need là động từ trạng thái, không dùng tiếp diễn."
         },
         {
           "prompt": "Lan: OK! The film ___ (end) now.",
-          "answers": ["is ending"],
+          "answers": [
+            "is ending"
+          ],
           "explanation": "End tận cùng -d, thêm -ing bình thường: ending."
         },
         {
           "prompt": "Minh: Great. I ___ (leave) my house right now. See you!",
-          "answers": ["am leaving"],
+          "answers": [
+            "am leaving"
+          ],
           "explanation": "Right now. Leave bỏ e câm: leaving."
         }
       ]
@@ -766,7 +900,8 @@
           "wrongIndex": 2,
           "correction": "I want a cup of tea.",
           "accepted": [
-            "I want a cup of tea."
+            "I want a cup of tea.",
+            "want"
           ],
           "explanation": "Want là động từ trạng thái, không dùng tiếp diễn: bỏ am, đổi wanting thành want."
         },
@@ -775,7 +910,8 @@
           "wrongIndex": 2,
           "correction": "He goes to work by bus every day.",
           "accepted": [
-            "He goes to work by bus every day."
+            "He goes to work by bus every day.",
+            "goes"
           ],
           "explanation": "Every day là thói quen nên dùng hiện tại đơn: goes."
         },
@@ -784,7 +920,8 @@
           "wrongIndex": 1,
           "correction": "What are you doing?",
           "accepted": [
-            "What are you doing?"
+            "What are you doing?",
+            "are you"
           ],
           "explanation": "Câu hỏi: đưa are lên trước you."
         },
@@ -813,7 +950,8 @@
           "wrongIndex": 2,
           "correction": "Do you understand me?",
           "accepted": [
-            "Do you understand me?"
+            "Do you understand me?",
+            "understand"
           ],
           "explanation": "Understand không dùng tiếp diễn. Câu hỏi hiện tại đơn dùng Do."
         }

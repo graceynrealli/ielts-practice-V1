@@ -507,61 +507,101 @@
       "items": [
         {
           "prompt": "___ do you live? – In Can Tho.",
-          "options": ["What", "Where", "When"],
+          "options": [
+            "What",
+            "Where",
+            "When"
+          ],
           "answer": 1,
           "explanation": "In Can Tho là nơi chốn → Where."
         },
         {
           "prompt": "___ is your birthday? – In May.",
-          "options": ["Where", "Who", "When"],
+          "options": [
+            "Where",
+            "Who",
+            "When"
+          ],
           "answer": 2,
           "explanation": "In May là thời gian → When."
         },
         {
           "prompt": "___ is that man? – He’s my teacher.",
-          "options": ["Who", "What", "Which"],
+          "options": [
+            "Who",
+            "What",
+            "Which"
+          ],
           "answer": 0,
           "explanation": "Hỏi về người → Who."
         },
         {
           "prompt": "___ are you late? – Because I missed the bus.",
-          "options": ["How", "Why", "What"],
+          "options": [
+            "How",
+            "Why",
+            "What"
+          ],
           "answer": 1,
           "explanation": "Câu trả lời có Because (vì) → Why."
         },
         {
           "prompt": "___ is your name? – Lan.",
-          "options": ["What", "Who", "How"],
+          "options": [
+            "What",
+            "Who",
+            "How"
+          ],
           "answer": 0,
           "explanation": "Hỏi tên luôn là What is your name? Người Việt hay nhầm thành Who."
         },
         {
           "prompt": "___ do you go to work? – By motorbike.",
-          "options": ["How", "Where", "What"],
+          "options": [
+            "How",
+            "Where",
+            "What"
+          ],
           "answer": 0,
           "explanation": "By motorbike là cách thức → How."
         },
         {
           "prompt": "___ pen is this? – It’s Minh’s.",
-          "options": ["Who", "Whose", "Which"],
+          "options": [
+            "Who",
+            "Whose",
+            "Which"
+          ],
           "answer": 1,
           "explanation": "Minh’s (của Minh) là người sở hữu → Whose."
         },
         {
           "prompt": "___ brothers do you have? – Two.",
-          "options": ["How much", "How many", "How old"],
+          "options": [
+            "How much",
+            "How many",
+            "How old"
+          ],
           "answer": 1,
           "explanation": "Brothers đếm được, số nhiều → How many."
         },
         {
           "prompt": "___ is this shirt? – 200,000 đồng.",
-          "options": ["How many", "How much", "How old"],
+          "options": [
+            "How many",
+            "How much",
+            "How old"
+          ],
           "answer": 1,
           "explanation": "Hỏi giá tiền → How much."
         },
         {
           "prompt": "___ do you want, tea or coffee? – Coffee.",
-          "options": ["Which", "Who", "Why"],
+          "options": [
+            "Which",
+            "Who",
+            "Why"
+          ],
           "answer": 0,
           "explanation": "Chọn một trong hai thứ có sẵn (tea or coffee) → Which."
         }
@@ -574,31 +614,51 @@
       "items": [
         {
           "prompt": "Where ___ you live?",
-          "options": ["do", "does", "are"],
+          "options": [
+            "do",
+            "does",
+            "are"
+          ],
           "answer": 0,
           "explanation": "You + động từ thường live → do."
         },
         {
           "prompt": "What ___ she do at the weekend?",
-          "options": ["do", "does", "is"],
+          "options": [
+            "do",
+            "does",
+            "is"
+          ],
           "answer": 1,
           "explanation": "She + động từ thường → does."
         },
         {
           "prompt": "Where ___ your parents?",
-          "options": ["do", "is", "are"],
+          "options": [
+            "do",
+            "is",
+            "are"
+          ],
           "answer": 2,
           "explanation": "Không có động từ thường, chủ ngữ số nhiều → are."
         },
         {
           "prompt": "What time does he ___ up?",
-          "options": ["get", "gets", "getting"],
+          "options": [
+            "get",
+            "gets",
+            "getting"
+          ],
           "answer": 0,
           "explanation": "Sau does, động từ nguyên mẫu: get."
         },
         {
           "prompt": "Who ___ in this house?",
-          "options": ["does live", "lives", "live"],
+          "options": [
+            "does live",
+            "lives",
+            "live"
+          ],
           "answer": 1,
           "explanation": "Who là chủ ngữ → không dùng does, động từ thêm -s: lives."
         },
@@ -634,13 +694,21 @@
         },
         {
           "prompt": "Why ___ he angry?",
-          "options": ["does", "is", "do"],
+          "options": [
+            "does",
+            "is",
+            "do"
+          ],
           "answer": 1,
           "explanation": "Angry là tính từ, đi với to be: is."
         },
         {
           "prompt": "How many students ___ in your class?",
-          "options": ["are there", "there are", "do there"],
+          "options": [
+            "are there",
+            "there are",
+            "do there"
+          ],
           "answer": 0,
           "explanation": "Câu hỏi đảo: are there…? (Có bao nhiêu học sinh…?)"
         }
@@ -653,52 +721,74 @@
       "items": [
         {
           "prompt": "___ you live? – I live in Hue.",
-          "answers": ["where do"],
+          "answers": [
+            "where do"
+          ],
           "explanation": "Nơi chốn → Where. You + live → do."
         },
         {
           "prompt": "___ she work? – In a hospital.",
-          "answers": ["where does"],
+          "answers": [
+            "where does"
+          ],
           "explanation": "She → does."
         },
         {
           "prompt": "___ your favourite food? – Phở.",
-          "answers": ["what is", "what’s"],
+          "answers": [
+            "what is",
+            "what’s"
+          ],
           "explanation": "Không có động từ thường → What is (What’s cũng đúng)."
         },
         {
           "prompt": "___ the film start? – At 8 o’clock.",
-          "answers": ["what time does", "when does"],
+          "answers": [
+            "what time does",
+            "when does"
+          ],
           "explanation": "Hỏi giờ → What time (When cũng được). The film = it → does."
         },
         {
           "prompt": "___ you? – I’m 25.",
-          "answers": ["how old are"],
+          "answers": [
+            "how old are"
+          ],
           "explanation": "Hỏi tuổi: How old are you?"
         },
         {
           "prompt": "___ you study English? – Because I want to work abroad.",
-          "answers": ["why do"],
+          "answers": [
+            "why do"
+          ],
           "explanation": "Because → Why. You + study → do."
         },
         {
           "prompt": "___ he go to school? – On foot.",
-          "answers": ["how does"],
+          "answers": [
+            "how does"
+          ],
           "explanation": "On foot (đi bộ) là cách thức → How. He → does."
         },
         {
           "prompt": "___ you drink coffee? – Twice a day.",
-          "answers": ["how often do"],
+          "answers": [
+            "how often do"
+          ],
           "explanation": "Twice a day là tần suất → How often (Bài 10)."
         },
         {
           "prompt": "___ cousins do you have? – Five.",
-          "answers": ["how many"],
+          "answers": [
+            "how many"
+          ],
           "explanation": "Cousins đếm được → How many."
         },
         {
           "prompt": "___ umbrella is this? – It’s my sister’s.",
-          "answers": ["whose"],
+          "answers": [
+            "whose"
+          ],
           "explanation": "My sister’s (của chị tôi) → Whose."
         }
       ]
@@ -710,37 +800,73 @@
       "items": [
         {
           "prompt": "Ghép 5 ô thành câu hỏi:",
-          "words": ["where", "do", "you", "live", "?"],
+          "words": [
+            "where",
+            "do",
+            "you",
+            "live",
+            "?"
+          ],
           "answer": "Where do you live?",
           "explanation": "Wh + do + chủ ngữ + động từ."
         },
         {
           "prompt": "Ghép 5 ô thành câu hỏi:",
-          "words": ["what", "does", "your father", "do", "?"],
+          "words": [
+            "what",
+            "does",
+            "your father",
+            "do",
+            "?"
+          ],
           "answer": "What does your father do?",
           "explanation": "Does là trợ động từ, do ở cuối là động từ “làm”."
         },
         {
           "prompt": "Ghép 5 ô thành câu hỏi:",
-          "words": ["what time", "do", "you", "go to bed", "?"],
+          "words": [
+            "what time",
+            "do",
+            "you",
+            "go to bed",
+            "?"
+          ],
           "answer": "What time do you go to bed?",
           "explanation": "What time đứng đầu như một từ để hỏi."
         },
         {
           "prompt": "Ghép 5 ô thành câu hỏi:",
-          "words": ["why", "is", "she", "sad", "?"],
+          "words": [
+            "why",
+            "is",
+            "she",
+            "sad",
+            "?"
+          ],
           "answer": "Why is she sad?",
           "explanation": "To be is đứng trước chủ ngữ she."
         },
         {
           "prompt": "Ghép 6 ô thành câu hỏi:",
-          "words": ["how many", "languages", "can", "you", "speak", "?"],
+          "words": [
+            "how many",
+            "languages",
+            "can",
+            "you",
+            "speak",
+            "?"
+          ],
           "answer": "How many languages can you speak?",
           "explanation": "How many + danh từ, rồi can + chủ ngữ + động từ."
         },
         {
           "prompt": "Ghép 4 ô thành câu hỏi:",
-          "words": ["who", "lives", "next door", "?"],
+          "words": [
+            "who",
+            "lives",
+            "next door",
+            "?"
+          ],
           "answer": "Who lives next door?",
           "explanation": "Who là chủ ngữ nên không có do/does."
         }
@@ -798,7 +924,8 @@
           "wrongIndex": 1,
           "correction": "Who lives in this flat?",
           "accepted": [
-            "Who lives in this flat?"
+            "Who lives in this flat?",
+            "lives"
           ],
           "explanation": "Who là chủ ngữ → bỏ does, thêm -s: lives."
         },
@@ -817,7 +944,8 @@
           "wrongIndex": 1,
           "correction": "Why are you tired?",
           "accepted": [
-            "Why are you tired?"
+            "Why are you tired?",
+            "are you"
           ],
           "explanation": "Đảo are lên trước you."
         },
@@ -826,7 +954,9 @@
           "wrongIndex": 2,
           "correction": "How old are you?",
           "accepted": [
-            "How old are you?"
+            "How old are you?",
+            "are",
+            "are you"
           ],
           "explanation": "Hỏi tuổi dùng to be: How old are you?"
         }

@@ -386,49 +386,81 @@
       "items": [
         {
           "prompt": "___ you like tea?",
-          "options": ["Do", "Does", "Are"],
+          "options": [
+            "Do",
+            "Does",
+            "Are"
+          ],
           "answer": 0,
           "explanation": "You đi với Do. Like là động từ thường nên không dùng Are."
         },
         {
           "prompt": "___ your brother live in Hanoi?",
-          "options": ["Do", "Does", "Is"],
+          "options": [
+            "Do",
+            "Does",
+            "Is"
+          ],
           "answer": 1,
           "explanation": "Your brother = he → Does."
         },
         {
           "prompt": "She ___ like spicy food.",
-          "options": ["don’t", "doesn’t", "isn’t"],
+          "options": [
+            "don’t",
+            "doesn’t",
+            "isn’t"
+          ],
           "answer": 1,
           "explanation": "She → doesn’t. Like là động từ thường nên không dùng isn’t."
         },
         {
           "prompt": "We ___ watch TV in the morning.",
-          "options": ["doesn’t", "don’t", "aren’t"],
+          "options": [
+            "doesn’t",
+            "don’t",
+            "aren’t"
+          ],
           "answer": 1,
           "explanation": "We → don’t."
         },
         {
           "prompt": "Does he ___ to school by bus?",
-          "options": ["go", "goes", "going"],
+          "options": [
+            "go",
+            "goes",
+            "going"
+          ],
           "answer": 0,
           "explanation": "Sau Does, động từ để nguyên mẫu: go."
         },
         {
           "prompt": "My parents ___ drink coffee.",
-          "options": ["doesn’t", "don’t", "not"],
+          "options": [
+            "doesn’t",
+            "don’t",
+            "not"
+          ],
           "answer": 1,
           "explanation": "My parents = they (số nhiều) → don’t."
         },
         {
           "prompt": "Do you have a car? – Yes, ___",
-          "options": ["I do.", "I have.", "I am."],
+          "options": [
+            "I do.",
+            "I have.",
+            "I am."
+          ],
           "answer": 0,
           "explanation": "Trả lời ngắn lặp lại trợ động từ: Yes, I do."
         },
         {
           "prompt": "Does Lan cook? – No, ___",
-          "options": ["she don’t.", "she doesn’t.", "she isn’t."],
+          "options": [
+            "she don’t.",
+            "she doesn’t.",
+            "she isn’t."
+          ],
           "answer": 1,
           "explanation": "Câu hỏi dùng Does → trả lời No, she doesn’t."
         },
@@ -454,13 +486,21 @@
         },
         {
           "prompt": "___ it rain a lot in Hue?",
-          "options": ["Do", "Does", "Is"],
+          "options": [
+            "Do",
+            "Does",
+            "Is"
+          ],
           "answer": 1,
           "explanation": "It → Does. Rain là động từ thường."
         },
         {
           "prompt": "“Tôi không đói.” I ___ hungry.",
-          "options": ["don’t", "am not", "doesn’t"],
+          "options": [
+            "don’t",
+            "am not",
+            "doesn’t"
+          ],
           "answer": 1,
           "explanation": "Hungry là tính từ, câu dùng to be: I am not hungry. Không dùng do."
         }
@@ -473,42 +513,63 @@
       "items": [
         {
           "prompt": "Minh likes coffee, but Lan ___ (like) coffee.",
-          "answers": ["doesn’t like", "does not like"],
+          "answers": [
+            "doesn’t like",
+            "does not like"
+          ],
           "explanation": "Lan = she → doesn’t + like (nguyên mẫu)."
         },
         {
           "prompt": "Minh ___ (read) books.",
-          "answers": ["doesn’t read", "does not read"],
+          "answers": [
+            "doesn’t read",
+            "does not read"
+          ],
           "explanation": "Minh không đọc sách (✗). Minh = he → doesn’t read."
         },
         {
           "prompt": "Minh and Lan ___ (have) a cat.",
-          "answers": ["don’t have", "do not have"],
+          "answers": [
+            "don’t have",
+            "do not have"
+          ],
           "explanation": "Minh and Lan = they → don’t have."
         },
         {
           "prompt": "Does Lan get up early? – Yes, ___.",
-          "answers": ["she does"],
+          "answers": [
+            "she does"
+          ],
           "explanation": "Lan dậy sớm (✓). Trả lời ngắn: Yes, she does."
         },
         {
           "prompt": "Does Minh read books? – No, ___.",
-          "answers": ["he doesn’t", "he does not"],
+          "answers": [
+            "he doesn’t",
+            "he does not"
+          ],
           "explanation": "Minh không đọc sách (✗): No, he doesn’t."
         },
         {
           "prompt": "___ Minh play football? – Yes, he does.",
-          "answers": ["does"],
+          "answers": [
+            "does"
+          ],
           "explanation": "Minh = he → Does."
         },
         {
           "prompt": "Do Minh and Lan have a cat? – No, ___.",
-          "answers": ["they don’t", "they do not"],
+          "answers": [
+            "they don’t",
+            "they do not"
+          ],
           "explanation": "Hai bạn = they → No, they don’t."
         },
         {
           "prompt": "___ Lan like coffee? – No, she doesn’t.",
-          "answers": ["does"],
+          "answers": [
+            "does"
+          ],
           "explanation": "Lan = she → Does."
         }
       ]
@@ -520,37 +581,71 @@
       "items": [
         {
           "prompt": "Ghép 4 ô thành câu:",
-          "words": ["I", "don’t", "like", "fish"],
+          "words": [
+            "I",
+            "don’t",
+            "like",
+            "fish"
+          ],
           "answer": "I don’t like fish.",
           "explanation": "S + don’t + V."
         },
         {
           "prompt": "Ghép 4 ô thành câu:",
-          "words": ["she", "doesn’t", "drive", "a car"],
+          "words": [
+            "she",
+            "doesn’t",
+            "drive",
+            "a car"
+          ],
           "answer": "She doesn’t drive a car.",
           "explanation": "She → doesn’t + drive (không -s)."
         },
         {
           "prompt": "Ghép 5 ô thành câu:",
-          "words": ["do", "you", "speak", "English", "?"],
+          "words": [
+            "do",
+            "you",
+            "speak",
+            "English",
+            "?"
+          ],
           "answer": "Do you speak English?",
           "explanation": "Do + you + V…?"
         },
         {
           "prompt": "Ghép 5 ô thành câu:",
-          "words": ["does", "your father", "work", "at night", "?"],
+          "words": [
+            "does",
+            "your father",
+            "work",
+            "at night",
+            "?"
+          ],
           "answer": "Does your father work at night?",
           "explanation": "Does + chủ ngữ + V nguyên mẫu…?"
         },
         {
           "prompt": "Ghép 4 ô thành câu:",
-          "words": ["my friends", "don’t", "live", "near here"],
+          "words": [
+            "my friends",
+            "don’t",
+            "live",
+            "near here"
+          ],
           "answer": "My friends don’t live near here.",
           "explanation": "My friends = they → don’t."
         },
         {
           "prompt": "Ghép 6 ô thành câu:",
-          "words": ["does", "it", "rain", "a lot", "in winter", "?"],
+          "words": [
+            "does",
+            "it",
+            "rain",
+            "a lot",
+            "in winter",
+            "?"
+          ],
           "answer": "Does it rain a lot in winter?",
           "explanation": "It → Does. Rain giữ nguyên mẫu."
         }
@@ -622,7 +717,8 @@
           "correction": "Do you like pizza?",
           "accepted": [
             "Do you",
-            "Do you like pizza?"
+            "Do you like pizza?",
+            "Do"
           ],
           "explanation": "Câu hỏi Yes/No cần Do ở đầu câu."
         },
