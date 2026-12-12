@@ -11,8 +11,8 @@ Không đổi API và **không có `api-contract.yaml`**: bài học đi qua `GE
 ## Việc
 | Mã | Nơi làm | Nhánh | Việc | File dự kiến | Phụ thuộc | AC |
 |---|---|---|---|---|---|---|
-| T006-1 | packages/shared (backend) | `feature/feat-006-t1-tap-exercise` | Thêm loại `tap` vào schema (`sentence`, `answerIndex`, `explanation`; kiểm chỉ số trỏ vào chữ); mở rộng `gradeItem` và `ItemResponse` cho `tap`; cập nhật `docs/content-schema.md`; test | `packages/shared/src/lesson.ts`, `practice.ts`, tests, `docs/content-schema.md` | T008-1, T004-1 | AC6 |
-| T006-2 | content (content) | `feature/feat-006-t2-batch-1-bai-04-06-09` | Chuyển bài 04, 06, 09 (định dạng cũ riêng, không dùng `tap`). Mô tả PR có bảng đối chiếu số câu | `content/lessons/a1-04-*.json`, `a1-06-*.json`, `a1-09-*.json` | không (chạy ngay) | AC1-AC5 |
+| T006-1 | packages/shared (backend) | `feature/feat-006-t1-tap-exercise` | Thêm loại `tap` vào schema (`sentence`, `answerIndex`, `explanation`; kiểm chỉ số trỏ vào chữ); thêm `fix.remove`, `fix.accepted`, `order.alsoAccept` (spec mục 5b); mở rộng `gradeItem` và `ItemResponse` cho `tap` và các trường mới; cập nhật `docs/content-schema.md`; test | `packages/shared/src/lesson.ts`, `practice.ts`, tests, `docs/content-schema.md` | T008-1, T004-1 | AC6 |
+| T006-2 | content (content) | `feature/feat-006-t2-batch-1-bai-04-06-09` | Chuyển bài 04, 06, 09 (định dạng cũ riêng, không dùng `tap`). Mô tả PR có bảng đối chiếu số câu | `content/lessons/a1-04-*.json`, `a1-06-*.json`, `a1-09-*.json` | không (đã viết xong bản đầu; sửa lại câu `fix`/`order` bị ảnh hưởng sau T006-1) | AC1-AC5 |
 | T006-3 | apps/web (frontend) | `feature/feat-006-t3-web-tap-component` | Thành phần câu `tap` trong trang luyện tập, dùng `gradeItem` | `apps/web/components/practice/tap-item.tsx` | T006-1, T004-3 | AC6, AC8 |
 | T006-4 | content | `feature/feat-006-t4-batch-2-bai-10-11-15` | Chuyển bài 10, 11 (viết lại cả câu thành `fill`), 15 | `content/lessons/a1-10-*`, `a1-11-*`, `a1-15-*` | T006-1 | AC1-AC5 |
 | T006-5 | content | `feature/feat-006-t5-batch-3-bai-12-13` | Chuyển bài 12, 13 (có `para` và `tap`) | `a1-12-*`, `a2-13-*` | T006-1 | AC1-AC5 |

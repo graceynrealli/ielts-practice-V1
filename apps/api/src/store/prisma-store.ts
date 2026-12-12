@@ -46,18 +46,43 @@ export class PrismaStore implements Store, OnModuleDestroy {
   }
 
   async upsertProgress(userId: string, lessonId: string, status: ProgressStatus, score: number | null): Promise<ProgressRecord> {
-    const row = await this.db.progress.upsert({
-      where: { userId_lessonId: { userId, lessonId } },
-      update: { status, score },
-      create: { userId, lessonId, status, score },
-    });
-    return { lessonId: row.lessonId, status, score: row.score, updatedAt: row.updatedAt };
+    // Single atomic statement: no read-modify-write race. GREATEST ignores NULLs in Postgres.
+    const rows = await this.db.$queryRaw<{ lesson_id: string; status: string; score: number | null; updated_at: Date }[]>`
+      INSERT INTO "progress" ("user_id", "lesson_id", "status", "score", "updated_at")
+      VALUES (${userId}, ${lessonId}, ${status}, ${score}, ${new Date()})
+      ON CONFLICT ("user_id", "lesson_id") DO UPDATE SET
+        "status" = CASE WHEN "progress"."status" = 'completed' OR EXCLUDED."status" = 'completed' THEN 'completed' ELSE 'in_progress' END,
+        "score" = GREATEST("progress"."score", EXCLUDED."score"),
+        "updated_at" = EXCLUDED."updated_at"
+      RETURNING "lesson_id", "status", "score", "updated_at"`;
+    const row = rows[0];
+    if (!row) throw new Error("progress upsert returned no row");
+    return { lessonId: row.lesson_id, status: progressStatusSchema.parse(row.status), score: row.score, updatedAt: row.updated_at };
   }
 
-  async createAttempt(userId: string, lessonId: string, answers: Record<string, unknown>, score: number): Promise<{ id: string }> {
-    const row = await this.db.attempt.create({
-      data: { userId, lessonId, score, answers: answers as Prisma.InputJsonObject },
-    });
-    return { id: row.id };
+  async createAttempt(
+    userId: string,
+    lessonId: string,
+    answers: Record<string, unknown>,
+    score: number,
+    clientAttemptId?: string,
+  ): Promise<{ id: string }> {
+    const find = async (): Promise<{ id: string } | null> =>
+      clientAttemptId ? this.db.attempt.findUnique({ where: { userId_clientAttemptId: { userId, clientAttemptId } }, select: { id: true } }) : null;
+    const existing = await find();
+    if (existing) return existing;
+    try {
+      const row = await this.db.attempt.create({
+        data: { userId, lessonId, score, clientAttemptId: clientAttemptId ?? null, answers: answers as Prisma.InputJsonObject },
+      });
+      return { id: row.id };
+    } catch (error) {
+      // Lost a race with a concurrent request carrying the same clientAttemptId.
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+        const raced = await find();
+        if (raced) return raced;
+      }
+      throw error;
+    }
   }
 }

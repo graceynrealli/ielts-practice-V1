@@ -55,6 +55,12 @@ Tên tệp = `id`. `slug` = phần tên sau mã (ví dụ `danh-tu-dem-duoc`), g
 
 Một cấp trong schema phải cùng loại. Cấp cũ trộn loại thì tách thành nhiều cấp.
 
+## 5b. Hai chỗ schema hiện tại chưa biểu đạt được (phát hiện khi chuyển batch 1)
+Khi chuyển bài 04, 06, 09, agent `content` gặp hai trường hợp mà schema `lesson.ts` không diễn đạt đúng:
+1. **`fix` mà cách sửa là bỏ một từ** (ví dụ "She has a long hair" bỏ `a`) hoặc sửa bằng cả câu (đảo vị trí từ). `correction` hiện là chuỗi người học phải **gõ** khớp; ghi "bỏ a" thì không ai gõ đúng được. Quyết định: thêm `remove?: boolean` (true: chỉ cần chạm đúng từ sai, không có ô gõ; `correction` chỉ để hiển thị) và `accepted?: string[]` (các cách gõ chấp nhận, mặc định `[correction]`).
+2. **`order` có nhiều cách xếp đúng** (bài 06 cấp 5 câu 2: "These books are new." và "These are new books."). Quyết định: thêm `alsoAccept?: string[]` (các câu đúng khác); giữ `answer` là câu chuẩn để hiển thị.
+Cả hai là trường tùy chọn, tương thích ngược với bài 05. T006-1 làm cùng dạng `tap`; `gradeItem` (practice.ts) và `docs/content-schema.md` cập nhật theo. Không đổi API.
+
 ## 6. Dạng bài mới `tap`
 Câu hỏi: "Chạm vào [từ cần tìm] trong câu." Mỗi câu có `sentence` (tách bằng dấu cách), `answerIndex` (chỉ số từ đúng, phải là chữ chứ không phải dấu câu), `explanation`. Mỗi cấp có `instruction` nêu cần chạm gì. Chấm: đúng khi chạm đúng chỉ số. Cách tính điểm giống `choice`. Giao diện: web (T006-3) và mobile (T009-7).
 
@@ -64,7 +70,7 @@ Câu hỏi: "Chạm vào [từ cần tìm] trong câu." Mỗi câu có `sentence
 - AC3: Mọi đáp án chấp nhận ở bản cũ có trong `answers` của bản mới; không thêm hoặc bỏ đáp án nếu không nêu lý do trong PR.
 - AC4: Không còn thẻ HTML thô trong văn bản. Chỉ dùng `**đậm**` như `docs/content-schema.md`.
 - AC5: `reviewer` kiểm từng câu (đáp án, giải thích, ví dụ tiếng Anh đúng ngữ pháp) và ghi kết quả vào PR trước khi merge.
-- AC6: Schema có `tap`; `lessonSchema` từ chối `tap` có `answerIndex` trỏ vào dấu câu hoặc ngoài câu; `gradeItem` chấm đúng `tap` (test).
+- AC6: Schema có `tap`, `fix.remove`, `fix.accepted`, `order.alsoAccept` (mục 5b); `lessonSchema` từ chối `tap` có `answerIndex` trỏ vào dấu câu hoặc ngoài câu; `gradeItem` chấm đúng `tap` (test).
 - AC7: `GET /roadmap?track=grammar` trả A1: 11 bài (04, 05, 06, 09, 10, 11, 12, 15, 16, 17, 18) và A2: 3 bài (13, 14, 19), mỗi trình độ theo thứ tự `order`.
 - AC8: Web và mobile làm được mọi cấp của cả 14 bài, không bài nào có cấp hiển thị lỗi.
 - AC9: Tệp HTML cũ không bị sửa hoặc xóa trong feature này.
