@@ -1,7 +1,8 @@
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { Logger } from "@nestjs/common";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { AppConfig } from "../config";
 import { MemoryCmsStore } from "../cms/memory-cms-store";
 import { LessonsService } from "./lessons.service";
@@ -82,6 +83,38 @@ describe("LessonsService with a database holding an old lesson", () => {
       expect(service.findBySlug(old.slug)?.exercises.map((e) => e.difficulty)).toEqual(["easy", "medium", "hard"]);
     } finally {
       rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  const legacyEx = { type: "fill", title: "t", instruction: "i", items: [{ prompt: "p", answers: ["a"], explanation: "e" }] };
+  const serve = async (exercises: unknown[]) => {
+    const dir = mkdtempSync(join(tmpdir(), "lessons-empty-"));
+    const old = { ...lesson({ id: "a1-01-old", level: "A1", order: 1 }), exercises };
+    const store = new MemoryCmsStore();
+    await store.insertLesson({ id: old.id, slug: old.slug, level: old.level, order: old.order, tracks: ["grammar", "cefr"] });
+    const version = await store.insertVersion({ lessonId: old.id, status: "draft", content: old, authorId: null });
+    await store.publishVersion(old.id, version.number, new Date());
+    const service = new LessonsService({ lessonsDir: dir } as AppConfig, store);
+    await service.onModuleInit();
+    service.onModuleDestroy();
+    rmSync(dir, { recursive: true, force: true });
+    return { service, old };
+  };
+
+  it("keeps an author-assigned difficulty and fills only the missing ones", async () => {
+    const { service, old } = await serve([legacyEx, { ...legacyEx, difficulty: "hard" }, legacyEx]);
+    expect(service.findBySlug(old.slug)?.exercises.map((e) => e.difficulty)).toEqual(["easy", "hard", "hard"]);
+  });
+
+  it("logs the legacy warning once per lesson across refreshes", async () => {
+    const warn = vi.spyOn(Logger.prototype, "warn").mockImplementation(() => undefined);
+    try {
+      const { service } = await serve([legacyEx, legacyEx, legacyEx]);
+      await service.refresh();
+      await service.refresh();
+      expect(warn).toHaveBeenCalledTimes(1);
+    } finally {
+      warn.mockRestore();
     }
   });
 });

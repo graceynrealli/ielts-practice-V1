@@ -21,6 +21,8 @@ export class LessonsService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(LessonsService.name);
   private lessons: Lesson[];
   private timer: NodeJS.Timeout | undefined;
+  /** Lesson ids already warned about, so the 30s refresh does not repeat the legacy warning. */
+  private readonly warnedLegacy = new Set<string>();
 
   /** Starts from the JSON files (the seed); with a CMS store the database takes over once the app starts. */
   constructor(
@@ -102,10 +104,17 @@ export class LessonsService implements OnModuleInit, OnModuleDestroy {
     const record = content as { id?: unknown; exercises?: unknown };
     if (!Array.isArray(record.exercises)) return content;
     const items: unknown[] = record.exercises;
-    const missing = items.some((e) => typeof e === "object" && e !== null && !("difficulty" in e));
-    if (!missing) return content;
-    this.logger.warn(`Lesson ${typeof record.id === "string" ? record.id : "?"} has exercises without difficulty; assigned by rule`);
-    return { ...content, exercises: assignDifficultyByRule(items.filter((e): e is object => typeof e === "object" && e !== null)) };
+    const isObject = (e: unknown): e is object => typeof e === "object" && e !== null;
+    if (!items.some((e) => isObject(e) && !("difficulty" in e))) return content;
+    const lessonId = typeof record.id === "string" ? record.id : "?";
+    if (!this.warnedLegacy.has(lessonId)) {
+      this.warnedLegacy.add(lessonId);
+      this.logger.warn(`Lesson ${lessonId} has exercises without difficulty; assigned by rule`);
+    }
+    // D1 by position over the whole list; an author-assigned difficulty is kept.
+    const byRule = assignDifficultyByRule(items.map((e) => (isObject(e) ? e : {})));
+    const exercises = items.map((e, i) => (isObject(e) && "difficulty" in e ? e : isObject(e) ? byRule[i] : e));
+    return { ...content, exercises };
   }
 
   private loadFiles(): Lesson[] {
