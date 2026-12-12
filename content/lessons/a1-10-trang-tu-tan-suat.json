@@ -1,0 +1,550 @@
+{
+  "id": "a1-10-trang-tu-tan-suat",
+  "slug": "trang-tu-tan-suat",
+  "title": "Bài 10: Trạng từ chỉ tần suất",
+  "level": "A1",
+  "order": 10,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Trạng từ tần suất dùng để nói “bạn làm việc đó thường xuyên đến mức nào”",
+      "body": "Adverbs of frequency. Khi ai đó hỏi **How often…?** (Bạn … bao lâu một lần? / Có hay … không?), bạn trả lời bằng trạng từ tần suất. Chúng hay đi với **thì hiện tại đơn** để nói về **thói quen** và việc lặp đi lặp lại."
+    },
+    {
+      "type": "table",
+      "title": "Thang mức độ thường xuyên",
+      "headers": [
+        "Trạng từ",
+        "Phát âm",
+        "Số ngày trong tuần",
+        "Nghĩa",
+        "Ước lượng"
+      ],
+      "rows": [
+        ["**always**", "/ˈɔːlweɪz/", "7/7 ngày", "luôn luôn, lúc nào cũng", "100%"],
+        ["**usually**", "/ˈjuːʒuəli/", "6/7 ngày", "thường thường, thường xuyên", "90%"],
+        ["**often**", "/ˈɒfn/", "5/7 ngày", "hay, thường", "70%"],
+        ["**sometimes**", "/ˈsʌmtaɪmz/", "3/7 ngày", "thỉnh thoảng, đôi khi", "50%"],
+        ["**rarely / seldom**", "/ˈreəli/ /ˈseldəm/", "1/7 ngày", "hiếm khi (hardly ever cũng vậy)", "10%"],
+        ["**never**", "/ˈnevə/", "0/7 ngày", "không bao giờ", "0%"]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "body": "Hãy nghĩ tới 7 ngày trong tuần: mỗi trạng từ ứng với số ngày bạn làm việc đó. Phần trăm chỉ là ước lượng để bạn dễ nhớ."
+    },
+    {
+      "type": "example",
+      "en": "I always drink water in the morning.",
+      "vi": "Tôi luôn luôn uống nước vào buổi sáng. (ngày nào cũng uống)"
+    },
+    {
+      "type": "example",
+      "en": "She sometimes goes to the cinema.",
+      "vi": "Thỉnh thoảng cô ấy đi xem phim."
+    },
+    {
+      "type": "example",
+      "en": "We never eat fast food.",
+      "vi": "Chúng tôi không bao giờ ăn đồ ăn nhanh."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Mẹo nhớ nghĩa",
+      "body": "Xếp theo thứ tự từ nhiều xuống ít: **always › usually › often › sometimes › rarely › never**."
+    },
+    {
+      "type": "text",
+      "title": "Vị trí: sau “to be”, trước động từ thường",
+      "body": "Đây là phần quan trọng nhất. Tiếng Việt và tiếng Anh xếp từ khác nhau ở chỗ này, nên người Việt hay sai."
+    },
+    {
+      "type": "text",
+      "title": "Quy tắc 1: Đứng TRƯỚC động từ thường",
+      "body": "Công thức: **Chủ ngữ + trạng từ + động từ thường + …**"
+    },
+    {
+      "type": "example",
+      "en": "I usually get up at 6.",
+      "vi": "Tôi thường dậy lúc 6 giờ."
+    },
+    {
+      "type": "example",
+      "en": "He often plays football.",
+      "vi": "Anh ấy hay chơi bóng đá.",
+      "note": "He/She/It: động từ vẫn thêm -s/-es."
+    },
+    {
+      "type": "text",
+      "title": "Quy tắc 2: Đứng SAU động từ to be (am / is / are)",
+      "body": "Công thức: **Chủ ngữ + am / is / are + trạng từ + …**"
+    },
+    {
+      "type": "example",
+      "en": "She is never late.",
+      "vi": "Cô ấy không bao giờ đến muộn."
+    },
+    {
+      "type": "example",
+      "en": "They are always busy.",
+      "vi": "Họ lúc nào cũng bận."
+    },
+    {
+      "type": "text",
+      "title": "Quy tắc 3: Câu phủ định và câu hỏi",
+      "body": "Trạng từ đứng sau **don’t / doesn’t** và đứng sau chủ ngữ trong câu hỏi. Động từ trở về nguyên mẫu (không -s).\n- Phủ định: **Chủ ngữ + don’t / doesn’t + trạng từ + V nguyên mẫu**\n- Câu hỏi: **Do / Does + chủ ngữ + trạng từ + V nguyên mẫu …?**"
+    },
+    {
+      "type": "example",
+      "en": "I don’t often watch TV.",
+      "vi": "Tôi không hay xem TV."
+    },
+    {
+      "type": "example",
+      "en": "Does he usually walk to work?",
+      "vi": "Anh ấy có thường đi bộ đi làm không?"
+    },
+    {
+      "type": "example",
+      "en": "Is she always happy?",
+      "vi": "Cô ấy có luôn vui vẻ không?",
+      "note": "Câu hỏi với to be."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Câu thần chú",
+      "body": "“Sau **BE**, trước **THƯỜNG**”. Thấy am/is/are thì đặt trạng từ phía sau. Thấy động từ thường (go, eat, play…) thì đặt trạng từ phía trước."
+    },
+    {
+      "type": "text",
+      "title": "Nâng cao một chút",
+      "body": "- **Sometimes, usually, often** có thể đứng đầu câu: Sometimes I cook dinner. (Thỉnh thoảng tôi nấu bữa tối.) Không đặt always và never ở đầu câu thông thường.\n- Sau **can, will, should**: I can never remember her name. (Tôi không bao giờ nhớ được tên cô ấy.)"
+    },
+    {
+      "type": "text",
+      "title": "Dấu hiệu nhận biết",
+      "body": "Thấy những từ dưới đây trong câu, bạn biết ngay câu đang nói về **thói quen**, thường dùng **thì hiện tại đơn**.\n**1. Các trạng từ một từ (đứng giữa câu):** always, usually, often, sometimes, rarely, seldom, hardly ever, never"
+    },
+    {
+      "type": "table",
+      "title": "2. Cụm từ chỉ tần suất (thường đứng CUỐI câu)",
+      "headers": [
+        "Cụm từ",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        ["**every day / week / month**", "mỗi ngày / tuần / tháng", "I read books **every day**."],
+        ["**once a week**", "một lần một tuần", "She calls her mum **once a week**."],
+        ["**twice a month**", "hai lần một tháng", "We eat out **twice a month**."],
+        ["**three times a year**", "ba lần một năm (từ 3 trở lên dùng “times”)", "He travels **three times a year**."],
+        ["**on Mondays / at weekends**", "vào các thứ Hai / vào cuối tuần", "I play tennis **on Sundays**."]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "3. Câu hỏi How often…?",
+      "body": "How often do you go swimming? – Twice a week. (Bạn đi bơi bao lâu một lần? – Hai lần một tuần.)\nHow often does he visit his grandparents? – He rarely visits them. (Anh ấy thăm ông bà bao lâu một lần? – Anh ấy hiếm khi thăm họ.)"
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        ["I go always to school by bike.", "I always go to school by bike.", "Go là động từ thường, trạng từ phải đứng TRƯỚC nó."],
+        ["He always is late.", "He is always late.", "Is là to be, trạng từ đứng SAU nó."],
+        ["She usually go to work at 8.", "She usually goes to work at 8.", "Có trạng từ thì động từ vẫn phải thêm -s/-es với He/She/It."],
+        ["I don’t never eat meat.", "I never eat meat.", "Never đã mang nghĩa “không”. Thêm don’t là phủ định hai lần."],
+        ["Always I drink coffee.", "I always drink coffee.", "Always và never không đứng đầu câu thông thường."],
+        ["How often you go swimming?", "How often do you go swimming?", "Câu hỏi cần trợ động từ do/does."],
+        ["I swim one time a week.", "I swim once a week.", "1 lần = once, 2 lần = twice, từ 3 lần = three times."],
+        ["Dịch “thường” lúc nào cũng là usually", "“thường” có thể là usually hoặc often", "Usually ≈ gần như luôn luôn (90%), often ≈ hay (70%). Chọn theo mức độ."]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Loại câu",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        ["Khẳng định, động từ thường", "S + **adv** + V(s/es)", "She **often** reads books."],
+        ["Khẳng định, to be", "S + am/is/are + **adv**", "I am **always** hungry."],
+        ["Phủ định", "S + don’t/doesn’t + **adv** + V", "He doesn’t **usually** cook."],
+        ["Câu hỏi, động từ thường", "Do/Does + S + **adv** + V?", "Do you **often** walk?"],
+        ["Câu hỏi, to be", "Am/Is/Are + S + **adv**…?", "Is he **always** late?"],
+        ["Hỏi tần suất", "How often + do/does + S + V?", "How often do you swim?"],
+        ["Cụm tần suất", "… + once/twice/3 times a week", "I swim **twice a week**."]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Lịch tuần của Linh (dùng cho Cấp 3)",
+      "headers": [
+        "Việc làm",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "CN",
+        "Số ngày"
+      ],
+      "rows": [
+        ["drink milk", "✓", "✓", "✓", "✓", "✓", "✓", "✓", "7/7"],
+        ["walk to school", "✓", "✓", "✓", "✓", "✓", "✓", "·", "6/7"],
+        ["watch TV", "✓", "✓", "✓", "·", "✓", "·", "✓", "5/7"],
+        ["cook dinner", "·", "✓", "·", "✓", "·", "✓", "·", "3/7"],
+        ["eat fast food", "·", "·", "·", "·", "·", "✓", "·", "1/7"],
+        ["be late for school", "·", "·", "·", "·", "·", "·", "·", "0/7"]
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "title": "Cấp 1 · Nhận biết",
+      "instruction": "Chạm vào trạng từ chỉ tần suất trong mỗi câu.",
+      "items": [
+        {
+          "sentence": "I always drink coffee in the morning.",
+          "answerIndex": 1,
+          "explanation": "Tôi luôn uống cà phê vào buổi sáng."
+        },
+        {
+          "sentence": "She is often tired after work.",
+          "answerIndex": 2,
+          "explanation": "Cô ấy hay mệt sau giờ làm. (often đứng sau is)"
+        },
+        {
+          "sentence": "They never eat meat.",
+          "answerIndex": 1,
+          "explanation": "Họ không bao giờ ăn thịt."
+        },
+        {
+          "sentence": "We sometimes play football on Sunday.",
+          "answerIndex": 1,
+          "explanation": "Thỉnh thoảng chúng tôi chơi bóng đá vào Chủ nhật."
+        },
+        {
+          "sentence": "My father usually reads the news.",
+          "answerIndex": 2,
+          "explanation": "Bố tôi thường đọc tin tức."
+        },
+        {
+          "sentence": "Tom is rarely late for class.",
+          "answerIndex": 2,
+          "explanation": "Tom hiếm khi đi học muộn."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "title": "Cấp 2 · Chọn đáp án đúng",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "Mai ăn sáng 7/7 ngày.\nMai ___ has breakfast.",
+          "options": ["never", "always", "sometimes"],
+          "answer": 1,
+          "explanation": "7/7 ngày là 100%, nên dùng always."
+        },
+        {
+          "prompt": "Nam không bao giờ uống cà phê.\nNam ___ drinks coffee.",
+          "options": ["often", "usually", "never"],
+          "answer": 2,
+          "explanation": "0% là never. Never đã mang nghĩa phủ định, không cần thêm doesn’t."
+        },
+        {
+          "prompt": "Khoảng 3/7 ngày tôi nấu ăn.\nI ___ cook.",
+          "options": ["sometimes", "always", "rarely"],
+          "answer": 0,
+          "explanation": "Khoảng một nửa số ngày là sometimes (thỉnh thoảng)."
+        },
+        {
+          "prompt": "Câu nào đúng?",
+          "options": ["I get always up at 6.", "I always get up at 6.", "Always I get up at 6."],
+          "answer": 1,
+          "explanation": "Get up là động từ thường, nên always đứng trước nó."
+        },
+        {
+          "prompt": "Câu nào đúng?",
+          "options": ["She always happy.", "Always she is happy.", "She is always happy."],
+          "answer": 2,
+          "explanation": "Is là to be, always đứng sau is. Câu đầu thiếu động từ is."
+        },
+        {
+          "prompt": "He ___ to school by bus.",
+          "options": ["usually go", "usually goes", "goes usually"],
+          "answer": 1,
+          "explanation": "He đi với goes (thêm -es). Usually đứng trước động từ thường."
+        },
+        {
+          "prompt": "Does she often ___ TV?",
+          "options": ["watch", "watches", "watching"],
+          "answer": 0,
+          "explanation": "Câu hỏi đã có Does, nên động từ để nguyên mẫu: watch."
+        },
+        {
+          "prompt": "___ do you go to the gym? – Twice a week.",
+          "options": ["How much", "How often", "How many"],
+          "answer": 1,
+          "explanation": "Hỏi “bao lâu một lần” dùng How often."
+        },
+        {
+          "prompt": "They ___ late for work.",
+          "options": ["are never", "never are", "don’t never be"],
+          "answer": 0,
+          "explanation": "Trạng từ đứng sau to be: are never."
+        },
+        {
+          "prompt": "I ___ eat fast food. It’s not healthy.",
+          "options": ["always", "usually", "rarely"],
+          "answer": 2,
+          "explanation": "Vế sau nói đồ ăn nhanh không tốt, nên hợp lý nhất là rarely (hiếm khi)."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "title": "Cấp 3 · Điền từ theo lịch tuần",
+      "instruction": "Nhìn lịch tuần của Linh trong bảng ở phần bài học (drink milk 7/7, walk to school 6/7, watch TV 5/7, cook dinner 3/7, eat fast food 1/7, be late for school 0/7). Viết trạng từ và chia động từ trong ngoặc. Ví dụ: always drinks.",
+      "items": [
+        {
+          "prompt": "Linh ___ (drink) milk for breakfast.",
+          "answers": ["always drinks"],
+          "explanation": "7/7 ngày → always. Linh (She) → drinks."
+        },
+        {
+          "prompt": "Linh ___ (walk) to school.",
+          "answers": ["usually walks"],
+          "explanation": "6/7 ngày → usually. Đừng quên -s: walks."
+        },
+        {
+          "prompt": "Linh ___ (watch) TV in the evening.",
+          "answers": ["often watches"],
+          "explanation": "5/7 ngày → often. Watch tận cùng -ch nên thêm -es: watches."
+        },
+        {
+          "prompt": "Linh ___ (cook) dinner.",
+          "answers": ["sometimes cooks"],
+          "explanation": "3/7 ngày → sometimes."
+        },
+        {
+          "prompt": "Linh ___ (eat) fast food.",
+          "answers": ["rarely eats", "seldom eats", "hardly ever eats"],
+          "explanation": "1/7 ngày → rarely (hoặc seldom, hardly ever)."
+        },
+        {
+          "prompt": "Linh ___ (be) late for school.",
+          "answers": ["is never"],
+          "explanation": "0/7 ngày → never. Với to be, trạng từ đứng SAU: is never."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["I", "always", "have", "breakfast"],
+          "answer": "I always have breakfast.",
+          "explanation": "Động từ thường have, always đứng trước."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["she", "is", "never", "late"],
+          "answer": "She is never late.",
+          "explanation": "To be is, never đứng sau."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["my brother", "usually", "plays", "football", "after school"],
+          "answer": "My brother usually plays football after school.",
+          "explanation": "Usually trước động từ plays."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["we", "are", "often", "tired", "on Monday"],
+          "answer": "We are often tired on Monday.",
+          "explanation": "Often sau to be are."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["how often", "do", "you", "go", "swimming", "?"],
+          "answer": "How often do you go swimming?",
+          "explanation": "How often + do + chủ ngữ + động từ."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["do", "you", "usually", "walk", "to work", "?"],
+          "answer": "Do you usually walk to work?",
+          "explanation": "Câu hỏi: Do + chủ ngữ + trạng từ + động từ."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa (từ đúng hoặc cả câu đúng).",
+      "items": [
+        {
+          "sentence": "I go always to the park.",
+          "wrongIndex": 2,
+          "correction": "I always go to the park.",
+          "accepted": ["I always go to the park."],
+          "explanation": "Always đứng trước động từ thường go."
+        },
+        {
+          "sentence": "She always is busy.",
+          "wrongIndex": 1,
+          "correction": "She is always busy.",
+          "accepted": ["She is always busy."],
+          "explanation": "Always đứng sau to be is."
+        },
+        {
+          "sentence": "He usually drink tea.",
+          "wrongIndex": 2,
+          "correction": "drinks",
+          "accepted": ["drinks", "He usually drinks tea."],
+          "explanation": "He → drinks (thêm -s)."
+        },
+        {
+          "sentence": "They don’t never eat fish.",
+          "wrongIndex": 1,
+          "correction": "They never eat fish.",
+          "accepted": ["They never eat fish.", "They don't ever eat fish."],
+          "explanation": "Không dùng don’t với never (hai lần phủ định)."
+        },
+        {
+          "sentence": "Do you sometimes goes to the gym?",
+          "wrongIndex": 3,
+          "correction": "go",
+          "accepted": ["go", "Do you sometimes go to the gym?"],
+          "explanation": "Sau Do, động từ nguyên mẫu: go."
+        },
+        {
+          "sentence": "My mother cooks dinner every days.",
+          "wrongIndex": 5,
+          "correction": "day",
+          "accepted": ["day", "every day", "My mother cooks dinner every day."],
+          "explanation": "Every đi với danh từ số ít: every day."
+        },
+        {
+          "sentence": "How often you play games?",
+          "wrongIndex": 2,
+          "correction": "How often do you play games?",
+          "accepted": ["How often do you play games?"],
+          "explanation": "Câu hỏi cần trợ động từ do."
+        },
+        {
+          "sentence": "We are late often for class.",
+          "wrongIndex": 3,
+          "correction": "We are often late for class.",
+          "accepted": ["We are often late for class."],
+          "explanation": "Often đứng ngay sau to be are, trước late."
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "title": "Cấp 6 · Dịch và viết câu",
+      "instruction": "Dịch sang tiếng Anh. Nếu khác câu mẫu, hãy tự so sánh: trạng từ có đúng chỗ không, có thêm -s chưa?",
+      "items": [
+        {
+          "prompt": "Tôi luôn đánh răng trước khi đi ngủ.",
+          "answers": [
+            "I always brush my teeth before bed.",
+            "I always brush my teeth before I go to bed.",
+            "I always brush my teeth before going to bed."
+          ],
+          "hint": "Always trước động từ brush.",
+          "modelAnswer": "I always brush my teeth before bed."
+        },
+        {
+          "prompt": "Bố tôi thường đọc báo vào buổi sáng.",
+          "answers": [
+            "My father usually reads the newspaper in the morning.",
+            "My dad usually reads the newspaper in the morning.",
+            "My father often reads the newspaper in the morning.",
+            "My father usually reads the news in the morning."
+          ],
+          "hint": "“Thường” ở đây dịch usually hoặc often đều được. Nhớ reads (có -s).",
+          "modelAnswer": "My father usually reads the newspaper in the morning."
+        },
+        {
+          "prompt": "Họ hiếm khi đi du lịch.",
+          "answers": [
+            "They rarely travel.",
+            "They seldom travel.",
+            "They hardly ever travel.",
+            "They rarely go travelling.",
+            "They rarely go traveling."
+          ],
+          "hint": "Hiếm khi = rarely / seldom / hardly ever.",
+          "modelAnswer": "They rarely travel."
+        },
+        {
+          "prompt": "Cô ấy không bao giờ đến muộn.",
+          "answers": ["She is never late."],
+          "hint": "“Đến muộn” = be late. Never đứng sau is.",
+          "modelAnswer": "She is never late."
+        },
+        {
+          "prompt": "Bạn có thường đi bơi không?",
+          "answers": [
+            "Do you often go swimming?",
+            "Do you usually go swimming?"
+          ],
+          "hint": "Câu hỏi: Do + you + often + go…?",
+          "modelAnswer": "Do you often go swimming?"
+        },
+        {
+          "prompt": "Tôi tập thể dục ba lần một tuần.",
+          "answers": [
+            "I exercise three times a week.",
+            "I do exercise three times a week.",
+            "I work out three times a week."
+          ],
+          "hint": "Cụm tần suất đứng cuối câu: three times a week.",
+          "modelAnswer": "I exercise three times a week."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "title": "Cấp 7 · Viết về bạn",
+      "instruction": "Viết câu trả lời của riêng bạn rồi xem câu mẫu để so sánh. Tự kiểm tra: trạng từ có đúng vị trí chưa? Đã thêm -s với He/She/It chưa?",
+      "items": [
+        {
+          "prompt": "Viết về bạn: Bạn có hay dậy sớm không?",
+          "rubric": "Trạng từ tần suất đứng đúng chỗ (trước động từ thường, sau to be) và động từ chia đúng.",
+          "sample": "I usually get up at 6 o’clock. / I rarely get up early at weekends."
+        },
+        {
+          "prompt": "Viết về bạn: Bạn học tiếng Anh bao lâu một lần?",
+          "rubric": "Có trạng từ hoặc cụm tần suất (every day, three times a week…) đúng vị trí; động từ chia đúng.",
+          "sample": "I study English every day. / I often study English in the evening."
+        },
+        {
+          "prompt": "Viết về bạn: Có việc gì bạn không bao giờ làm?",
+          "rubric": "Dùng never đúng vị trí và không thêm don’t (never đã mang nghĩa phủ định).",
+          "sample": "I never smoke. / I am never late for work."
+        }
+      ]
+    }
+  ]
+}
