@@ -1,5 +1,5 @@
 import { Tabs } from "expo-router";
-import { HeaderBrand, HeaderStreak } from "../../components/app-header";
+import { HeaderBrand, HeaderStats } from "../../components/app-header";
 import { HomeIcon, UserIcon } from "../../components/game/icons";
 import { useWeightStyle } from "../../components/text";
 import { game } from "../../components/theme";
@@ -14,7 +14,7 @@ export default function TabsLayout() {
         headerTitleAlign: "left",
         headerTitle: () => null,
         headerLeft: () => <HeaderBrand />,
-        headerRight: () => <HeaderStreak />,
+        headerRight: () => <HeaderStats />,
         sceneStyle: { backgroundColor: game.bg },
         tabBarActiveTintColor: game.mintInk,
         tabBarInactiveTintColor: game.muted,

@@ -1,7 +1,9 @@
 import { streakLabel } from "@ielts/shared";
+import { useRef } from "react";
 import { StyleSheet, View } from "react-native";
 import { Text } from "./text";
-import { useStreakBlock } from "../lib/use-progress";
+import { useStreakBlock, useXpBlock } from "../lib/use-progress";
+import { xpChipLabel, xpChipText } from "../lib/xp-view";
 import { Mascot } from "./practice/mascot";
 import { game } from "./theme";
 
@@ -23,6 +25,41 @@ export function HeaderStreak() {
   return state.status === "ready" ? <StreakChip days={state.data} /> : null;
 }
 
+/** Sun-coloured chip "120 XP". Always shows a number, "0 XP" included; read aloud as "Tổng 120 điểm XP" (AC43, AC48). */
+export function XpChip({ total }: { total: number }) {
+  return (
+    <View style={styles.chip} accessible accessibilityRole="summary" accessibilityLabel={xpChipLabel(total)}>
+      <Text style={styles.star} importantForAccessibility="no">⭐</Text>
+      <Text style={styles.xp} importantForAccessibility="no">{xpChipText(total)}</Text>
+    </View>
+  );
+}
+
+/**
+ * XP chip wired to the learner's data. While it reloads (after a result) the last number stays, so the chip does not
+ * flicker; a small placeholder shows on the very first load; on error with nothing remembered the chip is hidden.
+ */
+export function HeaderXp() {
+  const { state } = useXpBlock();
+  const last = useRef<number | null>(null);
+  if (state.status === "ready") last.current = state.data.total;
+  if (last.current !== null) return <XpChip total={last.current} />;
+  if (state.status === "loading") {
+    return <View style={[styles.chip, styles.placeholder]} accessible accessibilityLabel="Đang tải điểm XP" />;
+  }
+  return null;
+}
+
+/** Right side of the tab header: XP, then the streak. */
+export function HeaderStats() {
+  return (
+    <View style={styles.stats}>
+      <HeaderXp />
+      <HeaderStreak />
+    </View>
+  );
+}
+
 /** Left side of the tab header: the mascot and the app name. */
 export function HeaderBrand() {
   return (
@@ -40,7 +77,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    marginRight: 16,
     minHeight: 40,
     paddingHorizontal: 12,
     borderRadius: 14,
@@ -49,5 +85,9 @@ const styles = StyleSheet.create({
     backgroundColor: game.card,
   },
   flame: { fontSize: 18 },
+  stats: { flexDirection: "row", alignItems: "center", gap: 8, marginRight: 16 },
+  star: { fontSize: 16 },
+  xp: { fontSize: 18, fontWeight: "900", color: game.sunInk },
+  placeholder: { width: 72, backgroundColor: game.line },
   days: { fontSize: 18, fontWeight: "900", color: "#9a3a00" },
 });
