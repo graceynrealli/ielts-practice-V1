@@ -6,7 +6,13 @@ import { font } from "./theme";
 /** True once Nunito is loaded; otherwise text keeps the system font and its fontWeight. */
 export const CustomFontContext = createContext(false);
 
-/** Maps a fontWeight to the Nunito family for that weight. */
+/** True inside a wrapper Text, so a nested Text without its own weight inherits the parent's family. */
+const NestedTextContext = createContext(false);
+
+/**
+ * Maps a fontWeight to the Nunito family for that weight.
+ * 400/500/600 all map to the 600 file (font.regular) because it is the lightest weight loaded.
+ */
 export function familyForWeight(weight: TextStyle["fontWeight"]): string {
   switch (String(weight ?? "")) {
     case "900":
@@ -23,16 +29,24 @@ export function familyForWeight(weight: TextStyle["fontWeight"]): string {
 }
 
 /** Replaces fontWeight with the matching family (never both: Android would fall back to the system font). */
-export function withFontFamily(style: StyleProp<TextStyle>): TextStyle {
-  const { fontWeight, ...rest } = StyleSheet.flatten(style) ?? {};
+export function withFontFamily(style: StyleProp<TextStyle>, nested = false): TextStyle {
+  const flat = StyleSheet.flatten(style) ?? {};
+  const { fontWeight, ...rest } = flat;
   if (rest.fontFamily) return { ...rest, fontWeight };
+  // Nested without a weight: leave untouched so it inherits the parent's family.
+  if (nested && fontWeight === undefined) return flat;
   return { ...rest, fontFamily: familyForWeight(fontWeight) };
 }
 
 /** Drop-in for react-native Text that applies Nunito by weight. Use it instead of importing Text from react-native. */
 export function Text({ style, ...props }: TextProps) {
   const custom = useContext(CustomFontContext);
-  return <RNText {...props} style={custom ? withFontFamily(style) : style} />;
+  const nested = useContext(NestedTextContext);
+  return (
+    <NestedTextContext.Provider value>
+      <RNText {...props} style={custom ? withFontFamily(style, nested) : style} />
+    </NestedTextContext.Provider>
+  );
 }
 
 /** Drop-in for react-native TextInput; typed text uses the regular Nunito weight. */
