@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { fetchRoadmap } from "../../lib/api";
+import { ContinueButton } from "../../components/continue-button";
 import { LessonRow } from "../../components/lesson-row";
+import { LevelHeading } from "../../components/level-heading";
 import { ProgressProvider } from "../../components/progress-provider";
-import { LEVEL_LABELS, TRACK_LABELS, TRACK_ORDER, parseTrack } from "../../lib/tracks";
+import { TRACK_LABELS, TRACK_ORDER, parseTrack } from "../../lib/tracks";
 
 export const dynamic = "force-dynamic";
 
@@ -20,13 +22,14 @@ const RoadmapPage = async ({ searchParams }: { searchParams: Promise<{ track?: s
           </Link>
         ))}
       </nav>
+      {roadmap.levels.length > 0 ? <ContinueButton roadmap={roadmap} /> : null}
 
       {roadmap.levels.length === 0 ? (
         <p className="empty">Lộ trình {TRACK_LABELS[track]} đang được soạn. Bạn quay lại sau nhé.</p>
       ) : (
         roadmap.levels.map(({ level, lessons }) => (
           <section key={level} className="level">
-            <h2>{LEVEL_LABELS[level]}</h2>
+            <LevelHeading roadmap={roadmap} level={level} />
             <ul className="lessons">
               {lessons.map((lesson) => (
                 <LessonRow key={lesson.id} lesson={lesson} />
