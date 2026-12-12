@@ -141,6 +141,15 @@ describe("api", () => {
       expect(a1.map((l) => l.order)).toEqual([...a1.map((l) => l.order)].sort((x, y) => x - y));
     });
 
+    it("lists all 14 migrated lessons: 11 in A1 and 3 in A2, in lesson order", async () => {
+      const res = await request(app.getHttpServer()).get("/roadmap?track=grammar");
+      const levels = res.body.levels as { level: string; lessons: { slug: string; order: number }[] }[];
+      const a1 = levels.find((l) => l.level === "A1")?.lessons ?? [];
+      const a2 = levels.find((l) => l.level === "A2")?.lessons ?? [];
+      expect(a1.map((l) => l.order)).toEqual([4, 5, 6, 9, 10, 11, 12, 15, 16, 17, 18]);
+      expect(a2.map((l) => l.order)).toEqual([13, 14, 19]);
+    });
+
     it("returns an empty IELTS roadmap and rejects an unknown track", async () => {
       expect((await request(app.getHttpServer()).get("/roadmap?track=ielts")).body.levels).toEqual([]);
       expect((await request(app.getHttpServer()).get("/roadmap?track=toeic")).status).toBe(400);
