@@ -1,6 +1,7 @@
 import { useRouter } from "expo-router";
 import type { NextLesson } from "@ielts/shared";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "../text";
 import { LEVEL_LABELS } from "../../lib/roadmap";
 import { GameCard } from "../game/card";
 import { GameButton } from "../practice/game-button";

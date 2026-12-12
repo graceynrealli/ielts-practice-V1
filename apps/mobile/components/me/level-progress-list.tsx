@@ -1,5 +1,6 @@
 import { levelProgressLabel, type LevelProgress } from "@ielts/shared";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "../text";
 import { LEVEL_LABELS } from "../../lib/roadmap";
 import { useReduceMotion } from "../../lib/use-reduce-motion";
 import { GameProgress } from "../practice/game-bars";

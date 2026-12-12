@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import { Animated, Easing, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
+import { Animated, Easing, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { Text } from "../text";
 import { game } from "../theme";
 import { urgencyOf, type Urgency } from "./countdown";
 

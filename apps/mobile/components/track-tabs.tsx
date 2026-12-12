@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text } from "./text";
 import type { Track } from "@ielts/shared";
 import { TRACK_LABELS, TRACK_ORDER } from "../lib/roadmap";
 import { MIN_TAP, game } from "./theme";

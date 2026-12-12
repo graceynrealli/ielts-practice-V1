@@ -1,7 +1,8 @@
 import { segmentLesson } from "@ielts/shared";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { AccessibilityInfo, Platform, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from "react-native";
+import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
+import { Text, useWeightStyle } from "../../components/text";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { SegmentView } from "../../components/lesson-sections";
 import { GameCard } from "../../components/game/card";
@@ -30,6 +31,7 @@ export default function LessonScreen() {
   const view = stepperView(steps, stepper.index);
   const step = steps[view.index];
   const scroll = useRef<ScrollViewInstance>(null);
+  const titleWeight = useWeightStyle("900");
 
   // Android reads the live region below; iOS ignores it, so announce step changes by hand.
   const announced = useRef<string | null>(null);
@@ -58,7 +60,7 @@ export default function LessonScreen() {
           headerStyle: { backgroundColor: game.bg },
           headerShadowVisible: false,
           headerTintColor: game.mintInk,
-          headerTitleStyle: { fontSize: 18, fontWeight: "900", color: game.ink },
+          headerTitleStyle: { fontSize: 18, color: game.ink, ...titleWeight },
         }}
       />
       <ScrollView ref={scroll} contentContainerStyle={styles.content}>

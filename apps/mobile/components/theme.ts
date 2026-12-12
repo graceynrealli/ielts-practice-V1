@@ -58,3 +58,14 @@ export const GAME_TOUCH = 56;
 export const MIN_TAP = designTokens.minTap;
 /** Thickness of the darker bottom edge that gives buttons their 3D look. */
 export const EDGE: number = designTokens.edge;
+
+/**
+ * Nunito family names as registered by lib/fonts.ts. React Native custom fonts need one family per weight, so
+ * styling picks a name from here (via the Text wrapper) instead of combining fontFamily with fontWeight.
+ */
+export const font = {
+  regular: "Nunito_600SemiBold",
+  bold: "Nunito_700Bold",
+  extraBold: "Nunito_800ExtraBold",
+  black: "Nunito_900Black",
+} as const;

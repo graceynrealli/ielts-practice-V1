@@ -1,4 +1,5 @@
-import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { Text } from "./text";
 import { GameButton } from "./practice/game-button";
 import { Mascot } from "./practice/mascot";
 import { game } from "./theme";

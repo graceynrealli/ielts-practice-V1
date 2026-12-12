@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text } from "../text";
 import { EDGE, GAME_TOUCH, game } from "../theme";
 
 /** White 3D button with a four-colour "G" disc, as on the design board. */

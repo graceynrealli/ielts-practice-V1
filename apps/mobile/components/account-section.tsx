@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "./text";
 import { GOOGLE_NOT_CONFIGURED_MESSAGE } from "../lib/auth";
 import { useSession } from "../lib/session";
 import { GameCard } from "./game/card";

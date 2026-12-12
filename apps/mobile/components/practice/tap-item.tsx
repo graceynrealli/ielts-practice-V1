@@ -1,7 +1,8 @@
 import type { ItemResponse } from "@ielts/shared";
 import { splitWords } from "@ielts/shared";
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "../text";
 import { Chip, shared } from "./ui";
 
 type TapItemData = { sentence: string; answerIndex: number };

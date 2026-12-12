@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "../text";
 import type { Exercise } from "@ielts/shared";
 import { introFacts } from "../../lib/practice-view";
 import { InlineText } from "../inline-text";

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
+import { Text } from "./text";
 import { pillState, type PillState, type Step } from "../lib/lesson-steps";
 import { MIN_TAP, game } from "./theme";
 

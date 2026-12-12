@@ -1,6 +1,7 @@
 import { useRouter } from "expo-router";
 import { PASS_SCORE, type HistoryItem } from "@ielts/shared";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text } from "../text";
 import { slugFromHref } from "../../lib/me-data";
 import { Pill } from "../game/pill";
 import { GameButton } from "../practice/game-button";

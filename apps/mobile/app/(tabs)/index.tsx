@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
-import { ScrollView, StyleSheet, Text, useWindowDimensions } from "react-native";
+import { ScrollView, StyleSheet, useWindowDimensions } from "react-native";
+import { Text } from "../../components/text";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { levelProgress, nextLesson, type ProgressEntry, type Roadmap, type Track } from "@ielts/shared";
 import { ContinueButton } from "../../components/continue-button";

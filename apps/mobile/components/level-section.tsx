@@ -1,6 +1,7 @@
 import { useRouter } from "expo-router";
 import { levelProgressLabel, type LevelProgress, type ProgressEntry } from "@ielts/shared";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "./text";
 import { STATUS_LABELS, bestScoreLabel, statusOf } from "../lib/me-data";
 import { nodeState, pathOffset } from "../lib/path-layout";
 import { LEVEL_LABELS, LEVEL_ORDER, type LevelRow } from "../lib/roadmap";
