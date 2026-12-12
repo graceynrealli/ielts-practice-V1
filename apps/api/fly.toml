@@ -1,0 +1,35 @@
+# Fly.io config for the API. Deploy from the repository root:
+#   flyctl deploy --config apps/api/fly.toml --dockerfile apps/api/Dockerfile
+# "app" must be globally unique on Fly.io: change it if `fly apps create` says the name is taken
+# (and keep API_URL / NEXT_PUBLIC_API_URL on Vercel in step). See docs/deploy.md.
+app = "ielts-api"
+primary_region = "sin" # Singapore, closest region to Vietnam
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "3001"
+
+[deploy]
+  # Runs before the new version takes traffic; a failed migration aborts the release.
+  release_command = "pnpm --filter @ielts/api db:migrate"
+
+[http_service]
+  internal_port = 3001
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "20s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
