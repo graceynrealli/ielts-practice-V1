@@ -14,6 +14,7 @@ export const PERMISSION_LABEL: Record<Permission, string> = {
   "user.manage": "Quản lý người dùng",
   "role.manage": "Quản lý vai trò",
   "audit.read": "Xem nhật ký",
+  "xp.manage": "Quản lý điểm XP",
 };
 
 const toggle = <T,>(list: readonly T[], value: T): T[] => (list.includes(value) ? list.filter((x) => x !== value) : [...list, value]);

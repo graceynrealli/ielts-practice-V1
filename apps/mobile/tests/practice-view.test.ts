@@ -5,7 +5,7 @@ import {
 } from "../lib/practice-view";
 
 const exercises: Exercise[] = [
-  { type: "choice", title: "A", instruction: "i", items: [{ prompt: "p", options: ["a", "b"], answer: 0, explanation: "e" }] },
+  { type: "choice", difficulty: "easy", title: "A", instruction: "i", items: [{ prompt: "p", options: ["a", "b"], answer: 0, explanation: "e" }] },
 ];
 const res = (correct: boolean | null, selfMarked?: boolean): PracticeResult => ({
   response: { type: "fill", text: "x" }, correct, levelIndex: 0, itemIndex: 0, ...(selfMarked ? { selfMarked } : {}),
@@ -69,7 +69,7 @@ describe("practice-view (game UI)", () => {
 
   it("measures progress inside the level and turns red after a wrong answer", () => {
     const two: Exercise[] = [
-      { type: "choice", title: "A", instruction: "i", items: [
+      { type: "choice", difficulty: "easy", title: "A", instruction: "i", items: [
         { prompt: "p", options: ["a", "b"], answer: 0, explanation: "e" },
         { prompt: "q", options: ["a", "b"], answer: 0, explanation: "e" },
       ] },

@@ -85,7 +85,7 @@ export class MeController {
   async attempts(@Req() request: AuthedRequest, @Query() query: unknown): Promise<AttemptSummary[]> {
     const { lessonId, limit } = parseQuery(attemptsQuerySchema, query);
     const rows = await this.store.listAttempts(requireUserId(request), { limit, ...(lessonId === undefined ? {} : { lessonId }) });
-    return rows.map((r) => ({ id: r.id, lessonId: r.lessonId, score: r.score, createdAt: r.createdAt.toISOString() }));
+    return rows.map((r) => ({ id: r.id, lessonId: r.lessonId, score: r.score, createdAt: r.createdAt.toISOString(), difficulty: null, xpAwarded: 0 }));
   }
 
   @Get("stats")
@@ -93,7 +93,7 @@ export class MeController {
     const { tzOffsetMinutes } = parseQuery(statsQuerySchema, query);
     const userId = requireUserId(request);
     const [dates, counts] = await Promise.all([this.store.listAttemptDates(userId), this.store.countUserActivity(userId)]);
-    return { ...computeStreak(dates, new Date(), tzOffsetMinutes), ...counts };
+    return { ...computeStreak(dates, new Date(), tzOffsetMinutes), ...counts, totalXp: 0, xpByDifficulty: { easy: 0, medium: 0, hard: 0 } };
   }
 
   private assertLesson(lessonId: string): void {
