@@ -1,0 +1,628 @@
+{
+  "id": "a1-12-hien-tai-don",
+  "slug": "hien-tai-don",
+  "title": "Bài 12: Thì hiện tại đơn",
+  "level": "A1",
+  "order": 12,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Hiện tại đơn dùng để nói những việc “lúc nào cũng vậy”",
+      "body": "Present simple. Tiếng Việt không đổi động từ: “tôi làm việc”, “cô ấy làm việc”. Tiếng Anh thì có: **I work** nhưng **She works**. Đây là điều quan trọng nhất của bài này."
+    },
+    {
+      "type": "table",
+      "title": "Hai làn chủ ngữ",
+      "headers": [
+        "Chủ ngữ",
+        "Động từ",
+        "Ghi nhớ"
+      ],
+      "rows": [
+        ["I, You, We, They, My friends", "work", "Động từ giữ nguyên, không thêm gì."],
+        ["He, She, It, Lan, My mother", "works", "Động từ được “đóng dấu” thêm -s hoặc -es."]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "1. Thói quen, việc lặp lại",
+      "body": "Dùng hiện tại đơn cho việc bạn làm đều đặn."
+    },
+    {
+      "type": "example",
+      "en": "I get up at 6 every day.",
+      "vi": "Tôi dậy lúc 6 giờ mỗi ngày."
+    },
+    {
+      "type": "example",
+      "en": "She plays badminton on Sundays.",
+      "vi": "Cô ấy chơi cầu lông vào Chủ nhật."
+    },
+    {
+      "type": "text",
+      "title": "2. Sự thật, điều luôn đúng",
+      "body": "Dùng hiện tại đơn cho điều ở đâu cũng đúng."
+    },
+    {
+      "type": "example",
+      "en": "The sun rises in the east.",
+      "vi": "Mặt trời mọc ở hướng đông."
+    },
+    {
+      "type": "example",
+      "en": "Water boils at 100°C.",
+      "vi": "Nước sôi ở 100 độ C."
+    },
+    {
+      "type": "text",
+      "title": "3. Lịch trình cố định",
+      "body": "Dùng hiện tại đơn cho giờ tàu xe, giờ học theo lịch."
+    },
+    {
+      "type": "example",
+      "en": "The train leaves at 7 p.m.",
+      "vi": "Tàu chạy lúc 7 giờ tối. (theo lịch)"
+    },
+    {
+      "type": "example",
+      "en": "The class starts at 8.",
+      "vi": "Lớp học bắt đầu lúc 8 giờ."
+    },
+    {
+      "type": "text",
+      "title": "4. Nói về bản thân (IELTS Speaking Part 1)",
+      "body": "Giới thiệu nơi ở, nghề nghiệp, gia đình bằng hiện tại đơn."
+    },
+    {
+      "type": "example",
+      "en": "I live in Da Nang.",
+      "vi": "Tôi sống ở Đà Nẵng."
+    },
+    {
+      "type": "example",
+      "en": "My brother works as a nurse.",
+      "vi": "Anh trai tôi làm y tá."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Mẹo cho IELTS",
+      "body": "Speaking Part 1 hỏi về bạn (Where do you live? Do you work or study? What do you do at weekends?). Câu trả lời gần như toàn dùng hiện tại đơn, nên chỉ cần không quên -s là bạn đã ghi điểm ngữ pháp."
+    },
+    {
+      "type": "text",
+      "title": "Công thức: hai loại động từ, hai cách chia",
+      "body": "Trước hết hãy xem câu có **động từ to be** (am / is / are: là, thì, ở) hay **động từ thường** (work, eat, go, like…). Không dùng cả hai cùng lúc."
+    },
+    {
+      "type": "table",
+      "title": "A. Động từ to be: am / is / are",
+      "headers": [
+        "Loại câu",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        ["Khẳng định", "I am · He/She/It is · You/We/They are", "She is a teacher. (Cô ấy là giáo viên.)"],
+        ["Phủ định", "S + am/is/are + not", "They aren’t at home. (Họ không ở nhà.)"],
+        ["Câu hỏi", "Am/Is/Are + S…?", "Is he tired? – Yes, he is. (Anh ấy có mệt không? – Có.)"]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "B. Động từ thường: V / V-s / do / does",
+      "headers": [
+        "Loại câu",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        ["Khẳng định", "I/You/We/They + V; He/She/It + V-s/es", "I like tea. She likes tea. (Tôi thích trà. Cô ấy thích trà.)"],
+        ["Phủ định", "S + don’t / doesn’t + V nguyên mẫu", "He doesn’t eat meat. (Anh ấy không ăn thịt. Dùng eat, không phải eats.)"],
+        ["Câu hỏi Yes/No", "Do / Does + S + V nguyên mẫu?", "Does she speak English? – Yes, she does. (Cô ấy có nói tiếng Anh không? – Có.)"],
+        ["Câu hỏi Wh-", "Wh- + do/does + S + V?", "Where do you live? (Bạn sống ở đâu?)"]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Câu thần chú",
+      "body": "“-s chỉ xuất hiện MỘT lần”. Khi đã có **does / doesn’t** thì **does** đã mang -s rồi, động từ chính trở về nguyên mẫu: She doesn’t **like** (không phải likes)."
+    },
+    {
+      "type": "text",
+      "title": "Thêm -s hay -es? Bốn quy tắc là đủ",
+      "body": "Với He / She / It, động từ thường phải thêm -s hoặc -es. Xem bảng dưới để biết thêm cái nào."
+    },
+    {
+      "type": "table",
+      "title": "Cách thêm -s / -es",
+      "headers": [
+        "Động từ tận cùng bằng",
+        "Cách thêm",
+        "Ví dụ"
+      ],
+      "rows": [
+        ["Hầu hết động từ", "+ s", "work → works, play → plays, live → lives"],
+        ["-o, -s, -x, -z, -ch, -sh", "+ es", "go → goes, do → does, watch → watches, wash → washes, fix → fixes, miss → misses"],
+        ["phụ âm + y", "bỏ y + ies", "study → studies, cry → cries, fly → flies"],
+        ["nguyên âm (a, e, o, u) + y", "+ s", "play → plays, buy → buys, enjoy → enjoys"],
+        ["Đặc biệt", "học thuộc", "have → has, be → is"]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Cách đọc đuôi -s / -es",
+      "headers": [
+        "Đọc là",
+        "Khi động từ kết thúc bằng âm",
+        "Ví dụ"
+      ],
+      "rows": [
+        ["/s/", "/p/ /t/ /k/ /f/ /θ/ (âm “gió”, cổ họng không rung)", "stops, gets, works, laughs"],
+        ["/ɪz/", "/s/ /z/ /ʃ/ /tʃ/ /dʒ/ (âm “xì”, “ch”, “s”)", "misses, watches, washes, changes"],
+        ["/z/", "các âm còn lại (nguyên âm, /b/ /d/ /g/ /l/ /m/ /n/…)", "plays, lives, goes, reads"]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "warning",
+      "title": "Lưu ý cho người Việt",
+      "body": "Tiếng Việt không có phụ âm cuối /s/ /z/, nên ta hay nuốt mất âm này khi nói. Trong IELTS Speaking, giám khảo nghe được lỗi đó. Hãy tập đọc to: “She work**s**. He watch**es**.”"
+    },
+    {
+      "type": "text",
+      "title": "Dấu hiệu nhận biết",
+      "body": "Thấy những từ dưới đây, bạn nghĩ ngay đến thì hiện tại đơn.\n**1. Trạng từ tần suất (đã học ở Bài 10):** always, usually, often, sometimes, rarely, never."
+    },
+    {
+      "type": "table",
+      "title": "2. Cụm từ chỉ sự lặp lại",
+      "headers": [
+        "Cụm từ",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        ["every day / week / year", "mỗi ngày / tuần / năm", "He jogs every morning."],
+        ["once / twice / three times a week", "một / hai / ba lần một tuần", "We eat out twice a month."],
+        ["on Mondays, at weekends", "vào các thứ Hai, vào cuối tuần", "She visits her grandma at weekends."],
+        ["in the morning / evening", "vào buổi sáng / tối (nói chung)", "I read in the evening."]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "3. Câu hỏi về thói quen và bản thân",
+      "body": "**How often** do you…? · **What do you do**? · **Where do you live**?\nNghĩa: Bao lâu bạn … một lần? · Bạn làm nghề gì? · Bạn sống ở đâu?"
+    },
+    {
+      "type": "tip",
+      "kind": "warning",
+      "title": "Chú ý",
+      "body": "“What do you do?” nghĩa là “Bạn làm nghề gì?”, không phải “Bạn đang làm gì?” (What are you doing? là thì hiện tại tiếp diễn)."
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        ["She work in a bank.", "She works in a bank.", "Tiếng Việt không chia động từ nên ta hay quên -s. Với He/She/It phải thêm -s."],
+        ["I am work in a hotel.", "I work in a hotel.", "Không dùng am/is/are với động từ thường. “Tôi làm việc” chỉ là I work."],
+        ["He don’t like coffee.", "He doesn’t like coffee.", "He/She/It đi với doesn’t, không phải don’t."],
+        ["She doesn’t likes cats.", "She doesn’t like cats.", "Đã có doesn’t thì động từ về nguyên mẫu. -s chỉ xuất hiện một lần."],
+        ["Does he plays tennis?", "Does he play tennis?", "Câu hỏi với Does: động từ nguyên mẫu."],
+        ["Is she like music?", "Does she like music?", "Like là động từ thường, câu hỏi phải dùng Does, không dùng Is."],
+        ["My friends likes music.", "My friends like music.", "My friends là số nhiều (= They), không thêm -s."],
+        ["He studys hard. She haves a car.", "He studies hard. She has a car.", "Phụ âm + y → -ies. Have → has."],
+        ["I’m going to school every day.", "I go to school every day.", "Thói quen (every day) dùng hiện tại đơn, không dùng hiện tại tiếp diễn."]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Loại câu",
+        "To be",
+        "Động từ thường"
+      ],
+      "rows": [
+        ["Khẳng định", "I am · He is · They are", "I work · He works"],
+        ["Phủ định", "I’m not · He isn’t · They aren’t", "I don’t work · He doesn’t work"],
+        ["Câu hỏi", "Is he…? – Yes, he is. / No, he isn’t.", "Does he work? – Yes, he does. / No, he doesn’t."],
+        ["Câu hỏi Wh-", "Where is she?", "Where does she work?"]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Ghi nhớ",
+      "body": "**Dùng khi:** thói quen · sự thật · lịch trình · giới thiệu bản thân.\n**Dấu hiệu:** always, usually, often, sometimes, never, every…, once a week, on Mondays.\nÔn lại Bài 10 (trạng từ tần suất) vì hai bài này luôn đi cùng nhau."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "title": "Cấp 1 · Nhận biết",
+      "instruction": "Chạm vào động từ chính (đã chia ở thì hiện tại đơn) trong mỗi câu.",
+      "items": [
+        {
+          "sentence": "My sister works in a bank.",
+          "answerIndex": 2,
+          "explanation": "Chị tôi làm việc ở ngân hàng. My sister = She → works."
+        },
+        {
+          "sentence": "The sun rises in the east.",
+          "answerIndex": 2,
+          "explanation": "Mặt trời mọc ở hướng đông. Đây là sự thật."
+        },
+        {
+          "sentence": "We live in Da Nang.",
+          "answerIndex": 1,
+          "explanation": "Chúng tôi sống ở Đà Nẵng. We → live, không thêm -s."
+        },
+        {
+          "sentence": "He teaches English at a high school.",
+          "answerIndex": 1,
+          "explanation": "Anh ấy dạy tiếng Anh ở trường cấp ba. Teach tận cùng -ch → teaches."
+        },
+        {
+          "sentence": "The train leaves at 7 p.m.",
+          "answerIndex": 2,
+          "explanation": "Tàu chạy lúc 7 giờ tối. Lịch trình cố định."
+        },
+        {
+          "sentence": "Cats sleep a lot.",
+          "answerIndex": 1,
+          "explanation": "Mèo ngủ nhiều. Cats là số nhiều → sleep."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "title": "Cấp 2 · Chọn đáp án đúng",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "She ___ coffee every morning.",
+          "options": ["drink", "drinks", "drinking"],
+          "answer": 1,
+          "explanation": "She → thêm -s: drinks."
+        },
+        {
+          "prompt": "They ___ in Hanoi.",
+          "options": ["lives", "live", "living"],
+          "answer": 1,
+          "explanation": "They là số nhiều → live, không thêm -s."
+        },
+        {
+          "prompt": "My brother ___ his homework after dinner.",
+          "options": ["do", "dos", "does"],
+          "answer": 2,
+          "explanation": "Do tận cùng -o → does."
+        },
+        {
+          "prompt": "He ___ TV on Sundays.",
+          "options": ["watchs", "watches", "watch"],
+          "answer": 1,
+          "explanation": "Watch tận cùng -ch → thêm -es: watches."
+        },
+        {
+          "prompt": "Lan ___ English at university.",
+          "options": ["studys", "studies", "study"],
+          "answer": 1,
+          "explanation": "Phụ âm + y → bỏ y, thêm -ies: studies."
+        },
+        {
+          "prompt": "I ___ like spicy food.",
+          "options": ["don’t", "doesn’t", "not"],
+          "answer": 0,
+          "explanation": "I đi với don’t."
+        },
+        {
+          "prompt": "She ___ have a car.",
+          "options": ["don’t", "doesn’t", "isn’t"],
+          "answer": 1,
+          "explanation": "She đi với doesn’t. Have là động từ thường nên không dùng isn’t."
+        },
+        {
+          "prompt": "___ your father work in an office?",
+          "options": ["Do", "Is", "Does"],
+          "answer": 2,
+          "explanation": "Your father = He → Does."
+        },
+        {
+          "prompt": "Water ___ at 100°C.",
+          "options": ["boil", "boils", "is boil"],
+          "answer": 1,
+          "explanation": "Sự thật. Water là danh từ không đếm được, đi như He/She/It → boils."
+        },
+        {
+          "prompt": "Câu nào đúng?",
+          "options": ["He doesn’t likes cats.", "He doesn’t like cats.", "He not like cats."],
+          "answer": 1,
+          "explanation": "Sau doesn’t, động từ để nguyên mẫu: like."
+        },
+        {
+          "prompt": "Câu nào đúng?",
+          "options": ["I am work in a hotel.", "I working in a hotel.", "I work in a hotel."],
+          "answer": 2,
+          "explanation": "Động từ thường đứng một mình, không cần am."
+        },
+        {
+          "prompt": "Where ___ you live? – I live in Hue.",
+          "options": ["do", "does", "are"],
+          "answer": 0,
+          "explanation": "Câu hỏi Wh- với you: Where do you live?"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "title": "Cấp 3 · Điền vào đoạn văn",
+      "instruction": "Đọc đoạn văn về một ngày của Minh (Minh is a student in Can Tho). Mười câu dưới đây nối tiếp nhau thành một đoạn. Chia động từ trong ngoặc ở thì hiện tại đơn.",
+      "items": [
+        {
+          "prompt": "He ___ (get) up at 6 o’clock every day.",
+          "answers": ["gets"],
+          "explanation": "He → gets."
+        },
+        {
+          "prompt": "He ___ (brush) his teeth",
+          "answers": ["brushes"],
+          "explanation": "Brush tận cùng -sh → brushes."
+        },
+        {
+          "prompt": "and ___ (have) breakfast with his family.",
+          "answers": ["has"],
+          "explanation": "Have → has (đặc biệt)."
+        },
+        {
+          "prompt": "His mother ___ (cook) phở on Sundays.",
+          "answers": ["cooks"],
+          "explanation": "His mother = She → cooks."
+        },
+        {
+          "prompt": "Minh ___ (go) to school by bike.",
+          "answers": ["goes"],
+          "explanation": "Go tận cùng -o → goes."
+        },
+        {
+          "prompt": "Classes ___ (start) at 7:15.",
+          "answers": ["start"],
+          "explanation": "Classes là số nhiều → start, không thêm -s."
+        },
+        {
+          "prompt": "In the afternoon, he ___ (study) English with his friends.",
+          "answers": ["studies"],
+          "explanation": "Phụ âm + y → studies."
+        },
+        {
+          "prompt": "He ___ (not / like) maths.",
+          "answers": ["doesn’t like", "does not like"],
+          "explanation": "Phủ định với He: doesn’t + like (nguyên mẫu)."
+        },
+        {
+          "prompt": "In the evening, his parents ___ (watch) the news,",
+          "answers": ["watch"],
+          "explanation": "His parents = They → watch."
+        },
+        {
+          "prompt": "but Minh ___ (play) games.",
+          "answers": ["plays"],
+          "explanation": "Play: nguyên âm a + y → chỉ thêm -s: plays."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "title": "Cấp 4 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa (từ đúng hoặc cả câu đúng). Riêng câu có từ thừa, chỉ cần chạm vào từ thừa.",
+      "items": [
+        {
+          "sentence": "She speak English very well.",
+          "wrongIndex": 1,
+          "correction": "She speaks English very well.",
+          "accepted": ["speaks", "She speaks English very well."],
+          "explanation": "She → speaks."
+        },
+        {
+          "sentence": "My father don’t drink beer.",
+          "wrongIndex": 2,
+          "correction": "My father doesn’t drink beer.",
+          "accepted": [
+            "doesn’t",
+            "does not",
+            "My father doesn’t drink beer.",
+            "My father does not drink beer."
+          ],
+          "explanation": "My father = He → doesn’t."
+        },
+        {
+          "sentence": "Does he plays the guitar?",
+          "wrongIndex": 2,
+          "correction": "Does he play the guitar?",
+          "accepted": ["play", "Does he play the guitar?"],
+          "explanation": "Sau Does, động từ nguyên mẫu: play."
+        },
+        {
+          "sentence": "I am live in Ho Chi Minh City.",
+          "wrongIndex": 1,
+          "correction": "bỏ am",
+          "remove": true,
+          "explanation": "Bỏ am. Live là động từ thường: I live in Ho Chi Minh City."
+        },
+        {
+          "sentence": "He studys every night.",
+          "wrongIndex": 1,
+          "correction": "He studies every night.",
+          "accepted": ["studies", "He studies every night."],
+          "explanation": "Study → studies."
+        },
+        {
+          "sentence": "My friends likes music.",
+          "wrongIndex": 2,
+          "correction": "My friends like music.",
+          "accepted": ["like", "My friends like music."],
+          "explanation": "My friends là số nhiều → like."
+        },
+        {
+          "sentence": "She doesn’t has a bike.",
+          "wrongIndex": 2,
+          "correction": "She doesn’t have a bike.",
+          "accepted": [
+            "have",
+            "She doesn’t have a bike.",
+            "She does not have a bike."
+          ],
+          "explanation": "Sau doesn’t dùng have, không dùng has."
+        },
+        {
+          "sentence": "Do your sister work here?",
+          "wrongIndex": 0,
+          "correction": "Does your sister work here?",
+          "accepted": ["Does", "Does your sister work here?"],
+          "explanation": "Your sister = She → Does."
+        },
+        {
+          "sentence": "Is he like football?",
+          "wrongIndex": 0,
+          "correction": "Does he like football?",
+          "accepted": ["Does", "Does he like football?"],
+          "explanation": "Like là động từ thường → câu hỏi dùng Does."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "title": "Cấp 5 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["my mother", "works", "in", "a hospital"],
+          "answer": "My mother works in a hospital.",
+          "explanation": "Chủ ngữ + động từ có -s + nơi chốn."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["he", "doesn’t", "eat", "meat"],
+          "answer": "He doesn’t eat meat.",
+          "explanation": "S + doesn’t + V nguyên mẫu."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["does", "she", "speak", "English", "?"],
+          "answer": "Does she speak English?",
+          "explanation": "Does + S + V nguyên mẫu?"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["what time", "do", "you", "get up", "?"],
+          "answer": "What time do you get up?",
+          "explanation": "Wh- + do + S + V?"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["the shop", "opens", "at 8 a.m.", "every day"],
+          "answer": "The shop opens at 8 a.m. every day.",
+          "explanation": "Lịch cố định. The shop = It → opens."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["where", "does", "your brother", "live", "?"],
+          "answer": "Where does your brother live?",
+          "explanation": "Wh- + does + S + V nguyên mẫu?"
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "title": "Cấp 6 · Dịch sang tiếng Anh",
+      "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Tự kiểm tra: có thêm -s với He/She/It chưa?",
+      "items": [
+        {
+          "prompt": "Tôi sống ở Hà Nội.",
+          "answers": ["I live in Hanoi.", "I live in Ha Noi."],
+          "hint": "I → live (không thêm -s).",
+          "modelAnswer": "I live in Hanoi."
+        },
+        {
+          "prompt": "Chị gái tôi làm việc ở một ngân hàng.",
+          "answers": [
+            "My sister works in a bank.",
+            "My sister works at a bank.",
+            "My older sister works in a bank.",
+            "My older sister works at a bank.",
+            "My elder sister works in a bank.",
+            "My elder sister works at a bank.",
+            "My sister works for a bank."
+          ],
+          "hint": "My sister = She → works.",
+          "modelAnswer": "My sister works in a bank."
+        },
+        {
+          "prompt": "Anh ấy không thích cà phê.",
+          "answers": ["He doesn’t like coffee.", "He does not like coffee."],
+          "hint": "He + doesn’t + like.",
+          "modelAnswer": "He doesn’t like coffee."
+        },
+        {
+          "prompt": "Bạn có đi làm bằng xe máy không?",
+          "answers": [
+            "Do you go to work by motorbike?",
+            "Do you go to work by motorcycle?",
+            "Do you ride a motorbike to work?",
+            "Do you go to work by scooter?"
+          ],
+          "hint": "Do + you + go…?",
+          "modelAnswer": "Do you go to work by motorbike?"
+        },
+        {
+          "prompt": "Mặt trời mọc ở hướng đông.",
+          "answers": ["The sun rises in the east."],
+          "hint": "Sự thật → hiện tại đơn. The sun = It → rises.",
+          "modelAnswer": "The sun rises in the east."
+        },
+        {
+          "prompt": "Chuyến tàu khởi hành lúc 9 giờ tối.",
+          "answers": [
+            "The train leaves at 9 p.m.",
+            "The train leaves at 9 pm.",
+            "The train departs at 9 p.m.",
+            "The train departs at 9 pm.",
+            "The train leaves at 9 o’clock in the evening.",
+            "The train starts at 9 p.m."
+          ],
+          "hint": "Lịch trình cố định → hiện tại đơn: leaves.",
+          "modelAnswer": "The train leaves at 9 p.m."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "title": "Cấp 7 · IELTS Speaking Part 1: nói về bạn",
+      "instruction": "Ba câu hỏi IELTS Speaking Part 1: tự trả lời rồi so với câu mẫu. Tự kiểm tra: có thêm -s với He/She/It chưa?",
+      "items": [
+        {
+          "prompt": "IELTS: Do you work or are you a student?",
+          "rubric": "Trả lời đúng câu hỏi bằng hiện tại đơn; động từ thường với I không thêm -s; nếu nói về người khác thì thêm -s với He/She.",
+          "sample": "I’m a student. I study accounting at a university in Hanoi. / I work as a receptionist at a hotel."
+        },
+        {
+          "prompt": "IELTS: What do you usually do at weekends?",
+          "rubric": "Dùng hiện tại đơn và trạng từ tần suất (usually, often…); mô tả thói quen cuối tuần; nếu nói về người thân thì có -s.",
+          "sample": "I usually sleep late on Saturday. On Sunday I visit my parents and we have lunch together."
+        },
+        {
+          "prompt": "IELTS: Tell me about your hometown.",
+          "rubric": "Dùng hiện tại đơn; với It/My family đúng dạng (It is…, it has…, My family lives…); có ít nhất 2 thông tin về quê.",
+          "sample": "I come from Hue. It is a quiet city and it has many old buildings. My family lives near the Perfume River."
+        }
+      ]
+    }
+  ]
+}

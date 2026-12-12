@@ -1,0 +1,663 @@
+{
+  "id": "a2-13-like-love-hate-ving",
+  "slug": "like-love-hate-ving",
+  "title": "Bài 13: Like, love, hate + V-ing",
+  "level": "A2",
+  "order": 13,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Muốn nói “thích làm gì”, dùng động từ cảm xúc + V-ing",
+      "body": "Nói về sở thích. Trong tiếng Việt ta nói “tôi thích **đọc** sách”, động từ “đọc” giữ nguyên. Tiếng Anh thì khác: sau **like**, **love**, **enjoy**, **hate**… động từ thứ hai phải **thêm -ing**. Ta gọi dạng này là **V-ing** (danh động từ): biến một hành động thành “một việc” để thích hoặc ghét."
+    },
+    {
+      "type": "table",
+      "title": "Thang cảm xúc: từ rất thích đến ghét",
+      "headers": [
+        "Từ",
+        "Phiên âm",
+        "Mức thích",
+        "Nghĩa",
+        "Ví dụ (đuôi -ing)"
+      ],
+      "rows": [
+        ["love", "/lʌv/", "5 trên 5 tim", "rất thích, mê", "I love cooking."],
+        ["enjoy", "/ɪnˈdʒɔɪ/", "4 trên 5 tim", "thích thú, tận hưởng", "She enjoys swimming."],
+        ["like", "/laɪk/", "3 trên 5 tim", "thích", "We like walking."],
+        ["don’t mind", "/dəʊnt maɪnd/", "2 trên 5 tim", "không phiền, thấy bình thường", "I don’t mind waiting."],
+        ["don’t like", "/dəʊnt laɪk/", "1 trên 5 tim", "không thích", "He doesn’t like running."],
+        ["hate / can’t stand", "/heɪt/ /kɑːnt stænd/", "0 trên 5 tim", "ghét, không chịu nổi", "They hate getting up early."]
+      ]
+    },
+    {
+      "type": "example",
+      "en": "I like reading books.",
+      "vi": "Tôi thích đọc sách."
+    },
+    {
+      "type": "example",
+      "en": "She loves dancing.",
+      "vi": "Cô ấy rất thích nhảy."
+    },
+    {
+      "type": "example",
+      "en": "They hate getting up early.",
+      "vi": "Họ ghét dậy sớm."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Mẹo nhớ",
+      "body": "“Thích, ghét, mê, ngại: động từ sau thêm **-ing**.” Hãy nhìn thang cảm xúc ở trên: từ **love** (5 tim) xuống **hate** (0 tim)."
+    },
+    {
+      "type": "text",
+      "title": "Công thức: giống thì hiện tại đơn, chỉ thêm V-ing phía sau",
+      "body": "Like, love, enjoy, hate là **động từ thường**. Vì vậy câu phủ định và câu hỏi dùng **do / does**, và với He / She / It phải thêm **-s**."
+    },
+    {
+      "type": "text",
+      "title": "Câu khẳng định",
+      "body": "Công thức: **Chủ ngữ + like / love / enjoy / hate (+s) + V-ing + …**"
+    },
+    {
+      "type": "example",
+      "en": "I enjoy cooking.",
+      "vi": "Tôi thích nấu ăn."
+    },
+    {
+      "type": "example",
+      "en": "My brother likes playing games.",
+      "vi": "Em trai tôi thích chơi game.",
+      "note": "He → likes."
+    },
+    {
+      "type": "text",
+      "title": "Câu phủ định",
+      "body": "Công thức: **Chủ ngữ + don’t / doesn’t + like / enjoy… + V-ing**"
+    },
+    {
+      "type": "example",
+      "en": "I don’t like running.",
+      "vi": "Tôi không thích chạy bộ."
+    },
+    {
+      "type": "example",
+      "en": "She doesn’t enjoy shopping.",
+      "vi": "Cô ấy không thích đi mua sắm.",
+      "note": "Sau doesn’t: enjoy không có -s."
+    },
+    {
+      "type": "text",
+      "title": "Câu hỏi và trả lời ngắn",
+      "body": "Công thức: **Do / Does + chủ ngữ + like… + V-ing?**"
+    },
+    {
+      "type": "example",
+      "en": "Do you like swimming? – Yes, I do. / No, I don’t.",
+      "vi": "Bạn có thích bơi không? – Có. / Không."
+    },
+    {
+      "type": "example",
+      "en": "Does he enjoy travelling? – Yes, he does.",
+      "vi": "Anh ấy có thích đi du lịch không? – Có."
+    },
+    {
+      "type": "table",
+      "title": "Các từ cùng nhóm (đều + V-ing)",
+      "headers": [
+        "Từ",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        ["love", "rất thích, mê", "I love listening to music."],
+        ["enjoy", "thích thú, tận hưởng", "We enjoy walking in the park."],
+        ["like", "thích", "He likes taking photos."],
+        ["prefer", "thích … hơn", "I prefer reading to watching TV."],
+        ["don’t mind", "không phiền, thấy bình thường", "I don’t mind waiting."],
+        ["don’t like", "không thích", "She doesn’t like driving."],
+        ["hate", "ghét", "They hate doing homework."],
+        ["can’t stand", "không chịu nổi", "I can’t stand waiting in traffic."]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Thích một đồ vật?",
+      "body": "Sau like/love/hate cũng có thể là **danh từ**: I like **music**. She loves **cats**. Chỉ khi là **hành động** thì mới cần V-ing."
+    },
+    {
+      "type": "table",
+      "title": "Cách thêm -ing: bốn quy tắc chính tả",
+      "headers": [
+        "Quy tắc",
+        "Ví dụ"
+      ],
+      "rows": [
+        ["1. Thông thường: thêm -ing", "read → reading, play → playing, watch → watching"],
+        ["2. Tận cùng -e câm: bỏ e, thêm -ing", "dance → dancing, write → writing, ride → riding (nhưng see → seeing)"],
+        ["3. Một nguyên âm + một phụ âm cuối (từ ngắn): gấp đôi phụ âm", "swim → swimming, run → running, shop → shopping, get → getting, sit → sitting"],
+        ["4. Tận cùng -ie: đổi thành y, thêm -ing", "lie → lying, die → dying"]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "warning",
+      "title": "Lưu ý",
+      "body": "Không gấp đôi w, x, y: play → playing, fix → fixing, snow → snowing. Travel: tiếng Anh Anh viết **travelling**, Anh Mỹ viết **traveling**, đều đúng."
+    },
+    {
+      "type": "text",
+      "title": "V-ing hay to V? Ba nhóm cần nhớ",
+      "body": "Không phải động từ nào cũng giống nhau. Hãy nhớ ba nhóm dưới đây."
+    },
+    {
+      "type": "text",
+      "title": "Nhóm 1: CHỈ dùng V-ing",
+      "body": "**enjoy, don’t mind, can’t stand, be interested in, be good at, be fond of**"
+    },
+    {
+      "type": "example",
+      "en": "I enjoy swimming.",
+      "vi": "Tôi thích bơi.",
+      "note": "Sai: I enjoy to swim."
+    },
+    {
+      "type": "example",
+      "en": "She is interested in learning Korean.",
+      "vi": "Cô ấy quan tâm đến việc học tiếng Hàn.",
+      "note": "Sau giới từ in, at, of… luôn là V-ing."
+    },
+    {
+      "type": "text",
+      "title": "Nhóm 2: V-ing hoặc to V đều được",
+      "body": "**like, love, hate, prefer** nghĩa gần như nhau. Khi nói về **sở thích chung**, dùng V-ing tự nhiên hơn, nhất là trong IELTS."
+    },
+    {
+      "type": "example",
+      "en": "I like reading. = I like to read.",
+      "vi": "Tôi thích đọc sách."
+    },
+    {
+      "type": "text",
+      "title": "Nhóm 3: would like / would love = MUỐN → to V",
+      "body": "Thêm **would** (viết tắt ’d) thì nghĩa đổi thành “muốn” (một lần, trong tương lai), và phải dùng **to V**."
+    },
+    {
+      "type": "example",
+      "en": "I like travelling.",
+      "vi": "Tôi thích đi du lịch.",
+      "note": "Sở thích chung."
+    },
+    {
+      "type": "example",
+      "en": "I’d like to travel to Japan.",
+      "vi": "Tôi muốn đi du lịch Nhật Bản.",
+      "note": "Mong muốn."
+    },
+    {
+      "type": "text",
+      "title": "Prefer: thích A hơn B",
+      "body": "Công thức: **prefer + V-ing + to + V-ing**. Dùng **to**, không dùng than."
+    },
+    {
+      "type": "example",
+      "en": "I prefer walking to driving.",
+      "vi": "Tôi thích đi bộ hơn lái xe."
+    },
+    {
+      "type": "example",
+      "en": "She prefers tea to coffee.",
+      "vi": "Cô ấy thích trà hơn cà phê."
+    },
+    {
+      "type": "text",
+      "title": "Dấu hiệu nhận biết",
+      "body": "**1. Thấy động từ chỉ cảm xúc → động từ sau thêm -ing:** love, like, enjoy, prefer, don’t mind, hate, can’t stand.\n**2. Thấy giới từ → động từ sau thêm -ing:** interested **in**, good **at**, fond **of**, keen **on**, **into** (I’m into cooking = tôi mê nấu ăn).\n**3. Thấy would / ’d → to V:** I’d like **to** go…, Would you like **to** come…?\n**4. Câu hỏi về sở thích:** What do you like doing in your free time? (Bạn thích làm gì lúc rảnh?) · Do you enjoy cooking? (Bạn có thích nấu ăn không?)"
+    },
+    {
+      "type": "text",
+      "title": "Dùng trong IELTS Speaking Part 1",
+      "body": "Part 1 hỏi rất nhiều về sở thích. Công thức trả lời dễ nhớ: **trả lời + lý do + ví dụ**, 2 đến 3 câu, và đổi từ (love, enjoy, don’t mind) thay vì lặp lại “like”."
+    },
+    {
+      "type": "example",
+      "en": "Yes, I do. I really enjoy reading novels, especially before bed, because it helps me relax.",
+      "vi": "Có. Tôi rất thích đọc tiểu thuyết, nhất là trước khi ngủ, vì nó giúp tôi thư giãn.",
+      "note": "Câu hỏi: Do you like reading?"
+    },
+    {
+      "type": "example",
+      "en": "I love going out with my friends. We usually go to a café. I also don’t mind staying at home and cooking.",
+      "vi": "Tôi rất thích đi chơi với bạn. Chúng tôi thường đi cà phê. Tôi cũng không ngại ở nhà nấu ăn.",
+      "note": "Câu hỏi: What do you like doing at the weekend?"
+    },
+    {
+      "type": "example",
+      "en": "Yes, I hate doing housework, especially washing the dishes.",
+      "vi": "Có, tôi ghét làm việc nhà, nhất là rửa bát.",
+      "note": "Câu hỏi: Is there anything you don’t like doing?"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Cụm “ăn điểm” dễ dùng",
+      "body": "I’m really **into** + V-ing (tôi rất mê) · I’m **keen on** + V-ing · I’m **a big fan of** + V-ing / N · I **can’t stand** + V-ing."
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        ["I like read books.", "I like reading books.", "Sau like, động từ phải ở dạng V-ing (hoặc to V), không để nguyên mẫu."],
+        ["I enjoy to swim.", "I enjoy swimming.", "Enjoy chỉ đi với V-ing."],
+        ["She like cooking.", "She likes cooking.", "She/He/It → likes, loves, enjoys (thêm -s)."],
+        ["I am enjoy playing games.", "I enjoy playing games.", "Enjoy là động từ thường, không thêm am/is/are."],
+        ["I would like going to Japan.", "I would like to go to Japan.", "Would like = muốn → to V."],
+        ["I prefer tea than coffee.", "I prefer tea to coffee.", "Prefer A to B, không dùng than."],
+        ["I like very much football.", "I like football very much.", "Very much đứng cuối câu, sau đồ vật/hoạt động."],
+        ["I interested in cooking.", "I am interested in cooking.", "Interested là tính từ, cần am/is/are phía trước."],
+        ["swiming, runing, danceing", "swimming, running, dancing", "Nhớ quy tắc chính tả: gấp đôi phụ âm, bỏ e câm."]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Trường hợp",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        ["Khẳng định", "S + like/love/enjoy/hate(+s) + V-ing", "She loves singing."],
+        ["Phủ định", "S + don’t/doesn’t + like + V-ing", "I don’t like running."],
+        ["Câu hỏi", "Do/Does + S + like + V-ing?", "Do you like cooking?"],
+        ["Chỉ V-ing", "enjoy, don’t mind, can’t stand + V-ing", "I don’t mind waiting."],
+        ["Sau giới từ", "interested in / good at + V-ing", "He’s good at drawing."],
+        ["Thích hơn", "prefer + V-ing + to + V-ing", "I prefer walking to driving."],
+        ["Muốn", "would like / ’d like + to V", "I’d like to visit Hue."]
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "title": "Cấp 1 · Nhận biết",
+      "instruction": "Chạm vào động từ dạng V-ing đứng sau từ chỉ cảm xúc.",
+      "items": [
+        {
+          "sentence": "I love listening to music.",
+          "answerIndex": 2,
+          "explanation": "Love + V-ing: listening."
+        },
+        {
+          "sentence": "My sister enjoys cooking for the family.",
+          "answerIndex": 3,
+          "explanation": "Enjoy + V-ing: cooking."
+        },
+        {
+          "sentence": "They hate getting up early.",
+          "answerIndex": 2,
+          "explanation": "get → getting (gấp đôi t)."
+        },
+        {
+          "sentence": "Do you like swimming in the sea?",
+          "answerIndex": 3,
+          "explanation": "swim → swimming (gấp đôi m)."
+        },
+        {
+          "sentence": "He doesn’t mind waiting for the bus.",
+          "answerIndex": 3,
+          "explanation": "Don’t / doesn’t mind + V-ing."
+        },
+        {
+          "sentence": "We can’t stand watching horror films.",
+          "answerIndex": 3,
+          "explanation": "Can’t stand + V-ing."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "title": "Cấp 2 · Chọn đáp án đúng",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "I enjoy ___ books in the evening.",
+          "options": ["read", "reading", "to read"],
+          "answer": 1,
+          "explanation": "Enjoy chỉ đi với V-ing."
+        },
+        {
+          "prompt": "She ___ playing badminton.",
+          "options": ["like", "likes", "liking"],
+          "answer": 1,
+          "explanation": "She → likes (thêm -s)."
+        },
+        {
+          "prompt": "dance + -ing = ?",
+          "options": ["danceing", "dancing", "danccing"],
+          "answer": 1,
+          "explanation": "Tận cùng -e câm: bỏ e rồi thêm -ing."
+        },
+        {
+          "prompt": "run + -ing = ?",
+          "options": ["runing", "running", "runeing"],
+          "answer": 1,
+          "explanation": "Một nguyên âm + một phụ âm cuối: gấp đôi phụ âm → running."
+        },
+        {
+          "prompt": "I don’t mind ___ the dishes.",
+          "options": ["washing", "to wash", "wash"],
+          "answer": 0,
+          "explanation": "Don’t mind chỉ đi với V-ing."
+        },
+        {
+          "prompt": "I’d like ___ a coffee, please.",
+          "options": ["having", "to have", "have"],
+          "answer": 1,
+          "explanation": "’d like = would like = muốn → to V."
+        },
+        {
+          "prompt": "___ you like cooking? – Yes, I do.",
+          "options": ["Are", "Do", "Does"],
+          "answer": 1,
+          "explanation": "Like là động từ thường, câu hỏi với you dùng Do."
+        },
+        {
+          "prompt": "I prefer walking ___ driving.",
+          "options": ["than", "to", "for"],
+          "answer": 1,
+          "explanation": "Prefer A to B."
+        },
+        {
+          "prompt": "My brother is interested ___ taking photos.",
+          "options": ["on", "in", "at"],
+          "answer": 1,
+          "explanation": "Interested in + V-ing."
+        },
+        {
+          "prompt": "Câu nào đúng?",
+          "options": [
+            "I like very much football.",
+            "I like football very much.",
+            "I very much like play football."
+          ],
+          "answer": 1,
+          "explanation": "Very much đứng cuối câu, sau football."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "title": "Cấp 3 · Điền vào đoạn văn",
+      "instruction": "Đọc đoạn văn của Minh (Hi, I’m Minh). Bảy câu dưới đây nối tiếp nhau thành một đoạn. Viết dạng đúng của từ trong ngoặc.",
+      "items": [
+        {
+          "prompt": "In my free time, I love ___ (play) football with my friends.",
+          "answers": ["playing", "to play"],
+          "explanation": "Love + V-ing (to play cũng đúng, nhưng playing tự nhiên hơn khi nói sở thích)."
+        },
+        {
+          "prompt": "I also enjoy ___ (swim) at the weekend.",
+          "answers": ["swimming"],
+          "explanation": "Enjoy chỉ + V-ing. swim → swimming."
+        },
+        {
+          "prompt": "My sister Lan ___ (like) dancing,",
+          "answers": ["likes"],
+          "explanation": "My sister Lan = she → likes."
+        },
+        {
+          "prompt": "but she hates ___ (get) up early.",
+          "answers": ["getting", "to get"],
+          "explanation": "Hate + V-ing. get → getting."
+        },
+        {
+          "prompt": "My parents don’t mind ___ (cook) dinner for us.",
+          "answers": ["cooking"],
+          "explanation": "Don’t mind chỉ + V-ing."
+        },
+        {
+          "prompt": "I prefer reading comics ___ (to / than) watching TV.",
+          "answers": ["to"],
+          "explanation": "Prefer A to B."
+        },
+        {
+          "prompt": "Next summer, I would like ___ (visit) Da Nang.",
+          "answers": ["to visit"],
+          "explanation": "Would like = muốn → to V."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "title": "Cấp 4 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa (từ đúng hoặc cả câu đúng).",
+      "items": [
+        {
+          "sentence": "I like read books.",
+          "wrongIndex": 2,
+          "correction": "I like reading books.",
+          "accepted": [
+            "reading",
+            "to read",
+            "I like reading books.",
+            "I like to read books."
+          ],
+          "explanation": "Sau like dùng V-ing (hoặc to V)."
+        },
+        {
+          "sentence": "She enjoys to cook.",
+          "wrongIndex": 2,
+          "correction": "She enjoys cooking.",
+          "accepted": ["She enjoys cooking."],
+          "explanation": "Enjoy chỉ đi với V-ing."
+        },
+        {
+          "sentence": "My mother love gardening.",
+          "wrongIndex": 2,
+          "correction": "My mother loves gardening.",
+          "accepted": ["loves", "My mother loves gardening."],
+          "explanation": "My mother = she → loves."
+        },
+        {
+          "sentence": "I don’t mind to help you.",
+          "wrongIndex": 3,
+          "correction": "I don’t mind helping you.",
+          "accepted": [
+            "I don’t mind helping you.",
+            "I do not mind helping you."
+          ],
+          "explanation": "Don’t mind + V-ing."
+        },
+        {
+          "sentence": "He is enjoy playing games.",
+          "wrongIndex": 1,
+          "correction": "He enjoys playing games.",
+          "accepted": ["He enjoys playing games."],
+          "explanation": "Enjoy là động từ thường: bỏ is, thêm -s."
+        },
+        {
+          "sentence": "I would like going to Japan.",
+          "wrongIndex": 3,
+          "correction": "I would like to go to Japan.",
+          "accepted": [
+            "I would like to go to Japan.",
+            "I’d like to go to Japan."
+          ],
+          "explanation": "Would like = muốn → to V."
+        },
+        {
+          "sentence": "I prefer tea than coffee.",
+          "wrongIndex": 3,
+          "correction": "I prefer tea to coffee.",
+          "accepted": ["to", "I prefer tea to coffee."],
+          "explanation": "Prefer A to B, không dùng than."
+        },
+        {
+          "sentence": "We love swiming in the river.",
+          "wrongIndex": 2,
+          "correction": "We love swimming in the river.",
+          "accepted": ["swimming", "We love swimming in the river."],
+          "explanation": "swim → swimming (gấp đôi m)."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "title": "Cấp 5 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["I", "really", "enjoy", "listening", "to music"],
+          "answer": "I really enjoy listening to music.",
+          "explanation": "Really đứng trước enjoy; enjoy + V-ing."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["she", "doesn’t", "like", "getting up", "early"],
+          "answer": "She doesn’t like getting up early.",
+          "explanation": "Phủ định: doesn’t + like + V-ing."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["do", "you", "like", "cooking", "?"],
+          "answer": "Do you like cooking?",
+          "explanation": "Câu hỏi: Do + you + like + V-ing?"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["my father", "can’t stand", "waiting", "in traffic"],
+          "answer": "My father can’t stand waiting in traffic.",
+          "explanation": "Can’t stand + V-ing."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["I", "prefer", "walking", "to", "driving"],
+          "answer": "I prefer walking to driving.",
+          "explanation": "Prefer V-ing to V-ing."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["I", "would like", "to learn", "the guitar"],
+          "answer": "I would like to learn the guitar.",
+          "explanation": "Would like + to V."
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "title": "Cấp 6 · Dịch sang tiếng Anh",
+      "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Nếu khác câu mẫu, hãy tự so sánh: đã dùng V-ing chưa, có thêm -s với He/She chưa?",
+      "items": [
+        {
+          "prompt": "Tôi rất thích đọc sách.",
+          "answers": [
+            "I love reading books.",
+            "I love reading.",
+            "I really like reading books.",
+            "I really like reading.",
+            "I really enjoy reading.",
+            "I really enjoy reading books.",
+            "I like reading books very much.",
+            "I like reading very much.",
+            "I love to read books.",
+            "I love to read."
+          ],
+          "hint": "Love / really like / really enjoy + V-ing.",
+          "modelAnswer": "I love reading books."
+        },
+        {
+          "prompt": "Em gái tôi thích vẽ tranh.",
+          "answers": [
+            "My sister likes drawing.",
+            "My younger sister likes drawing.",
+            "My little sister likes drawing.",
+            "My sister likes painting.",
+            "My younger sister likes painting.",
+            "My little sister likes painting.",
+            "My sister likes drawing pictures.",
+            "My younger sister likes drawing pictures.",
+            "My little sister likes drawing pictures."
+          ],
+          "hint": "Sister = she → likes. Vẽ tranh = drawing / painting.",
+          "modelAnswer": "My sister likes drawing."
+        },
+        {
+          "prompt": "Tôi không thích dậy sớm.",
+          "answers": [
+            "I don’t like getting up early.",
+            "I do not like getting up early.",
+            "I don’t like waking up early.",
+            "I do not like waking up early.",
+            "I don’t like to get up early.",
+            "I do not like to get up early.",
+            "I don’t like to wake up early.",
+            "I do not like to wake up early."
+          ],
+          "hint": "Don’t like + V-ing. get → getting.",
+          "modelAnswer": "I don’t like getting up early."
+        },
+        {
+          "prompt": "Bạn có thích nấu ăn không?",
+          "answers": [
+            "Do you like cooking?",
+            "Do you enjoy cooking?",
+            "Do you like to cook?"
+          ],
+          "hint": "Câu hỏi: Do you like + V-ing?",
+          "modelAnswer": "Do you like cooking?"
+        },
+        {
+          "prompt": "Tôi thích đi bộ hơn lái xe.",
+          "answers": ["I prefer walking to driving."],
+          "hint": "Prefer V-ing to V-ing.",
+          "modelAnswer": "I prefer walking to driving."
+        },
+        {
+          "prompt": "Tôi muốn học tiếng Nhật.",
+          "answers": [
+            "I would like to learn Japanese.",
+            "I’d like to learn Japanese.",
+            "I would like to study Japanese.",
+            "I’d like to study Japanese.",
+            "I want to learn Japanese.",
+            "I want to study Japanese."
+          ],
+          "hint": "“Muốn” = would like / want + to V.",
+          "modelAnswer": "I would like to learn Japanese."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "title": "Cấp 7 · IELTS Speaking Part 1: nói về sở thích",
+      "instruction": "Ba câu hỏi IELTS thật: viết 2 đến 3 câu về bạn rồi đọc to, sau đó so với câu mẫu. Tự kiểm tra: đã dùng V-ing sau love / like / enjoy chưa? Có lý do hoặc ví dụ chưa?",
+      "items": [
+        {
+          "prompt": "IELTS: Do you like reading?",
+          "rubric": "Trả lời Yes/No trước; dùng love/enjoy/like + V-ing đúng dạng (có -s với He/She); có lý do hoặc ví dụ.",
+          "sample": "Yes, I do. I really enjoy reading novels, especially before bed, because it helps me relax."
+        },
+        {
+          "prompt": "IELTS: What do you like doing in your free time?",
+          "rubric": "Dùng ít nhất hai động từ cảm xúc khác nhau (love, enjoy, don’t like…) + V-ing; không lặp lại “like”; có thể thêm một ví dụ.",
+          "sample": "I love listening to music and I enjoy going for a walk in the park. I don’t really like watching TV."
+        },
+        {
+          "prompt": "IELTS: Is there anything you don’t like doing?",
+          "rubric": "Dùng hate / don’t like / can’t stand + V-ing; có ví dụ cụ thể hoặc một việc bạn không ngại (don’t mind + V-ing).",
+          "sample": "Yes, I hate doing housework, especially washing the dishes. But I don’t mind cooking."
+        }
+      ]
+    }
+  ]
+}
