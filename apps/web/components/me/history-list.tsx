@@ -1,10 +1,12 @@
+import { PASS_SCORE, type HistoryItem } from "@ielts/shared";
 import Link from "next/link";
-import type { HistoryItem } from "@ielts/shared";
+import { Mascot } from "../practice/mascot";
 
 export const HistoryList = ({ items, startHref }: { items: readonly HistoryItem[]; startHref: string | null }) => {
   if (items.length === 0) {
     return (
       <div className="empty">
+        <Mascot mood="happy" size={72} />
         <p>Bạn chưa làm bài nào. Bắt đầu với bài đầu tiên.</p>
         {startHref ? (
           <Link className="btn" href={startHref}>
@@ -15,33 +17,36 @@ export const HistoryList = ({ items, startHref }: { items: readonly HistoryItem[
     );
   }
   return (
-    <div className="me-card">
+    <section className="card me-card">
       <h2>Lịch sử làm bài</h2>
-      <ul className="lessons">
+      <ul className="hist-list">
         {items.map((item) => {
+          const passed = item.score >= PASS_SCORE;
           const body = (
             <>
-              <span className="lesson-title">
+              <span className="hist-title">
                 {item.title}
-                <br />
-                <span className="muted">{item.when}</span>
+                <span className="muted hist-when">{item.when}</span>
               </span>
-              <span className="badge">{item.score}%</span>
+              <span className="hist-score">
+                <span className={`ppill ${passed ? "ok" : "no"}`}>{passed ? "Đạt" : "Chưa đạt"}</span>
+                <span>{item.score}%</span>
+              </span>
             </>
           );
           return (
             <li key={item.id}>
               {item.href ? (
-                <Link className="lesson-row" href={item.href}>
+                <Link className="hrow" href={item.href}>
                   {body}
                 </Link>
               ) : (
-                <div className="lesson-row">{body}</div>
+                <div className="hrow">{body}</div>
               )}
             </li>
           );
         })}
       </ul>
-    </div>
+    </section>
   );
 };

@@ -5,7 +5,7 @@ import Script from "next/script";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { syncAccount } from "../lib/account-sync";
-import { mergeNotice } from "../lib/merge-guest";
+import { mergeNotice, PROGRESS_CHANGED_EVENT } from "../lib/merge-guest";
 import { LOGOUT_ERROR_MESSAGE, flushBeforeLogout, logoutAndClear, unsentMessage } from "../lib/logout-flow";
 import { decideAuthMode, extractCredential, GSI_SCRIPT_SRC, LOGIN_ERROR_MESSAGE } from "../lib/auth-ui";
 import { fetchSession, loginWithGoogle, logout, MOCK_ENABLED, mockLogin, sendSyncJob } from "../lib/session";
@@ -61,7 +61,10 @@ export const AuthMenu = () => {
       if (me) {
         setUser(me);
         setError(null);
-        void merge(me).finally(() => router.refresh());
+        void merge(me).finally(() => {
+          window.dispatchEvent(new Event(PROGRESS_CHANGED_EVENT));
+          router.refresh();
+        });
       } else {
         setError(LOGIN_ERROR_MESSAGE);
       }
@@ -89,7 +92,7 @@ export const AuthMenu = () => {
     const id = window.google?.accounts.id;
     if (mode !== "google" || !CLIENT_ID || !scriptLoaded || !ready || user || !id || !buttonRef.current) return;
     id.initialize({ client_id: CLIENT_ID, callback: (r) => void onCredential(r) });
-    id.renderButton(buttonRef.current, { type: "standard", theme: "outline", size: "large", text: "signin_with", locale: "vi", width: 260 });
+    id.renderButton(buttonRef.current, { type: "standard", theme: "outline", size: "large", text: "signin_with", locale: "vi", width: 220 });
   }, [mode, scriptLoaded, ready, user, onCredential]);
 
   const onMock = async () => {
@@ -111,6 +114,7 @@ export const AuthMenu = () => {
         setUser(null);
         setNotice(null);
         setError(null);
+        window.dispatchEvent(new Event(PROGRESS_CHANGED_EVENT));
         router.refresh();
       } else {
         setError(LOGOUT_ERROR_MESSAGE); // data is kept
@@ -138,7 +142,10 @@ export const AuthMenu = () => {
       {mode === "google" && !user ? <Script src={GSI_SCRIPT_SRC} strategy="afterInteractive" onLoad={() => setScriptLoaded(true)} onError={() => setError(LOGIN_ERROR_MESSAGE)} /> : null}
       {!ready ? null : user ? (
         <>
-          <span className="auth-name">{user.name ?? user.email}</span>
+          <span className="avatar">
+            <span className="av" aria-hidden="true">{(user.name ?? user.email).trim().charAt(0).toUpperCase()}</span>
+            <span className="auth-name">{user.name ?? user.email}</span>
+          </span>
           {unsent !== null ? (
             <div role="alertdialog" aria-label="Xác nhận đăng xuất" className="auth-confirm">
               <p>{unsentMessage(unsent)}</p>
@@ -156,9 +163,10 @@ export const AuthMenu = () => {
           )}
         </>
       ) : mode === "google" ? (
-        <div ref={buttonRef} />
+        <div ref={buttonRef} className="gsi-slot" />
       ) : mode === "mock" ? (
-        <button type="button" className="btn btn-small" onClick={() => void onMock()} disabled={busy}>
+        <button type="button" className="google" onClick={() => void onMock()} disabled={busy}>
+          <span className="g" aria-hidden="true" />
           Đăng nhập thử (dev)
         </button>
       ) : process.env.NODE_ENV === "development" ? (

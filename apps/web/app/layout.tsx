@@ -1,23 +1,30 @@
+import { Nunito } from "next/font/google";
 import type { ReactNode } from "react";
-import { AdminLink } from "../components/admin/admin-link";
 import { AuthMenu } from "../components/auth-menu";
+import { HeaderStats } from "../components/header-stats";
+import { MainNav } from "../components/main-nav";
+import { Mascot } from "../components/practice/mascot";
 import "./globals.css";
 
 export const metadata = { title: "IELTS Practice" };
 
+const nunito = Nunito({ subsets: ["latin", "vietnamese"], weight: ["600", "700", "800", "900"], display: "swap", variable: "--font-nunito" });
+
 const RootLayout = ({ children }: { children: ReactNode }) => (
-  <html lang="vi">
+  <html lang="vi" className={nunito.variable}>
     <body>
       <header className="site-header">
-        <a href="/" className="site-title">
-          IELTS Practice
-        </a>
-        <nav className="site-nav" aria-label="Điều hướng chính">
-          <a href="/roadmap">Lộ trình</a>
-          <a href="/me">Của tôi</a>
-          <AdminLink />
-        </nav>
-        <AuthMenu />
+        <div className="site-header-in">
+          <a href="/" className="site-title">
+            <Mascot mood="happy" size={34} />
+            <span>IELTS Practice</span>
+          </a>
+          <MainNav />
+          <div className="header-right">
+            <HeaderStats />
+            <AuthMenu />
+          </div>
+        </div>
       </header>
       <main className="page">{children}</main>
       <footer className="site-footer"><a href="/privacy">Chính sách quyền riêng tư</a></footer>

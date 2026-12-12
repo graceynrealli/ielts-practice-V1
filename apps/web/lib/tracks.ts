@@ -38,3 +38,13 @@ export const STATUS_LABELS = {
 
 export const statusOf = (entry: ProgressEntry | undefined): keyof typeof STATUS_LABELS =>
   entry?.status ?? "not_started";
+
+export type NodeState = "done" | "current" | "todo";
+
+/** Path node look: completed is done, the lesson "Học tiếp" points at is current, the rest wait. */
+export const nodeState = (entry: ProgressEntry | undefined, isNext: boolean): NodeState =>
+  entry?.status === "completed" ? "done" : isNext ? "current" : "todo";
+
+/** Sideways shift of each node so the path winds (in px, repeats every 6). */
+export const PATH_OFFSETS: readonly number[] = [0, -46, 46, -30, 30, 0];
+export const pathOffset = (index: number): number => PATH_OFFSETS[index % PATH_OFFSETS.length] ?? 0;

@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SectionView } from "../../../components/lesson-sections";
+import { LessonViewer } from "../../../components/lesson-viewer";
 import { fetchLesson } from "../../../lib/api";
+import { LEVEL_LABELS } from "../../../lib/tracks";
 
 export const dynamic = "force-dynamic";
 
@@ -9,23 +9,16 @@ const LessonPage = async ({ params }: { params: Promise<{ slug: string }> }) => 
   const lesson = await fetchLesson((await params).slug);
   if (!lesson) notFound();
 
-  const questionCount = lesson.exercises.reduce((sum, ex) => sum + ex.items.length, 0);
+  const questions = lesson.exercises.reduce((sum, ex) => sum + ex.items.length, 0);
 
   return (
-    <article>
-      <Link href="/roadmap" className="back">← Lộ trình</Link>
-      <h1>{lesson.title}</h1>
-      {lesson.sections.map((section, index) => (
-        <SectionView key={index} section={section} />
-      ))}
-      {questionCount > 0 && (
-        <section className="block">
-          <h2>Bài tập</h2>
-          <p>{lesson.exercises.length} cấp, {questionCount} câu.</p>
-          <Link href={`/lessons/${lesson.slug}/practice`} className="btn">Làm bài tập</Link>
-        </section>
-      )}
-    </article>
+    <LessonViewer
+      slug={lesson.slug}
+      title={lesson.title}
+      levelLabel={LEVEL_LABELS[lesson.level]}
+      sections={lesson.sections}
+      practice={questions > 0 ? { levels: lesson.exercises.length, questions } : null}
+    />
   );
 };
 
