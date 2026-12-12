@@ -1,0 +1,92 @@
+import { ApiError, type AttemptCreate, type ProgressUpdate } from "@ielts/shared";
+import type { StorageLike } from "./local-store";
+
+/** Results of a signed-in learner that the server has not confirmed yet (AC16). */
+export const QUEUE_KEY = "ielts-sync-queue-v1";
+
+export interface SyncJob {
+  /** Same id as `attempt.clientAttemptId`: the server and this queue both use it to ignore repeats. */
+  clientAttemptId: string;
+  attempt: AttemptCreate;
+  /** Set for a full run: completes the lesson on the server. null for a retry. */
+  progress: ProgressUpdate | null;
+}
+
+export type SendJob = (job: SyncJob) => Promise<void>;
+
+export interface FlushResult {
+  sent: number;
+  /** Rejected for good (4xx other than 401/408/429): retrying cannot help, so the job is removed. */
+  dropped: number;
+  pending: number;
+}
+
+const isJob = (v: unknown): v is SyncJob =>
+  typeof v === "object" && v !== null && typeof (v as { clientAttemptId?: unknown }).clientAttemptId === "string" &&
+  typeof (v as { attempt?: unknown }).attempt === "object";
+
+export const readQueue = (storage: StorageLike): SyncJob[] => {
+  try {
+    const raw = storage.getItem(QUEUE_KEY);
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.filter(isJob) : [];
+  } catch {
+    return [];
+  }
+};
+
+const writeQueue = (storage: StorageLike, jobs: readonly SyncJob[]): boolean => {
+  try {
+    if (jobs.length === 0) storage.removeItem(QUEUE_KEY);
+    else storage.setItem(QUEUE_KEY, JSON.stringify(jobs));
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/** Adds a job unless one with the same clientAttemptId is already waiting. false when it could not be stored. */
+export const enqueue = (storage: StorageLike, job: SyncJob): boolean => {
+  const jobs = readQueue(storage);
+  if (jobs.some((j) => j.clientAttemptId === job.clientAttemptId)) return true;
+  return writeQueue(storage, [...jobs, job]);
+};
+
+const remove = (storage: StorageLike, clientAttemptId: string): void => {
+  writeQueue(storage, readQueue(storage).filter((j) => j.clientAttemptId !== clientAttemptId));
+};
+
+/** Network failure, 5xx, 401 (not signed in yet), 408, 429: keep the job and try again later. */
+export const isRetryable = (error: unknown): boolean => {
+  if (!(error instanceof ApiError)) return true;
+  return error.status >= 500 || error.status === 401 || error.status === 408 || error.status === 429;
+};
+
+let inflight: Promise<FlushResult> | null = null;
+
+/**
+ * Sends waiting jobs oldest first. Stops at the first retryable error so order is kept and a dead
+ * network is not hammered. Only one flush runs at a time, so one job is never sent twice at once.
+ */
+export const flushQueue = (storage: StorageLike, send: SendJob): Promise<FlushResult> => {
+  if (inflight) return inflight;
+  const run = (async (): Promise<FlushResult> => {
+    let sent = 0;
+    let dropped = 0;
+    for (const job of readQueue(storage)) {
+      try {
+        await send(job);
+        sent += 1;
+      } catch (error) {
+        if (isRetryable(error)) break;
+        dropped += 1;
+      }
+      remove(storage, job.clientAttemptId);
+    }
+    return { sent, dropped, pending: readQueue(storage).length };
+  })().finally(() => {
+    inflight = null;
+  });
+  inflight = run;
+  return run;
+};
