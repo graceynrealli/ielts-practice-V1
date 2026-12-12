@@ -5,6 +5,7 @@ export * from "./grading";
 export * from "./practice";
 export * from "./api";
 export * from "./merge";
+export * from "./progress";
 
 export const trackSchema = z.enum(["ielts", "cefr", "grammar"]);
 export type Track = z.infer<typeof trackSchema>;
