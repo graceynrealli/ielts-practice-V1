@@ -17,7 +17,7 @@ export interface MergeApi {
 
 export type MergeOutcome =
   | { status: "none" } // nothing on this device to merge
-  | { status: "merged"; lessons: number } // AC12: guest data removed
+  | { status: "merged"; lessons: number; skipped: number } // AC12: guest data removed; skipped = lessons the server refused for good
   | { status: "failed" }; // AC13: guest data kept, retried on next open
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -85,7 +85,7 @@ export const mergeGuestIntoAccount = (storage: StorageLike, api: MergeApi): Prom
       }
       const lessons = new Set(guest.progress.map((p) => p.lessonId).filter((id) => !unknown.has(id))).size;
       clearGuest(storage);
-      return { status: "merged", lessons };
+      return { status: "merged", lessons, skipped: unknown.size };
     } catch {
       return { status: "failed" };
     }
@@ -116,17 +116,19 @@ export const clearDeviceData = (storage: StorageLike): void => {
 };
 
 /**
- * Call once the signed-in user is known. If the waiting jobs belong to another account they are dropped;
- * otherwise the queue is tagged with this user. Jobs with no owner yet are taken by the current user.
+ * Call once the signed-in user is known. Waiting jobs of another account, or with no known owner, are dropped
+ * (they must never be sent as someone else's); the queue is tagged with this user only when it is empty.
  */
 export const claimQueue = (storage: StorageLike, userId: string): void => {
   try {
     const owner = storage.getItem(QUEUE_OWNER_KEY);
-    if (owner !== null && owner !== userId) storage.removeItem(QUEUE_KEY);
-    if (owner !== userId) storage.setItem(QUEUE_OWNER_KEY, userId);
+    if (owner === userId) return;
+    storage.removeItem(QUEUE_KEY);
+    storage.setItem(QUEUE_OWNER_KEY, userId);
   } catch {
     // ignore
   }
 };
 
-export const mergeNotice = (lessons: number): string => `Đã gộp tiến độ của bạn: ${lessons} bài.`;
+export const mergeNotice = (lessons: number, skipped = 0): string =>
+  `Đã gộp tiến độ của bạn: ${lessons} bài.${skipped > 0 ? ` ${skipped} bài bị bỏ qua.` : ""}`;

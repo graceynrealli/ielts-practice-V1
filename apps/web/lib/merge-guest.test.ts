@@ -44,7 +44,7 @@ describe("mergeGuestIntoAccount", () => {
   it("uploads, then clears guest data only after every step succeeded (AC12)", async () => {
     const s = guestWith(3);
     const { api, puts, posts } = makeApi();
-    expect(await mergeGuestIntoAccount(s, api)).toEqual({ status: "merged", lessons: 1 });
+    expect(await mergeGuestIntoAccount(s, api)).toEqual({ status: "merged", lessons: 1, skipped: 0 });
     expect(puts).toEqual([["l1", { status: "completed", score: 80 }]]);
     expect(posts).toHaveLength(3);
     expect(s.data.has(GUEST_KEY)).toBe(false);
@@ -96,7 +96,7 @@ describe("mergeGuestIntoAccount", () => {
       putProgress: async (id) => { if (id === "l1") throw new ApiError(404, "no lesson"); },
       postAttempt: async (a) => { if (a.lessonId === "l2") throw new ApiError(404, "no lesson"); posts.push(a); },
     });
-    expect(await mergeGuestIntoAccount(s, api)).toEqual({ status: "merged", lessons: 0 });
+    expect(await mergeGuestIntoAccount(s, api)).toEqual({ status: "merged", lessons: 0, skipped: 2 });
     expect(s.data.has(GUEST_KEY)).toBe(false);
     expect(posts).toHaveLength(0);
   });
@@ -142,5 +142,14 @@ describe("device cleanup", () => {
 
   it("formats the notice", () => {
     expect(mergeNotice(3)).toBe("Đã gộp tiến độ của bạn: 3 bài.");
+    expect(mergeNotice(3, 2)).toBe("Đã gộp tiến độ của bạn: 3 bài. 2 bài bị bỏ qua.");
+  });
+
+  it("drops a queue that has no owner instead of giving it to the next user", () => {
+    const s = createMemoryStorage();
+    enqueue(s, { clientAttemptId: "q", attempt: { lessonId: "l1", clientAttemptId: "q", score: 1, answers: {} }, progress: null });
+    claimQueue(s, "u1");
+    expect(s.data.has(QUEUE_KEY)).toBe(false);
+    expect(s.data.get(QUEUE_OWNER_KEY)).toBe("u1");
   });
 });

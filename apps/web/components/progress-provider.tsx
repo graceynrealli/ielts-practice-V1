@@ -3,7 +3,7 @@
 import { mergeProgress, type ProgressEntry } from "@ielts/shared";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { syncAccount } from "../lib/account-sync";
-import { PROGRESS_CHANGED_EVENT } from "../lib/merge-guest";
+import { PROGRESS_CHANGED_EVENT, claimQueue } from "../lib/merge-guest";
 import { guestMarkStarted, guestRecordResult, readGuest, type GuestResult } from "../lib/local-store";
 import { flushQueue, enqueue, readQueue, type SyncJob } from "../lib/sync-queue";
 import { fetchSession, isSignedIn, loadProgress, markStartedOnline, sendSyncJob } from "../lib/session";
@@ -81,22 +81,34 @@ export const ProgressProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     alive.current = true;
-    // Signed in: claim the queue and merge leftover guest data first (AC13), then show server progress.
+    const onOnline = () => { void flush(); }; // AC16: try again when the network comes back
+    const onMerged = () => { void reload(); }; // AuthMenu merged guest data after sign-in
+    let listening = false;
+    // Signed in: claim the queue first (synchronously, before any flush), then merge guest data (AC13).
     const start = async () => {
       const me = await fetchSession().catch(() => null);
-      if (me) await syncAccount(me);
+      if (!alive.current) return;
+      if (me) {
+        claimQueue(window.localStorage, me.id);
+        window.addEventListener("online", onOnline);
+        window.addEventListener(PROGRESS_CHANGED_EVENT, onMerged);
+        listening = true;
+        await syncAccount(me);
+      } else {
+        window.addEventListener("online", onOnline);
+        window.addEventListener(PROGRESS_CHANGED_EVENT, onMerged);
+        listening = true;
+      }
       await reload();
       await flush(); // AC16: try again when the app is opened
     };
     void start();
-    const onOnline = () => { void flush(); }; // ...and when the network comes back
-    const onMerged = () => { void reload(); }; // AuthMenu merged guest data after sign-in
-    window.addEventListener("online", onOnline);
-    window.addEventListener(PROGRESS_CHANGED_EVENT, onMerged);
     return () => {
       alive.current = false;
-      window.removeEventListener("online", onOnline);
-      window.removeEventListener(PROGRESS_CHANGED_EVENT, onMerged);
+      if (listening) {
+        window.removeEventListener("online", onOnline);
+        window.removeEventListener(PROGRESS_CHANGED_EVENT, onMerged);
+      }
     };
   }, [reload, flush]);
 
