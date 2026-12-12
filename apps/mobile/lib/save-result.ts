@@ -1,4 +1,4 @@
-import type { ProgressUpdate } from "@ielts/shared";
+import { buildAnswers, canComplete, scoreOf, type PracticeResult, type ProgressUpdate } from "@ielts/shared";
 import { guestMarkStarted, guestRecordResult, type GuestResult } from "./local-store";
 import { claimQueue } from "./merge-guest";
 import type { KeyValueStore } from "./storage";
@@ -28,6 +28,22 @@ export interface FinishInput {
   /** true for a full run (completes the lesson); false for a retry of wrong items. */
   completes: boolean;
 }
+
+/**
+ * The save request for a finished run. Every run is saved as an attempt with its score, but only a full run
+ * that reaches the pass mark completes the lesson (a failed run, or a retry of wrong items, never does).
+ */
+export const finishInputFor = (
+  lessonId: string,
+  clientAttemptId: string,
+  run: { mode: "full" | "retry"; results: readonly PracticeResult[] },
+): FinishInput => ({
+  lessonId,
+  clientAttemptId,
+  score: scoreOf(run.results),
+  answers: buildAnswers(run.results),
+  completes: canComplete(run.mode, run.results),
+});
 
 export interface SaveDeps {
   store: KeyValueStore;

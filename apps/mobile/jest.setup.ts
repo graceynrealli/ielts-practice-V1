@@ -5,3 +5,6 @@ jest.mock("@react-native-async-storage/async-storage", () =>
 jest.mock("@react-native-community/netinfo", () =>
   jest.requireActual("@react-native-community/netinfo/jest/netinfo-mock.js"),
 );
+// Animations are off under Jest: Animated updates outside act() make tests noisy and timing-dependent.
+// tests/use-reduce-motion.test.tsx exercises the real hook.
+jest.mock("./lib/use-reduce-motion", () => ({ useReduceMotion: () => true }));

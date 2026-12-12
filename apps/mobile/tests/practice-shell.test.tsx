@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react-native";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react-native";
+import { AccessibilityInfo } from "react-native";
 import type { Lesson } from "@ielts/shared";
 import { PracticeShell } from "../components/practice/practice-shell";
 
@@ -20,84 +21,255 @@ const lesson = {
   ],
 } as unknown as Lesson;
 
-const setup = async (hasNext = false) => {
+const mixed = {
+  ...lesson,
+  exercises: [
+    { type: "choice", title: "Chọn", instruction: "Chọn.", items: [
+      { prompt: "I ___ happy", options: ["am", "is"], answer: 0, explanation: "e" },
+      { prompt: "You ___ nice", options: ["are", "is"], answer: 0, explanation: "e" },
+    ] },
+    { type: "translate", title: "Dịch", instruction: "Dịch.", items: [{ prompt: "Tôi vui", modelAnswer: "I am happy", acceptedAnswers: ["I am happy"] }] },
+    { type: "open", title: "Viết", instruction: "Viết.", items: [{ prompt: "Nói về bạn", rubric: "Có chủ ngữ", sample: "I am Lan." }] },
+  ],
+} as unknown as Lesson;
+
+const setup = async (l: Lesson = lesson, hasNext = false) => {
   const onFinish = jest.fn();
   const onStart = jest.fn();
   const onNext = jest.fn();
   const onRoadmap = jest.fn();
-  await render(<PracticeShell lesson={lesson} hasNext={hasNext} onNext={onNext} onRoadmap={onRoadmap} onStart={onStart} onFinish={onFinish} />);
-  return { onFinish, onStart, onNext, onRoadmap };
+  const onExit = jest.fn();
+  await render(<PracticeShell lesson={l} hasNext={hasNext} onNext={onNext} onRoadmap={onRoadmap} onExit={onExit} onStart={onStart} onFinish={onFinish} />);
+  return { onFinish, onStart, onNext, onRoadmap, onExit };
+};
+
+const begin = () => fireEvent.press(screen.getByLabelText("Bắt đầu"));
+const check = () => fireEvent.press(screen.getByLabelText("Kiểm tra"));
+const tick = async (ms: number) => {
+  await act(async () => { jest.advanceTimersByTime(ms); });
+};
+
+/** Plays the 3-level lesson: `answers` are right, wrong, or right for the three levels. */
+const play = async (answers: [boolean, boolean, boolean]) => {
+  await begin();
+  await fireEvent.press(screen.getByLabelText(answers[0] ? "am" : "is"));
+  await check();
+  await fireEvent.press(screen.getByLabelText("Xong cấp này"));
+  await fireEvent.press(screen.getByLabelText("Sang cấp tiếp"));
+  await begin();
+  await fireEvent.changeText(screen.getByLabelText("Gõ đáp án của bạn"), answers[1] ? "runs" : "run");
+  await check();
+  await fireEvent.press(screen.getByLabelText("Xong cấp này"));
+  await fireEvent.press(screen.getByLabelText("Sang cấp tiếp"));
+  await begin();
+  await fireEvent.press(screen.getByLabelText(answers[2] ? "run" : "She"));
+  await check();
+  await fireEvent.press(screen.getByLabelText("Xong cấp này"));
+  await fireEvent.press(screen.getByLabelText("Xem kết quả"));
 };
 
 describe("PracticeShell", () => {
+  afterEach(async () => {
+    // Unmount first, so no interval outlives the fake clock of its own test.
+    await cleanup();
+    jest.useRealTimers();
+    jest.restoreAllMocks();
+  });
+
+  it("shows the level intro first, with the time limit and the pass mark", async () => {
+    const { onStart } = await setup();
+    expect(onStart).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("Cấp 1/3")).toBeTruthy();
+    expect(screen.getByText("1 câu")).toBeTruthy();
+    expect(screen.getByText("tối đa 20 giây mỗi câu")).toBeTruthy();
+    expect(screen.getByText("Đạt từ 70%")).toBeTruthy();
+    await begin();
+    expect(screen.getByText("Cấp 1/3 · Câu 1/1")).toBeTruthy();
+    expect(screen.getByLabelText("Thoát về bài học")).toBeTruthy();
+  });
+
   it("keeps 'Kiểm tra' disabled until the learner answers", async () => {
     await setup();
+    await begin();
     expect(screen.getByLabelText("Kiểm tra").props.accessibilityState.disabled).toBe(true);
     await fireEvent.press(screen.getByLabelText("am"));
     expect(screen.getByLabelText("Kiểm tra").props.accessibilityState.disabled).toBe(false);
   });
 
-  it("plays three types, reports the run and shows wrong answers with the right one", async () => {
-    const { onFinish, onStart, onRoadmap } = await setup();
-    expect(onStart).toHaveBeenCalledTimes(1);
+  it("the close button leaves to the lesson", async () => {
+    const { onExit } = await setup();
+    await begin();
+    await fireEvent.press(screen.getByLabelText("Thoát về bài học"));
+    expect(onExit).toHaveBeenCalledTimes(1);
+  });
 
-    await fireEvent.press(screen.getByLabelText("am"));
-    await fireEvent.press(screen.getByLabelText("Kiểm tra"));
-    expect(screen.getAllByText("✓ Đúng rồi!").length).toBeGreaterThan(0);
-    await fireEvent.press(screen.getByLabelText("Xong cấp này"));
-    expect(screen.getByText("Bạn đúng 1/1 câu")).toBeTruthy();
-    await fireEvent.press(screen.getByLabelText("Sang cấp tiếp"));
-
-    await fireEvent.changeText(screen.getByLabelText("Gõ đáp án của bạn"), "run");
-    await fireEvent.press(screen.getByLabelText("Kiểm tra"));
-    expect(screen.getAllByText("✗ Chưa đúng").length).toBeGreaterThan(0);
-    expect(screen.getByText("runs")).toBeTruthy();
-    await fireEvent.press(screen.getByLabelText("Xong cấp này"));
-    await fireEvent.press(screen.getByLabelText("Sang cấp tiếp"));
-
-    await fireEvent.press(screen.getByLabelText("run"));
-    await fireEvent.press(screen.getByLabelText("Kiểm tra"));
-    await fireEvent.press(screen.getByLabelText("Xong cấp này"));
-    await fireEvent.press(screen.getByLabelText("Xem kết quả"));
-
-    expect(screen.getByText("Hoàn thành bài tập")).toBeTruthy();
-    expect(screen.getByText("Điểm: 67%")).toBeTruthy();
+  it("a failed full run: 'Chưa đạt', primary 'Làm lại cả bài', review-only retry, no next lesson", async () => {
+    const { onFinish, onRoadmap, onNext } = await setup(lesson, true);
+    await play([true, false, true]);
+    expect(screen.getByText("Gần được rồi!")).toBeTruthy();
+    expect(screen.getByText("✗ Chưa đạt (cần 70%)")).toBeTruthy();
+    expect(screen.getByText("67%")).toBeTruthy();
+    expect(screen.getByText("2/3")).toBeTruthy();
+    expect(screen.getByText("+20")).toBeTruthy();
     expect(screen.getByText("Câu sai (1)")).toBeTruthy();
+    expect(screen.getByLabelText("Làm lại cả bài")).toBeTruthy();
+    expect(screen.getByLabelText("Làm lại câu sai")).toBeTruthy();
+    expect(screen.getByText("Làm lại câu sai chỉ để ôn, không tính điểm.")).toBeTruthy();
+    expect(screen.queryByLabelText("Bài tiếp theo")).toBeNull();
     expect(onFinish).toHaveBeenCalledTimes(1);
     expect(onFinish.mock.calls[0][0]).toMatchObject({ mode: "full", firstRun: null });
     expect(onFinish.mock.calls[0][0].results).toHaveLength(3);
-
     await fireEvent.press(screen.getByLabelText("Về lộ trình"));
     expect(onRoadmap).toHaveBeenCalled();
+    expect(onNext).not.toHaveBeenCalled();
+  });
+
+  it("a passed run: 'Đạt' and the next lesson is the primary button", async () => {
+    const { onNext } = await setup(lesson, true);
+    await play([true, true, true]);
+    expect(screen.getByText("Bài hoàn thành!")).toBeTruthy();
+    expect(screen.getByText("✓ Đạt")).toBeTruthy();
+    expect(screen.getByText("100%")).toBeTruthy();
+    expect(screen.queryByLabelText("Làm lại câu sai")).toBeNull();
+    await fireEvent.press(screen.getByLabelText("Bài tiếp theo"));
+    expect(onNext).toHaveBeenCalled();
+  });
+
+  it("shows the verdict sheet with the right answer after a wrong answer", async () => {
+    await setup();
+    await begin();
+    await fireEvent.press(screen.getByLabelText("is"));
+    await check();
+    expect(screen.getByText("Chưa đúng")).toBeTruthy();
+    expect(screen.getAllByText("am").length).toBeGreaterThan(1);
+    expect(screen.getByText("Dùng am với I")).toBeTruthy();
   });
 
   it("retries only the wrong items and keeps the first score", async () => {
-    const { onFinish } = await setup(true);
-    await fireEvent.press(screen.getByLabelText("is"));
-    await fireEvent.press(screen.getByLabelText("Kiểm tra"));
-    await fireEvent.press(screen.getByLabelText("Xong cấp này"));
-    await fireEvent.press(screen.getByLabelText("Sang cấp tiếp"));
-    await fireEvent.changeText(screen.getByLabelText("Gõ đáp án của bạn"), "wrong");
-    await fireEvent.press(screen.getByLabelText("Kiểm tra"));
-    await fireEvent.press(screen.getByLabelText("Xong cấp này"));
-    await fireEvent.press(screen.getByLabelText("Sang cấp tiếp"));
-    await fireEvent.press(screen.getByLabelText("run"));
-    await fireEvent.press(screen.getByLabelText("Kiểm tra"));
-    await fireEvent.press(screen.getByLabelText("Xong cấp này"));
-    await fireEvent.press(screen.getByLabelText("Xem kết quả"));
-    expect(screen.getByLabelText("Bài tiếp theo")).toBeTruthy();
-
+    const { onFinish } = await setup(lesson, true);
+    await play([false, false, true]);
     await fireEvent.press(screen.getByLabelText("Làm lại câu sai"));
     expect(screen.getByText("Làm lại câu sai · Câu 1/2")).toBeTruthy();
     await fireEvent.press(screen.getByLabelText("am"));
-    await fireEvent.press(screen.getByLabelText("Kiểm tra"));
+    await check();
     await fireEvent.press(screen.getByLabelText("Câu tiếp"));
     await fireEvent.changeText(screen.getByLabelText("Gõ đáp án của bạn"), "runs");
-    await fireEvent.press(screen.getByLabelText("Kiểm tra"));
+    await check();
     await fireEvent.press(screen.getByLabelText("Xem kết quả"));
     expect(screen.getByText("Kết quả làm lại câu sai")).toBeTruthy();
     expect(onFinish).toHaveBeenCalledTimes(2);
     expect(onFinish.mock.calls[1][0].mode).toBe("retry");
     expect(onFinish.mock.calls[1][0].firstRun).toHaveLength(3);
+    // The first run failed, so redoing the whole lesson stays the main way forward.
+    expect(screen.getByLabelText("Làm lại cả bài")).toBeTruthy();
+    expect(screen.queryByLabelText("Bài tiếp theo")).toBeNull();
+  });
+
+  describe("countdown", () => {
+    beforeEach(() => { jest.useFakeTimers(); });
+
+    it("counts a question out as wrong ('Hết giờ rồi!') and keeps what was typed", async () => {
+      const { onFinish } = await setup();
+      await begin();
+      await fireEvent.press(screen.getByLabelText("am"));
+      await check();
+      await fireEvent.press(screen.getByLabelText("Xong cấp này"));
+      await fireEvent.press(screen.getByLabelText("Sang cấp tiếp"));
+      await begin();
+      await fireEvent.changeText(screen.getByLabelText("Gõ đáp án của bạn"), "runs");
+      await tick(29000);
+      expect(screen.queryByText("Hết giờ rồi!")).toBeNull();
+      await tick(1500);
+      expect(screen.getByText("Hết giờ rồi!")).toBeTruthy();
+      expect(screen.getByText("Bạn đang gõ (không được chấm): runs")).toBeTruthy();
+      expect(screen.getByText("runs", { exact: true })).toBeTruthy();
+      await fireEvent.press(screen.getByLabelText("Xong cấp này"));
+      await fireEvent.press(screen.getByLabelText("Sang cấp tiếp"));
+      await begin();
+      await fireEvent.press(screen.getByLabelText("run"));
+      await check();
+      await fireEvent.press(screen.getByLabelText("Xong cấp này"));
+      await fireEvent.press(screen.getByLabelText("Xem kết quả"));
+      expect(screen.getByText("Hết giờ: 1 câu")).toBeTruthy();
+      expect(screen.getByText("Hết giờ")).toBeTruthy();
+      expect(onFinish.mock.calls[0][0].results[1]).toMatchObject({ correct: false, timedOut: true });
+    });
+
+    it("restarts the clock for each question and stops it once checked", async () => {
+      await setup(mixed);
+      await begin();
+      await tick(15000);
+      await fireEvent.press(screen.getByLabelText("am"));
+      await check();
+      await tick(60000);
+      await fireEvent.press(screen.getByLabelText("Câu tiếp"));
+      await tick(15000);
+      expect(screen.queryByText("Hết giờ rồi!")).toBeNull();
+      await tick(6000);
+      expect(screen.getByText("Hết giờ rồi!")).toBeTruthy();
+    });
+
+    it("shows urgency: the warning label appears at 5 seconds and the timer role is exposed", async () => {
+      await setup();
+      await begin();
+      expect(screen.getByRole("timer")).toBeTruthy();
+      expect(screen.queryByText("⚠ Sắp hết giờ!")).toBeNull();
+      await tick(14500);
+      expect(screen.queryByText("⚠ Sắp hết giờ!")).toBeNull();
+      await tick(1000);
+      expect(screen.getByText("⚠ Sắp hết giờ!")).toBeTruthy();
+    });
+
+    it("announces only at 10 and 5 seconds", async () => {
+      const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => undefined);
+      announce.mockClear(); // RN's jest setup already mocks it, so calls from earlier tests would still be counted
+      await setup();
+      await begin();
+      await tick(9000);
+      expect(announce).not.toHaveBeenCalled();
+      await tick(1200);
+      expect(announce).toHaveBeenCalledWith("Còn 10 giây");
+      await tick(5000);
+      expect(announce).toHaveBeenCalledWith("Còn 5 giây");
+      await tick(3000);
+      expect(announce).toHaveBeenCalledTimes(2);
+    });
+
+    it("offers no self-marking after a translate timeout, and open items have no timer", async () => {
+      await setup(mixed);
+      await begin();
+      await fireEvent.press(screen.getByLabelText("am"));
+      await check();
+      await fireEvent.press(screen.getByLabelText("Câu tiếp"));
+      await fireEvent.press(screen.getByLabelText("are"));
+      await check();
+      await fireEvent.press(screen.getByLabelText("Xong cấp này"));
+      await fireEvent.press(screen.getByLabelText("Sang cấp tiếp"));
+      await begin();
+      await tick(91000);
+      expect(screen.getByText("Hết giờ rồi!")).toBeTruthy();
+      expect(screen.queryByLabelText("Đúng ý")).toBeNull();
+      expect(screen.queryByLabelText("Chưa đúng ý")).toBeNull();
+      expect(screen.getByLabelText("Xong cấp này").props.accessibilityState.disabled).toBe(false);
+      await fireEvent.press(screen.getByLabelText("Xong cấp này"));
+      await fireEvent.press(screen.getByLabelText("Sang cấp tiếp"));
+      await begin();
+      expect(screen.queryByRole("timer")).toBeNull();
+      await tick(200000);
+      expect(screen.queryByText("Hết giờ rồi!")).toBeNull();
+    });
+
+    it("clears the interval on unmount", async () => {
+      const set = jest.spyOn(globalThis, "setInterval");
+      const clear = jest.spyOn(globalThis, "clearInterval");
+      const { unmount } = await render(
+        <PracticeShell lesson={lesson} hasNext={false} onNext={jest.fn()} onRoadmap={jest.fn()} />,
+      );
+      await begin();
+      const ids = set.mock.results.map((r) => r.value);
+      expect(ids.length).toBeGreaterThan(0);
+      await unmount();
+      for (const id of ids) expect(clear).toHaveBeenCalledWith(id);
+    });
   });
 });
