@@ -105,6 +105,7 @@ fly secrets set --stage -a ielts-api \
 | `JWT_SECRET` | Khóa ký token đăng nhập | Bí mật, >= 32 ký tự. Đổi khóa sẽ đăng xuất mọi người. |
 | `GOOGLE_CLIENT_ID` | Danh sách client id Google, cách nhau dấu phẩy | Web, Android, iOS. Chưa tạo mobile thì chỉ điền id Web. Cách tạo: [setup-google-oauth.md](setup-google-oauth.md). Không phải bí mật nhưng phải khớp với client dùng ở web/mobile. |
 | `WEB_ORIGIN` | Địa chỉ web được phép gọi API (CORS) | Địa chỉ production, ví dụ `https://ielts-practice-xxxx.vercel.app`. |
+| `ADMIN_EMAILS` | Email Google (cách nhau dấu phẩy) tự thành Quản trị khi đăng nhập | Để vào trang `/admin` soạn bài (FEAT-013). Đặt email của bạn. Lần khởi động đầu với database trống, API tự nhập 14 bài từ `content/lessons`. |
 
 `NODE_ENV=production` và `PORT=3001` đã nằm sẵn trong `apps/api/fly.toml`. **Không đặt `AUTH_MOCK`** (API từ chối khởi động nếu `AUTH_MOCK=true` ở production, đó là chủ ý).
 
