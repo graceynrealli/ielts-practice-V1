@@ -1,4 +1,4 @@
-import { Stack, useLocalSearchParams } from "expo-router";
+import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback } from "react";
 import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -11,6 +11,7 @@ import { useAsync } from "../../lib/use-async";
 
 export default function LessonScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
+  const router = useRouter();
   const load = useCallback(() => api.getLesson(String(slug)), [slug]);
   const { state, retry } = useAsync(load);
   const lesson = state.status === "ready" ? state.data : null;
@@ -29,8 +30,12 @@ export default function LessonScreen() {
               <SectionView key={index} section={section} />
             ))}
             {canPractice(lesson) && (
-              // TODO(T009-5): navigate to /lessons/[slug]/practice once that route exists.
-              <Pressable style={styles.button} accessibilityRole="button" accessibilityLabel="Làm bài tập">
+              <Pressable
+                style={styles.button}
+                accessibilityRole="button"
+                accessibilityLabel="Làm bài tập"
+                onPress={() => router.push({ pathname: "/lessons/[slug]/practice", params: { slug: lesson.slug } })}
+              >
                 <Text style={styles.buttonText}>Làm bài tập</Text>
               </Pressable>
             )}

@@ -7,7 +7,7 @@ import MeScreen from "../app/(tabs)/me";
 jest.mock("../lib/api", () => ({ api: { getRoadmap: jest.fn(), getLesson: jest.fn() } }));
 jest.mock("expo-router", () => {
   const { Text } = jest.requireActual("react-native");
-  return { Link: ({ children }: { children: string }) => <Text>{children}</Text>, Stack: { Screen: () => null }, useLocalSearchParams: () => ({ slug: "x" }) };
+  return { Link: ({ children }: { children: string }) => <Text>{children}</Text>, Stack: { Screen: () => null }, useLocalSearchParams: () => ({ slug: "x" }), useRouter: () => ({ push: jest.fn() }) };
 });
 
 const getRoadmap = api.getRoadmap as jest.Mock;
