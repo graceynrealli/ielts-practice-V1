@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export * from "./lesson";
 export * from "./difficulty";
+export * from "./xp";
 export * from "./grading";
 export * from "./practice";
 export * from "./fix-targets";
