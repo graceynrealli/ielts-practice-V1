@@ -1,0 +1,918 @@
+{
+  "id": "a2-19-can-could-menh-lenh",
+  "slug": "can-could-menh-lenh",
+  "title": "Bài 19: Can, could và câu mệnh lệnh",
+  "level": "A2",
+  "order": 19,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Bốn tấm biển là bốn kiểu câu bạn sẽ học",
+      "body": "Can, could và câu mệnh lệnh là ngôn ngữ của biển báo, thông báo và lời nhờ lịch sự. Bốn kiểu câu của bài này:"
+    },
+    {
+      "type": "example",
+      "en": "I can swim.",
+      "vi": "Tôi biết bơi.",
+      "note": "Khả năng"
+    },
+    {
+      "type": "example",
+      "en": "Could you help me?",
+      "vi": "Bạn giúp tôi được không?",
+      "note": "Nhờ lịch sự"
+    },
+    {
+      "type": "example",
+      "en": "Open the door.",
+      "vi": "Mở cửa ra.",
+      "note": "Mệnh lệnh"
+    },
+    {
+      "type": "example",
+      "en": "Don’t run!",
+      "vi": "Đừng chạy!",
+      "note": "Cấm / đừng"
+    },
+    {
+      "type": "text",
+      "title": "Can: “có thể, biết, được phép”",
+      "body": "**Can** là động từ khuyết thiếu (modal verb). Nó luôn đi với một **động từ nguyên mẫu không “to”** phía sau, và **không bao giờ thay đổi** theo chủ ngữ: I can, she can, they can.\nCông thức khẳng định: Chủ ngữ + **can** + V nguyên mẫu + …\nCông thức phủ định: Chủ ngữ + **can’t / cannot** + V nguyên mẫu + …\nCông thức câu hỏi: **Can** + chủ ngữ + V nguyên mẫu + …? – Yes, S can. / No, S can’t."
+    },
+    {
+      "type": "text",
+      "title": "Cách dùng 1: Khả năng, biết làm gì",
+      "body": "Dùng can khi nói ai đó biết hoặc có thể làm gì."
+    },
+    {
+      "type": "example",
+      "en": "I can swim.",
+      "vi": "Tôi biết bơi."
+    },
+    {
+      "type": "example",
+      "en": "My sister can speak three languages.",
+      "vi": "Chị tôi nói được ba thứ tiếng.",
+      "note": "không phải “cans speaks”"
+    },
+    {
+      "type": "example",
+      "en": "He can’t cook.",
+      "vi": "Anh ấy không biết nấu ăn."
+    },
+    {
+      "type": "example",
+      "en": "Can you drive? – Yes, I can.",
+      "vi": "Bạn có biết lái xe không? – Có."
+    },
+    {
+      "type": "text",
+      "title": "Cách dùng 2: Được phép / không được phép",
+      "body": "Dùng can / can’t khi nói được phép hay không được phép."
+    },
+    {
+      "type": "example",
+      "en": "You can use my phone.",
+      "vi": "Bạn có thể dùng điện thoại của tôi."
+    },
+    {
+      "type": "example",
+      "en": "You can’t park here.",
+      "vi": "Bạn không được đỗ xe ở đây."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Phát âm",
+      "body": "Câu khẳng định đọc nhẹ **/kən/** (I c’n swim). Câu phủ định đọc rõ, kéo dài **/kɑːnt/** hoặc **/kænt/**. Người nghe phân biệt chủ yếu nhờ độ nhấn này."
+    },
+    {
+      "type": "text",
+      "title": "Could: quá khứ của can, và cách nói mềm hơn",
+      "body": "**Could** cũng đi với động từ nguyên mẫu không “to”. Nó có hai việc chính ở trình độ căn bản."
+    },
+    {
+      "type": "text",
+      "title": "Cách dùng 1: Khả năng trong quá khứ (đã từng biết, từng làm được)",
+      "body": "Dùng could / couldn’t khi nói về khả năng trong quá khứ."
+    },
+    {
+      "type": "example",
+      "en": "I could read when I was four.",
+      "vi": "Tôi biết đọc từ khi bốn tuổi."
+    },
+    {
+      "type": "example",
+      "en": "She couldn’t sleep last night.",
+      "vi": "Tối qua cô ấy không ngủ được."
+    },
+    {
+      "type": "example",
+      "en": "Could you swim when you were a child?",
+      "vi": "Hồi nhỏ bạn có biết bơi không?"
+    },
+    {
+      "type": "text",
+      "title": "Cách dùng 2: Gợi ý, khả năng có thể xảy ra",
+      "body": "Dùng could để gợi ý nhẹ nhàng hoặc nói điều có thể xảy ra."
+    },
+    {
+      "type": "example",
+      "en": "We could go to the beach this weekend.",
+      "vi": "Cuối tuần này mình có thể đi biển.",
+      "note": "gợi ý nhẹ nhàng"
+    },
+    {
+      "type": "example",
+      "en": "It could rain later.",
+      "vi": "Lát nữa trời có thể mưa."
+    },
+    {
+      "type": "tip",
+      "kind": "warning",
+      "title": "Nhớ",
+      "body": "Sau **could** động từ vẫn là nguyên mẫu, dù nói về quá khứ. Sai: She could swam. → Đúng: She could swim."
+    },
+    {
+      "type": "text",
+      "title": "Xin phép và nhờ vả: Can I…? Could you…?",
+      "body": "Đây là chỗ dùng can/could nhiều nhất khi nói chuyện hằng ngày, và rất hay gặp trong IELTS Speaking."
+    },
+    {
+      "type": "table",
+      "title": "Xin phép, nhờ vả, gợi ý",
+      "headers": [
+        "Mục đích",
+        "Thân mật",
+        "Lịch sự hơn"
+      ],
+      "rows": [
+        [
+          "**Xin phép** (tôi làm… được không?)",
+          "**Can I** open the window?",
+          "**Could I** open the window? / May I…?"
+        ],
+        [
+          "**Nhờ ai đó** (bạn làm giúp… được không?)",
+          "**Can you** help me?",
+          "**Could you** help me, please?"
+        ],
+        [
+          "**Gợi ý**",
+          "We **can** take a taxi.",
+          "We **could** take a taxi."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Trả lời thế nào?",
+      "body": "Khi ai đó xin phép hoặc nhờ bạn, trả lời như các ví dụ dưới đây."
+    },
+    {
+      "type": "example",
+      "en": "Could I borrow your pen? – Yes, of course. / Sure. / Yes, you can.",
+      "vi": "Mình mượn bút được không? – Được chứ.",
+      "note": "Không trả lời “Yes, you could”."
+    },
+    {
+      "type": "example",
+      "en": "Could you close the door, please? – Sure. / Sorry, I can’t. My hands are full.",
+      "vi": "Bạn đóng cửa giúp mình nhé? – Được. / Xin lỗi, mình không làm được, tay đang bận."
+    },
+    {
+      "type": "tip",
+      "kind": "warning",
+      "title": "Ở đây could KHÔNG phải quá khứ",
+      "body": "“Could you help me?” là đang nhờ ngay bây giờ, chỉ lịch sự hơn “Can you help me?”. Với thầy cô, người lạ, giám khảo IELTS, hãy dùng **could**."
+    },
+    {
+      "type": "text",
+      "title": "Câu mệnh lệnh: bắt đầu bằng động từ",
+      "body": "Câu mệnh lệnh (imperative) dùng để ra lệnh, hướng dẫn, khuyên, cảnh báo. Câu **không có chủ ngữ**, mở đầu bằng **động từ nguyên mẫu**. Người nghe ngầm hiểu là “you”."
+    },
+    {
+      "type": "text",
+      "title": "1. Khẳng định: V nguyên mẫu + …",
+      "body": "Mở đầu câu bằng động từ nguyên mẫu."
+    },
+    {
+      "type": "example",
+      "en": "Open the door.",
+      "vi": "Mở cửa ra."
+    },
+    {
+      "type": "example",
+      "en": "Turn left at the bank.",
+      "vi": "Rẽ trái ở ngân hàng.",
+      "note": "chỉ đường"
+    },
+    {
+      "type": "example",
+      "en": "Be quiet!",
+      "vi": "Trật tự nào!",
+      "note": "với tính từ dùng be"
+    },
+    {
+      "type": "text",
+      "title": "2. Phủ định: Don’t + V nguyên mẫu",
+      "body": "Thêm **Don’t** trước động từ nguyên mẫu."
+    },
+    {
+      "type": "example",
+      "en": "Don’t run in the classroom.",
+      "vi": "Không được chạy trong lớp."
+    },
+    {
+      "type": "example",
+      "en": "Don’t be late.",
+      "vi": "Đừng đến muộn."
+    },
+    {
+      "type": "example",
+      "en": "Never give your password to strangers.",
+      "vi": "Đừng bao giờ đưa mật khẩu cho người lạ.",
+      "note": "mạnh hơn don’t"
+    },
+    {
+      "type": "text",
+      "title": "3. Rủ cùng làm: Let’s + V nguyên mẫu",
+      "body": "Dùng **Let’s** khi rủ ai cùng làm gì."
+    },
+    {
+      "type": "example",
+      "en": "Let’s go to the cinema.",
+      "vi": "Mình đi xem phim đi.",
+      "note": "Let’s = Let us, có cả người nói"
+    },
+    {
+      "type": "example",
+      "en": "Let’s not wait for him.",
+      "vi": "Mình đừng đợi anh ấy nữa."
+    },
+    {
+      "type": "text",
+      "title": "4. Lịch sự hơn: thêm please",
+      "body": "Thêm **please** ở đầu hoặc cuối câu."
+    },
+    {
+      "type": "example",
+      "en": "Please sit down.",
+      "vi": "Mời bạn ngồi."
+    },
+    {
+      "type": "example",
+      "en": "Sit down, please.",
+      "vi": "Mời bạn ngồi.",
+      "note": "please ở cuối câu thì có dấu phẩy phía trước"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Mức độ lịch sự, từ thấp đến cao",
+      "body": "Close the door. › Please close the door. › Can you close the door? › **Could you close the door, please?**"
+    },
+    {
+      "type": "table",
+      "title": "Dấu hiệu nhận biết",
+      "headers": [
+        "Bạn thấy…",
+        "Thường dùng",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Nghĩa “biết, có thể, được phép” ở hiện tại",
+          "**can / can’t**",
+          "She can play the guitar."
+        ],
+        [
+          "**when I was…, last year, yesterday, in the past**",
+          "**could / couldn’t**",
+          "I couldn’t ride a bike when I was six."
+        ],
+        [
+          "Xin phép, nhờ, có **please** ở cuối câu hỏi",
+          "**Can I / Could you…?**",
+          "Could you repeat that, please?"
+        ],
+        [
+          "Câu mở đầu bằng động từ, không có chủ ngữ",
+          "câu mệnh lệnh",
+          "Write your name here."
+        ],
+        [
+          "Biển báo, nội quy, công thức nấu ăn, chỉ đường",
+          "câu mệnh lệnh",
+          "Add the eggs. Don’t touch."
+        ],
+        [
+          "**Shall we…? / How about…?** (rủ rê)",
+          "**Let’s…**",
+          "Let’s eat out tonight."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "I can to speak English.",
+          "I can speak English.",
+          "Sau can/could không dùng “to”."
+        ],
+        [
+          "She can swims.",
+          "She can swim.",
+          "Sau can động từ luôn nguyên mẫu, không thêm -s."
+        ],
+        [
+          "He cans drive.",
+          "He can drive.",
+          "Can không bao giờ thêm -s, kể cả với He/She/It."
+        ],
+        [
+          "Do you can cook?",
+          "Can you cook?",
+          "Câu hỏi đảo can lên đầu, không dùng do/does."
+        ],
+        [
+          "I don’t can sing.",
+          "I can’t sing.",
+          "Phủ định là can’t (cannot), không dùng don’t."
+        ],
+        [
+          "When I was five, I could swam.",
+          "When I was five, I could swim.",
+          "Could đã chỉ quá khứ, động từ sau nó vẫn nguyên mẫu."
+        ],
+        [
+          "Could I borrow your pen? – Yes, you could.",
+          "… – Yes, of course. / Yes, you can.",
+          "Trả lời lời xin phép dùng can hoặc of course, không dùng could."
+        ],
+        [
+          "Don’t to touch it.",
+          "Don’t touch it.",
+          "Sau Don’t là V nguyên mẫu, không có to."
+        ],
+        [
+          "Not run here!",
+          "Don’t run here!",
+          "Mệnh lệnh phủ định phải có Don’t."
+        ],
+        [
+          "Don’t is late.",
+          "Don’t be late.",
+          "Với tính từ (late, angry, quiet) dùng be."
+        ],
+        [
+          "Let’s going to the park.",
+          "Let’s go to the park.",
+          "Sau Let’s là V nguyên mẫu, không -ing, không to."
+        ],
+        [
+          "You help me!",
+          "Could you help me, please?",
+          "Câu này nghe rất cộc và thiếu lịch sự. Dịch thẳng “Bạn giúp tôi” sang tiếng Anh dễ bị hiểu là ra lệnh."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Dạng",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Khả năng hiện tại",
+          "S + **can / can’t** + V",
+          "I can cook. He can’t swim."
+        ],
+        [
+          "Khả năng quá khứ",
+          "S + **could / couldn’t** + V",
+          "She could read at four."
+        ],
+        [
+          "Câu hỏi",
+          "**Can / Could** + S + V…?",
+          "Can you drive?"
+        ],
+        [
+          "Xin phép",
+          "**Can / Could I** + V…?",
+          "Could I use your phone?"
+        ],
+        [
+          "Nhờ lịch sự",
+          "**Could you** + V…, please?",
+          "Could you help me, please?"
+        ],
+        [
+          "Gợi ý",
+          "We **could** + V",
+          "We could take the bus."
+        ],
+        [
+          "Mệnh lệnh",
+          "V nguyên mẫu + …",
+          "Open your books."
+        ],
+        [
+          "Cấm, khuyên đừng",
+          "**Don’t** + V",
+          "Don’t forget your keys."
+        ],
+        [
+          "Rủ cùng làm",
+          "**Let’s (not)** + V",
+          "Let’s start."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Một quy tắc cho cả bài",
+      "body": "Sau **can, could, don’t, let’s**, và ở đầu câu mệnh lệnh, động từ luôn là **nguyên mẫu trơn**: không to, không -s, không -ed, không -ing."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Gợi ý luyện nói",
+      "body": "Luyện nói to các câu “Could you…, please?” trong bài để quen phát âm /kʊd/."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "title": "Cấp 1 · Nhận biết (rất dễ)",
+      "instruction": "Chạm vào ĐỘNG TỪ CHÍNH (động từ nguyên mẫu) trong mỗi câu. Không chạm vào can, could, don’t, let’s.",
+      "items": [
+        {
+          "sentence": "I can ride a bike.",
+          "answerIndex": 2,
+          "explanation": "Tôi biết đi xe đạp. Sau can là ride (nguyên mẫu)."
+        },
+        {
+          "sentence": "She could read at the age of four.",
+          "answerIndex": 2,
+          "explanation": "Cô ấy biết đọc từ năm bốn tuổi."
+        },
+        {
+          "sentence": "Close the window, please.",
+          "answerIndex": 0,
+          "explanation": "Câu mệnh lệnh mở đầu bằng động từ close."
+        },
+        {
+          "sentence": "Don’t eat in the library.",
+          "answerIndex": 1,
+          "explanation": "Đừng ăn trong thư viện. Sau Don’t là eat."
+        },
+        {
+          "sentence": "Let’s watch a film tonight.",
+          "answerIndex": 1,
+          "explanation": "Tối nay mình xem phim đi."
+        },
+        {
+          "sentence": "Could you open the door?",
+          "answerIndex": 2,
+          "explanation": "Bạn mở cửa giúp được không? Động từ chính là open."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "title": "Cấp 2 · Chọn đáp án đúng (dễ)",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "My brother ___ play the piano.",
+          "options": [
+            "can",
+            "cans",
+            "can to"
+          ],
+          "answer": 0,
+          "explanation": "Can không đổi theo chủ ngữ và không đi với to."
+        },
+        {
+          "prompt": "She can ___ very fast.",
+          "options": [
+            "runs",
+            "run",
+            "running"
+          ],
+          "answer": 1,
+          "explanation": "Sau can là động từ nguyên mẫu: run."
+        },
+        {
+          "prompt": "Tôi không biết lái xe.\nI ___ drive.",
+          "options": [
+            "don’t can",
+            "can’t",
+            "not can"
+          ],
+          "answer": 1,
+          "explanation": "Phủ định của can là can’t (cannot)."
+        },
+        {
+          "prompt": "___ you speak Japanese?",
+          "options": [
+            "Do",
+            "Are",
+            "Can"
+          ],
+          "answer": 2,
+          "explanation": "Hỏi về khả năng: Can you…? Không dùng Do you can…?"
+        },
+        {
+          "prompt": "When I was six, I ___ swim.",
+          "options": [
+            "can’t",
+            "couldn’t",
+            "don’t"
+          ],
+          "answer": 1,
+          "explanation": "When I was six là quá khứ, nên dùng couldn’t."
+        },
+        {
+          "prompt": "Bạn nói với giáo viên, lịch sự:\n___ you explain that again, please?",
+          "options": [
+            "Could",
+            "Do",
+            "Are"
+          ],
+          "answer": 0,
+          "explanation": "Nhờ lịch sự dùng Could you…, please?"
+        },
+        {
+          "prompt": "___ the door. It’s cold.",
+          "options": [
+            "You closing",
+            "Close",
+            "To close"
+          ],
+          "answer": 1,
+          "explanation": "Câu mệnh lệnh bắt đầu bằng động từ nguyên mẫu: Close."
+        },
+        {
+          "prompt": "___ late for the exam!",
+          "options": [
+            "Don’t be",
+            "Not be",
+            "Don’t is"
+          ],
+          "answer": 0,
+          "explanation": "Late là tính từ nên dùng be: Don’t be late."
+        },
+        {
+          "prompt": "It’s sunny. Let’s ___ to the beach.",
+          "options": [
+            "going",
+            "to go",
+            "go"
+          ],
+          "answer": 2,
+          "explanation": "Let’s + V nguyên mẫu: Let’s go."
+        },
+        {
+          "prompt": "Could I use your phone? – ___",
+          "options": [
+            "Yes, you could.",
+            "Sure, go ahead.",
+            "No, I couldn’t."
+          ],
+          "answer": 1,
+          "explanation": "Đồng ý khi ai xin phép: Sure / Of course / Yes, you can. Không trả lời “Yes, you could”."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "title": "Cấp 3 · Điền theo bảng (trung bình)",
+      "instruction": "Nhìn bảng về Minh lúc 5 tuổi và bây giờ (✓ là làm được, ✗ là không): swim ✓ / ✓; ride a bike ✗ / ✓; read ✗ / ✓; cook ✗ / ✗; speak English ✗ / ✓; sing ✓ / ✓. Viết can / can’t / could / couldn’t cùng động từ. Ví dụ: could swim.",
+      "items": [
+        {
+          "prompt": "When Minh was five, he ___ (swim).",
+          "answers": [
+            "could swim"
+          ],
+          "explanation": "Lúc 5 tuổi: ✓ → could swim."
+        },
+        {
+          "prompt": "When Minh was five, he ___ (ride) a bike.",
+          "answers": [
+            "couldn’t ride",
+            "could not ride"
+          ],
+          "explanation": "Lúc 5 tuổi: ✗ → couldn’t ride."
+        },
+        {
+          "prompt": "Now Minh ___ (ride) a bike.",
+          "answers": [
+            "can ride"
+          ],
+          "explanation": "Bây giờ: ✓ → can ride."
+        },
+        {
+          "prompt": "Minh ___ (cook) now.",
+          "answers": [
+            "can’t cook",
+            "cannot cook",
+            "can not cook"
+          ],
+          "explanation": "Bây giờ: ✗ → can’t cook."
+        },
+        {
+          "prompt": "When he was five, Minh ___ (read).",
+          "answers": [
+            "couldn’t read",
+            "could not read"
+          ],
+          "explanation": "Lúc 5 tuổi: ✗ → couldn’t read."
+        },
+        {
+          "prompt": "Now he ___ (speak) English.",
+          "answers": [
+            "can speak"
+          ],
+          "explanation": "Bây giờ: ✓ → can speak. Không thêm -s vào speak."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng (trung bình)",
+      "instruction": "Chạm vào các ô theo đúng thứ tự. Chạm ô ở dòng trên để bỏ ra.",
+      "items": [
+        {
+          "prompt": "Ghép 4 ô thành câu:",
+          "words": [
+            "my mother",
+            "can",
+            "speak",
+            "French"
+          ],
+          "answer": "My mother can speak French.",
+          "explanation": "S + can + V."
+        },
+        {
+          "prompt": "Ghép 5 ô thành câu:",
+          "words": [
+            "can",
+            "you",
+            "play",
+            "the guitar",
+            "?"
+          ],
+          "answer": "Can you play the guitar?",
+          "explanation": "Câu hỏi: Can + S + V?"
+        },
+        {
+          "prompt": "Ghép 6 ô thành câu:",
+          "words": [
+            "could",
+            "you",
+            "help",
+            "me",
+            ", please",
+            "?"
+          ],
+          "answer": "Could you help me, please?",
+          "explanation": "Nhờ lịch sự: Could you + V…, please?"
+        },
+        {
+          "prompt": "Ghép 4 ô thành câu:",
+          "words": [
+            "I",
+            "couldn’t",
+            "sleep",
+            "last night"
+          ],
+          "answer": "I couldn’t sleep last night.",
+          "explanation": "Quá khứ: couldn’t + V nguyên mẫu."
+        },
+        {
+          "prompt": "Ghép 4 ô thành câu:",
+          "words": [
+            "don’t",
+            "forget",
+            "your",
+            "umbrella"
+          ],
+          "answer": "Don’t forget your umbrella.",
+          "explanation": "Don’t + V."
+        },
+        {
+          "prompt": "Ghép 5 ô thành câu:",
+          "words": [
+            "let’s",
+            "not",
+            "go",
+            "out",
+            "tonight"
+          ],
+          "answer": "Let’s not go out tonight.",
+          "explanation": "Phủ định của Let’s là Let’s not + V."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai (khó)",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa (câu chỉ cần bỏ “to” thì chỉ cần chạm). Với câu cần đổi hoặc thêm nhiều chữ, hãy gõ cả câu đã sửa.",
+      "items": [
+        {
+          "sentence": "She can sings very well.",
+          "wrongIndex": 2,
+          "correction": "She can sing very well.",
+          "accepted": [
+            "sing",
+            "She can sing very well."
+          ],
+          "explanation": "Sau can là nguyên mẫu: sing."
+        },
+        {
+          "sentence": "I can to swim.",
+          "wrongIndex": 2,
+          "correction": "bỏ to",
+          "remove": true,
+          "explanation": "Bỏ “to” sau can: I can swim."
+        },
+        {
+          "sentence": "Do you can drive?",
+          "wrongIndex": 0,
+          "correction": "Can you drive?",
+          "accepted": [
+            "Can you drive?",
+            "Can"
+          ],
+          "explanation": "Câu hỏi với can: đưa can lên đầu, bỏ do."
+        },
+        {
+          "sentence": "He don’t can cook.",
+          "wrongIndex": 1,
+          "correction": "He can’t cook.",
+          "accepted": [
+            "He can’t cook.",
+            "He cannot cook.",
+            "He can not cook."
+          ],
+          "explanation": "Phủ định: can’t, không dùng don’t."
+        },
+        {
+          "sentence": "Last year I could rode a horse.",
+          "wrongIndex": 4,
+          "correction": "Last year I could ride a horse.",
+          "accepted": [
+            "ride",
+            "Last year I could ride a horse."
+          ],
+          "explanation": "Sau could: ride, không phải rode."
+        },
+        {
+          "sentence": "Don’t to open the box.",
+          "wrongIndex": 1,
+          "correction": "bỏ to",
+          "remove": true,
+          "explanation": "Sau Don’t không có “to”: Don’t open the box."
+        },
+        {
+          "sentence": "Please, be not noisy.",
+          "wrongIndex": 1,
+          "correction": "Please don’t be noisy.",
+          "accepted": [
+            "Please don’t be noisy.",
+            "Please do not be noisy.",
+            "Don’t be noisy, please.",
+            "Do not be noisy, please."
+          ],
+          "explanation": "Phủ định của mệnh lệnh: Don’t be…"
+        },
+        {
+          "sentence": "Let’s to have lunch.",
+          "wrongIndex": 1,
+          "correction": "bỏ to",
+          "remove": true,
+          "explanation": "Let’s + V nguyên mẫu, không có to: Let’s have lunch."
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "title": "Cấp 6 · Dịch sang tiếng Anh (khó nhất)",
+      "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Nếu khác câu mẫu, tự so sánh: có “to” thừa không? Động từ đã nguyên mẫu chưa?",
+      "items": [
+        {
+          "prompt": "Tôi có thể nói tiếng Anh một chút.",
+          "answers": [
+            "I can speak a little English.",
+            "I can speak English a little.",
+            "I can speak a bit of English."
+          ],
+          "hint": "S + can + speak.",
+          "modelAnswer": "I can speak a little English."
+        },
+        {
+          "prompt": "Hồi nhỏ tôi không biết bơi.",
+          "answers": [
+            "I couldn’t swim when I was a child.",
+            "I could not swim when I was a child.",
+            "I couldn’t swim when I was young.",
+            "I could not swim when I was young.",
+            "I couldn’t swim when I was little.",
+            "I could not swim when I was little.",
+            "When I was a child, I couldn’t swim.",
+            "When I was a child, I could not swim.",
+            "When I was young, I couldn’t swim.",
+            "When I was young, I could not swim.",
+            "When I was little, I couldn’t swim.",
+            "When I was little, I could not swim."
+          ],
+          "hint": "Quá khứ: couldn’t swim. “Hồi nhỏ” = when I was a child / young / little.",
+          "modelAnswer": "I couldn’t swim when I was a child."
+        },
+        {
+          "prompt": "Bạn có thể nói chậm hơn được không? (lịch sự)",
+          "answers": [
+            "Could you speak more slowly, please?",
+            "Could you speak more slowly?",
+            "Could you please speak more slowly?",
+            "Could you speak slower, please?",
+            "Could you speak slower?"
+          ],
+          "hint": "Could you + V…, please? Rất hữu ích trong phòng thi Speaking.",
+          "modelAnswer": "Could you speak more slowly, please?"
+        },
+        {
+          "prompt": "Đừng mở cửa sổ.",
+          "answers": [
+            "Don’t open the window.",
+            "Do not open the window.",
+            "Please don’t open the window.",
+            "Please do not open the window.",
+            "Don’t open the windows.",
+            "Do not open the windows."
+          ],
+          "hint": "Don’t + open.",
+          "modelAnswer": "Don’t open the window."
+        },
+        {
+          "prompt": "Tôi mượn bút của bạn được không?",
+          "answers": [
+            "Can I borrow your pen?",
+            "Could I borrow your pen?",
+            "May I borrow your pen?",
+            "Can I borrow your pen, please?",
+            "Could I borrow your pen, please?"
+          ],
+          "hint": "Xin phép: Can/Could I + borrow…? Mượn = borrow.",
+          "modelAnswer": "Can I borrow your pen?"
+        },
+        {
+          "prompt": "Chúng ta về nhà thôi.",
+          "answers": [
+            "Let’s go home.",
+            "Let us go home."
+          ],
+          "hint": "Rủ cùng làm: Let’s + go. Home không cần “to”.",
+          "modelAnswer": "Let’s go home."
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "title": "Cấp 7 · Viết về bạn",
+      "instruction": "Tự viết rồi so với câu mẫu. Tự kiểm tra: sau can/could/don’t/let’s động từ đã nguyên mẫu chưa? Có “to” thừa không?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking: Can you cook? Trả lời 1–2 câu về bạn.",
+          "rubric": "Trả lời Yes/No bằng can / can’t rồi thêm một ý; sau can/can’t là động từ nguyên mẫu, không có to hay -s.",
+          "sample": "Yes, I can. I can cook some simple Vietnamese dishes, like fried rice. / Not really. I can’t cook very well, but I can make instant noodles."
+        },
+        {
+          "prompt": "Viết về bạn: Hồi 10 tuổi bạn làm được gì mà bây giờ không làm được (hoặc ngược lại)?",
+          "rubric": "Dùng could / couldn’t cho quá khứ và can / can’t cho hiện tại; động từ sau chúng ở nguyên mẫu.",
+          "sample": "When I was ten, I could do a handstand, but now I can’t. / I couldn’t speak English then, but now I can speak a little."
+        },
+        {
+          "prompt": "Viết 2 câu mệnh lệnh hướng dẫn bạn bè pha cà phê sữa đá.",
+          "rubric": "Mỗi câu mở đầu bằng động từ nguyên mẫu (không có chủ ngữ); có thể dùng Don’t + V cho điều cần tránh.",
+          "sample": "Put two spoons of condensed milk in a glass. Add hot coffee and stir. Don’t forget the ice!"
+        }
+      ]
+    }
+  ]
+}
