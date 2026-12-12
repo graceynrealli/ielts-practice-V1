@@ -22,12 +22,48 @@
         "Ví dụ (đuôi -ing)"
       ],
       "rows": [
-        ["love", "/lʌv/", "5 trên 5 tim", "rất thích, mê", "I love cooking."],
-        ["enjoy", "/ɪnˈdʒɔɪ/", "4 trên 5 tim", "thích thú, tận hưởng", "She enjoys swimming."],
-        ["like", "/laɪk/", "3 trên 5 tim", "thích", "We like walking."],
-        ["don’t mind", "/dəʊnt maɪnd/", "2 trên 5 tim", "không phiền, thấy bình thường", "I don’t mind waiting."],
-        ["don’t like", "/dəʊnt laɪk/", "1 trên 5 tim", "không thích", "He doesn’t like running."],
-        ["hate / can’t stand", "/heɪt/ /kɑːnt stænd/", "0 trên 5 tim", "ghét, không chịu nổi", "They hate getting up early."]
+        [
+          "love",
+          "/lʌv/",
+          "5 trên 5 tim",
+          "rất thích, mê",
+          "I love cooking."
+        ],
+        [
+          "enjoy",
+          "/ɪnˈdʒɔɪ/",
+          "4 trên 5 tim",
+          "thích thú, tận hưởng",
+          "She enjoys swimming."
+        ],
+        [
+          "like",
+          "/laɪk/",
+          "3 trên 5 tim",
+          "thích",
+          "We like walking."
+        ],
+        [
+          "don’t mind",
+          "/dəʊnt maɪnd/",
+          "2 trên 5 tim",
+          "không phiền, thấy bình thường",
+          "I don’t mind waiting."
+        ],
+        [
+          "don’t like",
+          "/dəʊnt laɪk/",
+          "1 trên 5 tim",
+          "không thích",
+          "He doesn’t like running."
+        ],
+        [
+          "hate / can’t stand",
+          "/heɪt/ /kɑːnt stænd/",
+          "0 trên 5 tim",
+          "ghét, không chịu nổi",
+          "They hate getting up early."
+        ]
       ]
     },
     {
@@ -112,14 +148,46 @@
         "Ví dụ"
       ],
       "rows": [
-        ["love", "rất thích, mê", "I love listening to music."],
-        ["enjoy", "thích thú, tận hưởng", "We enjoy walking in the park."],
-        ["like", "thích", "He likes taking photos."],
-        ["prefer", "thích … hơn", "I prefer reading to watching TV."],
-        ["don’t mind", "không phiền, thấy bình thường", "I don’t mind waiting."],
-        ["don’t like", "không thích", "She doesn’t like driving."],
-        ["hate", "ghét", "They hate doing homework."],
-        ["can’t stand", "không chịu nổi", "I can’t stand waiting in traffic."]
+        [
+          "love",
+          "rất thích, mê",
+          "I love listening to music."
+        ],
+        [
+          "enjoy",
+          "thích thú, tận hưởng",
+          "We enjoy walking in the park."
+        ],
+        [
+          "like",
+          "thích",
+          "He likes taking photos."
+        ],
+        [
+          "prefer",
+          "thích … hơn",
+          "I prefer reading to watching TV."
+        ],
+        [
+          "don’t mind",
+          "không phiền, thấy bình thường",
+          "I don’t mind waiting."
+        ],
+        [
+          "don’t like",
+          "không thích",
+          "She doesn’t like driving."
+        ],
+        [
+          "hate",
+          "ghét",
+          "They hate doing homework."
+        ],
+        [
+          "can’t stand",
+          "không chịu nổi",
+          "I can’t stand waiting in traffic."
+        ]
       ]
     },
     {
@@ -136,10 +204,22 @@
         "Ví dụ"
       ],
       "rows": [
-        ["1. Thông thường: thêm -ing", "read → reading, play → playing, watch → watching"],
-        ["2. Tận cùng -e câm: bỏ e, thêm -ing", "dance → dancing, write → writing, ride → riding (nhưng see → seeing)"],
-        ["3. Một nguyên âm + một phụ âm cuối (từ ngắn): gấp đôi phụ âm", "swim → swimming, run → running, shop → shopping, get → getting, sit → sitting"],
-        ["4. Tận cùng -ie: đổi thành y, thêm -ing", "lie → lying, die → dying"]
+        [
+          "1. Thông thường: thêm -ing",
+          "read → reading, play → playing, watch → watching"
+        ],
+        [
+          "2. Tận cùng -e câm: bỏ e, thêm -ing",
+          "dance → dancing, write → writing, ride → riding (nhưng see → seeing)"
+        ],
+        [
+          "3. Một nguyên âm + một phụ âm cuối (từ ngắn): gấp đôi phụ âm",
+          "swim → swimming, run → running, shop → shopping, get → getting, sit → sitting"
+        ],
+        [
+          "4. Tận cùng -ie: đổi thành y, thêm -ing",
+          "lie → lying, die → dying"
+        ]
       ]
     },
     {
@@ -255,15 +335,51 @@
         "Vì sao"
       ],
       "rows": [
-        ["I like read books.", "I like reading books.", "Sau like, động từ phải ở dạng V-ing (hoặc to V), không để nguyên mẫu."],
-        ["I enjoy to swim.", "I enjoy swimming.", "Enjoy chỉ đi với V-ing."],
-        ["She like cooking.", "She likes cooking.", "She/He/It → likes, loves, enjoys (thêm -s)."],
-        ["I am enjoy playing games.", "I enjoy playing games.", "Enjoy là động từ thường, không thêm am/is/are."],
-        ["I would like going to Japan.", "I would like to go to Japan.", "Would like = muốn → to V."],
-        ["I prefer tea than coffee.", "I prefer tea to coffee.", "Prefer A to B, không dùng than."],
-        ["I like very much football.", "I like football very much.", "Very much đứng cuối câu, sau đồ vật/hoạt động."],
-        ["I interested in cooking.", "I am interested in cooking.", "Interested là tính từ, cần am/is/are phía trước."],
-        ["swiming, runing, danceing", "swimming, running, dancing", "Nhớ quy tắc chính tả: gấp đôi phụ âm, bỏ e câm."]
+        [
+          "I like read books.",
+          "I like reading books.",
+          "Sau like, động từ phải ở dạng V-ing (hoặc to V), không để nguyên mẫu."
+        ],
+        [
+          "I enjoy to swim.",
+          "I enjoy swimming.",
+          "Enjoy chỉ đi với V-ing."
+        ],
+        [
+          "She like cooking.",
+          "She likes cooking.",
+          "She/He/It → likes, loves, enjoys (thêm -s)."
+        ],
+        [
+          "I am enjoy playing games.",
+          "I enjoy playing games.",
+          "Enjoy là động từ thường, không thêm am/is/are."
+        ],
+        [
+          "I would like going to Japan.",
+          "I would like to go to Japan.",
+          "Would like = muốn → to V."
+        ],
+        [
+          "I prefer tea than coffee.",
+          "I prefer tea to coffee.",
+          "Prefer A to B, không dùng than."
+        ],
+        [
+          "I like very much football.",
+          "I like football very much.",
+          "Very much đứng cuối câu, sau đồ vật/hoạt động."
+        ],
+        [
+          "I interested in cooking.",
+          "I am interested in cooking.",
+          "Interested là tính từ, cần am/is/are phía trước."
+        ],
+        [
+          "swiming, runing, danceing",
+          "swimming, running, dancing",
+          "Nhớ quy tắc chính tả: gấp đôi phụ âm, bỏ e câm."
+        ]
       ]
     },
     {
@@ -275,13 +391,41 @@
         "Ví dụ"
       ],
       "rows": [
-        ["Khẳng định", "S + like/love/enjoy/hate(+s) + V-ing", "She loves singing."],
-        ["Phủ định", "S + don’t/doesn’t + like + V-ing", "I don’t like running."],
-        ["Câu hỏi", "Do/Does + S + like + V-ing?", "Do you like cooking?"],
-        ["Chỉ V-ing", "enjoy, don’t mind, can’t stand + V-ing", "I don’t mind waiting."],
-        ["Sau giới từ", "interested in / good at + V-ing", "He’s good at drawing."],
-        ["Thích hơn", "prefer + V-ing + to + V-ing", "I prefer walking to driving."],
-        ["Muốn", "would like / ’d like + to V", "I’d like to visit Hue."]
+        [
+          "Khẳng định",
+          "S + like/love/enjoy/hate(+s) + V-ing",
+          "She loves singing."
+        ],
+        [
+          "Phủ định",
+          "S + don’t/doesn’t + like + V-ing",
+          "I don’t like running."
+        ],
+        [
+          "Câu hỏi",
+          "Do/Does + S + like + V-ing?",
+          "Do you like cooking?"
+        ],
+        [
+          "Chỉ V-ing",
+          "enjoy, don’t mind, can’t stand + V-ing",
+          "I don’t mind waiting."
+        ],
+        [
+          "Sau giới từ",
+          "interested in / good at + V-ing",
+          "He’s good at drawing."
+        ],
+        [
+          "Thích hơn",
+          "prefer + V-ing + to + V-ing",
+          "I prefer walking to driving."
+        ],
+        [
+          "Muốn",
+          "would like / ’d like + to V",
+          "I’d like to visit Hue."
+        ]
       ]
     }
   ],
@@ -330,55 +474,91 @@
       "items": [
         {
           "prompt": "I enjoy ___ books in the evening.",
-          "options": ["read", "reading", "to read"],
+          "options": [
+            "read",
+            "reading",
+            "to read"
+          ],
           "answer": 1,
           "explanation": "Enjoy chỉ đi với V-ing."
         },
         {
           "prompt": "She ___ playing badminton.",
-          "options": ["like", "likes", "liking"],
+          "options": [
+            "like",
+            "likes",
+            "liking"
+          ],
           "answer": 1,
           "explanation": "She → likes (thêm -s)."
         },
         {
           "prompt": "dance + -ing = ?",
-          "options": ["danceing", "dancing", "danccing"],
+          "options": [
+            "danceing",
+            "dancing",
+            "danccing"
+          ],
           "answer": 1,
           "explanation": "Tận cùng -e câm: bỏ e rồi thêm -ing."
         },
         {
           "prompt": "run + -ing = ?",
-          "options": ["runing", "running", "runeing"],
+          "options": [
+            "runing",
+            "running",
+            "runeing"
+          ],
           "answer": 1,
           "explanation": "Một nguyên âm + một phụ âm cuối: gấp đôi phụ âm → running."
         },
         {
           "prompt": "I don’t mind ___ the dishes.",
-          "options": ["washing", "to wash", "wash"],
+          "options": [
+            "washing",
+            "to wash",
+            "wash"
+          ],
           "answer": 0,
           "explanation": "Don’t mind chỉ đi với V-ing."
         },
         {
           "prompt": "I’d like ___ a coffee, please.",
-          "options": ["having", "to have", "have"],
+          "options": [
+            "having",
+            "to have",
+            "have"
+          ],
           "answer": 1,
           "explanation": "’d like = would like = muốn → to V."
         },
         {
           "prompt": "___ you like cooking? – Yes, I do.",
-          "options": ["Are", "Do", "Does"],
+          "options": [
+            "Are",
+            "Do",
+            "Does"
+          ],
           "answer": 1,
           "explanation": "Like là động từ thường, câu hỏi với you dùng Do."
         },
         {
           "prompt": "I prefer walking ___ driving.",
-          "options": ["than", "to", "for"],
+          "options": [
+            "than",
+            "to",
+            "for"
+          ],
           "answer": 1,
           "explanation": "Prefer A to B."
         },
         {
           "prompt": "My brother is interested ___ taking photos.",
-          "options": ["on", "in", "at"],
+          "options": [
+            "on",
+            "in",
+            "at"
+          ],
           "answer": 1,
           "explanation": "Interested in + V-ing."
         },
@@ -401,37 +581,53 @@
       "items": [
         {
           "prompt": "In my free time, I love ___ (play) football with my friends.",
-          "answers": ["playing", "to play"],
+          "answers": [
+            "playing",
+            "to play"
+          ],
           "explanation": "Love + V-ing (to play cũng đúng, nhưng playing tự nhiên hơn khi nói sở thích)."
         },
         {
           "prompt": "I also enjoy ___ (swim) at the weekend.",
-          "answers": ["swimming"],
+          "answers": [
+            "swimming"
+          ],
           "explanation": "Enjoy chỉ + V-ing. swim → swimming."
         },
         {
           "prompt": "My sister Lan ___ (like) dancing,",
-          "answers": ["likes"],
+          "answers": [
+            "likes"
+          ],
           "explanation": "My sister Lan = she → likes."
         },
         {
           "prompt": "but she hates ___ (get) up early.",
-          "answers": ["getting", "to get"],
+          "answers": [
+            "getting",
+            "to get"
+          ],
           "explanation": "Hate + V-ing. get → getting."
         },
         {
           "prompt": "My parents don’t mind ___ (cook) dinner for us.",
-          "answers": ["cooking"],
+          "answers": [
+            "cooking"
+          ],
           "explanation": "Don’t mind chỉ + V-ing."
         },
         {
           "prompt": "I prefer reading comics ___ (to / than) watching TV.",
-          "answers": ["to"],
+          "answers": [
+            "to"
+          ],
           "explanation": "Prefer A to B."
         },
         {
           "prompt": "Next summer, I would like ___ (visit) Da Nang.",
-          "answers": ["to visit"],
+          "answers": [
+            "to visit"
+          ],
           "explanation": "Would like = muốn → to V."
         }
       ]
@@ -457,14 +653,20 @@
           "sentence": "She enjoys to cook.",
           "wrongIndex": 2,
           "correction": "She enjoys cooking.",
-          "accepted": ["She enjoys cooking."],
+          "accepted": [
+            "cooking",
+            "She enjoys cooking."
+          ],
           "explanation": "Enjoy chỉ đi với V-ing."
         },
         {
           "sentence": "My mother love gardening.",
           "wrongIndex": 2,
           "correction": "My mother loves gardening.",
-          "accepted": ["loves", "My mother loves gardening."],
+          "accepted": [
+            "loves",
+            "My mother loves gardening."
+          ],
           "explanation": "My mother = she → loves."
         },
         {
@@ -472,6 +674,8 @@
           "wrongIndex": 3,
           "correction": "I don’t mind helping you.",
           "accepted": [
+            "helping",
+            "helping you",
             "I don’t mind helping you.",
             "I do not mind helping you."
           ],
@@ -481,7 +685,11 @@
           "sentence": "He is enjoy playing games.",
           "wrongIndex": 1,
           "correction": "He enjoys playing games.",
-          "accepted": ["He enjoys playing games."],
+          "accepted": [
+            "enjoys",
+            "He enjoys",
+            "He enjoys playing games."
+          ],
           "explanation": "Enjoy là động từ thường: bỏ is, thêm -s."
         },
         {
@@ -489,6 +697,8 @@
           "wrongIndex": 3,
           "correction": "I would like to go to Japan.",
           "accepted": [
+            "to go",
+            "go",
             "I would like to go to Japan.",
             "I’d like to go to Japan."
           ],
@@ -498,14 +708,20 @@
           "sentence": "I prefer tea than coffee.",
           "wrongIndex": 3,
           "correction": "I prefer tea to coffee.",
-          "accepted": ["to", "I prefer tea to coffee."],
+          "accepted": [
+            "to",
+            "I prefer tea to coffee."
+          ],
           "explanation": "Prefer A to B, không dùng than."
         },
         {
           "sentence": "We love swiming in the river.",
           "wrongIndex": 2,
           "correction": "We love swimming in the river.",
-          "accepted": ["swimming", "We love swimming in the river."],
+          "accepted": [
+            "swimming",
+            "We love swimming in the river."
+          ],
           "explanation": "swim → swimming (gấp đôi m)."
         }
       ]
@@ -517,37 +733,71 @@
       "items": [
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["I", "really", "enjoy", "listening", "to music"],
+          "words": [
+            "I",
+            "really",
+            "enjoy",
+            "listening",
+            "to music"
+          ],
           "answer": "I really enjoy listening to music.",
           "explanation": "Really đứng trước enjoy; enjoy + V-ing."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["she", "doesn’t", "like", "getting up", "early"],
+          "words": [
+            "she",
+            "doesn’t",
+            "like",
+            "getting up",
+            "early"
+          ],
           "answer": "She doesn’t like getting up early.",
           "explanation": "Phủ định: doesn’t + like + V-ing."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["do", "you", "like", "cooking", "?"],
+          "words": [
+            "do",
+            "you",
+            "like",
+            "cooking",
+            "?"
+          ],
           "answer": "Do you like cooking?",
           "explanation": "Câu hỏi: Do + you + like + V-ing?"
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["my father", "can’t stand", "waiting", "in traffic"],
+          "words": [
+            "my father",
+            "can’t stand",
+            "waiting",
+            "in traffic"
+          ],
           "answer": "My father can’t stand waiting in traffic.",
           "explanation": "Can’t stand + V-ing."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["I", "prefer", "walking", "to", "driving"],
+          "words": [
+            "I",
+            "prefer",
+            "walking",
+            "to",
+            "driving"
+          ],
           "answer": "I prefer walking to driving.",
           "explanation": "Prefer V-ing to V-ing."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["I", "would like", "to learn", "the guitar"],
+          "words": [
+            "I",
+            "would like",
+            "to learn",
+            "the guitar"
+          ],
           "answer": "I would like to learn the guitar.",
           "explanation": "Would like + to V."
         }
@@ -618,7 +868,9 @@
         },
         {
           "prompt": "Tôi thích đi bộ hơn lái xe.",
-          "answers": ["I prefer walking to driving."],
+          "answers": [
+            "I prefer walking to driving."
+          ],
           "hint": "Prefer V-ing to V-ing.",
           "modelAnswer": "I prefer walking to driving."
         },
