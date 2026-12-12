@@ -16,6 +16,9 @@ interface Props {
 
 type ChoiceExercise = Extract<Exercise, { type: "choice" }>;
 type FillExercise = Extract<Exercise, { type: "fill" }>;
+type FixExercise = Extract<Exercise, { type: "fix" }>;
+type TranslateExercise = Extract<Exercise, { type: "translate" }>;
+type OpenExercise = Extract<Exercise, { type: "open" }>;
 type OrderExercise = Extract<Exercise, { type: "order" }>;
 type TapExercise = Extract<Exercise, { type: "tap" }>;
 interface SubProps<E> { exercise: E; itemIndex: number; locked: boolean; onChange: Props["onChange"] }
@@ -29,17 +32,16 @@ const ChoiceInput = ({ exercise, itemIndex, locked, onChange }: SubProps<ChoiceE
       <p className="q-prompt"><InlineText text={item.prompt} /></p>
       <div className="options" role="radiogroup" aria-label="Chọn một đáp án">
         {item.options.map((option, index) => (
-          <button
-            key={index}
-            type="button"
-            role="radio"
-            aria-checked={picked === index}
-            disabled={locked}
-            className={`option${picked === index ? " option-picked" : ""}`}
-            onClick={() => { setPicked(index); onChange({ type: "choice", index }); }}
-          >
-            {option}
-          </button>
+          <label key={index} className={`option${picked === index ? " option-picked" : ""}`}>
+            <input
+              type="radio"
+              name={`choice-${itemIndex}`}
+              checked={picked === index}
+              disabled={locked}
+              onChange={() => { setPicked(index); onChange({ type: "choice", index }); }}
+            />
+            <span>{option}</span>
+          </label>
         ))}
       </div>
     </div>
@@ -84,7 +86,7 @@ const OrderInput = ({ exercise, itemIndex, locked, onChange }: SubProps<OrderExe
   return (
     <div>
       <p className="q-prompt"><InlineText text={item.prompt} /></p>
-      <div className="answer-line" aria-live="polite" aria-label="Câu của bạn">
+      <div className="answer-line" role="group" aria-label="Câu của bạn" aria-live="polite">
         {chosen.length === 0 && <span className="muted">Chạm các từ bên dưới để ghép câu</span>}
         {chosen.map((wordIndex, position) => (
           <button
@@ -125,14 +127,12 @@ const TapInput = ({ exercise, itemIndex, locked, onChange }: SubProps<TapExercis
   if (!item) return null;
   return (
     <div>
-      <p className="muted">{exercise.instruction}</p>
-      <div className="chips" role="radiogroup" aria-label="Chạm vào một từ">
+      <div className="chips" role="group" aria-label="Chạm vào một từ">
         {splitWords(item.sentence).map((word, index) => (
           <button
             key={index}
             type="button"
-            role="radio"
-            aria-checked={picked === index}
+            aria-pressed={picked === index}
             disabled={locked}
             className={`chip${picked === index ? " chip-chosen" : ""}`}
             onClick={() => { setPicked(index); onChange({ type: "tap", wordIndex: index }); }}
@@ -145,6 +145,108 @@ const TapInput = ({ exercise, itemIndex, locked, onChange }: SubProps<TapExercis
   );
 };
 
+const Hint = ({ text }: { text: string }) => {
+  const [shown, setShown] = useState(false);
+  if (text === "") return null;
+  return shown
+    ? <p className="hint">Gợi ý: <InlineText text={text} /></p>
+    : <button type="button" className="btn btn-secondary btn-small" onClick={() => setShown(true)}>Gợi ý</button>;
+};
+
+const FixInput = ({ exercise, itemIndex, locked, onChange }: SubProps<FixExercise>) => {
+  const item = exercise.items[itemIndex];
+  const [picked, setPicked] = useState<number | null>(null);
+  const [text, setText] = useState("");
+  if (!item) return null;
+  const remove = item.remove === true;
+  const emit = (wordIndex: number | null, typed: string) => {
+    if (wordIndex === null || (!remove && typed.trim() === "")) onChange(null);
+    else onChange({ type: "fix", wordIndex, text: remove ? "" : typed });
+  };
+  return (
+    <div>
+      <p className="muted">Chạm vào từ sai{remove ? "." : ", rồi gõ từ đúng."}</p>
+      <div className="chips" role="group" aria-label="Chạm vào từ sai">
+        {splitWords(item.sentence).map((word, index) => (
+          <button
+            key={index}
+            type="button"
+            aria-pressed={picked === index}
+            disabled={locked}
+            className={`chip${picked === index ? " chip-chosen" : ""}`}
+            onClick={() => { setPicked(index); emit(index, text); }}
+          >
+            {word}
+          </button>
+        ))}
+      </div>
+      {!remove && (
+        <label className="field">
+          <span>Gõ từ đúng</span>
+          <input
+            type="text"
+            value={text}
+            disabled={locked}
+            autoComplete="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            onChange={(e) => { setText(e.target.value); emit(picked, e.target.value); }}
+          />
+        </label>
+      )}
+      {!locked && <Hint text={item.hint ?? ""} />}
+    </div>
+  );
+};
+
+const TextAreaInput = ({ label, locked, onText }: { label: string; locked: boolean; onText: (value: string) => void }) => {
+  const [text, setText] = useState("");
+  return (
+    <label className="field">
+      <span>{label}</span>
+      <textarea
+        rows={3}
+        value={text}
+        disabled={locked}
+        autoComplete="off"
+        spellCheck={false}
+        onChange={(e) => { setText(e.target.value); onText(e.target.value); }}
+      />
+    </label>
+  );
+};
+
+const TranslateInput = ({ exercise, itemIndex, locked, onChange }: SubProps<TranslateExercise>) => {
+  const item = exercise.items[itemIndex];
+  if (!item) return null;
+  return (
+    <div>
+      <p className="q-prompt"><InlineText text={item.prompt} /></p>
+      <TextAreaInput
+        label="Gõ câu tiếng Anh"
+        locked={locked}
+        onText={(v) => onChange(v.trim() === "" ? null : { type: "translate", text: v })}
+      />
+      {!locked && <Hint text={item.hint ?? ""} />}
+    </div>
+  );
+};
+
+const OpenInput = ({ exercise, itemIndex, locked, onChange }: SubProps<OpenExercise>) => {
+  const item = exercise.items[itemIndex];
+  if (!item) return null;
+  return (
+    <div>
+      <p className="q-prompt"><InlineText text={item.prompt} /></p>
+      <TextAreaInput
+        label="Gõ câu trả lời của bạn"
+        locked={locked}
+        onText={(v) => onChange(v.trim() === "" ? null : { type: "open", text: v })}
+      />
+    </div>
+  );
+};
+
 export const ItemInput = ({ exercise, itemIndex, locked, onChange }: Props) => {
   const common = { itemIndex, locked, onChange };
   switch (exercise.type) {
@@ -152,6 +254,8 @@ export const ItemInput = ({ exercise, itemIndex, locked, onChange }: Props) => {
     case "fill": return <FillInput exercise={exercise} {...common} />;
     case "order": return <OrderInput exercise={exercise} {...common} />;
     case "tap": return <TapInput exercise={exercise} {...common} />;
-    default: return null;
+    case "fix": return <FixInput exercise={exercise} {...common} />;
+    case "translate": return <TranslateInput exercise={exercise} {...common} />;
+    case "open": return <OpenInput exercise={exercise} {...common} />;
   }
 };
