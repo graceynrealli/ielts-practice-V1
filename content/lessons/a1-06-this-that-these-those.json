@@ -596,6 +596,7 @@
           "prompt": "Câu kết thúc bằng dấu \".\"",
           "words": ["books", "These", "new", "are"],
           "answer": "These books are new.",
+          "alsoAccept": ["These are new books."],
           "explanation": "books số nhiều, động từ are → These books are new. (Bản HTML cũ cũng chấp nhận: These are new books.)"
         },
         {

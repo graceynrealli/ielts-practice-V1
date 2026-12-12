@@ -531,6 +531,7 @@
           "sentence": "She is a girl beautiful.",
           "wrongIndex": 4,
           "correction": "She is a beautiful girl.",
+          "accepted": ["She is a beautiful girl.", "beautiful girl", "a beautiful girl"],
           "explanation": "Tính từ phải đứng trước danh từ girl. Câu đúng: She is a beautiful girl."
         },
         {
@@ -567,6 +568,7 @@
           "sentence": "She speaks well English.",
           "wrongIndex": 2,
           "correction": "She speaks English well.",
+          "accepted": ["She speaks English well.", "English well"],
           "explanation": "Trạng từ đứng sau tân ngữ English. Câu đúng: She speaks English well."
         },
         {
