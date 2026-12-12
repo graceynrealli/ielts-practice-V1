@@ -1,9 +1,11 @@
 "use client";
 
-import type { Lesson } from "@ielts/shared";
-import { buildAnswers, canComplete, scoreOf } from "@ielts/shared";
-import { useCallback } from "react";
+import type { Difficulty, Exercise, Lesson } from "@ielts/shared";
+import { buildAnswers, canComplete, isPassed, scoreOf } from "@ielts/shared";
+import { useCallback, useEffect, useState } from "react";
 import { PROGRESS_CHANGED_EVENT } from "../../lib/merge-guest";
+import { reportTotalXp } from "../../lib/use-activity";
+import { xpLineFor } from "../../lib/xp-line";
 import { ProgressProvider, useProgress, type SaveStatus } from "../progress-provider";
 import { PracticeShell, type FinishedRun } from "./practice-shell";
 
@@ -34,29 +36,62 @@ const SaveNotice = () => {
   );
 };
 
-const Inner = ({ lesson, nextSlug }: { lesson: Lesson; nextSlug: string | null }) => {
-  const { markStarted, saveResult } = useProgress();
+interface Props {
+  lesson: Lesson;
+  difficulty: Difficulty;
+  /** The exercises of `difficulty` and their indexes in the whole lesson (answer keys use the original, AC26). */
+  exercises: readonly Exercise[];
+  indexMap: readonly number[];
+  nextSlug: string | null;
+}
+
+const Inner = ({ lesson, difficulty, exercises, indexMap, nextSlug }: Props) => {
+  const { markStarted, saveResult, receipts, saveStatus } = useProgress();
+  /** The run being saved: its receipt (server or device) drives the XP line of the result screen. */
+  const [last, setLast] = useState<{ id: string; mode: "full" | "retry"; passed: boolean; saving: boolean } | null>(null);
   const onStart = useCallback(() => { void markStarted(lesson.id); }, [markStarted, lesson.id]);
   const onFinish = useCallback((run: FinishedRun) => {
     // The lesson score is the FIRST full run; a retry only adds an attempt of its own (AC6).
     // Tell the header (streak) and other readers once the attempt is stored or queued.
+    const id = newId();
+    const passed = isPassed(run.results);
+    setLast({ id, mode: run.mode, passed, saving: true });
     void saveResult({
       lessonId: lesson.id,
-      clientAttemptId: newId(),
+      clientAttemptId: id,
       score: scoreOf(run.results),
-      answers: buildAnswers(run.results),
+      answers: buildAnswers(run.results, indexMap),
       completes: canComplete(run.mode, run.results),
-    }).then(() => window.dispatchEvent(new Event(PROGRESS_CHANGED_EVENT)));
-  }, [saveResult, lesson.id]);
+      difficulty,
+      mode: run.mode,
+      passed,
+    }).then(() => {
+      setLast((prev) => (prev?.id === id ? { ...prev, saving: false } : prev));
+      window.dispatchEvent(new Event(PROGRESS_CHANGED_EVENT));
+    });
+  }, [saveResult, lesson.id, indexMap, difficulty]);
+  // AC43: the header chip updates at once from the total in the save response.
+  const lastTotal = last ? (receipts.get(last.id)?.totalXp ?? null) : null;
+  useEffect(() => {
+    if (lastTotal !== null) reportTotalXp(lastTotal);
+  }, [lastTotal]);
+  const xpLine = last
+    ? xpLineFor({
+        mode: last.mode,
+        passed: last.passed,
+        receipt: receipts.get(last.id) ?? null,
+        sync: last.saving || saveStatus === "saving" ? "saving" : saveStatus === "queued" || saveStatus === "failed" ? "pending" : "idle",
+      })
+    : undefined;
   return (
     <>
-      <PracticeShell lesson={lesson} nextSlug={nextSlug} onStart={onStart} onFinish={onFinish} />
+      <PracticeShell lesson={lesson} xpLine={xpLine} difficulty={difficulty} exercises={exercises} nextSlug={nextSlug} onStart={onStart} onFinish={onFinish} />
       <SaveNotice />
     </>
   );
 };
 
-export const PracticeWithSave = (props: { lesson: Lesson; nextSlug: string | null }) => (
+export const PracticeWithSave = (props: Props) => (
   <ProgressProvider>
     <Inner {...props} />
   </ProgressProvider>

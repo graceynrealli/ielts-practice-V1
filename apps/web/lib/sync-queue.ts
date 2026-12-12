@@ -1,5 +1,6 @@
 import { ApiError, type AttemptCreate, type ProgressUpdate } from "@ielts/shared";
 import type { StorageLike } from "./local-store";
+import type { XpReceipt } from "./xp-line";
 
 /** Results of a signed-in learner that the server has not confirmed yet (AC16). */
 export const QUEUE_KEY = "ielts-sync-queue-v1";
@@ -12,13 +13,16 @@ export interface SyncJob {
   progress: ProgressUpdate | null;
 }
 
-export type SendJob = (job: SyncJob) => Promise<void>;
+/** Resolves with the server's XP receipt, or null/undefined when the server sent none (an older API). */
+export type SendJob = (job: SyncJob) => Promise<XpReceipt | null | undefined | void>;
 
 export interface FlushResult {
   sent: number;
   /** Rejected for good (4xx other than 401/408/429): retrying cannot help, so the job is removed. */
   dropped: number;
   pending: number;
+  /** XP receipts of the jobs sent in this flush, by clientAttemptId (AC38). */
+  receipts: Record<string, XpReceipt>;
 }
 
 const isJob = (v: unknown): v is SyncJob =>
@@ -62,20 +66,44 @@ export const isRetryable = (error: unknown): boolean => {
   return error.status >= 500 || error.status === 401 || error.status === 408 || error.status === 429;
 };
 
-let inflight: Promise<FlushResult> | null = null;
+interface Running {
+  promise: Promise<FlushResult>;
+  /** Jobs this run looked at; a job enqueued later is not in it. */
+  tried: Set<string>;
+}
+
+let inflight: Running | null = null;
+
+const merge = (a: FlushResult, b: FlushResult): FlushResult => ({
+  sent: a.sent + b.sent,
+  dropped: a.dropped + b.dropped,
+  pending: b.pending,
+  receipts: { ...a.receipts, ...b.receipts },
+});
 
 /**
  * Sends waiting jobs oldest first. Stops at the first retryable error so order is kept and a dead
  * network is not hammered. Only one flush runs at a time, so one job is never sent twice at once.
+ * A caller that joins a running flush waits for it, then flushes again if a job it did not see is waiting
+ * (so a result saved while a flush was running still gets sent, and its receipt returned).
  */
-export const flushQueue = (storage: StorageLike, send: SendJob): Promise<FlushResult> => {
-  if (inflight) return inflight;
-  const run = (async (): Promise<FlushResult> => {
+export const flushQueue = async (storage: StorageLike, send: SendJob): Promise<FlushResult> => {
+  if (inflight) {
+    const prev = inflight;
+    const first = await prev.promise;
+    if (!readQueue(storage).some((j) => !prev.tried.has(j.clientAttemptId))) return first;
+    return merge(first, await flushQueue(storage, send));
+  }
+  const tried = new Set<string>();
+  const promise = (async (): Promise<FlushResult> => {
     let sent = 0;
     let dropped = 0;
+    const receipts: Record<string, XpReceipt> = {};
     for (const job of readQueue(storage)) {
+      tried.add(job.clientAttemptId);
       try {
-        await send(job);
+        const receipt = await send(job);
+        if (receipt) receipts[job.clientAttemptId] = receipt;
         sent += 1;
       } catch (error) {
         if (isRetryable(error)) break;
@@ -83,10 +111,10 @@ export const flushQueue = (storage: StorageLike, send: SendJob): Promise<FlushRe
       }
       remove(storage, job.clientAttemptId);
     }
-    return { sent, dropped, pending: readQueue(storage).length };
+    return { sent, dropped, pending: readQueue(storage).length, receipts };
   })().finally(() => {
     inflight = null;
   });
-  inflight = run;
-  return run;
+  inflight = { promise, tried };
+  return promise;
 };

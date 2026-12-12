@@ -101,9 +101,9 @@ export const LessonViewer = ({ slug, title, levelLabel, sections, practice }: Pr
             ) : practice ? (
               <div className="practice-intro">
                 <Mascot mood="cheer" size={96} />
-                <p className="title">Sẵn sàng làm bài tập chưa?</p>
+                <p className="title">Sẵn sàng luyện tập chưa?</p>
                 <p className="sub">
-                  {practice.levels} cấp, {practice.questions} câu. Mỗi câu có giờ. Đúng hết thì đạt.
+                  {practice.questions} câu, chia theo mức Dễ, Vừa, Khó. Bạn chọn mức vừa sức. Đúng hết thì đạt.
                 </p>
               </div>
             ) : null}
@@ -116,7 +116,7 @@ export const LessonViewer = ({ slug, title, levelLabel, sections, practice }: Pr
             <span className="cta-pos" aria-live="polite">Phần {state.current + 1} / {steps.length}</span>
             {last ? (
               practice ? (
-                <Link href={`/lessons/${slug}/practice`} className="btn">Làm bài tập</Link>
+                <Link href={`/lessons/${slug}/practice`} className="btn">Luyện tập</Link>
               ) : (
                 <Link href="/roadmap" className="btn">Về lộ trình</Link>
               )

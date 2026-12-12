@@ -1,12 +1,19 @@
-import { isPassed, scoreOf, type Exercise } from "@ielts/shared";
+import { DIFFICULTY_LABEL, isPassed, scoreOf, type Difficulty, type Exercise } from "@ielts/shared";
 import Link from "next/link";
+import { pickerHref, RESULT_BUTTON_TEXT, resultButtons, type ResultAction } from "../../lib/practice-level";
+import { NO_XP_LINE, xpLineText, type XpLine } from "../../lib/xp-line";
 import { InlineText } from "../inline-text";
 import { Confetti } from "./confetti";
 import { Mascot } from "./mascot";
 import { correctAnswerText, explanationText, promptText, responseText, wrongResults, type PracticeState } from "@ielts/shared";
 
+export type { XpLine };
+
 interface Props {
   lessonSlug: string;
+  /** The level that was run; absent in the admin preview. */
+  difficulty?: Difficulty;
+  xpLine?: XpLine;
   exercises: readonly Exercise[];
   state: PracticeState;
   /** Results of the first full run, when `state` is a retry of it. */
@@ -18,34 +25,37 @@ interface Props {
 
 const scoreLine = (score: number | null): string => (score === null ? "Bạn đã làm xong." : `Điểm: ${score}%`);
 
-export const ResultView = ({ lessonSlug, exercises, state, firstRun, nextSlug, onRetryWrong, onRestart }: Props) => {
+export const ResultView = ({ lessonSlug, difficulty, xpLine = NO_XP_LINE, exercises, state, firstRun, nextSlug, onRetryWrong, onRestart }: Props) => {
   const wrong = wrongResults(state);
   const retrying = state.mode === "retry";
   const score = scoreOf(state.results);
   const passed = isPassed(state.results);
   const timedOutCount = state.results.filter((r) => r.timedOut === true).length;
-  const failedFull = !retrying && !passed;
-  const nextAction = nextSlug ? (
-    <Link href={`/lessons/${nextSlug}`} className="btn btn-secondary btn-block">Bài tiếp theo</Link>
-  ) : (
-    <Link href="/roadmap" className="btn btn-secondary btn-block">Về lộ trình</Link>
-  );
   const right = state.results.filter((r) => r.correct === true).length;
   const graded = state.results.filter((r) => r.correct !== null).length;
   const showPass = !retrying && score !== null;
   const celebrate = showPass && passed;
+  const levelName = difficulty ? `Mức ${DIFFICULTY_LABEL[difficulty]}` : null;
+  const xpText = xpLineText(xpLine);
+  const buttons = resultButtons({ mode: state.mode, passed, wrongCount: wrong.length, hasNext: nextSlug !== null })
+    .filter((b) => difficulty !== undefined || b.action !== "pick-level");
+  const run = (action: ResultAction) => {
+    if (action === "restart") onRestart();
+    else if (action === "retry-wrong") onRetryWrong();
+  };
   const good = score === null || retrying || passed;
   return (
     <div className="practice-root">
       {celebrate && <Confetti />}
       <div className="pr-top">
-        <Link href={`/lessons/${lessonSlug}`} className="pr-close" aria-label="Thoát về bài học"><span aria-hidden="true">✕</span></Link>
-        <span className="pr-position">{retrying ? "Kết quả làm lại câu sai" : "Kết quả"}</span>
+        <Link href={difficulty ? pickerHref(lessonSlug) : `/lessons/${lessonSlug}`} className="pr-close" aria-label={difficulty ? "Thoát, chọn mức khác" : "Thoát về bài học"}><span aria-hidden="true">✕</span></Link>
+        <span className="pr-position">{levelName ? `${levelName} · ` : ""}{retrying ? "Kết quả làm lại câu sai" : "Kết quả"}</span>
       </div>
-      <h1 className="sr-only">{retrying ? "Kết quả làm lại câu sai" : "Hoàn thành bài tập"}</h1>
+      <h1 className="sr-only">{levelName ? `${levelName}: ` : ""}{retrying ? "Kết quả làm lại câu sai" : passed ? "Đạt" : "Chưa đạt"}</h1>
 
       <div className="pr-center">
         <Mascot mood={good ? "cheer" : "sad"} size={130} />
+        {levelName && <p className="pr-kicker">{levelName}</p>}
         <p className="pr-big" aria-hidden="true">{good ? "Bài hoàn thành!" : "Gần được rồi!"}</p>
         {!retrying && (
           <p className={`pr-pill ${passed ? "pr-pill-pass" : "pr-pill-fail"}`}>
@@ -54,11 +64,12 @@ export const ResultView = ({ lessonSlug, exercises, state, firstRun, nextSlug, o
           </p>
         )}
         <div className="pr-stats">
-          <div className="pr-stat pr-stat-xp"><b>XP</b><span>+{right * 10}</span></div>
+          {xpLine.kind === "earned" && <div className="pr-stat pr-stat-xp" aria-hidden="true"><b>XP</b><span>+{xpLine.xp}</span></div>}
           <div className="pr-stat pr-stat-right"><b>ĐÚNG</b><span>{right}/{graded}</span></div>
           <div className="pr-stat pr-stat-score"><b>ĐIỂM</b><span>{score === null ? "—" : `${score}%`}</span></div>
         </div>
         <p className="score pr-sub" role="status">{scoreLine(score)}</p>
+        {xpText && <p className={`pr-xpline${xpLine.kind === "earned" ? " pr-xpline-earned" : ""}`} role="status">{xpText}</p>}
         {timedOutCount > 0 && <p className="muted">Hết giờ: {timedOutCount} câu</p>}
         {retrying && firstRun && (
           <p className="muted">Điểm lần đầu vẫn giữ nguyên: {firstRun.results.length === 0 ? "—" : scoreLine(scoreOf(firstRun.results))}</p>
@@ -92,25 +103,16 @@ export const ResultView = ({ lessonSlug, exercises, state, firstRun, nextSlug, o
       )}
 
       <div className="pr-foot pr-stack">
-        {failedFull ? (
-          <>
-            <button type="button" className="btn btn-block" onClick={onRestart}>Làm lại cả bài</button>
-            {wrong.length > 0 && (
-              <>
-                <button type="button" className="btn btn-secondary btn-block" onClick={onRetryWrong}>Làm lại câu sai</button>
-                <p className="muted note">Làm lại câu sai chỉ để ôn, không làm bài đạt.</p>
-              </>
-            )}
-          </>
-        ) : (
-          <>
-            {wrong.length > 0 && (
-              <button type="button" className="btn btn-block" onClick={onRetryWrong}>Làm lại câu sai</button>
-            )}
-            <button type="button" className="btn btn-secondary btn-block" onClick={onRestart}>Làm lại cả bài</button>
-          </>
+        {buttons.map(({ action, primary }) => {
+          const className = `btn${primary ? "" : " btn-secondary"} btn-block`;
+          if (action === "next" && nextSlug) return <Link key={action} href={`/lessons/${nextSlug}`} className={className}>{RESULT_BUTTON_TEXT[action]}</Link>;
+          if (action === "roadmap") return <Link key={action} href="/roadmap" className={className}>{RESULT_BUTTON_TEXT[action]}</Link>;
+          if (action === "pick-level") return <Link key={action} href={pickerHref(lessonSlug)} className={className}>{RESULT_BUTTON_TEXT[action]}</Link>;
+          return <button key={action} type="button" className={className} onClick={() => run(action)}>{RESULT_BUTTON_TEXT[action]}</button>;
+        })}
+        {state.mode === "full" && !passed && wrong.length > 0 && (
+          <p className="muted note">Làm lại câu sai chỉ để ôn, không làm mức này đạt.</p>
         )}
-        {nextAction}
       </div>
     </div>
   );
