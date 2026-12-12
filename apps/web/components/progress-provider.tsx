@@ -26,6 +26,8 @@ export interface FinishInput {
 
 interface ProgressState {
   ready: boolean;
+  /** Where the progress came from: the account, or this device (guest or API down). null until loaded. */
+  source: "server" | "device" | null;
   byLesson: Map<string, ProgressEntry>;
   saveStatus: SaveStatus;
   /** Jobs waiting for the server. */
@@ -38,7 +40,7 @@ interface ProgressState {
 const noop = async (): Promise<void> => undefined;
 
 const ProgressContext = createContext<ProgressState>({
-  ready: false, byLesson: new Map(), saveStatus: "idle", pending: 0,
+  ready: false, source: null, byLesson: new Map(), saveStatus: "idle", pending: 0,
   markStarted: noop, saveResult: noop, retrySync: noop,
 });
 
@@ -47,6 +49,7 @@ const apply = (map: Map<string, ProgressEntry>, entry: ProgressEntry): Map<strin
 
 export const ProgressProvider = ({ children }: { children: ReactNode }) => {
   const [ready, setReady] = useState(false);
+  const [source, setSource] = useState<ProgressState["source"]>(null);
   const [byLesson, setByLesson] = useState<Map<string, ProgressEntry>>(new Map());
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   const [pending, setPending] = useState(0);
@@ -64,6 +67,7 @@ export const ProgressProvider = ({ children }: { children: ReactNode }) => {
     // Guest (or API down): show what this device knows.
     const entries = server ?? readGuest(window.localStorage).progress;
     setByLesson(progressByLesson(entries));
+    setSource(server ? "server" : "device");
     setReady(true);
   }, []);
 
@@ -161,8 +165,8 @@ export const ProgressProvider = ({ children }: { children: ReactNode }) => {
   }, [flush, show]);
 
   const value = useMemo<ProgressState>(
-    () => ({ ready, byLesson, saveStatus, pending, markStarted, saveResult, retrySync: flush }),
-    [ready, byLesson, saveStatus, pending, markStarted, saveResult, flush],
+    () => ({ ready, source, byLesson, saveStatus, pending, markStarted, saveResult, retrySync: flush }),
+    [ready, source, byLesson, saveStatus, pending, markStarted, saveResult, flush],
   );
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 };

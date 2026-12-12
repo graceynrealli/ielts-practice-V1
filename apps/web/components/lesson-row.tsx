@@ -1,4 +1,4 @@
-import type { ProgressEntry, RoadmapLesson } from "@ielts/shared";
+import { DIFFICULTY_LABEL, type ProgressEntry, type RoadmapLesson } from "@ielts/shared";
 import Link from "next/link";
 import type { CSSProperties, JSX } from "react";
 import { nodeLabel, type NodeState } from "../lib/tracks";
@@ -23,13 +23,15 @@ interface Props {
 /** One round node on the learning path. The whole node links to the lesson. */
 export const LessonRow = ({ lesson, state, offset, score = null, entry, pointer = false }: Props) => {
   const Icon = ICONS[state];
+  const highest = state === "done" ? (entry?.highestDifficulty ?? null) : null;
   return (
     <li className="node-wrap" style={{ "--dx": `${offset}px` } as CSSProperties} data-state={state}>
       {pointer ? <span className="start" aria-hidden="true">BẮT ĐẦU</span> : null}
-      <Link className={`lnode ${state}`} href={`/lessons/${lesson.slug}`} aria-label={`${lesson.title}. ${nodeLabel(state, entry)}`}>
+      <Link className={`lnode ${state}`} href={`/lessons/${lesson.slug}`} aria-label={`${lesson.title}. ${nodeLabel(state, entry)}${highest ? `. Mức cao nhất: ${DIFFICULTY_LABEL[highest]}` : ""}`}>
         <Icon />
       </Link>
       <span className="lname" aria-hidden="true">{lesson.title}</span>
+      {highest ? <span className={`lv-badge lv-badge-${highest}`} aria-hidden="true">{DIFFICULTY_LABEL[highest]}</span> : null}
       {state === "done" && score != null ? <span className="best-score">Cao nhất: {score}%</span> : null}
       {pointer ? (
         <span className="node-mascot" aria-hidden="true">

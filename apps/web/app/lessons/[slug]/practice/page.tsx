@@ -1,31 +1,38 @@
-import { nextLessonSlug } from "@ielts/shared";
+import { difficultySummary } from "@ielts/shared";
 import Link from "next/link";
-import { PracticeWithSave } from "../../../../components/practice/practice-with-save";
-import { fetchLesson, fetchRoadmap } from "../../../../lib/api";
+import { redirect } from "next/navigation";
+import { LevelPicker } from "../../../../components/practice/level-picker";
+import { fetchLesson } from "../../../../lib/api";
 
 export const dynamic = "force-dynamic";
 
-const PracticePage = async ({ params }: { params: Promise<{ slug: string }> }) => {
-  const lesson = await fetchLesson((await params).slug);
+/** Level picker (AC2): up to three cards, empty levels hidden. The old path keeps working: it lands here. */
+const PickerPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
+  const { slug } = await params;
+  let lesson;
+  try {
+    lesson = await fetchLesson(slug);
+  } catch {
+    return (
+      <div className="lv-wrap">
+        <p className="empty" role="alert">Chưa tải được bài này. Kiểm tra mạng rồi thử lại.</p>
+        <Link href={`/lessons/${encodeURIComponent(slug)}/practice`} className="btn" prefetch={false}>Thử lại</Link>
+        <Link href="/roadmap" className="btn btn-secondary">Về lộ trình</Link>
+      </div>
+    );
+  }
   if (!lesson) {
     return (
-      <div>
+      <div className="lv-wrap">
         <p className="empty">Không tìm thấy bài này.</p>
         <Link href="/roadmap" className="btn">Về lộ trình</Link>
       </div>
     );
   }
-  // "Bài tiếp theo" is a nicety: if the roadmap cannot be loaded, the result screen offers "Về lộ trình".
-  let nextSlug: string | null = null;
-  try {
-    for (const track of lesson.tracks) {
-      nextSlug = nextLessonSlug(await fetchRoadmap(track), lesson.id);
-      if (nextSlug) break;
-    }
-  } catch {
-    nextSlug = null;
-  }
-  return <PracticeWithSave lesson={lesson} nextSlug={nextSlug} />;
+  const summary = difficultySummary(lesson).filter((s) => s.questions > 0);
+  // No exercises: nothing to pick, the lesson page has no "Luyện tập" button either (AC5).
+  if (summary.length === 0) redirect(`/lessons/${lesson.slug}`);
+  return <LevelPicker lessonId={lesson.id} slug={lesson.slug} title={lesson.title} summary={summary} />;
 };
 
-export default PracticePage;
+export default PickerPage;

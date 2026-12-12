@@ -1,6 +1,6 @@
 "use client";
 
-import type { Lesson } from "@ielts/shared";
+import type { Difficulty, Exercise, Lesson } from "@ielts/shared";
 import { buildAnswers, canComplete, scoreOf } from "@ielts/shared";
 import { useCallback } from "react";
 import { PROGRESS_CHANGED_EVENT } from "../../lib/merge-guest";
@@ -34,7 +34,16 @@ const SaveNotice = () => {
   );
 };
 
-const Inner = ({ lesson, nextSlug }: { lesson: Lesson; nextSlug: string | null }) => {
+interface Props {
+  lesson: Lesson;
+  difficulty: Difficulty;
+  /** The exercises of `difficulty` and their indexes in the whole lesson (answer keys use the original, AC26). */
+  exercises: readonly Exercise[];
+  indexMap: readonly number[];
+  nextSlug: string | null;
+}
+
+const Inner = ({ lesson, difficulty, exercises, indexMap, nextSlug }: Props) => {
   const { markStarted, saveResult } = useProgress();
   const onStart = useCallback(() => { void markStarted(lesson.id); }, [markStarted, lesson.id]);
   const onFinish = useCallback((run: FinishedRun) => {
@@ -44,19 +53,19 @@ const Inner = ({ lesson, nextSlug }: { lesson: Lesson; nextSlug: string | null }
       lessonId: lesson.id,
       clientAttemptId: newId(),
       score: scoreOf(run.results),
-      answers: buildAnswers(run.results),
+      answers: buildAnswers(run.results, indexMap),
       completes: canComplete(run.mode, run.results),
     }).then(() => window.dispatchEvent(new Event(PROGRESS_CHANGED_EVENT)));
-  }, [saveResult, lesson.id]);
+  }, [saveResult, lesson.id, indexMap]);
   return (
     <>
-      <PracticeShell lesson={lesson} nextSlug={nextSlug} onStart={onStart} onFinish={onFinish} />
+      <PracticeShell lesson={lesson} difficulty={difficulty} exercises={exercises} nextSlug={nextSlug} onStart={onStart} onFinish={onFinish} />
       <SaveNotice />
     </>
   );
 };
 
-export const PracticeWithSave = (props: { lesson: Lesson; nextSlug: string | null }) => (
+export const PracticeWithSave = (props: Props) => (
   <ProgressProvider>
     <Inner {...props} />
   </ProgressProvider>
