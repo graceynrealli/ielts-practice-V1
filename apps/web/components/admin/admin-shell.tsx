@@ -17,6 +17,7 @@ type LoadState = { status: "loading" } | { status: "signed-out" } | { status: "r
 const NAV: readonly { href: string; label: string; needs: Permission }[] = [
   { href: "/admin", label: "Bài học", needs: "lesson.read_draft" },
   { href: "/admin/people", label: "Người dùng và quyền", needs: "user.manage" },
+  { href: "/admin/xp", label: "Điểm XP", needs: "xp.manage" },
   { href: "/admin/audit", label: "Nhật ký", needs: "audit.read" },
 ];
 
