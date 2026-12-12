@@ -63,7 +63,11 @@ export class LessonsService implements OnModuleInit, OnModuleDestroy {
     let added = 0;
     for (const lesson of this.loadFiles()) {
       if (await store.getLesson(lesson.id)) continue;
-      await store.insertLesson({ id: lesson.id, slug: lesson.slug, level: lesson.level, order: lesson.order, tracks: lesson.tracks });
+      try {
+        await store.insertLesson({ id: lesson.id, slug: lesson.slug, level: lesson.level, order: lesson.order, tracks: lesson.tracks });
+      } catch {
+        continue; // another instance seeding at the same moment inserted it first
+      }
       const version = await store.insertVersion({ lessonId: lesson.id, status: "draft", content: lesson, authorId: null });
       await store.publishVersion(lesson.id, version.number, new Date());
       added += 1;

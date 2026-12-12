@@ -133,7 +133,7 @@ export class CmsService implements OnModuleInit {
     const lesson = await this.validate(content, lessonId);
     const saved = await this.store.updateVersion(lessonId, number, rowVersion, { content: lesson, status: "draft" }, actorId);
     if (!saved) throw new ConflictException(toDto(await this.requireVersion(lessonId, number)));
-    await this.store.updateLessonMeta(lessonId, { slug: lesson.slug, level: lesson.level, order: lesson.order, tracks: lesson.tracks });
+    // The lesson row (slug, level, order) follows the published version only, so a draft cannot free a live slug.
     await this.audit(actorId, "lesson.save", "lesson", lessonId);
     return toDto(saved);
   }
@@ -220,6 +220,11 @@ export class CmsService implements OnModuleInit {
       throw new ConflictException("Phải còn ít nhất một Quản trị");
     }
     await this.store.setUserRoles(userId, roleIds);
+    // A concurrent request may have removed the other admin meanwhile: put the roles back rather than leave none.
+    if (admin && (await this.store.countUsersWithRole(admin.id)) === 0) {
+      await this.store.setUserRoles(userId, user.roleIds);
+      throw new ConflictException("Phải còn ít nhất một Quản trị");
+    }
     await this.audit(actorId, "user.roles", "user", userId);
   }
 
