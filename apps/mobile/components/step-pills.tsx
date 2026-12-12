@@ -4,15 +4,18 @@ import { pillState, type PillState, type Step } from "../lib/lesson-steps";
 import { MIN_TAP, game } from "./theme";
 
 const STATE_WORD: Record<PillState, string> = { done: "đã xem", current: "đang xem", todo: "chưa xem" };
-const PILL_WIDTH_GUESS = 64;
+const PILL_WIDTH_GUESS = 64; // only until the pill has been measured
 
 /** Row of pills, one per step: green with a check when done, yellow and named when current, grey otherwise. Tap to jump. */
 export function StepPills({ steps, current, onSelect }: { steps: readonly Step[]; current: number; onSelect: (index: number) => void }) {
   const scroll = useRef<ScrollViewInstance>(null);
-  useEffect(() => {
-    // Keep the current pill in view on narrow screens; an estimate is enough.
-    scroll.current?.scrollTo({ x: Math.max(0, (current - 1) * PILL_WIDTH_GUESS), animated: false });
-  }, [current]);
+  const offsets = useRef<Record<number, number>>({});
+  const reveal = (index: number) => {
+    // Keep the current pill in view on narrow screens, leaving the previous pill peeking.
+    const x = offsets.current[index] ?? index * PILL_WIDTH_GUESS;
+    scroll.current?.scrollTo({ x: Math.max(0, x - PILL_WIDTH_GUESS), animated: false });
+  };
+  useEffect(() => reveal(current), [current]);
   return (
     <ScrollView ref={scroll} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} accessibilityRole="tablist">
       {steps.map((step, i) => {
@@ -25,6 +28,10 @@ export function StepPills({ steps, current, onSelect }: { steps: readonly Step[]
             accessibilityRole="tab"
             accessibilityLabel={`Phần ${i + 1}: ${step.title}, ${STATE_WORD[state]}`}
             accessibilityState={{ selected: state === "current" }}
+            onLayout={(e) => {
+              offsets.current[i] = e.nativeEvent.layout.x;
+              if (i === current) reveal(i);
+            }}
             onPress={() => onSelect(i)}
           >
             <View style={[styles.dot, { backgroundColor: p.dot }]}>

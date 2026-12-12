@@ -17,7 +17,7 @@ export function GoogleButton({ label, onPress, disabled = false, hint }: { label
         pressed && !disabled && { borderBottomWidth: 1, marginTop: EDGE - 1 },
       ]}
     >
-      <View style={styles.disc}>
+      <View style={[styles.disc, disabled && styles.discDisabled]}>
         <View style={[styles.quarter, { backgroundColor: "#ea4335", top: 0, left: 0 }]} />
         <View style={[styles.quarter, { backgroundColor: "#4285f4", top: 0, right: 0 }]} />
         <View style={[styles.quarter, { backgroundColor: "#fbbc05", bottom: 0, left: 0 }]} />
@@ -45,6 +45,7 @@ const styles = StyleSheet.create({
   },
   disabled: { backgroundColor: game.line, borderColor: game.lineDark },
   disc: { width: 22, height: 22, borderRadius: 11, overflow: "hidden" },
+  discDisabled: { opacity: 0.4 },
   quarter: { position: "absolute", width: 11, height: 11 },
   text: { fontSize: 17, fontWeight: "900", color: game.ink },
 });

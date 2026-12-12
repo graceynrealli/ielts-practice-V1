@@ -1,7 +1,7 @@
 import { segmentLesson } from "@ielts/shared";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
-import { useCallback, useMemo, useRef } from "react";
-import { ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from "react-native";
+import { useCallback, useEffect, useMemo, useRef } from "react";
+import { AccessibilityInfo, Platform, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { SegmentView } from "../../components/lesson-sections";
 import { GameCard } from "../../components/game/card";
@@ -30,6 +30,15 @@ export default function LessonScreen() {
   const view = stepperView(steps, stepper.index);
   const step = steps[view.index];
   const scroll = useRef<ScrollViewInstance>(null);
+
+  // Android reads the live region below; iOS ignores it, so announce step changes by hand.
+  const announced = useRef<string | null>(null);
+  const progressLabel = view.count > 1 ? view.progressLabel : null;
+  useEffect(() => {
+    if (Platform.OS !== "ios" || !progressLabel) return;
+    if (announced.current !== null && announced.current !== progressLabel) AccessibilityInfo.announceForAccessibility(progressLabel);
+    announced.current = progressLabel;
+  }, [progressLabel]);
 
   const go = (action: () => void) => {
     action();
@@ -71,7 +80,7 @@ export default function LessonScreen() {
                   style={styles.bar}
                 />
                 <StepPills steps={steps} current={view.index} onSelect={(i) => go(() => stepper.go(i))} />
-                <Text style={styles.live} accessibilityLiveRegion="polite">{view.progressLabel}</Text>
+                <Text style={styles.live} accessibilityLiveRegion={Platform.OS === "android" ? "polite" : "none"}>{view.progressLabel}</Text>
               </>
             )}
             {step?.kind === "segment" && <SegmentView sections={step.segment.sections} />}
@@ -94,7 +103,11 @@ export default function LessonScreen() {
             {step?.kind === "practice" ? (
               <GameButton small tone="sun" label="Làm bài tập" onPress={openPractice} />
             ) : (
-              <GameButton small label={view.nextLabel ?? "Xong"} disabled={view.nextLabel === null} onPress={() => go(stepper.next)} />
+              <GameButton
+                small
+                label={view.nextLabel ?? "Về lộ trình"}
+                onPress={view.nextLabel === null ? () => router.replace("/") : () => go(stepper.next)}
+              />
             )}
           </View>
         </View>

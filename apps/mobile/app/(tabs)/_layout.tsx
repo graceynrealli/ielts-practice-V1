@@ -7,7 +7,7 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerStyle: { backgroundColor: game.bg, height: 64 },
+        headerStyle: { backgroundColor: game.bg },
         headerShadowVisible: false,
         headerTitleAlign: "left",
         headerTitle: () => null,
