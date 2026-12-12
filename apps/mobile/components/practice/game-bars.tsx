@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Animated, Easing, StyleSheet, Text, View } from "react-native";
+import { Animated, Easing, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
 import { game } from "../theme";
 import { urgencyOf, type Urgency } from "./countdown";
 
@@ -9,10 +9,16 @@ interface ProgressProps {
   /** true when the last answer was wrong: the bar turns red. */
   bad?: boolean;
   reduceMotion: boolean;
+  /** Screen-reader name; the practice screen's default is "Tiến độ cấp". */
+  label?: string;
+  /** Replaces the default `flex: 1` (made for a row), e.g. `{ height: 16 }` for a bar in a column. */
+  style?: StyleProp<ViewStyle>;
+  /** Fill colour (default mint). */
+  color?: string;
 }
 
 /** Thick glossy progress bar; the fill width animates. */
-export function GameProgress({ fraction, bad = false, reduceMotion }: ProgressProps) {
+export function GameProgress({ fraction, bad = false, reduceMotion, label = "Tiến độ cấp", style, color = game.mint }: ProgressProps) {
   const value = useRef(new Animated.Value(fraction)).current;
   useEffect(() => {
     if (reduceMotion) {
@@ -26,13 +32,13 @@ export function GameProgress({ fraction, bad = false, reduceMotion }: ProgressPr
   const width = value.interpolate({ inputRange: [0, 1], outputRange: ["0%", "100%"], extrapolate: "clamp" });
   return (
     <View
-      style={styles.track}
+      style={[styles.track, style ?? styles.grow]}
       accessible
       accessibilityRole="progressbar"
-      accessibilityLabel="Tiến độ cấp"
+      accessibilityLabel={label}
       accessibilityValue={{ min: 0, max: 100, now: Math.round(fraction * 100) }}
     >
-      <Animated.View style={[styles.fill, { width, backgroundColor: bad ? game.red : game.mint }]}>
+      <Animated.View style={[styles.fill, { width, backgroundColor: bad ? game.red : color }]}>
         <View style={styles.gloss} />
       </Animated.View>
     </View>
@@ -107,7 +113,8 @@ export function CountdownBar({ seconds, fraction, reduceMotion }: CountdownProps
 }
 
 const styles = StyleSheet.create({
-  track: { flex: 1, height: 18, borderRadius: 999, backgroundColor: game.line, overflow: "hidden" },
+  grow: { flex: 1 },
+  track: { height: 18, borderRadius: 999, backgroundColor: game.line, overflow: "hidden" },
   fill: { height: "100%", borderRadius: 999 },
   gloss: { position: "absolute", left: 8, right: 8, top: 3, height: 4, borderRadius: 999, backgroundColor: "rgba(255,255,255,0.4)" },
   countRow: { flexDirection: "row", alignItems: "center", gap: 10 },

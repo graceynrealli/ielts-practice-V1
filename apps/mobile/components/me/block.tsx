@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text } from "react-native";
 import type { AsyncState } from "../../lib/use-async";
+import { GameCard } from "../game/card";
 import { ErrorView, LoadingView } from "../state-view";
-import { colors } from "../theme";
+import { game } from "../theme";
 
 /** One block of the Của tôi screen: its own loading and error (with retry) state. */
 export function Block<T>({ state, label, onRetry, children }: {
@@ -19,19 +20,18 @@ export function Block<T>({ state, label, onRetry, children }: {
 
 export function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <View style={styles.card}>
+    <GameCard>
       <Text style={styles.cardTitle} accessibilityRole="header">{title}</Text>
       {children}
-    </View>
+    </GameCard>
   );
 }
 
 export const cardStyles = StyleSheet.create({
-  muted: { fontSize: 16, color: colors.muted },
-  strong: { fontSize: 18, fontWeight: "700", color: colors.text },
+  muted: { fontSize: 16, fontWeight: "600", color: game.muted },
+  strong: { fontSize: 18, fontWeight: "900", color: game.ink },
 });
 
 const styles = StyleSheet.create({
-  card: { borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 16, gap: 8, backgroundColor: colors.bg },
-  cardTitle: { fontSize: 20, fontWeight: "700", color: colors.text },
+  cardTitle: { fontSize: 18, fontWeight: "900", color: game.ink },
 });

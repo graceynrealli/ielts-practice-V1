@@ -6,8 +6,9 @@ import { Block } from "../../components/me/block";
 import { ContinueCard } from "../../components/me/continue-card";
 import { HistoryList } from "../../components/me/history-list";
 import { LevelProgressList } from "../../components/me/level-progress-list";
-import { Streak } from "../../components/me/streak";
-import { colors } from "../../components/theme";
+import { StatCards } from "../../components/me/stat-cards";
+import { WeekCard } from "../../components/me/week-card";
+import { game } from "../../components/theme";
 import { api } from "../../lib/api";
 import { DEFAULT_TRACK } from "../../lib/roadmap";
 import { useSession } from "../../lib/session";
@@ -35,7 +36,8 @@ export default function MeScreen() {
         <Text style={styles.muted}>Bạn đang học với tư cách khách: tiến độ lưu trên máy này. Đăng nhập để lưu và đồng bộ.</Text>
       ) : null}
       <AccountSection />
-      <Streak state={streak.state} />
+      <StatCards streak={streak.state} progress={progressState} />
+      <WeekCard attempts={attempts.state} now={now} />
       <Block state={progressState} label="tiến độ" onRetry={retryProgress}>
         {([rm, entries]) => (
           <>
@@ -55,8 +57,8 @@ export default function MeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.bg },
-  content: { padding: 20, gap: 12, paddingBottom: 32 },
-  title: { fontSize: 24, fontWeight: "700", color: colors.text },
-  muted: { fontSize: 16, color: colors.muted },
+  container: { flex: 1, backgroundColor: game.bg },
+  content: { padding: 16, gap: 14, paddingBottom: 32 },
+  title: { fontSize: 26, fontWeight: "900", color: game.ink },
+  muted: { fontSize: 16, fontWeight: "600", color: game.muted },
 });

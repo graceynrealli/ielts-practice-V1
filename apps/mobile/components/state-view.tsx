@@ -1,10 +1,12 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
-import { MIN_TOUCH, colors } from "./theme";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { GameButton } from "./practice/game-button";
+import { Mascot } from "./practice/mascot";
+import { game } from "./theme";
 
 export function LoadingView({ label = "Đang tải..." }: { label?: string }) {
   return (
     <View style={styles.box} accessibilityRole="progressbar" accessibilityLabel={label}>
-      <ActivityIndicator size="large" color={colors.primary} />
+      <ActivityIndicator size="large" color={game.mintDark} />
       <Text style={styles.text}>{label}</Text>
     </View>
   );
@@ -13,6 +15,7 @@ export function LoadingView({ label = "Đang tải..." }: { label?: string }) {
 export function MessageView({ title, body }: { title: string; body?: string }) {
   return (
     <View style={styles.box}>
+      <Mascot mood="happy" size={72} decorative />
       <Text style={styles.title}>{title}</Text>
       {body ? <Text style={styles.text}>{body}</Text> : null}
     </View>
@@ -22,27 +25,18 @@ export function MessageView({ title, body }: { title: string; body?: string }) {
 export function ErrorView({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
     <View style={styles.box} accessibilityRole="alert">
+      <Mascot mood="worry" size={72} decorative />
       <Text style={styles.title}>{message}</Text>
-      <Pressable style={styles.button} accessibilityRole="button" accessibilityLabel="Thử lại" onPress={onRetry}>
-        <Text style={styles.buttonText}>Thử lại</Text>
-      </Pressable>
+      <View style={styles.retry}>
+        <GameButton label="Thử lại" onPress={onRetry} />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   box: { padding: 24, gap: 12, alignItems: "center" },
-  title: { fontSize: 20, fontWeight: "700", color: colors.text, textAlign: "center" },
-  text: { fontSize: 18, color: colors.muted, textAlign: "center" },
-  button: {
-    backgroundColor: colors.primary,
-    borderRadius: 8,
-    minHeight: MIN_TOUCH,
-    minWidth: MIN_TOUCH,
-    paddingHorizontal: 24,
-    paddingVertical: 10,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  buttonText: { color: colors.primaryText, fontSize: 18, fontWeight: "600" },
+  title: { fontSize: 20, fontWeight: "900", color: game.ink, textAlign: "center" },
+  text: { fontSize: 17, fontWeight: "600", color: game.muted, textAlign: "center" },
+  retry: { alignSelf: "stretch" },
 });

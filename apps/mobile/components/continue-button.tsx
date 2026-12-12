@@ -1,22 +1,35 @@
-import { Link } from "expo-router";
+import { useRouter } from "expo-router";
 import type { NextLesson } from "@ielts/shared";
-import { StyleSheet, Text } from "react-native";
-import { colors } from "./theme";
-import { buttonStyle } from "./me/continue-card";
+import { StyleSheet, Text, View } from "react-native";
+import { GameButton } from "./practice/game-button";
+import { Mascot } from "./practice/mascot";
+import { game } from "./theme";
 
 /** One "Học tiếp" button at the top of the roadmap. */
 export function ContinueButton({ next }: { next: NextLesson }) {
-  if (next.kind === "done") return <Text style={styles.muted}>Bạn đã học hết các bài hiện có!</Text>;
+  const router = useRouter();
+  if (next.kind === "done") {
+    return (
+      <View style={styles.done}>
+        <Mascot mood="cheer" size={56} />
+        <Text style={styles.doneText}>Bạn đã học hết các bài hiện có!</Text>
+      </View>
+    );
+  }
   return (
-    <Link
-      href={{ pathname: "/lessons/[slug]", params: { slug: next.lesson.slug } }}
-      style={buttonStyle}
-      accessibilityRole="link"
-      accessibilityLabel={`Học tiếp: ${next.lesson.title}`}
-    >
-      {`Học tiếp: ${next.lesson.title}`}
-    </Link>
+    <View style={styles.box}>
+      <GameButton
+        small
+        tone="sun"
+        label={`Học tiếp: ${next.lesson.title}`}
+        onPress={() => router.push({ pathname: "/lessons/[slug]", params: { slug: next.lesson.slug } })}
+      />
+    </View>
   );
 }
 
-const styles = StyleSheet.create({ muted: { fontSize: 16, color: colors.muted, marginBottom: 12 } });
+const styles = StyleSheet.create({
+  box: { marginBottom: 20 },
+  done: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 16 },
+  doneText: { flex: 1, fontSize: 17, fontWeight: "800", color: game.ink },
+});

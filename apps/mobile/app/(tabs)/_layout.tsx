@@ -1,21 +1,41 @@
 import { Tabs } from "expo-router";
+import { HeaderBrand, HeaderStreak } from "../../components/app-header";
+import { HomeIcon, UserIcon } from "../../components/game/icons";
+import { game } from "../../components/theme";
 
 export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarLabelStyle: { fontSize: 14 },
-        tabBarStyle: { minHeight: 56 },
-        headerTitleStyle: { fontSize: 20 },
+        headerStyle: { backgroundColor: game.bg },
+        headerShadowVisible: false,
+        headerTitleAlign: "left",
+        headerTitle: () => null,
+        headerLeft: () => <HeaderBrand />,
+        headerRight: () => <HeaderStreak />,
+        sceneStyle: { backgroundColor: game.bg },
+        tabBarActiveTintColor: game.mintInk,
+        tabBarInactiveTintColor: game.muted,
+        tabBarActiveBackgroundColor: game.mintSoft,
+        tabBarLabelStyle: { fontSize: 14, fontWeight: "900" },
+        tabBarStyle: { minHeight: 68, paddingTop: 4, paddingBottom: 6, backgroundColor: game.card, borderTopWidth: 2, borderTopColor: game.line },
       }}
     >
       <Tabs.Screen
         name="index"
-        options={{ title: "Lộ trình", tabBarAccessibilityLabel: "Lộ trình" }}
+        options={{
+          title: "Lộ trình",
+          tabBarAccessibilityLabel: "Lộ trình",
+          tabBarIcon: ({ color }) => <HomeIcon color={color} />,
+        }}
       />
       <Tabs.Screen
         name="me"
-        options={{ title: "Của tôi", tabBarAccessibilityLabel: "Của tôi" }}
+        options={{
+          title: "Của tôi",
+          tabBarAccessibilityLabel: "Của tôi",
+          tabBarIcon: ({ color }) => <UserIcon color={color} />,
+        }}
       />
     </Tabs>
   );
