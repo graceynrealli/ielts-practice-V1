@@ -1,6 +1,6 @@
 import type { Me } from "@ielts/shared";
 import { PROGRESS_CHANGED_EVENT, claimQueue, mergeGuestIntoAccount, type MergeOutcome } from "./merge-guest";
-import { fetchProgressStrict, postAttemptOnline, putProgressOnline } from "./session";
+import { fetchProgressStrict, fetchTotalXp, postAttemptOnline, putProgressOnline } from "./session";
 
 /**
  * Runs after sign-in and again whenever the app opens while signed in (AC13 retry).
@@ -13,6 +13,7 @@ export const syncAccount = async (me: Me): Promise<MergeOutcome> => {
     fetchProgress: fetchProgressStrict,
     putProgress: putProgressOnline,
     postAttempt: postAttemptOnline,
+    fetchTotalXp,
   });
   if (outcome.status === "merged") window.dispatchEvent(new Event(PROGRESS_CHANGED_EVENT));
   return outcome;

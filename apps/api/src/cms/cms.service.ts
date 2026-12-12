@@ -5,12 +5,14 @@ import {
   DEFAULT_ROLES,
   lessonContentIssues,
   lessonSchema,
+  publishIssues,
   type ContentIssue,
   type Lesson,
   type Permission,
   type RoleInput,
 } from "@ielts/shared";
 import { APP_CONFIG, type AppConfig } from "../config";
+import { fillDifficulty } from "../lessons/content-tools";
 import { LessonsService } from "../lessons/lessons.service";
 import { CMS_STORE, type AdminUserRow, type AuditRow, type CmsStore, type LessonRow, type RoleRow, type VersionRow } from "./cms-store";
 
@@ -159,7 +161,12 @@ export class CmsService implements OnModuleInit {
   async publish(lessonId: string, number: number, actorId: string): Promise<VersionDto> {
     const current = await this.requireVersion(lessonId, number);
     if (current.status === "published") throw new ConflictException("Bản này đang được xuất bản");
-    const lesson = await this.validate(current.content, lessonId);
+    // Rolling back to a version saved before FEAT-014: it gets `difficulty` by rule D1, like the catalog does.
+    const content = current.status === "superseded" ? fillDifficulty(current.content).content : current.content;
+    // Checked on the raw content so the author sees one clear message instead of a schema error on every exercise.
+    const noLevel = publishIssues(typeof content === "object" && content !== null ? (content as Parameters<typeof publishIssues>[0]) : {});
+    if (noLevel.length > 0) throw invalid(noLevel);
+    const lesson = await this.validate(content, lessonId);
     const target =
       current.status === "superseded"
         ? await this.store.insertVersion({ lessonId, status: "draft", content: lesson, authorId: actorId })

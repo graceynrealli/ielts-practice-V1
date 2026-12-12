@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { createActivityStore, type Activity } from "./use-activity";
 
-const loaded = (streak: number): Activity => ({ ready: true, signedIn: true, streak, attemptsCount: 1, attemptDates: [] });
+const loaded = (streak: number): Activity => ({ ready: true, signedIn: true, streak, attemptsCount: 1, attemptDates: [], totalXp: 0, xpByDifficulty: null });
 
 describe("activity store", () => {
   it("loads once however many readers ask", async () => {
@@ -35,5 +35,17 @@ describe("activity store", () => {
     off();
     await store.refresh();
     expect(seen).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("activity store patch", () => {
+  it("shows a new total at once and tells subscribers", async () => {
+    const store = createActivityStore(async () => loaded(1));
+    await store.refresh();
+    const seen: Array<number | null> = [];
+    store.subscribe(() => seen.push(store.getState().totalXp));
+    store.patch({ totalXp: 30 });
+    expect(store.getState().totalXp).toBe(30);
+    expect(seen).toEqual([30]);
   });
 });

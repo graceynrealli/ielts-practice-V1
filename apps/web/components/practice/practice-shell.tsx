@@ -3,18 +3,25 @@
 import {
   advance, check, correctAnswerText, explanationText, initialState, isSupported, levelTally, nextLevel,
   resultFor, responseText, selfMark, skip, startRetry, timeLimitSeconds, timeUp, type PracticeState,
-  type ItemResponse, type Lesson, type PracticeResult,
+  type Difficulty, type Exercise, type ItemResponse, type Lesson, type PracticeResult,
 } from "@ielts/shared";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { InlineText } from "../inline-text";
 import { bubblePrompt, ItemInput } from "./item-input";
 import { Mascot, type MascotMood } from "./mascot";
-import { ResultView } from "./result-view";
+import { pickerHref } from "../../lib/practice-level";
+import { ResultView, type XpLine } from "./result-view";
 import { announcementFor, remainingFraction, urgencyOf, useCountdown } from "./use-countdown";
 
 interface Props {
   lesson: Lesson;
+  /** Exercises to run: one difficulty (`exercisesForDifficulty`). Default: every exercise of the lesson (admin preview). */
+  exercises?: readonly Exercise[];
+  /** Set when running one difficulty: shown on the result and used for the exit link back to the level picker (AC7). */
+  difficulty?: Difficulty;
+  /** XP line of the result screen; the parent knows what the server or this device granted. */
+  xpLine?: XpLine;
   /** Slug of the next lesson in the roadmap; null sends the learner back to the roadmap. */
   nextSlug?: string | null;
   /** Called once when the learner begins the first level (AC13). */
@@ -31,8 +38,10 @@ export interface FinishedRun {
   firstRun: readonly PracticeResult[] | null;
 }
 
-export const PracticeShell = ({ lesson, nextSlug = null, onStart, onFinish }: Props) => {
-  const exercises = lesson.exercises;
+export const PracticeShell = ({ lesson, exercises: given, difficulty, xpLine, nextSlug = null, onStart, onFinish }: Props) => {
+  const exercises = given ?? lesson.exercises;
+  const exitHref = difficulty ? pickerHref(lesson.slug) : `/lessons/${lesson.slug}`;
+  const exitLabel = difficulty ? "Thoát, chọn mức khác" : "Thoát về bài học";
   const [state, setState] = useState<PracticeState>(() => initialState(exercises));
   /** The first full run, kept while the learner retries wrong items (its score is not replaced). */
   const [firstRun, setFirstRun] = useState<PracticeState | null>(null);
@@ -109,11 +118,11 @@ export const PracticeShell = ({ lesson, nextSlug = null, onStart, onFinish }: Pr
 
   const exercise = exercises[state.levelIndex];
   const closeLink = (
-    <Link href={`/lessons/${lesson.slug}`} className="pr-close" aria-label="Thoát về bài học">
+    <Link href={exitHref} className="pr-close" aria-label={exitLabel}>
       <span aria-hidden="true">✕</span>
     </Link>
   );
-  const backLink = <Link href={`/lessons/${lesson.slug}`} className="back">← Về bài học</Link>;
+  const backLink = <Link href={exitHref} className="back">{difficulty ? "← Chọn mức khác" : "← Về bài học"}</Link>;
 
   if (exercises.every((e) => e.items.length === 0)) {
     return (
@@ -129,6 +138,8 @@ export const PracticeShell = ({ lesson, nextSlug = null, onStart, onFinish }: Pr
     return (
       <ResultView
         lessonSlug={lesson.slug}
+        difficulty={difficulty}
+        xpLine={xpLine}
         exercises={exercises}
         state={state}
         firstRun={firstRun}
@@ -219,7 +230,6 @@ export const PracticeShell = ({ lesson, nextSlug = null, onStart, onFinish }: Pr
   if (checked && result) mood = timedOut ? "time" : result.correct === false ? "sad" : result.correct ? "cheer" : "happy";
 
   const sheetKind = !result || result.correct === null ? "neutral" : result.correct ? "right" : timedOut ? "out" : "wrong";
-  const showXp = checked && result?.correct === true && result.selfMarked !== true;
 
   return (
     <div className="practice-root">
@@ -276,7 +286,6 @@ export const PracticeShell = ({ lesson, nextSlug = null, onStart, onFinish }: Pr
 
       {checked && result ? (
         <div className={`pr-sheet pr-sheet-${sheetKind}`}>
-          {showXp && <span className="pr-xp" aria-hidden="true">+10 XP</span>}
           <div ref={feedbackRef} tabIndex={-1} role="status" aria-live="polite" className="pr-sheet-body">
             {openItem ? (
               <>

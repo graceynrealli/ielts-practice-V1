@@ -2,6 +2,7 @@
 
 import {
   ApiError,
+  VN_TZ_OFFSET_MINUTES,
   attemptSummarySchema,
   progressEntrySchema,
   statsSchema,
@@ -13,6 +14,8 @@ import {
   type Stats,
 } from "@ielts/shared";
 import type { SyncJob } from "./sync-queue";
+import { XP_TOTAL_KEY } from "./xp-total";
+import { parseReceipt, type XpReceipt } from "./xp-line";
 
 /**
  * Web session (FEAT-005, AC8): tokens live only in httpOnly cookies set by Next's /api routes.
@@ -32,7 +35,10 @@ const readHint = (): boolean => {
 const writeHint = (signedIn: boolean): void => {
   try {
     if (signedIn) window.localStorage.setItem(HINT_KEY, "1");
-    else window.localStorage.removeItem(HINT_KEY);
+    else {
+      window.localStorage.removeItem(HINT_KEY);
+      window.localStorage.removeItem(XP_TOTAL_KEY); // session over: the cached total must not outlive it
+    }
   } catch {
     // Storage unavailable: the cookie is still the source of truth.
   }
@@ -126,14 +132,19 @@ export const markStartedOnline = async (lessonId: string): Promise<void> => {
   ensureOk(await meRequest(path, jsonInit("PUT", update)), path);
 };
 
-/** AC14: POST /me/attempts (the server ignores a repeated clientAttemptId), then complete the lesson. */
-export const sendSyncJob = async (job: SyncJob): Promise<void> => {
+/**
+ * AC14: POST /me/attempts (the server ignores a repeated clientAttemptId and returns the receipt it stored),
+ * then complete the lesson (and raise the highest level). Returns the XP receipt, or null from an older API.
+ */
+export const sendSyncJob = async (job: SyncJob): Promise<XpReceipt | null> => {
   const attempt: AttemptCreate = job.attempt;
-  ensureOk(await meRequest("attempts", jsonInit("POST", attempt)), "attempts");
+  const res = ensureOk(await meRequest("attempts", jsonInit("POST", attempt)), "attempts");
+  const receipt = parseReceipt(await res.json().catch(() => null));
   if (job.progress) {
     const path = `progress/${encodeURIComponent(job.attempt.lessonId)}`;
     ensureOk(await meRequest(path, jsonInit("PUT", job.progress)), path);
   }
+  return receipt;
 };
 
 /** Strict version for the merge: any failure throws so the guest data is kept (AC13). */
@@ -149,6 +160,13 @@ export const putProgressOnline = async (lessonId: string, update: ProgressUpdate
   ensureOk(await meRequest(path, jsonInit("PUT", update)), path);
 };
 
+/** Total XP of the signed-in learner, for the merge notice. Throws on any failure. */
+export const fetchTotalXp = async (): Promise<number> => {
+  const { totalXp } = await fetchStats(VN_TZ_OFFSET_MINUTES);
+  if (totalXp === null) throw new ApiError(502, "stats has no totalXp");
+  return totalXp;
+};
+
 export const postAttemptOnline = async (attempt: AttemptCreate): Promise<void> => {
   ensureOk(await meRequest("attempts", jsonInit("POST", attempt)), "attempts");
 };
@@ -162,7 +180,19 @@ export const fetchAttempts = async (limit: number): Promise<AttemptSummary[]> =>
 };
 
 /** FEAT-007: streak and counters. `tzOffsetMinutes` 420 is Vietnam time. */
-export const fetchStats = async (tzOffsetMinutes: number): Promise<Stats> => {
+export const fetchStats = async (tzOffsetMinutes: number): Promise<ActivityStats> => {
   const res = ensureOk(await meRequest(`stats?tzOffsetMinutes=${tzOffsetMinutes}`), "stats");
-  return statsSchema.parse(await res.json());
+  return parseStats(await res.json());
+};
+
+/** Stats where XP can be unknown: an older API sends no `totalXp`, and the schema default (0) must not pass for a real 0. */
+export type ActivityStats = Omit<Stats, "totalXp" | "xpByDifficulty"> & {
+  totalXp: number | null;
+  xpByDifficulty: Stats["xpByDifficulty"] | null;
+};
+
+export const parseStats = (raw: unknown): ActivityStats => {
+  const stats = statsSchema.parse(raw);
+  const known = typeof raw === "object" && raw !== null && typeof (raw as { totalXp?: unknown }).totalXp === "number";
+  return known ? stats : { ...stats, totalXp: null, xpByDifficulty: null };
 };

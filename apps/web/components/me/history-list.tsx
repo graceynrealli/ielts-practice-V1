@@ -1,4 +1,4 @@
-import { PASS_SCORE, type HistoryItem } from "@ielts/shared";
+import { DIFFICULTY_LABEL, PASS_SCORE, type HistoryItem } from "@ielts/shared";
 import Link from "next/link";
 import { Mascot } from "../practice/mascot";
 
@@ -26,11 +26,20 @@ export const HistoryList = ({ items, startHref }: { items: readonly HistoryItem[
             <>
               <span className="hist-title">
                 {item.title}
-                <span className="muted hist-when">{item.when}</span>
+                <span className="muted hist-when">
+                  {item.difficulty ? `Mức ${DIFFICULTY_LABEL[item.difficulty]} · ` : ""}
+                  {item.when}
+                </span>
               </span>
               <span className="hist-score">
                 <span className={`ppill ${passed ? "ok" : "no"}`}>{passed ? "Đạt" : "Chưa đạt"}</span>
                 <span>{item.score}%</span>
+                {item.xpAwarded > 0 && (
+                  <span className="hist-xp">
+                    <span aria-hidden="true">+{item.xpAwarded} XP</span>
+                    <span className="sr-only">Nhận thêm {item.xpAwarded} điểm XP</span>
+                  </span>
+                )}
               </span>
             </>
           );

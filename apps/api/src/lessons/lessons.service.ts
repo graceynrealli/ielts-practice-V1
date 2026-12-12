@@ -1,9 +1,10 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Inject, Injectable, Logger, OnModuleDestroy, OnModuleInit, Optional } from "@nestjs/common";
-import { assignDifficultyByRule, lessonSchema, type Lesson, type Roadmap } from "@ielts/shared";
+import { lessonSchema, type Difficulty, type Lesson, type Roadmap } from "@ielts/shared";
 import { APP_CONFIG, type AppConfig } from "../config";
 import { CMS_STORE, type CmsStore } from "../cms/cms-store";
+import { fillDifficulty } from "./content-tools";
 
 /** How often each API instance re-reads the published lessons, so an instance that did not handle a publish catches up. */
 const REFRESH_MS = 30_000;
@@ -86,6 +87,20 @@ export class LessonsService implements OnModuleInit, OnModuleDestroy {
     return this.lessons.some((l) => l.id === lessonId);
   }
 
+  findById(lessonId: string): Lesson | undefined {
+    return this.lessons.find((l) => l.id === lessonId);
+  }
+
+  /** true when the published lesson has at least one exercise at this difficulty. */
+  hasDifficulty(lessonId: string, difficulty: Difficulty): boolean {
+    return this.findById(lessonId)?.exercises.some((e) => e.difficulty === difficulty) ?? false;
+  }
+
+  /** The difficulties the published lesson has exercises for (empty when the lesson does not exist). */
+  difficultiesOf(lessonId: string): Difficulty[] {
+    return [...new Set(this.findById(lessonId)?.exercises.map((e) => e.difficulty) ?? [])];
+  }
+
   /** Lists only lessons whose `tracks` include the requested track, grouped by level and ordered by `order`. */
   roadmap(track: Roadmap["track"]): Roadmap {
     const inTrack = this.lessons.filter((l) => l.tracks.includes(track));
@@ -100,21 +115,15 @@ export class LessonsService implements OnModuleInit, OnModuleDestroy {
 
   /** Legacy lessons saved before `difficulty` was required get it by rule D1, so they stay served. */
   private withDifficulty(content: unknown): unknown {
-    if (typeof content !== "object" || content === null) return content;
-    const record = content as { id?: unknown; exercises?: unknown };
-    if (!Array.isArray(record.exercises)) return content;
-    const items: unknown[] = record.exercises;
-    const isObject = (e: unknown): e is object => typeof e === "object" && e !== null;
-    if (!items.some((e) => isObject(e) && !("difficulty" in e))) return content;
-    const lessonId = typeof record.id === "string" ? record.id : "?";
+    const { content: filled, filled: changed } = fillDifficulty(content);
+    if (!changed) return content;
+    const id = (content as { id?: unknown }).id;
+    const lessonId = typeof id === "string" ? id : "?";
     if (!this.warnedLegacy.has(lessonId)) {
       this.warnedLegacy.add(lessonId);
       this.logger.warn(`Lesson ${lessonId} has exercises without difficulty; assigned by rule`);
     }
-    // D1 by position over the whole list; an author-assigned difficulty is kept.
-    const byRule = assignDifficultyByRule(items.map((e) => (isObject(e) ? e : {})));
-    const exercises = items.map((e, i) => (isObject(e) && "difficulty" in e ? e : isObject(e) ? byRule[i] : e));
-    return { ...content, exercises };
+    return filled;
   }
 
   private loadFiles(): Lesson[] {

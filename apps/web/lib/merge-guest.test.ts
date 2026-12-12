@@ -1,8 +1,9 @@
+import { XP_TOTAL_KEY } from "./xp-total";
 import { ApiError, type AttemptCreate, type ProgressEntry, type ProgressUpdate } from "@ielts/shared";
 import { describe, expect, it } from "vitest";
 import { GUEST_KEY, guestRecordResult, readGuest } from "./local-store";
 import {
-  MAX_MERGE_ATTEMPTS, QUEUE_OWNER_KEY, claimQueue, clearDeviceData, mergeGuestIntoAccount, mergeNotice, stableAttemptId, type MergeApi,
+  MAX_MERGE_ATTEMPTS, QUEUE_OWNER_KEY, toUpdate, claimQueue, clearDeviceData, mergeGuestIntoAccount, mergeNotice, stableAttemptId, type MergeApi,
 } from "./merge-guest";
 import { createMemoryStorage } from "./memory-storage";
 import { QUEUE_KEY, enqueue, readQueue } from "./sync-queue";
@@ -124,7 +125,7 @@ describe("device cleanup", () => {
     enqueue(s, { clientAttemptId: "q", attempt: { lessonId: "l1", clientAttemptId: "q", score: 1, answers: {} }, progress: null });
     claimQueue(s, "u1");
     clearDeviceData(s);
-    expect(readGuest(s)).toEqual({ progress: [], attempts: [] });
+    expect(readGuest(s)).toEqual({ progress: [], attempts: [], levels: [] });
     expect(readQueue(s)).toEqual([]);
     expect(s.data.has(QUEUE_OWNER_KEY)).toBe(false);
   });
@@ -140,6 +141,16 @@ describe("device cleanup", () => {
     expect(s.data.get(QUEUE_OWNER_KEY)).toBe("u2");
   });
 
+  it("does not carry the cached XP total to another account", () => {
+    const s = createMemoryStorage();
+    claimQueue(s, "u1");
+    s.setItem(XP_TOTAL_KEY, "500");
+    claimQueue(s, "u1");
+    expect(s.data.get(XP_TOTAL_KEY)).toBe("500");
+    claimQueue(s, "u2");
+    expect(s.data.has(XP_TOTAL_KEY)).toBe(false);
+  });
+
   it("formats the notice", () => {
     expect(mergeNotice(3)).toBe("Đã gộp tiến độ của bạn: 3 bài.");
     expect(mergeNotice(3, 2)).toBe("Đã gộp tiến độ của bạn: 3 bài. 2 bài bị bỏ qua.");
@@ -151,5 +162,84 @@ describe("device cleanup", () => {
     claimQueue(s, "u1");
     expect(s.data.has(QUEUE_KEY)).toBe(false);
     expect(s.data.get(QUEUE_OWNER_KEY)).toBe("u1");
+  });
+});
+
+const guestLevels = (extra = 0) => {
+  const s = createMemoryStorage();
+  const base = (id: string, difficulty: "easy" | "medium" | "hard", passed: boolean, lessonId = "l1") => ({
+    lessonId, clientAttemptId: id, score: passed ? 100 : 30, answers: {},
+    completion: passed ? { status: "completed" as const, score: 100 } : null,
+    difficulty, mode: "full" as const, passed, xpConfig: { easy: 10, medium: 20, hard: 30 },
+  });
+  guestRecordResult(s, base(uuid(1), "easy", true), new Date(2026, 0, 1, 0, 1));
+  guestRecordResult(s, base(uuid(2), "hard", false), new Date(2026, 0, 1, 0, 2));
+  for (let i = 0; i < extra; i += 1) guestRecordResult(s, { ...base(uuid(100 + i), "easy", true, `x${i}`) }, new Date(2026, 0, 2, 0, i));
+  return s;
+};
+
+describe("merge with levels and XP (AC15, AC46)", () => {
+  it("sends levels and the highest difficulty in the progress PUT, then attempts with their difficulty", async () => {
+    const { api, puts, posts } = makeApi();
+    expect(await mergeGuestIntoAccount(guestLevels(), api)).toMatchObject({ status: "merged", xp: { guest: 10, gained: null } });
+    expect(puts).toEqual([["l1", {
+      status: "completed", score: 100, difficulty: "easy",
+      levels: [{ difficulty: "easy", status: "passed", score: 100 }, { difficulty: "hard", status: "attempted", score: 30 }],
+    }]]);
+    expect(posts[0]).toMatchObject({ difficulty: "easy", mode: "full", passed: true });
+    expect(posts[1]).toMatchObject({ difficulty: "hard", passed: false });
+  });
+
+  it("sends the levels of every lesson even past the 50 attempt limit", async () => {
+    const { api, puts, posts } = makeApi();
+    await mergeGuestIntoAccount(guestLevels(60), api);
+    expect(puts).toHaveLength(61);
+    expect(posts).toHaveLength(MAX_MERGE_ATTEMPTS);
+  });
+
+  it("does not upload a level the account already has (no double count), and clears the device", async () => {
+    const s = guestLevels();
+    const remote: ProgressEntry[] = [{
+      lessonId: "l1", status: "completed", score: 100, updatedAt: "2026-02-01T00:00:00.000Z", highestDifficulty: "hard",
+      levels: [{ difficulty: "easy", status: "passed", bestScore: 100 }, { difficulty: "hard", status: "passed", bestScore: 100 }],
+    }];
+    const { api, puts } = makeApi(remote);
+    await mergeGuestIntoAccount(s, api);
+    expect(puts).toHaveLength(0);
+    expect(s.data.has(GUEST_KEY)).toBe(false);
+  });
+
+  it("reports how much XP the account gained, from the stats before and after", async () => {
+    const totals = [100, 110];
+    const { api } = makeApi([], { fetchTotalXp: async () => totals.shift() ?? 0 });
+    expect(await mergeGuestIntoAccount(guestLevels(), api)).toMatchObject({ xp: { guest: 10, gained: 10 } });
+  });
+
+  it("a failing stats call does not fail the merge", async () => {
+    const { api } = makeApi([], { fetchTotalXp: async () => { throw new Error("down"); } });
+    expect(await mergeGuestIntoAccount(guestLevels(), api)).toMatchObject({ status: "merged", xp: { guest: 10, gained: null } });
+  });
+
+  it("an older guest snapshot (no levels) still merges as before", async () => {
+    const { api, puts } = makeApi();
+    expect(await mergeGuestIntoAccount(guestWith(1), api)).toMatchObject({ status: "merged" });
+    expect(puts[0]?.[1]).toEqual({ status: "completed", score: 80 });
+  });
+
+  it("toUpdate sends only what the entry has", () => {
+    expect(toUpdate({ lessonId: "l", status: "in_progress", score: null, updatedAt: "x" })).toEqual({ status: "in_progress" });
+  });
+});
+
+describe("mergeNotice with XP (R10)", () => {
+  it("says nothing extra when the account gain is unknown or there was no XP", () => {
+    expect(mergeNotice(2)).toBe("Đã gộp tiến độ của bạn: 2 bài.");
+    expect(mergeNotice(2, 0, { guest: 10, gained: null })).toBe("Đã gộp tiến độ của bạn: 2 bài.");
+  });
+  it("states the gain, and explains when it differs from the device's number", () => {
+    expect(mergeNotice(1, 0, { guest: 30, gained: 30 })).toContain("Đã cộng 30 XP vào tài khoản.");
+    const differs = mergeNotice(1, 0, { guest: 30, gained: 0 });
+    expect(differs).toContain("Đã cộng 0 XP");
+    expect(differs).toContain("trên máy bạn là 30 XP");
   });
 });

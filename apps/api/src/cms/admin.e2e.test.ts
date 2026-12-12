@@ -149,6 +149,40 @@ describe("admin CMS api", () => {
     expect(notLesson.status).toBe(400);
   });
 
+  it("refuses to publish a lesson with no difficulty on any exercise, with one clear error", async () => {
+    const boss = await login("boss");
+    const legacy = { ...fileContent, id: "a1-97-legacy", slug: "legacy", order: 97, exercises: (fileContent["exercises"] as object[]).map(({ ...e }) => { delete (e as { difficulty?: unknown }).difficulty; return e; }) };
+    await cms.insertLesson({ id: "a1-97-legacy", slug: "legacy", level: "A1", order: 97, tracks: ["grammar"] });
+    const version = await cms.insertVersion({ lessonId: "a1-97-legacy", status: "draft", content: legacy, authorId: null });
+    const res = await http().post(`/admin/lessons/a1-97-legacy/versions/${version.number}/publish`).set(as(boss));
+    expect(res.status).toBe(400);
+    expect(res.body.errors).toEqual([{ path: "exercises", message: "Bài chưa có mức nào có cấp bài tập" }]);
+    expect((await http().get("/lessons/legacy")).status).toBe(404);
+    expect((await cms.getLesson("a1-97-legacy"))?.publishedNumber).toBeNull();
+  });
+
+  it("publishes when only some mức have exercises (empty mức are allowed)", async () => {
+    const boss = await login("boss");
+    const draft = (await http().post(`/admin/lessons/${LESSON}/versions`).set(as(boss))).body;
+    const onlyEasy = (draft.content.exercises as { difficulty: string }[]).map((e) => ({ ...e, difficulty: "easy" }));
+    await http().put(`/admin/lessons/${LESSON}/versions/${draft.number}`).set(as(boss)).send({ content: { ...draft.content, exercises: onlyEasy }, rowVersion: draft.rowVersion });
+    expect((await http().post(`/admin/lessons/${LESSON}/versions/${draft.number}/publish`).set(as(boss))).status).toBe(200);
+  });
+
+  it("rolls back to a version saved before difficulty existed by assigning it by rule", async () => {
+    const boss = await login("boss");
+    const stripped = { ...fileContent, title: "Cũ", exercises: (fileContent["exercises"] as object[]).map(({ ...e }) => { delete (e as { difficulty?: unknown }).difficulty; return e; }) };
+    const old = await cms.insertVersion({ lessonId: LESSON, status: "draft", content: stripped, authorId: null });
+    await cms.publishVersion(LESSON, old.number, new Date());
+    const next = await cms.insertVersion({ lessonId: LESSON, status: "draft", content: fileContent, authorId: null });
+    await cms.publishVersion(LESSON, next.number, new Date());
+    const back = await http().post(`/admin/lessons/${LESSON}/versions/${old.number}/publish`).set(as(boss));
+    expect(back.status).toBe(200);
+    const served = (await http().get(`/lessons/${SLUG}`)).body as { title: string; exercises: { difficulty: string }[] };
+    expect(served.title).toBe("Cũ");
+    expect(served.exercises.map((e) => e.difficulty)).toEqual(["easy", "easy", "medium", "medium", "hard"]);
+  });
+
   it("returns 409 with the newer version when two people save the same draft", async () => {
     const boss = await login("boss");
     const draft = (await http().post(`/admin/lessons/${LESSON}/versions`).set(as(boss))).body;

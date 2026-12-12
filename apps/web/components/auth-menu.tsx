@@ -37,7 +37,7 @@ export const AuthMenu = () => {
   // AC12/AC13: merge guest data into the account; a failure keeps it and the next open tries again.
   const merge = useCallback(async (me: Me) => {
     const outcome = await syncAccount(me);
-    if (outcome.status === "merged") setNotice(mergeNotice(outcome.lessons, outcome.skipped));
+    if (outcome.status === "merged") setNotice(mergeNotice(outcome.lessons, outcome.skipped, outcome.xp));
   }, []);
 
   useEffect(() => {

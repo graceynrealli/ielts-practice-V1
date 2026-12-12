@@ -10,7 +10,7 @@ import { BlockError, BlockLoading } from "./block-states";
 import { ContinueCard } from "./continue-card";
 import { HistoryList } from "./history-list";
 import { LevelProgressList } from "./level-progress-list";
-import { StatCards } from "./stat-cards";
+import { StatCards, XpByDifficulty } from "./stat-cards";
 import { useMeData } from "./use-me-data";
 
 /** `roadmap` is null when the server could not load it: the blocks that need it show the error state. */
@@ -39,7 +39,14 @@ export const MeView = ({ roadmap }: { roadmap: Roadmap | null }) => {
           </p>
         ) : null}
 
-        <StatCards streak={activity.streak} completed={completed} total={total} attempts={activity.attemptsCount} />
+        <StatCards
+          streak={activity.streak}
+          completed={completed}
+          total={total}
+          attempts={activity.attemptsCount}
+          totalXp={activity.ready ? activity.totalXp : null}
+        />
+        <XpByDifficulty xp={activity.xpByDifficulty} />
 
         {!roadmap || progress.status === "error" ? (
           <BlockError onRetry={reload} />

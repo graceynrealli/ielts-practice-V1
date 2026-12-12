@@ -1,13 +1,15 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { lessonSchema } from "@ielts/shared";
 import { PrismaCmsStore } from "../cms/prisma-cms-store";
 import { loadConfig } from "../config";
+import { exportPublished, migrateDifficulty } from "../lessons/content-tools";
 import { LessonsService } from "../lessons/lessons.service";
 
-const USAGE = "Usage: node dist/cli/content.js <seed | export <dir>>";
+const USAGE = "Usage: node dist/cli/content.js <seed | migrate-difficulty | export <dir>>";
 
-/** `seed` imports content/lessons into the database (lessons that already exist are skipped); `export` writes every published lesson as JSON. */
+/**
+ * `seed` imports content/lessons into the database (lessons that already exist are skipped, edits are never overwritten);
+ * `migrate-difficulty` publishes a new version with `difficulty` for published lessons that lack it (run it before the web release);
+ * `export` writes every published lesson as JSON.
+ */
 const run = async (): Promise<void> => {
   const [command, dir] = process.argv.slice(2);
   const store = new PrismaCmsStore();
@@ -15,13 +17,16 @@ const run = async (): Promise<void> => {
     if (command === "seed") {
       const added = await new LessonsService(loadConfig(), store).seed(store);
       console.log(`Seeded ${added} lesson(s).`);
-    } else if (command === "export" && dir) {
-      mkdirSync(dir, { recursive: true });
-      const published = (await store.listPublished()).map((content) => lessonSchema.parse(content));
-      for (const lesson of published) {
-        writeFileSync(join(dir, `${lesson.id}.json`), `${JSON.stringify(lesson, null, 2)}\n`);
+    } else if (command === "migrate-difficulty") {
+      const { migrated, invalid } = await migrateDifficulty(store);
+      console.log(`Added difficulty to ${migrated.length} lesson(s)${migrated.length > 0 ? `: ${migrated.join(", ")}` : ""}.`);
+      if (invalid.length > 0) {
+        console.error(`Skipped ${invalid.length} lesson(s) that still do not match the schema: ${invalid.join(", ")}`);
+        process.exitCode = 1;
       }
-      console.log(`Exported ${published.length} lesson(s) to ${dir}.`);
+    } else if (command === "export" && dir) {
+      const ids = await exportPublished(store, dir);
+      console.log(`Exported ${ids.length} lesson(s) to ${dir}.`);
     } else {
       console.error(USAGE);
       process.exitCode = 1;
