@@ -441,7 +441,7 @@ a.hrow:hover .hist-title { text-decoration: underline; }
 .lv-card:active { transform: translateY(4px); border-bottom-width: 2px; }
 .lv-medium { --tone: var(--sun); --tone-dark: var(--sun-dark); --tone-soft: var(--sun-soft); }
 .lv-hard { --tone: var(--red); --tone-dark: var(--red-dark); --tone-soft: var(--red-soft); }
-.lv-stars { display: flex; gap: 2px; grid-row: span 2; padding: 10px; background: var(--tone-soft); border-radius: 14px; color: var(--tone-dark); }
+.lv-stars { display: flex; justify-content: center; min-width: 78px; gap: 2px; grid-row: span 2; padding: 10px; background: var(--tone-soft); border-radius: 14px; color: var(--tone-dark); }
 .lv-stars svg { width: 22px; height: 22px; }
 .lv-name { font-size: 1.35rem; font-weight: 900; line-height: 1.2; }
 .lv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: .95rem; font-weight: 800; color: var(--muted); }
