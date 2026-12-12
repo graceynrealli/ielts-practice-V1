@@ -1,0 +1,123 @@
+import { Body, Controller, Get, HttpCode, Param, ParseIntPipe, Post, Put, Query, Req, UseGuards } from "@nestjs/common";
+import { z } from "zod";
+import { roleInputSchema, saveContentSchema, type Permission } from "@ielts/shared";
+import { parseBody } from "../auth/parse";
+import { JwtAuthGuard, type AuthedRequest } from "../auth/jwt-auth.guard";
+import { CmsService } from "./cms.service";
+import { AnySignedInUser, PermissionGuard, RequirePermission } from "./permission.guard";
+
+const actor = (request: AuthedRequest): string => {
+  if (!request.userId) throw new Error("JwtAuthGuard must run before this handler");
+  return request.userId;
+};
+
+const userRolesSchema = z.object({ roleIds: z.array(z.string().min(1)) });
+const createLessonSchema = z.object({ content: z.unknown() });
+
+@Controller("admin")
+@UseGuards(JwtAuthGuard, PermissionGuard)
+export class AdminController {
+  constructor(private readonly cms: CmsService) {}
+
+  @Get("me")
+  @AnySignedInUser()
+  async me(@Req() request: AuthedRequest): Promise<{ permissions: Permission[] }> {
+    return { permissions: await this.cms.permissionsOf(actor(request)) };
+  }
+
+  @Get("lessons")
+  @RequirePermission("lesson.read_draft")
+  lessons() {
+    return this.cms.listLessons();
+  }
+
+  @Post("lessons")
+  @RequirePermission("lesson.edit")
+  createLesson(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.cms.createLesson(parseBody(createLessonSchema, body).content, actor(request));
+  }
+
+  @Get("lessons/:id/versions")
+  @RequirePermission("lesson.read_draft")
+  versions(@Param("id") id: string) {
+    return this.cms.listVersions(id);
+  }
+
+  @Post("lessons/:id/versions")
+  @RequirePermission("lesson.edit")
+  createDraft(@Req() request: AuthedRequest, @Param("id") id: string) {
+    return this.cms.createDraft(id, actor(request));
+  }
+
+  @Get("lessons/:id/versions/:number")
+  @RequirePermission("lesson.read_draft")
+  version(@Param("id") id: string, @Param("number", ParseIntPipe) number: number) {
+    return this.cms.getVersion(id, number);
+  }
+
+  @Put("lessons/:id/versions/:number")
+  @RequirePermission("lesson.edit")
+  save(@Req() request: AuthedRequest, @Param("id") id: string, @Param("number", ParseIntPipe) number: number, @Body() body: unknown) {
+    const { content, rowVersion } = parseBody(saveContentSchema, body);
+    return this.cms.saveDraft(id, number, content, rowVersion, actor(request));
+  }
+
+  @Post("lessons/:id/versions/:number/submit")
+  @HttpCode(200)
+  @RequirePermission("lesson.submit")
+  submit(@Req() request: AuthedRequest, @Param("id") id: string, @Param("number", ParseIntPipe) number: number) {
+    return this.cms.submit(id, number, actor(request));
+  }
+
+  @Post("lessons/:id/versions/:number/publish")
+  @HttpCode(200)
+  @RequirePermission("lesson.publish")
+  publish(@Req() request: AuthedRequest, @Param("id") id: string, @Param("number", ParseIntPipe) number: number) {
+    return this.cms.publish(id, number, actor(request));
+  }
+
+  @Post("lessons/:id/archive")
+  @HttpCode(204)
+  @RequirePermission("lesson.archive")
+  async archive(@Req() request: AuthedRequest, @Param("id") id: string): Promise<void> {
+    await this.cms.archive(id, actor(request));
+  }
+
+  @Get("users")
+  @RequirePermission("user.manage")
+  users() {
+    return this.cms.listUsers();
+  }
+
+  @Put("users/:userId/roles")
+  @RequirePermission("user.manage")
+  async setUserRoles(@Req() request: AuthedRequest, @Param("userId") userId: string, @Body() body: unknown) {
+    await this.cms.setUserRoles(userId, parseBody(userRolesSchema, body).roleIds, actor(request));
+    return { ok: true };
+  }
+
+  @Get("roles")
+  @RequirePermission("role.manage")
+  roles() {
+    return this.cms.listRoles();
+  }
+
+  @Post("roles")
+  @RequirePermission("role.manage")
+  createRole(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.cms.createRole(parseBody(roleInputSchema, body), actor(request));
+  }
+
+  @Put("roles/:roleId")
+  @RequirePermission("role.manage")
+  updateRole(@Req() request: AuthedRequest, @Param("roleId") roleId: string, @Body() body: unknown) {
+    return this.cms.updateRole(roleId, parseBody(roleInputSchema, body), actor(request));
+  }
+
+  @Get("audit")
+  @RequirePermission("audit.read")
+  async audit(@Query("cursor") cursor: string | undefined) {
+    const page = await this.cms.listAudit(cursor);
+    return { items: page.items.map((a) => ({ ...a, createdAt: a.createdAt.toISOString() })), nextCursor: page.nextCursor };
+  }
+}

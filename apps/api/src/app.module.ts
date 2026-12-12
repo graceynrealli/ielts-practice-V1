@@ -7,6 +7,11 @@ import { AuthService } from "./auth/auth.service";
 import { GOOGLE_VERIFIER, GoogleIdTokenVerifier } from "./auth/google-verifier";
 import { JwtAuthGuard } from "./auth/jwt-auth.guard";
 import { APP_CONFIG, loadConfig, type AppConfig } from "./config";
+import { AdminController } from "./cms/admin.controller";
+import { CMS_STORE } from "./cms/cms-store";
+import { CmsService } from "./cms/cms.service";
+import { PermissionGuard } from "./cms/permission.guard";
+import { PrismaCmsStore } from "./cms/prisma-cms-store";
 import { HealthController } from "./health.controller";
 import { LessonsController } from "./lessons/lessons.controller";
 import { LessonsService } from "./lessons/lessons.service";
@@ -25,14 +30,17 @@ import { STORE } from "./store/store";
       }),
     }),
   ],
-  controllers: [HealthController, AuthController, LessonsController, MeController],
+  controllers: [HealthController, AuthController, LessonsController, MeController, AdminController],
   providers: [
     AuthService,
     LessonsService,
+    CmsService,
     JwtAuthGuard,
+    PermissionGuard,
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_CONFIG, useFactory: loadConfig },
     { provide: STORE, useClass: PrismaStore },
+    { provide: CMS_STORE, useClass: PrismaCmsStore },
     {
       provide: GOOGLE_VERIFIER,
       inject: [APP_CONFIG],

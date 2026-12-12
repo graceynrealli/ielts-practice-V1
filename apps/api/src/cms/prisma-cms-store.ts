@@ -1,0 +1,149 @@
+import { Injectable, OnModuleDestroy } from "@nestjs/common";
+import { Prisma, PrismaClient } from "@prisma/client";
+import { permissionSchema, versionStatusSchema, type Permission } from "@ielts/shared";
+import type { AdminUserRow, AuditRow, CmsStore, LessonRow, RoleRow, VersionPatch, VersionRow } from "./cms-store";
+
+type LessonDb = { id: string; slug: string; level: string; order: number; tracks: string[]; publishedNumber: number | null; archivedAt: Date | null };
+type VersionDb = { lessonId: string; number: number; status: string; content: Prisma.JsonValue; rowVersion: number; authorId: string | null; updatedAt: Date; publishedAt: Date | null };
+type RoleDb = { id: string; key: string | null; name: string; permissions: string[] };
+
+const toLesson = (l: LessonDb): LessonRow => ({
+  id: l.id, slug: l.slug, level: l.level, order: l.order, tracks: l.tracks,
+  publishedNumber: l.publishedNumber, archived: l.archivedAt !== null,
+});
+const toVersion = (v: VersionDb): VersionRow => ({
+  lessonId: v.lessonId, number: v.number, status: versionStatusSchema.parse(v.status), content: v.content,
+  rowVersion: v.rowVersion, authorId: v.authorId, updatedAt: v.updatedAt, publishedAt: v.publishedAt,
+});
+const toPermissions = (values: string[]): Permission[] =>
+  values.flatMap((p) => {
+    const parsed = permissionSchema.safeParse(p);
+    return parsed.success ? [parsed.data] : [];
+  });
+const toRole = (r: RoleDb): RoleRow => ({ id: r.id, key: r.key, name: r.name, permissions: toPermissions(r.permissions) });
+const asJson = (value: unknown): Prisma.InputJsonValue => value as Prisma.InputJsonValue;
+
+@Injectable()
+export class PrismaCmsStore implements CmsStore, OnModuleDestroy {
+  private readonly db = new PrismaClient();
+
+  async onModuleDestroy(): Promise<void> {
+    await this.db.$disconnect();
+  }
+
+  async listLessons(): Promise<LessonRow[]> {
+    return (await this.db.lesson.findMany()).map(toLesson);
+  }
+  async getLesson(id: string): Promise<LessonRow | null> {
+    const l = await this.db.lesson.findUnique({ where: { id } });
+    return l ? toLesson(l) : null;
+  }
+  async insertLesson(lesson: Omit<LessonRow, "publishedNumber" | "archived">): Promise<void> {
+    await this.db.lesson.create({ data: lesson });
+  }
+  async updateLessonMeta(id: string, meta: Pick<LessonRow, "slug" | "level" | "order" | "tracks">): Promise<void> {
+    await this.db.lesson.update({ where: { id }, data: meta });
+  }
+  async setArchived(id: string, archived: boolean): Promise<void> {
+    await this.db.lesson.update({ where: { id }, data: { archivedAt: archived ? new Date() : null } });
+  }
+
+  async listVersions(lessonId: string): Promise<VersionRow[]> {
+    return (await this.db.lessonVersion.findMany({ where: { lessonId }, orderBy: { number: "asc" } })).map(toVersion);
+  }
+  async getVersion(lessonId: string, number: number): Promise<VersionRow | null> {
+    const v = await this.db.lessonVersion.findUnique({ where: { lessonId_number: { lessonId, number } } });
+    return v ? toVersion(v) : null;
+  }
+  async insertVersion(v: Pick<VersionRow, "lessonId" | "status" | "content" | "authorId">): Promise<VersionRow> {
+    return this.db.$transaction(async (tx) => {
+      const last = await tx.lessonVersion.aggregate({ where: { lessonId: v.lessonId }, _max: { number: true } });
+      const row = await tx.lessonVersion.create({
+        data: { lessonId: v.lessonId, number: (last._max.number ?? 0) + 1, status: v.status, content: asJson(v.content), authorId: v.authorId },
+      });
+      return toVersion(row);
+    });
+  }
+  async updateVersion(lessonId: string, number: number, expected: number, patch: VersionPatch, authorId: string | null): Promise<VersionRow | null> {
+    const data: Prisma.LessonVersionUpdateManyMutationInput = { rowVersion: { increment: 1 }, updatedAt: new Date() };
+    if (patch.status !== undefined) data.status = patch.status;
+    if (patch.content !== undefined) data.content = asJson(patch.content);
+    if (patch.publishedAt !== undefined) data.publishedAt = patch.publishedAt;
+    if (authorId !== null) data.authorId = authorId;
+    const claimed = await this.db.lessonVersion.updateMany({ where: { lessonId, number, rowVersion: expected }, data });
+    if (claimed.count === 0) return null;
+    return this.getVersion(lessonId, number);
+  }
+  async publishVersion(lessonId: string, number: number, at: Date): Promise<VersionRow> {
+    return this.db.$transaction(async (tx) => {
+      await tx.lessonVersion.updateMany({ where: { lessonId, status: "published" }, data: { status: "superseded", rowVersion: { increment: 1 } } });
+      const row = await tx.lessonVersion.update({
+        where: { lessonId_number: { lessonId, number } },
+        data: { status: "published", publishedAt: at, updatedAt: at, rowVersion: { increment: 1 } },
+      });
+      await tx.lesson.update({ where: { id: lessonId }, data: { publishedNumber: number } });
+      return toVersion(row);
+    });
+  }
+  async listPublished(): Promise<unknown[]> {
+    const lessons = await this.db.lesson.findMany({
+      where: { archivedAt: null, publishedNumber: { not: null } },
+      include: { versions: true },
+    });
+    return lessons.flatMap((l) => l.versions.filter((v) => v.number === l.publishedNumber).map((v) => v.content));
+  }
+
+  async listRoles(): Promise<RoleRow[]> {
+    return (await this.db.role.findMany({ orderBy: { name: "asc" } })).map(toRole);
+  }
+  async getRole(id: string): Promise<RoleRow | null> {
+    const r = await this.db.role.findUnique({ where: { id } });
+    return r ? toRole(r) : null;
+  }
+  async findRoleByKey(key: string): Promise<RoleRow | null> {
+    const r = await this.db.role.findUnique({ where: { key } });
+    return r ? toRole(r) : null;
+  }
+  async createRole(role: { key?: string; name: string; permissions: Permission[] }): Promise<RoleRow> {
+    return toRole(await this.db.role.create({ data: { key: role.key ?? null, name: role.name, permissions: role.permissions } }));
+  }
+  async updateRole(id: string, role: { name: string; permissions: Permission[] }): Promise<RoleRow | null> {
+    try {
+      return toRole(await this.db.role.update({ where: { id }, data: role }));
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2025") return null;
+      throw error;
+    }
+  }
+  async listUsers(): Promise<AdminUserRow[]> {
+    const users = await this.db.user.findMany({ include: { roles: true }, orderBy: { createdAt: "asc" } });
+    return users.map((u) => ({ id: u.id, email: u.email, name: u.name, roleIds: u.roles.map((r) => r.roleId) }));
+  }
+  async setUserRoles(userId: string, roleIds: string[]): Promise<void> {
+    await this.db.$transaction([
+      this.db.userRole.deleteMany({ where: { userId } }),
+      this.db.userRole.createMany({ data: roleIds.map((roleId) => ({ userId, roleId })) }),
+    ]);
+  }
+  async addUserRole(userId: string, roleId: string): Promise<void> {
+    await this.db.userRole.upsert({ where: { userId_roleId: { userId, roleId } }, update: {}, create: { userId, roleId } });
+  }
+  async permissionsOf(userId: string): Promise<Permission[]> {
+    const rows = await this.db.userRole.findMany({ where: { userId }, include: { role: true } });
+    return [...new Set(rows.flatMap((r) => toPermissions(r.role.permissions)))];
+  }
+  async countUsersWithRole(roleId: string): Promise<number> {
+    return this.db.userRole.count({ where: { roleId } });
+  }
+
+  async appendAudit(entry: { actorId: string | null; action: string; entity: string; entityId: string }): Promise<void> {
+    await this.db.auditLog.create({ data: entry });
+  }
+  async listAudit(limit: number, before?: Date): Promise<AuditRow[]> {
+    return this.db.auditLog.findMany({
+      where: before ? { createdAt: { lt: before } } : {},
+      orderBy: { createdAt: "desc" },
+      take: limit,
+    });
+  }
+}

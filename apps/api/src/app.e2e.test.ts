@@ -6,6 +6,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { join } from "node:path";
 import { AppModule } from "./app.module";
 import { GOOGLE_VERIFIER } from "./auth/google-verifier";
+import { MemoryCmsStore } from "./cms/memory-cms-store";
+import { CMS_STORE } from "./cms/cms-store";
 import { MemoryStore } from "./store/memory-store";
 import { STORE } from "./store/store";
 
@@ -31,6 +33,7 @@ describe("api", () => {
     store = new MemoryStore();
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
       .overrideProvider(STORE).useValue(store)
+      .overrideProvider(CMS_STORE).useValue(new MemoryCmsStore(store))
       .overrideProvider(GOOGLE_VERIFIER).useValue(fakeGoogle)
       .compile();
     app = moduleRef.createNestApplication();
@@ -114,6 +117,7 @@ describe("api", () => {
       try {
         const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
           .overrideProvider(STORE).useValue(store)
+      .overrideProvider(CMS_STORE).useValue(new MemoryCmsStore(store))
           .overrideProvider(GOOGLE_VERIFIER).useValue(fakeGoogle)
           .compile();
         const mockApp = moduleRef.createNestApplication();

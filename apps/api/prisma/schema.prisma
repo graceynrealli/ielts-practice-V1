@@ -17,6 +17,7 @@ model User {
   progress      Progress[]
   attempts      Attempt[]
   refreshTokens RefreshToken[]
+  roles         UserRole[]
 
   @@map("users")
 }
@@ -61,4 +62,71 @@ model RefreshToken {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("refresh_tokens")
+}
+
+model Lesson {
+  id              String    @id
+  slug            String    @unique
+  level           String
+  order           Int
+  tracks          String[]
+  publishedNumber Int?      @map("published_number")
+  archivedAt      DateTime? @map("archived_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  versions LessonVersion[]
+
+  @@map("lessons")
+}
+
+model LessonVersion {
+  id          String    @id @default(uuid())
+  lessonId    String    @map("lesson_id")
+  number      Int
+  status      String
+  content     Json
+  rowVersion  Int       @default(0) @map("row_version")
+  authorId    String?   @map("author_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @default(now()) @map("updated_at")
+  publishedAt DateTime? @map("published_at")
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([lessonId, number])
+  @@map("lesson_versions")
+}
+
+model Role {
+  id          String   @id @default(uuid())
+  key         String?  @unique
+  name        String   @unique
+  permissions String[]
+
+  users UserRole[]
+
+  @@map("roles")
+}
+
+model UserRole {
+  userId String @map("user_id")
+  roleId String @map("role_id")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@map("user_roles")
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  actorId   String?  @map("actor_id")
+  action    String
+  entity    String
+  entityId  String   @map("entity_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("audit_logs")
 }

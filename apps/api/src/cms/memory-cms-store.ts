@@ -1,0 +1,127 @@
+import { randomUUID } from "node:crypto";
+import type { Permission } from "@ielts/shared";
+import type { AdminUserRow, AuditRow, CmsStore, LessonRow, RoleRow, VersionPatch, VersionRow } from "./cms-store";
+import type { MemoryStore } from "../store/memory-store";
+
+/** In-memory CmsStore for tests. `users` lets listUsers see the accounts of a MemoryStore. */
+export class MemoryCmsStore implements CmsStore {
+  private readonly lessons = new Map<string, LessonRow>();
+  private readonly versions: VersionRow[] = [];
+  private readonly roles = new Map<string, RoleRow>();
+  private readonly userRoles = new Map<string, Set<string>>();
+  readonly audit: AuditRow[] = [];
+
+  constructor(private readonly users?: MemoryStore) {}
+
+  async listLessons(): Promise<LessonRow[]> {
+    return [...this.lessons.values()].map((l) => ({ ...l }));
+  }
+  async getLesson(id: string): Promise<LessonRow | null> {
+    const l = this.lessons.get(id);
+    return l ? { ...l } : null;
+  }
+  async insertLesson(lesson: Omit<LessonRow, "publishedNumber" | "archived">): Promise<void> {
+    if (this.lessons.has(lesson.id) || [...this.lessons.values()].some((l) => l.slug === lesson.slug)) {
+      throw new Error("lesson id or slug already exists");
+    }
+    this.lessons.set(lesson.id, { ...lesson, publishedNumber: null, archived: false });
+  }
+  async updateLessonMeta(id: string, meta: Pick<LessonRow, "slug" | "level" | "order" | "tracks">): Promise<void> {
+    const l = this.lessons.get(id);
+    if (l) this.lessons.set(id, { ...l, ...meta });
+  }
+  async setArchived(id: string, archived: boolean): Promise<void> {
+    const l = this.lessons.get(id);
+    if (l) this.lessons.set(id, { ...l, archived });
+  }
+
+  async listVersions(lessonId: string): Promise<VersionRow[]> {
+    return this.versions.filter((v) => v.lessonId === lessonId).map((v) => ({ ...v })).sort((a, b) => a.number - b.number);
+  }
+  async getVersion(lessonId: string, number: number): Promise<VersionRow | null> {
+    const v = this.versions.find((x) => x.lessonId === lessonId && x.number === number);
+    return v ? { ...v } : null;
+  }
+  async insertVersion(v: Pick<VersionRow, "lessonId" | "status" | "content" | "authorId">): Promise<VersionRow> {
+    const number = this.versions.filter((x) => x.lessonId === v.lessonId).length + 1;
+    const row: VersionRow = { ...v, number, rowVersion: 0, updatedAt: new Date(), publishedAt: null };
+    this.versions.push(row);
+    return { ...row };
+  }
+  async updateVersion(lessonId: string, number: number, expected: number, patch: VersionPatch, authorId: string | null): Promise<VersionRow | null> {
+    const v = this.versions.find((x) => x.lessonId === lessonId && x.number === number);
+    if (!v || v.rowVersion !== expected) return null;
+    Object.assign(v, patch, { rowVersion: v.rowVersion + 1, updatedAt: new Date(), authorId: authorId ?? v.authorId });
+    return { ...v };
+  }
+  async publishVersion(lessonId: string, number: number, at: Date): Promise<VersionRow> {
+    const target = this.versions.find((x) => x.lessonId === lessonId && x.number === number);
+    if (!target) throw new Error("version not found");
+    for (const v of this.versions) {
+      if (v.lessonId === lessonId && v.status === "published") v.status = "superseded";
+    }
+    Object.assign(target, { status: "published", publishedAt: at, rowVersion: target.rowVersion + 1, updatedAt: at });
+    const lesson = this.lessons.get(lessonId);
+    if (lesson) this.lessons.set(lessonId, { ...lesson, publishedNumber: number });
+    return { ...target };
+  }
+  async listPublished(): Promise<unknown[]> {
+    return [...this.lessons.values()]
+      .filter((l) => !l.archived && l.publishedNumber !== null)
+      .map((l) => this.versions.find((v) => v.lessonId === l.id && v.number === l.publishedNumber)?.content)
+      .filter((c) => c !== undefined);
+  }
+
+  async listRoles(): Promise<RoleRow[]> {
+    return [...this.roles.values()].map((r) => ({ ...r, permissions: [...r.permissions] }));
+  }
+  async getRole(id: string): Promise<RoleRow | null> {
+    const r = this.roles.get(id);
+    return r ? { ...r, permissions: [...r.permissions] } : null;
+  }
+  async findRoleByKey(key: string): Promise<RoleRow | null> {
+    const r = [...this.roles.values()].find((x) => x.key === key);
+    return r ? { ...r, permissions: [...r.permissions] } : null;
+  }
+  async createRole(role: { key?: string; name: string; permissions: Permission[] }): Promise<RoleRow> {
+    if ([...this.roles.values()].some((r) => r.name === role.name)) throw new Error("role name exists");
+    const row: RoleRow = { id: randomUUID(), key: role.key ?? null, name: role.name, permissions: [...role.permissions] };
+    this.roles.set(row.id, row);
+    return { ...row };
+  }
+  async updateRole(id: string, role: { name: string; permissions: Permission[] }): Promise<RoleRow | null> {
+    const r = this.roles.get(id);
+    if (!r) return null;
+    const next = { ...r, name: role.name, permissions: [...role.permissions] };
+    this.roles.set(id, next);
+    return { ...next };
+  }
+  async listUsers(): Promise<AdminUserRow[]> {
+    return [...(this.users?.users.values() ?? [])].map((u) => ({
+      id: u.id, email: u.email, name: u.name, roleIds: [...(this.userRoles.get(u.id) ?? [])],
+    }));
+  }
+  async setUserRoles(userId: string, roleIds: string[]): Promise<void> {
+    this.userRoles.set(userId, new Set(roleIds));
+  }
+  async addUserRole(userId: string, roleId: string): Promise<void> {
+    this.userRoles.set(userId, new Set([...(this.userRoles.get(userId) ?? []), roleId]));
+  }
+  async permissionsOf(userId: string): Promise<Permission[]> {
+    const granted = new Set<Permission>();
+    for (const roleId of this.userRoles.get(userId) ?? []) {
+      for (const p of this.roles.get(roleId)?.permissions ?? []) granted.add(p);
+    }
+    return [...granted];
+  }
+  async countUsersWithRole(roleId: string): Promise<number> {
+    return [...this.userRoles.values()].filter((s) => s.has(roleId)).length;
+  }
+
+  async appendAudit(entry: { actorId: string | null; action: string; entity: string; entityId: string }): Promise<void> {
+    this.audit.unshift({ id: randomUUID(), createdAt: new Date(), ...entry });
+  }
+  async listAudit(limit: number, before?: Date): Promise<AuditRow[]> {
+    return this.audit.filter((a) => !before || a.createdAt < before).slice(0, limit);
+  }
+}

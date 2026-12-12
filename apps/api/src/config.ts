@@ -7,6 +7,8 @@ export type AppConfig = {
   /** Dev-only login as a demo user. Only allowed when NODE_ENV is development or test. */
   mockAuth: boolean;
   lessonsDir: string;
+  /** Lower-case emails that become admins on login (ADMIN_EMAILS, comma-separated). */
+  adminEmails: string[];
   webOrigin: string;
   accessTtlSeconds: number;
   refreshTtlSeconds: number;
@@ -45,6 +47,7 @@ export const loadConfig = (env: Env = process.env): AppConfig => {
     jwtSecret: requireJwtSecret(env),
     googleClientIds: mockAuth ? parseClientIds(env["GOOGLE_CLIENT_ID"] ?? "") : parseClientIds(required(env, "GOOGLE_CLIENT_ID")),
     mockAuth,
+    adminEmails: parseClientIds(env["ADMIN_EMAILS"] ?? "").map((e) => e.toLowerCase()),
     lessonsDir: env["LESSONS_DIR"] ?? join(__dirname, "../../../content/lessons"),
     webOrigin: env["WEB_ORIGIN"] ?? "http://localhost:3000",
     accessTtlSeconds: 15 * 60,
