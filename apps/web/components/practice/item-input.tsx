@@ -29,7 +29,6 @@ const ChoiceInput = ({ exercise, itemIndex, locked, onChange }: SubProps<ChoiceE
   if (!item) return null;
   return (
     <div>
-      <p className="q-prompt"><InlineText text={item.prompt} /></p>
       <div className="options" role="radiogroup" aria-label="Chọn một đáp án">
         {item.options.map((option, index) => (
           <label key={index} className={`option${picked === index ? " option-picked" : ""}`}>
@@ -54,7 +53,6 @@ const FillInput = ({ exercise, itemIndex, locked, onChange }: SubProps<FillExerc
   if (!item) return null;
   return (
     <div>
-      <p className="q-prompt"><InlineText text={item.prompt} /></p>
       <label className="field">
         <span>Gõ đáp án của bạn</span>
         <input
@@ -85,7 +83,6 @@ const OrderInput = ({ exercise, itemIndex, locked, onChange }: SubProps<OrderExe
   };
   return (
     <div>
-      <p className="q-prompt"><InlineText text={item.prompt} /></p>
       <div className="answer-line" role="group" aria-label="Câu của bạn" aria-live="polite">
         {chosen.length === 0 && <span className="muted">Chạm các từ bên dưới để ghép câu</span>}
         {chosen.map((wordIndex, position) => (
@@ -221,7 +218,6 @@ const TranslateInput = ({ exercise, itemIndex, locked, onChange }: SubProps<Tran
   if (!item) return null;
   return (
     <div>
-      <p className="q-prompt"><InlineText text={item.prompt} /></p>
       <TextAreaInput
         label="Gõ câu tiếng Anh"
         locked={locked}
@@ -237,7 +233,6 @@ const OpenInput = ({ exercise, itemIndex, locked, onChange }: SubProps<OpenExerc
   if (!item) return null;
   return (
     <div>
-      <p className="q-prompt"><InlineText text={item.prompt} /></p>
       <TextAreaInput
         label="Gõ câu trả lời của bạn"
         locked={locked}
@@ -245,6 +240,21 @@ const OpenInput = ({ exercise, itemIndex, locked, onChange }: SubProps<OpenExerc
       />
     </div>
   );
+};
+
+/** The question text shown in the speech bubble. Tap and fix show their sentence as tappable words instead. */
+export const bubblePrompt = (exercise: Exercise, itemIndex: number): string => {
+  switch (exercise.type) {
+    case "tap":
+    case "fix":
+      return "";
+    case "choice":
+    case "fill":
+    case "order":
+    case "translate":
+    case "open":
+      return exercise.items[itemIndex]?.prompt ?? "";
+  }
 };
 
 export const ItemInput = ({ exercise, itemIndex, locked, onChange }: Props) => {

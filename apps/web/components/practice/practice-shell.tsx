@@ -1,14 +1,15 @@
 "use client";
 
 import {
-  advance, check, correctAnswerText, explanationText, initialState, isSupported, levelTally, nextLevel,
+  PASS_SCORE, advance, check, correctAnswerText, explanationText, initialState, isSupported, levelTally, nextLevel,
   resultFor, responseText, selfMark, skip, startRetry, timeLimitSeconds, timeUp, type PracticeState,
   type ItemResponse, type Lesson, type PracticeResult,
 } from "@ielts/shared";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { InlineText } from "../inline-text";
-import { ItemInput } from "./item-input";
+import { bubblePrompt, ItemInput } from "./item-input";
+import { Mascot, type MascotMood } from "./mascot";
 import { ResultView } from "./result-view";
 import { announcementFor, remainingFraction, urgencyOf, useCountdown } from "./use-countdown";
 
@@ -111,7 +112,7 @@ export const PracticeShell = ({ lesson, nextSlug = null, onStart, onFinish }: Pr
 
   const exercise = exercises[state.levelIndex];
   const closeLink = (
-    <Link href={`/lessons/${lesson.slug}`} className="close-link" aria-label="Thoát về bài học">
+    <Link href={`/lessons/${lesson.slug}`} className="pr-close" aria-label="Thoát về bài học">
       <span aria-hidden="true">✕</span>
     </Link>
   );
@@ -119,7 +120,7 @@ export const PracticeShell = ({ lesson, nextSlug = null, onStart, onFinish }: Pr
 
   if (exercises.every((e) => e.items.length === 0)) {
     return (
-      <div className="practice-card">
+      <div className="practice-root">
         {backLink}
         <p className="empty">Bài này chưa có câu hỏi nào.</p>
         <Link href="/roadmap" className="btn">Về lộ trình</Link>
@@ -154,13 +155,18 @@ export const PracticeShell = ({ lesson, nextSlug = null, onStart, onFinish }: Pr
     const { right, total } = levelTally(state, state.levelIndex);
     const last = state.levelIndex + 1 >= exercises.length;
     return (
-      <div className="practice-card practice-screen" key={`done:${state.levelIndex}`}>
-        <div className="topbar">{closeLink}<span className="topbar-label">{levelLabel}</span></div>
-        <h1>{exercise.title}</h1>
-        <p className="score" role="status">{total === 0 ? "Đã xong cấp này." : `Bạn đúng ${right}/${total} câu`}</p>
-        <button type="button" className="btn btn-block" onClick={() => move(nextLevel(state, exercises))}>
-          {last ? "Xem kết quả" : "Sang cấp tiếp"}
-        </button>
+      <div className="practice-root" key={`done:${state.levelIndex}`}>
+        <div className="pr-top">{closeLink}<span className="pr-position">{levelLabel}</span></div>
+        <div className="pr-center">
+          <Mascot mood="cheer" size={120} />
+          <h1 className="pr-title">{exercise.title}</h1>
+          <p className="pr-big" role="status">{total === 0 ? "Đã xong cấp này." : `Bạn đúng ${right}/${total} câu`}</p>
+        </div>
+        <div className="pr-foot">
+          <button type="button" className="btn btn-block" onClick={() => move(nextLevel(state, exercises))}>
+            {last ? "Xem kết quả" : "Sang cấp tiếp"}
+          </button>
+        </div>
       </div>
     );
   }
@@ -169,17 +175,22 @@ export const PracticeShell = ({ lesson, nextSlug = null, onStart, onFinish }: Pr
     const total = retrying ? state.queue.length : count;
     const seconds = timeLimitSeconds(exercise.type);
     return (
-      <div className="practice-card practice-screen" key={`intro:${introKey}`}>
-        <div className="topbar">{closeLink}<span className="topbar-label">{levelLabel}</span></div>
-        <div ref={introRef} tabIndex={-1} className="level-intro focus-target">
-          <p className="intro-kicker">{retrying ? "Ôn lại những câu chưa đúng" : levelLabel}</p>
-          <h1>{retrying ? "Làm lại câu sai" : exercise.title}</h1>
-          <p className="intro-text"><InlineText text={exercise.instruction} /></p>
-          <p className="muted">
-            {total} câu{seconds === null ? " · không giới hạn thời gian" : ` · tối đa ${seconds} giây mỗi câu`}
-          </p>
+      <div className="practice-root" key={`intro:${introKey}`}>
+        <div className="pr-top">{closeLink}</div>
+        <div ref={introRef} tabIndex={-1} className="pr-center focus-target">
+          <Mascot mood="cheer" size={120} />
+          <p className="pr-kicker">{retrying ? "Ôn lại những câu chưa đúng" : levelLabel}</p>
+          <h1 className="pr-title">{retrying ? "Làm lại câu sai" : exercise.title}</h1>
+          <p className="pr-sub"><InlineText text={exercise.instruction} /></p>
+          <div className="pr-chips">
+            <span className="pr-chip">{total} câu</span>
+            <span className="pr-chip">{seconds === null ? "không giới hạn thời gian" : `tối đa ${seconds} giây mỗi câu`}</span>
+            <span className="pr-chip">Đạt từ {PASS_SCORE}%</span>
+          </div>
         </div>
-        <button type="button" className="btn btn-block" onClick={() => setIntroDone(introKey)}>Bắt đầu</button>
+        <div className="pr-foot">
+          <button type="button" className="btn btn-block" onClick={() => setIntroDone(introKey)}>Bắt đầu</button>
+        </div>
       </div>
     );
   }
@@ -195,43 +206,62 @@ export const PracticeShell = ({ lesson, nextSlug = null, onStart, onFinish }: Pr
   const done = retrying ? state.cursor : state.itemIndex;
   const segments = retrying ? state.queue.length : count;
   const progress = (done + (checked ? 1 : 0)) / Math.max(segments, 1);
+  const lastWrong = state.results[state.results.length - 1]?.correct === false;
   const urgency = remaining === null ? "ok" : urgencyOf(remaining);
   const shownDraft = result && timedOut ? responseText(exercise, state.itemIndex, result.response) : "";
+  const prompt = bubblePrompt(exercise, state.itemIndex);
+
+  let mood: MascotMood = urgency === "low" ? "time" : urgency === "warn" ? "worry" : "happy";
+  if (checked && result) mood = timedOut ? "time" : result.correct === false ? "sad" : result.correct ? "cheer" : "happy";
+
+  const sheetKind = !result || result.correct === null ? "neutral" : result.correct ? "right" : timedOut ? "out" : "wrong";
+  const showXp = checked && result?.correct === true && result.selfMarked !== true;
 
   return (
-    <div className="practice-card practice-screen">
-      <div className="topbar">
+    <div className="practice-root">
+      <div className="pr-top">
         {closeLink}
-        <span className="topbar-label">{position}</span>
-      </div>
-      <div
-        className="progress"
-        role="progressbar"
-        aria-label="Tiến độ cấp này"
-        aria-valuemin={0}
-        aria-valuemax={segments}
-        aria-valuenow={done + (checked ? 1 : 0)}
-      >
-        <div className="progress-fill" style={{ transform: `scaleX(${progress})` }} />
-        <div className="progress-ticks" aria-hidden="true">
-          {Array.from({ length: segments > 1 && segments <= 20 ? segments - 1 : 0 }, (_, i) => <span key={i} />)}
+        <div
+          className="pr-bar"
+          role="progressbar"
+          aria-label="Tiến độ cấp này"
+          aria-valuemin={0}
+          aria-valuemax={segments}
+          aria-valuenow={done + (checked ? 1 : 0)}
+        >
+          <span className={`pr-bar-fill${lastWrong ? " pr-bar-bad" : ""}`} style={{ width: `${Math.round(progress * 100)}%` }} />
         </div>
       </div>
+      <p className="pr-position">{position}</p>
 
       {remaining !== null && limit !== null && !checked && (
-        <div className={`timer timer-${urgency}`} role="timer" aria-label={`Thời gian còn lại: ${remaining} giây`}>
-          <span className="timer-icon" aria-hidden="true">{urgency === "low" ? "⚠" : "⏱"}</span>
-          <span className="timer-num" aria-hidden="true">{remaining}s</span>
-          {urgency === "low" && <span className="timer-label" aria-hidden="true">Sắp hết giờ</span>}
-          <span className="timer-bar" aria-hidden="true">
-            <span className="timer-fill" style={{ transform: `scaleX(${remainingFraction(remaining, limit)})` }} />
-          </span>
-        </div>
+        <>
+          <div className={`pr-timer pr-timer-${urgency}`} role="timer" aria-label={`Thời gian còn lại: ${remaining} giây`}>
+            <span className="pr-timer-track" aria-hidden="true">
+              <span className="pr-timer-fill" style={{ width: `${Math.round(remainingFraction(remaining, limit) * 100)}%` }} />
+            </span>
+            <span className="pr-timer-num" aria-hidden="true">
+              <svg className="pr-timer-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="13" r="8.5" fill="currentColor" />
+                <path d="M12 8v5l3 2" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+                <path d="M9 2.5h6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+              </svg>
+              {remaining}s
+            </span>
+          </div>
+          <p className="pr-timer-label" aria-hidden="true">{urgency === "low" ? "⚠ Sắp hết giờ!" : ""}</p>
+        </>
       )}
       <p className="sr-only" role="status" aria-live="polite">{checked || remaining === null ? "" : announcementFor(remaining)}</p>
 
-      <div ref={questionRef} tabIndex={-1} className="focus-target question-card" key={`${round}:${state.levelIndex}:${state.itemIndex}:${state.cursor}`}>
-        <p className="caption"><InlineText text={exercise.instruction} /></p>
+      <div ref={questionRef} tabIndex={-1} className="pr-body focus-target" key={`${round}:${state.levelIndex}:${state.itemIndex}:${state.cursor}`}>
+        <div className="pr-ask">
+          <Mascot mood={mood} size={78} />
+          <div className="pr-bubble">
+            <p className="pr-caption"><InlineText text={exercise.instruction} /></p>
+            {prompt !== "" && <p className="pr-q"><InlineText text={prompt} /></p>}
+          </div>
+        </div>
         {supported ? (
           <ItemInput exercise={exercise} itemIndex={state.itemIndex} locked={checked} onChange={setDraft} />
         ) : (
@@ -239,81 +269,80 @@ export const PracticeShell = ({ lesson, nextSlug = null, onStart, onFinish }: Pr
         )}
       </div>
 
-      {checked && result && (
-        <div
-          ref={feedbackRef}
-          tabIndex={-1}
-          role="status"
-          aria-live="polite"
-          className={`feedback focus-target ${
-            result.correct === null ? "feedback-neutral" : result.correct ? "feedback-right" : timedOut ? "feedback-timeout feedback-wrong" : "feedback-wrong feedback-shake"
-          }`}
-        >
-          {openItem ? (
-            <>
-              <strong>Đã nộp. Câu này không chấm điểm.</strong>
-              <p>Tiêu chí: <InlineText text={openItem.rubric} /></p>
-              {openItem.sample && <p>Bài mẫu: <strong>{openItem.sample}</strong></p>}
-              <p className="muted">Hãy so câu của bạn với bài mẫu rồi bấm "Mình đã đối chiếu".</p>
-            </>
-          ) : (
-            <>
-              <strong className="feedback-title">
-                <span className="pop" aria-hidden="true">{result.correct ? "✓" : timedOut ? "⏰" : "✗"}</span>
-                {result.correct
-                  ? (result.selfMarked ? "Bạn tự đánh giá: đúng ý" : "Đúng rồi!")
-                  : timedOut ? "Hết giờ" : "Chưa đúng"}
-              </strong>
-              {!result.correct && (
-                <>
-                  <p>Bạn trả lời: {timedOut && shownDraft === "" ? "(hết giờ)" : (responseText(exercise, state.itemIndex, result.response) || "(trống)")}</p>
-                  <p>
-                    {exercise.type === "translate" ? "Câu mẫu: " : "Đáp án đúng: "}
-                    <strong>{correctAnswerText(exercise, state.itemIndex)}</strong>
-                  </p>
-                </>
-              )}
-              {explanation && <p><InlineText text={explanation} /></p>}
-              {exercise.type === "translate" && result.correct === false && !timedOut && selfVerdict !== "right" && (
-                <div>
-                  <p>Câu của bạn có đúng ý với câu mẫu không?</p>
-                  <div className="actions">
-                    <button
-                      type="button"
-                      className="btn btn-secondary"
-                      onClick={() => { setState(selfMark(state, exercises, true)); setSelfVerdict("right"); }}
-                    >
-                      Đúng ý
-                    </button>
-                    <button type="button" className="btn btn-secondary" onClick={() => setSelfVerdict("wrong")}>
-                      Chưa đúng ý
-                    </button>
+      {checked && result ? (
+        <div className={`pr-sheet pr-sheet-${sheetKind}`}>
+          {showXp && <span className="pr-xp" aria-hidden="true">+10 XP</span>}
+          <div ref={feedbackRef} tabIndex={-1} role="status" aria-live="polite" className="pr-sheet-body">
+            {openItem ? (
+              <>
+                <strong className="pr-sheet-title">Đã nộp. Câu này không chấm điểm.</strong>
+                <p>Tiêu chí: <InlineText text={openItem.rubric} /></p>
+                {openItem.sample && <p>Bài mẫu: <strong>{openItem.sample}</strong></p>}
+                <p>Hãy so câu của bạn với bài mẫu rồi bấm "Mình đã đối chiếu".</p>
+              </>
+            ) : (
+              <>
+                <strong className="pr-sheet-title">
+                  <span aria-hidden="true">{result.correct ? "✓" : timedOut ? "⏰" : "✗"}</span>
+                  {result.correct
+                    ? (result.selfMarked ? "Bạn tự đánh giá: đúng ý" : "Đúng rồi, giỏi quá!")
+                    : timedOut ? "Hết giờ rồi!" : "Chưa đúng"}
+                </strong>
+                {!result.correct && (
+                  <>
+                    <p>Bạn trả lời: {timedOut && shownDraft === "" ? "(hết giờ)" : (responseText(exercise, state.itemIndex, result.response) || "(trống)")}</p>
+                    <p>
+                      {exercise.type === "translate" ? "Câu mẫu: " : "Đáp án đúng: "}
+                      <strong>{correctAnswerText(exercise, state.itemIndex)}</strong>
+                    </p>
+                  </>
+                )}
+                {explanation && <p><InlineText text={explanation} /></p>}
+                {exercise.type === "translate" && result.correct === false && !timedOut && selfVerdict !== "right" && (
+                  <div>
+                    <p>Câu của bạn có đúng ý với câu mẫu không?</p>
+                    <div className="actions">
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        onClick={() => { setState(selfMark(state, exercises, true)); setSelfVerdict("right"); }}
+                      >
+                        Đúng ý
+                      </button>
+                      <button type="button" className="btn btn-secondary" onClick={() => setSelfVerdict("wrong")}>
+                        Chưa đúng ý
+                      </button>
+                    </div>
                   </div>
-                </div>
-              )}
-            </>
+                )}
+              </>
+            )}
+          </div>
+          <button
+            type="button"
+            className={`btn btn-block${sheetKind === "wrong" ? " pr-btn-red" : sheetKind === "out" ? " pr-btn-sun" : ""}`}
+            disabled={needsSelfMark}
+            onClick={() => move(advance(state, exercises))}
+          >
+            {exercise.type === "open" ? "Mình đã đối chiếu" : isLastItem ? (retrying ? "Xem kết quả" : "Xong cấp này") : "Câu tiếp"}
+          </button>
+        </div>
+      ) : (
+        <div className="pr-foot">
+          {!supported ? (
+            <button type="button" className="btn btn-block" onClick={() => move(skip(state, exercises))}>Bỏ qua</button>
+          ) : (
+            <button
+              type="button"
+              className="btn btn-block"
+              disabled={draft === null}
+              onClick={() => { if (draft) setState(check(state, exercises, draft)); }}
+            >
+              Kiểm tra
+            </button>
           )}
         </div>
       )}
-
-      <div className="actions actions-sticky">
-        {!supported ? (
-          <button type="button" className="btn btn-block" onClick={() => move(skip(state, exercises))}>Bỏ qua</button>
-        ) : checked ? (
-          <button type="button" className="btn btn-block" disabled={needsSelfMark} onClick={() => move(advance(state, exercises))}>
-            {exercise.type === "open" ? "Mình đã đối chiếu" : isLastItem ? (retrying ? "Xem kết quả" : "Xong cấp này") : "Câu tiếp"}
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="btn btn-block"
-            disabled={draft === null}
-            onClick={() => { if (draft) setState(check(state, exercises, draft)); }}
-          >
-            Kiểm tra
-          </button>
-        )}
-      </div>
     </div>
   );
 };
