@@ -1,0 +1,271 @@
+import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException, OnModuleInit } from "@nestjs/common";
+import {
+  ADMIN_ROLE_KEY,
+  ALL_PERMISSIONS,
+  DEFAULT_ROLES,
+  lessonContentIssues,
+  lessonSchema,
+  type ContentIssue,
+  type Lesson,
+  type Permission,
+  type RoleInput,
+} from "@ielts/shared";
+import { APP_CONFIG, type AppConfig } from "../config";
+import { LessonsService } from "../lessons/lessons.service";
+import { CMS_STORE, type AdminUserRow, type AuditRow, type CmsStore, type LessonRow, type RoleRow, type VersionRow } from "./cms-store";
+
+export type VersionDto = {
+  lessonId: string;
+  number: number;
+  status: VersionRow["status"];
+  rowVersion: number;
+  content: unknown;
+  authorId: string | null;
+  updatedAt: string;
+};
+
+export type LessonSummary = {
+  id: string;
+  slug: string;
+  title: string;
+  level: string;
+  order: number;
+  publishedNumber: number | null;
+  latestNumber: number;
+  latestStatus: VersionRow["status"];
+  archived: boolean;
+};
+
+const toDto = (v: VersionRow): VersionDto => ({
+  lessonId: v.lessonId, number: v.number, status: v.status, rowVersion: v.rowVersion,
+  content: v.content, authorId: v.authorId, updatedAt: v.updatedAt.toISOString(),
+});
+
+const invalid = (errors: ContentIssue[]): BadRequestException => new BadRequestException({ errors });
+
+const OPEN: VersionRow["status"][] = ["draft", "in_review"];
+
+@Injectable()
+export class CmsService implements OnModuleInit {
+  constructor(
+    @Inject(CMS_STORE) private readonly store: CmsStore,
+    @Inject(APP_CONFIG) private readonly config: AppConfig,
+    private readonly lessons: LessonsService,
+  ) {}
+
+  /** Creates the default roles on first start; an existing role keeps whatever permissions it has. */
+  async onModuleInit(): Promise<void> {
+    for (const role of DEFAULT_ROLES) {
+      if (!(await this.store.findRoleByKey(role.key))) {
+        await this.store.createRole({ key: role.key, name: role.name, permissions: [...role.permissions] });
+      }
+    }
+  }
+
+  async permissionsOf(userId: string): Promise<Permission[]> {
+    return this.store.permissionsOf(userId);
+  }
+
+  /** Called on login: an email listed in ADMIN_EMAILS becomes an admin. */
+  async grantAdminIfListed(userId: string, email: string): Promise<void> {
+    if (!this.config.adminEmails.includes(email.trim().toLowerCase())) return;
+    const admin = await this.store.findRoleByKey(ADMIN_ROLE_KEY);
+    if (admin) await this.store.addUserRole(userId, admin.id);
+  }
+
+  // ---- lessons ----
+
+  async listLessons(): Promise<LessonSummary[]> {
+    const rows = await this.store.listLessons();
+    const summaries = await Promise.all(
+      rows.map(async (row): Promise<LessonSummary | null> => {
+        const versions = await this.store.listVersions(row.id);
+        const latest = versions[versions.length - 1];
+        if (!latest) return null;
+        const title = (latest.content as { title?: unknown }).title;
+        return {
+          id: row.id, slug: row.slug, title: typeof title === "string" ? title : row.id, level: row.level, order: row.order,
+          publishedNumber: row.publishedNumber, latestNumber: latest.number, latestStatus: latest.status, archived: row.archived,
+        };
+      }),
+    );
+    return summaries.flatMap((s) => (s ? [s] : [])).sort((a, b) => a.level.localeCompare(b.level) || a.order - b.order);
+  }
+
+  async listVersions(lessonId: string): Promise<VersionDto[]> {
+    await this.requireLesson(lessonId);
+    return (await this.store.listVersions(lessonId)).map(toDto);
+  }
+
+  async getVersion(lessonId: string, number: number): Promise<VersionDto> {
+    return toDto(await this.requireVersion(lessonId, number));
+  }
+
+  async createLesson(content: unknown, actorId: string): Promise<VersionDto> {
+    const lesson = await this.validate(content);
+    try {
+      await this.store.insertLesson({ id: lesson.id, slug: lesson.slug, level: lesson.level, order: lesson.order, tracks: lesson.tracks });
+    } catch {
+      throw new ConflictException("Mã bài hoặc slug đã có");
+    }
+    const version = await this.store.insertVersion({ lessonId: lesson.id, status: "draft", content: lesson, authorId: actorId });
+    await this.audit(actorId, "lesson.create", "lesson", lesson.id);
+    return toDto(version);
+  }
+
+  /** Starts a new draft from the latest version, or returns 409 with the draft that is already open. */
+  async createDraft(lessonId: string, actorId: string): Promise<VersionDto> {
+    await this.requireLesson(lessonId);
+    const versions = await this.store.listVersions(lessonId);
+    const open = versions.find((v) => OPEN.includes(v.status));
+    if (open) throw new ConflictException(toDto(open));
+    const latest = versions[versions.length - 1];
+    if (!latest) throw new NotFoundException();
+    const draft = await this.store.insertVersion({ lessonId, status: "draft", content: latest.content, authorId: actorId });
+    await this.audit(actorId, "lesson.draft", "lesson", lessonId);
+    return toDto(draft);
+  }
+
+  async saveDraft(lessonId: string, number: number, content: unknown, rowVersion: number | undefined, actorId: string): Promise<VersionDto> {
+    const current = await this.requireVersion(lessonId, number);
+    if (!OPEN.includes(current.status)) throw new ConflictException("Bản này đã xuất bản, hãy tạo bản nháp mới");
+    if (rowVersion === undefined) throw new BadRequestException("Thiếu rowVersion");
+    const lesson = await this.validate(content, lessonId);
+    const saved = await this.store.updateVersion(lessonId, number, rowVersion, { content: lesson, status: "draft" }, actorId);
+    if (!saved) throw new ConflictException(toDto(await this.requireVersion(lessonId, number)));
+    await this.store.updateLessonMeta(lessonId, { slug: lesson.slug, level: lesson.level, order: lesson.order, tracks: lesson.tracks });
+    await this.audit(actorId, "lesson.save", "lesson", lessonId);
+    return toDto(saved);
+  }
+
+  async submit(lessonId: string, number: number, actorId: string): Promise<VersionDto> {
+    const current = await this.requireVersion(lessonId, number);
+    if (current.status !== "draft") throw new ConflictException("Chỉ bản nháp mới gửi duyệt được");
+    await this.validate(current.content, lessonId);
+    const saved = await this.store.updateVersion(lessonId, number, current.rowVersion, { status: "in_review" }, actorId);
+    if (!saved) throw new ConflictException(toDto(await this.requireVersion(lessonId, number)));
+    await this.audit(actorId, "lesson.submit", "lesson", lessonId);
+    return toDto(saved);
+  }
+
+  /** Publishes a draft or in-review version; publishing an old (superseded) one rolls back by copying it into a new version. */
+  async publish(lessonId: string, number: number, actorId: string): Promise<VersionDto> {
+    const current = await this.requireVersion(lessonId, number);
+    if (current.status === "published") throw new ConflictException("Bản này đang được xuất bản");
+    const lesson = await this.validate(current.content, lessonId);
+    const target =
+      current.status === "superseded"
+        ? await this.store.insertVersion({ lessonId, status: "draft", content: lesson, authorId: actorId })
+        : current;
+    const published = await this.store.publishVersion(lessonId, target.number, new Date());
+    await this.store.updateLessonMeta(lessonId, { slug: lesson.slug, level: lesson.level, order: lesson.order, tracks: lesson.tracks });
+    await this.lessons.refresh();
+    await this.audit(actorId, current.status === "superseded" ? "lesson.rollback" : "lesson.publish", "lesson", lessonId);
+    return toDto(published);
+  }
+
+  async archive(lessonId: string, actorId: string): Promise<void> {
+    await this.requireLesson(lessonId);
+    await this.store.setArchived(lessonId, true);
+    await this.lessons.refresh();
+    await this.audit(actorId, "lesson.archive", "lesson", lessonId);
+  }
+
+  // ---- users and roles ----
+
+  listUsers(): Promise<AdminUserRow[]> {
+    return this.store.listUsers();
+  }
+
+  listRoles(): Promise<RoleRow[]> {
+    return this.store.listRoles();
+  }
+
+  async createRole(input: RoleInput, actorId: string): Promise<RoleRow> {
+    try {
+      const role = await this.store.createRole({ name: input.name, permissions: input.permissions });
+      await this.audit(actorId, "role.create", "role", role.id);
+      return role;
+    } catch {
+      throw new ConflictException("Tên vai trò đã có");
+    }
+  }
+
+  async updateRole(roleId: string, input: RoleInput, actorId: string): Promise<RoleRow> {
+    const existing = await this.store.getRole(roleId);
+    if (!existing) throw new NotFoundException();
+    // The admin role always keeps every permission, so nobody can lock themselves out.
+    const permissions = existing.key === ADMIN_ROLE_KEY ? [...ALL_PERMISSIONS] : input.permissions;
+    const name = existing.key === ADMIN_ROLE_KEY ? existing.name : input.name;
+    let updated: RoleRow | null;
+    try {
+      updated = await this.store.updateRole(roleId, { name, permissions });
+    } catch {
+      throw new ConflictException("Tên vai trò đã có");
+    }
+    if (!updated) throw new NotFoundException();
+    await this.audit(actorId, "role.update", "role", roleId);
+    return updated;
+  }
+
+  async setUserRoles(userId: string, roleIds: string[], actorId: string): Promise<void> {
+    const roles = await this.store.listRoles();
+    const known = new Set(roles.map((r) => r.id));
+    if (roleIds.some((id) => !known.has(id))) throw new BadRequestException("Vai trò không tồn tại");
+    const users = await this.store.listUsers();
+    const user = users.find((u) => u.id === userId);
+    if (!user) throw new NotFoundException();
+    const admin = roles.find((r) => r.key === ADMIN_ROLE_KEY);
+    if (admin && user.roleIds.includes(admin.id) && !roleIds.includes(admin.id) && (await this.store.countUsersWithRole(admin.id)) <= 1) {
+      throw new ConflictException("Phải còn ít nhất một Quản trị");
+    }
+    await this.store.setUserRoles(userId, roleIds);
+    await this.audit(actorId, "user.roles", "user", userId);
+  }
+
+  async listAudit(cursor: string | undefined): Promise<{ items: AuditRow[]; nextCursor: string | null }> {
+    const limit = 50;
+    const before = cursor ? new Date(cursor) : undefined;
+    if (before && Number.isNaN(before.getTime())) throw new BadRequestException("cursor không hợp lệ");
+    const items = await this.store.listAudit(limit, before);
+    const last = items[items.length - 1];
+    return { items, nextCursor: items.length === limit && last ? last.createdAt.toISOString() : null };
+  }
+
+  // ---- helpers ----
+
+  private async audit(actorId: string, action: string, entity: string, entityId: string): Promise<void> {
+    await this.store.appendAudit({ actorId, action, entity, entityId });
+  }
+
+  private async requireLesson(id: string): Promise<LessonRow> {
+    const lesson = await this.store.getLesson(id);
+    if (!lesson) throw new NotFoundException();
+    return lesson;
+  }
+
+  private async requireVersion(lessonId: string, number: number): Promise<VersionRow> {
+    const version = await this.store.getVersion(lessonId, number);
+    if (!version) throw new NotFoundException();
+    return version;
+  }
+
+  /** Schema + content rules + uniqueness against the other lessons; throws 400 with every problem found. */
+  private async validate(content: unknown, lessonId?: string): Promise<Lesson> {
+    const parsed = lessonSchema.safeParse(content);
+    if (!parsed.success) {
+      throw invalid(parsed.error.issues.map((i) => ({ path: i.path.join("."), message: i.message })));
+    }
+    const lesson = parsed.data;
+    const issues = lessonContentIssues(lesson);
+    if (lessonId !== undefined && lesson.id !== lessonId) issues.push({ path: "id", message: "Không đổi mã bài sau khi tạo" });
+    const others = (await this.store.listLessons()).filter((l) => l.id !== (lessonId ?? ""));
+    if (lessonId === undefined && others.some((o) => o.id === lesson.id)) issues.push({ path: "id", message: `Mã bài "${lesson.id}" đã có` });
+    if (others.some((o) => o.slug === lesson.slug)) issues.push({ path: "slug", message: `Slug "${lesson.slug}" đã có` });
+    if (others.some((o) => o.level === lesson.level && o.order === lesson.order)) {
+      issues.push({ path: "order", message: `Thứ tự ${lesson.order} ở trình độ ${lesson.level} đã có` });
+    }
+    if (issues.length > 0) throw invalid(issues);
+    return lesson;
+  }
+}

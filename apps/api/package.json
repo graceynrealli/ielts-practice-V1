@@ -9,7 +9,9 @@
     "start": "node dist/main.js",
     "db:migrate": "prisma migrate deploy",
     "db:migrate:dev": "prisma migrate dev",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "content:seed": "node dist/cli/content.js seed",
+    "content:export": "node dist/cli/content.js export"
   },
   "dependencies": {
     "@ielts/shared": "workspace:*",

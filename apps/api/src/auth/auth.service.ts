@@ -3,6 +3,7 @@ import { Inject, Injectable, NotFoundException, UnauthorizedException } from "@n
 import { JwtService } from "@nestjs/jwt";
 import type { AuthTokens } from "@ielts/shared";
 import { APP_CONFIG, type AppConfig } from "../config";
+import { CmsService } from "../cms/cms.service";
 import { STORE, type Store } from "../store/store";
 import { GOOGLE_VERIFIER, type GoogleVerifier } from "./google-verifier";
 
@@ -18,12 +19,14 @@ export class AuthService {
     @Inject(GOOGLE_VERIFIER) private readonly google: GoogleVerifier,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
     private readonly jwt: JwtService,
+    private readonly cms: CmsService,
   ) {}
 
   async loginWithGoogle(idToken: string): Promise<AuthTokens> {
     const profile = await this.google.verify(idToken);
     if (!profile) throw new UnauthorizedException("Invalid Google token");
     const user = await this.store.upsertUserByGoogle(profile.sub, profile.email, profile.name);
+    await this.cms.grantAdminIfListed(user.id, user.email);
     return this.issueTokens(user.id);
   }
 
@@ -31,6 +34,7 @@ export class AuthService {
   async loginAsMockUser(): Promise<AuthTokens> {
     if (!this.config.mockAuth) throw new NotFoundException();
     const user = await this.store.upsertUserByGoogle(MOCK_GOOGLE_SUB, "demo@example.com", "Demo");
+    await this.cms.grantAdminIfListed(user.id, user.email);
     if ((await this.store.listProgress(user.id)).length === 0) {
       await this.store.upsertProgress(user.id, SAMPLE_LESSON_ID, "in_progress", null);
     }
