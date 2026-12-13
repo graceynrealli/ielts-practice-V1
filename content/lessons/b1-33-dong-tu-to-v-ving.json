@@ -1,0 +1,1203 @@
+{
+  "id": "b1-33-dong-tu-to-v-ving",
+  "slug": "dong-tu-to-v-ving",
+  "title": "Bài 33: Động từ + to V hay V-ing",
+  "level": "B1",
+  "order": 33,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Sau một động từ, dùng to V hay V-ing?",
+      "body": "Khi hai động từ đi liền nhau, động từ thứ hai **không** chia theo chủ ngữ mà ở dạng **to V** (to + nguyên mẫu) hoặc **V-ing**. Dạng nào tùy vào động từ đứng trước, và phải **học theo nhóm**. Tiếng Việt không có sự phân biệt này nên người học hay đoán sai.\nVí dụ: **want to** go (không nói want going); **enjoy** going (không nói enjoy to go)."
+    },
+    {
+      "type": "table",
+      "title": "Ba nhóm động từ",
+      "headers": [
+        "Nhóm",
+        "Theo sau là",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "**Nhóm 1** + to V",
+          "to + nguyên mẫu",
+          "I **want to** learn English."
+        ],
+        [
+          "**Nhóm 2** + V-ing",
+          "V-ing",
+          "I **enjoy** learning English."
+        ],
+        [
+          "**Nhóm 3** + cả hai",
+          "to V hoặc V-ing (nghĩa gần như giống)",
+          "I **like** learning / to learn English."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Nhóm 1: động từ + to V",
+      "body": "Hay là các động từ chỉ **mong muốn, kế hoạch, quyết định**: hướng tới tương lai."
+    },
+    {
+      "type": "table",
+      "title": "Hay gặp: động từ + to V",
+      "headers": [
+        "Động từ",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "want",
+          "muốn",
+          "She wants to study abroad."
+        ],
+        [
+          "need",
+          "cần",
+          "We need to finish today."
+        ],
+        [
+          "hope",
+          "hy vọng",
+          "I hope to see you soon."
+        ],
+        [
+          "plan",
+          "dự định",
+          "They plan to open a shop."
+        ],
+        [
+          "decide",
+          "quyết định",
+          "He decided to quit."
+        ],
+        [
+          "promise",
+          "hứa",
+          "She promised to call."
+        ],
+        [
+          "agree",
+          "đồng ý",
+          "He agreed to help."
+        ],
+        [
+          "refuse",
+          "từ chối",
+          "They refused to pay."
+        ],
+        [
+          "learn",
+          "học (cách làm)",
+          "I learned to swim."
+        ],
+        [
+          "manage",
+          "xoay xở được",
+          "We managed to finish."
+        ],
+        [
+          "afford",
+          "đủ khả năng",
+          "I can’t afford to buy it."
+        ],
+        [
+          "would like",
+          "muốn (lịch sự)",
+          "I’d like to book a table."
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "en": "I hope to pass the IELTS exam this year.",
+      "vi": "Tôi hy vọng đậu kỳ thi IELTS năm nay."
+    },
+    {
+      "type": "example",
+      "en": "She decided to change her job.",
+      "vi": "Cô ấy quyết định đổi việc."
+    },
+    {
+      "type": "text",
+      "title": "Nhóm 2: động từ + V-ing",
+      "body": "Hay là các động từ chỉ **sự thích, sự ngừng, sự tránh**, nói về hành động có thật."
+    },
+    {
+      "type": "table",
+      "title": "Hay gặp: động từ + V-ing",
+      "headers": [
+        "Động từ",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "enjoy",
+          "thích, thấy vui",
+          "I enjoy cooking."
+        ],
+        [
+          "finish",
+          "hoàn thành",
+          "He finished writing the report."
+        ],
+        [
+          "avoid",
+          "tránh",
+          "Try to avoid making mistakes."
+        ],
+        [
+          "mind",
+          "phiền",
+          "Do you mind opening the window?"
+        ],
+        [
+          "suggest",
+          "gợi ý",
+          "She suggested taking a taxi."
+        ],
+        [
+          "keep",
+          "cứ tiếp tục",
+          "Keep practising!"
+        ],
+        [
+          "practise",
+          "luyện tập",
+          "I practise speaking every day."
+        ],
+        [
+          "give up",
+          "bỏ",
+          "He gave up smoking."
+        ],
+        [
+          "consider",
+          "cân nhắc",
+          "We are considering moving."
+        ],
+        [
+          "miss",
+          "nhớ, bỏ lỡ",
+          "I miss living there."
+        ],
+        [
+          "can’t stand",
+          "không chịu nổi",
+          "I can’t stand waiting."
+        ],
+        [
+          "look forward to",
+          "mong chờ",
+          "I look forward to hearing from you."
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "en": "I enjoy listening to music on the bus.",
+      "vi": "Tôi thích nghe nhạc trên xe buýt."
+    },
+    {
+      "type": "example",
+      "en": "Would you mind closing the door?",
+      "vi": "Bạn có phiền đóng cửa không?"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Sau giới từ luôn là V-ing",
+      "body": "**look forward to**, **be interested in**, **good at**, **before / after**, **instead of**: sau tất cả giới từ dùng V-ing. Sai: I look forward to see you. Đúng: I look forward to **seeing** you."
+    },
+    {
+      "type": "text",
+      "title": "Nhóm 3: dùng được cả hai",
+      "body": "**like, love, hate, prefer, start, begin, continue** đi với to V hoặc V-ing mà nghĩa không đổi nhiều."
+    },
+    {
+      "type": "example",
+      "en": "It started to rain. / It started raining.",
+      "vi": "Trời bắt đầu mưa."
+    },
+    {
+      "type": "text",
+      "title": "Nhóm đặc biệt: nghĩa thay đổi theo dạng",
+      "body": "**remember, forget, stop, try** đổi nghĩa tùy sau chúng là to V hay V-ing."
+    },
+    {
+      "type": "table",
+      "title": "Nghĩa thay đổi",
+      "headers": [
+        "Động từ",
+        "+ to V",
+        "+ V-ing"
+      ],
+      "rows": [
+        [
+          "**stop**",
+          "dừng lại **để làm** việc khác: He stopped **to buy** water.",
+          "**thôi không** làm nữa: He stopped **buying** coffee."
+        ],
+        [
+          "**remember**",
+          "nhớ **phải** làm (việc chưa làm): Remember **to lock** the door.",
+          "nhớ **đã** làm (việc đã xảy ra): I remember **locking** it."
+        ],
+        [
+          "**forget**",
+          "quên **không** làm: I forgot **to call** her.",
+          "quên là **đã** làm: I’ll never forget **meeting** her."
+        ],
+        [
+          "**try**",
+          "cố gắng: I tried **to open** it.",
+          "thử xem sao: Try **adding** some salt."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Dạng khác: động từ + tân ngữ + to V",
+      "body": "**want, ask, tell, allow, advise, invite** + người + **to V**: *My boss asked me to send the report.* *The teacher advised us to practise daily.*"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Speaking Part 1:** “I enjoy cooking”, “I’d like to travel more”, “I’m looking forward to…”. Đúng dạng to V / V-ing ghi điểm Grammatical Accuracy. **TOEIC Part 5:** câu hỏi kinh điển: “The manager suggested ___ the meeting” (postponing) hoặc “We decided ___ the offer” (to accept)."
+    },
+    {
+      "type": "table",
+      "title": "Từ hay gặp khi thi (cấp B1)",
+      "headers": [
+        "Từ / cụm",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "be responsible for + V-ing",
+          "chịu trách nhiệm",
+          "He is responsible for managing the team."
+        ],
+        [
+          "be committed to + V-ing",
+          "cam kết",
+          "We are committed to protecting the environment."
+        ],
+        [
+          "be able to",
+          "có thể",
+          "Candidates must be able to work under pressure."
+        ],
+        [
+          "be willing to",
+          "sẵn lòng",
+          "She is willing to work overtime."
+        ],
+        [
+          "in order to",
+          "để (mục đích)",
+          "We use social media in order to attract customers."
+        ],
+        [
+          "aim to",
+          "nhắm tới",
+          "The campaign aims to reduce plastic waste."
+        ],
+        [
+          "propose / suggest + V-ing",
+          "đề xuất",
+          "I suggest postponing the meeting."
+        ],
+        [
+          "intend to",
+          "có ý định",
+          "They intend to expand next year."
+        ],
+        [
+          "fail to",
+          "không làm được",
+          "Some companies fail to meet deadlines."
+        ],
+        [
+          "tend to",
+          "có xu hướng",
+          "Young people tend to use apps more."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "I enjoy to read.",
+          "I enjoy **reading**.",
+          "enjoy + V-ing."
+        ],
+        [
+          "I want going home.",
+          "I want **to go** home.",
+          "want + to V."
+        ],
+        [
+          "She decided leaving.",
+          "She decided **to leave**.",
+          "decide + to V."
+        ],
+        [
+          "I look forward to see you.",
+          "I look forward to **seeing** you.",
+          "to ở đây là giới từ → V-ing."
+        ],
+        [
+          "He is good at to cook.",
+          "He is good at **cooking**.",
+          "Sau giới từ dùng V-ing."
+        ],
+        [
+          "She suggested to go by taxi.",
+          "She suggested **going** by taxi.",
+          "suggest + V-ing."
+        ],
+        [
+          "I stopped to smoke last year. (bỏ thuốc)",
+          "I stopped **smoking** last year.",
+          "Thôi làm hẳn → stop + V-ing."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Dạng",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Mong muốn, kế hoạch",
+          "want, hope, plan, decide + **to V**",
+          "I plan to move."
+        ],
+        [
+          "Thích, ngừng, tránh",
+          "enjoy, finish, avoid, mind + **V-ing**",
+          "He avoids driving."
+        ],
+        [
+          "Hai dạng đều được",
+          "like, love, hate, start, prefer",
+          "I love swimming / to swim."
+        ],
+        [
+          "Sau giới từ",
+          "giới từ + **V-ing**",
+          "good at singing"
+        ],
+        [
+          "Tân ngữ + to V",
+          "ask / tell / allow + người + **to V**",
+          "She told me to wait."
+        ],
+        [
+          "Đổi nghĩa",
+          "stop, remember, forget, try",
+          "Stop to eat / stop eating"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Ghi nhớ",
+      "body": "**want / need / hope / plan / decide / promise** → **to V**. **enjoy / finish / avoid / mind / suggest / keep** → **V-ing**. Sau **giới từ** luôn V-ing. **stop, remember, forget, try** đổi nghĩa tùy dạng."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Chạm vào động từ chính",
+      "instruction": "Chạm vào động từ đứng trước to V hoặc V-ing (động từ quyết định dạng theo sau).",
+      "items": [
+        {
+          "sentence": "I want to learn English.",
+          "answerIndex": 1,
+          "explanation": "want + to V."
+        },
+        {
+          "sentence": "She enjoys cooking for her family.",
+          "answerIndex": 1,
+          "explanation": "enjoy + V-ing."
+        },
+        {
+          "sentence": "They decided to move to Hanoi.",
+          "answerIndex": 1,
+          "explanation": "decide + to V."
+        },
+        {
+          "sentence": "He finished writing the report.",
+          "answerIndex": 1,
+          "explanation": "finish + V-ing."
+        },
+        {
+          "sentence": "We hope to see you soon.",
+          "answerIndex": 1,
+          "explanation": "hope + to V."
+        },
+        {
+          "sentence": "Do you mind opening the window?",
+          "answerIndex": 2,
+          "explanation": "mind + V-ing."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · To V hay V-ing?",
+      "instruction": "Chọn đáp án đúng.",
+      "items": [
+        {
+          "prompt": "I want ___ a new phone.",
+          "options": [
+            "to buy",
+            "buying",
+            "buy"
+          ],
+          "answer": 0,
+          "explanation": "want + to V."
+        },
+        {
+          "prompt": "She enjoys ___ English songs.",
+          "options": [
+            "to listen to",
+            "listening to",
+            "listen to"
+          ],
+          "answer": 1,
+          "explanation": "enjoy + V-ing."
+        },
+        {
+          "prompt": "We decided ___ a taxi.",
+          "options": [
+            "taking",
+            "to take",
+            "take"
+          ],
+          "answer": 1,
+          "explanation": "decide + to V."
+        },
+        {
+          "prompt": "He avoids ___ late.",
+          "options": [
+            "to arrive",
+            "arriving",
+            "arrive"
+          ],
+          "answer": 1,
+          "explanation": "avoid + V-ing."
+        },
+        {
+          "prompt": "I look forward to ___ you.",
+          "options": [
+            "see",
+            "seeing",
+            "to see"
+          ],
+          "answer": 1,
+          "explanation": "look forward to + V-ing (to là giới từ)."
+        },
+        {
+          "prompt": "They promised ___ me back.",
+          "options": [
+            "to call",
+            "calling",
+            "call"
+          ],
+          "answer": 0,
+          "explanation": "promise + to V."
+        },
+        {
+          "prompt": "He is good at ___ pictures.",
+          "options": [
+            "to draw",
+            "drawing",
+            "draw"
+          ],
+          "answer": 1,
+          "explanation": "Sau giới từ at → V-ing."
+        },
+        {
+          "prompt": "Would you mind ___ the door?",
+          "options": [
+            "to close",
+            "closing",
+            "close"
+          ],
+          "answer": 1,
+          "explanation": "mind + V-ing."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: to V hay V-ing",
+      "instruction": "Gõ động từ ở dạng đúng (có to nếu cần).",
+      "items": [
+        {
+          "prompt": "I want ___ (learn) English.",
+          "answers": [
+            "to learn"
+          ],
+          "explanation": "want + to V."
+        },
+        {
+          "prompt": "She enjoys ___ (swim).",
+          "answers": [
+            "swimming"
+          ],
+          "explanation": "enjoy + V-ing."
+        },
+        {
+          "prompt": "We hope ___ (see) you soon.",
+          "answers": [
+            "to see"
+          ],
+          "explanation": "hope + to V."
+        },
+        {
+          "prompt": "He finished ___ (write) the email.",
+          "answers": [
+            "writing"
+          ],
+          "explanation": "finish + V-ing."
+        },
+        {
+          "prompt": "They plan ___ (open) a shop.",
+          "answers": [
+            "to open"
+          ],
+          "explanation": "plan + to V."
+        },
+        {
+          "prompt": "I’m interested in ___ (learn) Japanese.",
+          "answers": [
+            "learning"
+          ],
+          "explanation": "Sau giới từ in → V-ing."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền vào đoạn trả lời IELTS Speaking Part 1",
+      "instruction": "Một thí sinh nói về sở thích. Chia động từ trong ngoặc: to V hoặc V-ing. Chỉ viết phần còn thiếu.",
+      "items": [
+        {
+          "prompt": "I really enjoy ___ (cook), especially on weekends.",
+          "answers": [
+            "cooking"
+          ],
+          "explanation": "enjoy + V-ing."
+        },
+        {
+          "prompt": "When I have free time, I like ___ (try) new recipes.",
+          "answers": [
+            "trying",
+            "to try"
+          ],
+          "explanation": "like + V-ing hoặc to V."
+        },
+        {
+          "prompt": "I started ___ (cook) when I was fifteen.",
+          "answers": [
+            "cooking",
+            "to cook"
+          ],
+          "explanation": "start + cả hai."
+        },
+        {
+          "prompt": "My mother taught me ___ (make) pho.",
+          "answers": [
+            "to make"
+          ],
+          "explanation": "teach someone + to V."
+        },
+        {
+          "prompt": "I can’t afford ___ (eat) out every day.",
+          "answers": [
+            "to eat"
+          ],
+          "explanation": "afford + to V."
+        },
+        {
+          "prompt": "So I’ve decided ___ (practise) at home instead.",
+          "answers": [
+            "to practise",
+            "to practice"
+          ],
+          "explanation": "decide + to V."
+        },
+        {
+          "prompt": "I’m looking forward to ___ (open) my own café one day.",
+          "answers": [
+            "opening"
+          ],
+          "explanation": "look forward to + V-ing."
+        },
+        {
+          "prompt": "My friends suggested ___ (start) a food blog.",
+          "answers": [
+            "starting"
+          ],
+          "explanation": "suggest + V-ing."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu",
+      "instruction": "Sắp xếp các từ thành câu đúng.",
+      "items": [
+        {
+          "prompt": "Tôi hy vọng được gặp bạn sớm.",
+          "words": [
+            "I",
+            "hope",
+            "to",
+            "see",
+            "you",
+            "soon"
+          ],
+          "answer": "I hope to see you soon",
+          "explanation": "hope + to V."
+        },
+        {
+          "prompt": "Cô ấy thích đọc sách vào buổi tối.",
+          "words": [
+            "She",
+            "enjoys",
+            "reading",
+            "books",
+            "in",
+            "the",
+            "evening"
+          ],
+          "answer": "She enjoys reading books in the evening",
+          "explanation": "enjoy + V-ing.",
+          "alsoAccept": [
+            "In the evening she enjoys reading books"
+          ]
+        },
+        {
+          "prompt": "Anh ấy đã bỏ hút thuốc năm ngoái.",
+          "words": [
+            "He",
+            "gave",
+            "up",
+            "smoking",
+            "last",
+            "year"
+          ],
+          "answer": "He gave up smoking last year",
+          "explanation": "give up + V-ing.",
+          "alsoAccept": [
+            "Last year he gave up smoking"
+          ]
+        },
+        {
+          "prompt": "Quản lý yêu cầu tôi gửi báo cáo.",
+          "words": [
+            "The",
+            "manager",
+            "asked",
+            "me",
+            "to",
+            "send",
+            "the",
+            "report"
+          ],
+          "answer": "The manager asked me to send the report",
+          "explanation": "ask + người + to V."
+        },
+        {
+          "prompt": "Tôi mong được nghe tin của bạn.",
+          "words": [
+            "I",
+            "look",
+            "forward",
+            "to",
+            "hearing",
+            "from",
+            "you"
+          ],
+          "answer": "I look forward to hearing from you",
+          "explanation": "look forward to + V-ing."
+        },
+        {
+          "prompt": "Bạn có phiền mở cửa sổ không?",
+          "words": [
+            "Do",
+            "you",
+            "mind",
+            "opening",
+            "the",
+            "window"
+          ],
+          "answer": "Do you mind opening the window",
+          "explanation": "mind + V-ing."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa.",
+      "items": [
+        {
+          "sentence": "I enjoy to read books.",
+          "wrongIndex": 2,
+          "correction": "reading",
+          "explanation": "enjoy + V-ing.",
+          "accepted": [
+            "reading",
+            "reading books",
+            "I enjoy reading books."
+          ],
+          "alsoWrong": [
+            {
+              "index": 3,
+              "correction": "reading",
+              "accepted": [
+                "reading",
+                "reading books",
+                "I enjoy reading books."
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": "She wants going home.",
+          "wrongIndex": 2,
+          "correction": "to go",
+          "explanation": "want + to V.",
+          "accepted": [
+            "to go",
+            "to go home",
+            "She wants to go home."
+          ]
+        },
+        {
+          "sentence": "We decided leaving early.",
+          "wrongIndex": 2,
+          "correction": "to leave",
+          "explanation": "decide + to V.",
+          "accepted": [
+            "to leave",
+            "to leave early",
+            "We decided to leave early."
+          ]
+        },
+        {
+          "sentence": "I look forward to see you.",
+          "wrongIndex": 4,
+          "correction": "seeing",
+          "explanation": "look forward to + V-ing.",
+          "accepted": [
+            "seeing",
+            "seeing you",
+            "I look forward to seeing you."
+          ]
+        },
+        {
+          "sentence": "He is good at to cook.",
+          "wrongIndex": 4,
+          "correction": "cooking",
+          "explanation": "Sau giới từ dùng V-ing.",
+          "accepted": [
+            "cooking",
+            "He is good at cooking."
+          ],
+          "alsoWrong": [
+            {
+              "index": 5,
+              "correction": "cooking",
+              "accepted": [
+                "cooking",
+                "He is good at cooking."
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": "She suggested to go by taxi.",
+          "wrongIndex": 2,
+          "correction": "going",
+          "explanation": "suggest + V-ing.",
+          "accepted": [
+            "going",
+            "going by taxi",
+            "She suggested going by taxi."
+          ],
+          "alsoWrong": [
+            {
+              "index": 3,
+              "correction": "going",
+              "accepted": [
+                "going",
+                "going by taxi",
+                "She suggested going by taxi."
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": "He avoided to answer my question.",
+          "wrongIndex": 2,
+          "correction": "answering",
+          "explanation": "avoid + V-ing.",
+          "accepted": [
+            "answering",
+            "answering my question",
+            "He avoided answering my question."
+          ],
+          "alsoWrong": [
+            {
+              "index": 3,
+              "correction": "answering",
+              "accepted": [
+                "answering",
+                "answering my question",
+                "He avoided answering my question."
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": "They refused paying the bill.",
+          "wrongIndex": 2,
+          "correction": "to pay",
+          "explanation": "refuse + to V.",
+          "accepted": [
+            "to pay",
+            "to pay the bill",
+            "They refused to pay the bill."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: đổi nghĩa và tân ngữ + to V",
+      "instruction": "Chia động từ trong ngoặc.",
+      "items": [
+        {
+          "prompt": "He stopped ___ (buy) water at the shop. (Dừng lại để mua.)",
+          "answers": [
+            "to buy"
+          ],
+          "explanation": "stop + to V = dừng lại để làm gì."
+        },
+        {
+          "prompt": "She stopped ___ (eat) sugar last year. (Bỏ hẳn.)",
+          "answers": [
+            "eating"
+          ],
+          "explanation": "stop + V-ing = thôi không làm nữa."
+        },
+        {
+          "prompt": "Remember ___ (lock) the door before you leave.",
+          "answers": [
+            "to lock"
+          ],
+          "explanation": "remember + to V = nhớ phải làm."
+        },
+        {
+          "prompt": "I told him ___ (be) careful.",
+          "answers": [
+            "to be"
+          ],
+          "explanation": "tell + người + to V."
+        },
+        {
+          "prompt": "The teacher advised us ___ (practise) every day.",
+          "answers": [
+            "to practise",
+            "to practice"
+          ],
+          "explanation": "advise + người + to V."
+        },
+        {
+          "prompt": "My boss allowed me ___ (work) from home.",
+          "answers": [
+            "to work"
+          ],
+          "explanation": "allow + người + to V."
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch câu dài",
+      "instruction": "Dịch sang tiếng Anh, chú ý to V và V-ing. Viết tắt hay viết đủ đều được.",
+      "items": [
+        {
+          "prompt": "Tôi dự định học tiếng Anh mỗi ngày để có thể thi IELTS vào năm sau.",
+          "answers": [
+            "I plan to study English every day so that I can take the IELTS test next year",
+            "I plan to study English every day so I can take the IELTS test next year",
+            "I plan to study English every day in order to take the IELTS test next year",
+            "I plan to study English every day to take the IELTS test next year",
+            "I plan to study English every day so that I can take the IELTS exam next year",
+            "I plan to study English every day so I can take the IELTS exam next year",
+            "I plan to study English every day in order to take the IELTS exam next year",
+            "I plan to learn English every day so that I can take the IELTS test next year",
+            "I’m planning to study English every day so that I can take the IELTS test next year",
+            "I’m planning to study English every day so I can take the IELTS test next year",
+            "I’m planning to study English every day to take the IELTS test next year",
+            "I’m planning to study English every day in order to take the IELTS test next year"
+          ],
+          "modelAnswer": "I plan to study English every day so that I can take the IELTS test next year.",
+          "hint": "plan to V"
+        },
+        {
+          "prompt": "Cô ấy thích đi du lịch một mình, nhưng cô ấy không đủ tiền để đi thường xuyên.",
+          "answers": [
+            "She enjoys travelling alone but she can’t afford to travel often",
+            "She enjoys traveling alone but she can’t afford to travel often",
+            "She likes travelling alone but she can’t afford to travel often",
+            "She likes traveling alone but she can’t afford to travel often",
+            "She enjoys travelling alone but she cannot afford to travel often",
+            "She enjoys traveling alone but she cannot afford to travel often",
+            "She enjoys travelling alone but she can’t afford to travel very often",
+            "She enjoys travelling alone but she can’t afford to go often",
+            "She enjoys travelling alone but she can’t afford to do it often",
+            "She likes to travel alone but she can’t afford to travel often",
+            "She likes to travel alone but she cannot afford to travel often",
+            "She enjoys travelling on her own but she can’t afford to travel often",
+            "She likes travelling on her own but she can’t afford to travel often",
+            "She likes travelling alone but she cannot afford to travel often"
+          ],
+          "modelAnswer": "She enjoys travelling alone, but she can’t afford to travel often.",
+          "hint": "enjoy V-ing / afford to V"
+        },
+        {
+          "prompt": "Quản lý đề nghị hoãn cuộc họp vì nhiều người đang đi công tác.",
+          "answers": [
+            "The manager suggested postponing the meeting because many people were away on business",
+            "The manager suggested postponing the meeting because many people were on business trips",
+            "The manager suggested postponing the meeting because many people were on a business trip",
+            "The manager suggested putting off the meeting because many people were away on business",
+            "The manager suggested postponing the meeting because many people were travelling on business",
+            "The manager suggested postponing the meeting because many people were traveling on business",
+            "The manager suggested postponing the meeting because many people are away on business",
+            "The manager suggested postponing the meeting because many people are on business trips",
+            "The manager suggested postponing the meeting because many staff were away on business",
+            "The manager suggested postponing the meeting because many staff were on business trips",
+            "The manager suggested postponing the meeting because a lot of people were away on business",
+            "The manager suggested delaying the meeting because many people were away on business",
+            "The manager suggested delaying the meeting because many people were on business trips",
+            "The manager suggested delaying the meeting because many people are away on business"
+          ],
+          "modelAnswer": "The manager suggested postponing the meeting because many people were away on business.",
+          "hint": "suggest + V-ing"
+        },
+        {
+          "prompt": "Tôi mong được làm việc với đội của bạn và hy vọng sẽ học được nhiều điều.",
+          "answers": [
+            "I look forward to working with your team and hope to learn a lot",
+            "I look forward to working with your team and I hope to learn a lot",
+            "I look forward to working with your team and hope to learn a great deal",
+            "I look forward to working with your team and I hope to learn a great deal",
+            "I’m looking forward to working with your team and hope to learn a lot",
+            "I’m looking forward to working with your team and I hope to learn a lot",
+            "I am looking forward to working with your team and hope to learn a lot",
+            "I am looking forward to working with your team and I hope to learn a lot"
+          ],
+          "modelAnswer": "I look forward to working with your team and hope to learn a lot.",
+          "hint": "look forward to V-ing"
+        },
+        {
+          "prompt": "Anh ấy quên gửi email cho khách hàng nên họ chưa biết về thay đổi.",
+          "answers": [
+            "He forgot to send the email to the client so they don’t know about the change yet",
+            "He forgot to send the email to the client so they do not know about the change yet",
+            "He forgot to send the email to the customer so they don’t know about the change yet",
+            "He forgot to send the email to the customer so they do not know about the change yet",
+            "He forgot to email the client so they don’t know about the change yet",
+            "He forgot to email the customer so they don’t know about the change yet",
+            "He forgot to send the client an email so they don’t know about the change yet",
+            "He forgot to send the customer an email so they don’t know about the change yet",
+            "He forgot to send the email to the client so they haven’t heard about the change yet",
+            "He forgot to send the email to the customer so they haven’t heard about the change yet",
+            "He forgot to send the email to the client so they aren’t aware of the change yet",
+            "He forgot to send the email to the customer so they aren’t aware of the change yet",
+            "He forgot to send the email to the client so they don’t know about the changes yet",
+            "He forgot to send the email to the customer so they don’t know about the changes yet",
+            "He forgot to send the email to the client so they have not heard about the change yet"
+          ],
+          "modelAnswer": "He forgot to send the email to the client, so they don’t know about the change yet.",
+          "hint": "forget to V"
+        },
+        {
+          "prompt": "Chúng tôi cam kết bảo vệ môi trường và tránh sử dụng nhựa dùng một lần.",
+          "answers": [
+            "We are committed to protecting the environment and avoiding single-use plastic",
+            "We are committed to protecting the environment and avoiding using single-use plastic",
+            "We are committed to protecting the environment and avoiding the use of single-use plastic",
+            "We are committed to protecting the environment and avoiding single-use plastics",
+            "We are committed to protecting the environment and avoiding using single-use plastics",
+            "We are committed to protecting the environment and avoiding the use of single-use plastics",
+            "We are committed to protecting the environment and avoiding disposable plastic",
+            "We are committed to protecting the environment and avoiding using disposable plastic",
+            "We are committed to protecting the environment and avoiding the use of disposable plastic",
+            "We are committed to protecting the environment and avoiding disposable plastics",
+            "We are committed to protecting the environment and avoiding using disposable plastics",
+            "We are committed to protecting the environment and avoiding the use of disposable plastics"
+          ],
+          "modelAnswer": "We are committed to protecting the environment and avoiding single-use plastic.",
+          "hint": "be committed to + V-ing"
+        },
+        {
+          "prompt": "Giáo viên khuyên chúng tôi luyện nói mỗi ngày, ngay cả khi chúng tôi cảm thấy ngại.",
+          "answers": [
+            "The teacher advised us to practise speaking every day even if we feel shy",
+            "The teacher advised us to practise speaking every day even when we feel shy",
+            "The teacher advised us to practise speaking every day even if we felt shy",
+            "The teacher advised us to practice speaking every day even if we feel shy",
+            "The teacher advised us to practice speaking every day even when we feel shy",
+            "The teacher advised us to practise speaking every day even though we feel shy",
+            "The teacher advised us to practice speaking every day even though we feel shy",
+            "The teacher advised us to practise speaking every day even if we feel embarrassed",
+            "The teacher advised us to practice speaking every day even if we feel embarrassed",
+            "The teacher advised us to practise speaking every day even if we are shy",
+            "The teacher advised us to practice speaking every day even if we are shy",
+            "The teacher advised us to practice speaking every day even if we felt shy",
+            "The teacher advised us to practise speaking every day even when we are shy",
+            "The teacher advised us to practice speaking every day even when we are shy",
+            "The teacher advised us to practise speaking daily even if we feel shy",
+            "The teacher advised us to practice speaking daily even if we feel shy"
+          ],
+          "modelAnswer": "The teacher advised us to practise speaking every day, even if we feel shy.",
+          "hint": "advise + người + to V; practise + V-ing"
+        },
+        {
+          "prompt": "Nhiều người trẻ có xu hướng chọn làm việc tự do thay vì làm cho công ty lớn.",
+          "answers": [
+            "Many young people tend to choose freelance work instead of working for big companies",
+            "Many young people tend to choose freelance work instead of working for large companies",
+            "Many young people tend to choose to work as freelancers instead of working for big companies",
+            "Many young people tend to choose to work as freelancers instead of working for large companies",
+            "Many young people tend to choose freelancing instead of working for big companies",
+            "Many young people tend to choose freelancing instead of working for large companies",
+            "Many young people tend to prefer freelance work instead of working for big companies",
+            "Many young people tend to prefer freelance work to working for big companies",
+            "Many young people tend to prefer freelance work to working for large companies",
+            "Many young people tend to prefer freelancing to working for big companies",
+            "Many young people tend to prefer freelancing to working for large companies",
+            "Many young people tend to prefer working freelance to working for big companies",
+            "Many young people tend to prefer working freelance to working for large companies",
+            "Many young people tend to choose freelance work rather than working for big companies",
+            "Many young people tend to choose freelance work rather than working for large companies",
+            "Many young people tend to choose freelance work rather than work for big companies"
+          ],
+          "modelAnswer": "Many young people tend to choose freelance work instead of working for big companies.",
+          "hint": "tend to V / instead of V-ing"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS và TOEIC",
+      "instruction": "Viết rồi so với câu mẫu. Tự kiểm tra: to V / V-ing đúng sau từng động từ? Sau giới từ có dùng V-ing không?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 1: What do you enjoy doing in your free time? Trả lời 4 câu, dùng ít nhất hai động từ + V-ing và hai động từ + to V.",
+          "rubric": "Ít nhất hai cấu trúc enjoy/like/love + V-ing và hai cấu trúc want/hope/plan/decide + to V; thêm lý do; không dùng V-ing sau want/hope.",
+          "sample": "I enjoy playing badminton with my friends after work. I also like reading detective novels before bed. At the moment, I’m trying to improve my English, so I plan to join a speaking club. I hope to travel abroad next year, and I would like to practise talking with foreigners."
+        },
+        {
+          "prompt": "IELTS Speaking Part 2: Describe something you decided to do in the past. Viết 5 câu, dùng decide to, manage to, enjoy, avoid hoặc suggest.",
+          "rubric": "Có ít nhất ba cấu trúc động từ + to V/V-ing đúng; kể rõ quyết định, khó khăn, kết quả.",
+          "sample": "Two years ago, I decided to learn the guitar. At first, I couldn’t stop making mistakes, but I kept practising every evening. My cousin suggested joining a music club, so I did. I managed to play my first song after three months, and I really enjoy performing for my family now."
+        },
+        {
+          "prompt": "TOEIC Part 6: Viết email ngắn (3 đến 4 câu) từ chối lịch hẹn và đề xuất một giờ khác, dùng would like to, look forward to, suggest.",
+          "rubric": "Có would like to + V; look forward to + V-ing; suggest + V-ing; giọng lịch sự, trang trọng.",
+          "sample": "Dear Mr. Lee, thank you for your invitation. I would like to attend the meeting, but I am unable to join on Monday. May I suggest meeting on Wednesday afternoon instead? I look forward to hearing from you."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án kiểu TOEIC Part 5 và IELTS",
+      "instruction": "Chia động từ trong ngoặc: to V hoặc V-ing.",
+      "items": [
+        {
+          "prompt": "The board has decided ___ (postpone) the product launch until March.",
+          "answers": [
+            "to postpone"
+          ],
+          "explanation": "decide + to V."
+        },
+        {
+          "prompt": "All employees are responsible for ___ (keep) their work area clean.",
+          "answers": [
+            "keeping"
+          ],
+          "explanation": "be responsible for + V-ing."
+        },
+        {
+          "prompt": "The company aims ___ (reduce) its carbon emissions by 2030.",
+          "answers": [
+            "to reduce"
+          ],
+          "explanation": "aim + to V."
+        },
+        {
+          "prompt": "We apologise for ___ (cause) the delay.",
+          "answers": [
+            "causing"
+          ],
+          "explanation": "apologise for + V-ing."
+        },
+        {
+          "prompt": "Applicants must be able ___ (work) under pressure.",
+          "answers": [
+            "to work"
+          ],
+          "explanation": "be able + to V."
+        },
+        {
+          "prompt": "Many commuters avoid ___ (use) the road during rush hour.",
+          "answers": [
+            "using"
+          ],
+          "explanation": "avoid + V-ing."
+        }
+      ]
+    }
+  ]
+}
