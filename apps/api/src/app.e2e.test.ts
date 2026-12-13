@@ -3,6 +3,7 @@ import type { INestApplication } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
 import request from "supertest";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { AppModule } from "./app.module";
 import { GOOGLE_VERIFIER } from "./auth/google-verifier";
@@ -145,13 +146,20 @@ describe("api", () => {
       expect(a1.map((l) => l.order)).toEqual([...a1.map((l) => l.order)].sort((x, y) => x - y));
     });
 
-    it("lists all 14 migrated lessons: 11 in A1 and 3 in A2, in lesson order", async () => {
+    it("lists every seeded lesson by level, in lesson order", async () => {
       const res = await request(app.getHttpServer()).get("/roadmap?track=grammar");
       const levels = res.body.levels as { level: string; lessons: { slug: string; order: number }[] }[];
       const a1 = levels.find((l) => l.level === "A1")?.lessons ?? [];
       const a2 = levels.find((l) => l.level === "A2")?.lessons ?? [];
-      expect(a1.map((l) => l.order)).toEqual([4, 5, 6, 9, 10, 11, 12, 15, 16, 17, 18]);
-      expect(a2.map((l) => l.order)).toEqual([13, 14, 19]);
+      const orderOf = (level: string): number[] =>
+        readdirSync(lessonsDir)
+          .filter((f) => f.endsWith(".json"))
+          .map((f) => JSON.parse(readFileSync(join(lessonsDir, f), "utf8")) as { level: string; order: number })
+          .filter((l) => l.level === level)
+          .map((l) => l.order)
+          .sort((a, b) => a - b);
+      expect(a1.map((l) => l.order)).toEqual(orderOf("A1"));
+      expect(a2.map((l) => l.order)).toEqual(orderOf("A2"));
     });
 
     it("returns an empty IELTS roadmap and rejects an unknown track", async () => {

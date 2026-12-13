@@ -1,0 +1,1226 @@
+{
+  "id": "a1-08-some-any-much-many",
+  "slug": "some-any-much-many",
+  "title": "Bài 08: Some, any, much, many, a lot of",
+  "level": "A1",
+  "order": 8,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Nói “một ít, nhiều, không có” bằng tiếng Anh",
+      "body": "Khi nói về số lượng không chính xác (một ít, nhiều, không có), tiếng Anh chọn từ dựa trên hai câu hỏi: danh từ **đếm được hay không đếm được**? Câu **khẳng định, phủ định hay câu hỏi**?\nBài 04 đã giúp bạn phân biệt đếm được (apple, student) và không đếm được (water, money, time, information). Bài này dùng sự khác biệt đó."
+    },
+    {
+      "type": "table",
+      "title": "Chọn từ nào?",
+      "headers": [
+        "Từ",
+        "Đi với",
+        "Câu",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "**some**",
+          "đếm được số nhiều và không đếm được",
+          "khẳng định; lời mời, lời nhờ",
+          "I have some friends. Would you like some tea?"
+        ],
+        [
+          "**any**",
+          "đếm được số nhiều và không đếm được",
+          "phủ định và câu hỏi",
+          "I don’t have any money. Do you have any questions?"
+        ],
+        [
+          "**much**",
+          "không đếm được",
+          "phủ định và câu hỏi (How much)",
+          "I don’t have much time. How much is it?"
+        ],
+        [
+          "**many**",
+          "đếm được số nhiều",
+          "phủ định và câu hỏi (How many)",
+          "There aren’t many seats. How many students are there?"
+        ],
+        [
+          "**a lot of / lots of**",
+          "cả hai loại",
+          "khẳng định (và cả phủ định, câu hỏi)",
+          "She has a lot of friends. We have lots of time."
+        ],
+        [
+          "**a few**",
+          "đếm được số nhiều",
+          "khẳng định: vài, một vài",
+          "I have a few friends here."
+        ],
+        [
+          "**a little**",
+          "không đếm được",
+          "khẳng định: một ít",
+          "I have a little time."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Some: khẳng định, lời mời và lời nhờ",
+      "body": "Dùng **some** trong câu khẳng định, và trong câu hỏi khi mời hoặc nhờ (mong người kia đồng ý)."
+    },
+    {
+      "type": "example",
+      "en": "There are some apples on the table.",
+      "vi": "Có vài quả táo trên bàn."
+    },
+    {
+      "type": "example",
+      "en": "I need some water.",
+      "vi": "Tôi cần một ít nước."
+    },
+    {
+      "type": "example",
+      "en": "Would you like some coffee?",
+      "vi": "Bạn dùng một ít cà phê nhé?",
+      "note": "lời mời → some"
+    },
+    {
+      "type": "example",
+      "en": "Can I have some rice, please?",
+      "vi": "Cho tôi một ít cơm nhé?",
+      "note": "lời nhờ → some"
+    },
+    {
+      "type": "text",
+      "title": "Any: phủ định và câu hỏi",
+      "body": "Dùng **any** sau not (don’t, isn’t, aren’t…) và trong câu hỏi thường."
+    },
+    {
+      "type": "example",
+      "en": "I don’t have any brothers.",
+      "vi": "Tôi không có anh em trai nào."
+    },
+    {
+      "type": "example",
+      "en": "Is there any milk in the fridge?",
+      "vi": "Trong tủ lạnh có sữa không?"
+    },
+    {
+      "type": "example",
+      "en": "Do you have any questions?",
+      "vi": "Bạn có câu hỏi nào không?",
+      "note": "TOEIC và email thường gặp"
+    },
+    {
+      "type": "text",
+      "title": "Much và many: nhiều, nhưng khác loại danh từ",
+      "body": "**Many** + danh từ đếm được số nhiều: many students, many books.\n**Much** + danh từ không đếm được: much water, much time.\nCả hai thường dùng trong câu **phủ định** và **câu hỏi**. Trong câu khẳng định, người bản ngữ dùng **a lot of** hoặc **lots of** (tự nhiên hơn)."
+    },
+    {
+      "type": "example",
+      "en": "How many brothers do you have?",
+      "vi": "Bạn có bao nhiêu anh em trai?"
+    },
+    {
+      "type": "example",
+      "en": "How much does it cost?",
+      "vi": "Cái này giá bao nhiêu?"
+    },
+    {
+      "type": "example",
+      "en": "There aren’t many restaurants near my house.",
+      "vi": "Gần nhà tôi không có nhiều nhà hàng."
+    },
+    {
+      "type": "example",
+      "en": "I don’t have much money.",
+      "vi": "Tôi không có nhiều tiền."
+    },
+    {
+      "type": "example",
+      "en": "She has a lot of friends. / We have a lot of work.",
+      "vi": "Cô ấy có rất nhiều bạn. / Chúng tôi có rất nhiều việc.",
+      "note": "a lot of dùng cho cả hai loại"
+    },
+    {
+      "type": "text",
+      "title": "A few và a little: vài và một ít",
+      "body": "**A few** + đếm được số nhiều: a few days, a few friends.\n**A little** + không đếm được: a little time, a little sugar.\nNghĩa tích cực: “có một ít, đủ dùng”. Nếu bỏ “a” (few, little) nghĩa thành “hầu như không có” và mang nghĩa tiêu cực."
+    },
+    {
+      "type": "example",
+      "en": "I have a few friends in Hanoi.",
+      "vi": "Tôi có vài người bạn ở Hà Nội."
+    },
+    {
+      "type": "example",
+      "en": "Add a little salt, please.",
+      "vi": "Cho thêm một ít muối nhé."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Speaking Part 1**: câu hỏi về thói quen hay dùng “How much time…?”, “How many… do you…?”. Trả lời tự nhiên: “I don’t have much free time, but I read a few books a month.”\n**TOEIC Part 2 và Part 5**: “How many copies do you need?”, “Please let us know if you have any questions.”, “We don’t have much information yet.”"
+    },
+    {
+      "type": "table",
+      "title": "Dấu hiệu nhận biết",
+      "headers": [
+        "Bạn thấy…",
+        "Dùng",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "**How ___ …?** hỏi số lượng đếm được",
+          "**How many** + danh từ số nhiều",
+          "How many people are there?"
+        ],
+        [
+          "**How ___ …?** hỏi giá hoặc lượng không đếm được",
+          "**How much** + danh từ không đếm được",
+          "How much water do you drink?"
+        ],
+        [
+          "Câu phủ định: **not, don’t, isn’t…**",
+          "**any** (not any), **much / many**",
+          "There isn’t any rice."
+        ],
+        [
+          "Câu hỏi thường Yes/No",
+          "**any**",
+          "Do you have any pets?"
+        ],
+        [
+          "Mời hoặc nhờ: **Would you like…? Can I have…?**",
+          "**some**",
+          "Would you like some tea?"
+        ],
+        [
+          "Câu khẳng định, muốn nói “rất nhiều”",
+          "**a lot of / lots of**",
+          "We have a lot of homework."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "I don’t have some money.",
+          "I don’t have any money.",
+          "Phủ định dùng any."
+        ],
+        [
+          "Do you have some questions?",
+          "Do you have any questions?",
+          "Câu hỏi thường dùng any."
+        ],
+        [
+          "How many water do you drink?",
+          "How much water do you drink?",
+          "Water không đếm được → much."
+        ],
+        [
+          "How much brothers do you have?",
+          "How many brothers do you have?",
+          "Brothers đếm được → many."
+        ],
+        [
+          "I have much friends.",
+          "I have a lot of friends.",
+          "Khẳng định tránh much/many, dùng a lot of."
+        ],
+        [
+          "I have a lot money.",
+          "I have a lot of money.",
+          "a lot phải có of."
+        ],
+        [
+          "There are many informations.",
+          "There is a lot of information.",
+          "Information không đếm được, không thêm -s."
+        ],
+        [
+          "We don’t have many time.",
+          "We don’t have much time.",
+          "Time không đếm được → much."
+        ],
+        [
+          "Would you like any tea?",
+          "Would you like some tea?",
+          "Mời dùng some."
+        ],
+        [
+          "She has a little friends.",
+          "She has a few friends.",
+          "Friends đếm được → a few."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "",
+        "Đếm được số nhiều",
+        "Không đếm được"
+      ],
+      "rows": [
+        [
+          "Khẳng định",
+          "some, a lot of, a few",
+          "some, a lot of, a little"
+        ],
+        [
+          "Phủ định",
+          "any, many, a lot of",
+          "any, much, a lot of"
+        ],
+        [
+          "Câu hỏi",
+          "any, many, How many",
+          "any, much, How much"
+        ],
+        [
+          "Mời / nhờ",
+          "some",
+          "some"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Ghi nhớ",
+      "body": "**Some** khẳng định, **any** phủ định và câu hỏi. **Many** đếm được, **much** không đếm được. Muốn nói “nhiều” trong câu khẳng định: **a lot of**."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Nhận biết (rất dễ)",
+      "instruction": "Chạm vào TỪ CHỈ SỐ LƯỢNG (some, any, much, many) trong mỗi câu.",
+      "items": [
+        {
+          "sentence": "I have some friends in Hanoi.",
+          "answerIndex": 2,
+          "explanation": "Some: khẳng định."
+        },
+        {
+          "sentence": "She doesn’t have any brothers.",
+          "answerIndex": 3,
+          "explanation": "Any: phủ định."
+        },
+        {
+          "sentence": "There isn’t much milk in the fridge.",
+          "answerIndex": 2,
+          "explanation": "Much: milk không đếm được, câu phủ định."
+        },
+        {
+          "sentence": "How many students are in your class?",
+          "answerIndex": 1,
+          "explanation": "Many: students đếm được số nhiều."
+        },
+        {
+          "sentence": "Would you like some tea?",
+          "answerIndex": 3,
+          "explanation": "Some: lời mời."
+        },
+        {
+          "sentence": "He doesn’t have many friends here.",
+          "answerIndex": 3,
+          "explanation": "Many: friends đếm được, câu phủ định."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Chọn đáp án đúng (dễ)",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "I have ___ apples.",
+          "options": [
+            "some",
+            "any",
+            "much"
+          ],
+          "answer": 0,
+          "explanation": "Khẳng định, apples đếm được → some."
+        },
+        {
+          "prompt": "She doesn’t have ___ money.",
+          "options": [
+            "some",
+            "any",
+            "many"
+          ],
+          "answer": 1,
+          "explanation": "Phủ định → any."
+        },
+        {
+          "prompt": "How ___ water do you drink?",
+          "options": [
+            "many",
+            "much",
+            "some"
+          ],
+          "answer": 1,
+          "explanation": "Water không đếm được → much."
+        },
+        {
+          "prompt": "How ___ brothers do you have?",
+          "options": [
+            "many",
+            "much",
+            "any"
+          ],
+          "answer": 0,
+          "explanation": "Brothers đếm được → many."
+        },
+        {
+          "prompt": "Would you like ___ coffee?",
+          "options": [
+            "some",
+            "any",
+            "many"
+          ],
+          "answer": 0,
+          "explanation": "Lời mời → some."
+        },
+        {
+          "prompt": "Is there ___ milk in the fridge?",
+          "options": [
+            "some",
+            "any",
+            "many"
+          ],
+          "answer": 1,
+          "explanation": "Câu hỏi thường → any."
+        },
+        {
+          "prompt": "We don’t have ___ time.",
+          "options": [
+            "many",
+            "much",
+            "a few"
+          ],
+          "answer": 1,
+          "explanation": "Time không đếm được → much."
+        },
+        {
+          "prompt": "There are ___ people at the party.",
+          "options": [
+            "a lot of",
+            "much",
+            "any"
+          ],
+          "answer": 0,
+          "explanation": "Khẳng định, people số nhiều → a lot of."
+        },
+        {
+          "prompt": "I have ___ homework tonight.",
+          "options": [
+            "a lot of",
+            "many",
+            "a few"
+          ],
+          "answer": 0,
+          "explanation": "Homework không đếm được, khẳng định → a lot of."
+        },
+        {
+          "prompt": "Can I have ___ rice, please?",
+          "options": [
+            "some",
+            "any",
+            "many"
+          ],
+          "answer": 0,
+          "explanation": "Lời nhờ → some."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền đoạn văn: trong tủ lạnh của Nam",
+      "instruction": "Gõ some, any, much, many hoặc a lot of vào chỗ trống. Có chỗ chấp nhận hai đáp án.",
+      "items": [
+        {
+          "prompt": "There is ___ milk in the fridge. (có một ít)",
+          "answers": [
+            "some",
+            "a little"
+          ],
+          "explanation": "Khẳng định → some."
+        },
+        {
+          "prompt": "There aren’t ___ eggs. (không nhiều)",
+          "answers": [
+            "many",
+            "any"
+          ],
+          "explanation": "Eggs đếm được, phủ định → many / any."
+        },
+        {
+          "prompt": "Is there ___ rice?",
+          "answers": [
+            "any"
+          ],
+          "explanation": "Câu hỏi thường → any."
+        },
+        {
+          "prompt": "How ___ bottles of water are there?",
+          "answers": [
+            "many"
+          ],
+          "explanation": "Bottles đếm được → many."
+        },
+        {
+          "prompt": "There isn’t ___ juice, only a little.",
+          "answers": [
+            "much"
+          ],
+          "explanation": "Juice không đếm được, phủ định → much / any."
+        },
+        {
+          "prompt": "There are ___ vegetables, so I can cook dinner. (rất nhiều)",
+          "answers": [
+            "a lot of",
+            "lots of"
+          ],
+          "explanation": "Khẳng định, rất nhiều → a lot of."
+        },
+        {
+          "prompt": "Nam doesn’t buy ___ meat.",
+          "answers": [
+            "much",
+            "any"
+          ],
+          "explanation": "Meat không đếm được, phủ định."
+        },
+        {
+          "prompt": "Would you like ___ fruit? (mời)",
+          "answers": [
+            "some"
+          ],
+          "explanation": "Lời mời → some."
+        },
+        {
+          "prompt": "How ___ does the cheese cost?",
+          "answers": [
+            "much"
+          ],
+          "explanation": "Hỏi giá → How much."
+        },
+        {
+          "prompt": "There aren’t ___ sweets in the box.",
+          "answers": [
+            "many",
+            "any"
+          ],
+          "explanation": "Sweets đếm được, phủ định."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô theo đúng thứ tự. Có How many / How much và câu phủ định.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "class",
+            "your",
+            "in",
+            "are",
+            "students",
+            "many",
+            "How"
+          ],
+          "answer": "How many students are in your class?",
+          "explanation": "How many + danh từ số nhiều + are…?"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "time",
+            "free",
+            "much",
+            "have",
+            "don’t",
+            "I"
+          ],
+          "answer": "I don’t have much free time.",
+          "explanation": "don’t have + much + danh từ không đếm được."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "coffee",
+            "or",
+            "tea",
+            "some",
+            "like",
+            "you",
+            "Would"
+          ],
+          "answer": "Would you like some tea or coffee?",
+          "explanation": "Would you like some…? lời mời.",
+          "alsoAccept": [
+            "Would you like some coffee or tea?"
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "today",
+            "park",
+            "the",
+            "in",
+            "people",
+            "of",
+            "lot",
+            "a",
+            "are",
+            "There"
+          ],
+          "answer": "There are a lot of people in the park today.",
+          "explanation": "a lot of + danh từ số nhiều.",
+          "alsoAccept": [
+            "Today there are a lot of people in the park."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "fridge",
+            "the",
+            "in",
+            "milk",
+            "any",
+            "there",
+            "Is"
+          ],
+          "answer": "Is there any milk in the fridge?",
+          "explanation": "Is there any + danh từ không đếm được?"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "vegetables",
+            "many",
+            "eat",
+            "doesn’t",
+            "She"
+          ],
+          "answer": "She doesn’t eat many vegetables.",
+          "explanation": "doesn’t eat + many + danh từ đếm được số nhiều."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Câu chỉ cần bỏ một từ thì chỉ cần chạm vào từ thừa.",
+      "items": [
+        {
+          "sentence": "I don’t have some money.",
+          "wrongIndex": 3,
+          "correction": "any",
+          "explanation": "Phủ định → any.",
+          "accepted": [
+            "any",
+            "I don’t have any money."
+          ]
+        },
+        {
+          "sentence": "How many water do you drink?",
+          "wrongIndex": 1,
+          "correction": "much",
+          "explanation": "Water không đếm được → much.",
+          "accepted": [
+            "much",
+            "How much water do you drink?"
+          ]
+        },
+        {
+          "sentence": "She has much friends.",
+          "wrongIndex": 2,
+          "correction": "many",
+          "explanation": "Friends đếm được → many (hoặc a lot of).",
+          "accepted": [
+            "many",
+            "a lot of",
+            "lots of",
+            "She has a lot of friends.",
+            "She has lots of friends.",
+            "She has many friends."
+          ]
+        },
+        {
+          "sentence": "There isn’t many rice.",
+          "wrongIndex": 2,
+          "correction": "much",
+          "explanation": "Rice không đếm được → much.",
+          "accepted": [
+            "much",
+            "There isn’t much rice."
+          ]
+        },
+        {
+          "sentence": "Do you have some brothers?",
+          "wrongIndex": 3,
+          "correction": "any",
+          "explanation": "Câu hỏi thường → any.",
+          "accepted": [
+            "any",
+            "Do you have any brothers?"
+          ]
+        },
+        {
+          "sentence": "I have a lot money.",
+          "wrongIndex": 4,
+          "correction": "of money",
+          "explanation": "Phải có of: a lot of money.",
+          "accepted": [
+            "of money",
+            "I have a lot of money."
+          ],
+          "alsoWrong": [
+            {
+              "index": 3,
+              "correction": "lot of",
+              "accepted": [
+                "lot of",
+                "a lot of"
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": "We don’t have many time.",
+          "wrongIndex": 3,
+          "correction": "much",
+          "explanation": "Time không đếm được → much.",
+          "accepted": [
+            "much",
+            "We don’t have much time."
+          ]
+        },
+        {
+          "sentence": "Would you like any tea?",
+          "wrongIndex": 3,
+          "correction": "some",
+          "explanation": "Lời mời → some.",
+          "accepted": [
+            "some",
+            "Would you like some tea?"
+          ]
+        },
+        {
+          "sentence": "There are much cars on the road.",
+          "wrongIndex": 2,
+          "correction": "many",
+          "explanation": "Cars đếm được → many (hoặc a lot of).",
+          "accepted": [
+            "many",
+            "There are many cars on the road."
+          ]
+        },
+        {
+          "sentence": "I have many homework tonight.",
+          "wrongIndex": 2,
+          "correction": "a lot of",
+          "explanation": "Homework không đếm được; khẳng định dùng a lot of.",
+          "accepted": [
+            "a lot of",
+            "lots of",
+            "I have a lot of homework tonight."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch sang tiếng Anh (khó nhất)",
+      "instruction": "Dịch sang tiếng Anh. Kiểm tra: danh từ đếm được hay không đếm được? Câu khẳng định, phủ định hay câu hỏi? Đã dùng some / any / much / many / a lot of đúng chưa?",
+      "items": [
+        {
+          "prompt": "Tôi không có nhiều thời gian rảnh vì tôi có rất nhiều bài tập.",
+          "answers": [
+            "I don’t have much free time because I have a lot of homework.",
+            "I don't have much free time because I have lots of homework",
+            "I don't have much free time because I have so much homework",
+            "I don't have much free time because I have too much homework",
+            "I don't have a lot of free time because I have a lot of homework",
+            "I don't have a lot of free time because I have lots of homework",
+            "I don't have a lot of free time because I have so much homework",
+            "I don't have a lot of free time because I have too much homework",
+            "I don't have lots of free time because I have a lot of homework",
+            "I don't have lots of free time because I have lots of homework",
+            "I don't have lots of free time because I have so much homework",
+            "I don't have lots of free time because I have too much homework",
+            "I do not have much free time because I have a lot of homework",
+            "I do not have much free time because I have lots of homework",
+            "I do not have much free time because I have so much homework",
+            "I do not have much free time because I have too much homework",
+            "I do not have a lot of free time because I have a lot of homework",
+            "I do not have a lot of free time because I have lots of homework",
+            "I do not have a lot of free time because I have so much homework",
+            "I do not have a lot of free time because I have too much homework",
+            "I do not have lots of free time because I have a lot of homework",
+            "I do not have lots of free time because I have lots of homework",
+            "I do not have lots of free time because I have so much homework",
+            "I do not have lots of free time because I have too much homework"
+          ],
+          "modelAnswer": "I don’t have much free time because I have a lot of homework.",
+          "hint": "much / a lot of"
+        },
+        {
+          "prompt": "Có bao nhiêu nhân viên trong công ty của bạn?",
+          "answers": [
+            "How many employees are there in your company?",
+            "How many staff members are there in your company",
+            "How many people are there in your company",
+            "How many workers are there in your company",
+            "How many employees work in your company",
+            "How many staff members work in your company",
+            "How many people work in your company",
+            "How many workers work in your company",
+            "How many employees does your company have",
+            "How many staff members does your company have",
+            "How many people does your company have",
+            "How many workers does your company have",
+            "How many employees are in your company",
+            "How many staff members are in your company",
+            "How many people are in your company",
+            "How many workers are in your company"
+          ],
+          "modelAnswer": "How many employees are there in your company?",
+          "hint": "How many + số nhiều"
+        },
+        {
+          "prompt": "Khách sạn còn vài phòng trống, nhưng không còn phòng đơn nào.",
+          "answers": [
+            "There are a few rooms available at the hotel, but there aren’t any single rooms.",
+            "There are a few rooms available at the hotel, but there are no single rooms",
+            "There are a few rooms available at the hotel, but there are not any single rooms",
+            "There are a few rooms available in the hotel, but there aren't any single rooms",
+            "There are a few rooms available in the hotel, but there are no single rooms",
+            "There are a few rooms available in the hotel, but there are not any single rooms",
+            "There are a few rooms free at the hotel, but there aren't any single rooms",
+            "There are a few rooms free at the hotel, but there are no single rooms",
+            "There are a few rooms free at the hotel, but there are not any single rooms",
+            "There are a few rooms free in the hotel, but there aren't any single rooms",
+            "There are a few rooms free in the hotel, but there are no single rooms",
+            "There are a few rooms free in the hotel, but there are not any single rooms",
+            "There are a few rooms left at the hotel, but there aren't any single rooms",
+            "There are a few rooms left at the hotel, but there are no single rooms",
+            "There are a few rooms left at the hotel, but there are not any single rooms",
+            "There are a few rooms left in the hotel, but there aren't any single rooms",
+            "There are a few rooms left in the hotel, but there are no single rooms",
+            "There are a few rooms left in the hotel, but there are not any single rooms",
+            "There are some rooms available at the hotel, but there aren't any single rooms",
+            "There are some rooms available at the hotel, but there are no single rooms",
+            "There are some rooms available at the hotel, but there are not any single rooms",
+            "There are some rooms available in the hotel, but there aren't any single rooms",
+            "There are some rooms available in the hotel, but there are no single rooms",
+            "There are some rooms available in the hotel, but there are not any single rooms",
+            "There are some rooms free at the hotel, but there aren't any single rooms",
+            "There are some rooms free at the hotel, but there are no single rooms",
+            "There are some rooms free at the hotel, but there are not any single rooms",
+            "There are some rooms free in the hotel, but there aren't any single rooms",
+            "There are some rooms free in the hotel, but there are no single rooms",
+            "There are some rooms free in the hotel, but there are not any single rooms",
+            "There are some rooms left at the hotel, but there aren't any single rooms",
+            "There are some rooms left at the hotel, but there are no single rooms",
+            "There are some rooms left at the hotel, but there are not any single rooms",
+            "There are some rooms left in the hotel, but there aren't any single rooms",
+            "There are some rooms left in the hotel, but there are no single rooms",
+            "There are some rooms left in the hotel, but there are not any single rooms",
+            "The hotel has a few rooms available, but there aren't any single rooms",
+            "The hotel has a few rooms available, but there are no single rooms",
+            "The hotel has a few rooms available, but there are not any single rooms",
+            "The hotel has a few rooms free, but there aren't any single rooms",
+            "The hotel has a few rooms free, but there are no single rooms",
+            "The hotel has a few rooms free, but there are not any single rooms",
+            "The hotel has a few rooms left, but there aren't any single rooms",
+            "The hotel has a few rooms left, but there are no single rooms",
+            "The hotel has a few rooms left, but there are not any single rooms",
+            "The hotel has some rooms available, but there aren't any single rooms",
+            "The hotel has some rooms available, but there are no single rooms",
+            "The hotel has some rooms available, but there are not any single rooms",
+            "The hotel has some rooms free, but there aren't any single rooms",
+            "The hotel has some rooms free, but there are no single rooms",
+            "The hotel has some rooms free, but there are not any single rooms",
+            "The hotel has some rooms left, but there aren't any single rooms",
+            "The hotel has some rooms left, but there are no single rooms",
+            "The hotel has some rooms left, but there are not any single rooms",
+            "There are a few rooms available at the hotel, but we don't have any single rooms",
+            "There are a few rooms available in the hotel, but we don't have any single rooms",
+            "There are a few rooms free at the hotel, but we don't have any single rooms",
+            "There are a few rooms free in the hotel, but we don't have any single rooms",
+            "There are a few rooms left at the hotel, but we don't have any single rooms",
+            "There are a few rooms left in the hotel, but we don't have any single rooms",
+            "There are some rooms available at the hotel, but we don't have any single rooms",
+            "There are some rooms available in the hotel, but we don't have any single rooms",
+            "There are some rooms free at the hotel, but we don't have any single rooms",
+            "There are some rooms free in the hotel, but we don't have any single rooms",
+            "There are some rooms left at the hotel, but we don't have any single rooms",
+            "There are some rooms left in the hotel, but we don't have any single rooms"
+          ],
+          "modelAnswer": "There are a few rooms available at the hotel, but there aren’t any single rooms.",
+          "hint": "TOEIC: a few / any"
+        },
+        {
+          "prompt": "Thành phố này có nhiều công viên, nhưng không có nhiều phương tiện công cộng.",
+          "answers": [
+            "This city has a lot of parks, but there isn’t much public transport.",
+            "This city has a lot of parks, but there isn't much public transportation",
+            "This city has a lot of parks, but there is not much public transport",
+            "This city has a lot of parks, but there is not much public transportation",
+            "This city has lots of parks, but there isn't much public transport",
+            "This city has lots of parks, but there isn't much public transportation",
+            "This city has lots of parks, but there is not much public transport",
+            "This city has lots of parks, but there is not much public transportation",
+            "This city has many parks, but there isn't much public transport",
+            "This city has many parks, but there isn't much public transportation",
+            "This city has many parks, but there is not much public transport",
+            "This city has many parks, but there is not much public transportation",
+            "This city has a lot of parks, but it doesn't have much public transport",
+            "This city has a lot of parks, but it doesn't have much public transportation",
+            "This city has a lot of parks, but it does not have much public transport",
+            "This city has a lot of parks, but it does not have much public transportation",
+            "This city has lots of parks, but it doesn't have much public transport",
+            "This city has lots of parks, but it doesn't have much public transportation",
+            "This city has lots of parks, but it does not have much public transport",
+            "This city has lots of parks, but it does not have much public transportation",
+            "This city has many parks, but it doesn't have much public transport",
+            "This city has many parks, but it doesn't have much public transportation",
+            "This city has many parks, but it does not have much public transport",
+            "This city has many parks, but it does not have much public transportation",
+            "This city has a lot of parks, but there aren't many buses",
+            "This city has a lot of parks, but there aren't many trains",
+            "This city has a lot of parks, but there are not many buses",
+            "This city has a lot of parks, but there are not many trains",
+            "This city has lots of parks, but there aren't many buses",
+            "This city has lots of parks, but there aren't many trains",
+            "This city has lots of parks, but there are not many buses",
+            "This city has lots of parks, but there are not many trains",
+            "This city has many parks, but there aren't many buses",
+            "This city has many parks, but there aren't many trains",
+            "This city has many parks, but there are not many buses",
+            "This city has many parks, but there are not many trains"
+          ],
+          "modelAnswer": "This city has a lot of parks, but there isn’t much public transport.",
+          "hint": "IELTS Speaking: describe your city"
+        },
+        {
+          "prompt": "Bạn có muốn một ít sữa trong cà phê không? Xin lỗi, chúng tôi hết đường rồi.",
+          "answers": [
+            "Would you like some milk in your coffee? Sorry, we don’t have any sugar.",
+            "Would you like some milk in your coffee? Sorry, there isn't any sugar",
+            "Would you like some milk in your coffee? Sorry, there is no sugar",
+            "Would you like some milk in your coffee? Sorry, we have no sugar",
+            "Would you like some milk in your coffee? Sorry, we are out of sugar",
+            "Would you like some milk in your coffee? Sorry, we have run out of sugar",
+            "Would you like some milk in your coffee? I'm sorry, we don't have any sugar",
+            "Would you like some milk in your coffee? I'm sorry, there isn't any sugar",
+            "Would you like some milk in your coffee? I'm sorry, there is no sugar",
+            "Would you like some milk in your coffee? I'm sorry, we have no sugar",
+            "Would you like some milk in your coffee? I'm sorry, we are out of sugar",
+            "Would you like some milk in your coffee? I'm sorry, we have run out of sugar",
+            "Do you want some milk in your coffee? Sorry, we don't have any sugar",
+            "Do you want some milk in your coffee? Sorry, there isn't any sugar",
+            "Do you want some milk in your coffee? Sorry, there is no sugar",
+            "Do you want some milk in your coffee? Sorry, we have no sugar",
+            "Do you want some milk in your coffee? Sorry, we are out of sugar",
+            "Do you want some milk in your coffee? Sorry, we have run out of sugar",
+            "Do you want some milk in your coffee? I'm sorry, we don't have any sugar",
+            "Do you want some milk in your coffee? I'm sorry, there isn't any sugar",
+            "Do you want some milk in your coffee? I'm sorry, there is no sugar",
+            "Do you want some milk in your coffee? I'm sorry, we have no sugar",
+            "Do you want some milk in your coffee? I'm sorry, we are out of sugar",
+            "Do you want some milk in your coffee? I'm sorry, we have run out of sugar"
+          ],
+          "modelAnswer": "Would you like some milk in your coffee? Sorry, we don’t have any sugar.",
+          "hint": "some (mời) / any (phủ định)"
+        },
+        {
+          "prompt": "Theo khảo sát, nhiều người trẻ không uống nhiều nước mỗi ngày.",
+          "answers": [
+            "According to the survey, many young people don’t drink much water every day.",
+            "According to the survey, many young people don't drink much water daily",
+            "According to the survey, many young people don't drink much water each day",
+            "According to the survey, many young people don't drink a lot of water every day",
+            "According to the survey, many young people don't drink a lot of water daily",
+            "According to the survey, many young people don't drink a lot of water each day",
+            "According to the survey, many young people do not drink much water every day",
+            "According to the survey, many young people do not drink much water daily",
+            "According to the survey, many young people do not drink much water each day",
+            "According to the survey, many young people do not drink a lot of water every day",
+            "According to the survey, many young people do not drink a lot of water daily",
+            "According to the survey, many young people do not drink a lot of water each day",
+            "According to the survey, a lot of young people don't drink much water every day",
+            "According to the survey, a lot of young people don't drink much water daily",
+            "According to the survey, a lot of young people don't drink much water each day",
+            "According to the survey, a lot of young people don't drink a lot of water every day",
+            "According to the survey, a lot of young people don't drink a lot of water daily",
+            "According to the survey, a lot of young people don't drink a lot of water each day",
+            "According to the survey, a lot of young people do not drink much water every day",
+            "According to the survey, a lot of young people do not drink much water daily",
+            "According to the survey, a lot of young people do not drink much water each day",
+            "According to the survey, a lot of young people do not drink a lot of water every day",
+            "According to the survey, a lot of young people do not drink a lot of water daily",
+            "According to the survey, a lot of young people do not drink a lot of water each day",
+            "According to the survey, lots of young people don't drink much water every day",
+            "According to the survey, lots of young people don't drink much water daily",
+            "According to the survey, lots of young people don't drink much water each day",
+            "According to the survey, lots of young people don't drink a lot of water every day",
+            "According to the survey, lots of young people don't drink a lot of water daily",
+            "According to the survey, lots of young people don't drink a lot of water each day",
+            "According to the survey, lots of young people do not drink much water every day",
+            "According to the survey, lots of young people do not drink much water daily",
+            "According to the survey, lots of young people do not drink much water each day",
+            "According to the survey, lots of young people do not drink a lot of water every day",
+            "According to the survey, lots of young people do not drink a lot of water daily",
+            "According to the survey, lots of young people do not drink a lot of water each day",
+            "In the survey, many young people don't drink much water every day",
+            "In the survey, many young people don't drink much water daily",
+            "In the survey, many young people don't drink much water each day",
+            "In the survey, many young people don't drink a lot of water every day",
+            "In the survey, many young people don't drink a lot of water daily",
+            "In the survey, many young people don't drink a lot of water each day",
+            "In the survey, many young people do not drink much water every day",
+            "In the survey, many young people do not drink much water daily",
+            "In the survey, many young people do not drink much water each day",
+            "In the survey, many young people do not drink a lot of water every day",
+            "In the survey, many young people do not drink a lot of water daily",
+            "In the survey, many young people do not drink a lot of water each day",
+            "In the survey, a lot of young people don't drink much water every day",
+            "In the survey, a lot of young people don't drink much water daily",
+            "In the survey, a lot of young people don't drink much water each day",
+            "In the survey, a lot of young people don't drink a lot of water every day",
+            "In the survey, a lot of young people don't drink a lot of water daily",
+            "In the survey, a lot of young people don't drink a lot of water each day",
+            "In the survey, a lot of young people do not drink much water every day",
+            "In the survey, a lot of young people do not drink much water daily",
+            "In the survey, a lot of young people do not drink much water each day",
+            "In the survey, a lot of young people do not drink a lot of water every day",
+            "In the survey, a lot of young people do not drink a lot of water daily",
+            "In the survey, a lot of young people do not drink a lot of water each day",
+            "In the survey, lots of young people don't drink much water every day",
+            "In the survey, lots of young people don't drink much water daily",
+            "In the survey, lots of young people don't drink much water each day",
+            "In the survey, lots of young people don't drink a lot of water every day",
+            "In the survey, lots of young people don't drink a lot of water daily",
+            "In the survey, lots of young people don't drink a lot of water each day",
+            "In the survey, lots of young people do not drink much water every day",
+            "In the survey, lots of young people do not drink much water daily",
+            "In the survey, lots of young people do not drink much water each day",
+            "In the survey, lots of young people do not drink a lot of water every day",
+            "In the survey, lots of young people do not drink a lot of water daily",
+            "In the survey, lots of young people do not drink a lot of water each day"
+          ],
+          "modelAnswer": "According to the survey, many young people don’t drink much water every day.",
+          "hint": "IELTS Writing Task 1: survey"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Viết câu trả lời của riêng bạn rồi so với câu mẫu. Tự kiểm tra: much/many có đúng loại danh từ không? Câu khẳng định đã dùng a lot of chưa? Câu phủ định đã dùng any chưa?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 1: Do you have much free time? What do you usually do? Trả lời 3 câu, dùng much hoặc a lot of và any hoặc some.",
+          "rubric": "Dùng much trong phủ định/câu hỏi với time; a lot of trong khẳng định; some trong khẳng định; any trong phủ định. Danh từ đúng loại.",
+          "sample": "I don’t have much free time because I study a lot. In the evening, I usually read some English stories. I don’t watch any TV on weekdays."
+        },
+        {
+          "prompt": "IELTS Speaking Part 1: What do you usually eat for breakfast? Viết 3 câu dùng some, a lot of và any.",
+          "rubric": "some trong khẳng định hoặc lời mời, any trong phủ định. Không dùng many/much trong câu khẳng định. Danh từ không đếm được (rice, bread, milk) không thêm -s.",
+          "sample": "I usually have some bread and a cup of coffee. I don’t eat much, but I drink a lot of water. I never have any sweets in the morning."
+        },
+        {
+          "prompt": "TOEIC kiểu email: Viết 3 câu hỏi một nhà cung cấp: hỏi số lượng (How many…), giá (How much…) và hỏi còn thông tin gì không (any).",
+          "rubric": "How many + danh từ số nhiều; How much + không đếm được hoặc hỏi giá; any trong câu hỏi.",
+          "sample": "How many units do you have in stock? How much does each unit cost? Do you have any other colours available?"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: some hay any",
+      "instruction": "Gõ some hoặc any.",
+      "items": [
+        {
+          "prompt": "I have ___ friends.",
+          "answers": [
+            "some"
+          ],
+          "explanation": "Khẳng định → some."
+        },
+        {
+          "prompt": "She doesn’t have ___ pets.",
+          "answers": [
+            "any"
+          ],
+          "explanation": "Phủ định → any."
+        },
+        {
+          "prompt": "Do you have ___ questions?",
+          "answers": [
+            "any"
+          ],
+          "explanation": "Câu hỏi thường → any."
+        },
+        {
+          "prompt": "Can I have ___ water?",
+          "answers": [
+            "some"
+          ],
+          "explanation": "Lời nhờ → some."
+        },
+        {
+          "prompt": "There aren’t ___ chairs.",
+          "answers": [
+            "any"
+          ],
+          "explanation": "Phủ định → any."
+        },
+        {
+          "prompt": "We need ___ eggs.",
+          "answers": [
+            "some"
+          ],
+          "explanation": "Khẳng định → some."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: much, many hay a lot of",
+      "instruction": "Gõ much, many hoặc a lot of. Có câu chấp nhận hai đáp án.",
+      "items": [
+        {
+          "prompt": "How ___ people are there?",
+          "answers": [
+            "many"
+          ],
+          "explanation": "People đếm được → many."
+        },
+        {
+          "prompt": "How ___ is it?",
+          "answers": [
+            "much"
+          ],
+          "explanation": "Hỏi giá → much."
+        },
+        {
+          "prompt": "I don’t have ___ time.",
+          "answers": [
+            "much"
+          ],
+          "explanation": "Time không đếm được → much."
+        },
+        {
+          "prompt": "She has ___ friends. (rất nhiều)",
+          "answers": [
+            "a lot of",
+            "lots of"
+          ],
+          "explanation": "Khẳng định → a lot of."
+        },
+        {
+          "prompt": "There isn’t ___ traffic today.",
+          "answers": [
+            "much"
+          ],
+          "explanation": "Traffic không đếm được → much."
+        },
+        {
+          "prompt": "Too ___ cars cause pollution.",
+          "answers": [
+            "many"
+          ],
+          "explanation": "Cars đếm được → many."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: TOEIC và IELTS",
+      "instruction": "Gõ từ chỉ số lượng thích hợp. Có câu chấp nhận hai đáp án.",
+      "items": [
+        {
+          "prompt": "There were ___ applicants for the position. (rất nhiều)",
+          "answers": [
+            "a lot of",
+            "lots of",
+            "many"
+          ],
+          "explanation": "Applicants đếm được, rất nhiều."
+        },
+        {
+          "prompt": "Please let me know if you have ___ questions.",
+          "answers": [
+            "any"
+          ],
+          "explanation": "if + khẳng định về khả năng → any."
+        },
+        {
+          "prompt": "We don’t have ___ information about the product yet.",
+          "answers": [
+            "much",
+            "any"
+          ],
+          "explanation": "Information không đếm được, phủ định."
+        },
+        {
+          "prompt": "How ___ does the monthly membership cost?",
+          "answers": [
+            "much"
+          ],
+          "explanation": "Hỏi giá → How much."
+        },
+        {
+          "prompt": "Not ___ people use public transport in my city.",
+          "answers": [
+            "many",
+            "a lot of"
+          ],
+          "explanation": "People số nhiều, phủ định → many."
+        },
+        {
+          "prompt": "Would you like ___ more information about our services?",
+          "answers": [
+            "some"
+          ],
+          "explanation": "Lời đề nghị → some."
+        }
+      ]
+    }
+  ]
+}

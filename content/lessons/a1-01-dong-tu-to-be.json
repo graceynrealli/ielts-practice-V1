@@ -1,0 +1,1087 @@
+{
+  "id": "a1-01-dong-tu-to-be",
+  "slug": "dong-tu-to-be",
+  "title": "Bài 01: Động từ to be (am, is, are)",
+  "level": "A1",
+  "order": 1,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "To be là động từ “là, thì, ở” của tiếng Anh",
+      "body": "Trong tiếng Việt, ta nói “Tôi mệt”, “Cô ấy ở nhà”, “Anh ấy là bác sĩ” mà không cần động từ nào nối. Tiếng Anh thì **bắt buộc có động từ** trong câu, và với những câu kiểu này động từ đó là **to be**.\nTo be có ba dạng ở hiện tại: **am, is, are**. Chọn dạng nào là do **chủ ngữ** quyết định."
+    },
+    {
+      "type": "example",
+      "en": "I am a student.",
+      "vi": "Tôi là sinh viên.",
+      "note": "nghề nghiệp"
+    },
+    {
+      "type": "example",
+      "en": "She is tired.",
+      "vi": "Cô ấy mệt.",
+      "note": "trạng thái (tiếng Việt không cần “là”, tiếng Anh vẫn cần is)"
+    },
+    {
+      "type": "example",
+      "en": "They are at home.",
+      "vi": "Họ ở nhà.",
+      "note": "vị trí"
+    },
+    {
+      "type": "table",
+      "title": "Chủ ngữ nào đi với dạng nào?",
+      "headers": [
+        "Chủ ngữ",
+        "To be",
+        "Viết tắt",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "**I**",
+          "**am**",
+          "I’m",
+          "I am from Hue. / I’m from Hue."
+        ],
+        [
+          "**He, She, It** và danh từ số ít (my mother, the book)",
+          "**is**",
+          "he’s, she’s, it’s",
+          "She is a nurse. The book is new."
+        ],
+        [
+          "**You, We, They** và danh từ số nhiều (my parents, the books)",
+          "**are**",
+          "you’re, we’re, they’re",
+          "They are teachers. The books are new."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Dùng to be khi nào?",
+      "body": "Có bốn nhóm ý chính. Hễ muốn nói bốn điều dưới đây mà không có động từ khác, hãy dùng am/is/are."
+    },
+    {
+      "type": "text",
+      "title": "1. Tên, nghề nghiệp, quốc tịch, tuổi",
+      "body": "Giới thiệu bản thân và người khác."
+    },
+    {
+      "type": "example",
+      "en": "My name is Lan.",
+      "vi": "Tên tôi là Lan."
+    },
+    {
+      "type": "example",
+      "en": "My father is an engineer.",
+      "vi": "Bố tôi là kỹ sư."
+    },
+    {
+      "type": "example",
+      "en": "I am twenty years old.",
+      "vi": "Tôi hai mươi tuổi.",
+      "note": "tuổi dùng be, KHÔNG dùng have"
+    },
+    {
+      "type": "text",
+      "title": "2. Tính chất, cảm xúc, trạng thái (đi với tính từ)",
+      "body": "Sau to be có thể là tính từ: tired, happy, busy, hungry, cold…"
+    },
+    {
+      "type": "example",
+      "en": "We are very busy today.",
+      "vi": "Hôm nay chúng tôi rất bận."
+    },
+    {
+      "type": "example",
+      "en": "The soup is hot.",
+      "vi": "Món súp nóng."
+    },
+    {
+      "type": "text",
+      "title": "3. Vị trí: ở đâu",
+      "body": "To be + giới từ chỉ nơi chốn (in, on, at, near…)."
+    },
+    {
+      "type": "example",
+      "en": "The keys are on the table.",
+      "vi": "Chìa khóa ở trên bàn."
+    },
+    {
+      "type": "example",
+      "en": "Mr. Tan is in a meeting.",
+      "vi": "Ông Tân đang họp.",
+      "note": "TOEIC hay gặp"
+    },
+    {
+      "type": "text",
+      "title": "4. Nguồn gốc: đến từ đâu",
+      "body": "Where are you from? – I am from Vietnam."
+    },
+    {
+      "type": "example",
+      "en": "Where are you from?",
+      "vi": "Bạn đến từ đâu?"
+    },
+    {
+      "type": "example",
+      "en": "I’m from Da Nang.",
+      "vi": "Tôi đến từ Đà Nẵng."
+    },
+    {
+      "type": "text",
+      "title": "Phủ định: thêm not sau to be",
+      "body": "Công thức: Chủ ngữ + **am / is / are + not** + …\nDạng rút gọn: **isn’t, aren’t**. Riêng I am not chỉ rút gọn thành **I’m not**; không có “amn’t”."
+    },
+    {
+      "type": "example",
+      "en": "He is not at school.",
+      "vi": "Anh ấy không ở trường.",
+      "note": "= He isn’t at school."
+    },
+    {
+      "type": "example",
+      "en": "We aren’t late.",
+      "vi": "Chúng tôi không muộn."
+    },
+    {
+      "type": "example",
+      "en": "I’m not hungry.",
+      "vi": "Tôi không đói."
+    },
+    {
+      "type": "text",
+      "title": "Câu hỏi: đảo to be lên trước chủ ngữ",
+      "body": "Công thức: **Am / Is / Are** + chủ ngữ + …?\nTrả lời ngắn: Yes, I am. / No, she isn’t. / Yes, they are. Không rút gọn ở câu trả lời Yes: không nói “Yes, I’m”."
+    },
+    {
+      "type": "example",
+      "en": "Are you a teacher?",
+      "vi": "Bạn có phải là giáo viên không?",
+      "note": "Yes, I am. / No, I’m not."
+    },
+    {
+      "type": "example",
+      "en": "Is your mother at home?",
+      "vi": "Mẹ bạn có ở nhà không?",
+      "note": "Yes, she is. / No, she isn’t."
+    },
+    {
+      "type": "example",
+      "en": "Where is the station?",
+      "vi": "Nhà ga ở đâu?",
+      "note": "Wh- + is/are + chủ ngữ"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Câu hỏi hay gặp khi đi thi",
+      "body": "**IELTS Speaking Part 1**: Where are you from? What is your name? Are you a student or do you work? Is your hometown big?\n**TOEIC Part 2** (hỏi đáp ngắn): Is the meeting at three? Where is the manager? Are these seats free? Nghe thấy is/are đứng đầu câu thì đó là câu hỏi Yes/No, trả lời bằng Yes, it is. / No, it isn’t."
+    },
+    {
+      "type": "table",
+      "title": "Dấu hiệu nhận biết",
+      "headers": [
+        "Bạn thấy…",
+        "Dùng",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Câu không có động từ nào khác, chỉ có tính từ, danh từ hoặc nơi chốn sau chủ ngữ",
+          "**am / is / are**",
+          "She is happy. He is a driver."
+        ],
+        [
+          "Nói tên, tuổi, nghề, quốc tịch",
+          "**to be**",
+          "I am 25. She is Korean."
+        ],
+        [
+          "Hỏi **Where / What / Who / How old …** về người hoặc vật",
+          "**is / are** đứng sau từ hỏi",
+          "How old is he?"
+        ],
+        [
+          "Chủ ngữ **I**",
+          "**am**",
+          "I am ready."
+        ],
+        [
+          "Chủ ngữ số ít (he, she, it, my sister)",
+          "**is**",
+          "My sister is a dentist."
+        ],
+        [
+          "Chủ ngữ số nhiều (we, you, they, my friends)",
+          "**are**",
+          "My friends are kind."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "She tired.",
+          "She is tired.",
+          "Tiếng Anh luôn cần động từ; không bỏ is như tiếng Việt."
+        ],
+        [
+          "I have 20 years old.",
+          "I am 20 years old.",
+          "Tuổi dùng to be, không dùng have."
+        ],
+        [
+          "I am agree with you.",
+          "I agree with you.",
+          "Agree đã là động từ rồi, không thêm am."
+        ],
+        [
+          "He are a teacher.",
+          "He is a teacher.",
+          "He/She/It đi với is."
+        ],
+        [
+          "They is my friends.",
+          "They are my friends.",
+          "They, we, you đi với are."
+        ],
+        [
+          "Are you is a student?",
+          "Are you a student?",
+          "Một câu chỉ có một to be."
+        ],
+        [
+          "Is she a nurse? – Yes, she’s.",
+          "Yes, she is.",
+          "Trả lời ngắn Yes không rút gọn."
+        ],
+        [
+          "I no am tired.",
+          "I am not tired.",
+          "Phủ định đặt not sau am/is/are."
+        ],
+        [
+          "Where you are from?",
+          "Where are you from?",
+          "Câu hỏi: to be đứng trước chủ ngữ."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Dạng",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Khẳng định",
+          "S + am / is / are + …",
+          "I am a student."
+        ],
+        [
+          "Rút gọn",
+          "I’m, he’s, she’s, it’s, we’re, you’re, they’re",
+          "They’re at work."
+        ],
+        [
+          "Phủ định",
+          "S + am / is / are + **not**",
+          "He isn’t busy. I’m not busy."
+        ],
+        [
+          "Câu hỏi Yes/No",
+          "**Am / Is / Are** + S + …?",
+          "Are they ready?"
+        ],
+        [
+          "Câu hỏi Wh-",
+          "Wh- + is / are + S?",
+          "Where is the bank?"
+        ],
+        [
+          "Trả lời ngắn",
+          "Yes, S + am/is/are. / No, S + isn’t/aren’t/’m not.",
+          "Yes, I am. No, he isn’t."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Ghi nhớ",
+      "body": "I → **am**. He / She / It → **is**. You / We / They → **are**. Muốn nói “là, thì, ở” mà không có động từ khác thì dùng to be."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Nhận biết (rất dễ)",
+      "instruction": "Chạm vào dạng của to be (am, is, are) trong mỗi câu.",
+      "items": [
+        {
+          "sentence": "I am from Vietnam.",
+          "answerIndex": 1,
+          "explanation": "I → am. Tôi đến từ Việt Nam."
+        },
+        {
+          "sentence": "She is a nurse.",
+          "answerIndex": 1,
+          "explanation": "She → is. Cô ấy là y tá."
+        },
+        {
+          "sentence": "They are in the classroom.",
+          "answerIndex": 1,
+          "explanation": "They → are. Họ ở trong lớp."
+        },
+        {
+          "sentence": "My brother and I are very tired.",
+          "answerIndex": 4,
+          "explanation": "My brother and I = we → are."
+        },
+        {
+          "sentence": "The books are on the table.",
+          "answerIndex": 2,
+          "explanation": "The books số nhiều → are."
+        },
+        {
+          "sentence": "It isn't cold today.",
+          "answerIndex": 1,
+          "explanation": "isn’t = is not, phủ định của is."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Chọn đáp án đúng (dễ)",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "My name ___ Lan.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": 1,
+          "explanation": "My name là số ít (it) → is."
+        },
+        {
+          "prompt": "We ___ students.",
+          "options": [
+            "is",
+            "am",
+            "are"
+          ],
+          "answer": 2,
+          "explanation": "We → are."
+        },
+        {
+          "prompt": "He ___ not at home.",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "answer": 0,
+          "explanation": "He → is."
+        },
+        {
+          "prompt": "___ you from Da Nang?",
+          "options": [
+            "Is",
+            "Are",
+            "Am"
+          ],
+          "answer": 1,
+          "explanation": "You → Are. Câu hỏi: to be đứng đầu."
+        },
+        {
+          "prompt": "I ___ twenty years old.",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "answer": 2,
+          "explanation": "I → am. Tuổi dùng be."
+        },
+        {
+          "prompt": "The children ___ in the garden.",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "answer": 1,
+          "explanation": "The children số nhiều → are."
+        },
+        {
+          "prompt": "Where ___ your keys?",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "answer": 1,
+          "explanation": "Keys số nhiều → are."
+        },
+        {
+          "prompt": "My mother ___ a doctor.",
+          "options": [
+            "are",
+            "am",
+            "is"
+          ],
+          "answer": 2,
+          "explanation": "My mother = she → is."
+        },
+        {
+          "prompt": "___ she your teacher?",
+          "options": [
+            "Is",
+            "Are",
+            "Am"
+          ],
+          "answer": 0,
+          "explanation": "She → Is."
+        },
+        {
+          "prompt": "It ___ a nice day.",
+          "options": [
+            "are",
+            "is",
+            "am"
+          ],
+          "answer": 1,
+          "explanation": "It → is."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền vào đoạn văn: Minh tự giới thiệu",
+      "instruction": "Minh viết thư làm quen bạn mới. Gõ am, is hoặc are (một từ, không viết tắt) vào chỗ trống.",
+      "items": [
+        {
+          "prompt": "My name ___ Minh.",
+          "answers": [
+            "is"
+          ],
+          "explanation": "My name → is."
+        },
+        {
+          "prompt": "I ___ from Hue.",
+          "answers": [
+            "am"
+          ],
+          "explanation": "I → am."
+        },
+        {
+          "prompt": "I ___ nineteen years old.",
+          "answers": [
+            "am"
+          ],
+          "explanation": "Tuổi: I am nineteen."
+        },
+        {
+          "prompt": "My parents ___ teachers.",
+          "answers": [
+            "are"
+          ],
+          "explanation": "My parents = they → are."
+        },
+        {
+          "prompt": "My sister ___ twelve. She is in grade 7.",
+          "answers": [
+            "is"
+          ],
+          "explanation": "My sister = she → is."
+        },
+        {
+          "prompt": "We ___ not rich, but we are happy.",
+          "answers": [
+            "are"
+          ],
+          "explanation": "We → are."
+        },
+        {
+          "prompt": "___ you a student too?",
+          "answers": [
+            "Are"
+          ],
+          "explanation": "You → Are."
+        },
+        {
+          "prompt": "Hue ___ a beautiful city.",
+          "answers": [
+            "is"
+          ],
+          "explanation": "Hue = it → is."
+        },
+        {
+          "prompt": "My best friends, Nam and Tuan, ___ in my class.",
+          "answers": [
+            "are"
+          ],
+          "explanation": "Nam and Tuan = they → are."
+        },
+        {
+          "prompt": "My house ___ near the river.",
+          "answers": [
+            "is"
+          ],
+          "explanation": "My house = it → is."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô theo đúng thứ tự. Có câu hỏi, câu phủ định và trạng từ chỉ thời gian.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "brothers",
+            "your",
+            "are",
+            "old",
+            "How"
+          ],
+          "answer": "How old are your brothers?",
+          "explanation": "How old + are + chủ ngữ số nhiều?"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "tall",
+            "very",
+            "not",
+            "is",
+            "teacher",
+            "My"
+          ],
+          "answer": "My teacher is not very tall.",
+          "explanation": "Chủ ngữ + is + not + very + tính từ."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "Sunday",
+            "on",
+            "open",
+            "shops",
+            "the",
+            "Are"
+          ],
+          "answer": "Are the shops open on Sunday?",
+          "explanation": "Are + the shops + open + on Sunday?"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "today",
+            "office",
+            "the",
+            "in",
+            "Mr. Tan",
+            "Is"
+          ],
+          "answer": "Is Mr. Tan in the office today?",
+          "explanation": "Is + chủ ngữ + nơi chốn + today?"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "tired",
+            "very",
+            "am",
+            "I",
+            "Today"
+          ],
+          "answer": "Today I am very tired.",
+          "explanation": "Trạng từ today đứng đầu hoặc cuối câu.",
+          "alsoAccept": [
+            "I am very tired today."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "please",
+            "stop",
+            "bus",
+            "nearest",
+            "the",
+            "is",
+            "Where"
+          ],
+          "answer": "Where is the nearest bus stop, please?",
+          "explanation": "Where + is + chủ ngữ số ít?"
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Câu chỉ cần bỏ một từ thì chỉ cần chạm vào từ thừa.",
+      "items": [
+        {
+          "sentence": "She are a nurse.",
+          "wrongIndex": 1,
+          "correction": "is",
+          "explanation": "She → is.",
+          "accepted": [
+            "is",
+            "She is a nurse."
+          ]
+        },
+        {
+          "sentence": "I is a student.",
+          "wrongIndex": 1,
+          "correction": "am",
+          "explanation": "I → am.",
+          "accepted": [
+            "am",
+            "I am a student."
+          ]
+        },
+        {
+          "sentence": "They is my friends.",
+          "wrongIndex": 1,
+          "correction": "are",
+          "explanation": "They → are.",
+          "accepted": [
+            "are",
+            "They are my friends."
+          ]
+        },
+        {
+          "sentence": "Is you from Hanoi?",
+          "wrongIndex": 0,
+          "correction": "Are",
+          "explanation": "You → Are.",
+          "accepted": [
+            "Are",
+            "Are you from Hanoi?"
+          ]
+        },
+        {
+          "sentence": "My sister have twelve years old.",
+          "wrongIndex": 2,
+          "correction": "is",
+          "explanation": "Tuổi dùng be: My sister is twelve.",
+          "accepted": [
+            "is",
+            "My sister is twelve years old."
+          ]
+        },
+        {
+          "sentence": "We am late for class.",
+          "wrongIndex": 1,
+          "correction": "are",
+          "explanation": "We → are.",
+          "accepted": [
+            "are",
+            "We are late for class."
+          ]
+        },
+        {
+          "sentence": "I am agree with you.",
+          "wrongIndex": 1,
+          "correction": "bỏ am",
+          "explanation": "Agree là động từ thường, không đi với am.",
+          "remove": true
+        },
+        {
+          "sentence": "The weather are very hot in July.",
+          "wrongIndex": 2,
+          "correction": "is",
+          "explanation": "The weather là số ít → is.",
+          "accepted": [
+            "is",
+            "The weather is very hot in July."
+          ]
+        },
+        {
+          "sentence": "He is no at home.",
+          "wrongIndex": 2,
+          "correction": "not",
+          "explanation": "Phủ định của to be: is not.",
+          "accepted": [
+            "not",
+            "He is not at home."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch sang tiếng Anh (khó nhất)",
+      "instruction": "Dịch sang tiếng Anh. Kiểm tra: mỗi câu có am/is/are chưa, dạng đã khớp chủ ngữ chưa, not đặt sau to be chưa?",
+      "items": [
+        {
+          "prompt": "Tôi là sinh viên năm hai ở Đại học Kinh tế.",
+          "answers": [
+            "I’m a second-year student at the University of Economics.",
+            "I am a second-year student at the University of Economics",
+            "I am a second year student at the University of Economics",
+            "I am a student in my second year at the University of Economics",
+            "I'm a second year student at the University of Economics",
+            "I'm a student in my second year at the University of Economics"
+          ],
+          "modelAnswer": "I’m a second-year student at the University of Economics.",
+          "hint": "second-year student"
+        },
+        {
+          "prompt": "Cuộc họp lúc 3 giờ chiều, và phòng họp ở tầng hai.",
+          "answers": [
+            "The meeting is at 3 p.m., and the meeting room is on the second floor.",
+            "The meeting is at 3 p.m., and the room is on the second floor",
+            "The meeting is at 3 p.m., and the conference room is on the second floor",
+            "The meeting is at 3 pm, and the meeting room is on the second floor",
+            "The meeting is at 3 pm, and the room is on the second floor",
+            "The meeting is at 3 pm, and the conference room is on the second floor",
+            "The meeting is at three p.m., and the meeting room is on the second floor",
+            "The meeting is at three p.m., and the room is on the second floor",
+            "The meeting is at three p.m., and the conference room is on the second floor",
+            "The meeting is at 3 o'clock, and the meeting room is on the second floor",
+            "The meeting is at 3 o'clock, and the room is on the second floor",
+            "The meeting is at 3 o'clock, and the conference room is on the second floor"
+          ],
+          "modelAnswer": "The meeting is at 3 p.m., and the meeting room is on the second floor.",
+          "hint": "TOEIC: at 3 p.m., on the second floor"
+        },
+        {
+          "prompt": "Gia đình tôi không giàu, nhưng chúng tôi rất hạnh phúc.",
+          "answers": [
+            "My family isn’t rich, but we are very happy.",
+            "My family isn't rich, but we're very happy",
+            "My family is not rich, but we are very happy",
+            "My family is not rich, but we're very happy"
+          ],
+          "modelAnswer": "My family isn’t rich, but we are very happy.",
+          "hint": "isn’t / aren’t"
+        },
+        {
+          "prompt": "Xin lỗi, nhà vệ sinh ở đâu?",
+          "answers": [
+            "Excuse me, where is the restroom?",
+            "Excuse me, where is the toilet",
+            "Excuse me, where is the bathroom",
+            "Excuse me, where is the washroom",
+            "Excuse me, where's the restroom",
+            "Excuse me, where's the toilet",
+            "Excuse me, where's the bathroom",
+            "Excuse me, where's the washroom",
+            "Sorry, where is the restroom",
+            "Sorry, where is the toilet",
+            "Sorry, where is the bathroom",
+            "Sorry, where is the washroom",
+            "Sorry, where's the restroom",
+            "Sorry, where's the toilet",
+            "Sorry, where's the bathroom",
+            "Sorry, where's the washroom",
+            "Where is the restroom, please",
+            "Where is the restroom,",
+            "Where is the toilet, please",
+            "Where is the toilet,",
+            "Where is the bathroom, please",
+            "Where is the bathroom,",
+            "Where is the washroom, please",
+            "Where is the washroom,",
+            "Excuse me, where are the restrooms",
+            "Excuse me, where are the toilets",
+            "Excuse me, where are the bathrooms",
+            "Sorry, where are the restrooms",
+            "Sorry, where are the toilets",
+            "Sorry, where are the bathrooms"
+          ],
+          "modelAnswer": "Excuse me, where is the restroom?",
+          "hint": "Excuse me, where …?"
+        },
+        {
+          "prompt": "Bạn có phải là người quản lý mới không? – Vâng, đúng vậy.",
+          "answers": [
+            "Are you the new manager? Yes, I am."
+          ],
+          "modelAnswer": "Are you the new manager? Yes, I am.",
+          "hint": "Are you …? Yes, I am."
+        },
+        {
+          "prompt": "Tôi đến từ Đà Nẵng. Thành phố của tôi rất đẹp, và người dân ở đó rất thân thiện.",
+          "answers": [
+            "I’m from Da Nang. My city is very beautiful, and the people there are very friendly.",
+            "I am from Da Nang. My city is very beautiful, and the people there are very friendly",
+            "I am from Da Nang. My city is very beautiful, and the people there are very kind",
+            "I am from Da Nang. My city is very beautiful, and the people there are very nice",
+            "I am from Da Nang. My city is very lovely, and the people there are very friendly",
+            "I am from Da Nang. My city is very lovely, and the people there are very kind",
+            "I am from Da Nang. My city is very lovely, and the people there are very nice",
+            "I am from Da Nang. My city is very pretty, and the people there are very friendly",
+            "I am from Da Nang. My city is very pretty, and the people there are very kind",
+            "I am from Da Nang. My city is very pretty, and the people there are very nice",
+            "I am from Da Nang. My hometown is very beautiful, and the people there are very friendly",
+            "I am from Da Nang. My hometown is very beautiful, and the people there are very kind",
+            "I am from Da Nang. My hometown is very beautiful, and the people there are very nice",
+            "I am from Da Nang. My hometown is very lovely, and the people there are very friendly",
+            "I am from Da Nang. My hometown is very lovely, and the people there are very kind",
+            "I am from Da Nang. My hometown is very lovely, and the people there are very nice",
+            "I am from Da Nang. My hometown is very pretty, and the people there are very friendly",
+            "I am from Da Nang. My hometown is very pretty, and the people there are very kind",
+            "I am from Da Nang. My hometown is very pretty, and the people there are very nice",
+            "I am from Danang. My city is very beautiful, and the people there are very friendly",
+            "I am from Danang. My city is very beautiful, and the people there are very kind",
+            "I am from Danang. My city is very beautiful, and the people there are very nice",
+            "I am from Danang. My city is very lovely, and the people there are very friendly",
+            "I am from Danang. My city is very lovely, and the people there are very kind",
+            "I am from Danang. My city is very lovely, and the people there are very nice",
+            "I am from Danang. My city is very pretty, and the people there are very friendly",
+            "I am from Danang. My city is very pretty, and the people there are very kind",
+            "I am from Danang. My city is very pretty, and the people there are very nice",
+            "I am from Danang. My hometown is very beautiful, and the people there are very friendly",
+            "I am from Danang. My hometown is very beautiful, and the people there are very kind",
+            "I am from Danang. My hometown is very beautiful, and the people there are very nice",
+            "I am from Danang. My hometown is very lovely, and the people there are very friendly",
+            "I am from Danang. My hometown is very lovely, and the people there are very kind",
+            "I am from Danang. My hometown is very lovely, and the people there are very nice",
+            "I am from Danang. My hometown is very pretty, and the people there are very friendly",
+            "I am from Danang. My hometown is very pretty, and the people there are very kind",
+            "I am from Danang. My hometown is very pretty, and the people there are very nice",
+            "I'm from Da Nang. My city is very beautiful, and the people there are very kind",
+            "I'm from Da Nang. My city is very beautiful, and the people there are very nice",
+            "I'm from Da Nang. My city is very lovely, and the people there are very friendly",
+            "I'm from Da Nang. My city is very lovely, and the people there are very kind",
+            "I'm from Da Nang. My city is very lovely, and the people there are very nice",
+            "I'm from Da Nang. My city is very pretty, and the people there are very friendly",
+            "I'm from Da Nang. My city is very pretty, and the people there are very kind",
+            "I'm from Da Nang. My city is very pretty, and the people there are very nice",
+            "I'm from Da Nang. My hometown is very beautiful, and the people there are very friendly",
+            "I'm from Da Nang. My hometown is very beautiful, and the people there are very kind",
+            "I'm from Da Nang. My hometown is very beautiful, and the people there are very nice",
+            "I'm from Da Nang. My hometown is very lovely, and the people there are very friendly",
+            "I'm from Da Nang. My hometown is very lovely, and the people there are very kind",
+            "I'm from Da Nang. My hometown is very lovely, and the people there are very nice",
+            "I'm from Da Nang. My hometown is very pretty, and the people there are very friendly",
+            "I'm from Da Nang. My hometown is very pretty, and the people there are very kind",
+            "I'm from Da Nang. My hometown is very pretty, and the people there are very nice",
+            "I'm from Danang. My city is very beautiful, and the people there are very friendly",
+            "I'm from Danang. My city is very beautiful, and the people there are very kind",
+            "I'm from Danang. My city is very beautiful, and the people there are very nice",
+            "I'm from Danang. My city is very lovely, and the people there are very friendly",
+            "I'm from Danang. My city is very lovely, and the people there are very kind",
+            "I'm from Danang. My city is very lovely, and the people there are very nice",
+            "I'm from Danang. My city is very pretty, and the people there are very friendly",
+            "I'm from Danang. My city is very pretty, and the people there are very kind",
+            "I'm from Danang. My city is very pretty, and the people there are very nice",
+            "I'm from Danang. My hometown is very beautiful, and the people there are very friendly",
+            "I'm from Danang. My hometown is very beautiful, and the people there are very kind",
+            "I'm from Danang. My hometown is very beautiful, and the people there are very nice",
+            "I'm from Danang. My hometown is very lovely, and the people there are very friendly",
+            "I'm from Danang. My hometown is very lovely, and the people there are very kind",
+            "I'm from Danang. My hometown is very lovely, and the people there are very nice",
+            "I'm from Danang. My hometown is very pretty, and the people there are very friendly",
+            "I'm from Danang. My hometown is very pretty, and the people there are very kind",
+            "I'm from Danang. My hometown is very pretty, and the people there are very nice"
+          ],
+          "modelAnswer": "I’m from Da Nang. My city is very beautiful, and the people there are very friendly.",
+          "hint": "IELTS Speaking Part 1: Where are you from?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Viết câu trả lời của riêng bạn rồi so với câu mẫu. Tự kiểm tra: am/is/are đã khớp chủ ngữ chưa? Có câu nào thiếu động từ không?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 1: Let’s talk about your hometown. Where is it? Is it a big city or a small town? Trả lời 3 câu, dùng am/is/are.",
+          "rubric": "Có ít nhất 3 câu đủ chủ ngữ và to be. Dùng is cho thành phố/nơi chốn (số ít), are cho people/places số nhiều. Có thêm một tính từ miêu tả (quiet, busy, beautiful).",
+          "sample": "My hometown is Hue. It is a small city in central Vietnam. It is very quiet, and the people there are friendly."
+        },
+        {
+          "prompt": "IELTS Speaking Part 1: Tell me about your family. Viết 3 câu giới thiệu hai người trong gia đình (tên, nghề hoặc tuổi, tính cách).",
+          "rubric": "Dùng is cho từng người, are cho hai người trở lên. Không dùng have để nói tuổi. Không bỏ to be khi đi với tính từ.",
+          "sample": "There are four people in my family. My father is a bus driver, and he is fifty. My mother is a teacher, and she is very kind."
+        },
+        {
+          "prompt": "TOEIC kiểu email: Viết 3 câu giới thiệu bản thân với đồng nghiệp mới (tên, bộ phận, giờ làm việc), dùng am/is/are và có một câu phủ định.",
+          "rubric": "Có I am / I’m, có một câu not (isn’t / aren’t / I’m not). Giờ giấc và nơi chốn đi với is/are.",
+          "sample": "Hello, I’m Lan from the marketing department. My office is on the third floor. I’m not in the office on Fridays."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: am, is, are",
+      "instruction": "Gõ am, is hoặc are.",
+      "items": [
+        {
+          "prompt": "I ___ happy.",
+          "answers": [
+            "am"
+          ],
+          "explanation": "I → am."
+        },
+        {
+          "prompt": "She ___ my friend.",
+          "answers": [
+            "is"
+          ],
+          "explanation": "She → is."
+        },
+        {
+          "prompt": "You ___ right.",
+          "answers": [
+            "are"
+          ],
+          "explanation": "You → are."
+        },
+        {
+          "prompt": "It ___ cold today.",
+          "answers": [
+            "is"
+          ],
+          "explanation": "It → is."
+        },
+        {
+          "prompt": "We ___ students.",
+          "answers": [
+            "are"
+          ],
+          "explanation": "We → are."
+        },
+        {
+          "prompt": "___ he your brother?",
+          "answers": [
+            "Is"
+          ],
+          "explanation": "He → Is."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: phủ định, câu hỏi và trả lời ngắn",
+      "instruction": "Gõ cả cụm ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "She ___ (not) at home. (viết đầy đủ hoặc rút gọn)",
+          "answers": [
+            "is not",
+            "isn’t"
+          ],
+          "explanation": "She + is not = isn’t."
+        },
+        {
+          "prompt": "___ your parents at home? (một từ)",
+          "answers": [
+            "Are"
+          ],
+          "explanation": "Your parents số nhiều → Are."
+        },
+        {
+          "prompt": "I ___ (not) tired. (viết đầy đủ)",
+          "answers": [
+            "am not"
+          ],
+          "explanation": "I am not; không có amn’t."
+        },
+        {
+          "prompt": "Where ___ the keys? (một từ)",
+          "answers": [
+            "are"
+          ],
+          "explanation": "The keys số nhiều → are."
+        },
+        {
+          "prompt": "How old ___ your brother? (một từ)",
+          "answers": [
+            "is"
+          ],
+          "explanation": "Your brother số ít → is."
+        },
+        {
+          "prompt": "Are you a student? – Yes, I ___. (một từ)",
+          "answers": [
+            "am"
+          ],
+          "explanation": "Trả lời ngắn Yes, I am."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: email, thông báo và IELTS",
+      "instruction": "Gõ cả cụm ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "Mr. Lee ___ out of the office today, so please call his assistant.",
+          "answers": [
+            "is"
+          ],
+          "explanation": "Mr. Lee số ít → is."
+        },
+        {
+          "prompt": "Our new products ___ available in all stores.",
+          "answers": [
+            "are"
+          ],
+          "explanation": "Products số nhiều → are."
+        },
+        {
+          "prompt": "___ the flight to Sydney delayed? (một từ)",
+          "answers": [
+            "Is"
+          ],
+          "explanation": "The flight số ít → Is."
+        },
+        {
+          "prompt": "The results of the survey ___ surprising.",
+          "answers": [
+            "are"
+          ],
+          "explanation": "Results là chủ ngữ chính, số nhiều → are."
+        },
+        {
+          "prompt": "Applicants ___ required to submit a CV.",
+          "answers": [
+            "are"
+          ],
+          "explanation": "Applicants số nhiều → are."
+        },
+        {
+          "prompt": "The reservation ___ not confirmed yet.",
+          "answers": [
+            "is"
+          ],
+          "explanation": "The reservation số ít → is."
+        }
+      ]
+    }
+  ]
+}

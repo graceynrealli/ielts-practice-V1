@@ -1,0 +1,1086 @@
+{
+  "id": "a1-03-mao-tu-a-an-the",
+  "slug": "mao-tu-a-an-the",
+  "title": "Bài 03: Mạo từ a, an, the",
+  "level": "A1",
+  "order": 3,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Mạo từ là gì, và vì sao người Việt hay quên?",
+      "body": "Mạo từ (**a, an, the**) đứng trước danh từ để cho biết người nghe đang nói về **một cái bất kỳ** hay **một cái cụ thể**. Tiếng Việt không có mạo từ: “Tôi có xe”, “Mặt trời nóng”. Tiếng Anh thì danh từ đếm được số ít **gần như luôn cần** một mạo từ hoặc một từ hạn định (my, this…) đứng trước."
+    },
+    {
+      "type": "table",
+      "title": "Ba lựa chọn",
+      "headers": [
+        "Mạo từ",
+        "Dùng khi",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "**a / an**",
+          "một cái bất kỳ, nhắc lần đầu, danh từ đếm được số ít",
+          "I have a dog."
+        ],
+        [
+          "**the**",
+          "cái cụ thể, người nghe đã biết, hoặc chỉ có một",
+          "The dog is black."
+        ],
+        [
+          "**không có mạo từ**",
+          "danh từ số nhiều hoặc không đếm được nói chung; tên riêng; bữa ăn, môn thể thao, ngôn ngữ",
+          "I like dogs. I drink water."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "A hay An? Nhìn vào ÂM đầu, không phải chữ cái đầu",
+      "body": "**A** đứng trước từ bắt đầu bằng **âm phụ âm**. **An** đứng trước từ bắt đầu bằng **âm nguyên âm** (a, e, i, o, u được đọc ra)."
+    },
+    {
+      "type": "example",
+      "en": "a book, a table, a teacher",
+      "vi": "một quyển sách, một cái bàn, một giáo viên",
+      "note": "b, t đều là phụ âm"
+    },
+    {
+      "type": "example",
+      "en": "an apple, an egg, an umbrella",
+      "vi": "một quả táo, một quả trứng, một cái ô",
+      "note": "a, e, u là nguyên âm"
+    },
+    {
+      "type": "example",
+      "en": "an hour, an honest man",
+      "vi": "một giờ, một người trung thực",
+      "note": "chữ h câm, đọc như /aʊə/ và /ɒ/ → dùng an"
+    },
+    {
+      "type": "example",
+      "en": "a university, a European country",
+      "vi": "một trường đại học, một nước châu Âu",
+      "note": "u đọc /juː/ (như “yu”) → âm phụ âm → dùng a"
+    },
+    {
+      "type": "text",
+      "title": "Dùng a/an: một cái bất kỳ",
+      "body": "A/an dùng khi (1) nhắc đến một thứ lần đầu, (2) nói nghề nghiệp hoặc loại (She is a nurse), (3) nghĩa “mỗi” trong tần suất (twice a week)."
+    },
+    {
+      "type": "example",
+      "en": "I bought a new phone.",
+      "vi": "Tôi mua một chiếc điện thoại mới.",
+      "note": "lần đầu nhắc đến"
+    },
+    {
+      "type": "example",
+      "en": "My father is an engineer.",
+      "vi": "Bố tôi là kỹ sư.",
+      "note": "nghề nghiệp cần a/an"
+    },
+    {
+      "type": "example",
+      "en": "I go to the gym three times a week.",
+      "vi": "Tôi đến phòng tập ba lần một tuần."
+    },
+    {
+      "type": "text",
+      "title": "Dùng the: cái cụ thể, người nghe biết là cái nào",
+      "body": "The dùng với danh từ số ít, số nhiều hoặc không đếm được, khi (1) đã nhắc ở câu trước, (2) cả hai người đều biết là cái nào, (3) chỉ có một (the sun, the moon), (4) so sánh nhất (the best, the tallest), (5) tên nhạc cụ (play the piano), (6) một số tên địa lý (the UK, the Mekong River)."
+    },
+    {
+      "type": "example",
+      "en": "I saw a film yesterday. The film was great.",
+      "vi": "Hôm qua tôi xem một bộ phim. Bộ phim đó rất hay.",
+      "note": "a → the (đã nhắc)"
+    },
+    {
+      "type": "example",
+      "en": "Please close the door.",
+      "vi": "Làm ơn đóng cửa lại.",
+      "note": "cả hai đều biết cửa nào"
+    },
+    {
+      "type": "example",
+      "en": "The sun rises in the east.",
+      "vi": "Mặt trời mọc ở phía đông.",
+      "note": "chỉ có một"
+    },
+    {
+      "type": "example",
+      "en": "She is the best student in my class.",
+      "vi": "Cô ấy là học sinh giỏi nhất lớp tôi.",
+      "note": "so sánh nhất"
+    },
+    {
+      "type": "example",
+      "en": "He plays the guitar.",
+      "vi": "Anh ấy chơi guitar.",
+      "note": "nhạc cụ"
+    },
+    {
+      "type": "text",
+      "title": "Không dùng mạo từ",
+      "body": "Không cần mạo từ khi **nói chung** với danh từ số nhiều hoặc không đếm được, và với:\n- tên người, tên thành phố, quốc gia đa số: Lan, Hue, Vietnam\n- bữa ăn: have breakfast, lunch, dinner\n- môn thể thao, ngôn ngữ, môn học: play football, speak English, study math\n- cụm cố định: go to school / bed / work, go home, by bus"
+    },
+    {
+      "type": "example",
+      "en": "I like cats. / Coffee is popular in Vietnam.",
+      "vi": "Tôi thích mèo. / Cà phê phổ biến ở Việt Nam.",
+      "note": "nói chung, không mạo từ"
+    },
+    {
+      "type": "example",
+      "en": "We have lunch at noon.",
+      "vi": "Chúng tôi ăn trưa vào buổi trưa."
+    },
+    {
+      "type": "example",
+      "en": "She goes to school by bike.",
+      "vi": "Cô ấy đi học bằng xe đạp.",
+      "note": "đi học (học sinh) → không có the"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Speaking**: lần đầu nói a/an (“I live in a small apartment”), lần hai nói the (“The apartment has two bedrooms”). Thiếu mạo từ là lỗi ngữ pháp thường gặp nhất ở band 5 đến 6.\n**TOEIC Part 5**: điền a / an / the vào chỗ trống (“We are looking for ___ experienced manager”: an). Nhìn âm đầu của từ ngay sau chỗ trống."
+    },
+    {
+      "type": "table",
+      "title": "Dấu hiệu nhận biết",
+      "headers": [
+        "Bạn thấy…",
+        "Dùng",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Danh từ đếm được số ít, nhắc lần đầu",
+          "**a / an**",
+          "I have a sister."
+        ],
+        [
+          "Nhắc lại đúng thứ đó lần hai",
+          "**the**",
+          "I bought a laptop. The laptop is light."
+        ],
+        [
+          "**best, tallest, first, only, same**",
+          "**the**",
+          "the first day, the only way"
+        ],
+        [
+          "Nghề nghiệp sau to be",
+          "**a / an**",
+          "He is a pilot."
+        ],
+        [
+          "Danh từ số nhiều hoặc không đếm được, nói chung",
+          "**không mạo từ**",
+          "Children need sleep."
+        ],
+        [
+          "Chỉ có một trên đời: sun, moon, sky, world",
+          "**the**",
+          "the sun, the sky"
+        ],
+        [
+          "Bữa ăn, môn thể thao, ngôn ngữ",
+          "**không mạo từ**",
+          "play tennis, have dinner"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "I have car.",
+          "I have a car.",
+          "Danh từ đếm được số ít cần a/an."
+        ],
+        [
+          "She is teacher.",
+          "She is a teacher.",
+          "Nghề nghiệp cần a/an."
+        ],
+        [
+          "I have a umbrella.",
+          "I have an umbrella.",
+          "Umbrella bắt đầu bằng âm nguyên âm → an."
+        ],
+        [
+          "He is an university student.",
+          "He is a university student.",
+          "University bắt đầu bằng âm /j/ → a."
+        ],
+        [
+          "Sun is hot.",
+          "The sun is hot.",
+          "Chỉ có một mặt trời → the."
+        ],
+        [
+          "I play the football.",
+          "I play football.",
+          "Môn thể thao không có the."
+        ],
+        [
+          "I like the music.",
+          "I like music.",
+          "Nói chung, không mạo từ."
+        ],
+        [
+          "I go to the school every day. (tôi là học sinh)",
+          "I go to school every day.",
+          "Đi học (mục đích) không có the."
+        ],
+        [
+          "I have a dinner at 7.",
+          "I have dinner at 7.",
+          "Bữa ăn không có a."
+        ],
+        [
+          "I play guitar.",
+          "I play the guitar.",
+          "Nhạc cụ thường có the."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Trường hợp",
+        "Mạo từ",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Lần đầu, bất kỳ, số ít",
+          "a / an",
+          "a pen, an egg"
+        ],
+        [
+          "Đã biết, cụ thể, duy nhất",
+          "the",
+          "the pen on the desk"
+        ],
+        [
+          "Số nhiều, không đếm được, nói chung",
+          "(không có)",
+          "pens, water"
+        ],
+        [
+          "Nghề nghiệp",
+          "a / an",
+          "a nurse, an actor"
+        ],
+        [
+          "So sánh nhất, thứ tự",
+          "the",
+          "the best, the second"
+        ],
+        [
+          "Bữa ăn, môn thể thao, ngôn ngữ",
+          "(không có)",
+          "lunch, tennis, English"
+        ],
+        [
+          "Nhạc cụ",
+          "the",
+          "the piano"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Ghi nhớ",
+      "body": "Hỏi ba câu: (1) Danh từ đếm được số ít? Nếu có thì cần a/an/the. (2) Người nghe biết là cái nào chưa? Rồi thì **the**, chưa thì **a/an**. (3) Số nhiều hoặc không đếm được nói chung? Không mạo từ."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Nhận biết (rất dễ)",
+      "instruction": "Chạm vào MẠO TỪ (a, an, the) trong mỗi câu.",
+      "items": [
+        {
+          "sentence": "I have a dog.",
+          "answerIndex": 2,
+          "explanation": "A dog: một con chó bất kỳ."
+        },
+        {
+          "sentence": "She is an engineer.",
+          "answerIndex": 2,
+          "explanation": "Engineer bắt đầu bằng âm nguyên âm → an."
+        },
+        {
+          "sentence": "The sun is hot today.",
+          "answerIndex": 0,
+          "explanation": "The sun: chỉ có một mặt trời."
+        },
+        {
+          "sentence": "We live in a small house.",
+          "answerIndex": 3,
+          "explanation": "A small house: một ngôi nhà nhỏ."
+        },
+        {
+          "sentence": "He eats an apple every day.",
+          "answerIndex": 2,
+          "explanation": "Apple bắt đầu bằng nguyên âm → an."
+        },
+        {
+          "sentence": "Please open the window.",
+          "answerIndex": 2,
+          "explanation": "The window: cả hai biết cửa sổ nào."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Chọn đáp án đúng (dễ)",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "Lan is ___ teacher. (giới thiệu nghề nghiệp)",
+          "options": [
+            "a",
+            "an",
+            "(không dùng mạo từ)"
+          ],
+          "answer": 0,
+          "explanation": "Nghề nghiệp, teacher bắt đầu bằng phụ âm → a."
+        },
+        {
+          "prompt": "I have ___ umbrella.",
+          "options": [
+            "a",
+            "an",
+            "the"
+          ],
+          "answer": 1,
+          "explanation": "Umbrella bắt đầu bằng nguyên âm → an."
+        },
+        {
+          "prompt": "___ moon is bright tonight.",
+          "options": [
+            "A",
+            "An",
+            "The"
+          ],
+          "answer": 2,
+          "explanation": "Chỉ có một mặt trăng → the."
+        },
+        {
+          "prompt": "He works in ___ hospital near my house. (lần đầu nhắc đến)",
+          "options": [
+            "a",
+            "an",
+            "the"
+          ],
+          "answer": 0,
+          "explanation": "Lần đầu nhắc đến → a."
+        },
+        {
+          "prompt": "I saw a film yesterday. ___ film was great.",
+          "options": [
+            "A",
+            "An",
+            "The"
+          ],
+          "answer": 2,
+          "explanation": "Nhắc lại lần hai → the."
+        },
+        {
+          "prompt": "We need ___ hour to finish.",
+          "options": [
+            "a",
+            "an",
+            "the"
+          ],
+          "answer": 1,
+          "explanation": "Hour có h câm, đọc /aʊə/ → an."
+        },
+        {
+          "prompt": "My brother studies at ___ university. (một trường đại học nào đó)",
+          "options": [
+            "a",
+            "an",
+            "the"
+          ],
+          "answer": 0,
+          "explanation": "University đọc /juː/ → a."
+        },
+        {
+          "prompt": "I like ___ music. (nói chung)",
+          "options": [
+            "a",
+            "the",
+            "(không dùng mạo từ)"
+          ],
+          "answer": 2,
+          "explanation": "Nói chung về âm nhạc → không mạo từ."
+        },
+        {
+          "prompt": "Please pass me ___ salt. (cả hai cùng nhìn thấy lọ muối)",
+          "options": [
+            "a",
+            "the",
+            "(không dùng mạo từ)"
+          ],
+          "answer": 1,
+          "explanation": "Cái cụ thể, người nghe biết → the."
+        },
+        {
+          "prompt": "She is ___ tallest girl in the class.",
+          "options": [
+            "a",
+            "an",
+            "the"
+          ],
+          "answer": 2,
+          "explanation": "So sánh nhất → the."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền đoạn văn: căn phòng của Nam",
+      "instruction": "Gõ a, an hoặc the. Nếu không cần mạo từ, gõ x.",
+      "items": [
+        {
+          "prompt": "I live in ___ old house near the river.",
+          "answers": [
+            "an"
+          ],
+          "explanation": "Old bắt đầu bằng nguyên âm → an."
+        },
+        {
+          "prompt": "There is ___ desk and a chair in my room.",
+          "answers": [
+            "a"
+          ],
+          "explanation": "Lần đầu nhắc đến → a."
+        },
+        {
+          "prompt": "___ desk is next to the window.",
+          "answers": [
+            "The"
+          ],
+          "explanation": "Nhắc lần hai → The."
+        },
+        {
+          "prompt": "I have ___ laptop. It is very light.",
+          "answers": [
+            "a"
+          ],
+          "explanation": "Lần đầu nhắc đến → a."
+        },
+        {
+          "prompt": "I use ___ laptop to study English every night.",
+          "answers": [
+            "the"
+          ],
+          "explanation": "Đã nhắc ở câu trước → the."
+        },
+        {
+          "prompt": "I like listening to ___ music while I study.",
+          "answers": [
+            "x",
+            "-"
+          ],
+          "explanation": "Nói chung về âm nhạc → không mạo từ."
+        },
+        {
+          "prompt": "My brother plays ___ piano in the evening.",
+          "answers": [
+            "the",
+            "x"
+          ],
+          "explanation": "Nhạc cụ → the."
+        },
+        {
+          "prompt": "He is ___ engineer, and he works at night.",
+          "answers": [
+            "an"
+          ],
+          "explanation": "Nghề nghiệp, engineer bắt đầu bằng nguyên âm → an."
+        },
+        {
+          "prompt": "After dinner, I go to ___ bed at eleven.",
+          "answers": [
+            "x",
+            "-"
+          ],
+          "explanation": "Cụm cố định go to bed, không mạo từ."
+        },
+        {
+          "prompt": "I always do ___ homework before dinner.",
+          "answers": [
+            "x",
+            "-"
+          ],
+          "explanation": "Homework không đếm được, nói chung → không mạo từ."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô theo đúng thứ tự. Có a, an, the và câu có hai vế.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "laptop",
+            "old",
+            "an",
+            "and",
+            "phone",
+            "new",
+            "a",
+            "have",
+            "I"
+          ],
+          "answer": "I have a new phone and an old laptop.",
+          "explanation": "a new phone, an old laptop.",
+          "alsoAccept": [
+            "I have an old laptop and a new phone."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "east",
+            "the",
+            "in",
+            "rises",
+            "sun",
+            "The"
+          ],
+          "answer": "The sun rises in the east.",
+          "explanation": "the sun, the east."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "please",
+            "window",
+            "the",
+            "open",
+            "you",
+            "Could"
+          ],
+          "answer": "Could you open the window, please?",
+          "explanation": "The window: cả hai biết cửa sổ nào."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "school",
+            "after",
+            "guitar",
+            "the",
+            "plays",
+            "He"
+          ],
+          "answer": "He plays the guitar after school.",
+          "explanation": "the guitar; after school không mạo từ.",
+          "alsoAccept": [
+            "After school he plays the guitar."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "great",
+            "was",
+            "film",
+            "the",
+            "and",
+            "film",
+            "a",
+            "saw",
+            "I",
+            "Yesterday"
+          ],
+          "answer": "Yesterday I saw a film, and the film was great.",
+          "explanation": "a film (lần đầu), the film (lần hai).",
+          "alsoAccept": [
+            "I saw a film yesterday, and the film was great."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "centre",
+            "city",
+            "the",
+            "in",
+            "driver",
+            "a",
+            "as",
+            "works",
+            "father",
+            "My"
+          ],
+          "answer": "My father works as a driver in the city centre.",
+          "explanation": "as a driver; the city centre.",
+          "alsoAccept": [
+            "In the city centre my father works as a driver."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Câu chỉ cần bỏ một từ thì chỉ cần chạm vào từ thừa.",
+      "items": [
+        {
+          "sentence": "She is teacher.",
+          "wrongIndex": 2,
+          "correction": "a teacher",
+          "explanation": "Nghề nghiệp cần a: a teacher.",
+          "accepted": [
+            "a teacher",
+            "She is a teacher."
+          ]
+        },
+        {
+          "sentence": "I have a umbrella.",
+          "wrongIndex": 2,
+          "correction": "an",
+          "explanation": "Umbrella → an.",
+          "accepted": [
+            "an",
+            "I have an umbrella."
+          ]
+        },
+        {
+          "sentence": "He is an university student.",
+          "wrongIndex": 2,
+          "correction": "a",
+          "explanation": "University đọc /juː/ → a.",
+          "accepted": [
+            "a",
+            "He is a university student."
+          ]
+        },
+        {
+          "sentence": "Sun is hot in summer.",
+          "wrongIndex": 0,
+          "correction": "The sun",
+          "explanation": "Cần the: The sun.",
+          "accepted": [
+            "The sun",
+            "The sun is hot in summer."
+          ]
+        },
+        {
+          "sentence": "I play the football every Sunday.",
+          "wrongIndex": 2,
+          "correction": "bỏ the",
+          "explanation": "Môn thể thao không dùng the.",
+          "remove": true
+        },
+        {
+          "sentence": "She goes to the school by bike.",
+          "wrongIndex": 3,
+          "correction": "bỏ the",
+          "explanation": "Đi học → go to school, không the.",
+          "remove": true
+        },
+        {
+          "sentence": "Lan is a best student in the class.",
+          "wrongIndex": 2,
+          "correction": "the",
+          "explanation": "So sánh nhất → the best.",
+          "accepted": [
+            "the",
+            "Lan is the best student in the class."
+          ]
+        },
+        {
+          "sentence": "I like the cats in general.",
+          "wrongIndex": 2,
+          "correction": "bỏ the",
+          "explanation": "Nói chung về mèo → không mạo từ.",
+          "remove": true
+        },
+        {
+          "sentence": "We saw an elephant. An elephant was very big.",
+          "wrongIndex": 4,
+          "correction": "The",
+          "explanation": "Nhắc lần hai → The elephant.",
+          "accepted": [
+            "The",
+            "We saw an elephant. The elephant was very big."
+          ]
+        },
+        {
+          "sentence": "She wants a orange.",
+          "wrongIndex": 2,
+          "correction": "an",
+          "explanation": "Orange bắt đầu bằng nguyên âm → an.",
+          "accepted": [
+            "an",
+            "She wants an orange."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch sang tiếng Anh (khó nhất)",
+      "instruction": "Dịch sang tiếng Anh. Kiểm tra: danh từ số ít đếm được đã có a/an/the chưa? Lần đầu a/an, lần hai the, nói chung không mạo từ?",
+      "items": [
+        {
+          "prompt": "Tôi muốn đặt một phòng đôi cho hai đêm.",
+          "answers": [
+            "I would like to book a double room for two nights.",
+            "I would like to book a double room for 2 nights",
+            "I would like to reserve a double room for two nights",
+            "I would like to reserve a double room for 2 nights",
+            "I'd like to book a double room for two nights",
+            "I'd like to book a double room for 2 nights",
+            "I'd like to reserve a double room for two nights",
+            "I'd like to reserve a double room for 2 nights",
+            "I want to book a double room for two nights",
+            "I want to book a double room for 2 nights",
+            "I want to reserve a double room for two nights",
+            "I want to reserve a double room for 2 nights",
+            "Could I book a double room for two nights",
+            "Could I book a double room for 2 nights",
+            "Could I reserve a double room for two nights",
+            "Could I reserve a double room for 2 nights"
+          ],
+          "modelAnswer": "I would like to book a double room for two nights.",
+          "hint": "TOEIC: đặt phòng"
+        },
+        {
+          "prompt": "Mặt trời mọc ở hướng đông và lặn ở hướng tây.",
+          "answers": [
+            "The sun rises in the east and sets in the west.",
+            "The sun rises in the east, and it sets in the west"
+          ],
+          "modelAnswer": "The sun rises in the east and sets in the west.",
+          "hint": "the sun, the east, the west"
+        },
+        {
+          "prompt": "Chị tôi là một kế toán, và chị ấy làm việc ở một ngân hàng lớn.",
+          "answers": [
+            "My sister is an accountant, and she works at a big bank.",
+            "My sister is an accountant, and she works at a large bank",
+            "My sister is an accountant, and she works in a big bank",
+            "My sister is an accountant, and she works in a large bank",
+            "My sister is an accountant, and she works for a big bank",
+            "My sister is an accountant, and she works for a large bank",
+            "My older sister is an accountant, and she works at a big bank",
+            "My older sister is an accountant, and she works at a large bank",
+            "My older sister is an accountant, and she works in a big bank",
+            "My older sister is an accountant, and she works in a large bank",
+            "My older sister is an accountant, and she works for a big bank",
+            "My older sister is an accountant, and she works for a large bank",
+            "My sister is an accountant, and she's working at a big bank",
+            "My sister is an accountant, and she's working at a large bank",
+            "My sister is an accountant, and she's working in a big bank",
+            "My sister is an accountant, and she's working in a large bank",
+            "My sister is an accountant, and she's working for a big bank",
+            "My sister is an accountant, and she's working for a large bank"
+          ],
+          "modelAnswer": "My sister is an accountant, and she works at a big bank.",
+          "hint": "an accountant, a big bank"
+        },
+        {
+          "prompt": "Tôi chơi bóng đá vào cuối tuần, và em trai tôi chơi piano.",
+          "answers": [
+            "I play football on weekends, and my brother plays the piano.",
+            "I play football on weekends, and my younger brother plays the piano",
+            "I play football on weekends, and my little brother plays the piano",
+            "I play football at weekends, and my younger brother plays the piano",
+            "I play football at weekends, and my little brother plays the piano",
+            "I play football at weekends, and my brother plays the piano",
+            "I play football at the weekend, and my younger brother plays the piano",
+            "I play football at the weekend, and my little brother plays the piano",
+            "I play football at the weekend, and my brother plays the piano",
+            "I play football on the weekend, and my younger brother plays the piano",
+            "I play football on the weekend, and my little brother plays the piano",
+            "I play football on the weekend, and my brother plays the piano",
+            "I play football on the weekends, and my younger brother plays the piano",
+            "I play football on the weekends, and my little brother plays the piano",
+            "I play football on the weekends, and my brother plays the piano",
+            "I play soccer on weekends, and my younger brother plays the piano",
+            "I play soccer on weekends, and my little brother plays the piano",
+            "I play soccer on weekends, and my brother plays the piano",
+            "I play soccer at weekends, and my younger brother plays the piano",
+            "I play soccer at weekends, and my little brother plays the piano",
+            "I play soccer at weekends, and my brother plays the piano",
+            "I play soccer at the weekend, and my younger brother plays the piano",
+            "I play soccer at the weekend, and my little brother plays the piano",
+            "I play soccer at the weekend, and my brother plays the piano",
+            "I play soccer on the weekend, and my younger brother plays the piano",
+            "I play soccer on the weekend, and my little brother plays the piano",
+            "I play soccer on the weekend, and my brother plays the piano",
+            "I play soccer on the weekends, and my younger brother plays the piano",
+            "I play soccer on the weekends, and my little brother plays the piano",
+            "I play soccer on the weekends, and my brother plays the piano"
+          ],
+          "modelAnswer": "I play football on weekends, and my brother plays the piano.",
+          "hint": "play football (không mạo từ), the piano"
+        },
+        {
+          "prompt": "Cuộc họp bắt đầu sau một giờ nữa. Đây là chương trình họp.",
+          "answers": [
+            "The meeting starts in an hour. Here is the agenda.",
+            "The meeting starts in an hour. Here's the agenda",
+            "The meeting starts in an hour. This is the agenda",
+            "The meeting starts in one hour. Here is the agenda",
+            "The meeting starts in one hour. Here's the agenda",
+            "The meeting starts in one hour. This is the agenda",
+            "The meeting starts in 1 hour. Here is the agenda",
+            "The meeting starts in 1 hour. Here's the agenda",
+            "The meeting starts in 1 hour. This is the agenda",
+            "The meeting will start in an hour. Here is the agenda",
+            "The meeting will start in an hour. Here's the agenda",
+            "The meeting will start in an hour. This is the agenda",
+            "The meeting will start in one hour. Here is the agenda",
+            "The meeting will start in one hour. Here's the agenda",
+            "The meeting will start in one hour. This is the agenda",
+            "The meeting will start in 1 hour. Here is the agenda",
+            "The meeting will start in 1 hour. Here's the agenda",
+            "The meeting will start in 1 hour. This is the agenda"
+          ],
+          "modelAnswer": "The meeting starts in an hour. Here is the agenda.",
+          "hint": "TOEIC: in an hour, the agenda"
+        },
+        {
+          "prompt": "Hà Nội là thủ đô của Việt Nam, và là một thành phố rất sôi động.",
+          "answers": [
+            "Hanoi is the capital of Vietnam, and it is a very lively city.",
+            "Hanoi is the capital of Vietnam, and it is a very busy city",
+            "Hanoi is the capital of Vietnam, and it is a very vibrant city",
+            "Hanoi is the capital of Vietnam, and it is a very exciting city",
+            "Hanoi is the capital of Vietnam, and it's a very lively city",
+            "Hanoi is the capital of Vietnam, and it's a very busy city",
+            "Hanoi is the capital of Vietnam, and it's a very vibrant city",
+            "Hanoi is the capital of Vietnam, and it's a very exciting city",
+            "Ha Noi is the capital of Vietnam, and it is a very lively city",
+            "Ha Noi is the capital of Vietnam, and it is a very busy city",
+            "Ha Noi is the capital of Vietnam, and it is a very vibrant city",
+            "Ha Noi is the capital of Vietnam, and it is a very exciting city",
+            "Ha Noi is the capital of Vietnam, and it's a very lively city",
+            "Ha Noi is the capital of Vietnam, and it's a very busy city",
+            "Ha Noi is the capital of Vietnam, and it's a very vibrant city",
+            "Ha Noi is the capital of Vietnam, and it's a very exciting city",
+            "Hanoi is the capital of Vietnam, and a very lively city",
+            "Hanoi is the capital of Vietnam, and a very busy city",
+            "Hanoi is the capital of Vietnam, and a very vibrant city",
+            "Hanoi is the capital of Vietnam, and a very exciting city",
+            "Ha Noi is the capital of Vietnam, and a very lively city",
+            "Ha Noi is the capital of Vietnam, and a very busy city",
+            "Ha Noi is the capital of Vietnam, and a very vibrant city",
+            "Ha Noi is the capital of Vietnam, and a very exciting city"
+          ],
+          "modelAnswer": "Hanoi is the capital of Vietnam, and it is a very lively city.",
+          "hint": "the capital of …, a very lively city"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Viết câu trả lời của riêng bạn rồi so với câu mẫu. Tự kiểm tra: mỗi danh từ số ít đếm được đã có mạo từ chưa? Lần đầu a/an, lần hai the?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 1: Can you describe the place where you live? Trả lời 3 câu, nhắc một thứ lần đầu bằng a/an và lần hai bằng the.",
+          "rubric": "Có a/an khi nhắc lần đầu (a flat, an apartment), the khi nhắc lại. Không thiếu mạo từ trước danh từ đếm được số ít. Không dùng the với danh từ nói chung.",
+          "sample": "I live in a small flat in the city centre. The flat has two bedrooms and a balcony. I like the balcony because it is quiet."
+        },
+        {
+          "prompt": "IELTS Speaking Part 1: What do you do? Viết 3 câu về công việc hoặc việc học của bạn.",
+          "rubric": "a/an trước nghề nghiệp hoặc nơi làm việc lần đầu. Không dùng the với môn học hoặc ngôn ngữ nói chung.",
+          "sample": "I am a student at a university in Hanoi. I study English and economics. The university is not far from my house."
+        },
+        {
+          "prompt": "TOEIC kiểu email: Viết 3 câu đề nghị đặt một phòng họp cho ngày thứ Ba.",
+          "rubric": "a/an cho lần đầu (a meeting room), the cho cái cụ thể (the room, the projector). Danh từ không đếm được (equipment) không có a.",
+          "sample": "I would like to book a meeting room for Tuesday morning. We need a projector and a whiteboard. Please confirm the time and the room number."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: a, an hoặc the",
+      "instruction": "Gõ a, an hoặc the.",
+      "items": [
+        {
+          "prompt": "I have ___ egg for breakfast.",
+          "answers": [
+            "an"
+          ],
+          "explanation": "Egg → an."
+        },
+        {
+          "prompt": "She is ___ nurse.",
+          "answers": [
+            "a"
+          ],
+          "explanation": "Nurse → a."
+        },
+        {
+          "prompt": "___ moon is beautiful tonight.",
+          "answers": [
+            "The"
+          ],
+          "explanation": "Chỉ có một → The."
+        },
+        {
+          "prompt": "He is ___ honest man.",
+          "answers": [
+            "an"
+          ],
+          "explanation": "Honest có h câm → an."
+        },
+        {
+          "prompt": "This is ___ best cake ever.",
+          "answers": [
+            "the"
+          ],
+          "explanation": "So sánh nhất → the."
+        },
+        {
+          "prompt": "I need ___ umbrella.",
+          "answers": [
+            "an"
+          ],
+          "explanation": "Umbrella → an."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: a, an, the hoặc x",
+      "instruction": "Gõ a, an hoặc the. Nếu không cần mạo từ, gõ x.",
+      "items": [
+        {
+          "prompt": "My sister plays ___ violin.",
+          "answers": [
+            "the",
+            "x"
+          ],
+          "explanation": "Nhạc cụ → the."
+        },
+        {
+          "prompt": "I go to ___ work by bus.",
+          "answers": [
+            "x",
+            "-"
+          ],
+          "explanation": "go to work, không mạo từ."
+        },
+        {
+          "prompt": "We had ___ lunch at noon.",
+          "answers": [
+            "x",
+            "-"
+          ],
+          "explanation": "Bữa ăn, không mạo từ."
+        },
+        {
+          "prompt": "Is there ___ bank near here?",
+          "answers": [
+            "a"
+          ],
+          "explanation": "Hỏi một ngân hàng bất kỳ → a."
+        },
+        {
+          "prompt": "He asked me a question, but I couldn’t answer ___ question.",
+          "answers": [
+            "the"
+          ],
+          "explanation": "Nhắc lần hai → the."
+        },
+        {
+          "prompt": "Lan has ___ MBA from a foreign university.",
+          "answers": [
+            "an"
+          ],
+          "explanation": "MBA đọc /em-bi-ei/, âm đầu là nguyên âm → an."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: TOEIC và IELTS",
+      "instruction": "Gõ a, an, the hoặc x (không mạo từ).",
+      "items": [
+        {
+          "prompt": "We are looking for ___ experienced sales manager.",
+          "answers": [
+            "an"
+          ],
+          "explanation": "Experienced bắt đầu bằng nguyên âm → an."
+        },
+        {
+          "prompt": "Please fill out ___ attached form and return it by Friday.",
+          "answers": [
+            "the"
+          ],
+          "explanation": "Biểu mẫu đã đính kèm, cả hai biết → the."
+        },
+        {
+          "prompt": "The company is moving to ___ new building next month. (một tòa nhà nào đó)",
+          "answers": [
+            "a"
+          ],
+          "explanation": "Một tòa nhà mới, lần đầu → a."
+        },
+        {
+          "prompt": "I’d like to make ___ appointment with Dr. Lee.",
+          "answers": [
+            "an"
+          ],
+          "explanation": "Appointment → an."
+        },
+        {
+          "prompt": "She has been working at ___ same firm for ten years.",
+          "answers": [
+            "the"
+          ],
+          "explanation": "Same luôn đi với the."
+        },
+        {
+          "prompt": "We are offering ___ discount on all items this week.",
+          "answers": [
+            "a"
+          ],
+          "explanation": "Discount đếm được số ít, lần đầu nhắc đến → a."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1080 @@
+{
+  "id": "a1-02-dai-tu-nhan-xung",
+  "slug": "dai-tu-nhan-xung",
+  "title": "Bài 02: Đại từ nhân xưng và đại từ tân ngữ",
+  "level": "A1",
+  "order": 2,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Đại từ là từ thay cho danh từ",
+      "body": "Thay vì nói “Lan likes Lan’s bag” ta nói “Lan likes **her** bag”. Đại từ giúp câu gọn và không lặp.\nTiếng Anh có hai bộ đại từ cho cùng một người: bộ **làm chủ ngữ** (I, he, she…) đứng trước động từ, và bộ **làm tân ngữ** (me, him, her…) đứng sau động từ hoặc sau giới từ. Tiếng Việt chỉ dùng một từ “tôi” cho cả hai chỗ, nên người Việt hay nhầm."
+    },
+    {
+      "type": "table",
+      "title": "Hai bộ đại từ",
+      "headers": [
+        "Ngôi",
+        "Chủ ngữ (trước động từ)",
+        "Tân ngữ (sau động từ, giới từ)",
+        "Nghĩa"
+      ],
+      "rows": [
+        [
+          "Tôi",
+          "**I**",
+          "**me**",
+          "tôi"
+        ],
+        [
+          "Bạn, các bạn",
+          "**you**",
+          "**you**",
+          "bạn / các bạn (giống nhau)"
+        ],
+        [
+          "Anh ấy",
+          "**he**",
+          "**him**",
+          "anh ấy, ông ấy, cậu ấy"
+        ],
+        [
+          "Cô ấy",
+          "**she**",
+          "**her**",
+          "cô ấy, bà ấy, chị ấy"
+        ],
+        [
+          "Nó (vật, con vật, thời tiết)",
+          "**it**",
+          "**it**",
+          "nó, cái đó"
+        ],
+        [
+          "Chúng tôi, chúng ta",
+          "**we**",
+          "**us**",
+          "chúng tôi / chúng ta"
+        ],
+        [
+          "Họ, chúng nó",
+          "**they**",
+          "**them**",
+          "họ, những cái đó"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Chủ ngữ: đứng trước động từ",
+      "body": "Đại từ chủ ngữ làm người hoặc vật thực hiện hành động."
+    },
+    {
+      "type": "example",
+      "en": "I live in Hue.",
+      "vi": "Tôi sống ở Huế."
+    },
+    {
+      "type": "example",
+      "en": "She works in a bank.",
+      "vi": "Cô ấy làm việc ở ngân hàng."
+    },
+    {
+      "type": "example",
+      "en": "They are my neighbours.",
+      "vi": "Họ là hàng xóm của tôi."
+    },
+    {
+      "type": "text",
+      "title": "Tân ngữ: đứng sau động từ hoặc giới từ",
+      "body": "Đại từ tân ngữ nhận hành động, hoặc đi sau giới từ (to, for, with, about, at, from…)."
+    },
+    {
+      "type": "example",
+      "en": "Lan knows him.",
+      "vi": "Lan biết anh ấy.",
+      "note": "sau động từ knows"
+    },
+    {
+      "type": "example",
+      "en": "Please call me tomorrow.",
+      "vi": "Hãy gọi cho tôi vào ngày mai.",
+      "note": "sau động từ call"
+    },
+    {
+      "type": "example",
+      "en": "Come with us.",
+      "vi": "Đi với chúng tôi đi.",
+      "note": "sau giới từ with"
+    },
+    {
+      "type": "example",
+      "en": "This gift is for her.",
+      "vi": "Món quà này dành cho cô ấy.",
+      "note": "sau giới từ for"
+    },
+    {
+      "type": "text",
+      "title": "Chọn he, she hay it? Chọn they hay it?",
+      "body": "**He** cho nam, **she** cho nữ, **it** cho vật, con vật (khi không rõ giới), thời tiết, thời gian và khoảng cách. **They / them** cho từ hai người hoặc hai vật trở lên.\nKhi người nói về một người chưa rõ giới, nhiều người dùng they / them: “Someone called. Did you speak to them?”"
+    },
+    {
+      "type": "example",
+      "en": "It is a nice phone. I bought it last week.",
+      "vi": "Đó là chiếc điện thoại đẹp. Tôi mua nó tuần trước."
+    },
+    {
+      "type": "example",
+      "en": "It is raining. / It is 8 o’clock.",
+      "vi": "Trời đang mưa. / Bây giờ là 8 giờ.",
+      "note": "it không chỉ vật cụ thể"
+    },
+    {
+      "type": "example",
+      "en": "My parents are teachers. I love them.",
+      "vi": "Bố mẹ tôi là giáo viên. Tôi yêu quý họ."
+    },
+    {
+      "type": "text",
+      "title": "You vừa là chủ ngữ vừa là tân ngữ",
+      "body": "You giữ nguyên ở cả hai vị trí, và dùng cho một hoặc nhiều người. Muốn rõ là nhiều người, nói “you all” hoặc “you guys”."
+    },
+    {
+      "type": "example",
+      "en": "You are late. I can see you.",
+      "vi": "Bạn muộn rồi. Tôi nhìn thấy bạn."
+    },
+    {
+      "type": "text",
+      "title": "Nhiều người: dùng I/me thế nào?",
+      "body": "Khi có hai người: tên người kia đứng trước, **I** ở chủ ngữ, **me** ở tân ngữ. Chủ ngữ: “Nam and **I** are friends.” Tân ngữ: “He invited Nam and **me**.” Mẹo: bỏ Nam đi, câu còn đúng không? “I are friends” sai nên không bỏ được. “He invited me” đúng, vậy là me."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Speaking Part 1** hay hỏi về người quen và đồ vật: “Do you like your hometown? – Yes, I love it because it is quiet.” Dùng đúng it, them, him, her giúp câu tự nhiên, không lặp danh từ.\n**TOEIC Part 5** có câu điền đại từ: “Please send ___ the report.” (me / my / I). Sau động từ cần tân ngữ → me."
+    },
+    {
+      "type": "table",
+      "title": "Dấu hiệu nhận biết",
+      "headers": [
+        "Vị trí trong câu",
+        "Dùng",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Đầu câu hoặc ngay trước động từ",
+          "**I, you, he, she, it, we, they**",
+          "She plays tennis."
+        ],
+        [
+          "Ngay sau động từ thường",
+          "**me, you, him, her, it, us, them**",
+          "Help me, please."
+        ],
+        [
+          "Ngay sau giới từ (to, for, with, about, of…)",
+          "**me, you, him, her, it, us, them**",
+          "Talk to him."
+        ],
+        [
+          "Sau **let** (cho phép)",
+          "**me, him, us…**",
+          "Let me try. Let us go."
+        ],
+        [
+          "Sau động từ to be khi hỏi “Ai?”, nói nhanh",
+          "**me** (nói), **I** (viết trang trọng)",
+          "Who is it? – It’s me."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "I love she.",
+          "I love her.",
+          "Sau động từ cần tân ngữ: her."
+        ],
+        [
+          "Him is my teacher.",
+          "He is my teacher.",
+          "Đứng đầu câu làm chủ ngữ: he."
+        ],
+        [
+          "She gave a book to I.",
+          "She gave a book to me.",
+          "Sau giới từ to dùng me."
+        ],
+        [
+          "Me and my friend go to school.",
+          "My friend and I go to school.",
+          "Chủ ngữ dùng I, và nói người kia trước."
+        ],
+        [
+          "My mother is kind. I like she.",
+          "I like her.",
+          "Her là tân ngữ của like."
+        ],
+        [
+          "The book is good. I read him.",
+          "I read it.",
+          "Vật dùng it, không dùng him/her."
+        ],
+        [
+          "Tom and Anna are here. I know they.",
+          "I know them.",
+          "Tân ngữ số nhiều: them."
+        ],
+        [
+          "Come with we.",
+          "Come with us.",
+          "Sau giới từ with dùng us, không dùng we."
+        ],
+        [
+          "Is raining.",
+          "It is raining.",
+          "Tiếng Anh luôn cần chủ ngữ it cho thời tiết."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Chủ ngữ",
+        "Tân ngữ",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "I",
+          "me",
+          "I like him. He likes me."
+        ],
+        [
+          "you",
+          "you",
+          "I see you. You see me."
+        ],
+        [
+          "he",
+          "him",
+          "He is kind. I help him."
+        ],
+        [
+          "she",
+          "her",
+          "She is tall. I know her."
+        ],
+        [
+          "it",
+          "it",
+          "It is new. I use it."
+        ],
+        [
+          "we",
+          "us",
+          "We are late. Wait for us."
+        ],
+        [
+          "they",
+          "them",
+          "They work hard. I thank them."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Ghi nhớ",
+      "body": "Trước động từ → I, you, he, she, it, we, they. Sau động từ hoặc giới từ → me, you, him, her, it, us, them."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Nhận biết (rất dễ)",
+      "instruction": "Chạm vào ĐẠI TỪ TÂN NGỮ (me, you, him, her, it, us, them) trong mỗi câu.",
+      "items": [
+        {
+          "sentence": "Lan knows him.",
+          "answerIndex": 2,
+          "explanation": "Him là tân ngữ của knows."
+        },
+        {
+          "sentence": "Please call me tomorrow.",
+          "answerIndex": 2,
+          "explanation": "Me đứng sau động từ call."
+        },
+        {
+          "sentence": "This gift is for her.",
+          "answerIndex": 4,
+          "explanation": "Her đứng sau giới từ for."
+        },
+        {
+          "sentence": "They invite us every year.",
+          "answerIndex": 2,
+          "explanation": "Us là tân ngữ của invite."
+        },
+        {
+          "sentence": "I love my parents, and I miss them.",
+          "answerIndex": 7,
+          "explanation": "Them là tân ngữ của miss, thay my parents."
+        },
+        {
+          "sentence": "Here is my phone. Do you like it?",
+          "answerIndex": 7,
+          "explanation": "It là tân ngữ của like, thay my phone."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Chọn đáp án đúng (dễ)",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "___ am a student.",
+          "options": [
+            "I",
+            "Me",
+            "My"
+          ],
+          "answer": 0,
+          "explanation": "Chủ ngữ của am là I."
+        },
+        {
+          "prompt": "She is my sister. I love ___.",
+          "options": [
+            "she",
+            "her",
+            "hers"
+          ],
+          "answer": 1,
+          "explanation": "Sau love cần tân ngữ: her."
+        },
+        {
+          "prompt": "Nam and Tuan are here. Please help ___.",
+          "options": [
+            "they",
+            "them",
+            "their"
+          ],
+          "answer": 1,
+          "explanation": "Tân ngữ số nhiều: them."
+        },
+        {
+          "prompt": "___ are in the same class.",
+          "options": [
+            "Us",
+            "We",
+            "Our"
+          ],
+          "answer": 1,
+          "explanation": "Chủ ngữ: We."
+        },
+        {
+          "prompt": "Come with ___!",
+          "options": [
+            "we",
+            "our",
+            "us"
+          ],
+          "answer": 2,
+          "explanation": "Sau giới từ with dùng us."
+        },
+        {
+          "prompt": "This is my bag. I bought ___ in Hanoi.",
+          "options": [
+            "it",
+            "he",
+            "them"
+          ],
+          "answer": 0,
+          "explanation": "Bag là một vật → it."
+        },
+        {
+          "prompt": "Where is Mr. Tan? I want to talk to ___.",
+          "options": [
+            "he",
+            "his",
+            "him"
+          ],
+          "answer": 2,
+          "explanation": "Sau giới từ to: him."
+        },
+        {
+          "prompt": "___ is cold today.",
+          "options": [
+            "He",
+            "It",
+            "Him"
+          ],
+          "answer": 1,
+          "explanation": "Thời tiết dùng chủ ngữ it."
+        },
+        {
+          "prompt": "My teachers are kind. I like ___ very much.",
+          "options": [
+            "they",
+            "them",
+            "their"
+          ],
+          "answer": 1,
+          "explanation": "Teachers số nhiều, làm tân ngữ: them."
+        },
+        {
+          "prompt": "Tom and ___ are good friends. (Tom và tôi)",
+          "options": [
+            "me",
+            "my",
+            "I"
+          ],
+          "answer": 2,
+          "explanation": "Chủ ngữ: Tom and I."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền đại từ: Lan kể về lớp học",
+      "instruction": "Gõ một đại từ thích hợp (I, you, he, she, it, we, they, me, him, her, us, them).",
+      "items": [
+        {
+          "prompt": "My teacher is Mr. Hoa. ___ is very kind.",
+          "answers": [
+            "He"
+          ],
+          "explanation": "Mr. Hoa là nam, làm chủ ngữ → He."
+        },
+        {
+          "prompt": "I like ___ because he explains well.",
+          "answers": [
+            "him"
+          ],
+          "explanation": "Sau like, thay Mr. Hoa → him."
+        },
+        {
+          "prompt": "My classmates are friendly. ___ help me a lot.",
+          "answers": [
+            "They"
+          ],
+          "explanation": "Chủ ngữ số nhiều → They."
+        },
+        {
+          "prompt": "I help ___ too.",
+          "answers": [
+            "them"
+          ],
+          "explanation": "Tân ngữ của help → them."
+        },
+        {
+          "prompt": "Our classroom is big. ___ is on the second floor.",
+          "answers": [
+            "It"
+          ],
+          "explanation": "Chủ ngữ thay classroom → It."
+        },
+        {
+          "prompt": "Mai is my best friend. I sit next to ___.",
+          "answers": [
+            "her"
+          ],
+          "explanation": "Sau giới từ next to → her."
+        },
+        {
+          "prompt": "Mai and I study together. ___ often go to the library.",
+          "answers": [
+            "We"
+          ],
+          "explanation": "Mai and I = we, chủ ngữ."
+        },
+        {
+          "prompt": "The teacher gives ___ homework every day. (cho chúng tôi)",
+          "answers": [
+            "us"
+          ],
+          "explanation": "Tân ngữ của gives → us."
+        },
+        {
+          "prompt": "Mai says: “I want to thank ___, Mr. Hoa.” (thank you)",
+          "answers": [
+            "you"
+          ],
+          "explanation": "You làm tân ngữ."
+        },
+        {
+          "prompt": "Mai calls me every night, and ___ always answer.",
+          "answers": [
+            "I"
+          ],
+          "explanation": "Chủ ngữ của answer → I."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô theo đúng thứ tự. Có đại từ chủ ngữ và tân ngữ trong cùng một câu.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "advice",
+            "of",
+            "lot",
+            "a",
+            "me",
+            "gives",
+            "She"
+          ],
+          "answer": "She gives me a lot of advice.",
+          "explanation": "She (chủ ngữ) + gives + me (tân ngữ)."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "airport",
+            "the",
+            "at",
+            "them",
+            "met",
+            "I"
+          ],
+          "answer": "I met them at the airport.",
+          "explanation": "I + met + them + at the airport."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "form",
+            "this",
+            "with",
+            "us",
+            "help",
+            "you",
+            "Can"
+          ],
+          "answer": "Can you help us with this form?",
+          "explanation": "Help + us (tân ngữ) + with…"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "him",
+            "respect",
+            "I",
+            "and",
+            "boss",
+            "my",
+            "is",
+            "He"
+          ],
+          "answer": "He is my boss, and I respect him.",
+          "explanation": "Hai vế: he (chủ ngữ), him (tân ngữ).",
+          "alsoAccept": [
+            "I respect him, and he is my boss."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "today",
+            "report",
+            "the",
+            "me",
+            "send",
+            "Please"
+          ],
+          "answer": "Please send me the report today.",
+          "explanation": "Send + me + the report."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "them",
+            "love",
+            "I",
+            "and",
+            "me",
+            "love",
+            "parents",
+            "My"
+          ],
+          "answer": "My parents love me, and I love them.",
+          "explanation": "Me và them là tân ngữ.",
+          "alsoAccept": [
+            "I love them, and my parents love me."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Câu chỉ cần bỏ một từ thì chỉ cần chạm vào từ thừa.",
+      "items": [
+        {
+          "sentence": "I love she.",
+          "wrongIndex": 2,
+          "correction": "her",
+          "explanation": "Tân ngữ của love: her.",
+          "accepted": [
+            "her",
+            "I love her."
+          ]
+        },
+        {
+          "sentence": "Him is my teacher.",
+          "wrongIndex": 0,
+          "correction": "He",
+          "explanation": "Chủ ngữ: He.",
+          "accepted": [
+            "He",
+            "He is my teacher."
+          ]
+        },
+        {
+          "sentence": "She gave a book to I.",
+          "wrongIndex": 5,
+          "correction": "me",
+          "explanation": "Sau giới từ to: me.",
+          "accepted": [
+            "me",
+            "She gave a book to me."
+          ]
+        },
+        {
+          "sentence": "Me and my friend go to school.",
+          "wrongIndex": 0,
+          "correction": "I",
+          "explanation": "Chủ ngữ: My friend and I… (hoặc chỉ cần sửa Me → I).",
+          "accepted": [
+            "I",
+            "My friend and I go to school.",
+            "My friend and I",
+            "I and my friend go to school."
+          ]
+        },
+        {
+          "sentence": "The book is good. I read him.",
+          "wrongIndex": 6,
+          "correction": "it",
+          "explanation": "Vật dùng it.",
+          "accepted": [
+            "it",
+            "The book is good. I read it."
+          ]
+        },
+        {
+          "sentence": "Tom and Anna are here. I know they.",
+          "wrongIndex": 7,
+          "correction": "them",
+          "explanation": "Tân ngữ số nhiều: them.",
+          "accepted": [
+            "them",
+            "Tom and Anna are here. I know them."
+          ]
+        },
+        {
+          "sentence": "Come with we.",
+          "wrongIndex": 2,
+          "correction": "us",
+          "explanation": "Sau giới từ with: us.",
+          "accepted": [
+            "us",
+            "Come with us."
+          ]
+        },
+        {
+          "sentence": "Tom and I are friends. Everybody likes we.",
+          "wrongIndex": 7,
+          "correction": "us",
+          "explanation": "Tân ngữ của likes: us.",
+          "accepted": [
+            "us",
+            "Tom and I are friends. Everybody likes us."
+          ]
+        },
+        {
+          "sentence": "My sister is a nurse. Her works at a hospital.",
+          "wrongIndex": 5,
+          "correction": "She",
+          "explanation": "Chủ ngữ: She.",
+          "accepted": [
+            "She",
+            "My sister is a nurse. She works at a hospital."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch sang tiếng Anh (khó nhất)",
+      "instruction": "Dịch sang tiếng Anh. Kiểm tra: đại từ trước động từ là chủ ngữ chưa? Sau động từ hoặc giới từ là tân ngữ chưa?",
+      "items": [
+        {
+          "prompt": "Bạn có thể gọi cho tôi sau 5 giờ được không?",
+          "answers": [
+            "Can you call me after five o’clock?",
+            "Can you call me after 5 o'clock",
+            "Can you call me after 5",
+            "Can you call me after five",
+            "Can you phone me after 5 o'clock",
+            "Can you phone me after 5",
+            "Can you phone me after five o'clock",
+            "Can you phone me after five",
+            "Can you ring me after 5 o'clock",
+            "Can you ring me after 5",
+            "Can you ring me after five o'clock",
+            "Can you ring me after five",
+            "Could you call me after 5 o'clock",
+            "Could you call me after 5",
+            "Could you call me after five o'clock",
+            "Could you call me after five",
+            "Could you phone me after 5 o'clock",
+            "Could you phone me after 5",
+            "Could you phone me after five o'clock",
+            "Could you phone me after five",
+            "Could you ring me after 5 o'clock",
+            "Could you ring me after 5",
+            "Could you ring me after five o'clock",
+            "Could you ring me after five",
+            "Can you call me after 5 p.m.",
+            "Can you call me after five p.m.",
+            "Could you call me after 5 p.m.",
+            "Could you call me after five p.m."
+          ],
+          "modelAnswer": "Can you call me after five o’clock?",
+          "hint": "call me"
+        },
+        {
+          "prompt": "Tôi gặp họ ở sân bay và đưa họ về khách sạn.",
+          "answers": [
+            "I met them at the airport and took them to the hotel.",
+            "I met them at the airport and drove them to the hotel",
+            "I met them at the airport and brought them to the hotel",
+            "I saw them at the airport and took them to the hotel",
+            "I saw them at the airport and drove them to the hotel",
+            "I saw them at the airport and brought them to the hotel",
+            "I met them at the airport, and took them to their hotel",
+            "I met them at the airport, and drove them to their hotel",
+            "I met them at the airport, and brought them to their hotel",
+            "I saw them at the airport, and took them to their hotel",
+            "I saw them at the airport, and drove them to their hotel",
+            "I saw them at the airport, and brought them to their hotel"
+          ],
+          "modelAnswer": "I met them at the airport and took them to the hotel.",
+          "hint": "them"
+        },
+        {
+          "prompt": "Giám đốc của chúng tôi rất tốt. Chúng tôi quý ông ấy.",
+          "answers": [
+            "Our director is very kind. We like him.",
+            "Our director is very kind. We respect him",
+            "Our director is very kind. We love him",
+            "Our director is very kind. We admire him",
+            "Our director is very nice. We like him",
+            "Our director is very nice. We respect him",
+            "Our director is very nice. We love him",
+            "Our director is very nice. We admire him",
+            "Our director is very good. We like him",
+            "Our director is very good. We respect him",
+            "Our director is very good. We love him",
+            "Our director is very good. We admire him",
+            "Our manager is very kind. We like him",
+            "Our manager is very kind. We respect him",
+            "Our manager is very kind. We love him",
+            "Our manager is very kind. We admire him",
+            "Our manager is very nice. We like him",
+            "Our manager is very nice. We respect him",
+            "Our manager is very nice. We love him",
+            "Our manager is very nice. We admire him",
+            "Our manager is very good. We like him",
+            "Our manager is very good. We respect him",
+            "Our manager is very good. We love him",
+            "Our manager is very good. We admire him",
+            "Our boss is very kind. We like him",
+            "Our boss is very kind. We respect him",
+            "Our boss is very kind. We love him",
+            "Our boss is very kind. We admire him",
+            "Our boss is very nice. We like him",
+            "Our boss is very nice. We respect him",
+            "Our boss is very nice. We love him",
+            "Our boss is very nice. We admire him",
+            "Our boss is very good. We like him",
+            "Our boss is very good. We respect him",
+            "Our boss is very good. We love him",
+            "Our boss is very good. We admire him",
+            "My director is very kind. We like him",
+            "My director is very kind. We respect him",
+            "My director is very kind. We love him",
+            "My director is very kind. We admire him",
+            "My director is very nice. We like him",
+            "My director is very nice. We respect him",
+            "My director is very nice. We love him",
+            "My director is very nice. We admire him",
+            "My director is very good. We like him",
+            "My director is very good. We respect him",
+            "My director is very good. We love him",
+            "My director is very good. We admire him",
+            "My manager is very kind. We like him",
+            "My manager is very kind. We respect him",
+            "My manager is very kind. We love him",
+            "My manager is very kind. We admire him",
+            "My manager is very nice. We like him",
+            "My manager is very nice. We respect him",
+            "My manager is very nice. We love him",
+            "My manager is very nice. We admire him",
+            "My manager is very good. We like him",
+            "My manager is very good. We respect him",
+            "My manager is very good. We love him",
+            "My manager is very good. We admire him",
+            "My boss is very kind. We like him",
+            "My boss is very kind. We respect him",
+            "My boss is very kind. We love him",
+            "My boss is very kind. We admire him",
+            "My boss is very nice. We like him",
+            "My boss is very nice. We respect him",
+            "My boss is very nice. We love him",
+            "My boss is very nice. We admire him",
+            "My boss is very good. We like him",
+            "My boss is very good. We respect him",
+            "My boss is very good. We love him",
+            "My boss is very good. We admire him"
+          ],
+          "modelAnswer": "Our director is very kind. We like him.",
+          "hint": "him"
+        },
+        {
+          "prompt": "Xin vui lòng gửi cho chúng tôi bản báo giá.",
+          "answers": [
+            "Please send us the quotation.",
+            "Please send us the quote",
+            "Please send us the price list",
+            "Please send us the estimate",
+            "Could you please send us the quotation",
+            "Could you please send us the quote",
+            "Could you please send us the estimate",
+            "Please send the quotation to us",
+            "Please send the quote to us"
+          ],
+          "modelAnswer": "Please send us the quotation.",
+          "hint": "TOEIC: send us …"
+        },
+        {
+          "prompt": "Cô ấy là bạn thân của tôi. Tôi tin cô ấy và cô ấy cũng tin tôi.",
+          "answers": [
+            "She is my best friend. I trust her, and she trusts me.",
+            "She’s my best friend. I trust her, and she trusts me",
+            "She is my close friend. I trust her, and she trusts me"
+          ],
+          "modelAnswer": "She is my best friend. I trust her, and she trusts me.",
+          "hint": "trust her / trusts me"
+        },
+        {
+          "prompt": "Tôi thích điện thoại này vì nó nhẹ, và tôi dùng nó mỗi ngày.",
+          "answers": [
+            "I like this phone because it is light, and I use it every day.",
+            "I like this phone because it's light, and I use it every day",
+            "I like this phone because it is light, and I use it daily",
+            "I like this phone because it is lightweight, and I use it every day",
+            "I like this phone because it is lightweight, and I use it daily"
+          ],
+          "modelAnswer": "I like this phone because it is light, and I use it every day.",
+          "hint": "IELTS Speaking Part 1: Do you like your phone?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Viết câu trả lời của riêng bạn rồi so với câu mẫu. Tự kiểm tra: đại từ chủ ngữ đứng trước động từ, đại từ tân ngữ sau động từ/giới từ; đã dùng it/them thay vì lặp danh từ chưa?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 1: Do you like your hometown? Trả lời 3 câu, dùng ít nhất một đại từ tân ngữ (it, them).",
+          "rubric": "Dùng it cho thành phố, them cho nhiều người/vật. Sau động từ like/love/miss dùng tân ngữ. Không lặp lại danh từ.",
+          "sample": "Yes, I love my hometown. It is small and quiet, so I feel relaxed there. I miss it when I am away."
+        },
+        {
+          "prompt": "IELTS Speaking Part 1: Who do you spend time with? Viết 3 câu về hai người bạn, dùng we, them, him hoặc her.",
+          "rubric": "Chủ ngữ: we, they, he, she. Tân ngữ: us, them, him, her. Dùng cả hai bộ ít nhất một lần.",
+          "sample": "I spend time with my cousins. We often cook together, and I help them with their homework. I really like them."
+        },
+        {
+          "prompt": "TOEIC kiểu email: Viết 3 câu gửi đồng nghiệp: nhờ họ gửi tài liệu cho bạn, nói bạn sẽ gọi lại cho họ, cảm ơn họ.",
+          "rubric": "me sau send/call, him/her/them đúng người, I ở chủ ngữ. Không dùng I sau giới từ.",
+          "sample": "Could you send me the file, please? I will call you after the meeting. Thank you for helping me."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: chủ ngữ hay tân ngữ",
+      "instruction": "Gõ từ hoặc cụm thích hợp ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "___ am happy. (Gõ một từ)",
+          "answers": [
+            "I"
+          ],
+          "explanation": "Chủ ngữ: I."
+        },
+        {
+          "prompt": "Lan is my friend. I like ___.",
+          "answers": [
+            "her"
+          ],
+          "explanation": "Tân ngữ: her."
+        },
+        {
+          "prompt": "Nam is here. ___ is my brother.",
+          "answers": [
+            "He"
+          ],
+          "explanation": "Chủ ngữ: He."
+        },
+        {
+          "prompt": "The dogs are noisy. I can hear ___.",
+          "answers": [
+            "them"
+          ],
+          "explanation": "Tân ngữ: them."
+        },
+        {
+          "prompt": "Wait for ___! (chúng tôi)",
+          "answers": [
+            "us"
+          ],
+          "explanation": "Sau giới từ for: us."
+        },
+        {
+          "prompt": "___ is a nice car. (cái xe)",
+          "answers": [
+            "It"
+          ],
+          "explanation": "Chủ ngữ cho vật: It."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: giới từ và nhiều người",
+      "instruction": "Gõ cả cụm ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "Anna and ___ are in the same team. (tôi)",
+          "answers": [
+            "I"
+          ],
+          "explanation": "Chủ ngữ nhiều người: Anna and I."
+        },
+        {
+          "prompt": "He invited Anna and ___. (tôi)",
+          "answers": [
+            "me"
+          ],
+          "explanation": "Tân ngữ: Anna and me."
+        },
+        {
+          "prompt": "This letter is from ___. (họ)",
+          "answers": [
+            "them"
+          ],
+          "explanation": "Sau giới từ from: them."
+        },
+        {
+          "prompt": "I am talking to ___. (anh ấy)",
+          "answers": [
+            "him"
+          ],
+          "explanation": "Sau giới từ to: him."
+        },
+        {
+          "prompt": "Tom and Ann are late. ___ are on the bus. (họ)",
+          "answers": [
+            "They"
+          ],
+          "explanation": "Chủ ngữ số nhiều: They."
+        },
+        {
+          "prompt": "___ is 9 o’clock now. (Gõ một từ)",
+          "answers": [
+            "It"
+          ],
+          "explanation": "Giờ giấc dùng chủ ngữ it."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: email, thông báo và IELTS",
+      "instruction": "Gõ cả cụm ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "Thank you for your email. I will reply to ___ tomorrow. (email = it)",
+          "answers": [
+            "it"
+          ],
+          "explanation": "Email là vật số ít → it."
+        },
+        {
+          "prompt": "Please let ___ know if you have any questions. (cho chúng tôi biết)",
+          "answers": [
+            "us"
+          ],
+          "explanation": "Let + us + V."
+        },
+        {
+          "prompt": "The manager wants to see ___ in his office. (tất cả các bạn)",
+          "answers": [
+            "you"
+          ],
+          "explanation": "Tân ngữ: you."
+        },
+        {
+          "prompt": "Our customers are important, so we always listen to ___.",
+          "answers": [
+            "them"
+          ],
+          "explanation": "Sau listen to: them."
+        },
+        {
+          "prompt": "I have a new colleague. I like working with ___. (cô ấy)",
+          "answers": [
+            "her"
+          ],
+          "explanation": "Sau with: her."
+        },
+        {
+          "prompt": "IELTS Part 1: Do you often use your phone? – Yes, I use ___ all day.",
+          "answers": [
+            "it"
+          ],
+          "explanation": "Phone → it."
+        }
+      ]
+    }
+  ]
+}
