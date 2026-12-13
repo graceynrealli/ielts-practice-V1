@@ -1,0 +1,1556 @@
+{
+  "id": "a1-07-so-dem-ngay-gio",
+  "slug": "so-dem-ngay-gio",
+  "title": "Bài 07: Số đếm, số thứ tự, ngày tháng và giờ",
+  "level": "A1",
+  "order": 7,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Số, ngày và giờ có mặt ở mọi bài thi",
+      "body": "Số điện thoại, giá tiền, ngày sinh, giờ họp… đều là thông tin bạn phải nghe và nói chính xác. **IELTS Listening Section 1** gần như luôn có số điện thoại, ngày tháng và giá tiền. **TOEIC Part 2, 3** hỏi giờ họp, ngày giao hàng, tầng phòng. Bài này gom bốn nhóm: số đếm, số thứ tự, ngày tháng và giờ."
+    },
+    {
+      "type": "table",
+      "title": "Số đếm 0 đến 20",
+      "headers": [
+        "Số",
+        "Đọc",
+        "Số",
+        "Đọc"
+      ],
+      "rows": [
+        [
+          "0",
+          "zero (nói số điện thoại: oh)",
+          "11",
+          "eleven"
+        ],
+        [
+          "1",
+          "one",
+          "12",
+          "twelve"
+        ],
+        [
+          "2",
+          "two",
+          "13",
+          "thirteen"
+        ],
+        [
+          "3",
+          "three",
+          "14",
+          "fourteen"
+        ],
+        [
+          "4",
+          "four",
+          "15",
+          "fifteen"
+        ],
+        [
+          "5",
+          "five",
+          "16",
+          "sixteen"
+        ],
+        [
+          "6",
+          "six",
+          "17",
+          "seventeen"
+        ],
+        [
+          "7",
+          "seven",
+          "18",
+          "eighteen"
+        ],
+        [
+          "8",
+          "eight",
+          "19",
+          "nineteen"
+        ],
+        [
+          "9",
+          "nine",
+          "20",
+          "twenty"
+        ],
+        [
+          "10",
+          "ten",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Từ 21 trở lên",
+      "body": "**Hàng chục**: twenty, thirty, forty (không phải fourty), fifty, sixty, seventy, eighty, ninety. Ghép với số lẻ bằng dấu gạch nối: twenty-one, thirty-five, ninety-nine.\n**Hàng trăm, nghìn, triệu**: 100 = one hundred, 1,000 = one thousand, 1,000,000 = one million. Các từ này **không thêm -s** khi đứng sau một số: three hundred, five thousand. Chỉ thêm -s khi nói chung chung (hundreds of people = hàng trăm người).\nTiếng Anh dùng dấu **phẩy** ngăn nghìn (1,250) và dấu **chấm** cho phần thập phân (2.5 = two point five)."
+    },
+    {
+      "type": "example",
+      "en": "There are thirty-five students in my class.",
+      "vi": "Lớp tôi có ba mươi lăm học sinh."
+    },
+    {
+      "type": "example",
+      "en": "The ticket costs two hundred and fifty dollars.",
+      "vi": "Vé giá hai trăm năm mươi đô la.",
+      "note": "người Anh thêm and; người Mỹ hay bỏ and"
+    },
+    {
+      "type": "example",
+      "en": "Hundreds of people came to the concert.",
+      "vi": "Hàng trăm người đã đến buổi hòa nhạc.",
+      "note": "hundreds of = chung chung, có -s"
+    },
+    {
+      "type": "text",
+      "title": "Số thứ tự: first, second, third…",
+      "body": "Số thứ tự cho biết **vị trí** (thứ nhất, thứ hai). Cách tạo: **số đếm + th**. Có một số từ đổi dạng riêng: one → **first**, two → **second**, three → **third**, five → **fifth**, eight → **eighth**, nine → **ninth**, twelve → **twelfth**. Số chục: twenty → **twentieth**, thirty → thirtieth. Số ghép chỉ đổi từ cuối: twenty-**first**, thirty-**second**.\nViết tắt: 1st, 2nd, 3rd, 4th, 5th, 21st, 22nd, 23rd."
+    },
+    {
+      "type": "example",
+      "en": "This is my first day at work.",
+      "vi": "Đây là ngày đầu tiên tôi đi làm."
+    },
+    {
+      "type": "example",
+      "en": "My office is on the third floor.",
+      "vi": "Văn phòng tôi ở tầng ba.",
+      "note": "tầng dùng số thứ tự: the third floor"
+    },
+    {
+      "type": "example",
+      "en": "Today is the twenty-first of June.",
+      "vi": "Hôm nay là ngày 21 tháng 6."
+    },
+    {
+      "type": "text",
+      "title": "Ngày, tháng, năm",
+      "body": "**Thứ**: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday (viết hoa chữ đầu).\n**Tháng**: January, February, March, April, May, June, July, August, September, October, November, December.\n**Ngày** dùng số thứ tự. Cách nói của người Anh: **the** fifth **of** May (viết 5 May). Cách nói của người Mỹ: May **fifth** (viết May 5).\n**Năm**: tách đôi 2 số: 1998 = nineteen ninety-eight; 2015 = twenty fifteen; 2000 = two thousand; 2008 = two thousand (and) eight; 2024 = twenty twenty-four."
+    },
+    {
+      "type": "table",
+      "title": "Giới từ đi với thời gian",
+      "headers": [
+        "Giới từ",
+        "Dùng với",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "**on**",
+          "thứ, ngày cụ thể",
+          "on Monday, on 5 May, on my birthday"
+        ],
+        [
+          "**in**",
+          "tháng, năm, mùa",
+          "in March, in 2024, in summer"
+        ],
+        [
+          "**at**",
+          "giờ",
+          "at 8 o’clock, at 6:30"
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "en": "My birthday is on the fifth of May.",
+      "vi": "Sinh nhật tôi là ngày 5 tháng 5."
+    },
+    {
+      "type": "example",
+      "en": "I was born in 2004.",
+      "vi": "Tôi sinh năm 2004."
+    },
+    {
+      "type": "example",
+      "en": "The class starts on Monday at nine o’clock.",
+      "vi": "Lớp học bắt đầu vào thứ Hai lúc chín giờ."
+    },
+    {
+      "type": "text",
+      "title": "Giờ: bốn cách nói",
+      "body": "1. **Giờ chẵn**: số + **o’clock**: It’s seven o’clock. (7:00)\n2. **Phút từ 1 đến 30**: phút + **past** + giờ: ten past seven (7:10), a quarter past seven (7:15), half past seven (7:30).\n3. **Phút từ 31 đến 59**: (60 − phút) + **to** + giờ tiếp theo: twenty to eight (7:40), a quarter to eight (7:45), five to eight (7:55).\n4. **Nói số**: seven forty-five (7:45), nine oh five (9:05), fourteen thirty (14:30). Cách này dùng trong lịch tàu, xe, lịch họp.\nThêm **a.m.** (từ nửa đêm đến trưa) và **p.m.** (từ trưa đến nửa đêm) khi cần rõ: 9 a.m., 6 p.m. Hỏi giờ: **What time is it?** hoặc **What time does the class start?**"
+    },
+    {
+      "type": "example",
+      "en": "It’s half past seven.",
+      "vi": "Bây giờ là bảy giờ rưỡi."
+    },
+    {
+      "type": "example",
+      "en": "The train leaves at a quarter to six.",
+      "vi": "Tàu rời ga lúc sáu giờ kém mười lăm."
+    },
+    {
+      "type": "example",
+      "en": "The meeting is at 2:30 p.m.",
+      "vi": "Cuộc họp lúc 2 giờ 30 chiều."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Từ hay gặp khi thi",
+      "body": "**Giá tiền**: It costs $15.50 (fifteen dollars fifty). The price is $1,200 (one thousand two hundred dollars).\n**Số điện thoại**: đọc từng số, 0 đọc là oh: 0912 345 678 → oh nine one two, three four five, six seven eight.\n**Đọc nhầm hay gặp trong Listening**: 13 / 30 (thirteen nhấn âm sau, thirty nhấn âm đầu), 15 / 50, 16 / 60, 17 / 70, 18 / 80, 19 / 90. Luôn viết số bạn nghe, rồi kiểm tra lại."
+    },
+    {
+      "type": "table",
+      "title": "Dấu hiệu nhận biết",
+      "headers": [
+        "Bạn thấy…",
+        "Dùng",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Đếm số lượng: how many, tuổi, giá",
+          "**số đếm**",
+          "I have two sisters."
+        ],
+        [
+          "Vị trí, thứ tự: tầng, ngày trong tháng, lần đầu",
+          "**số thứ tự**",
+          "the second floor, the 3rd of June"
+        ],
+        [
+          "Hỏi **What time…?**",
+          "giờ + **at**",
+          "at half past nine"
+        ],
+        [
+          "Hỏi **What day…?**",
+          "thứ + **on**",
+          "on Friday"
+        ],
+        [
+          "Hỏi **When…? / What’s the date?**",
+          "ngày + **on**, tháng/năm + **in**",
+          "on 12 May; in May"
+        ],
+        [
+          "Hàng trăm, nghìn sau một số",
+          "**hundred / thousand** không -s",
+          "two hundred, five thousand"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "I have two hundreds books.",
+          "I have two hundred books.",
+          "Hundred không thêm -s sau số."
+        ],
+        [
+          "It is the fiveth floor.",
+          "It is the fifth floor.",
+          "five → fifth (không phải fiveth)."
+        ],
+        [
+          "The 3th of May",
+          "The 3rd of May",
+          "3 → 3rd, 2 → 2nd, 1 → 1st."
+        ],
+        [
+          "fourty",
+          "forty",
+          "Forty không có u."
+        ],
+        [
+          "I get up in 6 o’clock.",
+          "I get up at 6 o’clock.",
+          "Giờ dùng at."
+        ],
+        [
+          "The class is in Monday.",
+          "The class is on Monday.",
+          "Thứ dùng on."
+        ],
+        [
+          "I was born on 2004.",
+          "I was born in 2004.",
+          "Năm dùng in."
+        ],
+        [
+          "It is half to seven. (6:30)",
+          "It is half past six.",
+          "Rưỡi luôn là half past."
+        ],
+        [
+          "I live on the floor two.",
+          "I live on the second floor.",
+          "Tầng dùng số thứ tự đặt trước floor."
+        ],
+        [
+          "It costs 15 dollar.",
+          "It costs 15 dollars.",
+          "Danh từ số nhiều sau số lớn hơn 1 → dollars."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Chủ đề",
+        "Cách nói",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Số đếm",
+          "one, two… twenty-one…",
+          "I am twenty-five."
+        ],
+        [
+          "Số thứ tự",
+          "số + th (first, second, third, fifth, eighth, ninth, twelfth)",
+          "the fifth floor"
+        ],
+        [
+          "Ngày",
+          "on + (the) số thứ tự (of) tháng",
+          "on the 5th of May / on May 5"
+        ],
+        [
+          "Tháng, năm",
+          "in + tháng / năm",
+          "in July, in 2024"
+        ],
+        [
+          "Giờ chẵn",
+          "…o’clock",
+          "nine o’clock"
+        ],
+        [
+          "Giờ lẻ",
+          "past (1 đến 30), to (31 đến 59)",
+          "ten past two, twenty to three"
+        ],
+        [
+          "Hỏi giờ / ngày",
+          "What time is it? / What’s the date today?",
+          "It’s 10:15."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Ghi nhớ",
+      "body": "Đếm bằng **số đếm** (two), xếp hạng bằng **số thứ tự** (second). Giờ → **at**, thứ và ngày → **on**, tháng và năm → **in**. Hundred và thousand không có -s sau số."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Nhận biết (rất dễ)",
+      "instruction": "Chạm vào SỐ THỨ TỰ (first, second, third…) trong mỗi câu.",
+      "items": [
+        {
+          "sentence": "My birthday is on the fifth of May.",
+          "answerIndex": 5,
+          "explanation": "Fifth là số thứ tự của 5."
+        },
+        {
+          "sentence": "She lives on the second floor.",
+          "answerIndex": 4,
+          "explanation": "Second: tầng hai."
+        },
+        {
+          "sentence": "This is my first day at work.",
+          "answerIndex": 3,
+          "explanation": "First: ngày đầu tiên."
+        },
+        {
+          "sentence": "He came third in the race.",
+          "answerIndex": 2,
+          "explanation": "Third: về thứ ba."
+        },
+        {
+          "sentence": "Today is the twentieth of June.",
+          "answerIndex": 3,
+          "explanation": "Twentieth: ngày 20."
+        },
+        {
+          "sentence": "The ninth lesson is about time.",
+          "answerIndex": 1,
+          "explanation": "Ninth: bài thứ chín."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Chọn đáp án đúng (dễ)",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "Lan is ___ years old. (12)",
+          "options": [
+            "twelve",
+            "twelfth",
+            "twelveth"
+          ],
+          "answer": 0,
+          "explanation": "Nói tuổi dùng số đếm: twelve."
+        },
+        {
+          "prompt": "My birthday is on the ___ of March. (3)",
+          "options": [
+            "three",
+            "third",
+            "threeth"
+          ],
+          "answer": 1,
+          "explanation": "Ngày dùng số thứ tự: third."
+        },
+        {
+          "prompt": "It is 7:30. It is half ___ seven.",
+          "options": [
+            "past",
+            "to",
+            "at"
+          ],
+          "answer": 0,
+          "explanation": "Rưỡi = half past."
+        },
+        {
+          "prompt": "It is 6:45. It is a quarter ___ seven.",
+          "options": [
+            "past",
+            "to",
+            "at"
+          ],
+          "answer": 1,
+          "explanation": "Sáu giờ bốn lăm = bảy giờ kém mười lăm: a quarter to seven."
+        },
+        {
+          "prompt": "The shop opens ___ 8 a.m.",
+          "options": [
+            "at",
+            "on",
+            "in"
+          ],
+          "answer": 0,
+          "explanation": "Giờ dùng at."
+        },
+        {
+          "prompt": "I was born ___ 2004.",
+          "options": [
+            "on",
+            "at",
+            "in"
+          ],
+          "answer": 2,
+          "explanation": "Năm dùng in."
+        },
+        {
+          "prompt": "My class is ___ Monday.",
+          "options": [
+            "on",
+            "in",
+            "at"
+          ],
+          "answer": 0,
+          "explanation": "Thứ dùng on."
+        },
+        {
+          "prompt": "2,000 is two ___.",
+          "options": [
+            "thousand",
+            "thousands",
+            "thousandth"
+          ],
+          "answer": 0,
+          "explanation": "Sau số, thousand không thêm -s."
+        },
+        {
+          "prompt": "I live on the ___ floor. (5)",
+          "options": [
+            "five",
+            "fifth",
+            "fiveth"
+          ],
+          "answer": 1,
+          "explanation": "Tầng dùng số thứ tự: fifth."
+        },
+        {
+          "prompt": "We have 300 students: three ___ students.",
+          "options": [
+            "hundred",
+            "hundreds",
+            "hundredth"
+          ],
+          "answer": 0,
+          "explanation": "Sau số, hundred không thêm -s."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền vào đoạn văn: một ngày của chị Hoa",
+      "instruction": "Chị Hoa là nhân viên văn phòng. Gõ từ còn thiếu (past, to, o’clock, số thứ tự hoặc số đếm bằng chữ).",
+      "items": [
+        {
+          "prompt": "She gets up at 6:15, a quarter ___ six.",
+          "answers": [
+            "past"
+          ],
+          "explanation": "6:15 = a quarter past six."
+        },
+        {
+          "prompt": "She leaves home at 7:30, half ___ seven.",
+          "answers": [
+            "past"
+          ],
+          "explanation": "7:30 = half past seven."
+        },
+        {
+          "prompt": "She starts work at 8:45, a quarter ___ nine.",
+          "answers": [
+            "to"
+          ],
+          "explanation": "8:45 = a quarter to nine."
+        },
+        {
+          "prompt": "Lunch is at 12:00. It is twelve ___.",
+          "answers": [
+            "o’clock"
+          ],
+          "explanation": "Giờ chẵn: twelve o’clock."
+        },
+        {
+          "prompt": "The staff meeting is on 14 May: the ___ of May. (14th)",
+          "answers": [
+            "fourteenth"
+          ],
+          "explanation": "14 → fourteenth."
+        },
+        {
+          "prompt": "Her birthday is on 3 September: the ___ of September. (3rd)",
+          "answers": [
+            "third"
+          ],
+          "explanation": "3 → third."
+        },
+        {
+          "prompt": "She was born in 1998: nineteen ___. (98)",
+          "answers": [
+            "ninety-eight",
+            "ninety eight"
+          ],
+          "explanation": "1998 = nineteen ninety-eight."
+        },
+        {
+          "prompt": "The train ticket costs $25: twenty-___ dollars. (5)",
+          "answers": [
+            "five"
+          ],
+          "explanation": "25 = twenty-five."
+        },
+        {
+          "prompt": "Her office is on floor 21: the twenty-___ floor. (1st)",
+          "answers": [
+            "first"
+          ],
+          "explanation": "Tầng 21 = the twenty-first floor."
+        },
+        {
+          "prompt": "The company has 1,200 employees: one ___ two hundred employees.",
+          "answers": [
+            "thousand"
+          ],
+          "explanation": "1,200 = one thousand two hundred."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô theo đúng thứ tự. Có giờ, ngày và số.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "nine",
+            "past",
+            "half",
+            "at",
+            "starts",
+            "meeting",
+            "The"
+          ],
+          "answer": "The meeting starts at half past nine.",
+          "explanation": "At + half past nine."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "May",
+            "of",
+            "fifth",
+            "the",
+            "on",
+            "is",
+            "birthday",
+            "My"
+          ],
+          "answer": "My birthday is on the fifth of May.",
+          "explanation": "on the fifth of May."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "leave",
+            "train",
+            "the",
+            "does",
+            "time",
+            "What"
+          ],
+          "answer": "What time does the train leave?",
+          "explanation": "What time + does + chủ ngữ + V?"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "ninety-eight",
+            "nineteen",
+            "in",
+            "born",
+            "was",
+            "She"
+          ],
+          "answer": "She was born in nineteen ninety-eight.",
+          "explanation": "in + năm."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "Monday",
+            "on",
+            "thirty",
+            "eight",
+            "at",
+            "opens",
+            "office",
+            "The"
+          ],
+          "answer": "The office opens at eight thirty on Monday.",
+          "explanation": "at + giờ, on + thứ.",
+          "alsoAccept": [
+            "On Monday the office opens at eight thirty.",
+            "The office opens on Monday at eight thirty."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "morning",
+            "the",
+            "in",
+            "six",
+            "to",
+            "quarter",
+            "a",
+            "at",
+            "leaves",
+            "flight",
+            "Our"
+          ],
+          "answer": "Our flight leaves at a quarter to six in the morning.",
+          "explanation": "a quarter to six = 5:45.",
+          "alsoAccept": [
+            "In the morning our flight leaves at a quarter to six."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Câu chỉ cần bỏ một từ thì chỉ cần chạm vào từ thừa.",
+      "items": [
+        {
+          "sentence": "My birthday is on five of May.",
+          "wrongIndex": 4,
+          "correction": "the fifth",
+          "explanation": "Ngày dùng số thứ tự: the fifth of May.",
+          "accepted": [
+            "the fifth",
+            "My birthday is on the fifth of May."
+          ]
+        },
+        {
+          "sentence": "I live on the two floor.",
+          "wrongIndex": 4,
+          "correction": "second",
+          "explanation": "Tầng dùng số thứ tự: second floor.",
+          "accepted": [
+            "second",
+            "I live on the second floor."
+          ]
+        },
+        {
+          "sentence": "Today is the three of June.",
+          "wrongIndex": 3,
+          "correction": "third",
+          "explanation": "Số thứ tự: third.",
+          "accepted": [
+            "third",
+            "Today is the third of June."
+          ]
+        },
+        {
+          "sentence": "He has two hundreds books.",
+          "wrongIndex": 3,
+          "correction": "hundred",
+          "explanation": "Sau số, hundred không -s.",
+          "accepted": [
+            "hundred",
+            "He has two hundred books."
+          ]
+        },
+        {
+          "sentence": "The class starts in 8 o’clock.",
+          "wrongIndex": 3,
+          "correction": "at",
+          "explanation": "Giờ dùng at.",
+          "accepted": [
+            "at",
+            "The class starts at 8 o’clock."
+          ]
+        },
+        {
+          "sentence": "She was born on 2001.",
+          "wrongIndex": 3,
+          "correction": "in",
+          "explanation": "Năm dùng in.",
+          "accepted": [
+            "in",
+            "She was born in 2001."
+          ]
+        },
+        {
+          "sentence": "It is half to six.",
+          "wrongIndex": 3,
+          "correction": "past",
+          "explanation": "Rưỡi luôn là half past.",
+          "accepted": [
+            "past",
+            "It is half past six."
+          ]
+        },
+        {
+          "sentence": "I have a lesson at Friday.",
+          "wrongIndex": 4,
+          "correction": "on",
+          "explanation": "Thứ dùng on.",
+          "accepted": [
+            "on",
+            "I have a lesson on Friday."
+          ]
+        },
+        {
+          "sentence": "This is my one day at work.",
+          "wrongIndex": 3,
+          "correction": "first",
+          "explanation": "Ngày đầu tiên: first.",
+          "accepted": [
+            "first",
+            "This is my first day at work."
+          ]
+        },
+        {
+          "sentence": "We have three thousands students.",
+          "wrongIndex": 3,
+          "correction": "thousand",
+          "explanation": "Sau số, thousand không -s.",
+          "accepted": [
+            "thousand",
+            "We have three thousand students."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch sang tiếng Anh (khó nhất)",
+      "instruction": "Dịch sang tiếng Anh. Kiểm tra: số đếm hay số thứ tự? at / on / in đúng chưa? Hundred và thousand đã bỏ -s sau số chưa?",
+      "items": [
+        {
+          "prompt": "Cuộc họp bắt đầu lúc 9 giờ 30 sáng thứ Hai.",
+          "answers": [
+            "The meeting starts at 9:30 a.m. on Monday.",
+            "The meeting starts at 9:30 am on Monday",
+            "The meeting starts at 9:30 in the morning on Monday",
+            "The meeting starts at nine thirty a.m. on Monday",
+            "The meeting starts at nine thirty am on Monday",
+            "The meeting starts at nine thirty in the morning on Monday",
+            "The meeting starts at half past nine a.m. on Monday",
+            "The meeting starts at half past nine am on Monday",
+            "The meeting starts at half past nine in the morning on Monday",
+            "The meeting begins at 9:30 a.m. on Monday",
+            "The meeting begins at 9:30 am on Monday",
+            "The meeting begins at 9:30 in the morning on Monday",
+            "The meeting begins at nine thirty a.m. on Monday",
+            "The meeting begins at nine thirty am on Monday",
+            "The meeting begins at nine thirty in the morning on Monday",
+            "The meeting begins at half past nine a.m. on Monday",
+            "The meeting begins at half past nine am on Monday",
+            "The meeting begins at half past nine in the morning on Monday",
+            "On Monday the meeting starts at 9:30 a.m.",
+            "On Monday the meeting starts at 9:30 am",
+            "On Monday the meeting starts at 9:30 in the morning",
+            "On Monday the meeting starts at nine thirty a.m.",
+            "On Monday the meeting starts at nine thirty am",
+            "On Monday the meeting starts at nine thirty in the morning",
+            "On Monday the meeting starts at half past nine a.m.",
+            "On Monday the meeting starts at half past nine am",
+            "On Monday the meeting starts at half past nine in the morning",
+            "On Monday the meeting begins at 9:30 a.m.",
+            "On Monday the meeting begins at 9:30 am",
+            "On Monday the meeting begins at 9:30 in the morning",
+            "On Monday the meeting begins at nine thirty a.m.",
+            "On Monday the meeting begins at nine thirty am",
+            "On Monday the meeting begins at nine thirty in the morning",
+            "On Monday the meeting begins at half past nine a.m.",
+            "On Monday the meeting begins at half past nine am",
+            "On Monday the meeting begins at half past nine in the morning"
+          ],
+          "modelAnswer": "The meeting starts at 9:30 a.m. on Monday.",
+          "hint": "TOEIC: at … on …"
+        },
+        {
+          "prompt": "Sinh nhật của tôi là ngày 12 tháng 5, và sinh nhật của em gái tôi là ngày 3 tháng 9.",
+          "answers": [
+            "My birthday is on May 12th, and my sister’s birthday is on September 3rd.",
+            "My birthday is on May 12th, and my sister's birthday is on September 3",
+            "My birthday is on May 12th, and my sister's birthday is on 3rd September",
+            "My birthday is on May 12th, and my sister's birthday is on the 3rd of September",
+            "My birthday is on May 12th, and my sister's birthday is on the third of September",
+            "My birthday is on May 12th, and my sister's birthday is on September third",
+            "My birthday is on May 12th, and my sister's birthday is September 3rd",
+            "My birthday is on May 12th, and my sister's birthday is September 3",
+            "My birthday is on May 12th, and my sister's birthday is 3rd September",
+            "My birthday is on May 12th, and my sister's birthday is the 3rd of September",
+            "My birthday is on May 12th, and my sister's birthday is the third of September",
+            "My birthday is on May 12th, and my sister's birthday is September third",
+            "My birthday is on May 12, and my sister's birthday is on September 3rd",
+            "My birthday is on May 12, and my sister's birthday is on September 3",
+            "My birthday is on May 12, and my sister's birthday is on 3rd September",
+            "My birthday is on May 12, and my sister's birthday is on the 3rd of September",
+            "My birthday is on May 12, and my sister's birthday is on the third of September",
+            "My birthday is on May 12, and my sister's birthday is on September third",
+            "My birthday is on May 12, and my sister's birthday is September 3rd",
+            "My birthday is on May 12, and my sister's birthday is September 3",
+            "My birthday is on May 12, and my sister's birthday is 3rd September",
+            "My birthday is on May 12, and my sister's birthday is the 3rd of September",
+            "My birthday is on May 12, and my sister's birthday is the third of September",
+            "My birthday is on May 12, and my sister's birthday is September third",
+            "My birthday is on 12th May, and my sister's birthday is on September 3rd",
+            "My birthday is on 12th May, and my sister's birthday is on September 3",
+            "My birthday is on 12th May, and my sister's birthday is on 3rd September",
+            "My birthday is on 12th May, and my sister's birthday is on the 3rd of September",
+            "My birthday is on 12th May, and my sister's birthday is on the third of September",
+            "My birthday is on 12th May, and my sister's birthday is on September third",
+            "My birthday is on 12th May, and my sister's birthday is September 3rd",
+            "My birthday is on 12th May, and my sister's birthday is September 3",
+            "My birthday is on 12th May, and my sister's birthday is 3rd September",
+            "My birthday is on 12th May, and my sister's birthday is the 3rd of September",
+            "My birthday is on 12th May, and my sister's birthday is the third of September",
+            "My birthday is on 12th May, and my sister's birthday is September third",
+            "My birthday is on the 12th of May, and my sister's birthday is on September 3rd",
+            "My birthday is on the 12th of May, and my sister's birthday is on September 3",
+            "My birthday is on the 12th of May, and my sister's birthday is on 3rd September",
+            "My birthday is on the 12th of May, and my sister's birthday is on the 3rd of September",
+            "My birthday is on the 12th of May, and my sister's birthday is on the third of September",
+            "My birthday is on the 12th of May, and my sister's birthday is on September third",
+            "My birthday is on the 12th of May, and my sister's birthday is September 3rd",
+            "My birthday is on the 12th of May, and my sister's birthday is September 3",
+            "My birthday is on the 12th of May, and my sister's birthday is 3rd September",
+            "My birthday is on the 12th of May, and my sister's birthday is the 3rd of September",
+            "My birthday is on the 12th of May, and my sister's birthday is the third of September",
+            "My birthday is on the 12th of May, and my sister's birthday is September third",
+            "My birthday is on the twelfth of May, and my sister's birthday is on September 3rd",
+            "My birthday is on the twelfth of May, and my sister's birthday is on September 3",
+            "My birthday is on the twelfth of May, and my sister's birthday is on 3rd September",
+            "My birthday is on the twelfth of May, and my sister's birthday is on the 3rd of September",
+            "My birthday is on the twelfth of May, and my sister's birthday is on the third of September",
+            "My birthday is on the twelfth of May, and my sister's birthday is on September third",
+            "My birthday is on the twelfth of May, and my sister's birthday is September 3rd",
+            "My birthday is on the twelfth of May, and my sister's birthday is September 3",
+            "My birthday is on the twelfth of May, and my sister's birthday is 3rd September",
+            "My birthday is on the twelfth of May, and my sister's birthday is the 3rd of September",
+            "My birthday is on the twelfth of May, and my sister's birthday is the third of September",
+            "My birthday is on the twelfth of May, and my sister's birthday is September third",
+            "My birthday is on May twelfth, and my sister's birthday is on September 3rd",
+            "My birthday is on May twelfth, and my sister's birthday is on September 3",
+            "My birthday is on May twelfth, and my sister's birthday is on 3rd September",
+            "My birthday is on May twelfth, and my sister's birthday is on the 3rd of September",
+            "My birthday is on May twelfth, and my sister's birthday is on the third of September",
+            "My birthday is on May twelfth, and my sister's birthday is on September third",
+            "My birthday is on May twelfth, and my sister's birthday is September 3rd",
+            "My birthday is on May twelfth, and my sister's birthday is September 3",
+            "My birthday is on May twelfth, and my sister's birthday is 3rd September",
+            "My birthday is on May twelfth, and my sister's birthday is the 3rd of September",
+            "My birthday is on May twelfth, and my sister's birthday is the third of September",
+            "My birthday is on May twelfth, and my sister's birthday is September third",
+            "My birthday is May 12th, and my sister's birthday is on September 3rd",
+            "My birthday is May 12th, and my sister's birthday is on September 3",
+            "My birthday is May 12th, and my sister's birthday is on 3rd September",
+            "My birthday is May 12th, and my sister's birthday is on the 3rd of September",
+            "My birthday is May 12th, and my sister's birthday is on the third of September",
+            "My birthday is May 12th, and my sister's birthday is on September third",
+            "My birthday is May 12th, and my sister's birthday is September 3rd",
+            "My birthday is May 12th, and my sister's birthday is September 3",
+            "My birthday is May 12th, and my sister's birthday is 3rd September",
+            "My birthday is May 12th, and my sister's birthday is the 3rd of September",
+            "My birthday is May 12th, and my sister's birthday is the third of September",
+            "My birthday is May 12th, and my sister's birthday is September third",
+            "My birthday is May 12, and my sister's birthday is on September 3rd",
+            "My birthday is May 12, and my sister's birthday is on September 3",
+            "My birthday is May 12, and my sister's birthday is on 3rd September",
+            "My birthday is May 12, and my sister's birthday is on the 3rd of September",
+            "My birthday is May 12, and my sister's birthday is on the third of September",
+            "My birthday is May 12, and my sister's birthday is on September third",
+            "My birthday is May 12, and my sister's birthday is September 3rd",
+            "My birthday is May 12, and my sister's birthday is September 3",
+            "My birthday is May 12, and my sister's birthday is 3rd September",
+            "My birthday is May 12, and my sister's birthday is the 3rd of September",
+            "My birthday is May 12, and my sister's birthday is the third of September",
+            "My birthday is May 12, and my sister's birthday is September third",
+            "My birthday is 12th May, and my sister's birthday is on September 3rd",
+            "My birthday is 12th May, and my sister's birthday is on September 3",
+            "My birthday is 12th May, and my sister's birthday is on 3rd September",
+            "My birthday is 12th May, and my sister's birthday is on the 3rd of September",
+            "My birthday is 12th May, and my sister's birthday is on the third of September",
+            "My birthday is 12th May, and my sister's birthday is on September third",
+            "My birthday is 12th May, and my sister's birthday is September 3rd",
+            "My birthday is 12th May, and my sister's birthday is September 3",
+            "My birthday is 12th May, and my sister's birthday is 3rd September",
+            "My birthday is 12th May, and my sister's birthday is the 3rd of September",
+            "My birthday is 12th May, and my sister's birthday is the third of September",
+            "My birthday is 12th May, and my sister's birthday is September third",
+            "My birthday is the 12th of May, and my sister's birthday is on September 3rd",
+            "My birthday is the 12th of May, and my sister's birthday is on September 3",
+            "My birthday is the 12th of May, and my sister's birthday is on 3rd September",
+            "My birthday is the 12th of May, and my sister's birthday is on the 3rd of September",
+            "My birthday is the 12th of May, and my sister's birthday is on the third of September",
+            "My birthday is the 12th of May, and my sister's birthday is on September third",
+            "My birthday is the 12th of May, and my sister's birthday is September 3rd",
+            "My birthday is the 12th of May, and my sister's birthday is September 3",
+            "My birthday is the 12th of May, and my sister's birthday is 3rd September",
+            "My birthday is the 12th of May, and my sister's birthday is the 3rd of September",
+            "My birthday is the 12th of May, and my sister's birthday is the third of September",
+            "My birthday is the 12th of May, and my sister's birthday is September third",
+            "My birthday is the twelfth of May, and my sister's birthday is on September 3rd",
+            "My birthday is the twelfth of May, and my sister's birthday is on September 3",
+            "My birthday is the twelfth of May, and my sister's birthday is on 3rd September",
+            "My birthday is the twelfth of May, and my sister's birthday is on the 3rd of September",
+            "My birthday is the twelfth of May, and my sister's birthday is on the third of September",
+            "My birthday is the twelfth of May, and my sister's birthday is on September third",
+            "My birthday is the twelfth of May, and my sister's birthday is September 3rd",
+            "My birthday is the twelfth of May, and my sister's birthday is September 3",
+            "My birthday is the twelfth of May, and my sister's birthday is 3rd September",
+            "My birthday is the twelfth of May, and my sister's birthday is the 3rd of September",
+            "My birthday is the twelfth of May, and my sister's birthday is the third of September",
+            "My birthday is the twelfth of May, and my sister's birthday is September third",
+            "My birthday is May twelfth, and my sister's birthday is on September 3rd",
+            "My birthday is May twelfth, and my sister's birthday is on September 3",
+            "My birthday is May twelfth, and my sister's birthday is on 3rd September",
+            "My birthday is May twelfth, and my sister's birthday is on the 3rd of September",
+            "My birthday is May twelfth, and my sister's birthday is on the third of September",
+            "My birthday is May twelfth, and my sister's birthday is on September third",
+            "My birthday is May twelfth, and my sister's birthday is September 3rd",
+            "My birthday is May twelfth, and my sister's birthday is September 3",
+            "My birthday is May twelfth, and my sister's birthday is 3rd September",
+            "My birthday is May twelfth, and my sister's birthday is the 3rd of September",
+            "My birthday is May twelfth, and my sister's birthday is the third of September",
+            "My birthday is May twelfth, and my sister's birthday is September third"
+          ],
+          "modelAnswer": "My birthday is on May 12th, and my sister’s birthday is on September 3rd.",
+          "hint": "on + ngày"
+        },
+        {
+          "prompt": "Chuyến bay của chúng tôi cất cánh lúc 6 giờ 45 sáng và hạ cánh lúc 9 giờ 15.",
+          "answers": [
+            "Our flight takes off at 6:45 a.m. and lands at 9:15.",
+            "Our flight takes off at 6:45 a.m. and lands at nine fifteen",
+            "Our flight takes off at 6:45 a.m. and lands at a quarter past nine",
+            "Our flight takes off at 6:45 a.m. and arrives at 9:15",
+            "Our flight takes off at 6:45 a.m. and arrives at nine fifteen",
+            "Our flight takes off at 6:45 a.m. and arrives at a quarter past nine",
+            "Our flight takes off at 6:45 am and lands at 9:15",
+            "Our flight takes off at 6:45 am and lands at nine fifteen",
+            "Our flight takes off at 6:45 am and lands at a quarter past nine",
+            "Our flight takes off at 6:45 am and arrives at 9:15",
+            "Our flight takes off at 6:45 am and arrives at nine fifteen",
+            "Our flight takes off at 6:45 am and arrives at a quarter past nine",
+            "Our flight takes off at 6:45 in the morning and lands at 9:15",
+            "Our flight takes off at 6:45 in the morning and lands at nine fifteen",
+            "Our flight takes off at 6:45 in the morning and lands at a quarter past nine",
+            "Our flight takes off at 6:45 in the morning and arrives at 9:15",
+            "Our flight takes off at 6:45 in the morning and arrives at nine fifteen",
+            "Our flight takes off at 6:45 in the morning and arrives at a quarter past nine",
+            "Our flight takes off at 6:45 and lands at 9:15",
+            "Our flight takes off at 6:45 and lands at nine fifteen",
+            "Our flight takes off at 6:45 and lands at a quarter past nine",
+            "Our flight takes off at 6:45 and arrives at 9:15",
+            "Our flight takes off at 6:45 and arrives at nine fifteen",
+            "Our flight takes off at 6:45 and arrives at a quarter past nine",
+            "Our flight takes off at six forty-five a.m. and lands at 9:15",
+            "Our flight takes off at six forty-five a.m. and lands at nine fifteen",
+            "Our flight takes off at six forty-five a.m. and lands at a quarter past nine",
+            "Our flight takes off at six forty-five a.m. and arrives at 9:15",
+            "Our flight takes off at six forty-five a.m. and arrives at nine fifteen",
+            "Our flight takes off at six forty-five a.m. and arrives at a quarter past nine",
+            "Our flight takes off at six forty-five am and lands at 9:15",
+            "Our flight takes off at six forty-five am and lands at nine fifteen",
+            "Our flight takes off at six forty-five am and lands at a quarter past nine",
+            "Our flight takes off at six forty-five am and arrives at 9:15",
+            "Our flight takes off at six forty-five am and arrives at nine fifteen",
+            "Our flight takes off at six forty-five am and arrives at a quarter past nine",
+            "Our flight takes off at six forty-five in the morning and lands at 9:15",
+            "Our flight takes off at six forty-five in the morning and lands at nine fifteen",
+            "Our flight takes off at six forty-five in the morning and lands at a quarter past nine",
+            "Our flight takes off at six forty-five in the morning and arrives at 9:15",
+            "Our flight takes off at six forty-five in the morning and arrives at nine fifteen",
+            "Our flight takes off at six forty-five in the morning and arrives at a quarter past nine",
+            "Our flight takes off at six forty-five and lands at 9:15",
+            "Our flight takes off at six forty-five and lands at nine fifteen",
+            "Our flight takes off at six forty-five and lands at a quarter past nine",
+            "Our flight takes off at six forty-five and arrives at 9:15",
+            "Our flight takes off at six forty-five and arrives at nine fifteen",
+            "Our flight takes off at six forty-five and arrives at a quarter past nine",
+            "Our flight takes off at a quarter to seven a.m. and lands at 9:15",
+            "Our flight takes off at a quarter to seven a.m. and lands at nine fifteen",
+            "Our flight takes off at a quarter to seven a.m. and lands at a quarter past nine",
+            "Our flight takes off at a quarter to seven a.m. and arrives at 9:15",
+            "Our flight takes off at a quarter to seven a.m. and arrives at nine fifteen",
+            "Our flight takes off at a quarter to seven a.m. and arrives at a quarter past nine",
+            "Our flight takes off at a quarter to seven am and lands at 9:15",
+            "Our flight takes off at a quarter to seven am and lands at nine fifteen",
+            "Our flight takes off at a quarter to seven am and lands at a quarter past nine",
+            "Our flight takes off at a quarter to seven am and arrives at 9:15",
+            "Our flight takes off at a quarter to seven am and arrives at nine fifteen",
+            "Our flight takes off at a quarter to seven am and arrives at a quarter past nine",
+            "Our flight takes off at a quarter to seven in the morning and lands at 9:15",
+            "Our flight takes off at a quarter to seven in the morning and lands at nine fifteen",
+            "Our flight takes off at a quarter to seven in the morning and lands at a quarter past nine",
+            "Our flight takes off at a quarter to seven in the morning and arrives at 9:15",
+            "Our flight takes off at a quarter to seven in the morning and arrives at nine fifteen",
+            "Our flight takes off at a quarter to seven in the morning and arrives at a quarter past nine",
+            "Our flight takes off at a quarter to seven and lands at 9:15",
+            "Our flight takes off at a quarter to seven and lands at nine fifteen",
+            "Our flight takes off at a quarter to seven and lands at a quarter past nine",
+            "Our flight takes off at a quarter to seven and arrives at 9:15",
+            "Our flight takes off at a quarter to seven and arrives at nine fifteen",
+            "Our flight takes off at a quarter to seven and arrives at a quarter past nine",
+            "Our flight leaves at 6:45 a.m. and lands at 9:15",
+            "Our flight leaves at 6:45 a.m. and lands at nine fifteen",
+            "Our flight leaves at 6:45 a.m. and lands at a quarter past nine",
+            "Our flight leaves at 6:45 a.m. and arrives at 9:15",
+            "Our flight leaves at 6:45 a.m. and arrives at nine fifteen",
+            "Our flight leaves at 6:45 a.m. and arrives at a quarter past nine",
+            "Our flight leaves at 6:45 am and lands at 9:15",
+            "Our flight leaves at 6:45 am and lands at nine fifteen",
+            "Our flight leaves at 6:45 am and lands at a quarter past nine",
+            "Our flight leaves at 6:45 am and arrives at 9:15",
+            "Our flight leaves at 6:45 am and arrives at nine fifteen",
+            "Our flight leaves at 6:45 am and arrives at a quarter past nine",
+            "Our flight leaves at 6:45 in the morning and lands at 9:15",
+            "Our flight leaves at 6:45 in the morning and lands at nine fifteen",
+            "Our flight leaves at 6:45 in the morning and lands at a quarter past nine",
+            "Our flight leaves at 6:45 in the morning and arrives at 9:15",
+            "Our flight leaves at 6:45 in the morning and arrives at nine fifteen",
+            "Our flight leaves at 6:45 in the morning and arrives at a quarter past nine",
+            "Our flight leaves at 6:45 and lands at 9:15",
+            "Our flight leaves at 6:45 and lands at nine fifteen",
+            "Our flight leaves at 6:45 and lands at a quarter past nine",
+            "Our flight leaves at 6:45 and arrives at 9:15",
+            "Our flight leaves at 6:45 and arrives at nine fifteen",
+            "Our flight leaves at 6:45 and arrives at a quarter past nine",
+            "Our flight leaves at six forty-five a.m. and lands at 9:15",
+            "Our flight leaves at six forty-five a.m. and lands at nine fifteen",
+            "Our flight leaves at six forty-five a.m. and lands at a quarter past nine",
+            "Our flight leaves at six forty-five a.m. and arrives at 9:15",
+            "Our flight leaves at six forty-five a.m. and arrives at nine fifteen",
+            "Our flight leaves at six forty-five a.m. and arrives at a quarter past nine",
+            "Our flight leaves at six forty-five am and lands at 9:15",
+            "Our flight leaves at six forty-five am and lands at nine fifteen",
+            "Our flight leaves at six forty-five am and lands at a quarter past nine",
+            "Our flight leaves at six forty-five am and arrives at 9:15",
+            "Our flight leaves at six forty-five am and arrives at nine fifteen",
+            "Our flight leaves at six forty-five am and arrives at a quarter past nine",
+            "Our flight leaves at six forty-five in the morning and lands at 9:15",
+            "Our flight leaves at six forty-five in the morning and lands at nine fifteen",
+            "Our flight leaves at six forty-five in the morning and lands at a quarter past nine",
+            "Our flight leaves at six forty-five in the morning and arrives at 9:15",
+            "Our flight leaves at six forty-five in the morning and arrives at nine fifteen",
+            "Our flight leaves at six forty-five in the morning and arrives at a quarter past nine",
+            "Our flight leaves at six forty-five and lands at 9:15",
+            "Our flight leaves at six forty-five and lands at nine fifteen",
+            "Our flight leaves at six forty-five and lands at a quarter past nine",
+            "Our flight leaves at six forty-five and arrives at 9:15",
+            "Our flight leaves at six forty-five and arrives at nine fifteen",
+            "Our flight leaves at six forty-five and arrives at a quarter past nine",
+            "Our flight leaves at a quarter to seven a.m. and lands at 9:15",
+            "Our flight leaves at a quarter to seven a.m. and lands at nine fifteen",
+            "Our flight leaves at a quarter to seven a.m. and lands at a quarter past nine",
+            "Our flight leaves at a quarter to seven a.m. and arrives at 9:15",
+            "Our flight leaves at a quarter to seven a.m. and arrives at nine fifteen",
+            "Our flight leaves at a quarter to seven a.m. and arrives at a quarter past nine",
+            "Our flight leaves at a quarter to seven am and lands at 9:15",
+            "Our flight leaves at a quarter to seven am and lands at nine fifteen",
+            "Our flight leaves at a quarter to seven am and lands at a quarter past nine",
+            "Our flight leaves at a quarter to seven am and arrives at 9:15",
+            "Our flight leaves at a quarter to seven am and arrives at nine fifteen",
+            "Our flight leaves at a quarter to seven am and arrives at a quarter past nine",
+            "Our flight leaves at a quarter to seven in the morning and lands at 9:15",
+            "Our flight leaves at a quarter to seven in the morning and lands at nine fifteen",
+            "Our flight leaves at a quarter to seven in the morning and lands at a quarter past nine",
+            "Our flight leaves at a quarter to seven in the morning and arrives at 9:15",
+            "Our flight leaves at a quarter to seven in the morning and arrives at nine fifteen",
+            "Our flight leaves at a quarter to seven in the morning and arrives at a quarter past nine",
+            "Our flight leaves at a quarter to seven and lands at 9:15",
+            "Our flight leaves at a quarter to seven and lands at nine fifteen",
+            "Our flight leaves at a quarter to seven and lands at a quarter past nine",
+            "Our flight leaves at a quarter to seven and arrives at 9:15",
+            "Our flight leaves at a quarter to seven and arrives at nine fifteen",
+            "Our flight leaves at a quarter to seven and arrives at a quarter past nine"
+          ],
+          "modelAnswer": "Our flight takes off at 6:45 a.m. and lands at 9:15.",
+          "hint": "TOEIC: takes off, lands"
+        },
+        {
+          "prompt": "Phòng của tôi ở tầng 12 và giá phòng là 85 đô la một đêm.",
+          "answers": [
+            "My room is on the twelfth floor, and it costs $85 per night.",
+            "My room is on the twelfth floor, and it costs $85 a night",
+            "My room is on the twelfth floor, and it costs $85 each night",
+            "My room is on the twelfth floor, and it costs 85 dollars per night",
+            "My room is on the twelfth floor, and it costs 85 dollars a night",
+            "My room is on the twelfth floor, and it costs 85 dollars each night",
+            "My room is on the twelfth floor, and it costs eighty-five dollars per night",
+            "My room is on the twelfth floor, and it costs eighty-five dollars a night",
+            "My room is on the twelfth floor, and it costs eighty-five dollars each night",
+            "My room is on the twelfth floor, and the price is $85 per night",
+            "My room is on the twelfth floor, and the price is $85 a night",
+            "My room is on the twelfth floor, and the price is $85 each night",
+            "My room is on the twelfth floor, and the price is 85 dollars per night",
+            "My room is on the twelfth floor, and the price is 85 dollars a night",
+            "My room is on the twelfth floor, and the price is 85 dollars each night",
+            "My room is on the twelfth floor, and the price is eighty-five dollars per night",
+            "My room is on the twelfth floor, and the price is eighty-five dollars a night",
+            "My room is on the twelfth floor, and the price is eighty-five dollars each night",
+            "My room is on the twelfth floor, and the rate is $85 per night",
+            "My room is on the twelfth floor, and the rate is $85 a night",
+            "My room is on the twelfth floor, and the rate is $85 each night",
+            "My room is on the twelfth floor, and the rate is 85 dollars per night",
+            "My room is on the twelfth floor, and the rate is 85 dollars a night",
+            "My room is on the twelfth floor, and the rate is 85 dollars each night",
+            "My room is on the twelfth floor, and the rate is eighty-five dollars per night",
+            "My room is on the twelfth floor, and the rate is eighty-five dollars a night",
+            "My room is on the twelfth floor, and the rate is eighty-five dollars each night",
+            "My room is on the 12th floor, and it costs $85 per night",
+            "My room is on the 12th floor, and it costs $85 a night",
+            "My room is on the 12th floor, and it costs $85 each night",
+            "My room is on the 12th floor, and it costs 85 dollars per night",
+            "My room is on the 12th floor, and it costs 85 dollars a night",
+            "My room is on the 12th floor, and it costs 85 dollars each night",
+            "My room is on the 12th floor, and it costs eighty-five dollars per night",
+            "My room is on the 12th floor, and it costs eighty-five dollars a night",
+            "My room is on the 12th floor, and it costs eighty-five dollars each night",
+            "My room is on the 12th floor, and the price is $85 per night",
+            "My room is on the 12th floor, and the price is $85 a night",
+            "My room is on the 12th floor, and the price is $85 each night",
+            "My room is on the 12th floor, and the price is 85 dollars per night",
+            "My room is on the 12th floor, and the price is 85 dollars a night",
+            "My room is on the 12th floor, and the price is 85 dollars each night",
+            "My room is on the 12th floor, and the price is eighty-five dollars per night",
+            "My room is on the 12th floor, and the price is eighty-five dollars a night",
+            "My room is on the 12th floor, and the price is eighty-five dollars each night",
+            "My room is on the 12th floor, and the rate is $85 per night",
+            "My room is on the 12th floor, and the rate is $85 a night",
+            "My room is on the 12th floor, and the rate is $85 each night",
+            "My room is on the 12th floor, and the rate is 85 dollars per night",
+            "My room is on the 12th floor, and the rate is 85 dollars a night",
+            "My room is on the 12th floor, and the rate is 85 dollars each night",
+            "My room is on the 12th floor, and the rate is eighty-five dollars per night",
+            "My room is on the 12th floor, and the rate is eighty-five dollars a night",
+            "My room is on the 12th floor, and the rate is eighty-five dollars each night"
+          ],
+          "modelAnswer": "My room is on the twelfth floor, and it costs $85 per night.",
+          "hint": "the twelfth floor; $85"
+        },
+        {
+          "prompt": "Công ty có hơn 1.500 nhân viên và được thành lập năm 1995.",
+          "answers": [
+            "The company has more than 1,500 employees and was founded in 1995.",
+            "The company has more than 1,500 employees and was founded in nineteen ninety-five",
+            "The company has more than 1,500 employees and was established in 1995",
+            "The company has more than 1,500 employees and was established in nineteen ninety-five",
+            "The company has more than 1,500 employees and was set up in 1995",
+            "The company has more than 1,500 employees and was set up in nineteen ninety-five",
+            "The company has more than 1,500 staff and was founded in 1995",
+            "The company has more than 1,500 staff and was founded in nineteen ninety-five",
+            "The company has more than 1,500 staff and was established in 1995",
+            "The company has more than 1,500 staff and was established in nineteen ninety-five",
+            "The company has more than 1,500 staff and was set up in 1995",
+            "The company has more than 1,500 staff and was set up in nineteen ninety-five",
+            "The company has more than 1500 employees and was founded in 1995",
+            "The company has more than 1500 employees and was founded in nineteen ninety-five",
+            "The company has more than 1500 employees and was established in 1995",
+            "The company has more than 1500 employees and was established in nineteen ninety-five",
+            "The company has more than 1500 employees and was set up in 1995",
+            "The company has more than 1500 employees and was set up in nineteen ninety-five",
+            "The company has more than 1500 staff and was founded in 1995",
+            "The company has more than 1500 staff and was founded in nineteen ninety-five",
+            "The company has more than 1500 staff and was established in 1995",
+            "The company has more than 1500 staff and was established in nineteen ninety-five",
+            "The company has more than 1500 staff and was set up in 1995",
+            "The company has more than 1500 staff and was set up in nineteen ninety-five",
+            "The company has more than one thousand five hundred employees and was founded in 1995",
+            "The company has more than one thousand five hundred employees and was founded in nineteen ninety-five",
+            "The company has more than one thousand five hundred employees and was established in 1995",
+            "The company has more than one thousand five hundred employees and was established in nineteen ninety-five",
+            "The company has more than one thousand five hundred employees and was set up in 1995",
+            "The company has more than one thousand five hundred employees and was set up in nineteen ninety-five",
+            "The company has more than one thousand five hundred staff and was founded in 1995",
+            "The company has more than one thousand five hundred staff and was founded in nineteen ninety-five",
+            "The company has more than one thousand five hundred staff and was established in 1995",
+            "The company has more than one thousand five hundred staff and was established in nineteen ninety-five",
+            "The company has more than one thousand five hundred staff and was set up in 1995",
+            "The company has more than one thousand five hundred staff and was set up in nineteen ninety-five",
+            "The company has more than fifteen hundred employees and was founded in 1995",
+            "The company has more than fifteen hundred employees and was founded in nineteen ninety-five",
+            "The company has more than fifteen hundred employees and was established in 1995",
+            "The company has more than fifteen hundred employees and was established in nineteen ninety-five",
+            "The company has more than fifteen hundred employees and was set up in 1995",
+            "The company has more than fifteen hundred employees and was set up in nineteen ninety-five",
+            "The company has more than fifteen hundred staff and was founded in 1995",
+            "The company has more than fifteen hundred staff and was founded in nineteen ninety-five",
+            "The company has more than fifteen hundred staff and was established in 1995",
+            "The company has more than fifteen hundred staff and was established in nineteen ninety-five",
+            "The company has more than fifteen hundred staff and was set up in 1995",
+            "The company has more than fifteen hundred staff and was set up in nineteen ninety-five",
+            "The company has over 1,500 employees and was founded in 1995",
+            "The company has over 1,500 employees and was founded in nineteen ninety-five",
+            "The company has over 1,500 employees and was established in 1995",
+            "The company has over 1,500 employees and was established in nineteen ninety-five",
+            "The company has over 1,500 employees and was set up in 1995",
+            "The company has over 1,500 employees and was set up in nineteen ninety-five",
+            "The company has over 1,500 staff and was founded in 1995",
+            "The company has over 1,500 staff and was founded in nineteen ninety-five",
+            "The company has over 1,500 staff and was established in 1995",
+            "The company has over 1,500 staff and was established in nineteen ninety-five",
+            "The company has over 1,500 staff and was set up in 1995",
+            "The company has over 1,500 staff and was set up in nineteen ninety-five",
+            "The company has over 1500 employees and was founded in 1995",
+            "The company has over 1500 employees and was founded in nineteen ninety-five",
+            "The company has over 1500 employees and was established in 1995",
+            "The company has over 1500 employees and was established in nineteen ninety-five",
+            "The company has over 1500 employees and was set up in 1995",
+            "The company has over 1500 employees and was set up in nineteen ninety-five",
+            "The company has over 1500 staff and was founded in 1995",
+            "The company has over 1500 staff and was founded in nineteen ninety-five",
+            "The company has over 1500 staff and was established in 1995",
+            "The company has over 1500 staff and was established in nineteen ninety-five",
+            "The company has over 1500 staff and was set up in 1995",
+            "The company has over 1500 staff and was set up in nineteen ninety-five",
+            "The company has over one thousand five hundred employees and was founded in 1995",
+            "The company has over one thousand five hundred employees and was founded in nineteen ninety-five",
+            "The company has over one thousand five hundred employees and was established in 1995",
+            "The company has over one thousand five hundred employees and was established in nineteen ninety-five",
+            "The company has over one thousand five hundred employees and was set up in 1995",
+            "The company has over one thousand five hundred employees and was set up in nineteen ninety-five",
+            "The company has over one thousand five hundred staff and was founded in 1995",
+            "The company has over one thousand five hundred staff and was founded in nineteen ninety-five",
+            "The company has over one thousand five hundred staff and was established in 1995",
+            "The company has over one thousand five hundred staff and was established in nineteen ninety-five",
+            "The company has over one thousand five hundred staff and was set up in 1995",
+            "The company has over one thousand five hundred staff and was set up in nineteen ninety-five",
+            "The company has over fifteen hundred employees and was founded in 1995",
+            "The company has over fifteen hundred employees and was founded in nineteen ninety-five",
+            "The company has over fifteen hundred employees and was established in 1995",
+            "The company has over fifteen hundred employees and was established in nineteen ninety-five",
+            "The company has over fifteen hundred employees and was set up in 1995",
+            "The company has over fifteen hundred employees and was set up in nineteen ninety-five",
+            "The company has over fifteen hundred staff and was founded in 1995",
+            "The company has over fifteen hundred staff and was founded in nineteen ninety-five",
+            "The company has over fifteen hundred staff and was established in 1995",
+            "The company has over fifteen hundred staff and was established in nineteen ninety-five",
+            "The company has over fifteen hundred staff and was set up in 1995",
+            "The company has over fifteen hundred staff and was set up in nineteen ninety-five"
+          ],
+          "modelAnswer": "The company has more than 1,500 employees and was founded in 1995.",
+          "hint": "IELTS: more than 1,500; in 1995"
+        },
+        {
+          "prompt": "Hôm nay là thứ Sáu, ngày 20 tháng 6. Hạn nộp báo cáo là thứ Ba tuần sau.",
+          "answers": [
+            "Today is Friday, June 20th. The report is due next Tuesday.",
+            "Today is Friday, June 20th. The deadline for the report is next Tuesday",
+            "Today is Friday, June 20th. The report deadline is next Tuesday",
+            "Today is Friday, June 20. The report is due next Tuesday",
+            "Today is Friday, June 20. The deadline for the report is next Tuesday",
+            "Today is Friday, June 20. The report deadline is next Tuesday",
+            "Today is Friday, 20th June. The report is due next Tuesday",
+            "Today is Friday, 20th June. The deadline for the report is next Tuesday",
+            "Today is Friday, 20th June. The report deadline is next Tuesday",
+            "Today is Friday, the 20th of June. The report is due next Tuesday",
+            "Today is Friday, the 20th of June. The deadline for the report is next Tuesday",
+            "Today is Friday, the 20th of June. The report deadline is next Tuesday",
+            "Today is Friday, the twentieth of June. The report is due next Tuesday",
+            "Today is Friday, the twentieth of June. The deadline for the report is next Tuesday",
+            "Today is Friday, the twentieth of June. The report deadline is next Tuesday",
+            "Today is Friday, June twentieth. The report is due next Tuesday",
+            "Today is Friday, June twentieth. The deadline for the report is next Tuesday",
+            "Today is Friday, June twentieth. The report deadline is next Tuesday",
+            "It is Friday, June 20th. The report is due next Tuesday",
+            "It is Friday, June 20th. The deadline for the report is next Tuesday",
+            "It is Friday, June 20th. The report deadline is next Tuesday",
+            "It is Friday, June 20. The report is due next Tuesday",
+            "It is Friday, June 20. The deadline for the report is next Tuesday",
+            "It is Friday, June 20. The report deadline is next Tuesday",
+            "It is Friday, 20th June. The report is due next Tuesday",
+            "It is Friday, 20th June. The deadline for the report is next Tuesday",
+            "It is Friday, 20th June. The report deadline is next Tuesday",
+            "It is Friday, the 20th of June. The report is due next Tuesday",
+            "It is Friday, the 20th of June. The deadline for the report is next Tuesday",
+            "It is Friday, the 20th of June. The report deadline is next Tuesday",
+            "It is Friday, the twentieth of June. The report is due next Tuesday",
+            "It is Friday, the twentieth of June. The deadline for the report is next Tuesday",
+            "It is Friday, the twentieth of June. The report deadline is next Tuesday",
+            "It is Friday, June twentieth. The report is due next Tuesday",
+            "It is Friday, June twentieth. The deadline for the report is next Tuesday",
+            "It is Friday, June twentieth. The report deadline is next Tuesday",
+            "It's Friday, June 20th. The report is due next Tuesday",
+            "It's Friday, June 20th. The deadline for the report is next Tuesday",
+            "It's Friday, June 20th. The report deadline is next Tuesday",
+            "It's Friday, June 20. The report is due next Tuesday",
+            "It's Friday, June 20. The deadline for the report is next Tuesday",
+            "It's Friday, June 20. The report deadline is next Tuesday",
+            "It's Friday, 20th June. The report is due next Tuesday",
+            "It's Friday, 20th June. The deadline for the report is next Tuesday",
+            "It's Friday, 20th June. The report deadline is next Tuesday",
+            "It's Friday, the 20th of June. The report is due next Tuesday",
+            "It's Friday, the 20th of June. The deadline for the report is next Tuesday",
+            "It's Friday, the 20th of June. The report deadline is next Tuesday",
+            "It's Friday, the twentieth of June. The report is due next Tuesday",
+            "It's Friday, the twentieth of June. The deadline for the report is next Tuesday",
+            "It's Friday, the twentieth of June. The report deadline is next Tuesday",
+            "It's Friday, June twentieth. The report is due next Tuesday",
+            "It's Friday, June twentieth. The deadline for the report is next Tuesday",
+            "It's Friday, June twentieth. The report deadline is next Tuesday"
+          ],
+          "modelAnswer": "Today is Friday, June 20th. The report is due next Tuesday.",
+          "hint": "due = đến hạn"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Viết câu trả lời của riêng bạn rồi so với câu mẫu. Tự kiểm tra: at/on/in đúng chưa? Số thứ tự cho ngày và tầng, số đếm cho tuổi và số lượng?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 1: When is your birthday? How do you usually celebrate it? Trả lời 3 câu, có ngày tháng và giờ.",
+          "rubric": "Dùng on + ngày (on the 5th of May), at + giờ, in + tháng. Có ít nhất một số thứ tự.",
+          "sample": "My birthday is on the twelfth of October. I usually have dinner with my family at seven o’clock. Last year we celebrated at a restaurant in the city centre."
+        },
+        {
+          "prompt": "IELTS Speaking Part 1: What time do you usually get up and start work or school? Viết 3 câu có giờ (past/to hoặc số).",
+          "rubric": "Dùng at + giờ; past cho 1 đến 30 phút, to cho 31 đến 59. Nếu có trạng từ tần suất, đặt trước động từ.",
+          "sample": "I usually get up at half past six. I leave home at a quarter to eight, and my first class starts at eight thirty."
+        },
+        {
+          "prompt": "TOEIC kiểu email: Viết 3 câu thông báo lịch họp: ngày, giờ, tầng và phòng.",
+          "rubric": "on + thứ/ngày, at + giờ, on the … floor. Số thứ tự cho tầng (the third floor), số đếm cho phòng (Room 12).",
+          "sample": "The meeting will be on Thursday, 15 May, at 2:30 p.m. It is on the third floor in Room 12. Please arrive ten minutes early."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: số bằng chữ",
+      "instruction": "Gõ số bằng chữ tiếng Anh (viết thường).",
+      "items": [
+        {
+          "prompt": "12 → ___",
+          "answers": [
+            "twelve"
+          ],
+          "explanation": "12 = twelve."
+        },
+        {
+          "prompt": "3rd → ___",
+          "answers": [
+            "third"
+          ],
+          "explanation": "3rd = third."
+        },
+        {
+          "prompt": "20 → ___",
+          "answers": [
+            "twenty"
+          ],
+          "explanation": "20 = twenty."
+        },
+        {
+          "prompt": "5th → ___",
+          "answers": [
+            "fifth"
+          ],
+          "explanation": "5th = fifth."
+        },
+        {
+          "prompt": "40 → ___",
+          "answers": [
+            "forty"
+          ],
+          "explanation": "40 = forty (không có u)."
+        },
+        {
+          "prompt": "8th → ___",
+          "answers": [
+            "eighth"
+          ],
+          "explanation": "8th = eighth."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: giờ và ngày",
+      "instruction": "Gõ từ còn thiếu.",
+      "items": [
+        {
+          "prompt": "7:15 → a ___ past seven",
+          "answers": [
+            "quarter"
+          ],
+          "explanation": "7:15 = a quarter past seven."
+        },
+        {
+          "prompt": "6:30 → half ___ six",
+          "answers": [
+            "past"
+          ],
+          "explanation": "6:30 = half past six."
+        },
+        {
+          "prompt": "5:50 → ten ___ six",
+          "answers": [
+            "to"
+          ],
+          "explanation": "5:50 = ten to six."
+        },
+        {
+          "prompt": "21 May → the twenty-___ of May (1st)",
+          "answers": [
+            "first"
+          ],
+          "explanation": "21st = twenty-first."
+        },
+        {
+          "prompt": "4th floor → the ___ floor",
+          "answers": [
+            "fourth"
+          ],
+          "explanation": "4th = fourth."
+        },
+        {
+          "prompt": "2008 → two thousand ___ (gõ cả cụm)",
+          "answers": [
+            "and eight",
+            "eight"
+          ],
+          "explanation": "2008 = two thousand (and) eight."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: TOEIC và IELTS Listening",
+      "instruction": "Gõ cả cụm ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "The conference is on the ___ of October. (31st)",
+          "answers": [
+            "thirty-first",
+            "thirty first"
+          ],
+          "explanation": "31st = thirty-first."
+        },
+        {
+          "prompt": "The flight departs at 18:00, that is ___ p.m. (số bằng chữ)",
+          "answers": [
+            "six"
+          ],
+          "explanation": "18:00 = 6 p.m. = six p.m."
+        },
+        {
+          "prompt": "The total is $1,250: one thousand two hundred ___ dollars. (50)",
+          "answers": [
+            "fifty",
+            "and fifty"
+          ],
+          "explanation": "1,250 = one thousand two hundred (and) fifty."
+        },
+        {
+          "prompt": "Our office is open from nine ___ five. (9 đến 5)",
+          "answers": [
+            "to",
+            "till",
+            "until"
+          ],
+          "explanation": "from nine to five."
+        },
+        {
+          "prompt": "The deadline is the ___ of March. (2nd)",
+          "answers": [
+            "second"
+          ],
+          "explanation": "2nd = second."
+        },
+        {
+          "prompt": "The company was founded in nineteen ___. (1990)",
+          "answers": [
+            "ninety"
+          ],
+          "explanation": "1990 = nineteen ninety."
+        }
+      ]
+    }
+  ]
+}
