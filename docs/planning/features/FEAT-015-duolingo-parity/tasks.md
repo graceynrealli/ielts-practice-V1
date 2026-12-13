@@ -52,3 +52,5 @@ Chưa làm (chờ Q13 đến Q15): gems và cửa hàng, league, nhiệm vụ ng
 2. Rồi T015-6 (web) và T015-3 (mobile) song song.
 3. Rồi T015-7 (mobile). Giai đoạn 3 sau cùng.
 Đường găng: grace chốt Q1 và Q4. Nếu grace chỉ trả lời "ok làm đi" thì dùng mọi đề xuất trong spec (Q1 = A, Q2 mobile sau, Q4 = A, Q5 không, Q6 bật, Q7 có âm lượng).
+
+Giai đoạn 3c (admin cấu hình âm thanh và cổ vũ, T015-17 đến T015-21): xem [admin-trai-nghiem.md](admin-trai-nghiem.md).
