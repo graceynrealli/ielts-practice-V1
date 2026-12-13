@@ -4,7 +4,7 @@
   "title": "Bài 12: Thì hiện tại đơn",
   "level": "A1",
   "order": 12,
-  "version": 1,
+  "version": 2,
   "sections": [
     {
       "type": "text",
@@ -549,79 +549,58 @@
     {
       "type": "fill",
       "difficulty": "medium",
-      "title": "Cấp 3 · Điền vào đoạn văn",
-      "instruction": "Đọc đoạn văn về một ngày của Minh (Minh is a student in Can Tho). Mười câu dưới đây nối tiếp nhau thành một đoạn. Chia động từ trong ngoặc ở thì hiện tại đơn.",
+      "title": "Cấp 3 · Điền vào đoạn văn: một ngày của cô Lan",
+      "instruction": "Đọc về cô Lan, giáo viên toán ở Huế, rồi chia động từ trong ngoặc ở hiện tại đơn. Có câu phủ định và câu hỏi: viết cả cụm (ví dụ: doesn’t like, does she go).",
       "items": [
         {
-          "prompt": "He ___ (get) up at 6 o’clock every day.",
-          "answers": [
-            "gets"
-          ],
-          "explanation": "He → gets."
+          "prompt": "Ms. Lan ___ (teach) maths at a high school in Hue.",
+          "answers": ["teaches"],
+          "explanation": "Teach tận cùng -ch → teaches."
         },
         {
-          "prompt": "He ___ (brush) his teeth",
-          "answers": [
-            "brushes"
-          ],
-          "explanation": "Brush tận cùng -sh → brushes."
+          "prompt": "She ___ (carry) a heavy bag to school every day.",
+          "answers": ["carries"],
+          "explanation": "Phụ âm + y → bỏ y, thêm -ies: carries."
         },
         {
-          "prompt": "and ___ (have) breakfast with his family.",
-          "answers": [
-            "has"
-          ],
-          "explanation": "Have → has (đặc biệt)."
+          "prompt": "Her students ___ (not / like) maths, but they love her classes.",
+          "answers": ["don’t like", "do not like"],
+          "explanation": "Her students = they → don’t + like."
         },
         {
-          "prompt": "His mother ___ (cook) phở on Sundays.",
-          "answers": [
-            "cooks"
-          ],
-          "explanation": "His mother = She → cooks."
+          "prompt": "She ___ (not / drive) a car, so she goes home by bus.",
+          "answers": ["doesn’t drive", "does not drive"],
+          "explanation": "She → doesn’t + drive (nguyên mẫu)."
         },
         {
-          "prompt": "Minh ___ (go) to school by bike.",
-          "answers": [
-            "goes"
-          ],
-          "explanation": "Go tận cùng -o → goes."
+          "prompt": "She ___ (wash) the dishes after dinner.",
+          "answers": ["washes"],
+          "explanation": "Wash tận cùng -sh → washes."
         },
         {
-          "prompt": "Classes ___ (start) at 7:15.",
-          "answers": [
-            "start"
-          ],
-          "explanation": "Classes là số nhiều → start, không thêm -s."
+          "prompt": "___ at weekends? – No, she doesn’t. (Lan / work)",
+          "answers": ["Does Lan work"],
+          "explanation": "Câu hỏi Yes/No với Lan (she): Does + Lan + work?"
         },
         {
-          "prompt": "In the afternoon, he ___ (study) English with his friends.",
-          "answers": [
-            "studies"
-          ],
-          "explanation": "Phụ âm + y → studies."
+          "prompt": "Her mother ___ (fly) to Hanoi twice a year.",
+          "answers": ["flies"],
+          "explanation": "Phụ âm + y → flies."
         },
         {
-          "prompt": "He ___ (not / like) maths.",
-          "answers": [
-            "doesn’t like",
-            "does not like"
-          ],
-          "explanation": "Phủ định với He: doesn’t + like (nguyên mẫu)."
+          "prompt": "Lan’s parents ___ (live) in Da Nang.",
+          "answers": ["live"],
+          "explanation": "Lan’s parents = they → live, không thêm -s."
         },
         {
-          "prompt": "In the evening, his parents ___ (watch) the news,",
-          "answers": [
-            "watch"
-          ],
-          "explanation": "His parents = They → watch."
+          "prompt": "The school ___ (finish) at 4 p.m.",
+          "answers": ["finishes"],
+          "explanation": "Finish tận cùng -sh → finishes."
         },
         {
-          "prompt": "but Minh ___ (play) games.",
-          "answers": [
-            "plays"
-          ],
-          "explanation": "Play: nguyên âm a + y → chỉ thêm -s: plays."
+          "prompt": "Where ___ on Sundays? She goes to the market. (she / go)",
+          "answers": ["does she go"],
+          "explanation": "Wh- + does + she + go (nguyên mẫu)."
         }
       ]
     },
@@ -629,97 +608,105 @@
       "type": "fix",
       "difficulty": "medium",
       "title": "Cấp 4 · Tìm và sửa lỗi sai",
-      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa (từ đúng hoặc cả câu đúng). Riêng câu có từ thừa, chỉ cần chạm vào từ thừa.",
+      "instruction": "Mỗi câu có MỘT lỗi: sai trợ động từ, sai dạng động từ hoặc dùng sai to be. Chạm vào từ sai rồi gõ cách sửa (từ đúng hoặc cả câu đúng). Câu có từ thừa thì chỉ cần chạm vào từ thừa.",
       "items": [
         {
-          "sentence": "She speak English very well.",
-          "wrongIndex": 1,
-          "correction": "She speaks English very well.",
-          "accepted": [
-            "speaks",
-            "She speaks English very well."
-          ],
-          "explanation": "She → speaks."
-        },
-        {
-          "sentence": "My father don’t drink beer.",
+          "sentence": "My brother don’t play games on weekdays.",
           "wrongIndex": 2,
-          "correction": "My father doesn’t drink beer.",
-          "accepted": [
-            "doesn’t",
-            "does not",
-            "My father doesn’t drink beer.",
-            "My father does not drink beer."
-          ],
-          "explanation": "My father = He → doesn’t."
+          "correction": "doesn’t",
+          "accepted": ["doesn’t", "does not", "My brother doesn’t play games on weekdays.", "My brother does not play games on weekdays."],
+          "explanation": "My brother = he → doesn’t.",
+          "alsoWrong": [
+            {
+              "index": 1,
+              "correction": "brothers",
+              "accepted": ["brothers", "My brothers don’t play games on weekdays."]
+            }
+          ]
         },
         {
-          "sentence": "Does he plays the guitar?",
+          "sentence": "Does she has a younger sister?",
           "wrongIndex": 2,
-          "correction": "Does he play the guitar?",
-          "accepted": [
-            "play",
-            "Does he play the guitar?"
-          ],
-          "explanation": "Sau Does, động từ nguyên mẫu: play."
+          "correction": "have",
+          "accepted": ["have", "Does she have a younger sister?"],
+          "explanation": "Sau Does, động từ nguyên mẫu: have."
         },
         {
-          "sentence": "I am live in Ho Chi Minh City.",
+          "sentence": "The bus leave at 7:30 every morning.",
+          "wrongIndex": 2,
+          "correction": "leaves",
+          "accepted": ["leaves", "The bus leaves at 7:30 every morning."],
+          "explanation": "The bus = it → leaves (có -s).",
+          "alsoWrong": [
+            {
+              "index": 1,
+              "correction": "buses",
+              "accepted": ["buses", "The buses leave at 7:30 every morning."]
+            }
+          ]
+        },
+        {
+          "sentence": "My parents doesn’t drink coffee in the evening.",
+          "wrongIndex": 2,
+          "correction": "don’t",
+          "accepted": ["don’t", "do not", "My parents don’t drink coffee in the evening.", "My parents do not drink coffee in the evening."],
+          "explanation": "My parents = they → don’t."
+        },
+        {
+          "sentence": "He watchs the news every night.",
           "wrongIndex": 1,
-          "correction": "bỏ am",
+          "correction": "watches",
+          "accepted": ["watches", "He watches the news every night."],
+          "explanation": "Watch tận cùng -ch → watches."
+        },
+        {
+          "sentence": "What time do your sister get up?",
+          "wrongIndex": 2,
+          "correction": "does",
+          "accepted": ["does", "What time does your sister get up?"],
+          "explanation": "Your sister = she → does.",
+          "alsoWrong": [
+            {
+              "index": 4,
+              "correction": "sisters",
+              "accepted": ["sisters", "What time do your sisters get up?"]
+            }
+          ]
+        },
+        {
+          "sentence": "Lan is works in a bank.",
+          "wrongIndex": 1,
+          "correction": "bỏ is",
           "remove": true,
-          "explanation": "Bỏ am. Live là động từ thường: I live in Ho Chi Minh City."
+          "explanation": "Với động từ thường works không dùng is. Bỏ is: Lan works in a bank.",
+          "alsoWrong": [
+            {
+              "index": 2,
+              "correction": "working",
+              "accepted": ["working", "Lan is working in a bank."]
+            }
+          ]
         },
         {
-          "sentence": "He studys every night.",
+          "sentence": "Do your brother play the guitar?",
+          "wrongIndex": 0,
+          "correction": "Does",
+          "accepted": ["Does", "Does your brother play the guitar?"],
+          "explanation": "Your brother = he → Does.",
+          "alsoWrong": [
+            {
+              "index": 2,
+              "correction": "brothers",
+              "accepted": ["brothers", "Do your brothers play the guitar?"]
+            }
+          ]
+        },
+        {
+          "sentence": "She haves breakfast at 7 o’clock.",
           "wrongIndex": 1,
-          "correction": "He studies every night.",
-          "accepted": [
-            "studies",
-            "He studies every night."
-          ],
-          "explanation": "Study → studies."
-        },
-        {
-          "sentence": "My friends likes music.",
-          "wrongIndex": 2,
-          "correction": "My friends like music.",
-          "accepted": [
-            "like",
-            "My friends like music."
-          ],
-          "explanation": "My friends là số nhiều → like."
-        },
-        {
-          "sentence": "She doesn’t has a bike.",
-          "wrongIndex": 2,
-          "correction": "She doesn’t have a bike.",
-          "accepted": [
-            "have",
-            "She doesn’t have a bike.",
-            "She does not have a bike."
-          ],
-          "explanation": "Sau doesn’t dùng have, không dùng has."
-        },
-        {
-          "sentence": "Do your sister work here?",
-          "wrongIndex": 0,
-          "correction": "Does your sister work here?",
-          "accepted": [
-            "Does",
-            "Does your sister work here?"
-          ],
-          "explanation": "Your sister = She → Does."
-        },
-        {
-          "sentence": "Is he like football?",
-          "wrongIndex": 0,
-          "correction": "Does he like football?",
-          "accepted": [
-            "Does",
-            "Does he like football?"
-          ],
-          "explanation": "Like là động từ thường → câu hỏi dùng Does."
+          "correction": "has",
+          "accepted": ["has", "She has breakfast at 7 o’clock."],
+          "explanation": "Have → has (dạng đặc biệt), không phải haves."
         }
       ]
     },
@@ -727,172 +714,112 @@
       "type": "order",
       "difficulty": "medium",
       "title": "Cấp 5 · Sắp xếp thành câu đúng",
-      "instruction": "Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.",
+      "instruction": "Chạm vào các ô từ theo đúng thứ tự. Câu dài hơn, có phủ định, câu hỏi và trạng từ tần suất.",
       "items": [
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": [
-            "my mother",
-            "works",
-            "in",
-            "a hospital"
-          ],
-          "answer": "My mother works in a hospital.",
-          "explanation": "Chủ ngữ + động từ có -s + nơi chốn."
+          "words": ["My brother", "doesn’t", "go", "to school", "on Sundays"],
+          "answer": "My brother doesn’t go to school on Sundays.",
+          "alsoAccept": ["On Sundays my brother doesn’t go to school."],
+          "explanation": "He → doesn’t + go (nguyên mẫu)."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": [
-            "he",
-            "doesn’t",
-            "eat",
-            "meat"
-          ],
-          "answer": "He doesn’t eat meat.",
-          "explanation": "S + doesn’t + V nguyên mẫu."
+          "words": ["What time", "does", "your father", "get up", "?"],
+          "answer": "What time does your father get up?",
+          "explanation": "What time + does + chủ ngữ + động từ nguyên mẫu?"
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": [
-            "does",
-            "she",
-            "speak",
-            "English",
-            "?"
-          ],
-          "answer": "Does she speak English?",
-          "explanation": "Does + S + V nguyên mẫu?"
+          "words": ["Do", "your parents", "usually", "watch", "TV", "after dinner", "?"],
+          "answer": "Do your parents usually watch TV after dinner?",
+          "explanation": "Do + chủ ngữ + trạng từ + động từ nguyên mẫu?"
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": [
-            "what time",
-            "do",
-            "you",
-            "get up",
-            "?"
-          ],
-          "answer": "What time do you get up?",
-          "explanation": "Wh- + do + S + V?"
+          "words": ["She", "always", "carries", "a small umbrella", "in her bag"],
+          "answer": "She always carries a small umbrella in her bag.",
+          "explanation": "Always đứng trước động từ thường; carry → carries."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": [
-            "the shop",
-            "opens",
-            "at 8 a.m.",
-            "every day"
-          ],
-          "answer": "The shop opens at 8 a.m. every day.",
-          "explanation": "Lịch cố định. The shop = It → opens."
+          "words": ["The shop", "doesn’t", "open", "on public holidays"],
+          "answer": "The shop doesn’t open on public holidays.",
+          "alsoAccept": ["On public holidays the shop doesn’t open."],
+          "explanation": "The shop = it → doesn’t + open."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": [
-            "where",
-            "does",
-            "your brother",
-            "live",
-            "?"
-          ],
-          "answer": "Where does your brother live?",
-          "explanation": "Wh- + does + S + V nguyên mẫu?"
+          "words": ["How often", "does", "your grandmother", "visit", "you", "?"],
+          "answer": "How often does your grandmother visit you?",
+          "explanation": "How often + does + chủ ngữ + động từ nguyên mẫu?"
         }
       ]
     },
     {
       "type": "translate",
       "difficulty": "hard",
-      "title": "Cấp 6 · Dịch sang tiếng Anh",
-      "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Tự kiểm tra: có thêm -s với He/She/It chưa?",
+      "title": "Cấp 6 · Dịch câu dài",
+      "instruction": "Dịch sang tiếng Anh. Mỗi câu có hai vế hoặc có phủ định / câu hỏi. Kiểm tra: -s với He/She/It, do/does/don’t/doesn’t, động từ về nguyên mẫu sau trợ động từ.",
       "items": [
         {
-          "prompt": "Tôi sống ở Hà Nội.",
-          "answers": [
-            "I live in Hanoi.",
-            "I live in Ha Noi."
-          ],
-          "hint": "I → live (không thêm -s).",
-          "modelAnswer": "I live in Hanoi."
+          "prompt": "Chị gái tôi làm việc ở ngân hàng, nhưng chị ấy không thích công việc của mình.",
+          "answers": ["My sister works in a bank but she doesn't like her job", "My sister works in a bank but she doesn't like her work", "My sister works in a bank but she does not like her job", "My sister works in a bank but she does not like her work", "My sister works in a bank but doesn't like her job", "My sister works in a bank but doesn't like her work", "My sister works in a bank but does not like her job", "My sister works in a bank but does not like her work", "My sister works in a bank and she doesn't like her job", "My sister works in a bank and she doesn't like her work", "My sister works in a bank and she does not like her job", "My sister works in a bank and she does not like her work", "My sister works in a bank and doesn't like her job", "My sister works in a bank and doesn't like her work", "My sister works in a bank and does not like her job", "My sister works in a bank and does not like her work", "My sister works at a bank but she doesn't like her job", "My sister works at a bank but she doesn't like her work", "My sister works at a bank but she does not like her job", "My sister works at a bank but she does not like her work", "My sister works at a bank but doesn't like her job", "My sister works at a bank but doesn't like her work", "My sister works at a bank but does not like her job", "My sister works at a bank but does not like her work", "My sister works at a bank and she doesn't like her job", "My sister works at a bank and she doesn't like her work", "My sister works at a bank and she does not like her job", "My sister works at a bank and she does not like her work", "My sister works at a bank and doesn't like her job", "My sister works at a bank and doesn't like her work", "My sister works at a bank and does not like her job", "My sister works at a bank and does not like her work", "My older sister works in a bank but she doesn't like her job", "My older sister works in a bank but she doesn't like her work", "My older sister works in a bank but she does not like her job", "My older sister works in a bank but she does not like her work", "My older sister works in a bank but doesn't like her job", "My older sister works in a bank but doesn't like her work", "My older sister works in a bank but does not like her job", "My older sister works in a bank but does not like her work", "My older sister works in a bank and she doesn't like her job", "My older sister works in a bank and she doesn't like her work", "My older sister works in a bank and she does not like her job", "My older sister works in a bank and she does not like her work", "My older sister works in a bank and doesn't like her job", "My older sister works in a bank and doesn't like her work", "My older sister works in a bank and does not like her job", "My older sister works in a bank and does not like her work", "My older sister works at a bank but she doesn't like her job", "My older sister works at a bank but she doesn't like her work", "My older sister works at a bank but she does not like her job", "My older sister works at a bank but she does not like her work", "My older sister works at a bank but doesn't like her job", "My older sister works at a bank but doesn't like her work", "My older sister works at a bank but does not like her job", "My older sister works at a bank but does not like her work", "My older sister works at a bank and she doesn't like her job", "My older sister works at a bank and she doesn't like her work", "My older sister works at a bank and she does not like her job", "My older sister works at a bank and she does not like her work", "My older sister works at a bank and doesn't like her job", "My older sister works at a bank and doesn't like her work", "My older sister works at a bank and does not like her job", "My older sister works at a bank and does not like her work", "My elder sister works in a bank but she doesn't like her job", "My elder sister works in a bank but she doesn't like her work", "My elder sister works in a bank but she does not like her job", "My elder sister works in a bank but she does not like her work", "My elder sister works in a bank but doesn't like her job", "My elder sister works in a bank but doesn't like her work", "My elder sister works in a bank but does not like her job", "My elder sister works in a bank but does not like her work", "My elder sister works in a bank and she doesn't like her job", "My elder sister works in a bank and she doesn't like her work", "My elder sister works in a bank and she does not like her job", "My elder sister works in a bank and she does not like her work", "My elder sister works in a bank and doesn't like her job", "My elder sister works in a bank and doesn't like her work", "My elder sister works in a bank and does not like her job", "My elder sister works in a bank and does not like her work", "My elder sister works at a bank but she doesn't like her job", "My elder sister works at a bank but she doesn't like her work", "My elder sister works at a bank but she does not like her job", "My elder sister works at a bank but she does not like her work", "My elder sister works at a bank but doesn't like her job", "My elder sister works at a bank but doesn't like her work", "My elder sister works at a bank but does not like her job", "My elder sister works at a bank but does not like her work", "My elder sister works at a bank and she doesn't like her job", "My elder sister works at a bank and she doesn't like her work", "My elder sister works at a bank and she does not like her job", "My elder sister works at a bank and she does not like her work", "My elder sister works at a bank and doesn't like her job", "My elder sister works at a bank and doesn't like her work", "My elder sister works at a bank and does not like her job", "My elder sister works at a bank and does not like her work", "My sister works in a bank, but she doesn’t like her job."],
+          "hint": "works / doesn’t like",
+          "modelAnswer": "My sister works in a bank, but she doesn’t like her job."
         },
         {
-          "prompt": "Chị gái tôi làm việc ở một ngân hàng.",
-          "answers": [
-            "My sister works in a bank.",
-            "My sister works at a bank.",
-            "My older sister works in a bank.",
-            "My older sister works at a bank.",
-            "My elder sister works in a bank.",
-            "My elder sister works at a bank.",
-            "My sister works for a bank."
-          ],
-          "hint": "My sister = She → works.",
-          "modelAnswer": "My sister works in a bank."
+          "prompt": "Bạn có thường đi làm bằng xe buýt không? – Không, tôi đi bằng xe máy.",
+          "answers": ["Do you often go to work by bus No I don't I go by motorbike", "Do you often go to work by bus No I don't I go by motorcycle", "Do you often go to work by bus No I don't I go by scooter", "Do you often go to work by bus No I don't I go on a motorbike", "Do you often go to work by bus No I don't I go on a motorcycle", "Do you often go to work by bus No I don't I go on a scooter", "Do you often go to work by bus No I go by motorbike", "Do you often go to work by bus No I go by motorcycle", "Do you often go to work by bus No I go by scooter", "Do you often go to work by bus No I go on a motorbike", "Do you often go to work by bus No I go on a motorcycle", "Do you often go to work by bus No I go on a scooter", "Do you usually go to work by bus No I don't I go by motorbike", "Do you usually go to work by bus No I don't I go by motorcycle", "Do you usually go to work by bus No I don't I go by scooter", "Do you usually go to work by bus No I don't I go on a motorbike", "Do you usually go to work by bus No I don't I go on a motorcycle", "Do you usually go to work by bus No I don't I go on a scooter", "Do you usually go to work by bus No I go by motorbike", "Do you usually go to work by bus No I go by motorcycle", "Do you usually go to work by bus No I go by scooter", "Do you usually go to work by bus No I go on a motorbike", "Do you usually go to work by bus No I go on a motorcycle", "Do you usually go to work by bus No I go on a scooter", "Do you often go to work by bus No I take the motorbike", "Do you often go to work by bus No I take the motorcycle", "Do you often go to work by bus No I take the scooter", "Do you usually go to work by bus No I take the motorbike", "Do you usually go to work by bus No I take the motorcycle", "Do you usually go to work by bus No I take the scooter", "Do you often go to work by bus No I go to work by motorbike", "Do you often go to work by bus No I go to work by motorcycle", "Do you often go to work by bus No I go to work by scooter", "Do you usually go to work by bus No I go to work by motorbike", "Do you usually go to work by bus No I go to work by motorcycle", "Do you usually go to work by bus No I go to work by scooter", "Do you often go to work by bus No I ride a motorbike", "Do you often go to work by bus No I ride a motorcycle", "Do you often go to work by bus No I ride a scooter", "Do you usually go to work by bus No I ride a motorbike", "Do you usually go to work by bus No I ride a motorcycle", "Do you usually go to work by bus No I ride a scooter"],
+          "hint": "often / go by",
+          "modelAnswer": "Do you often go to work by bus? No, I go by motorbike."
         },
         {
-          "prompt": "Anh ấy không thích cà phê.",
-          "answers": [
-            "He doesn’t like coffee.",
-            "He does not like coffee."
-          ],
-          "hint": "He + doesn’t + like.",
-          "modelAnswer": "He doesn’t like coffee."
+          "prompt": "Mặt trời mọc ở hướng đông và lặn ở hướng tây.",
+          "answers": ["The sun rises in the east and goes down in the west", "The sun rises in the east and sets in the west", "The sun rises in the east , goes down in the west", "The sun rises in the east , sets in the west", "The sun rises in the east and it sets in the west", "The sun rises in the east , it sets in the west"],
+          "hint": "sự thật: rises / sets",
+          "modelAnswer": "The sun rises in the east and sets in the west."
         },
         {
-          "prompt": "Bạn có đi làm bằng xe máy không?",
-          "answers": [
-            "Do you go to work by motorbike?",
-            "Do you go to work by motorcycle?",
-            "Do you ride a motorbike to work?",
-            "Do you go to work by scooter?"
-          ],
-          "hint": "Do + you + go…?",
-          "modelAnswer": "Do you go to work by motorbike?"
+          "prompt": "Con trai tôi không thích rau nên mẹ nó nấu món khác.",
+          "answers": ["My son doesn't like vegetables so his mother cooks something else", "My son doesn't like vegetables so his mother cooks something different", "My son doesn't like vegetables so his mother cooks other food", "My son doesn't like vegetables so his mother cooks different food", "My son doesn't like vegetables so his mother cooks another dish", "My son doesn't like vegetables so his mother cooks a different dish", "My son doesn't like vegetables so his mum cooks something else", "My son doesn't like vegetables so his mum cooks something different", "My son doesn't like vegetables so his mum cooks other food", "My son doesn't like vegetables so his mum cooks different food", "My son doesn't like vegetables so his mum cooks another dish", "My son doesn't like vegetables so his mum cooks a different dish", "My son doesn't like vegetables so his mom cooks something else", "My son doesn't like vegetables so his mom cooks something different", "My son doesn't like vegetables so his mom cooks other food", "My son doesn't like vegetables so his mom cooks different food", "My son doesn't like vegetables so his mom cooks another dish", "My son doesn't like vegetables so his mom cooks a different dish", "My son doesn't like vegetables , his mother cooks something else", "My son doesn't like vegetables , his mother cooks something different", "My son doesn't like vegetables , his mother cooks other food", "My son doesn't like vegetables , his mother cooks different food", "My son doesn't like vegetables , his mother cooks another dish", "My son doesn't like vegetables , his mother cooks a different dish", "My son doesn't like vegetables , his mum cooks something else", "My son doesn't like vegetables , his mum cooks something different", "My son doesn't like vegetables , his mum cooks other food", "My son doesn't like vegetables , his mum cooks different food", "My son doesn't like vegetables , his mum cooks another dish", "My son doesn't like vegetables , his mum cooks a different dish", "My son doesn't like vegetables , his mom cooks something else", "My son doesn't like vegetables , his mom cooks something different", "My son doesn't like vegetables , his mom cooks other food", "My son doesn't like vegetables , his mom cooks different food", "My son doesn't like vegetables , his mom cooks another dish", "My son doesn't like vegetables , his mom cooks a different dish", "My son does not like vegetables so his mother cooks something else", "My son does not like vegetables so his mother cooks something different", "My son does not like vegetables so his mother cooks other food", "My son does not like vegetables so his mother cooks different food", "My son does not like vegetables so his mother cooks another dish", "My son does not like vegetables so his mother cooks a different dish", "My son does not like vegetables so his mum cooks something else", "My son does not like vegetables so his mum cooks something different", "My son does not like vegetables so his mum cooks other food", "My son does not like vegetables so his mum cooks different food", "My son does not like vegetables so his mum cooks another dish", "My son does not like vegetables so his mum cooks a different dish", "My son does not like vegetables so his mom cooks something else", "My son does not like vegetables so his mom cooks something different", "My son does not like vegetables so his mom cooks other food", "My son does not like vegetables so his mom cooks different food", "My son does not like vegetables so his mom cooks another dish", "My son does not like vegetables so his mom cooks a different dish", "My son does not like vegetables , his mother cooks something else", "My son does not like vegetables , his mother cooks something different", "My son does not like vegetables , his mother cooks other food", "My son does not like vegetables , his mother cooks different food", "My son does not like vegetables , his mother cooks another dish", "My son does not like vegetables , his mother cooks a different dish", "My son does not like vegetables , his mum cooks something else", "My son does not like vegetables , his mum cooks something different", "My son does not like vegetables , his mum cooks other food", "My son does not like vegetables , his mum cooks different food", "My son does not like vegetables , his mum cooks another dish", "My son does not like vegetables , his mum cooks a different dish", "My son does not like vegetables , his mom cooks something else", "My son does not like vegetables , his mom cooks something different", "My son does not like vegetables , his mom cooks other food", "My son does not like vegetables , his mom cooks different food", "My son does not like vegetables , his mom cooks another dish", "My son does not like vegetables , his mom cooks a different dish", "My son doesn’t like vegetables, so his mother cooks something else."],
+          "hint": "doesn’t like / cooks",
+          "modelAnswer": "My son doesn’t like vegetables, so his mother cooks something else."
         },
         {
-          "prompt": "Mặt trời mọc ở hướng đông.",
-          "answers": [
-            "The sun rises in the east."
-          ],
-          "hint": "Sự thật → hiện tại đơn. The sun = It → rises.",
-          "modelAnswer": "The sun rises in the east."
+          "prompt": "Lớp học bắt đầu lúc 7 giờ sáng và kết thúc lúc 11 giờ rưỡi.",
+          "answers": ["The class starts at 7 a.m. and finishes at 11:30", "The class starts at 7 a.m. and finishes at 11.30", "The class starts at 7 a.m. and finishes at 11:30 a.m.", "The class starts at 7 a.m. and finishes at half past eleven", "The class starts at 7 a.m. and ends at 11:30", "The class starts at 7 a.m. and ends at 11.30", "The class starts at 7 a.m. and ends at 11:30 a.m.", "The class starts at 7 a.m. and ends at half past eleven", "The class starts at 7 a.m. , finishes at 11:30", "The class starts at 7 a.m. , finishes at 11.30", "The class starts at 7 a.m. , finishes at 11:30 a.m.", "The class starts at 7 a.m. , finishes at half past eleven", "The class starts at 7 a.m. , ends at 11:30", "The class starts at 7 a.m. , ends at 11.30", "The class starts at 7 a.m. , ends at 11:30 a.m.", "The class starts at 7 a.m. , ends at half past eleven", "The class starts at 7 am and finishes at 11:30", "The class starts at 7 am and finishes at 11.30", "The class starts at 7 am and finishes at 11:30 a.m.", "The class starts at 7 am and finishes at half past eleven", "The class starts at 7 am and ends at 11:30", "The class starts at 7 am and ends at 11.30", "The class starts at 7 am and ends at 11:30 a.m.", "The class starts at 7 am and ends at half past eleven", "The class starts at 7 am , finishes at 11:30", "The class starts at 7 am , finishes at 11.30", "The class starts at 7 am , finishes at 11:30 a.m.", "The class starts at 7 am , finishes at half past eleven", "The class starts at 7 am , ends at 11:30", "The class starts at 7 am , ends at 11.30", "The class starts at 7 am , ends at 11:30 a.m.", "The class starts at 7 am , ends at half past eleven", "The class starts at 7:00 and finishes at 11:30", "The class starts at 7:00 and finishes at 11.30", "The class starts at 7:00 and finishes at 11:30 a.m.", "The class starts at 7:00 and finishes at half past eleven", "The class starts at 7:00 and ends at 11:30", "The class starts at 7:00 and ends at 11.30", "The class starts at 7:00 and ends at 11:30 a.m.", "The class starts at 7:00 and ends at half past eleven", "The class starts at 7:00 , finishes at 11:30", "The class starts at 7:00 , finishes at 11.30", "The class starts at 7:00 , finishes at 11:30 a.m.", "The class starts at 7:00 , finishes at half past eleven", "The class starts at 7:00 , ends at 11:30", "The class starts at 7:00 , ends at 11.30", "The class starts at 7:00 , ends at 11:30 a.m.", "The class starts at 7:00 , ends at half past eleven", "The class starts at 7 o'clock and finishes at 11:30", "The class starts at 7 o'clock and finishes at 11.30", "The class starts at 7 o'clock and finishes at 11:30 a.m.", "The class starts at 7 o'clock and finishes at half past eleven", "The class starts at 7 o'clock and ends at 11:30", "The class starts at 7 o'clock and ends at 11.30", "The class starts at 7 o'clock and ends at 11:30 a.m.", "The class starts at 7 o'clock and ends at half past eleven", "The class starts at 7 o'clock , finishes at 11:30", "The class starts at 7 o'clock , finishes at 11.30", "The class starts at 7 o'clock , finishes at 11:30 a.m.", "The class starts at 7 o'clock , finishes at half past eleven", "The class starts at 7 o'clock , ends at 11:30", "The class starts at 7 o'clock , ends at 11.30", "The class starts at 7 o'clock , ends at 11:30 a.m.", "The class starts at 7 o'clock , ends at half past eleven", "The class starts at 7 in the morning and finishes at 11:30", "The class starts at 7 in the morning and finishes at 11.30", "The class starts at 7 in the morning and finishes at 11:30 a.m.", "The class starts at 7 in the morning and finishes at half past eleven", "The class starts at 7 in the morning and ends at 11:30", "The class starts at 7 in the morning and ends at 11.30", "The class starts at 7 in the morning and ends at 11:30 a.m.", "The class starts at 7 in the morning and ends at half past eleven", "The class starts at 7 in the morning , finishes at 11:30", "The class starts at 7 in the morning , finishes at 11.30", "The class starts at 7 in the morning , finishes at 11:30 a.m.", "The class starts at 7 in the morning , finishes at half past eleven", "The class starts at 7 in the morning , ends at 11:30", "The class starts at 7 in the morning , ends at 11.30", "The class starts at 7 in the morning , ends at 11:30 a.m.", "The class starts at 7 in the morning , ends at half past eleven", "The class begins at 7 a.m. and finishes at 11:30", "The class begins at 7 a.m. and finishes at 11.30", "The class begins at 7 a.m. and finishes at 11:30 a.m.", "The class begins at 7 a.m. and finishes at half past eleven", "The class begins at 7 a.m. and ends at 11:30", "The class begins at 7 a.m. and ends at 11.30", "The class begins at 7 a.m. and ends at 11:30 a.m.", "The class begins at 7 a.m. and ends at half past eleven", "The class begins at 7 a.m. , finishes at 11:30", "The class begins at 7 a.m. , finishes at 11.30", "The class begins at 7 a.m. , finishes at 11:30 a.m.", "The class begins at 7 a.m. , finishes at half past eleven", "The class begins at 7 a.m. , ends at 11:30", "The class begins at 7 a.m. , ends at 11.30", "The class begins at 7 a.m. , ends at 11:30 a.m.", "The class begins at 7 a.m. , ends at half past eleven", "The class begins at 7 am and finishes at 11:30", "The class begins at 7 am and finishes at 11.30", "The class begins at 7 am and finishes at 11:30 a.m.", "The class begins at 7 am and finishes at half past eleven", "The class begins at 7 am and ends at 11:30", "The class begins at 7 am and ends at 11.30", "The class begins at 7 am and ends at 11:30 a.m.", "The class begins at 7 am and ends at half past eleven", "The class begins at 7 am , finishes at 11:30", "The class begins at 7 am , finishes at 11.30", "The class begins at 7 am , finishes at 11:30 a.m.", "The class begins at 7 am , finishes at half past eleven", "The class begins at 7 am , ends at 11:30", "The class begins at 7 am , ends at 11.30", "The class begins at 7 am , ends at 11:30 a.m.", "The class begins at 7 am , ends at half past eleven", "The class begins at 7:00 and finishes at 11:30", "The class begins at 7:00 and finishes at 11.30", "The class begins at 7:00 and finishes at 11:30 a.m.", "The class begins at 7:00 and finishes at half past eleven", "The class begins at 7:00 and ends at 11:30", "The class begins at 7:00 and ends at 11.30", "The class begins at 7:00 and ends at 11:30 a.m.", "The class begins at 7:00 and ends at half past eleven", "The class begins at 7:00 , finishes at 11:30", "The class begins at 7:00 , finishes at 11.30", "The class begins at 7:00 , finishes at 11:30 a.m.", "The class begins at 7:00 , finishes at half past eleven", "The class begins at 7:00 , ends at 11:30", "The class begins at 7:00 , ends at 11.30", "The class begins at 7:00 , ends at 11:30 a.m.", "The class begins at 7:00 , ends at half past eleven", "The class begins at 7 o'clock and finishes at 11:30", "The class begins at 7 o'clock and finishes at 11.30", "The class begins at 7 o'clock and finishes at 11:30 a.m.", "The class begins at 7 o'clock and finishes at half past eleven", "The class begins at 7 o'clock and ends at 11:30", "The class begins at 7 o'clock and ends at 11.30", "The class begins at 7 o'clock and ends at 11:30 a.m.", "The class begins at 7 o'clock and ends at half past eleven", "The class begins at 7 o'clock , finishes at 11:30", "The class begins at 7 o'clock , finishes at 11.30", "The class begins at 7 o'clock , finishes at 11:30 a.m.", "The class begins at 7 o'clock , finishes at half past eleven", "The class begins at 7 o'clock , ends at 11:30", "The class begins at 7 o'clock , ends at 11.30", "The class begins at 7 o'clock , ends at 11:30 a.m.", "The class begins at 7 o'clock , ends at half past eleven", "The class begins at 7 in the morning and finishes at 11:30", "The class begins at 7 in the morning and finishes at 11.30", "The class begins at 7 in the morning and finishes at 11:30 a.m.", "The class begins at 7 in the morning and finishes at half past eleven", "The class begins at 7 in the morning and ends at 11:30", "The class begins at 7 in the morning and ends at 11.30", "The class begins at 7 in the morning and ends at 11:30 a.m.", "The class begins at 7 in the morning and ends at half past eleven", "The class begins at 7 in the morning , finishes at 11:30", "The class begins at 7 in the morning , finishes at 11.30", "The class begins at 7 in the morning , finishes at 11:30 a.m.", "The class begins at 7 in the morning , finishes at half past eleven", "The class begins at 7 in the morning , ends at 11:30", "The class begins at 7 in the morning , ends at 11.30", "The class begins at 7 in the morning , ends at 11:30 a.m.", "The class begins at 7 in the morning , ends at half past eleven"],
+          "hint": "starts / finishes",
+          "modelAnswer": "The class starts at 7 a.m. and finishes at 11:30."
         },
         {
-          "prompt": "Chuyến tàu khởi hành lúc 9 giờ tối.",
-          "answers": [
-            "The train leaves at 9 p.m.",
-            "The train leaves at 9 pm.",
-            "The train departs at 9 p.m.",
-            "The train departs at 9 pm.",
-            "The train leaves at 9 o’clock in the evening.",
-            "The train starts at 9 p.m.",
-            "The train starts at 9 pm."
-          ],
-          "hint": "Lịch trình cố định → hiện tại đơn: leaves.",
-          "modelAnswer": "The train leaves at 9 p.m."
+          "prompt": "Cô ấy thường không ăn sáng vì cô ấy dậy muộn.",
+          "answers": ["She doesn't usually have breakfast because she gets up late", "She doesn't usually have breakfast because she wakes up late", "She doesn't usually eat breakfast because she gets up late", "She doesn't usually eat breakfast because she wakes up late", "She does not usually have breakfast because she gets up late", "She does not usually have breakfast because she wakes up late", "She does not usually eat breakfast because she gets up late", "She does not usually eat breakfast because she wakes up late", "She usually doesn't have breakfast because she gets up late", "She usually doesn't have breakfast because she wakes up late", "She usually doesn't eat breakfast because she gets up late", "She usually doesn't eat breakfast because she wakes up late", "She usually does not have breakfast because she gets up late", "She usually does not have breakfast because she wakes up late", "She usually does not eat breakfast because she gets up late", "She usually does not eat breakfast because she wakes up late", "She doesn't often have breakfast because she gets up late", "She doesn't often have breakfast because she wakes up late", "She doesn't often eat breakfast because she gets up late", "She doesn't often eat breakfast because she wakes up late", "She does not often have breakfast because she gets up late", "She does not often have breakfast because she wakes up late", "She does not often eat breakfast because she gets up late", "She does not often eat breakfast because she wakes up late", "She often doesn't have breakfast because she gets up late", "She often doesn't have breakfast because she wakes up late", "She often doesn't eat breakfast because she gets up late", "She often doesn't eat breakfast because she wakes up late", "She doesn’t usually have breakfast because she gets up late."],
+          "hint": "doesn’t usually / gets up",
+          "modelAnswer": "She doesn’t usually have breakfast because she gets up late."
         }
       ]
     },
     {
       "type": "open",
       "difficulty": "hard",
-      "title": "Cấp 7 · IELTS Speaking Part 1: nói về bạn",
-      "instruction": "Ba câu hỏi IELTS Speaking Part 1: tự trả lời rồi so với câu mẫu. Tự kiểm tra: có thêm -s với He/She/It chưa?",
+      "title": "Cấp 7 · Viết kiểu IELTS Speaking",
+      "instruction": "Viết câu trả lời của riêng bạn rồi so với câu mẫu. Tự kiểm tra: -s với He/She/It, do/does/don’t/doesn’t đúng chưa, động từ sau trợ động từ đã về nguyên mẫu chưa?",
       "items": [
         {
-          "prompt": "IELTS: Do you work or are you a student?",
-          "rubric": "Trả lời đúng câu hỏi bằng hiện tại đơn; động từ thường với I không thêm -s; nếu nói về người khác thì thêm -s với He/She.",
-          "sample": "I’m a student. I study accounting at a university in Hanoi. / I work as a receptionist at a hotel."
+          "prompt": "IELTS Speaking Part 1: Tell me about a typical day in your life. Viết 4 câu, có ít nhất một câu phủ định và một câu nói về người khác (có -s).",
+          "rubric": "Dùng hiện tại đơn cho thói quen. Có ít nhất một câu phủ định đúng (I don’t… / He doesn’t…, động từ nguyên mẫu) và một câu về He/She có -s. Lỗi hay gặp: doesn’t likes, quên -s, dùng am/is với động từ thường.",
+          "sample": "I get up at six and I have breakfast at home. I don’t drink coffee in the morning. My sister works in a bank, so she leaves home at seven. We usually have dinner together in the evening."
         },
         {
-          "prompt": "IELTS: What do you usually do at weekends?",
-          "rubric": "Dùng hiện tại đơn và trạng từ tần suất (usually, often…); mô tả thói quen cuối tuần; nếu nói về người thân thì có -s.",
-          "sample": "I usually sleep late on Saturday. On Sunday I visit my parents and we have lunch together."
+          "prompt": "IELTS Speaking Part 1: What does your best friend do? Viết 3 câu về bạn thân của bạn, dùng He/She và có một câu phủ định.",
+          "rubric": "Động từ với He/She có -s/-es (works, studies, watches). Câu phủ định dùng doesn’t + động từ nguyên mẫu. Không dùng is/am trước động từ thường.",
+          "sample": "My best friend studies design at a university. She lives near my house, so she often visits me. She doesn’t like cooking, but she makes great desserts."
         },
         {
-          "prompt": "IELTS: Tell me about your hometown.",
-          "rubric": "Dùng hiện tại đơn; với It/My family đúng dạng (It is…, it has…, My family lives…); có ít nhất 2 thông tin về quê.",
-          "sample": "I come from Hue. It is a quiet city and it has many old buildings. My family lives near the Perfume River."
+          "prompt": "Viết 4 câu mô tả quê bạn: dùng It + động từ có -s, They + động từ không -s, và một câu phủ định.",
+          "rubric": "It/số ít: động từ có -s (It has…, it rains…). They/số nhiều: không -s (People live…, they eat…). Có một câu phủ định đúng (It doesn’t… / People don’t…).",
+          "sample": "My hometown is a small town in the north. It has a big lake and many old houses. People there work on farms and they sell vegetables at the market. It doesn’t rain much in summer."
         }
       ]
     }

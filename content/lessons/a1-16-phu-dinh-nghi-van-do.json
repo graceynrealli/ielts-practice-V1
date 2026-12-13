@@ -4,7 +4,7 @@
   "title": "Bài 16: Phủ định và nghi vấn với do",
   "level": "A1",
   "order": 16,
-  "version": 1,
+  "version": 2,
   "sections": [
     {
       "type": "text",
@@ -511,69 +511,48 @@
     {
       "type": "fill",
       "difficulty": "medium",
-      "title": "Cấp 3 · Điền theo bảng sở thích",
-      "instruction": "Nhìn bảng sở thích của Minh và Lan ở phần giải thích (✓ = có, ✗ = không): Minh thích cà phê và chơi bóng đá, không đọc sách, không dậy sớm; Lan không thích cà phê, không chơi bóng đá, đọc sách và dậy sớm; hai bạn đều không có mèo. Điền một hoặc hai từ vào chỗ trống. Ví dụ: doesn’t like.",
+      "title": "Cấp 3 · Điền theo bảng thói quen của Nam và Hoa",
+      "instruction": "Bảng (✓ = có, ✗ = không): Nam thích đồ cay, không uống sữa, chơi cờ, không có xe đạp. Hoa không thích đồ cay, uống sữa, không chơi cờ, có xe đạp. Viết cả cụm cần điền (phủ định, câu hỏi hoặc trả lời ngắn). Ví dụ: doesn’t drink.",
       "items": [
         {
-          "prompt": "Minh likes coffee, but Lan ___ (like) coffee.",
-          "answers": [
-            "doesn’t like",
-            "does not like"
-          ],
-          "explanation": "Lan = she → doesn’t + like (nguyên mẫu)."
+          "prompt": "Nam ___ (drink) milk.",
+          "answers": ["doesn’t drink", "does not drink"],
+          "explanation": "Nam không uống sữa (✗). Nam = he → doesn’t drink."
         },
         {
-          "prompt": "Minh ___ (read) books.",
-          "answers": [
-            "doesn’t read",
-            "does not read"
-          ],
-          "explanation": "Minh không đọc sách (✗). Minh = he → doesn’t read."
+          "prompt": "Hoa ___ (play) chess.",
+          "answers": ["doesn’t play", "does not play"],
+          "explanation": "Hoa không chơi cờ (✗). Hoa = she → doesn’t play."
         },
         {
-          "prompt": "Minh and Lan ___ (have) a cat.",
-          "answers": [
-            "don’t have",
-            "do not have"
-          ],
-          "explanation": "Minh and Lan = they → don’t have."
+          "prompt": "___ ? – Yes, she does. (Hoa / drink / milk)",
+          "answers": ["Does Hoa drink milk"],
+          "explanation": "Câu hỏi Yes/No với Hoa (she): Does + Hoa + drink + milk?"
         },
         {
-          "prompt": "Does Lan get up early? – Yes, ___.",
-          "answers": [
-            "she does"
-          ],
-          "explanation": "Lan dậy sớm (✓). Trả lời ngắn: Yes, she does."
+          "prompt": "Does Nam have a bike? – No, ___.",
+          "answers": ["he doesn’t", "he does not"],
+          "explanation": "Trả lời ngắn lặp lại trợ động từ: No, he doesn’t."
         },
         {
-          "prompt": "Does Minh read books? – No, ___.",
-          "answers": [
-            "he doesn’t",
-            "he does not"
-          ],
-          "explanation": "Minh không đọc sách (✗): No, he doesn’t."
+          "prompt": "Nam’s parents ___ (not / play) chess, but Nam does.",
+          "answers": ["don’t play", "do not play"],
+          "explanation": "Nam’s parents = they → don’t + play."
         },
         {
-          "prompt": "___ Minh play football? – Yes, he does.",
-          "answers": [
-            "does"
-          ],
-          "explanation": "Minh = he → Does."
+          "prompt": "___ ? – She drinks milk. (What / Hoa / drink)",
+          "answers": ["What does Hoa drink"],
+          "explanation": "Wh- + does + chủ ngữ + động từ nguyên mẫu: What does Hoa drink?"
         },
         {
-          "prompt": "Do Minh and Lan have a cat? – No, ___.",
-          "answers": [
-            "they don’t",
-            "they do not"
-          ],
-          "explanation": "Hai bạn = they → No, they don’t."
+          "prompt": "Does Hoa like spicy food? – ___.",
+          "answers": ["No, she doesn’t", "No, she does not"],
+          "explanation": "Hoa không thích đồ cay (✗) → No, she doesn’t."
         },
         {
-          "prompt": "___ Lan like coffee? – No, she doesn’t.",
-          "answers": [
-            "does"
-          ],
-          "explanation": "Lan = she → Does."
+          "prompt": "___ ? – Because he doesn’t like it. (Why / Nam / not / drink / milk)",
+          "answers": ["Why doesn’t Nam drink milk", "Why does Nam not drink milk"],
+          "explanation": "Why + doesn’t + chủ ngữ + động từ nguyên mẫu?"
         }
       ]
     },
@@ -581,77 +560,45 @@
       "type": "order",
       "difficulty": "medium",
       "title": "Cấp 4 · Sắp xếp thành câu đúng",
-      "instruction": "Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.",
+      "instruction": "Chạm vào các ô từ theo đúng thứ tự. Câu dài hơn, có từ để hỏi và phủ định.",
       "items": [
         {
-          "prompt": "Ghép 4 ô thành câu:",
-          "words": [
-            "I",
-            "don’t",
-            "like",
-            "fish"
-          ],
-          "answer": "I don’t like fish.",
-          "explanation": "S + don’t + V."
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["My parents", "don’t", "watch", "TV", "in the evening"],
+          "answer": "My parents don’t watch TV in the evening.",
+          "alsoAccept": ["In the evening my parents don’t watch TV."],
+          "explanation": "My parents = they → don’t + watch."
         },
         {
-          "prompt": "Ghép 4 ô thành câu:",
-          "words": [
-            "she",
-            "doesn’t",
-            "drive",
-            "a car"
-          ],
-          "answer": "She doesn’t drive a car.",
-          "explanation": "She → doesn’t + drive (không -s)."
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["Does", "your teacher", "give", "you", "a lot of", "homework", "?"],
+          "answer": "Does your teacher give you a lot of homework?",
+          "explanation": "Does + chủ ngữ + động từ nguyên mẫu?"
         },
         {
-          "prompt": "Ghép 5 ô thành câu:",
-          "words": [
-            "do",
-            "you",
-            "speak",
-            "English",
-            "?"
-          ],
-          "answer": "Do you speak English?",
-          "explanation": "Do + you + V…?"
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["What kind of music", "do", "your friends", "like", "?"],
+          "answer": "What kind of music do your friends like?",
+          "explanation": "Wh- + do + chủ ngữ + động từ nguyên mẫu?"
         },
         {
-          "prompt": "Ghép 5 ô thành câu:",
-          "words": [
-            "does",
-            "your father",
-            "work",
-            "at night",
-            "?"
-          ],
-          "answer": "Does your father work at night?",
-          "explanation": "Does + chủ ngữ + V nguyên mẫu…?"
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["Why", "doesn’t", "she", "eat", "meat", "?"],
+          "answer": "Why doesn’t she eat meat?",
+          "explanation": "Why + doesn’t + she + động từ nguyên mẫu?"
         },
         {
-          "prompt": "Ghép 4 ô thành câu:",
-          "words": [
-            "my friends",
-            "don’t",
-            "live",
-            "near here"
-          ],
-          "answer": "My friends don’t live near here.",
-          "explanation": "My friends = they → don’t."
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["We", "don’t", "have", "much time", "for lunch", "on weekdays"],
+          "answer": "We don’t have much time for lunch on weekdays.",
+          "alsoAccept": ["On weekdays we don’t have much time for lunch."],
+          "explanation": "Have là động từ thường nên dùng don’t."
         },
         {
-          "prompt": "Ghép 6 ô thành câu:",
-          "words": [
-            "does",
-            "it",
-            "rain",
-            "a lot",
-            "in winter",
-            "?"
-          ],
-          "answer": "Does it rain a lot in winter?",
-          "explanation": "It → Does. Rain giữ nguyên mẫu."
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["Do", "you and your sister", "share", "a room", "?"],
+          "answer": "Do you and your sister share a room?",
+          "explanation": "you and your sister là số nhiều (you) → Do."
         }
       ]
     },
@@ -659,180 +606,114 @@
       "type": "fix",
       "difficulty": "medium",
       "title": "Cấp 5 · Tìm và sửa lỗi sai",
-      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa (từ đúng hoặc cả câu đúng). Riêng câu thiếu từ, hãy chạm vào từ đứng sai chỗ rồi gõ cả cụm hoặc cả câu đã sửa.",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa (từ đúng hoặc cả câu đúng). Riêng câu thiếu hoặc sai nhiều chữ, hãy chạm vào từ sai rồi gõ cả câu đã sửa.",
       "items": [
         {
-          "sentence": "She doesn’t likes cats.",
+          "sentence": "Why she doesn’t eat meat?",
+          "wrongIndex": 1,
+          "correction": "Why doesn’t she eat meat?",
+          "accepted": ["Why doesn’t she eat meat?", "Why does she not eat meat?"],
+          "explanation": "Câu hỏi Wh-: Why + doesn’t + she + động từ nguyên mẫu."
+        },
+        {
+          "sentence": "Does your mother works on Sundays?",
+          "wrongIndex": 3,
+          "correction": "work",
+          "accepted": ["work", "Does your mother work on Sundays?"],
+          "explanation": "Sau Does, động từ nguyên mẫu: work."
+        },
+        {
+          "sentence": "They doesn’t have a car, so they take the bus.",
+          "wrongIndex": 1,
+          "correction": "don’t",
+          "accepted": ["don’t", "do not", "They don’t have a car, so they take the bus.", "They do not have a car, so they take the bus."],
+          "explanation": "They → don’t."
+        },
+        {
+          "sentence": "I don’t busy today.",
+          "wrongIndex": 1,
+          "correction": "I’m not busy today.",
+          "accepted": ["I’m not busy today.", "I am not busy today."],
+          "explanation": "Busy là tính từ nên dùng to be: I’m not busy."
+        },
+        {
+          "sentence": "Do Lan speak French?",
+          "wrongIndex": 0,
+          "correction": "Does",
+          "accepted": ["Does", "Does Lan speak French?"],
+          "explanation": "Lan = she → Does."
+        },
+        {
+          "sentence": "He not drink coffee in the evening.",
+          "wrongIndex": 1,
+          "correction": "doesn’t",
+          "accepted": ["doesn’t", "does not", "He doesn’t drink coffee in the evening.", "He does not drink coffee in the evening."],
+          "explanation": "Với động từ thường, phủ định dùng doesn’t: He doesn’t drink."
+        },
+        {
+          "sentence": "What time does your parents get up?",
           "wrongIndex": 2,
-          "correction": "She doesn’t like cats.",
-          "accepted": [
-            "like",
-            "She doesn’t like cats.",
-            "She does not like cats."
-          ],
-          "explanation": "Có doesn’t thì động từ bỏ -s: like."
+          "correction": "do",
+          "accepted": ["do", "What time do your parents get up?"],
+          "explanation": "Your parents = they → do."
         },
         {
-          "sentence": "Does he plays the guitar?",
+          "sentence": "She doesn’t has a phone.",
           "wrongIndex": 2,
-          "correction": "Does he play the guitar?",
-          "accepted": [
-            "play",
-            "Does he play the guitar?"
-          ],
-          "explanation": "Sau Does, động từ nguyên mẫu: play."
+          "correction": "have",
+          "accepted": ["have", "She doesn’t have a phone."],
+          "explanation": "Sau doesn’t, động từ nguyên mẫu: have."
         },
         {
-          "sentence": "I not like vegetables.",
-          "wrongIndex": 1,
-          "correction": "I don’t like vegetables.",
-          "accepted": [
-            "don’t",
-            "do not",
-            "I don’t like vegetables.",
-            "I do not like vegetables."
-          ],
-          "explanation": "Phủ định động từ thường cần don’t."
-        },
-        {
-          "sentence": "He don’t eat breakfast.",
-          "wrongIndex": 1,
-          "correction": "He doesn’t eat breakfast.",
-          "accepted": [
-            "doesn’t",
-            "does not",
-            "He doesn’t eat breakfast.",
-            "He does not eat breakfast."
-          ],
-          "explanation": "He → doesn’t."
-        },
-        {
-          "sentence": "Do she work in a bank?",
+          "sentence": "Do you can swim?",
           "wrongIndex": 0,
-          "correction": "Does she work in a bank?",
-          "accepted": [
-            "Does",
-            "Does she work in a bank?"
-          ],
-          "explanation": "She → Does."
-        },
-        {
-          "sentence": "You like pizza?",
-          "wrongIndex": 0,
-          "correction": "Do you like pizza?",
-          "accepted": [
-            "Do you",
-            "Do you like pizza?",
-            "Do"
-          ],
-          "explanation": "Câu hỏi Yes/No cần Do ở đầu câu."
-        },
-        {
-          "sentence": "Are you live in Da Nang?",
-          "wrongIndex": 0,
-          "correction": "Do you live in Da Nang?",
-          "accepted": [
-            "Do",
-            "Do you live in Da Nang?",
-            "Do you live in Danang?"
-          ],
-          "explanation": "Live là động từ thường → Do, không phải Are."
-        },
-        {
-          "sentence": "Do you have a pen? – Yes, I have.",
-          "wrongIndex": 8,
-          "correction": "Do you have a pen? – Yes, I do.",
-          "accepted": [
-            "do",
-            "I do",
-            "Do you have a pen? – Yes, I do.",
-            "Do you have a pen? Yes, I do."
-          ],
-          "explanation": "Trả lời ngắn lặp lại trợ động từ: Yes, I do."
-        },
-        {
-          "sentence": "She doesn’t busy today.",
-          "wrongIndex": 1,
-          "correction": "She isn’t busy today.",
-          "accepted": [
-            "isn’t",
-            "is not",
-            "’s not",
-            "She isn’t busy today.",
-            "She is not busy today.",
-            "She’s not busy today."
-          ],
-          "explanation": "Busy là tính từ → dùng to be: She isn’t busy."
+          "correction": "Can you swim?",
+          "accepted": ["Can you swim?"],
+          "explanation": "Can là động từ khuyết thiếu, không dùng do: Can you swim?"
         }
       ]
     },
     {
       "type": "translate",
       "difficulty": "hard",
-      "title": "Cấp 6 · Dịch sang tiếng Anh",
-      "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Nếu khác câu mẫu, hãy tự kiểm tra: đã có do/does chưa, động từ đã bỏ -s chưa?",
+      "title": "Cấp 6 · Dịch câu dài",
+      "instruction": "Dịch sang tiếng Anh rồi kiểm tra: có do/does chưa, động từ sau do/does/don’t/doesn’t đã bỏ -s chưa, trả lời ngắn có lặp lại trợ động từ chưa?",
       "items": [
         {
-          "prompt": "Tôi không thích trà sữa.",
-          "answers": [
-            "I don’t like milk tea.",
-            "I do not like milk tea.",
-            "I don’t like bubble tea.",
-            "I do not like bubble tea."
-          ],
-          "hint": "I → don’t + like.",
-          "modelAnswer": "I don’t like milk tea."
+          "prompt": "Em gái tôi không thích đồ ngọt, nhưng cô ấy rất thích đồ cay.",
+          "answers": ["My younger sister doesn't like sweet food but she likes spicy food very much", "My younger sister doesn't like sweet food but she likes spicy food a lot", "My younger sister doesn't like sweet food but she really likes spicy food", "My younger sister doesn't like sweet food but she loves spicy food", "My younger sister doesn't like sweet food and she likes spicy food very much", "My younger sister doesn't like sweet food and she likes spicy food a lot", "My younger sister doesn't like sweet food and she really likes spicy food", "My younger sister doesn't like sweet food and she loves spicy food", "My younger sister doesn't like sweets but she likes spicy food very much", "My younger sister doesn't like sweets but she likes spicy food a lot", "My younger sister doesn't like sweets but she really likes spicy food", "My younger sister doesn't like sweets but she loves spicy food", "My younger sister doesn't like sweets and she likes spicy food very much", "My younger sister doesn't like sweets and she likes spicy food a lot", "My younger sister doesn't like sweets and she really likes spicy food", "My younger sister doesn't like sweets and she loves spicy food", "My younger sister doesn't like sweet things but she likes spicy food very much", "My younger sister doesn't like sweet things but she likes spicy food a lot", "My younger sister doesn't like sweet things but she really likes spicy food", "My younger sister doesn't like sweet things but she loves spicy food", "My younger sister doesn't like sweet things and she likes spicy food very much", "My younger sister doesn't like sweet things and she likes spicy food a lot", "My younger sister doesn't like sweet things and she really likes spicy food", "My younger sister doesn't like sweet things and she loves spicy food", "My younger sister does not like sweet food but she likes spicy food very much", "My younger sister does not like sweet food but she likes spicy food a lot", "My younger sister does not like sweet food but she really likes spicy food", "My younger sister does not like sweet food but she loves spicy food", "My younger sister does not like sweet food and she likes spicy food very much", "My younger sister does not like sweet food and she likes spicy food a lot", "My younger sister does not like sweet food and she really likes spicy food", "My younger sister does not like sweet food and she loves spicy food", "My younger sister does not like sweets but she likes spicy food very much", "My younger sister does not like sweets but she likes spicy food a lot", "My younger sister does not like sweets but she really likes spicy food", "My younger sister does not like sweets but she loves spicy food", "My younger sister does not like sweets and she likes spicy food very much", "My younger sister does not like sweets and she likes spicy food a lot", "My younger sister does not like sweets and she really likes spicy food", "My younger sister does not like sweets and she loves spicy food", "My younger sister does not like sweet things but she likes spicy food very much", "My younger sister does not like sweet things but she likes spicy food a lot", "My younger sister does not like sweet things but she really likes spicy food", "My younger sister does not like sweet things but she loves spicy food", "My younger sister does not like sweet things and she likes spicy food very much", "My younger sister does not like sweet things and she likes spicy food a lot", "My younger sister does not like sweet things and she really likes spicy food", "My younger sister does not like sweet things and she loves spicy food", "My little sister doesn't like sweet food but she likes spicy food very much", "My little sister doesn't like sweet food but she likes spicy food a lot", "My little sister doesn't like sweet food but she really likes spicy food", "My little sister doesn't like sweet food but she loves spicy food", "My little sister doesn't like sweet food and she likes spicy food very much", "My little sister doesn't like sweet food and she likes spicy food a lot", "My little sister doesn't like sweet food and she really likes spicy food", "My little sister doesn't like sweet food and she loves spicy food", "My little sister doesn't like sweets but she likes spicy food very much", "My little sister doesn't like sweets but she likes spicy food a lot", "My little sister doesn't like sweets but she really likes spicy food", "My little sister doesn't like sweets but she loves spicy food", "My little sister doesn't like sweets and she likes spicy food very much", "My little sister doesn't like sweets and she likes spicy food a lot", "My little sister doesn't like sweets and she really likes spicy food", "My little sister doesn't like sweets and she loves spicy food", "My little sister doesn't like sweet things but she likes spicy food very much", "My little sister doesn't like sweet things but she likes spicy food a lot", "My little sister doesn't like sweet things but she really likes spicy food", "My little sister doesn't like sweet things but she loves spicy food", "My little sister doesn't like sweet things and she likes spicy food very much", "My little sister doesn't like sweet things and she likes spicy food a lot", "My little sister doesn't like sweet things and she really likes spicy food", "My little sister doesn't like sweet things and she loves spicy food", "My little sister does not like sweet food but she likes spicy food very much", "My little sister does not like sweet food but she likes spicy food a lot", "My little sister does not like sweet food but she really likes spicy food", "My little sister does not like sweet food but she loves spicy food", "My little sister does not like sweet food and she likes spicy food very much", "My little sister does not like sweet food and she likes spicy food a lot", "My little sister does not like sweet food and she really likes spicy food", "My little sister does not like sweet food and she loves spicy food", "My little sister does not like sweets but she likes spicy food very much", "My little sister does not like sweets but she likes spicy food a lot", "My little sister does not like sweets but she really likes spicy food", "My little sister does not like sweets but she loves spicy food", "My little sister does not like sweets and she likes spicy food very much", "My little sister does not like sweets and she likes spicy food a lot", "My little sister does not like sweets and she really likes spicy food", "My little sister does not like sweets and she loves spicy food", "My little sister does not like sweet things but she likes spicy food very much", "My little sister does not like sweet things but she likes spicy food a lot", "My little sister does not like sweet things but she really likes spicy food", "My little sister does not like sweet things but she loves spicy food", "My little sister does not like sweet things and she likes spicy food very much", "My little sister does not like sweet things and she likes spicy food a lot", "My little sister does not like sweet things and she really likes spicy food", "My little sister does not like sweet things and she loves spicy food", "My sister doesn't like sweet food but she likes spicy food very much", "My sister doesn't like sweet food but she likes spicy food a lot", "My sister doesn't like sweet food but she really likes spicy food", "My sister doesn't like sweet food but she loves spicy food", "My sister doesn't like sweet food and she likes spicy food very much", "My sister doesn't like sweet food and she likes spicy food a lot", "My sister doesn't like sweet food and she really likes spicy food", "My sister doesn't like sweet food and she loves spicy food", "My sister doesn't like sweets but she likes spicy food very much", "My sister doesn't like sweets but she likes spicy food a lot", "My sister doesn't like sweets but she really likes spicy food", "My sister doesn't like sweets but she loves spicy food", "My sister doesn't like sweets and she likes spicy food very much", "My sister doesn't like sweets and she likes spicy food a lot", "My sister doesn't like sweets and she really likes spicy food", "My sister doesn't like sweets and she loves spicy food", "My sister doesn't like sweet things but she likes spicy food very much", "My sister doesn't like sweet things but she likes spicy food a lot", "My sister doesn't like sweet things but she really likes spicy food", "My sister doesn't like sweet things but she loves spicy food", "My sister doesn't like sweet things and she likes spicy food very much", "My sister doesn't like sweet things and she likes spicy food a lot", "My sister doesn't like sweet things and she really likes spicy food", "My sister doesn't like sweet things and she loves spicy food", "My sister does not like sweet food but she likes spicy food very much", "My sister does not like sweet food but she likes spicy food a lot", "My sister does not like sweet food but she really likes spicy food", "My sister does not like sweet food but she loves spicy food", "My sister does not like sweet food and she likes spicy food very much", "My sister does not like sweet food and she likes spicy food a lot", "My sister does not like sweet food and she really likes spicy food", "My sister does not like sweet food and she loves spicy food", "My sister does not like sweets but she likes spicy food very much", "My sister does not like sweets but she likes spicy food a lot", "My sister does not like sweets but she really likes spicy food", "My sister does not like sweets but she loves spicy food", "My sister does not like sweets and she likes spicy food very much", "My sister does not like sweets and she likes spicy food a lot", "My sister does not like sweets and she really likes spicy food", "My sister does not like sweets and she loves spicy food", "My sister does not like sweet things but she likes spicy food very much", "My sister does not like sweet things but she likes spicy food a lot", "My sister does not like sweet things but she really likes spicy food", "My sister does not like sweet things but she loves spicy food", "My sister does not like sweet things and she likes spicy food very much", "My sister does not like sweet things and she likes spicy food a lot", "My sister does not like sweet things and she really likes spicy food", "My sister does not like sweet things and she loves spicy food", "My sister doesn’t like sweet food, but she likes spicy food very much."],
+          "hint": "doesn’t like / likes",
+          "modelAnswer": "My sister doesn’t like sweet food, but she likes spicy food very much."
         },
         {
-          "prompt": "Anh ấy không làm việc vào thứ Bảy.",
-          "answers": [
-            "He doesn’t work on Saturday.",
-            "He doesn’t work on Saturdays.",
-            "He does not work on Saturday.",
-            "He does not work on Saturdays."
-          ],
-          "hint": "He → doesn’t + work (không -s).",
-          "modelAnswer": "He doesn’t work on Saturday."
+          "prompt": "Bố mẹ bạn có làm việc ở thành phố không? – Không, họ không làm ở đó.",
+          "answers": ["Do your parents work in the city No they don't", "Do your parents work in the city No they do not", "Do your parents work in a city No they don't", "Do your parents work in a city No they do not", "Do your parents work in the town No they don't", "Do your parents work in the town No they do not", "Do your parents work in the city No they don't work there", "Do your parents work in the city No they don't work in the city", "Do your parents work in the city No they do not work there", "Do your parents work in the city No they do not work in the city", "Do your parents work in a city No they don't work there", "Do your parents work in a city No they don't work in the city", "Do your parents work in a city No they do not work there", "Do your parents work in a city No they do not work in the city", "Do your parents work in the town No they don't work there", "Do your parents work in the town No they don't work in the city", "Do your parents work in the town No they do not work there", "Do your parents work in the town No they do not work in the city", "Do your parents work in the city? No, they don’t."],
+          "hint": "Do … ? / No, they don’t",
+          "modelAnswer": "Do your parents work in the city? No, they don’t."
         },
         {
-          "prompt": "Bạn có nói tiếng Anh không?",
-          "answers": [
-            "Do you speak English?"
-          ],
-          "hint": "“Có … không” với động từ thường → Do you…?",
-          "modelAnswer": "Do you speak English?"
+          "prompt": "Tại sao anh ấy không ăn thịt?",
+          "answers": ["Why doesn't he eat meat", "Why does he not eat meat", "Why doesn’t he eat meat?"],
+          "hint": "Why + doesn’t + he + V",
+          "modelAnswer": "Why doesn’t he eat meat?"
         },
         {
-          "prompt": "Mẹ bạn có nấu ăn mỗi ngày không?",
-          "answers": [
-            "Does your mother cook every day?",
-            "Does your mom cook every day?",
-            "Does your mum cook every day?"
-          ],
-          "hint": "Your mother = she → Does. Cook giữ nguyên mẫu.",
-          "modelAnswer": "Does your mother cook every day?"
+          "prompt": "Bạn có thích nấu ăn không? – Có, nhưng tôi không nấu mỗi ngày.",
+          "answers": ["Do you like cooking Yes I do but I don't cook every day", "Do you like cooking Yes I do but I do not cook every day", "Do you like cooking Yes but I don't cook every day", "Do you like cooking Yes but I do not cook every day", "Do you like cooking Yes I do and I don't cook every day", "Do you like cooking Yes I do and I do not cook every day", "Do you like to cook Yes I do but I don't cook every day", "Do you like to cook Yes I do but I do not cook every day", "Do you like to cook Yes but I don't cook every day", "Do you like to cook Yes but I do not cook every day", "Do you like to cook Yes I do and I don't cook every day", "Do you like to cook Yes I do and I do not cook every day", "Do you like cooking Yes I do I don't cook every day", "Do you like cooking Yes I do I do not cook every day", "Do you like to cook Yes I do I don't cook every day", "Do you like to cook Yes I do I do not cook every day", "Do you like cooking? Yes, I do, but I don’t cook every day."],
+          "hint": "Yes, I do",
+          "modelAnswer": "Do you like cooking? Yes, I do, but I don’t cook every day."
         },
         {
-          "prompt": "Họ không sống ở Hà Nội.",
-          "answers": [
-            "They don’t live in Hanoi.",
-            "They do not live in Hanoi.",
-            "They don’t live in Ha Noi.",
-            "They do not live in Ha Noi."
-          ],
-          "hint": "They → don’t + live.",
-          "modelAnswer": "They don’t live in Hanoi."
+          "prompt": "Cô giáo của chúng tôi không cho nhiều bài tập về nhà.",
+          "answers": ["Our teacher doesn't give us much homework", "Our teacher doesn't give us a lot of homework", "Our teacher doesn't give us lots of homework", "Our teacher doesn't give much homework", "Our teacher doesn't give a lot of homework", "Our teacher doesn't give lots of homework", "Our teacher does not give us much homework", "Our teacher does not give us a lot of homework", "Our teacher does not give us lots of homework", "Our teacher does not give much homework", "Our teacher does not give a lot of homework", "Our teacher does not give lots of homework", "Our teacher doesn’t give us much homework."],
+          "hint": "homework không đếm được",
+          "modelAnswer": "Our teacher doesn’t give us much homework."
         },
         {
-          "prompt": "Em gái tôi không có điện thoại.",
-          "answers": [
-            "My sister doesn’t have a phone.",
-            "My younger sister doesn’t have a phone.",
-            "My little sister doesn’t have a phone.",
-            "My sister does not have a phone."
-          ],
-          "hint": "Have là động từ thường. My sister = she → doesn’t have (không phải has).",
-          "modelAnswer": "My sister doesn’t have a phone."
+          "prompt": "Cửa hàng mở cửa lúc mấy giờ và đóng cửa lúc mấy giờ?",
+          "answers": ["What time does the shop open and what time does it close", "What time does the store open and what time does it close", "What time does the shop open and close", "What time does the store open and close", "What time does the shop open and when does it close", "What time does the store open and when does it close", "When does the shop open and close", "When does the store open and close", "When does the shop open and when does it close", "When does the store open and when does it close"],
+          "hint": "What time + does",
+          "modelAnswer": "What time does the shop open and what time does it close?"
         }
       ]
     },
@@ -840,22 +721,22 @@
       "type": "open",
       "difficulty": "hard",
       "title": "Cấp 7 · Trả lời kiểu IELTS Speaking Part 1",
-      "instruction": "Ba câu hỏi IELTS Speaking Part 1: hãy trả lời ngắn rồi thêm một câu, sau đó so với câu mẫu. Tự kiểm tra: câu trả lời ngắn đã lặp lại do/does chưa? Động từ sau do/does/don’t/doesn’t đã bỏ -s chưa?",
+      "instruction": "Trả lời trong 2 đến 3 câu rồi so với câu mẫu. Tự kiểm tra: câu trả lời ngắn có lặp lại do/does chưa? Sau do/does/don’t/doesn’t động từ đã bỏ -s chưa? Có dùng to be cho tính từ chưa?",
       "items": [
         {
-          "prompt": "Trả lời: Do you like reading?",
-          "rubric": "Trả lời ngắn bằng Yes, I do. / No, I don’t. (lặp lại trợ động từ), rồi thêm một câu giải thích bằng hiện tại đơn.",
-          "sample": "Yes, I do. I read a few pages every evening. / No, I don’t. I prefer watching films."
+          "prompt": "IELTS Speaking Part 1: Do you like cooking? Why or why not? Trả lời 3 câu, có Yes/No + trợ động từ, một lý do, và một câu phủ định.",
+          "rubric": "Mở đầu bằng Yes, I do. / No, I don’t. rồi lý do. Có một câu phủ định đúng (don’t/doesn’t + nguyên mẫu). Không lặp lại động từ chính trong câu trả lời ngắn.",
+          "sample": "Yes, I do. I cook dinner for my family three times a week. But I don’t cook on weekdays because I don’t have much time."
         },
         {
-          "prompt": "Trả lời: Does your family live in a big city?",
-          "rubric": "Trả lời ngắn bằng Yes, it does. / No, it doesn’t. (family xem như “it”), rồi thêm một câu; động từ sau does/doesn’t bỏ -s.",
-          "sample": "Yes, it does. We live in Ho Chi Minh City. / No, it doesn’t. We live in a small town."
+          "prompt": "IELTS Speaking Part 1: Does your best friend like the same things as you? Trả lời 3 câu, dùng Does/doesn’t cho bạn thân và do/don’t cho bạn.",
+          "rubric": "Trả lời ngắn Yes, she does. / No, he doesn’t. Dùng doesn’t + nguyên mẫu cho bạn thân và don’t cho I/we. Không thêm -s sau doesn’t.",
+          "sample": "No, she doesn’t. I like football, but she doesn’t like sport. We both love music, and we don’t miss any concert in our city."
         },
         {
-          "prompt": "Trả lời: Do you often cook at home?",
-          "rubric": "Trả lời ngắn bằng Yes, I do. / No, I don’t., rồi thêm một câu giải thích; có thể dùng trạng từ tần suất (usually, most days).",
-          "sample": "Yes, I do. I cook dinner most days. / No, I don’t. I usually eat out with my friends."
+          "prompt": "Viết 4 câu hỏi cho một buổi phỏng vấn ngắn với bạn cùng lớp: hai câu bắt đầu bằng Do/Does, hai câu bắt đầu bằng từ để hỏi (What, Where, What time, Why…) và dùng do/does đúng.",
+          "rubric": "Hai câu Yes/No đúng Do/Does + chủ ngữ + động từ nguyên mẫu. Hai câu Wh- đúng Wh- + do/does + chủ ngữ + động từ nguyên mẫu. Không thêm -s sau does.",
+          "sample": "Do you live near the school? Does your brother study here, too? What time do you usually get up? Where does your mother work?"
         }
       ]
     }

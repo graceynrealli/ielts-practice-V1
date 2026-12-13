@@ -4,7 +4,7 @@
   "title": "Bài 15: Trật tự từ trong câu",
   "level": "A1",
   "order": 15,
-  "version": 1,
+  "version": 2,
   "sections": [
     {
       "type": "text",
@@ -412,51 +412,53 @@
     {
       "type": "order",
       "difficulty": "medium",
-      "title": "Cấp 3 · Xếp câu ngắn",
-      "instruction": "Chạm vào các ô từ theo đúng thứ tự để tạo câu.",
+      "title": "Cấp 3 · Xếp câu vừa",
+      "instruction": "Chạm vào các ô từ theo đúng thứ tự. Câu có tính từ, trạng từ và nơi chốn: hãy nhớ tính từ đứng trước danh từ và trạng từ cách thức đứng sau tân ngữ.",
       "items": [
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["I", "like", "green tea"],
-          "answer": "I like green tea.",
-          "explanation": "S + V + O. Green (tính từ) nằm trước tea."
+          "words": ["My father", "drives", "his", "old", "car", "carefully"],
+          "answer": "My father drives his old car carefully.",
+          "explanation": "Tính từ old đứng trước car; trạng từ carefully đứng sau tân ngữ."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["she", "has", "a", "small", "dog"],
-          "answer": "She has a small dog.",
-          "explanation": "a + small + dog: tính từ trước danh từ."
+          "words": ["It", "is", "very cold", "in Hanoi", "today"],
+          "answer": "It is very cold in Hanoi today.",
+          "alsoAccept": ["Today it is very cold in Hanoi."],
+          "explanation": "Chủ ngữ It + is + tính từ; nơi chốn trước thời gian."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["it", "is", "cold", "today"],
-          "answer": "It is cold today.",
-          "alsoAccept": ["Today it is cold."],
-          "explanation": "Chủ ngữ giả It, thời gian ở cuối."
+          "words": ["I", "have", "a", "small", "wooden", "table", "in my room"],
+          "answer": "I have a small wooden table in my room.",
+          "alsoAccept": ["In my room I have a small wooden table."],
+          "explanation": "Kích thước (small) trước chất liệu (wooden), rồi mới đến danh từ."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["my father", "drives", "slowly"],
-          "answer": "My father drives slowly.",
-          "explanation": "Không có tân ngữ: trạng từ đứng ngay sau động từ."
+          "words": ["Does", "your sister", "speak", "English", "well", "?"],
+          "answer": "Does your sister speak English well?",
+          "explanation": "Trạng từ well đứng sau tân ngữ English."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["they", "live", "in Da Nang"],
-          "answer": "They live in Da Nang.",
-          "explanation": "S + V + nơi chốn."
+          "words": ["They", "are", "always", "late", "for class"],
+          "answer": "They are always late for class.",
+          "explanation": "Always đứng sau be."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["what", "do", "you", "want", "?"],
-          "answer": "What do you want?",
-          "explanation": "Wh- + do + S + V?"
+          "words": ["There", "is", "a big", "old", "tree", "in front of my house"],
+          "answer": "There is a big old tree in front of my house.",
+          "explanation": "Kích thước (big) trước tuổi (old)."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["Lan", "is", "a", "kind", "girl"],
-          "answer": "Lan is a kind girl.",
-          "explanation": "Cần is, và kind đứng trước girl."
+          "words": ["My mother", "cooks", "delicious", "food", "every evening"],
+          "answer": "My mother cooks delicious food every evening.",
+          "alsoAccept": ["Every evening my mother cooks delicious food."],
+          "explanation": "Tính từ trước danh từ; thời gian ở cuối câu."
         }
       ]
     },
@@ -464,58 +466,59 @@
       "type": "order",
       "difficulty": "medium",
       "title": "Cấp 4 · Xếp câu dài",
-      "instruction": "Câu dài hơn, có nơi chốn, thời gian, nhiều tính từ. Chạm các ô theo thứ tự.",
+      "instruction": "Câu dài, nhiều thành phần: nhiều tính từ, trạng từ tần suất, nơi chốn và thời gian. Chọn thứ tự theo quy tắc: ý kiến → kích thước → tuổi → màu → nguồn gốc → chất liệu; nơi chốn trước thời gian.",
       "items": [
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["we", "play", "badminton", "in the park", "every Sunday"],
-          "answer": "We play badminton in the park every Sunday.",
-          "alsoAccept": ["Every Sunday we play badminton in the park."],
-          "explanation": "Nơi chốn (in the park) trước, thời gian (every Sunday) sau."
+          "words": ["My grandfather", "lives", "in", "a quiet", "little", "village", "near Hue"],
+          "answer": "My grandfather lives in a quiet little village near Hue.",
+          "explanation": "Ý kiến (quiet) trước kích thước (little)."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["she", "bought", "a", "beautiful", "red", "dress"],
-          "answer": "She bought a beautiful red dress.",
-          "explanation": "Ý kiến (beautiful) trước màu (red)."
+          "words": ["We", "usually", "play", "badminton", "in the park", "on Sunday mornings"],
+          "answer": "We usually play badminton in the park on Sunday mornings.",
+          "alsoAccept": ["On Sunday mornings we usually play badminton in the park."],
+          "explanation": "Usually trước động từ; nơi chốn trước thời gian."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["my sister", "speaks", "English", "very well"],
-          "answer": "My sister speaks English very well.",
-          "explanation": "S + V + O + trạng từ."
+          "words": ["She", "wears", "a lovely", "long", "silk", "dress", "at weddings"],
+          "answer": "She wears a lovely long silk dress at weddings.",
+          "alsoAccept": ["At weddings she wears a lovely long silk dress."],
+          "explanation": "Ý kiến → kích thước → chất liệu → danh từ."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["I", "met", "my friends", "at the café", "yesterday"],
-          "answer": "I met my friends at the café yesterday.",
-          "alsoAccept": ["Yesterday I met my friends at the café."],
-          "explanation": "S + V + O + nơi chốn + thời gian."
+          "words": ["Where", "do", "your parents", "usually", "spend", "their holidays", "?"],
+          "answer": "Where do your parents usually spend their holidays?",
+          "explanation": "Wh- + do + chủ ngữ + trạng từ + động từ nguyên mẫu?"
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["where", "does", "your brother", "work", "?"],
-          "answer": "Where does your brother work?",
-          "explanation": "Wh- + does + S + V?"
+          "words": ["He", "speaks", "English", "very well", "but", "he", "doesn’t", "speak", "French"],
+          "answer": "He speaks English very well, but he doesn’t speak French.",
+          "alsoAccept": ["He doesn’t speak French, but he speaks English very well."],
+          "explanation": "Trạng từ very well đứng sau tân ngữ English."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["he", "has", "a", "big", "old", "wooden", "house"],
-          "answer": "He has a big old wooden house.",
-          "explanation": "Kích thước → tuổi → chất liệu → danh từ."
+          "words": ["I", "bought", "a new", "black", "leather", "bag", "at the market", "yesterday"],
+          "answer": "I bought a new black leather bag at the market yesterday.",
+          "alsoAccept": ["Yesterday I bought a new black leather bag at the market."],
+          "explanation": "Tuổi → màu → chất liệu → danh từ; nơi chốn trước thời gian."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["they", "are", "often", "late", "for class"],
-          "answer": "They are often late for class.",
-          "explanation": "Often đứng sau be (are)."
+          "words": ["Is", "it", "always", "hot", "in Da Nang", "in the summer", "?"],
+          "answer": "Is it always hot in Da Nang in the summer?",
+          "explanation": "Always đứng sau chủ ngữ trong câu hỏi với be."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["the children", "are playing", "happily", "in the garden", "now"],
-          "answer": "The children are playing happily in the garden now.",
-          "alsoAccept": ["Now the children are playing happily in the garden."],
-          "explanation": "Cách thức → nơi chốn → thời gian."
+          "words": ["My best friend", "likes", "Japanese", "food", "very much"],
+          "answer": "My best friend likes Japanese food very much.",
+          "explanation": "Japanese đứng trước food; very much đứng cuối câu."
         }
       ]
     },
@@ -526,154 +529,111 @@
       "instruction": "Mỗi câu có một lỗi về trật tự từ hoặc thiếu từ. Chạm vào từ sai (hoặc từ đầu của cụm đứng sai chỗ), rồi gõ cả câu đã sửa.",
       "items": [
         {
-          "sentence": "I have a bag new.",
+          "sentence": "She wore a dress beautiful to the party.",
           "wrongIndex": 4,
-          "correction": "I have a new bag.",
-          "accepted": ["I have a new bag."],
-          "explanation": "Tính từ new đứng trước bag."
+          "correction": "She wore a beautiful dress to the party.",
+          "accepted": ["She wore a beautiful dress to the party."],
+          "explanation": "Tính từ beautiful đứng trước danh từ dress."
         },
         {
-          "sentence": "Is raining now.",
+          "sentence": "I very like this song.",
+          "wrongIndex": 1,
+          "correction": "I like this song very much.",
+          "accepted": ["I like this song very much.", "I really like this song.", "I really like this song very much."],
+          "explanation": "Very không đi trực tiếp với động từ: I like this song very much / I really like this song."
+        },
+        {
+          "sentence": "Is very cold in winter.",
           "wrongIndex": 0,
-          "correction": "It is raining now.",
-          "accepted": ["It is raining now.", "It's raining now."],
-          "explanation": "Cần chủ ngữ It."
+          "correction": "It is very cold in winter.",
+          "accepted": ["It is very cold in winter.", "It’s very cold in winter."],
+          "explanation": "Câu cần chủ ngữ It."
         },
         {
-          "sentence": "She cooks very well Vietnamese food.",
+          "sentence": "He drinks every morning tea.",
           "wrongIndex": 2,
-          "correction": "She cooks Vietnamese food very well.",
-          "accepted": ["She cooks Vietnamese food very well."],
-          "explanation": "Trạng từ very well đứng sau tân ngữ."
+          "correction": "He drinks tea every morning.",
+          "accepted": ["He drinks tea every morning.", "Every morning he drinks tea."],
+          "explanation": "Thời gian (every morning) đứng cuối câu, sau tân ngữ tea."
         },
         {
-          "sentence": "I very like football.",
-          "wrongIndex": 1,
-          "correction": "I like football very much.",
-          "accepted": [
-            "I like football very much.",
-            "I really like football."
-          ],
-          "explanation": "Very much đứng cuối câu, hoặc really trước like."
-        },
-        {
-          "sentence": "You are from where?",
+          "sentence": "I study English every night at home.",
           "wrongIndex": 3,
-          "correction": "Where are you from?",
-          "accepted": ["Where are you from?"],
-          "explanation": "Where lên đầu, are đứng trước you."
+          "correction": "I study English at home every night.",
+          "accepted": ["I study English at home every night."],
+          "explanation": "Nơi chốn (at home) đứng trước thời gian (every night)."
         },
         {
-          "sentence": "We go to the beach in summer in Nha Trang.",
-          "wrongIndex": 5,
-          "correction": "We go to the beach in Nha Trang in summer.",
-          "accepted": [
-            "We go to the beach in Nha Trang in summer.",
-            "In summer we go to the beach in Nha Trang."
-          ],
-          "explanation": "Nơi chốn (in Nha Trang) trước thời gian (in summer)."
-        },
-        {
-          "sentence": "My father every morning drinks coffee.",
+          "sentence": "She speaks well English.",
           "wrongIndex": 2,
-          "correction": "My father drinks coffee every morning.",
-          "accepted": [
-            "My father drinks coffee every morning.",
-            "Every morning my father drinks coffee."
-          ],
-          "explanation": "Thời gian không chen giữa S và V."
+          "correction": "She speaks English well.",
+          "accepted": ["She speaks English well."],
+          "explanation": "Trạng từ well không chen giữa động từ và tân ngữ."
         },
         {
-          "sentence": "He bought a red big car.",
-          "wrongIndex": 3,
-          "correction": "He bought a big red car.",
-          "accepted": ["He bought a big red car."],
-          "explanation": "Kích thước (big) trước màu (red)."
+          "sentence": "They play often tennis.",
+          "wrongIndex": 2,
+          "correction": "They often play tennis.",
+          "accepted": ["They often play tennis.", "They play tennis often."],
+          "explanation": "Often đứng trước động từ thường play."
         },
         {
-          "sentence": "Hoa very beautiful.",
-          "wrongIndex": 1,
-          "correction": "Hoa is very beautiful.",
-          "accepted": ["Hoa is very beautiful."],
-          "explanation": "Thiếu động từ be: is."
+          "sentence": "My sister is a Japanese nice teacher.",
+          "wrongIndex": 4,
+          "correction": "My sister is a nice Japanese teacher.",
+          "accepted": ["My sister is a nice Japanese teacher."],
+          "explanation": "Ý kiến (nice) đứng trước nguồn gốc (Japanese)."
+        },
+        {
+          "sentence": "My mother very busy today.",
+          "wrongIndex": 2,
+          "correction": "My mother is very busy today.",
+          "accepted": ["My mother is very busy today.", "My mother’s very busy today.", "My mom is very busy today.", "My mum is very busy today."],
+          "explanation": "Thiếu động từ be: My mother is very busy today."
         }
       ]
     },
     {
       "type": "translate",
       "difficulty": "hard",
-      "title": "Cấp 6 · Dịch và viết câu",
-      "instruction": "Dịch sang tiếng Anh. Nếu khác câu mẫu, tự kiểm tra: có chủ ngữ chưa, tính từ đã đứng trước danh từ chưa, nơi chốn đã trước thời gian chưa?",
+      "title": "Cấp 6 · Dịch câu dài",
+      "instruction": "Dịch sang tiếng Anh. Kiểm tra: có chủ ngữ chưa, tính từ trước danh từ chưa, trạng từ sau tân ngữ chưa, nơi chốn trước thời gian chưa?",
       "items": [
         {
-          "prompt": "Tôi có một chiếc điện thoại mới.",
-          "answers": [
-            "I have a new phone.",
-            "I have got a new phone.",
-            "I've got a new phone.",
-            "I have a new mobile phone.",
-            "I have a new smartphone."
-          ],
-          "hint": "new đứng trước phone.",
-          "modelAnswer": "I have a new phone."
+          "prompt": "Hôm qua tôi mua một chiếc áo len xanh dương đẹp ở chợ.",
+          "answers": ["I bought a nice blue sweater at the market yesterday", "I bought a nice blue jumper at the market yesterday", "I bought a beautiful blue sweater at the market yesterday", "I bought a beautiful blue jumper at the market yesterday", "I bought a lovely blue sweater at the market yesterday", "I bought a lovely blue jumper at the market yesterday", "I bought a pretty blue sweater at the market yesterday", "I bought a pretty blue jumper at the market yesterday", "Yesterday I bought a nice blue sweater at the market", "Yesterday I bought a nice blue jumper at the market", "Yesterday I bought a beautiful blue sweater at the market", "Yesterday I bought a beautiful blue jumper at the market", "Yesterday I bought a lovely blue sweater at the market", "Yesterday I bought a lovely blue jumper at the market", "Yesterday I bought a pretty blue sweater at the market", "Yesterday I bought a pretty blue jumper at the market"],
+          "hint": "bought / nice blue sweater",
+          "modelAnswer": "I bought a nice blue sweater at the market yesterday."
         },
         {
-          "prompt": "Hôm nay trời rất nóng.",
-          "answers": [
-            "It is very hot today.",
-            "It's very hot today.",
-            "Today it is very hot.",
-            "Today it's very hot.",
-            "It is really hot today."
-          ],
-          "hint": "Bắt đầu bằng It. Today ở cuối hoặc đầu câu.",
-          "modelAnswer": "It is very hot today."
+          "prompt": "Trời rất lạnh ở Hà Nội vào mùa đông.",
+          "answers": ["It is very cold in Hanoi in the winter", "It is very cold in Hanoi in winter", "It is very cold in Hanoi during the winter", "It is very cold in Hanoi during winter", "It's very cold in Hanoi in the winter", "It's very cold in Hanoi in winter", "It's very cold in Hanoi during the winter", "It's very cold in Hanoi during winter", "In the winter it is very cold in Hanoi", "In winter it is very cold in Hanoi", "In the winter it's very cold in Hanoi", "In winter it's very cold in Hanoi"],
+          "hint": "bắt đầu bằng It",
+          "modelAnswer": "It is very cold in Hanoi in winter."
         },
         {
-          "prompt": "Mẹ tôi nấu ăn rất ngon.",
-          "answers": [
-            "My mother cooks very well.",
-            "My mom cooks very well.",
-            "My mum cooks very well.",
-            "My mother is a very good cook.",
-            "My mother is a good cook.",
-            "My mom is a very good cook.",
-            "My mum is a very good cook."
-          ],
-          "hint": "“Nấu ngon” = cooks well, không nói “cooks very delicious”.",
-          "modelAnswer": "My mother cooks very well."
+          "prompt": "Em gái tôi nói tiếng Anh rất giỏi, nhưng em ấy không nói tiếng Pháp.",
+          "answers": ["My younger sister speaks English very well but she doesn't speak French", "My younger sister speaks English very well but she does not speak French", "My younger sister speaks English very well and she doesn't speak French", "My younger sister speaks English very well and she does not speak French", "My little sister speaks English very well but she doesn't speak French", "My little sister speaks English very well but she does not speak French", "My little sister speaks English very well and she doesn't speak French", "My little sister speaks English very well and she does not speak French", "My sister speaks English very well but she doesn't speak French", "My sister speaks English very well but she does not speak French", "My sister speaks English very well and she doesn't speak French", "My sister speaks English very well and she does not speak French", "My younger sister speaks very good English but she doesn't speak French", "My younger sister speaks very good English but she does not speak French", "My younger sister speaks very good English but doesn't speak French", "My younger sister speaks very good English but does not speak French", "My younger sister speaks very good English and she doesn't speak French", "My younger sister speaks very good English and she does not speak French", "My younger sister speaks very good English and doesn't speak French", "My younger sister speaks very good English and does not speak French", "My younger sister speaks excellent English but she doesn't speak French", "My younger sister speaks excellent English but she does not speak French", "My younger sister speaks excellent English but doesn't speak French", "My younger sister speaks excellent English but does not speak French", "My younger sister speaks excellent English and she doesn't speak French", "My younger sister speaks excellent English and she does not speak French", "My younger sister speaks excellent English and doesn't speak French", "My younger sister speaks excellent English and does not speak French", "My little sister speaks very good English but she doesn't speak French", "My little sister speaks very good English but she does not speak French", "My little sister speaks very good English but doesn't speak French", "My little sister speaks very good English but does not speak French", "My little sister speaks very good English and she doesn't speak French", "My little sister speaks very good English and she does not speak French", "My little sister speaks very good English and doesn't speak French", "My little sister speaks very good English and does not speak French", "My little sister speaks excellent English but she doesn't speak French", "My little sister speaks excellent English but she does not speak French", "My little sister speaks excellent English but doesn't speak French", "My little sister speaks excellent English but does not speak French", "My little sister speaks excellent English and she doesn't speak French", "My little sister speaks excellent English and she does not speak French", "My little sister speaks excellent English and doesn't speak French", "My little sister speaks excellent English and does not speak French", "My sister speaks very good English but she doesn't speak French", "My sister speaks very good English but she does not speak French", "My sister speaks very good English but doesn't speak French", "My sister speaks very good English but does not speak French", "My sister speaks very good English and she doesn't speak French", "My sister speaks very good English and she does not speak French", "My sister speaks very good English and doesn't speak French", "My sister speaks very good English and does not speak French", "My sister speaks excellent English but she doesn't speak French", "My sister speaks excellent English but she does not speak French", "My sister speaks excellent English but doesn't speak French", "My sister speaks excellent English but does not speak French", "My sister speaks excellent English and she doesn't speak French", "My sister speaks excellent English and she does not speak French", "My sister speaks excellent English and doesn't speak French", "My sister speaks excellent English and does not speak French", "My sister speaks English very well, but she doesn’t speak French."],
+          "hint": "English very well",
+          "modelAnswer": "My sister speaks English very well, but she doesn’t speak French."
         },
         {
-          "prompt": "Bạn sống ở đâu?",
-          "answers": ["Where do you live?"],
-          "hint": "Where + do + you + live?",
-          "modelAnswer": "Where do you live?"
+          "prompt": "Tôi rất thích món ăn Việt Nam, đặc biệt là phở.",
+          "answers": ["I like Vietnamese food very much , especially pho", "I like Vietnamese food very much , especially phở", "I like Vietnamese food very much especially pho", "I like Vietnamese food very much especially phở", "I like Vietnamese food a lot , especially pho", "I like Vietnamese food a lot , especially phở", "I like Vietnamese food a lot especially pho", "I like Vietnamese food a lot especially phở", "I really like Vietnamese food , especially pho", "I really like Vietnamese food , especially phở", "I really like Vietnamese food especially pho", "I really like Vietnamese food especially phở", "I especially like pho , I really like Vietnamese food", "I especially like pho I really like Vietnamese food", "I especially like phở , I really like Vietnamese food", "I especially like phở I really like Vietnamese food"],
+          "hint": "very much / really",
+          "modelAnswer": "I like Vietnamese food very much, especially pho."
         },
         {
-          "prompt": "Tôi học tiếng Anh ở nhà mỗi tối.",
-          "answers": [
-            "I study English at home every evening.",
-            "I learn English at home every evening.",
-            "I study English at home every night.",
-            "I learn English at home every night.",
-            "Every evening I study English at home.",
-            "Every evening I learn English at home."
-          ],
-          "hint": "Nơi chốn (at home) trước thời gian (every evening).",
-          "modelAnswer": "I study English at home every evening."
+          "prompt": "Bạn thường chơi thể thao ở đâu vào cuối tuần?",
+          "answers": ["Where do you usually play sports at the weekend", "Where do you usually play sports on the weekend", "Where do you usually play sport at the weekend", "Where do you usually play sport on the weekend", "Where do you often play sports at the weekend", "Where do you often play sports on the weekend", "Where do you often play sport at the weekend", "Where do you often play sport on the weekend", "Where do you play sports at the weekend", "Where do you play sports on the weekend", "Where do you play sport at the weekend", "Where do you play sport on the weekend", "Where do you usually play sports at weekends", "Where do you usually play sports on weekends", "Where do you usually play sport at weekends", "Where do you usually play sport on weekends", "Where do you usually play sports at the weekends", "Where do you usually play sports on the weekends", "Where do you usually play sport at the weekends", "Where do you usually play sport on the weekends"],
+          "hint": "Wh- + do + you + usually",
+          "modelAnswer": "Where do you usually play sports at the weekend?"
         },
         {
-          "prompt": "Anh ấy có một chiếc ô tô màu đen rất đẹp.",
-          "answers": [
-            "He has a very beautiful black car.",
-            "He has a very nice black car.",
-            "He has a really beautiful black car.",
-            "He has a really nice black car.",
-            "He has got a very beautiful black car.",
-            "He's got a very beautiful black car."
-          ],
-          "hint": "Ý kiến (beautiful) trước màu (black), very đứng trước beautiful.",
-          "modelAnswer": "He has a very beautiful black car."
+          "prompt": "Có một cái bàn gỗ to cũ trong phòng của tôi.",
+          "answers": ["There is a big old wooden table in my room", "There is a large old wooden table in my room", "There's a big old wooden table in my room", "There's a large old wooden table in my room", "In my room there is a big old wooden table", "In my room there is a large old wooden table", "In my room there's a big old wooden table", "In my room there's a large old wooden table", "I have a big old wooden table in my room", "I have a large old wooden table in my room"],
+          "hint": "big → old → wooden",
+          "modelAnswer": "There is a big old wooden table in my room."
         }
       ]
     },
@@ -681,17 +641,17 @@
       "type": "open",
       "difficulty": "hard",
       "title": "Cấp 7 · IELTS Speaking: viết về bạn",
-      "instruction": "Viết câu trả lời của riêng bạn rồi xem câu mẫu để so sánh. Tự kiểm tra: có chủ ngữ và động từ chưa? Tính từ có đứng trước danh từ không? Nơi chốn có trước thời gian không?",
+      "instruction": "Viết câu trả lời của riêng bạn rồi xem câu mẫu để so sánh. Tự kiểm tra: có chủ ngữ và động từ chưa? Tính từ trước danh từ chưa? Trạng từ đúng chỗ chưa? Nơi chốn trước thời gian chưa?",
       "items": [
         {
-          "prompt": "IELTS Speaking: Tả quê bạn trong một câu (dùng 2 tính từ và một nơi chốn).",
-          "rubric": "Câu có chủ ngữ và động từ; hai tính từ đứng trước danh từ theo thứ tự hợp lý; có cụm nơi chốn.",
-          "sample": "I live in a small quiet town in the north of Vietnam."
+          "prompt": "IELTS Speaking Part 1: Describe your room or your home in 2 to 3 sentences. Dùng ít nhất hai tính từ đứng trước danh từ và một cụm nơi chốn.",
+          "rubric": "Có chủ ngữ và động từ (I have… / There is… / It is…). Ít nhất hai tính từ đứng trước danh từ, xếp theo thứ tự ý kiến → kích thước → tuổi → màu → chất liệu. Có cụm nơi chốn. Lỗi hay gặp: a table wooden, thiếu There is/It is.",
+          "sample": "I live in a small, cosy flat in Hue. There is a big old wooden table in the living room, and I have a lovely little garden behind the house."
         },
         {
-          "prompt": "IELTS Speaking: Kể một việc bạn hay làm, ở đâu và khi nào.",
-          "rubric": "Trạng từ tần suất đúng vị trí; nơi chốn đứng trước thời gian ở cuối câu.",
-          "sample": "I usually go jogging in the park every morning."
+          "prompt": "IELTS Speaking Part 1: What do you usually do at weekends? Viết 2 đến 3 câu: có trạng từ tần suất đúng chỗ, nơi chốn đứng trước thời gian, và một trạng từ cách thức đứng sau tân ngữ.",
+          "rubric": "Trạng từ tần suất đứng trước động từ thường (hoặc sau be). Nơi chốn trước thời gian ở cuối câu. Trạng từ cách thức (well, carefully…) đứng sau tân ngữ, không chen giữa động từ và tân ngữ.",
+          "sample": "I usually play badminton in the park on Saturday mornings. My friends and I play it very well, but we rarely win. In the evening I often cook dinner for my family."
         }
       ]
     }
