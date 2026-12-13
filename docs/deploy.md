@@ -280,7 +280,7 @@ DATABASE_URL="postgres://...@localhost:16380/..." pnpm --filter @ielts/api db:mi
 
 Khi file trong `content/lessons` có `version` mới hơn bản đang chạy, lệnh `content update` publish nội dung file thành phiên bản mới. Bài bạn đã sửa tay trong /admin được bỏ qua (thêm `--force` để đè).
 
-Chạy trên máy bạn (cần Node 20 và pnpm), với chuỗi kết nối Neon của bạn. Không gửi chuỗi này cho ai và không commit nó.
+Chạy trên máy bạn (cần Node 20 và pnpm), từ thư mục `apps/api` sau khi `git pull` bản main mới, với chuỗi kết nối Neon của bạn. Không gửi chuỗi này cho ai và không commit nó.
 
 ```
 pnpm install

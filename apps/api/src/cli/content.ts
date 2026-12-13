@@ -1,5 +1,5 @@
 import { PrismaCmsStore } from "../cms/prisma-cms-store";
-import { loadConfig } from "../config";
+import { loadConfig, resolveLessonsDir } from "../config";
 import { updateFromFiles } from "../lessons/content-update";
 import { exportPublished, migrateDifficulty } from "../lessons/content-tools";
 import { LessonsService, readLessonFiles } from "../lessons/lessons.service";
@@ -23,7 +23,7 @@ const run = async (): Promise<void> => {
     } else if (command === "update") {
       const flags = process.argv.slice(3);
       const dryRun = flags.includes("--dry-run");
-      const result = await updateFromFiles(store, readLessonFiles(loadConfig().lessonsDir), { dryRun, force: flags.includes("--force") });
+      const result = await updateFromFiles(store, readLessonFiles(resolveLessonsDir()), { dryRun, force: flags.includes("--force") });
       const verb = dryRun ? "Would update" : "Updated";
       console.log(`${verb} ${result.updated.length} lesson(s)${result.updated.length > 0 ? `: ${result.updated.map((u) => `${u.id} (v${u.from} -> v${u.to})`).join(", ")}` : ""}.`);
       if (result.edited.length > 0) console.log(`Skipped ${result.edited.length} lesson(s) edited in /admin (use --force to replace): ${result.edited.join(", ")}`);
