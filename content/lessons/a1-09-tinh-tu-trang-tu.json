@@ -4,7 +4,7 @@
   "title": "Bài 09: Tính từ và trạng từ chỉ cách thức",
   "level": "A1",
   "order": 9,
-  "version": 2,
+  "version": 3,
   "sections": [
     {
       "type": "text",
@@ -455,6 +455,30 @@
           "options": ["He speaks very well English.", "He very well speaks English.", "He speaks English very well."],
           "answer": 2,
           "explanation": "Trạng từ đứng sau tân ngữ: speaks English very well."
+        },
+        {
+          "prompt": "He is a ___ driver, so nobody feels afraid in his car.",
+          "options": ["careful", "carefully", "care"],
+          "answer": 0,
+          "explanation": "Trước danh từ driver dùng tính từ careful."
+        },
+        {
+          "prompt": "It rained ___ all night, so the river is very high.",
+          "options": ["heavy", "heavily", "heavyly"],
+          "answer": 1,
+          "explanation": "Bổ nghĩa cho động từ rained → trạng từ heavily."
+        },
+        {
+          "prompt": "The pizza smells ___, but it tastes terrible.",
+          "options": ["nice", "nicely", "nicer"],
+          "answer": 0,
+          "explanation": "Smell + tính từ: smells nice."
+        },
+        {
+          "prompt": "Câu nào đúng?",
+          "options": ["She drives very fast and dangerous.", "She drives very fast and dangerously.", "She drives very fastly and dangerously."],
+          "answer": 1,
+          "explanation": "Fast vừa là tính từ vừa là trạng từ (không có fastly); dangerously bổ nghĩa cho drives."
         }
       ]
     },
@@ -523,6 +547,26 @@
           "prompt": "He ran ___ to catch the bus. (fast)",
           "answers": ["fast", "quickly"],
           "explanation": "fast vừa là tính từ vừa là trạng từ; không có “fastly”."
+        },
+        {
+          "prompt": "She sings ___ and everyone listens to her. (beautiful)",
+          "answers": ["beautifully"],
+          "explanation": "Bổ nghĩa cho động từ sings → beautifully."
+        },
+        {
+          "prompt": "The test was ___, so I finished it in ten minutes. (easy)",
+          "answers": ["easy"],
+          "explanation": "Sau was (to be) dùng tính từ."
+        },
+        {
+          "prompt": "He was ___ ill, so he stayed in bed. (serious)",
+          "answers": ["seriously"],
+          "explanation": "Trạng từ seriously bổ nghĩa cho tính từ ill."
+        },
+        {
+          "prompt": "The students are working ___ for their final exam. (hard)",
+          "answers": ["hard"],
+          "explanation": "Hard vừa là tính từ vừa là trạng từ: work hard."
         }
       ]
     },
@@ -587,6 +631,27 @@
           "correction": "friendly",
           "accepted": ["friendly", "They are friendly to everyone."],
           "explanation": "Không có trạng từ “friendlily”; sau are dùng tính từ friendly."
+        },
+        {
+          "sentence": "He is driving very slowly and careful.",
+          "wrongIndex": 6,
+          "correction": "carefully",
+          "accepted": ["carefully", "He is driving very slowly and carefully."],
+          "explanation": "Bổ nghĩa cho driving → trạng từ carefully."
+        },
+        {
+          "sentence": "My grandmother walks very slow.",
+          "wrongIndex": 4,
+          "correction": "slowly",
+          "accepted": ["slowly", "My grandmother walks very slowly."],
+          "explanation": "Bổ nghĩa cho walks → trạng từ slowly."
+        },
+        {
+          "sentence": "It was a beautifully day, so we went to the beach.",
+          "wrongIndex": 3,
+          "correction": "beautiful",
+          "accepted": ["beautiful", "It was a beautiful day, so we went to the beach."],
+          "explanation": "Trước danh từ day dùng tính từ beautiful."
         }
       ]
     },
@@ -629,6 +694,18 @@
           "answer": "The soup tastes good, but it smells terrible.",
           "alsoAccept": ["The soup smells terrible, but it tastes good."],
           "explanation": "Sau tastes và smells dùng tính từ: good, terrible."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["very softly", "speaks", "always", "The tall girl"],
+          "answer": "The tall girl always speaks very softly.",
+          "explanation": "Always trước động từ; very softly sau động từ."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["drives carefully", "he", "so", "a careful driver,", "is", "My brother"],
+          "answer": "My brother is a careful driver, so he drives carefully.",
+          "explanation": "Careful (tính từ) bổ nghĩa driver; carefully (trạng từ) bổ nghĩa drives."
         }
       ]
     },
@@ -673,6 +750,145 @@
           "answers": ["He is a careful driver and he drives very carefully when it rains", "He is a careful driver and he drives very carefully when it is raining", "He is a careful driver and he drives very carefully when it's raining", "He is a careful driver and he drives very carefully in the rain", "He is a careful driver , he drives very carefully when it rains", "He is a careful driver , he drives very carefully when it is raining", "He is a careful driver , he drives very carefully when it's raining", "He is a careful driver , he drives very carefully in the rain", "He's a careful driver and he drives very carefully when it rains", "He's a careful driver and he drives very carefully when it is raining", "He's a careful driver and he drives very carefully when it's raining", "He's a careful driver and he drives very carefully in the rain", "He's a careful driver , he drives very carefully when it rains", "He's a careful driver , he drives very carefully when it is raining", "He's a careful driver , he drives very carefully when it's raining", "He's a careful driver , he drives very carefully in the rain", "He is a careful driver and drives very carefully when it rains", "He is a careful driver and drives very carefully when it is raining", "He is a careful driver and drives very carefully when it's raining", "He is a careful driver and drives very carefully in the rain", "He is a careful driver , drives very carefully when it rains", "He is a careful driver , drives very carefully when it is raining", "He is a careful driver , drives very carefully when it's raining", "He is a careful driver , drives very carefully in the rain"],
           "hint": "careful / carefully",
           "modelAnswer": "He is a careful driver, and he drives very carefully when it rains."
+        },
+        {
+          "prompt": "Anh ấy là một cầu thủ giỏi, và anh ấy chơi bóng rất tốt.",
+          "answers": ["He is a good football player and he plays football very well", "He is a good football player and he plays soccer very well", "He is a good soccer player and he plays football very well", "He is a good soccer player and he plays soccer very well", "He is a good footballer and he plays football very well", "He is a good footballer and he plays soccer very well"],
+          "modelAnswer": "He is a good football player and he plays football very well"
+        },
+        {
+          "prompt": "Cô giáo nói chậm và rõ ràng, nên học sinh hiểu bài dễ dàng.",
+          "answers": ["The teacher speaks slowly and clearly so the students understand the lesson easily", "The teacher speaks slowly and clearly so the students can understand the lesson easily", "The teacher speaks slowly and clearly so students understand the lesson easily", "The teacher speaks slowly and clearly so students can understand the lesson easily", "The teacher talks slowly and clearly so the students understand the lesson easily", "The teacher talks slowly and clearly so the students can understand the lesson easily", "The teacher talks slowly and clearly so students understand the lesson easily", "The teacher talks slowly and clearly so students can understand the lesson easily"],
+          "modelAnswer": "The teacher speaks slowly and clearly so the students understand the lesson easily"
+        },
+        {
+          "prompt": "Trời mưa rất to, nên chúng tôi đi về nhà nhanh.",
+          "answers": ["It was raining very heavily so we went home quickly", "It was raining very heavily so we went home fast", "It was raining heavily so we went home quickly", "It was raining heavily so we went home fast", "It rained very heavily so we went home quickly", "It rained very heavily so we went home fast", "It rained heavily so we went home quickly", "It rained heavily so we went home fast"],
+          "modelAnswer": "It was raining very heavily so we went home quickly"
+        },
+        {
+          "prompt": "Bài kiểm tra khó, nhưng cô ấy làm bài rất cẩn thận.",
+          "answers": ["The test was difficult but she did it very carefully", "The test was difficult but she did the test very carefully", "The test was difficult but she did the exam very carefully", "The test was difficult but she did her test very carefully", "The test was difficult but she did her exam very carefully", "The test was hard but she did it very carefully", "The test was hard but she did the test very carefully", "The test was hard but she did the exam very carefully", "The test was hard but she did her test very carefully", "The test was hard but she did her exam very carefully", "The exam was difficult but she did it very carefully", "The exam was difficult but she did the test very carefully", "The exam was difficult but she did the exam very carefully", "The exam was difficult but she did her test very carefully", "The exam was difficult but she did her exam very carefully", "The exam was hard but she did it very carefully", "The exam was hard but she did the test very carefully", "The exam was hard but she did the exam very carefully", "The exam was hard but she did her test very carefully", "The exam was hard but she did her exam very carefully"],
+          "modelAnswer": "The test was difficult but she did it very carefully"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: tính từ hay trạng từ",
+      "instruction": "Gõ dạng đúng của từ trong ngoặc.",
+      "items": [
+        {
+          "prompt": "She is a ___ girl. (quiet)",
+          "answers": ["quiet"],
+          "explanation": "Bổ nghĩa cho danh từ girl → tính từ."
+        },
+        {
+          "prompt": "She speaks ___. (quiet)",
+          "answers": ["quietly"],
+          "explanation": "Bổ nghĩa cho động từ speaks → trạng từ quietly."
+        },
+        {
+          "prompt": "He is a ___ player. (good)",
+          "answers": ["good"],
+          "explanation": "Trước danh từ → tính từ good."
+        },
+        {
+          "prompt": "He plays ___. (good)",
+          "answers": ["well"],
+          "explanation": "Trạng từ của good là well."
+        },
+        {
+          "prompt": "The bus is very ___. (slow)",
+          "answers": ["slow"],
+          "explanation": "Sau to be dùng tính từ."
+        },
+        {
+          "prompt": "The bus moves ___. (slow)",
+          "answers": ["slowly"],
+          "explanation": "Bổ nghĩa cho moves → slowly."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: đoạn văn về bạn Minh",
+      "instruction": "Gõ dạng đúng của từ trong ngoặc: tính từ hoặc trạng từ.",
+      "items": [
+        {
+          "prompt": "Minh is a very ___ student. (hard-working)",
+          "answers": ["hard-working"],
+          "explanation": "Trước danh từ student → tính từ."
+        },
+        {
+          "prompt": "He studies ___ every evening. (hard)",
+          "answers": ["hard"],
+          "explanation": "Work/study hard: hard là trạng từ (không phải hardly)."
+        },
+        {
+          "prompt": "His teacher explains the lessons ___. (clear)",
+          "answers": ["clearly"],
+          "explanation": "Bổ nghĩa cho explains → clearly."
+        },
+        {
+          "prompt": "Minh looks ___ today. (happy)",
+          "answers": ["happy"],
+          "explanation": "Look + tính từ: looks happy."
+        },
+        {
+          "prompt": "He answered the question ___. (quick)",
+          "answers": ["quickly"],
+          "explanation": "Bổ nghĩa cho answered → quickly."
+        },
+        {
+          "prompt": "The exam was ___ difficult, but he passed. (extreme)",
+          "answers": ["extremely"],
+          "explanation": "Trạng từ extremely bổ nghĩa cho tính từ difficult."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: viết kiểu IELTS Writing Task 1",
+      "instruction": "Gõ dạng đúng (tính từ hoặc trạng từ) của từ trong ngoặc. Đây là kiểu câu hay gặp khi mô tả biểu đồ.",
+      "items": [
+        {
+          "prompt": "The number of tourists increased ___ between 2010 and 2020. (steady)",
+          "answers": ["steadily"],
+          "explanation": "Bổ nghĩa cho động từ increased → trạng từ steadily."
+        },
+        {
+          "prompt": "There was a ___ rise in prices last year. (sharp)",
+          "answers": ["sharp"],
+          "explanation": "Trước danh từ rise → tính từ sharp."
+        },
+        {
+          "prompt": "The graph shows that sales fell ___ in March. (dramatic)",
+          "answers": ["dramatically"],
+          "explanation": "Bổ nghĩa cho động từ fell → dramatically."
+        },
+        {
+          "prompt": "Housing costs are ___ high in big cities. (extreme)",
+          "answers": ["extremely"],
+          "explanation": "Bổ nghĩa cho tính từ high → trạng từ extremely."
+        },
+        {
+          "prompt": "The results were ___ different from what we expected. (complete)",
+          "answers": ["completely"],
+          "explanation": "Bổ nghĩa cho tính từ different → completely."
+        },
+        {
+          "prompt": "Students who work ___ usually perform better. (hard)",
+          "answers": ["hard"],
+          "explanation": "Hard vừa là tính từ vừa là trạng từ; hardly nghĩa là hầu như không."
+        },
+        {
+          "prompt": "Young people use social media ___ nowadays. (frequent)",
+          "answers": ["frequently"],
+          "explanation": "Bổ nghĩa cho động từ use → frequently."
         }
       ]
     }

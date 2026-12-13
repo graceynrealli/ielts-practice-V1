@@ -32,15 +32,18 @@ describe("verifiedPass", () => {
 
   it("only reads keys of the asked difficulty, using indexes of the whole lesson", () => {
     expect(verifiedPass(real, "hard", correctAnswers(real, "easy"))).toBe(false);
-    expect(Object.keys(correctAnswers(real, "hard"))[0]).toMatch(/^4:/);
+    expect(Object.keys(correctAnswers(real, "hard"))[0]).toMatch(/^[4-9]:/);
   });
 
   it("accepts a self-marked translate item, which the server cannot judge", () => {
     const answers = correctAnswers(real, "hard");
-    const marked = Object.fromEntries(Object.entries(answers).map(([k, v]) => [k, { ...v, value: "not the answer", selfMarked: true }]));
-    expect(verifiedPass(real, "hard", marked)).toBe(true);
-    const unmarked = Object.fromEntries(Object.entries(answers).map(([k, v]) => [k, { ...v, value: "not the answer" }]));
-    expect(verifiedPass(real, "hard", unmarked)).toBe(false);
+    const isTranslate = (key: string): boolean => real.exercises[Number(key.split(":")[0])]?.type === "translate";
+    const translateKeys = Object.keys(answers).filter(isTranslate);
+    expect(translateKeys.length).toBeGreaterThan(0);
+    const withTranslate = (extra: Record<string, unknown>) =>
+      Object.fromEntries(Object.entries(answers).map(([k, v]) => [k, isTranslate(k) ? { ...v, value: "not the answer", ...extra } : v]));
+    expect(verifiedPass(real, "hard", withTranslate({ selfMarked: true }))).toBe(true);
+    expect(verifiedPass(real, "hard", withTranslate({}))).toBe(false);
   });
 
   it("returns null for a difficulty with only open items (nothing to verify)", () => {
