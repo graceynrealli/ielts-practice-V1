@@ -2,7 +2,7 @@
 
 Trạng thái: **bản nháp chờ grace duyệt**. Chưa sửa code sản phẩm. Research: [research-duolingo.md](research-duolingo.md). Việc: [tasks.md](tasks.md).
 
-Yêu cầu của grace (2026-12-13):
+Yêu cầu của grace (2026-12-13): phần điểm, streak và giữ chân (logic tính điểm, tích điểm) nằm ở [diem-xp-streak.md](diem-xp-streak.md).
 1. Phải đăng nhập mới thấy màn Home (Lộ trình). Chưa đăng nhập chỉ thấy màn chờ.
 2. Có hiệu ứng âm thanh, có menu cấu hình để bật/tắt.
 3. Giống Duolingo nhất có thể.
@@ -96,4 +96,4 @@ Yêu cầu của grace (2026-12-13):
 - AC10. Tệp âm thanh có ghi nguồn và giấy phép trong `CREDITS.md`; không có tệp lấy từ Duolingo.
 
 ## 5. Ngoài phạm vi (ghi để khỏi hiểu nhầm)
-League, nhiệm vụ, cửa hàng gems, kết bạn, Super, thông báo đẩy, đăng nhập Apple/Facebook/email, web Home dạng đường đi dọc (mobile đã có; làm riêng nếu grace muốn), kiểm tra đầu vào (FEAT-012).
+Phần điểm và streak đã có đề xuất riêng (diem-xp-streak.md). Chưa làm: League, nhiệm vụ, cửa hàng gems, kết bạn, Super, thông báo đẩy, đăng nhập Apple/Facebook/email, web Home dạng đường đi dọc (mobile đã có; làm riêng nếu grace muốn), kiểm tra đầu vào (FEAT-012).

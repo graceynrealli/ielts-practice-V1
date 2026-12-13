@@ -58,3 +58,22 @@ Nguyên tắc rút ra: (a) âm ngắn, dưới ~1 giây; (b) một "họ" âm c�
 - Ambrose Yu, Duolingo core product sounds https://ambroseyu.com/work/duolingo-core-product-sounds
 - Blog Duolingo, Duolingo 101 https://blog.duolingo.com/duolingo-101-how-to-learn-a-language-on-duolingo/
 - Duolingo Wiki (Hearts) https://duolingo.fandom.com/wiki/Hearts; Reddit r/duolingo (cài đặt âm thanh, tim)
+
+## 6. Cơ chế điểm và giữ chân (bổ sung 2026-12-13)
+Mức chắc chắn như trên. Con số cụ thể (XP mỗi bài, ngưỡng league) Duolingo đổi thường xuyên và nhiều nguồn là diễn đàn, nên dùng làm **thứ tự độ lớn**, không sao chép.
+
+- **XP mỗi bài**: hoàn thành một bài cho khoảng 10 XP cơ bản; thêm thưởng "combo" (trả lời đúng liên tiếp) và thưởng bài khó, nên thường 10 đến 20 XP, tối đa khoảng 30 với XP boost. [khá chắc: Duolingo Wiki, duoplanet] **XP lặp lại được**: làm lại bài hay luyện tập vẫn có XP. Đó là lý do XP chảy đều mỗi ngày. [chắc]
+- **Mục tiêu hằng ngày (Daily goal)**: người dùng chọn lúc onboarding một mức XP/ngày: Nhẹ nhàng (Casual) khoảng 10 XP, Đều đặn (Regular) 20, Nghiêm túc (Serious) 30, Dốc sức (Intense) 50. Có vòng tiến độ ở thanh trên, đạt mục tiêu thì có ăn mừng. Streak và mục tiêu là hai thứ riêng: streak chỉ cần một bài mỗi ngày. [khá chắc về tên và số; chưa chắc ngưỡng chính xác hiện nay]
+- **Streak**: xem mục 5. Thêm: mốc 7, 14, 30, 50, 100... có màn riêng và được tặng thêm streak freeze; "Earn Back" khôi phục streak vừa mất trong vài ngày. [chắc]
+- **Combo trong bài**: đúng liên tiếp 5 hoặc 10 câu thì có âm và hiệu ứng riêng, cộng một ít XP cuối bài. [khá chắc]
+- **Tổng kết cuối bài**: ba ô: XP nhận được, độ chính xác (%), thời gian; ở lần đầu trong ngày kèm streak và tiến độ mục tiêu ngày. [chắc]
+- **League (bảng xếp hạng tuần)**: nhóm khoảng 30 người ngẫu nhiên cùng hạng, xếp theo XP trong tuần; cuối tuần (thứ Hai) nhóm đầu lên hạng, nhóm cuối xuống hạng; 10 hạng từ Bronze đến Diamond; cần hồ sơ công khai và đã làm ít nhất vài chục bài; top 3 nhận gems. Nhóm nhỏ và hạng ngang nhau để "thắng được", có thể xuống hạng nên phải học đều. [chắc về cơ chế chung; tên hạng và số người lên/xuống khác nhau giữa nguồn]
+- **Quests (nhiệm vụ ngày)**: 3 nhiệm vụ mỗi ngày (kiếm X XP, làm Y bài, ...), thưởng rương và gems; có nhiệm vụ cùng bạn bè. [khá chắc]
+- **Gems (đá quý)**: kiếm từ bài, nhiệm vụ, league; **tiêu** ở Cửa hàng cho streak freeze, hồi tim, trang phục... Gems chỉ có ý nghĩa khi có chỗ tiêu. [chắc]
+- **Tim**: xem mục 5. Giá trị thiết kế của tim là "mất mát" khiến mỗi câu quan trọng; app ta đã có mất mát này theo cách khác (đạt khi đúng 100%).
+- **Nhận xét nghiên cứu**: các cơ chế xã hội (league, bạn bè) và kinh tế (gems, cửa hàng) cần đủ người dùng và đủ thứ để chi tiêu; streak, mục tiêu ngày, tổng kết và ăn mừng thì không phụ thuộc quy mô. [phân tích của tôi]
+
+### Nguồn bổ sung
+- Help Center: What are leaderboards and leagues? https://www.duolingo.com/help/leaderboards-and-league
+- Duolingo Wiki: League, Quests, Combo bonus; Deconstructor of Fun: Leagues https://duolingo.deconstructoroffun.com/mechanics/leagues
+- duoplanet: Duolingo XP Boost https://duoplanet.com/duolingo-xp-boost-everything-you-need-to-know/
