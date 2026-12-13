@@ -131,6 +131,10 @@ export class PrismaStore implements Store, OnModuleDestroy {
     await this.db.passwordCredential.updateMany({ where: { username }, data: { failedCount: 0, lockedUntil: null } });
   }
 
+  async ping(): Promise<void> {
+    await this.db.user.count();
+  }
+
   async findUser(id: string): Promise<UserRecord | null> {
     return this.db.user.findUnique({ where: { id } });
   }
