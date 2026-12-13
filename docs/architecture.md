@@ -26,3 +26,6 @@ Hướng phụ thuộc: apps -> packages/shared. web/mobile không import apps/a
 
 ## Cách làm việc với agent
 frontend / backend / content / reviewer trong `.claude/agents`. Quy trình: brainstorming -> writing-plans -> TDD -> pre-pr-check. Hooks chặn force-push, push thẳng main, ghi file bí mật, và kiểm tra lesson JSON.
+
+## Cổng đăng nhập web (FEAT-015)
+Chưa đăng nhập chỉ mở được `/welcome` và `/privacy`; mọi trang khác chuyển về `/welcome`. Token vẫn nằm trong cookie httpOnly `path=/api`, nên Next middleware không đọc được. Thêm cookie đánh dấu `ielts_s` (httpOnly, `path=/`, không chứa bí mật) do BFF đặt/xóa cùng cookie token; middleware chỉ kiểm cookie này. Cổng là UX, không phải bảo mật: API vẫn kiểm token ở mọi lệnh gọi dữ liệu. `SessionGuard` ở client kiểm phiên một lần mỗi lần tải trang và chuyển về `/welcome` khi API trả 401. Phiên cũ chưa có cookie đánh dấu được khôi phục ở `/welcome` (gọi `/api/session`).

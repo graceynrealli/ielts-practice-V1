@@ -1,0 +1,86 @@
+"use client";
+
+import Script from "next/script";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { decideAuthMode, extractCredential, GSI_SCRIPT_SRC, LOGIN_ERROR_MESSAGE } from "../lib/auth-ui";
+import { loginWithGoogle, MOCK_ENABLED, mockLogin } from "../lib/session";
+
+type GoogleId = {
+  initialize: (config: { client_id: string; callback: (response: unknown) => void }) => void;
+  renderButton: (parent: HTMLElement, options: Record<string, string | number>) => void;
+};
+declare global {
+  interface Window {
+    google?: { accounts: { id: GoogleId } };
+  }
+}
+
+const CLIENT_ID = process.env["NEXT_PUBLIC_GOOGLE_CLIENT_ID"];
+
+/** The Google button (or the dev mock button). Calls `onSignedIn` once the session cookie is set. */
+export const GoogleSignIn = ({ onSignedIn }: { onSignedIn: () => void }) => {
+  const mode = decideAuthMode(CLIENT_ID, MOCK_ENABLED);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [scriptLoaded, setScriptLoaded] = useState(false);
+  const buttonRef = useRef<HTMLDivElement>(null);
+
+  const onCredential = useCallback(
+    async (response: unknown) => {
+      const idToken = extractCredential(response);
+      if (!idToken) return setError(LOGIN_ERROR_MESSAGE);
+      setBusy(true);
+      try {
+        if (await loginWithGoogle(idToken)) onSignedIn();
+        else setError(LOGIN_ERROR_MESSAGE);
+      } catch {
+        setError(LOGIN_ERROR_MESSAGE);
+      } finally {
+        setBusy(false);
+      }
+    },
+    [onSignedIn],
+  );
+
+  useEffect(() => {
+    const id = window.google?.accounts.id;
+    if (mode !== "google" || !CLIENT_ID || !scriptLoaded || !id || !buttonRef.current) return;
+    id.initialize({ client_id: CLIENT_ID, callback: (r) => void onCredential(r) });
+    id.renderButton(buttonRef.current, { type: "standard", theme: "outline", size: "large", text: "continue_with", locale: "vi", width: 280 });
+  }, [mode, scriptLoaded, onCredential]);
+
+  const onMock = async () => {
+    setBusy(true);
+    try {
+      if (await mockLogin()) onSignedIn();
+      else setError(LOGIN_ERROR_MESSAGE);
+    } catch {
+      setError(LOGIN_ERROR_MESSAGE);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="gsi-block">
+      {mode === "google" ? (
+        <>
+          <Script src={GSI_SCRIPT_SRC} strategy="afterInteractive" onLoad={() => setScriptLoaded(true)} onError={() => setError(LOGIN_ERROR_MESSAGE)} />
+          <div ref={buttonRef} className="gsi-slot" />
+        </>
+      ) : mode === "mock" ? (
+        <button type="button" className="btn btn-secondary btn-block" onClick={() => void onMock()} disabled={busy}>
+          Đăng nhập thử (dev)
+        </button>
+      ) : (
+        <p className="muted">Đăng nhập chưa được cấu hình.</p>
+      )}
+      {busy ? <p role="status" className="muted">Đang đăng nhập…</p> : null}
+      {error ? (
+        <p role="alert" className="auth-error">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+};

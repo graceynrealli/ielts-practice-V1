@@ -1,3 +1,4 @@
+import { PRESENCE_COOKIE } from "./gate";
 import { authTokensSchema, googleLoginSchema, meSchema, type AuthTokens, type Me } from "@ielts/shared";
 
 /**
@@ -58,6 +59,21 @@ export const tokenCookieOps = (tokens: AuthTokens, secure: boolean): CookieOp[] 
   { kind: "set", name: ACCESS_COOKIE, value: tokens.accessToken, options: cookieOptions(secure, Math.max(1, Math.floor(tokens.expiresIn))) },
   { kind: "set", name: REFRESH_COOKIE, value: tokens.refreshToken, options: cookieOptions(secure, REFRESH_COOKIE_MAX_AGE) },
 ];
+
+/**
+ * The presence cookie (path "/") follows the token cookies: set with a new refresh token, cleared with it.
+ * `sessionConfirmed` sets it for an older session that has only the /api cookies (T015-1); a 401 clears it.
+ */
+export const presenceOps = (ops: readonly CookieOp[], secure: boolean, sessionConfirmed = false, status = 200): CookieOp[] => {
+  const rootOptions = (maxAge: number): CookieOptions => ({ ...cookieOptions(secure, maxAge), path: "/" });
+  const refresh = ops.find((op) => op.name === REFRESH_COOKIE);
+  // A 401 means the session is over, whatever the cookies say: drop the marker so the gate cannot loop.
+  if (status === 401 || refresh?.kind === "clear") return [{ kind: "clear", name: PRESENCE_COOKIE, options: rootOptions(0) }];
+  if (refresh?.kind === "set" || sessionConfirmed) {
+    return [{ kind: "set", name: PRESENCE_COOKIE, value: "1", options: rootOptions(REFRESH_COOKIE_MAX_AGE) }];
+  }
+  return [];
+};
 
 export const clearCookieOps = (secure: boolean): CookieOp[] => [
   { kind: "clear", name: ACCESS_COOKIE, options: cookieOptions(secure, 0) },
