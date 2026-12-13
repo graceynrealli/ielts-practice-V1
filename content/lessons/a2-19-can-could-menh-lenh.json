@@ -4,7 +4,7 @@
   "title": "Bài 19: Can, could và câu mệnh lệnh",
   "level": "A2",
   "order": 19,
-  "version": 2,
+  "version": 3,
   "sections": [
     {
       "type": "text",
@@ -792,6 +792,21 @@
           "answers": ["I can cook some simple Vietnamese dishes but I can't cook French food", "I can cook some simple Vietnamese dishes but I can't cook French dishes", "I can cook some simple Vietnamese dishes but I can't cook French meals", "I can cook some simple Vietnamese dishes but I cannot cook French food", "I can cook some simple Vietnamese dishes but I cannot cook French dishes", "I can cook some simple Vietnamese dishes but I cannot cook French meals", "I can cook some simple Vietnamese dishes but I can not cook French food", "I can cook some simple Vietnamese dishes but I can not cook French dishes", "I can cook some simple Vietnamese dishes but I can not cook French meals", "I can cook some simple Vietnamese dishes and I can't cook French food", "I can cook some simple Vietnamese dishes and I can't cook French dishes", "I can cook some simple Vietnamese dishes and I can't cook French meals", "I can cook some simple Vietnamese dishes and I cannot cook French food", "I can cook some simple Vietnamese dishes and I cannot cook French dishes", "I can cook some simple Vietnamese dishes and I cannot cook French meals", "I can cook some simple Vietnamese dishes and I can not cook French food", "I can cook some simple Vietnamese dishes and I can not cook French dishes", "I can cook some simple Vietnamese dishes and I can not cook French meals", "I can cook some simple Vietnamese food but I can't cook French food", "I can cook some simple Vietnamese food but I can't cook French dishes", "I can cook some simple Vietnamese food but I can't cook French meals", "I can cook some simple Vietnamese food but I cannot cook French food", "I can cook some simple Vietnamese food but I cannot cook French dishes", "I can cook some simple Vietnamese food but I cannot cook French meals", "I can cook some simple Vietnamese food but I can not cook French food", "I can cook some simple Vietnamese food but I can not cook French dishes", "I can cook some simple Vietnamese food but I can not cook French meals", "I can cook some simple Vietnamese food and I can't cook French food", "I can cook some simple Vietnamese food and I can't cook French dishes", "I can cook some simple Vietnamese food and I can't cook French meals", "I can cook some simple Vietnamese food and I cannot cook French food", "I can cook some simple Vietnamese food and I cannot cook French dishes", "I can cook some simple Vietnamese food and I cannot cook French meals", "I can cook some simple Vietnamese food and I can not cook French food", "I can cook some simple Vietnamese food and I can not cook French dishes", "I can cook some simple Vietnamese food and I can not cook French meals", "I can cook some simple Vietnamese meals but I can't cook French food", "I can cook some simple Vietnamese meals but I can't cook French dishes", "I can cook some simple Vietnamese meals but I can't cook French meals", "I can cook some simple Vietnamese meals but I cannot cook French food", "I can cook some simple Vietnamese meals but I cannot cook French dishes", "I can cook some simple Vietnamese meals but I cannot cook French meals", "I can cook some simple Vietnamese meals but I can not cook French food", "I can cook some simple Vietnamese meals but I can not cook French dishes", "I can cook some simple Vietnamese meals but I can not cook French meals", "I can cook some simple Vietnamese meals and I can't cook French food", "I can cook some simple Vietnamese meals and I can't cook French dishes", "I can cook some simple Vietnamese meals and I can't cook French meals", "I can cook some simple Vietnamese meals and I cannot cook French food", "I can cook some simple Vietnamese meals and I cannot cook French dishes", "I can cook some simple Vietnamese meals and I cannot cook French meals", "I can cook some simple Vietnamese meals and I can not cook French food", "I can cook some simple Vietnamese meals and I can not cook French dishes", "I can cook some simple Vietnamese meals and I can not cook French meals", "I can cook some simple Vietnamese dishes but not French food", "I can cook some simple Vietnamese dishes but not French dishes", "I can cook some simple Vietnamese dishes but not French meals", "I can cook some simple Vietnamese dishes and not French food", "I can cook some simple Vietnamese dishes and not French dishes", "I can cook some simple Vietnamese dishes and not French meals", "I can cook some simple Vietnamese food but not French food", "I can cook some simple Vietnamese food but not French dishes", "I can cook some simple Vietnamese food but not French meals", "I can cook some simple Vietnamese food and not French food", "I can cook some simple Vietnamese food and not French dishes", "I can cook some simple Vietnamese food and not French meals", "I can cook some simple Vietnamese meals but not French food", "I can cook some simple Vietnamese meals but not French dishes", "I can cook some simple Vietnamese meals but not French meals", "I can cook some simple Vietnamese meals and not French food", "I can cook some simple Vietnamese meals and not French dishes", "I can cook some simple Vietnamese meals and not French meals", "I can cook some simple Vietnamese dishes, but I can’t cook French food."],
           "hint": "can / can’t + V",
           "modelAnswer": "I can cook some simple Vietnamese dishes, but I can’t cook French food."
+        },
+        {
+          "prompt": "Xin lỗi, bạn có thể cho tôi biết phòng họp ở đâu không?",
+          "answers": ["Excuse me could you tell me where the meeting room is", "Excuse me could you tell me where the meeting room is please", "Excuse me could you tell me where the conference room is", "Excuse me could you tell me where the conference room is please", "Excuse me could you show me where the meeting room is", "Excuse me could you show me where the meeting room is please", "Excuse me could you show me where the conference room is", "Excuse me could you show me where the conference room is please", "Excuse me can you tell me where the meeting room is", "Excuse me can you tell me where the meeting room is please", "Excuse me can you tell me where the conference room is", "Excuse me can you tell me where the conference room is please", "Excuse me can you show me where the meeting room is", "Excuse me can you show me where the meeting room is please", "Excuse me can you show me where the conference room is", "Excuse me can you show me where the conference room is please", "Sorry could you tell me where the meeting room is", "Sorry could you tell me where the meeting room is please", "Sorry could you tell me where the conference room is", "Sorry could you tell me where the conference room is please", "Sorry could you show me where the meeting room is", "Sorry could you show me where the meeting room is please", "Sorry could you show me where the conference room is", "Sorry could you show me where the conference room is please", "Sorry can you tell me where the meeting room is", "Sorry can you tell me where the meeting room is please", "Sorry can you tell me where the conference room is", "Sorry can you tell me where the conference room is please", "Sorry can you show me where the meeting room is", "Sorry can you show me where the meeting room is please", "Sorry can you show me where the conference room is", "Sorry can you show me where the conference room is please"],
+          "modelAnswer": "Excuse me could you tell me where the meeting room is"
+        },
+        {
+          "prompt": "Hồi nhỏ tôi không thể ngủ một mình, nhưng bây giờ tôi có thể.",
+          "answers": ["When I was a child I couldn't sleep alone but now I can", "When I was a child I couldn't sleep by myself but now I can", "When I was little I couldn't sleep alone but now I can", "When I was little I couldn't sleep by myself but now I can", "When I was young I couldn't sleep alone but now I can", "When I was young I couldn't sleep by myself but now I can"],
+          "modelAnswer": "When I was a child I couldn't sleep alone but now I can"
+        },
+        {
+          "prompt": "Vui lòng không dùng điện thoại trong phòng thi và đừng nói chuyện với bạn bên cạnh.",
+          "answers": ["Please don't use your phone in the exam room and don't talk to the person next to you", "Please don't use your phone in the exam room and don't talk to your neighbour", "Please don't use your phone in the exam room and don't talk to the student next to you", "Please don't use your phone in the exam room and don't speak to the person next to you", "Please don't use your phone in the exam room and don't speak to your neighbour", "Please don't use your phone in the exam room and don't speak to the student next to you", "Please don't use your phones in the exam room and don't talk to the person next to you", "Please don't use your phones in the exam room and don't talk to your neighbour", "Please don't use your phones in the exam room and don't talk to the student next to you", "Please don't use your phones in the exam room and don't speak to the person next to you", "Please don't use your phones in the exam room and don't speak to your neighbour", "Please don't use your phones in the exam room and don't speak to the student next to you", "Please don't use phones in the exam room and don't talk to the person next to you", "Please don't use phones in the exam room and don't talk to your neighbour", "Please don't use phones in the exam room and don't talk to the student next to you", "Please don't use phones in the exam room and don't speak to the person next to you", "Please don't use phones in the exam room and don't speak to your neighbour", "Please don't use phones in the exam room and don't speak to the student next to you", "Please don't use mobile phones in the exam room and don't talk to the person next to you", "Please don't use mobile phones in the exam room and don't talk to your neighbour", "Please don't use mobile phones in the exam room and don't talk to the student next to you", "Please don't use mobile phones in the exam room and don't speak to the person next to you", "Please don't use mobile phones in the exam room and don't speak to your neighbour", "Please don't use mobile phones in the exam room and don't speak to the student next to you"],
+          "modelAnswer": "Please don't use your phone in the exam room and don't talk to the person next to you"
         }
       ]
     },
@@ -815,6 +830,120 @@
           "prompt": "Viết 4 dòng nội quy cho thư viện của trường: ít nhất hai câu dùng Don’t, một câu dùng Please + động từ, một câu dùng can / can’t.",
           "rubric": "Hai câu Don’t + V nguyên mẫu; một câu Please + V nguyên mẫu; một câu can / can’t + V. Không dùng chủ ngữ trong câu mệnh lệnh.",
           "sample": "Don’t eat or drink in the library. Don’t talk loudly. Please turn off your phone. You can borrow five books for two weeks."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: can, can’t, could",
+      "instruction": "Gõ can, can’t, could hoặc cụm động từ thích hợp.",
+      "items": [
+        {
+          "prompt": "___ you swim? (Gõ một từ)",
+          "answers": ["can"],
+          "explanation": "Hỏi khả năng → Can you…?"
+        },
+        {
+          "prompt": "I ___ (not / can) drive.",
+          "answers": ["can’t drive", "cannot drive"],
+          "explanation": "Không có khả năng: can’t + động từ nguyên mẫu."
+        },
+        {
+          "prompt": "When I was five, I ___ ride a bike. (quá khứ của can)",
+          "answers": ["could"],
+          "explanation": "Quá khứ của can → could."
+        },
+        {
+          "prompt": "___ I open the window? (Gõ một từ)",
+          "answers": ["can", "could"],
+          "explanation": "Xin phép: Can/Could I…?"
+        },
+        {
+          "prompt": "Please ___ (not / run) here.",
+          "answers": ["don’t run", "do not run"],
+          "explanation": "Phủ định mệnh lệnh: don’t + động từ."
+        },
+        {
+          "prompt": "___ down, please. (sit)",
+          "answers": ["sit"],
+          "explanation": "Mệnh lệnh: động từ nguyên mẫu."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: nhờ vả và xin phép",
+      "instruction": "Gõ cả cụm ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "___ you pass me the salt, please? (lịch sự)",
+          "answers": ["could", "can"],
+          "explanation": "Nhờ vả lịch sự: Could/Can you…?"
+        },
+        {
+          "prompt": "She ___ (can / not) hear you because it is too noisy.",
+          "answers": ["can’t hear", "cannot hear"],
+          "explanation": "Can’t + động từ nguyên mẫu."
+        },
+        {
+          "prompt": "When he was young, he ___ (can / run) very fast.",
+          "answers": ["could run"],
+          "explanation": "Khả năng trong quá khứ → could."
+        },
+        {
+          "prompt": "___ I use your phone? (xin phép lịch sự)",
+          "answers": ["could", "can"],
+          "explanation": "Xin phép: Could/Can I…?"
+        },
+        {
+          "prompt": "Please ___ (not / park) in front of the gate.",
+          "answers": ["don’t park", "do not park"],
+          "explanation": "Mệnh lệnh phủ định."
+        },
+        {
+          "prompt": "___ to the cinema tonight. (let’s / go)",
+          "answers": ["let’s go"],
+          "explanation": "Let’s + động từ nguyên mẫu."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: biển báo, email và lời nhờ lịch sự",
+      "instruction": "Gõ cả cụm ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "___ you tell me where the nearest bank is? (rất lịch sự)",
+          "answers": ["could"],
+          "explanation": "Could lịch sự hơn can khi nhờ người lạ."
+        },
+        {
+          "prompt": "Visitors ___ (can / not / park) here after 6 p.m.",
+          "answers": ["can’t park", "cannot park"],
+          "explanation": "Biển báo cấm: can’t + động từ nguyên mẫu."
+        },
+        {
+          "prompt": "Please ___ (not / forget) to sign the form.",
+          "answers": ["don’t forget", "do not forget"],
+          "explanation": "Mệnh lệnh phủ định: don’t + động từ."
+        },
+        {
+          "prompt": "I’m afraid I ___ (can / not) attend the meeting on Friday.",
+          "answers": ["can’t attend", "cannot attend"],
+          "explanation": "Từ chối lịch sự: I’m afraid I can’t…"
+        },
+        {
+          "prompt": "___ you possibly send me the report by noon? (rất lịch sự)",
+          "answers": ["could"],
+          "explanation": "Could you possibly… là cách nhờ rất lịch sự."
+        },
+        {
+          "prompt": "She ___ (can / not) speak Spanish as a child, but now she can.",
+          "answers": ["couldn’t speak", "could not speak"],
+          "explanation": "Khả năng trong quá khứ (phủ định) → couldn’t."
         }
       ]
     }

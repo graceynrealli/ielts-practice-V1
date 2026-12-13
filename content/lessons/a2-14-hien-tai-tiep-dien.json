@@ -4,7 +4,7 @@
   "title": "Bài 14: Thì hiện tại tiếp diễn",
   "level": "A2",
   "order": 14,
-  "version": 2,
+  "version": 3,
   "sections": [
     {
       "type": "text",
@@ -933,6 +933,21 @@
           "answers": ["My older sister is staying at home this week because she is ill", "My older sister is staying at home this week because she is sick", "My elder sister is staying at home this week because she is ill", "My elder sister is staying at home this week because she is sick", "My younger sister is staying at home this week because she is ill", "My younger sister is staying at home this week because she is sick", "My sister is staying at home this week because she is ill", "My sister is staying at home this week because she is sick", "My older sister is staying at home this week because she's ill", "My older sister is staying at home this week because she's sick", "My elder sister is staying at home this week because she's ill", "My elder sister is staying at home this week because she's sick", "My younger sister is staying at home this week because she's ill", "My younger sister is staying at home this week because she's sick", "My sister is staying at home this week because she's ill", "My sister is staying at home this week because she's sick", "My older sister is at home this week because she is ill", "My older sister is at home this week because she is sick", "My elder sister is at home this week because she is ill", "My elder sister is at home this week because she is sick", "My younger sister is at home this week because she is ill", "My younger sister is at home this week because she is sick", "My sister is at home this week because she is ill", "My sister is at home this week because she is sick", "My older sister's staying at home this week because she's ill", "My older sister's staying at home this week because she's sick", "My elder sister's staying at home this week because she's ill", "My elder sister's staying at home this week because she's sick", "My younger sister's staying at home this week because she's ill", "My younger sister's staying at home this week because she's sick", "My sister's staying at home this week because she's ill", "My sister's staying at home this week because she's sick"],
           "hint": "this week: tạm thời",
           "modelAnswer": "My sister is staying at home this week because she is ill."
+        },
+        {
+          "prompt": "Hiện nay ngày càng nhiều người làm việc ở nhà vì công ty không yêu cầu họ đến văn phòng.",
+          "answers": ["These days more and more people are working from home because their companies don't require them to go to the office", "These days more and more people are working from home because their companies don't require them to come to the office", "These days more and more people are working from home because their companies don't ask them to go to the office", "These days more and more people are working from home because their companies don't ask them to come to the office", "These days more and more people are working from home because their companies do not require them to go to the office", "These days more and more people are working from home because their companies do not require them to come to the office", "These days more and more people are working from home because their companies do not ask them to go to the office", "These days more and more people are working from home because their companies do not ask them to come to the office", "Nowadays more and more people are working from home because their companies don't require them to go to the office", "Nowadays more and more people are working from home because their companies don't require them to come to the office", "Nowadays more and more people are working from home because their companies don't ask them to go to the office", "Nowadays more and more people are working from home because their companies don't ask them to come to the office", "Nowadays more and more people are working from home because their companies do not require them to go to the office", "Nowadays more and more people are working from home because their companies do not require them to come to the office", "Nowadays more and more people are working from home because their companies do not ask them to go to the office", "Nowadays more and more people are working from home because their companies do not ask them to come to the office", "At the moment more and more people are working from home because their companies don't require them to go to the office", "At the moment more and more people are working from home because their companies don't require them to come to the office", "At the moment more and more people are working from home because their companies don't ask them to go to the office", "At the moment more and more people are working from home because their companies don't ask them to come to the office", "At the moment more and more people are working from home because their companies do not require them to go to the office", "At the moment more and more people are working from home because their companies do not require them to come to the office", "At the moment more and more people are working from home because their companies do not ask them to go to the office", "At the moment more and more people are working from home because their companies do not ask them to come to the office"],
+          "modelAnswer": "These days more and more people are working from home because their companies don't require them to go to the office"
+        },
+        {
+          "prompt": "Giá nhà đang tăng nhanh, nhưng lương của nhiều người thì không tăng.",
+          "answers": ["House prices are rising quickly but many people's salaries aren't rising", "House prices are rising quickly but many people's salaries aren't increasing", "House prices are rising quickly but many people's salaries aren't going up", "House prices are rising quickly but many people's salaries are not rising", "House prices are rising quickly but many people's salaries are not increasing", "House prices are rising quickly but many people's salaries are not going up", "House prices are rising quickly but many people's wages aren't rising", "House prices are rising quickly but many people's wages aren't increasing", "House prices are rising quickly but many people's wages aren't going up", "House prices are rising quickly but many people's wages are not rising", "House prices are rising quickly but many people's wages are not increasing", "House prices are rising quickly but many people's wages are not going up", "House prices are rising fast but many people's salaries aren't rising", "House prices are rising fast but many people's salaries aren't increasing", "House prices are rising fast but many people's salaries aren't going up", "House prices are rising fast but many people's salaries are not rising", "House prices are rising fast but many people's salaries are not increasing", "House prices are rising fast but many people's salaries are not going up", "House prices are rising fast but many people's wages aren't rising", "House prices are rising fast but many people's wages aren't increasing", "House prices are rising fast but many people's wages aren't going up", "House prices are rising fast but many people's wages are not rising", "House prices are rising fast but many people's wages are not increasing", "House prices are rising fast but many people's wages are not going up", "House prices are rising rapidly but many people's salaries aren't rising", "House prices are rising rapidly but many people's salaries aren't increasing", "House prices are rising rapidly but many people's salaries aren't going up", "House prices are rising rapidly but many people's salaries are not rising", "House prices are rising rapidly but many people's salaries are not increasing", "House prices are rising rapidly but many people's salaries are not going up", "House prices are rising rapidly but many people's wages aren't rising", "House prices are rising rapidly but many people's wages aren't increasing", "House prices are rising rapidly but many people's wages aren't going up", "House prices are rising rapidly but many people's wages are not rising", "House prices are rising rapidly but many people's wages are not increasing", "House prices are rising rapidly but many people's wages are not going up", "House prices are increasing quickly but many people's salaries aren't rising", "House prices are increasing quickly but many people's salaries aren't increasing", "House prices are increasing quickly but many people's salaries aren't going up", "House prices are increasing quickly but many people's salaries are not rising", "House prices are increasing quickly but many people's salaries are not increasing", "House prices are increasing quickly but many people's salaries are not going up", "House prices are increasing quickly but many people's wages aren't rising", "House prices are increasing quickly but many people's wages aren't increasing", "House prices are increasing quickly but many people's wages aren't going up", "House prices are increasing quickly but many people's wages are not rising", "House prices are increasing quickly but many people's wages are not increasing", "House prices are increasing quickly but many people's wages are not going up", "House prices are increasing fast but many people's salaries aren't rising", "House prices are increasing fast but many people's salaries aren't increasing", "House prices are increasing fast but many people's salaries aren't going up", "House prices are increasing fast but many people's salaries are not rising", "House prices are increasing fast but many people's salaries are not increasing", "House prices are increasing fast but many people's salaries are not going up", "House prices are increasing fast but many people's wages aren't rising", "House prices are increasing fast but many people's wages aren't increasing", "House prices are increasing fast but many people's wages aren't going up", "House prices are increasing fast but many people's wages are not rising", "House prices are increasing fast but many people's wages are not increasing", "House prices are increasing fast but many people's wages are not going up", "House prices are increasing rapidly but many people's salaries aren't rising", "House prices are increasing rapidly but many people's salaries aren't increasing", "House prices are increasing rapidly but many people's salaries aren't going up", "House prices are increasing rapidly but many people's salaries are not rising", "House prices are increasing rapidly but many people's salaries are not increasing", "House prices are increasing rapidly but many people's salaries are not going up", "House prices are increasing rapidly but many people's wages aren't rising", "House prices are increasing rapidly but many people's wages aren't increasing", "House prices are increasing rapidly but many people's wages aren't going up", "House prices are increasing rapidly but many people's wages are not rising", "House prices are increasing rapidly but many people's wages are not increasing", "House prices are increasing rapidly but many people's wages are not going up", "Housing prices are rising quickly but many people's salaries aren't rising", "Housing prices are rising quickly but many people's salaries aren't increasing", "Housing prices are rising quickly but many people's salaries aren't going up", "Housing prices are rising quickly but many people's salaries are not rising", "Housing prices are rising quickly but many people's salaries are not increasing", "Housing prices are rising quickly but many people's salaries are not going up", "Housing prices are rising quickly but many people's wages aren't rising", "Housing prices are rising quickly but many people's wages aren't increasing", "Housing prices are rising quickly but many people's wages aren't going up", "Housing prices are rising quickly but many people's wages are not rising", "Housing prices are rising quickly but many people's wages are not increasing", "Housing prices are rising quickly but many people's wages are not going up", "Housing prices are rising fast but many people's salaries aren't rising", "Housing prices are rising fast but many people's salaries aren't increasing", "Housing prices are rising fast but many people's salaries aren't going up", "Housing prices are rising fast but many people's salaries are not rising", "Housing prices are rising fast but many people's salaries are not increasing", "Housing prices are rising fast but many people's salaries are not going up", "Housing prices are rising fast but many people's wages aren't rising", "Housing prices are rising fast but many people's wages aren't increasing", "Housing prices are rising fast but many people's wages aren't going up", "Housing prices are rising fast but many people's wages are not rising", "Housing prices are rising fast but many people's wages are not increasing", "Housing prices are rising fast but many people's wages are not going up", "Housing prices are rising rapidly but many people's salaries aren't rising", "Housing prices are rising rapidly but many people's salaries aren't increasing", "Housing prices are rising rapidly but many people's salaries aren't going up", "Housing prices are rising rapidly but many people's salaries are not rising", "Housing prices are rising rapidly but many people's salaries are not increasing", "Housing prices are rising rapidly but many people's salaries are not going up", "Housing prices are rising rapidly but many people's wages aren't rising", "Housing prices are rising rapidly but many people's wages aren't increasing", "Housing prices are rising rapidly but many people's wages aren't going up", "Housing prices are rising rapidly but many people's wages are not rising", "Housing prices are rising rapidly but many people's wages are not increasing", "Housing prices are rising rapidly but many people's wages are not going up", "Housing prices are increasing quickly but many people's salaries aren't rising", "Housing prices are increasing quickly but many people's salaries aren't increasing", "Housing prices are increasing quickly but many people's salaries aren't going up", "Housing prices are increasing quickly but many people's salaries are not rising", "Housing prices are increasing quickly but many people's salaries are not increasing", "Housing prices are increasing quickly but many people's salaries are not going up", "Housing prices are increasing quickly but many people's wages aren't rising", "Housing prices are increasing quickly but many people's wages aren't increasing", "Housing prices are increasing quickly but many people's wages aren't going up", "Housing prices are increasing quickly but many people's wages are not rising", "Housing prices are increasing quickly but many people's wages are not increasing", "Housing prices are increasing quickly but many people's wages are not going up", "Housing prices are increasing fast but many people's salaries aren't rising", "Housing prices are increasing fast but many people's salaries aren't increasing", "Housing prices are increasing fast but many people's salaries aren't going up", "Housing prices are increasing fast but many people's salaries are not rising", "Housing prices are increasing fast but many people's salaries are not increasing", "Housing prices are increasing fast but many people's salaries are not going up", "Housing prices are increasing fast but many people's wages aren't rising", "Housing prices are increasing fast but many people's wages aren't increasing", "Housing prices are increasing fast but many people's wages aren't going up", "Housing prices are increasing fast but many people's wages are not rising", "Housing prices are increasing fast but many people's wages are not increasing", "Housing prices are increasing fast but many people's wages are not going up", "Housing prices are increasing rapidly but many people's salaries aren't rising", "Housing prices are increasing rapidly but many people's salaries aren't increasing", "Housing prices are increasing rapidly but many people's salaries aren't going up", "Housing prices are increasing rapidly but many people's salaries are not rising", "Housing prices are increasing rapidly but many people's salaries are not increasing", "Housing prices are increasing rapidly but many people's salaries are not going up", "Housing prices are increasing rapidly but many people's wages aren't rising", "Housing prices are increasing rapidly but many people's wages aren't increasing", "Housing prices are increasing rapidly but many people's wages aren't going up", "Housing prices are increasing rapidly but many people's wages are not rising", "Housing prices are increasing rapidly but many people's wages are not increasing", "Housing prices are increasing rapidly but many people's wages are not going up"],
+          "modelAnswer": "House prices are rising quickly but many people's salaries aren't rising"
+        },
+        {
+          "prompt": "Tôi đang đọc một cuốn sách rất hay, nhưng tôi không hiểu hết các từ mới.",
+          "answers": ["I'm reading a very good book but I don't understand all the new words", "I'm reading a very good book but I do not understand all the new words", "I'm reading a very interesting book but I don't understand all the new words", "I'm reading a very interesting book but I do not understand all the new words", "I am reading a very good book but I don't understand all the new words", "I am reading a very good book but I do not understand all the new words", "I am reading a very interesting book but I don't understand all the new words", "I am reading a very interesting book but I do not understand all the new words"],
+          "modelAnswer": "I'm reading a very good book but I don't understand all the new words"
         }
       ]
     },
@@ -956,6 +971,120 @@
           "prompt": "Viết 3 câu so sánh thói quen với việc khác thường dạo này: dùng I usually … but this week / today I’m …",
           "rubric": "Câu thói quen dùng hiện tại đơn và trạng từ tần suất; vế sau dùng am/is/are + V-ing với this week / today / at the moment. Không dùng tiếp diễn với động từ trạng thái.",
           "sample": "I usually go to work by bike, but this week I’m taking the bus because it’s raining. My sister usually cooks dinner, but today she’s working late."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: am/is/are + V-ing",
+      "instruction": "Gõ cả cụm ở dạng hiện tại tiếp diễn.",
+      "items": [
+        {
+          "prompt": "Look! It ___ (rain).",
+          "answers": ["is raining", "’s raining"],
+          "explanation": "It + is + V-ing."
+        },
+        {
+          "prompt": "I ___ (read) now.",
+          "answers": ["am reading", "’m reading"],
+          "explanation": "I + am + V-ing."
+        },
+        {
+          "prompt": "They ___ (play) football at the moment.",
+          "answers": ["are playing", "’re playing"],
+          "explanation": "They + are + V-ing."
+        },
+        {
+          "prompt": "She ___ (not / sleep) now.",
+          "answers": ["isn’t sleeping", "is not sleeping", "’s not sleeping"],
+          "explanation": "Phủ định: is not + V-ing."
+        },
+        {
+          "prompt": "___ he working today? (Gõ một từ)",
+          "answers": ["is"],
+          "explanation": "Câu hỏi: Is + he + V-ing?"
+        },
+        {
+          "prompt": "We ___ (have) lunch now.",
+          "answers": ["are having", "’re having"],
+          "explanation": "We + are + V-ing."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: xu hướng và việc đang làm",
+      "instruction": "Gõ cả cụm động từ (am/is/are + V-ing).",
+      "items": [
+        {
+          "prompt": "I ___ (study) for the IELTS exam this month.",
+          "answers": ["am studying", "’m studying"],
+          "explanation": "Việc tạm thời trong giai đoạn này → tiếp diễn."
+        },
+        {
+          "prompt": "More and more people ___ (use) electric cars these days.",
+          "answers": ["are using", "’re using"],
+          "explanation": "Xu hướng hiện nay → are using."
+        },
+        {
+          "prompt": "Prices ___ (rise) quickly at the moment.",
+          "answers": ["are rising", "’re rising"],
+          "explanation": "Prices số nhiều → are rising."
+        },
+        {
+          "prompt": "Why ___ you ___ (wear) a coat? It’s hot. Gõ cả cụm.",
+          "answers": ["are you wearing"],
+          "explanation": "Câu hỏi: are + you + V-ing."
+        },
+        {
+          "prompt": "Who ___ (you / talk) to? Gõ cả cụm.",
+          "answers": ["are you talking"],
+          "explanation": "Who + are + you + V-ing?"
+        },
+        {
+          "prompt": "Our company ___ (build) a new office in Da Nang.",
+          "answers": ["is building", "’s building"],
+          "explanation": "Dự án đang thực hiện → is building."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: đơn hay tiếp diễn kiểu TOEIC và IELTS",
+      "instruction": "Chia động từ trong ngoặc ở hiện tại đơn hoặc hiện tại tiếp diễn.",
+      "items": [
+        {
+          "prompt": "These days the number of online shoppers ___ (grow) rapidly.",
+          "answers": ["is growing", "’s growing"],
+          "explanation": "These days + xu hướng → tiếp diễn."
+        },
+        {
+          "prompt": "I ___ (not / understand) this graph. Can you explain?",
+          "answers": ["don’t understand", "do not understand"],
+          "explanation": "Understand là động từ trạng thái, không dùng tiếp diễn."
+        },
+        {
+          "prompt": "Mr. Hung ___ (currently / work) on a new project.",
+          "answers": ["is currently working", "’s currently working"],
+          "explanation": "Currently + tiếp diễn: đang làm."
+        },
+        {
+          "prompt": "We ___ (wait) for your reply.",
+          "answers": ["are waiting", "’re waiting"],
+          "explanation": "Việc đang diễn ra → are waiting."
+        },
+        {
+          "prompt": "The train ___ (leave) at 7 a.m. every day.",
+          "answers": ["leaves"],
+          "explanation": "Lịch trình cố định → hiện tại đơn."
+        },
+        {
+          "prompt": "Climate change ___ (affect) many countries at the moment.",
+          "answers": ["is affecting", "’s affecting"],
+          "explanation": "At the moment → tiếp diễn."
         }
       ]
     }

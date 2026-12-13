@@ -4,7 +4,7 @@
   "title": "Bài 18: There is và there are",
   "level": "A1",
   "order": 18,
-  "version": 2,
+  "version": 3,
   "sections": [
     {
       "type": "text",
@@ -792,6 +792,21 @@
           "answers": ["In 1990 there were only two schools in the town but now there are ten", "In 1990 there were only two schools in the town but now there are 10", "In 1990 there were only two schools in the town and now there are ten", "In 1990 there were only two schools in the town and now there are 10", "In 1990 there were only two schools in the town , now there are ten", "In 1990 there were only two schools in the town , now there are 10", "In 1990 there were only two schools in the town but now there are ten schools", "In 1990 there were only two schools in the town but now there are 10 schools", "In 1990 there were only two schools in the town and now there are ten schools", "In 1990 there were only two schools in the town and now there are 10 schools", "In 1990 there were only two schools in the town , now there are ten schools", "In 1990 there were only two schools in the town , now there are 10 schools", "There were only two schools in the town in 1990 but now there are ten", "There were only two schools in the town in 1990 but now there are 10", "There were only two schools in the town in 1990 and now there are ten", "There were only two schools in the town in 1990 and now there are 10", "There were only two schools in the town in 1990 , now there are ten", "There were only two schools in the town in 1990 , now there are 10"],
           "hint": "was / were cho quá khứ",
           "modelAnswer": "In 1990 there were only two schools in the town, but now there are ten."
+        },
+        {
+          "prompt": "Có rất nhiều lý do khiến người trẻ chuyển lên thành phố, ví dụ như việc làm và giáo dục.",
+          "answers": ["There are many reasons why young people move to the city for example jobs and education", "There are many reasons why young people move to the city for example work and education", "There are many reasons why young people move to the city such as jobs and education", "There are many reasons why young people move to the city such as work and education", "There are many reasons why young people move to cities for example jobs and education", "There are many reasons why young people move to cities for example work and education", "There are many reasons why young people move to cities such as jobs and education", "There are many reasons why young people move to cities such as work and education", "There are many reasons why young people move to big cities for example jobs and education", "There are many reasons why young people move to big cities for example work and education", "There are many reasons why young people move to big cities such as jobs and education", "There are many reasons why young people move to big cities such as work and education", "There are a lot of reasons why young people move to the city for example jobs and education", "There are a lot of reasons why young people move to the city for example work and education", "There are a lot of reasons why young people move to the city such as jobs and education", "There are a lot of reasons why young people move to the city such as work and education", "There are a lot of reasons why young people move to cities for example jobs and education", "There are a lot of reasons why young people move to cities for example work and education", "There are a lot of reasons why young people move to cities such as jobs and education", "There are a lot of reasons why young people move to cities such as work and education", "There are a lot of reasons why young people move to big cities for example jobs and education", "There are a lot of reasons why young people move to big cities for example work and education", "There are a lot of reasons why young people move to big cities such as jobs and education", "There are a lot of reasons why young people move to big cities such as work and education", "There are lots of reasons why young people move to the city for example jobs and education", "There are lots of reasons why young people move to the city for example work and education", "There are lots of reasons why young people move to the city such as jobs and education", "There are lots of reasons why young people move to the city such as work and education", "There are lots of reasons why young people move to cities for example jobs and education", "There are lots of reasons why young people move to cities for example work and education", "There are lots of reasons why young people move to cities such as jobs and education", "There are lots of reasons why young people move to cities such as work and education", "There are lots of reasons why young people move to big cities for example jobs and education", "There are lots of reasons why young people move to big cities for example work and education", "There are lots of reasons why young people move to big cities such as jobs and education", "There are lots of reasons why young people move to big cities such as work and education"],
+          "modelAnswer": "There are many reasons why young people move to the city for example jobs and education"
+        },
+        {
+          "prompt": "Trước đây không có siêu thị trong làng, nhưng bây giờ có hai.",
+          "answers": ["In the past there was no supermarket in the village but now there are two", "In the past there wasn't a supermarket in the village but now there are two", "In the past there were no supermarkets in the village but now there are two", "In the past there weren't any supermarkets in the village but now there are two"],
+          "modelAnswer": "In the past there was no supermarket in the village but now there are two"
+        },
+        {
+          "prompt": "Có đủ ghế cho tất cả mọi người trong phòng họp không? – Không, chỉ có mười cái.",
+          "answers": ["Are there enough chairs for everyone in the meeting room No there are only ten", "Are there enough chairs for everyone in the meeting room No there aren't there are only ten", "Are there enough chairs for everyone in the meeting room No there are not there are only ten", "Are there enough chairs for everybody in the meeting room No there are only ten", "Are there enough chairs for everybody in the meeting room No there aren't there are only ten", "Are there enough chairs for everybody in the meeting room No there are not there are only ten"],
+          "modelAnswer": "Are there enough chairs for everyone in the meeting room No there are only ten"
         }
       ]
     },
@@ -810,6 +825,120 @@
           "prompt": "IELTS Speaking Part 1: What is your hometown like? Viết 3 câu: một câu there is, một câu there are với a lot of / many, một câu there aren’t any (hoặc there isn’t much).",
           "rubric": "Chia is/are theo danh từ (a lot of + số nhiều → are; không đếm được → is). Có một câu phủ định đúng với any / much / many. Lỗi hay gặp: There have, In my town have.",
           "sample": "There is a big market in the town centre. There are a lot of small cafés near the river. There aren’t any tall buildings, so it is very quiet."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: there is, there are",
+      "instruction": "Gõ is, are, isn’t hoặc aren’t.",
+      "items": [
+        {
+          "prompt": "There ___ a book on the table.",
+          "answers": ["is"],
+          "explanation": "A book số ít → is."
+        },
+        {
+          "prompt": "There ___ two cats in the garden.",
+          "answers": ["are"],
+          "explanation": "Two cats số nhiều → are."
+        },
+        {
+          "prompt": "___ there a bank here? (Gõ một từ)",
+          "answers": ["is"],
+          "explanation": "Câu hỏi số ít: Is there…?"
+        },
+        {
+          "prompt": "There ___ any milk in the fridge. (phủ định)",
+          "answers": ["isn’t", "is not"],
+          "explanation": "Milk không đếm được → isn’t any."
+        },
+        {
+          "prompt": "How many pens ___ there?",
+          "answers": ["are"],
+          "explanation": "Pens số nhiều → are."
+        },
+        {
+          "prompt": "There ___ some water in the glass.",
+          "answers": ["is"],
+          "explanation": "Water không đếm được → is."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: mô tả nơi làm việc và thành phố",
+      "instruction": "Gõ is, are, isn’t, aren’t hoặc Is/Are (đầu câu).",
+      "items": [
+        {
+          "prompt": "There ___ a swimming pool and a gym on the top floor of the building.",
+          "answers": ["is", "are"],
+          "explanation": "Có thể dùng is (theo danh từ đầu) hoặc are (theo cả hai danh từ)."
+        },
+        {
+          "prompt": "___ there any parking spaces near the office? (Gõ một từ)",
+          "answers": ["are"],
+          "explanation": "Spaces số nhiều → Are there any…?"
+        },
+        {
+          "prompt": "There ___ no lift in my apartment building.",
+          "answers": ["is"],
+          "explanation": "Lift số ít → is."
+        },
+        {
+          "prompt": "How much traffic ___ there in your city at 8 a.m.?",
+          "answers": ["is"],
+          "explanation": "Traffic không đếm được → is."
+        },
+        {
+          "prompt": "There ___ a few cafés but not many restaurants.",
+          "answers": ["are"],
+          "explanation": "Cafés số nhiều → are."
+        },
+        {
+          "prompt": "___ there enough chairs for everyone? (Gõ một từ)",
+          "answers": ["are"],
+          "explanation": "Chairs số nhiều → Are there…?"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: quá khứ và IELTS Writing",
+      "instruction": "Gõ was, were, is hoặc are.",
+      "items": [
+        {
+          "prompt": "In 1990, there ___ only two schools in the town.",
+          "answers": ["were"],
+          "explanation": "Quá khứ + schools số nhiều → were."
+        },
+        {
+          "prompt": "Last year there ___ a sharp rise in prices.",
+          "answers": ["was"],
+          "explanation": "Quá khứ + a rise số ít → was."
+        },
+        {
+          "prompt": "There ___ many reasons why people move to cities.",
+          "answers": ["are"],
+          "explanation": "Reasons số nhiều → are."
+        },
+        {
+          "prompt": "In the past, there ___ no computers in schools.",
+          "answers": ["were"],
+          "explanation": "Computers số nhiều, quá khứ → were."
+        },
+        {
+          "prompt": "___ there ever a time when you felt lost? (Gõ một từ)",
+          "answers": ["was"],
+          "explanation": "Câu hỏi quá khứ số ít → Was there…?"
+        },
+        {
+          "prompt": "There ___ thousands of people at the concert last night.",
+          "answers": ["were"],
+          "explanation": "Thousands of people số nhiều, quá khứ → were."
         }
       ]
     }
