@@ -4,7 +4,7 @@
   "title": "Bài 13: Like, love, hate + V-ing",
   "level": "A2",
   "order": 13,
-  "version": 2,
+  "version": 3,
   "sections": [
     {
       "type": "text",
@@ -776,6 +776,21 @@
           "answers": ["I'm really into listening to music , especially when I study", "I'm really into listening to music , especially when I am studying", "I'm really into listening to music , especially when I'm studying", "I'm really into listening to music , especially while I study", "I'm really into listening to music , especially while I am studying", "I'm really into listening to music , especially while I'm studying", "I'm really into listening to music , particularly when I study", "I'm really into listening to music , particularly when I am studying", "I'm really into listening to music , particularly when I'm studying", "I'm really into listening to music , particularly while I study", "I'm really into listening to music , particularly while I am studying", "I'm really into listening to music , particularly while I'm studying", "I'm really into listening to music especially when I study", "I'm really into listening to music especially when I am studying", "I'm really into listening to music especially when I'm studying", "I'm really into listening to music especially while I study", "I'm really into listening to music especially while I am studying", "I'm really into listening to music especially while I'm studying", "I'm really into listening to music particularly when I study", "I'm really into listening to music particularly when I am studying", "I'm really into listening to music particularly when I'm studying", "I'm really into listening to music particularly while I study", "I'm really into listening to music particularly while I am studying", "I'm really into listening to music particularly while I'm studying", "I am really into listening to music , especially when I study", "I am really into listening to music , especially when I am studying", "I am really into listening to music , especially when I'm studying", "I am really into listening to music , especially while I study", "I am really into listening to music , especially while I am studying", "I am really into listening to music , especially while I'm studying", "I am really into listening to music , particularly when I study", "I am really into listening to music , particularly when I am studying", "I am really into listening to music , particularly when I'm studying", "I am really into listening to music , particularly while I study", "I am really into listening to music , particularly while I am studying", "I am really into listening to music , particularly while I'm studying", "I am really into listening to music especially when I study", "I am really into listening to music especially when I am studying", "I am really into listening to music especially when I'm studying", "I am really into listening to music especially while I study", "I am really into listening to music especially while I am studying", "I am really into listening to music especially while I'm studying", "I am really into listening to music particularly when I study", "I am really into listening to music particularly when I am studying", "I am really into listening to music particularly when I'm studying", "I am really into listening to music particularly while I study", "I am really into listening to music particularly while I am studying", "I am really into listening to music particularly while I'm studying", "I really love listening to music , especially when I study", "I really love listening to music , especially when I am studying", "I really love listening to music , especially when I'm studying", "I really love listening to music , especially while I study", "I really love listening to music , especially while I am studying", "I really love listening to music , especially while I'm studying", "I really love listening to music , particularly when I study", "I really love listening to music , particularly when I am studying", "I really love listening to music , particularly when I'm studying", "I really love listening to music , particularly while I study", "I really love listening to music , particularly while I am studying", "I really love listening to music , particularly while I'm studying", "I really love listening to music especially when I study", "I really love listening to music especially when I am studying", "I really love listening to music especially when I'm studying", "I really love listening to music especially while I study", "I really love listening to music especially while I am studying", "I really love listening to music especially while I'm studying", "I really love listening to music particularly when I study", "I really love listening to music particularly when I am studying", "I really love listening to music particularly when I'm studying", "I really love listening to music particularly while I study", "I really love listening to music particularly while I am studying", "I really love listening to music particularly while I'm studying", "I really like listening to music , especially when I study", "I really like listening to music , especially when I am studying", "I really like listening to music , especially when I'm studying", "I really like listening to music , especially while I study", "I really like listening to music , especially while I am studying", "I really like listening to music , especially while I'm studying", "I really like listening to music , particularly when I study", "I really like listening to music , particularly when I am studying", "I really like listening to music , particularly when I'm studying", "I really like listening to music , particularly while I study", "I really like listening to music , particularly while I am studying", "I really like listening to music , particularly while I'm studying", "I really like listening to music especially when I study", "I really like listening to music especially when I am studying", "I really like listening to music especially when I'm studying", "I really like listening to music especially while I study", "I really like listening to music especially while I am studying", "I really like listening to music especially while I'm studying", "I really like listening to music particularly when I study", "I really like listening to music particularly when I am studying", "I really like listening to music particularly when I'm studying", "I really like listening to music particularly while I study", "I really like listening to music particularly while I am studying", "I really like listening to music particularly while I'm studying", "I love listening to music , especially when I study", "I love listening to music , especially when I am studying", "I love listening to music , especially when I'm studying", "I love listening to music , especially while I study", "I love listening to music , especially while I am studying", "I love listening to music , especially while I'm studying", "I love listening to music , particularly when I study", "I love listening to music , particularly when I am studying", "I love listening to music , particularly when I'm studying", "I love listening to music , particularly while I study", "I love listening to music , particularly while I am studying", "I love listening to music , particularly while I'm studying", "I love listening to music especially when I study", "I love listening to music especially when I am studying", "I love listening to music especially when I'm studying", "I love listening to music especially while I study", "I love listening to music especially while I am studying", "I love listening to music especially while I'm studying", "I love listening to music particularly when I study", "I love listening to music particularly when I am studying", "I love listening to music particularly when I'm studying", "I love listening to music particularly while I study", "I love listening to music particularly while I am studying", "I love listening to music particularly while I'm studying", "I like listening to music , especially when I study", "I like listening to music , especially when I am studying", "I like listening to music , especially when I'm studying", "I like listening to music , especially while I study", "I like listening to music , especially while I am studying", "I like listening to music , especially while I'm studying", "I like listening to music , particularly when I study", "I like listening to music , particularly when I am studying", "I like listening to music , particularly when I'm studying", "I like listening to music , particularly while I study", "I like listening to music , particularly while I am studying", "I like listening to music , particularly while I'm studying", "I like listening to music especially when I study", "I like listening to music especially when I am studying", "I like listening to music especially when I'm studying", "I like listening to music especially while I study", "I like listening to music especially while I am studying", "I like listening to music especially while I'm studying", "I like listening to music particularly when I study", "I like listening to music particularly when I am studying", "I like listening to music particularly when I'm studying", "I like listening to music particularly while I study", "I like listening to music particularly while I am studying", "I like listening to music particularly while I'm studying", "I’m really into listening to music, especially when I study."],
           "hint": "into + V-ing",
           "modelAnswer": "I’m really into listening to music, especially when I study."
+        },
+        {
+          "prompt": "Tôi không ngại làm thêm giờ nếu lương cao, nhưng tôi không thích làm việc vào cuối tuần.",
+          "answers": ["I don't mind working overtime if the pay is good but I don't like working at the weekend", "I don't mind working overtime if the pay is good but I don't like working at weekends", "I don't mind working overtime if the pay is good but I don't like working on the weekend", "I don't mind working overtime if the pay is good but I don't like working on weekends", "I don't mind working overtime if the salary is good but I don't like working at the weekend", "I don't mind working overtime if the salary is good but I don't like working at weekends", "I don't mind working overtime if the salary is good but I don't like working on the weekend", "I don't mind working overtime if the salary is good but I don't like working on weekends", "I don't mind working extra hours if the pay is good but I don't like working at the weekend", "I don't mind working extra hours if the pay is good but I don't like working at weekends", "I don't mind working extra hours if the pay is good but I don't like working on the weekend", "I don't mind working extra hours if the pay is good but I don't like working on weekends", "I don't mind working extra hours if the salary is good but I don't like working at the weekend", "I don't mind working extra hours if the salary is good but I don't like working at weekends", "I don't mind working extra hours if the salary is good but I don't like working on the weekend", "I don't mind working extra hours if the salary is good but I don't like working on weekends"],
+          "modelAnswer": "I don't mind working overtime if the pay is good but I don't like working at the weekend"
+        },
+        {
+          "prompt": "Nhiều người thích nghe podcast khi đi làm vì nó giúp họ học thêm điều mới.",
+          "answers": ["Many people enjoy listening to podcasts on their way to work because it helps them learn new things", "Many people enjoy listening to podcasts on their way to work because it help them learn new things", "Many people enjoy listening to podcasts on their way to work because they helps them learn new things", "Many people enjoy listening to podcasts on their way to work because they help them learn new things", "Many people enjoy listening to podcasts while commuting because it helps them learn new things", "Many people enjoy listening to podcasts while commuting because it help them learn new things", "Many people enjoy listening to podcasts while commuting because they helps them learn new things", "Many people enjoy listening to podcasts while commuting because they help them learn new things", "Many people enjoy listening to podcasts when they go to work because it helps them learn new things", "Many people enjoy listening to podcasts when they go to work because it help them learn new things", "Many people enjoy listening to podcasts when they go to work because they helps them learn new things", "Many people enjoy listening to podcasts when they go to work because they help them learn new things"],
+          "modelAnswer": "Many people enjoy listening to podcasts on their way to work because it helps them learn new things"
+        },
+        {
+          "prompt": "Tôi mong sớm nhận được hồi âm của bạn.",
+          "answers": ["I look forward to hearing from you", "I look forward to hearing from you soon", "I look forward to hearing back from you", "I look forward to hearing back from you soon", "I'm looking forward to hearing from you", "I'm looking forward to hearing from you soon", "I'm looking forward to hearing back from you", "I'm looking forward to hearing back from you soon", "I am looking forward to hearing from you", "I am looking forward to hearing from you soon", "I am looking forward to hearing back from you", "I am looking forward to hearing back from you soon"],
+          "modelAnswer": "I look forward to hearing from you"
         }
       ]
     },
@@ -799,6 +814,120 @@
           "prompt": "IELTS: What would you like to do next year? Viết 3 câu: một câu dùng would like to + V, một câu dùng love / enjoy + V-ing về sở thích hiện tại, và một lý do.",
           "rubric": "would like (’d like) + to V (không dùng V-ing). Câu về sở thích hiện tại dùng V-ing. Có lý do, động từ đúng dạng.",
           "sample": "Next year, I’d like to travel to Japan with my friends. I really love trying new food, and I enjoy learning about different cultures. That’s why Japan is my dream place."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: like + V-ing",
+      "instruction": "Gõ động từ ở dạng đúng (V-ing hoặc to V).",
+      "items": [
+        {
+          "prompt": "I like ___ (swim).",
+          "answers": ["swimming", "to swim"],
+          "explanation": "Like + V-ing hoặc to V."
+        },
+        {
+          "prompt": "She loves ___ (dance).",
+          "answers": ["dancing", "to dance"],
+          "explanation": "Love + V-ing hoặc to V."
+        },
+        {
+          "prompt": "They hate ___ (get up) early.",
+          "answers": ["getting up", "to get up"],
+          "explanation": "Hate + V-ing hoặc to V."
+        },
+        {
+          "prompt": "He enjoys ___ (read) books.",
+          "answers": ["reading"],
+          "explanation": "Enjoy chỉ đi với V-ing."
+        },
+        {
+          "prompt": "We don’t mind ___ (wait).",
+          "answers": ["waiting"],
+          "explanation": "Mind + V-ing."
+        },
+        {
+          "prompt": "I’d like ___ (go) home.",
+          "answers": ["to go"],
+          "explanation": "Would like + to V."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: nói về sở thích kiểu IELTS Part 1",
+      "instruction": "Gõ động từ ở dạng đúng.",
+      "items": [
+        {
+          "prompt": "I really enjoy ___ (spend) time with my family at weekends.",
+          "answers": ["spending"],
+          "explanation": "Enjoy + V-ing."
+        },
+        {
+          "prompt": "My friend can’t stand ___ (sit) in traffic jams.",
+          "answers": ["sitting"],
+          "explanation": "Can’t stand + V-ing."
+        },
+        {
+          "prompt": "I’d love ___ (visit) Europe one day.",
+          "answers": ["to visit"],
+          "explanation": "Would love + to V."
+        },
+        {
+          "prompt": "She is good at ___ (play) the piano.",
+          "answers": ["playing"],
+          "explanation": "Giới từ (at) + V-ing."
+        },
+        {
+          "prompt": "Thanks for ___ (help) me with my homework.",
+          "answers": ["helping"],
+          "explanation": "Giới từ (for) + V-ing."
+        },
+        {
+          "prompt": "He is afraid of ___ (fly).",
+          "answers": ["flying"],
+          "explanation": "Giới từ (of) + V-ing."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: email và công việc kiểu TOEIC",
+      "instruction": "Gõ động từ ở dạng đúng (V-ing hoặc to V).",
+      "items": [
+        {
+          "prompt": "Would you mind ___ (close) the window?",
+          "answers": ["closing"],
+          "explanation": "Would you mind + V-ing."
+        },
+        {
+          "prompt": "I don’t mind ___ (work) overtime if the pay is good.",
+          "answers": ["working"],
+          "explanation": "Mind + V-ing."
+        },
+        {
+          "prompt": "She suggested ___ (meet) at the library.",
+          "answers": ["meeting"],
+          "explanation": "Suggest + V-ing."
+        },
+        {
+          "prompt": "He avoids ___ (eat) fast food.",
+          "answers": ["eating"],
+          "explanation": "Avoid + V-ing."
+        },
+        {
+          "prompt": "Many people enjoy ___ (listen) to podcasts while commuting.",
+          "answers": ["listening"],
+          "explanation": "Enjoy + V-ing."
+        },
+        {
+          "prompt": "I look forward to ___ (hear) from you soon.",
+          "answers": ["hearing"],
+          "explanation": "Look forward to + V-ing (to là giới từ)."
         }
       ]
     }
