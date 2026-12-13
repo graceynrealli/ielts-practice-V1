@@ -1,0 +1,1187 @@
+{
+  "id": "b1-29-hoan-thanh-va-qua-khu-don",
+  "slug": "hoan-thanh-va-qua-khu-don",
+  "title": "Bài 29: Hiện tại hoàn thành hay quá khứ đơn?",
+  "level": "B1",
+  "order": 29,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Hai thì, hai cách nhìn thời gian",
+      "body": "**Quá khứ đơn** (past simple) kể việc **đã kết thúc ở một thời điểm rõ ràng**: I **visited** Hue **last year**. **Hiện tại hoàn thành** (present perfect) nối quá khứ với hiện tại: I **have visited** Hue **three times**.\nTiếng Việt dùng chung một từ “đã” cho cả hai, nên người học hay nhầm. Hãy hỏi: **“Có nói rõ lúc nào trong quá khứ không?”** Có → quá khứ đơn. Không nói lúc nào, nhưng quan trọng với hiện tại → hiện tại hoàn thành."
+    },
+    {
+      "type": "table",
+      "title": "Hai thì cạnh nhau",
+      "headers": [
+        "",
+        "Quá khứ đơn",
+        "Hiện tại hoàn thành"
+      ],
+      "rows": [
+        [
+          "Công thức",
+          "S + **V2** (didn’t + V)",
+          "S + **have/has + V3**"
+        ],
+        [
+          "Thời gian",
+          "Đã **xong hẳn**, có mốc rõ ràng",
+          "Chưa nói mốc, hoặc **còn kéo đến nay**"
+        ],
+        [
+          "Dấu hiệu",
+          "yesterday, last week, in 2019, two days ago, when I was young",
+          "for, since, already, yet, just, ever, never, so far, recently"
+        ],
+        [
+          "Ví dụ",
+          "I **saw** the film **last night**.",
+          "I **have seen** that film **twice**."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Quy tắc 1: Có mốc quá khứ rõ ràng → quá khứ đơn",
+      "body": "Khi câu có **yesterday, last…, ago, in + năm, when + quá khứ**, chỉ dùng quá khứ đơn. Không dùng have/has."
+    },
+    {
+      "type": "example",
+      "en": "She joined the company in 2020.",
+      "vi": "Cô ấy vào công ty năm 2020.",
+      "note": "in 2020 = mốc rõ ràng"
+    },
+    {
+      "type": "example",
+      "en": "We met three days ago.",
+      "vi": "Chúng tôi gặp nhau ba ngày trước.",
+      "note": "ago"
+    },
+    {
+      "type": "example",
+      "en": "When did you arrive?",
+      "vi": "Bạn đến lúc nào?",
+      "note": "When did…? luôn dùng quá khứ đơn"
+    },
+    {
+      "type": "text",
+      "title": "Quy tắc 2: Việc còn kéo dài hoặc còn liên quan đến bây giờ → hiện tại hoàn thành",
+      "body": "Đi với for, since, so far, this week (tuần này chưa hết), hoặc khi nhìn kết quả hiện tại."
+    },
+    {
+      "type": "example",
+      "en": "She has worked here since 2020.",
+      "vi": "Cô ấy làm ở đây từ năm 2020 (và vẫn đang làm).",
+      "note": "còn đến nay"
+    },
+    {
+      "type": "example",
+      "en": "I have visited Hue twice this year.",
+      "vi": "Năm nay tôi đã đến Huế hai lần (năm nay chưa hết).",
+      "note": "this year còn tiếp tục"
+    },
+    {
+      "type": "example",
+      "en": "She lost her bag. She is looking for it now.",
+      "vi": "Cô ấy làm mất túi. Giờ cô ấy đang đi tìm.",
+      "note": "kết quả còn đến giờ"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Cặp câu so sánh",
+      "body": "**I lived in Hanoi for five years.** (Giờ tôi không còn sống ở đó.) và **I have lived in Hanoi for five years.** (Tôi vẫn đang sống ở đó.). Chỉ khác một thì mà nghĩa đổi hẳn."
+    },
+    {
+      "type": "table",
+      "title": "Hỏi và đáp: hai thì đi cùng nhau",
+      "headers": [
+        "Câu hỏi (kinh nghiệm)",
+        "Câu trả lời (chi tiết, có mốc)"
+      ],
+      "rows": [
+        [
+          "**Have you ever** been to Da Lat?",
+          "Yes, I have. I **went** there **last summer**."
+        ],
+        [
+          "**Has** he **finished** the report?",
+          "Yes, he **finished** it **an hour ago**."
+        ],
+        [
+          "**Have you** ever **taken** the IELTS test?",
+          "Yes. I **took** it **in March** and I **got** 6.5."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Speaking Part 1 và 2:** mở bằng hiện tại hoàn thành (“I have been to…”), rồi kể chi tiết bằng quá khứ đơn (“I went there in 2022…”). Đây là cách giám khảo thích nghe. **TOEIC Part 3, 4:** hội thoại thường nghe “Have you sent…? – Yes, I sent it this morning.”"
+    },
+    {
+      "type": "text",
+      "title": "Hai tình huống hay bị bẫy",
+      "body": "**1. Just now / a moment ago:** dùng quá khứ đơn (**I saw her just now**). Chỉ **just** (không có now) đi với hiện tại hoàn thành (**I have just seen her**).\n**2. When…? / What time…?:** hỏi mốc thời gian nên đi với quá khứ đơn. Không nói “When have you arrived?”"
+    },
+    {
+      "type": "table",
+      "title": "Với this morning / today / this week",
+      "headers": [
+        "Câu",
+        "Thì",
+        "Lý do"
+      ],
+      "rows": [
+        [
+          "I **have drunk** three coffees today.",
+          "hiện tại hoàn thành",
+          "Hôm nay chưa hết."
+        ],
+        [
+          "I **drank** three coffees yesterday.",
+          "quá khứ đơn",
+          "Hôm qua đã hết."
+        ],
+        [
+          "I **didn’t see** her this morning. (nói lúc chiều)",
+          "quá khứ đơn",
+          "Buổi sáng đã qua."
+        ],
+        [
+          "We **haven’t had** any problems this week.",
+          "hiện tại hoàn thành",
+          "Tuần này chưa hết."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Từ hay gặp khi thi (cấp B1)",
+      "headers": [
+        "Từ / cụm",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "experience",
+          "kinh nghiệm, trải nghiệm",
+          "I had an amazing experience last year."
+        ],
+        [
+          "achieve",
+          "đạt được",
+          "She has achieved her goal."
+        ],
+        [
+          "recently",
+          "gần đây",
+          "I have recently changed my job."
+        ],
+        [
+          "in the past",
+          "trong quá khứ",
+          "In the past, people wrote letters."
+        ],
+        [
+          "over the last few years",
+          "trong vài năm qua",
+          "Prices have risen over the last few years."
+        ],
+        [
+          "at that time",
+          "vào lúc đó",
+          "At that time, I lived with my uncle."
+        ],
+        [
+          "remember",
+          "nhớ",
+          "I remember my first day at school."
+        ],
+        [
+          "apply for",
+          "nộp đơn xin",
+          "I applied for the job last week."
+        ],
+        [
+          "be responsible for",
+          "chịu trách nhiệm",
+          "He has been responsible for sales since 2021."
+        ],
+        [
+          "take place",
+          "diễn ra",
+          "The event took place in March."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "I have seen him yesterday.",
+          "I **saw** him yesterday.",
+          "yesterday = mốc rõ ràng → quá khứ đơn."
+        ],
+        [
+          "When have you moved here?",
+          "When **did** you move here?",
+          "Câu hỏi When dùng quá khứ đơn."
+        ],
+        [
+          "I lived here since 2019.",
+          "I **have lived** here since 2019.",
+          "since + việc còn đến nay → hiện tại hoàn thành."
+        ],
+        [
+          "Did you ever visit Japan? (hỏi kinh nghiệm)",
+          "**Have you ever visited** Japan?",
+          "Hỏi kinh nghiệm trong đời dùng hiện tại hoàn thành."
+        ],
+        [
+          "She has finished it two hours ago.",
+          "She **finished** it two hours ago.",
+          "ago luôn đi với quá khứ đơn."
+        ],
+        [
+          "I have been to Paris last year.",
+          "I **went** to Paris last year.",
+          "last year là mốc → quá khứ đơn."
+        ],
+        [
+          "I didn’t finish yet.",
+          "I **haven’t finished** yet.",
+          "yet đi với hiện tại hoàn thành."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt: chọn thì nào?",
+      "headers": [
+        "Bạn thấy…",
+        "Chọn",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "yesterday, last…, ago, in 2020, when I was…",
+          "**Quá khứ đơn**",
+          "I bought it last week."
+        ],
+        [
+          "for, since, so far, up to now",
+          "**Hiện tại hoàn thành**",
+          "I have known her for years."
+        ],
+        [
+          "ever, never (kinh nghiệm)",
+          "**Hiện tại hoàn thành**",
+          "Have you ever tried it?"
+        ],
+        [
+          "just, already, yet",
+          "**Hiện tại hoàn thành**",
+          "She has already left."
+        ],
+        [
+          "Hỏi When / What time / How long ago",
+          "**Quá khứ đơn**",
+          "When did it happen?"
+        ],
+        [
+          "Kể chi tiết sau khi nêu kinh nghiệm",
+          "**Quá khứ đơn**",
+          "I have been there. I went in May."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Ghi nhớ",
+      "body": "Có **mốc quá khứ cụ thể** → quá khứ đơn. Có **for / since / ever / never / just / already / yet / so far** → hiện tại hoàn thành. Nêu kinh nghiệm bằng hiện tại hoàn thành, kể chi tiết bằng quá khứ đơn."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Chạm vào dấu hiệu của thì",
+      "instruction": "Chạm vào từ cho biết nên dùng quá khứ đơn hoặc hiện tại hoàn thành.",
+      "items": [
+        {
+          "sentence": "I visited Hue last summer.",
+          "answerIndex": 3,
+          "explanation": "last summer là mốc quá khứ → quá khứ đơn (visited)."
+        },
+        {
+          "sentence": "She has lived here since 2018.",
+          "answerIndex": 4,
+          "explanation": "since → hiện tại hoàn thành (has lived)."
+        },
+        {
+          "sentence": "We met three days ago.",
+          "answerIndex": 4,
+          "explanation": "ago luôn đi với quá khứ đơn."
+        },
+        {
+          "sentence": "Have you ever tried pho?",
+          "answerIndex": 2,
+          "explanation": "ever → hiện tại hoàn thành."
+        },
+        {
+          "sentence": "He bought a car in 2021.",
+          "answerIndex": 4,
+          "explanation": "in 2021 là mốc rõ ràng → quá khứ đơn."
+        },
+        {
+          "sentence": "They have just arrived.",
+          "answerIndex": 2,
+          "explanation": "just → hiện tại hoàn thành."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Quá khứ đơn hay hiện tại hoàn thành?",
+      "instruction": "Chọn đáp án đúng.",
+      "items": [
+        {
+          "prompt": "I ___ to Da Lat last year.",
+          "options": [
+            "went",
+            "have been",
+            "have gone"
+          ],
+          "answer": 0,
+          "explanation": "last year → quá khứ đơn: went."
+        },
+        {
+          "prompt": "She ___ here since 2020.",
+          "options": [
+            "worked",
+            "has worked",
+            "works"
+          ],
+          "answer": 1,
+          "explanation": "since 2020, vẫn còn → has worked."
+        },
+        {
+          "prompt": "We ___ the film yesterday.",
+          "options": [
+            "saw",
+            "have seen",
+            "see"
+          ],
+          "answer": 0,
+          "explanation": "yesterday → saw."
+        },
+        {
+          "prompt": "___ you ever eaten durian?",
+          "options": [
+            "Did",
+            "Have",
+            "Were"
+          ],
+          "answer": 1,
+          "explanation": "Hỏi kinh nghiệm → Have you ever eaten…?"
+        },
+        {
+          "prompt": "When ___ you arrive?",
+          "options": [
+            "have",
+            "did",
+            "do"
+          ],
+          "answer": 1,
+          "explanation": "When + quá khứ đơn: did you arrive?"
+        },
+        {
+          "prompt": "He ___ his keys. He can’t get in.",
+          "options": [
+            "lost",
+            "has lost",
+            "loses"
+          ],
+          "answer": 1,
+          "explanation": "Kết quả còn đến giờ (không vào được nhà) → has lost."
+        },
+        {
+          "prompt": "I ___ him two hours ago.",
+          "options": [
+            "saw",
+            "have seen",
+            "had seen"
+          ],
+          "answer": 0,
+          "explanation": "ago → saw."
+        },
+        {
+          "prompt": "They ___ in Hanoi for ten years now.",
+          "options": [
+            "lived",
+            "have lived",
+            "live"
+          ],
+          "answer": 1,
+          "explanation": "for ten years now, vẫn còn → have lived."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: V2 hay have/has + V3",
+      "instruction": "Gõ cả cụm động từ.",
+      "items": [
+        {
+          "prompt": "I ___ (see) that film last night.",
+          "answers": [
+            "saw"
+          ],
+          "explanation": "last night → saw."
+        },
+        {
+          "prompt": "She ___ (live) here for five years.",
+          "answers": [
+            "has lived",
+            "’s lived",
+            "'s lived"
+          ],
+          "explanation": "for five years, còn đến nay → has lived."
+        },
+        {
+          "prompt": "We ___ (go) to Nha Trang in 2022.",
+          "answers": [
+            "went"
+          ],
+          "explanation": "in 2022 → went."
+        },
+        {
+          "prompt": "They ___ (not / finish) yet.",
+          "answers": [
+            "haven’t finished",
+            "haven't finished",
+            "have not finished"
+          ],
+          "explanation": "yet → haven’t finished."
+        },
+        {
+          "prompt": "He ___ (buy) a laptop two days ago.",
+          "answers": [
+            "bought"
+          ],
+          "explanation": "ago → bought."
+        },
+        {
+          "prompt": "___ you ever tried sushi?",
+          "answers": [
+            "Have"
+          ],
+          "explanation": "Hỏi kinh nghiệm → Have you ever tried…?"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền vào bài nói IELTS Speaking Part 2",
+      "instruction": "Một thí sinh kể về chuyến đi. Chia động từ trong ngoặc: quá khứ đơn hoặc hiện tại hoàn thành. Chỉ viết phần còn thiếu.",
+      "items": [
+        {
+          "prompt": "I ___ (visit) many cities in Vietnam, but my favourite is Hoi An.",
+          "answers": [
+            "have visited",
+            "’ve visited",
+            "'ve visited"
+          ],
+          "explanation": "Nêu kinh nghiệm chung, không có mốc → have visited."
+        },
+        {
+          "prompt": "I first ___ (go) there in 2019 with my family.",
+          "answers": [
+            "went"
+          ],
+          "explanation": "in 2019 → went."
+        },
+        {
+          "prompt": "We ___ (stay) in a small hotel near the old town.",
+          "answers": [
+            "stayed"
+          ],
+          "explanation": "Kể chi tiết chuyến đó → stayed."
+        },
+        {
+          "prompt": "Since then, I ___ (return) twice.",
+          "answers": [
+            "have returned",
+            "’ve returned",
+            "'ve returned"
+          ],
+          "explanation": "Since then → have returned."
+        },
+        {
+          "prompt": "The last time I ___ (go) was just before the rainy season.",
+          "answers": [
+            "went"
+          ],
+          "explanation": "The last time + quá khứ đơn."
+        },
+        {
+          "prompt": "I ___ (not / be) there this year, but I plan to go in December.",
+          "answers": [
+            "haven’t been",
+            "haven't been",
+            "have not been"
+          ],
+          "explanation": "this year, chưa hết → haven’t been."
+        },
+        {
+          "prompt": "The town ___ (change) a lot since my first visit.",
+          "answers": [
+            "has changed",
+            "’s changed",
+            "'s changed"
+          ],
+          "explanation": "since + mốc → has changed."
+        },
+        {
+          "prompt": "When I ___ (arrive) last time, there were fewer tourists.",
+          "answers": [
+            "arrived"
+          ],
+          "explanation": "last time là mốc quá khứ → arrived."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu",
+      "instruction": "Sắp xếp các từ thành câu đúng.",
+      "items": [
+        {
+          "prompt": "Tôi đã đến Hà Nội ba lần, lần cuối vào năm ngoái.",
+          "words": [
+            "I",
+            "been",
+            "to",
+            "have",
+            "Hanoi",
+            "three",
+            "times",
+            "and",
+            "the",
+            "last",
+            "was",
+            "time",
+            "last",
+            "year"
+          ],
+          "answer": "I have been to Hanoi three times and the last time was last year",
+          "explanation": "Kinh nghiệm → have been; mốc năm ngoái → was."
+        },
+        {
+          "prompt": "Bạn đã đến đây khi nào?",
+          "words": [
+            "did",
+            "When",
+            "here",
+            "you",
+            "arrive"
+          ],
+          "answer": "When did you arrive here",
+          "explanation": "When + did + S + V."
+        },
+        {
+          "prompt": "Anh ấy đã làm việc ở ngân hàng từ năm 2018.",
+          "words": [
+            "has",
+            "He",
+            "at",
+            "worked",
+            "the",
+            "since",
+            "bank",
+            "2018"
+          ],
+          "answer": "He has worked at the bank since 2018",
+          "explanation": "since + mốc → has worked.",
+          "alsoAccept": [
+            "Since 2018 he has worked at the bank"
+          ]
+        },
+        {
+          "prompt": "Cô ấy đã mua căn hộ hai năm trước.",
+          "words": [
+            "bought",
+            "She",
+            "an",
+            "two",
+            "apartment",
+            "years",
+            "ago"
+          ],
+          "answer": "She bought an apartment two years ago",
+          "explanation": "ago → quá khứ đơn.",
+          "alsoAccept": [
+            "Two years ago she bought an apartment"
+          ]
+        },
+        {
+          "prompt": "Chúng tôi chưa nhận được thư trả lời của họ.",
+          "words": [
+            "not",
+            "We",
+            "received",
+            "have",
+            "reply",
+            "their",
+            "yet"
+          ],
+          "answer": "We have not received their reply yet",
+          "explanation": "yet → hiện tại hoàn thành.",
+          "alsoAccept": [
+            "We have not yet received their reply"
+          ]
+        },
+        {
+          "prompt": "Bạn đã từng thi IELTS chưa?",
+          "words": [
+            "taken",
+            "Have",
+            "IELTS",
+            "you",
+            "ever",
+            "the",
+            "test"
+          ],
+          "answer": "Have you ever taken the IELTS test",
+          "explanation": "Kinh nghiệm → Have you ever taken…?"
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi (thì của động từ). Chạm vào từ sai, rồi gõ cách sửa.",
+      "items": [
+        {
+          "sentence": "I have seen her yesterday.",
+          "wrongIndex": 1,
+          "correction": "saw",
+          "explanation": "yesterday → quá khứ đơn.",
+          "accepted": [
+            "saw",
+            "saw her yesterday",
+            "I saw her yesterday."
+          ],
+          "alsoWrong": [
+            {
+              "index": 2,
+              "correction": "saw",
+              "accepted": [
+                "saw",
+                "saw her yesterday",
+                "I saw her yesterday."
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": "When have you started learning English?",
+          "wrongIndex": 1,
+          "correction": "did you start",
+          "explanation": "When → quá khứ đơn.",
+          "accepted": [
+            "did you start",
+            "did you start learning English?",
+            "When did you start learning English?"
+          ],
+          "alsoWrong": [
+            {
+              "index": 3,
+              "correction": "did you start",
+              "accepted": [
+                "did you start",
+                "did you start learning English?",
+                "When did you start learning English?"
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": "She lived in Hanoi since 2019.",
+          "wrongIndex": 1,
+          "correction": "has lived",
+          "explanation": "since + còn đến nay → has lived.",
+          "accepted": [
+            "has lived",
+            "’s lived",
+            "She has lived in Hanoi since 2019."
+          ]
+        },
+        {
+          "sentence": "Did you ever visit Japan?",
+          "wrongIndex": 0,
+          "correction": "Have you ever visited",
+          "explanation": "Hỏi kinh nghiệm → Have you ever visited?",
+          "accepted": [
+            "Have you ever visited",
+            "Have",
+            "Have you ever visited Japan?"
+          ],
+          "alsoWrong": [
+            {
+              "index": 3,
+              "correction": "Have you ever visited",
+              "accepted": [
+                "Have you ever visited",
+                "Have",
+                "Have you ever visited Japan?"
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": "We have bought the tickets two days ago.",
+          "wrongIndex": 1,
+          "correction": "bought",
+          "explanation": "ago → quá khứ đơn.",
+          "accepted": [
+            "bought",
+            "bought the",
+            "We bought the tickets two days ago."
+          ]
+        },
+        {
+          "sentence": "He didn’t finish the report yet.",
+          "wrongIndex": 1,
+          "correction": "hasn’t finished",
+          "explanation": "yet → hiện tại hoàn thành.",
+          "accepted": [
+            "hasn’t finished",
+            "hasn't finished",
+            "has not finished",
+            "He hasn’t finished the report yet."
+          ],
+          "alsoWrong": [
+            {
+              "index": 2,
+              "correction": "hasn’t finished",
+              "accepted": [
+                "hasn’t finished",
+                "hasn't finished",
+                "has not finished",
+                "He hasn’t finished the report yet."
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": "I have been to Paris last year.",
+          "wrongIndex": 2,
+          "correction": "went",
+          "explanation": "last year → went.",
+          "accepted": [
+            "went",
+            "I went",
+            "I went to Paris last year."
+          ],
+          "alsoWrong": [
+            {
+              "index": 1,
+              "correction": "went",
+              "accepted": [
+                "went",
+                "I went",
+                "I went to Paris last year."
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": "How long did you live here? (Bạn vẫn đang sống ở đây.)",
+          "wrongIndex": 2,
+          "correction": "have",
+          "explanation": "Việc còn đến nay → How long have you lived?",
+          "accepted": [
+            "have",
+            "have you lived",
+            "have you lived here?",
+            "How long have you lived here?"
+          ],
+          "alsoWrong": [
+            {
+              "index": 4,
+              "correction": "have",
+              "accepted": [
+                "have",
+                "have you lived",
+                "have you lived here?",
+                "How long have you lived here?"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: chọn thì rồi chia động từ",
+      "instruction": "Chia động từ trong ngoặc ở quá khứ đơn hoặc hiện tại hoàn thành.",
+      "items": [
+        {
+          "prompt": "My sister ___ (move) to Singapore in 2021.",
+          "answers": [
+            "moved"
+          ],
+          "explanation": "in 2021 → moved."
+        },
+        {
+          "prompt": "She ___ (work) there since then.",
+          "answers": [
+            "has worked",
+            "’s worked",
+            "'s worked",
+            "has been working"
+          ],
+          "explanation": "since then → has worked."
+        },
+        {
+          "prompt": "I ___ (never / be) to Europe.",
+          "answers": [
+            "have never been",
+            "’ve never been",
+            "'ve never been"
+          ],
+          "explanation": "never + kinh nghiệm → have never been."
+        },
+        {
+          "prompt": "We ___ (have) a meeting this morning, so I am tired now.",
+          "answers": [
+            "have had",
+            "’ve had",
+            "'ve had"
+          ],
+          "explanation": "this morning, còn đang là buổi sáng/vừa xong → have had."
+        },
+        {
+          "prompt": "I ___ (meet) him at a conference last month.",
+          "answers": [
+            "met"
+          ],
+          "explanation": "last month → met."
+        },
+        {
+          "prompt": "How long ___ (you / know) your manager?",
+          "answers": [
+            "have you known"
+          ],
+          "explanation": "Còn đến nay → How long have you known…?"
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch câu dài",
+      "instruction": "Dịch sang tiếng Anh. Chọn quá khứ đơn hay hiện tại hoàn thành cho từng vế. Viết tắt hay viết đủ đều được.",
+      "items": [
+        {
+          "prompt": "Tôi đã đến Singapore hai lần, và lần gần nhất là vào tháng Ba năm ngoái.",
+          "answers": [
+            "I have been to Singapore twice and the last time was in March last year",
+            "I’ve been to Singapore twice and the last time was in March last year",
+            "I've been to Singapore twice and the last time was in March last year",
+            "I have been to Singapore twice and the most recent time was in March last year",
+            "I’ve been to Singapore twice and the most recent time was in March last year",
+            "I've been to Singapore twice and the most recent time was in March last year",
+            "I have been to Singapore twice and my last visit was in March last year",
+            "I’ve been to Singapore twice and my last visit was in March last year",
+            "I've been to Singapore twice and my last visit was in March last year",
+            "I have visited Singapore twice and the last time was in March last year",
+            "I’ve visited Singapore twice and the last time was in March last year",
+            "I've visited Singapore twice and the last time was in March last year",
+            "I have visited Singapore twice and my last visit was in March last year",
+            "I’ve visited Singapore twice and my last visit was in March last year",
+            "I've visited Singapore twice and my last visit was in March last year"
+          ],
+          "modelAnswer": "I have been to Singapore twice, and the last time was in March last year.",
+          "hint": "have been / last year"
+        },
+        {
+          "prompt": "Cô ấy đã làm giám đốc từ năm 2020, nhưng trước đó cô ấy làm kế toán.",
+          "answers": [
+            "She has been the manager since 2020 but before that she was an accountant",
+            "She’s been the manager since 2020 but before that she was an accountant",
+            "She's been the manager since 2020 but before that she was an accountant",
+            "She has been the manager since 2020 but before that she worked as an accountant",
+            "She’s been the manager since 2020 but before that she worked as an accountant",
+            "She's been the manager since 2020 but before that she worked as an accountant",
+            "She has been a manager since 2020 but before that she was an accountant",
+            "She’s been a manager since 2020 but before that she was an accountant",
+            "She's been a manager since 2020 but before that she was an accountant",
+            "She has been the director since 2020 but before that she was an accountant",
+            "She’s been the director since 2020 but before that she was an accountant",
+            "She's been the director since 2020 but before that she was an accountant",
+            "She has been the director since 2020 but before that she worked as an accountant",
+            "She’s been the director since 2020 but before that she worked as an accountant",
+            "She's been the director since 2020 but before that she worked as an accountant",
+            "She has been a director since 2020 but before that she was an accountant",
+            "She’s been a director since 2020 but before that she was an accountant",
+            "She's been a director since 2020 but before that she was an accountant",
+            "She has been the manager since 2020 and before that she was an accountant",
+            "She’s been the manager since 2020 and before that she was an accountant",
+            "She's been the manager since 2020 and before that she was an accountant",
+            "She has been the manager since 2020 and before that she worked as an accountant",
+            "She’s been the manager since 2020 and before that she worked as an accountant",
+            "She's been the manager since 2020 and before that she worked as an accountant"
+          ],
+          "modelAnswer": "She has been the manager since 2020, but before that she was an accountant.",
+          "hint": "since / before that"
+        },
+        {
+          "prompt": "Bạn đã gửi báo cáo cho khách hàng chưa? – Rồi, tôi gửi sáng nay.",
+          "answers": [
+            "Have you sent the report to the client yet",
+            "Have you sent the report to the client yet Yes I sent it this morning",
+            "Have you sent the report to the customer yet Yes I sent it this morning",
+            "Have you sent the report to the client yet Yes I did I sent it this morning",
+            "Have you sent the report to the customer yet Yes I did I sent it this morning",
+            "Have you sent the report to the client yet Yes I have I sent it this morning",
+            "Have you sent the report to the customer yet Yes I have I sent it this morning"
+          ],
+          "modelAnswer": "Have you sent the report to the client yet? Yes, I sent it this morning.",
+          "hint": "Hỏi hiện tại hoàn thành, trả lời chi tiết quá khứ đơn"
+        },
+        {
+          "prompt": "Số lượng khách du lịch đã tăng mạnh trong năm năm qua.",
+          "answers": [
+            "The number of tourists has increased sharply over the last five years",
+            "The number of tourists has increased sharply in the last five years",
+            "The number of tourists has increased sharply in the past five years",
+            "The number of tourists has risen sharply over the last five years",
+            "The number of tourists has risen sharply in the last five years",
+            "The number of tourists has risen sharply in the past five years",
+            "The number of tourists has grown sharply over the last five years",
+            "The number of tourists has increased dramatically over the last five years",
+            "The number of tourists has increased significantly over the last five years"
+          ],
+          "modelAnswer": "The number of tourists has increased sharply over the last five years.",
+          "hint": "IELTS Writing Task 1"
+        },
+        {
+          "prompt": "Năm 2015 số khách du lịch chỉ khoảng một triệu, nhưng giờ đã tăng lên gấp ba.",
+          "answers": [
+            "In 2015 the number of tourists was only about one million but it has tripled since then",
+            "In 2015 the number of tourists was only about one million but it has now tripled",
+            "In 2015 there were only about one million tourists but the number has tripled since then",
+            "In 2015 there were only about one million tourists but the number has now tripled"
+          ],
+          "modelAnswer": "In 2015 the number of tourists was only about one million, but it has tripled since then.",
+          "hint": "was / has tripled"
+        },
+        {
+          "prompt": "Tôi chưa bao giờ học tiếng Pháp, nhưng hồi nhỏ tôi đã học tiếng Trung hai năm.",
+          "answers": [
+            "I have never studied French but I studied Chinese for two years when I was a child",
+            "I’ve never studied French but I studied Chinese for two years when I was a child",
+            "I've never studied French but I studied Chinese for two years when I was a child",
+            "I have never studied French but when I was a child I studied Chinese for two years",
+            "I’ve never studied French but when I was a child I studied Chinese for two years",
+            "I've never studied French but when I was a child I studied Chinese for two years",
+            "I have never learned French but I learned Chinese for two years when I was a child",
+            "I’ve never learned French but I learned Chinese for two years when I was a child",
+            "I've never learned French but I learned Chinese for two years when I was a child",
+            "I have never learned French but when I was a child I learned Chinese for two years",
+            "I’ve never learned French but when I was a child I learned Chinese for two years",
+            "I've never learned French but when I was a child I learned Chinese for two years",
+            "I have never studied French but I studied Chinese for two years when I was young",
+            "I’ve never studied French but I studied Chinese for two years when I was young",
+            "I've never studied French but I studied Chinese for two years when I was young",
+            "I have never studied French but when I was young I studied Chinese for two years",
+            "I’ve never studied French but when I was young I studied Chinese for two years",
+            "I've never studied French but when I was young I studied Chinese for two years"
+          ],
+          "modelAnswer": "I have never studied French, but I studied Chinese for two years when I was a child.",
+          "hint": "never / when I was"
+        },
+        {
+          "prompt": "Công ty đã mở văn phòng mới ở Huế vào tháng trước, và từ đó chúng tôi đã tuyển thêm mười nhân viên.",
+          "answers": [
+            "The company opened a new office in Hue last month and since then we have hired ten more employees",
+            "The company opened a new office in Hue last month and since then we’ve hired ten more employees",
+            "The company opened a new office in Hue last month and since then we've hired ten more employees",
+            "The company opened a new office in Hue last month and since then we have recruited ten more employees",
+            "The company opened a new office in Hue last month and since then we’ve recruited ten more employees",
+            "The company opened a new office in Hue last month and since then we've recruited ten more employees",
+            "The company opened a new office in Hue last month and since then we have hired ten new employees",
+            "The company opened a new office in Hue last month and since then we’ve hired ten new employees",
+            "The company opened a new office in Hue last month and since then we've hired ten new employees",
+            "The company opened a new office in Hue last month and since then we have hired ten more staff",
+            "The company opened a new office in Hue last month and since then we’ve hired ten more staff",
+            "The company opened a new office in Hue last month and since then we've hired ten more staff",
+            "The company opened a new branch in Hue last month and since then we have hired ten more employees",
+            "The company opened a new branch in Hue last month and since then we’ve hired ten more employees",
+            "The company opened a new branch in Hue last month and since then we've hired ten more employees",
+            "The company opened a new office in Hue last month and we have hired ten more employees since then",
+            "The company opened a new office in Hue last month and we’ve hired ten more employees since then",
+            "The company opened a new office in Hue last month and we've hired ten more employees since then"
+          ],
+          "modelAnswer": "The company opened a new office in Hue last month, and since then we have hired ten more employees.",
+          "hint": "opened / since then have hired"
+        },
+        {
+          "prompt": "Bạn đã sống ở đây bao lâu rồi, và bạn chuyển đến đây khi nào?",
+          "answers": [
+            "How long have you lived here and when did you move here",
+            "How long’ve you lived here and when did you move here",
+            "How long have you been living here and when did you move here",
+            "How long have you lived here and when did you move in",
+            "How long have you lived here and when did you move to this place"
+          ],
+          "modelAnswer": "How long have you lived here, and when did you move here?",
+          "hint": "have lived / did you move"
+        },
+        {
+          "prompt": "Tuần này tôi đã họp ba lần, nhưng hôm qua tôi không họp cuộc nào.",
+          "answers": [
+            "I have had three meetings this week but I did not have any meetings yesterday",
+            "I’ve had three meetings this week but I did not have any meetings yesterday",
+            "I've had three meetings this week but I did not have any meetings yesterday",
+            "I have had three meetings this week but I didn’t have any meetings yesterday",
+            "I’ve had three meetings this week but I didn’t have any meetings yesterday",
+            "I've had three meetings this week but I didn’t have any meetings yesterday",
+            "I have had three meetings this week but I didn’t have a meeting yesterday",
+            "I have had three meetings this week but I didn't have a meeting yesterday",
+            "I have had three meetings this week but I did not have a meeting yesterday",
+            "I’ve had three meetings this week but I didn’t have a meeting yesterday",
+            "I’ve had three meetings this week but I didn't have a meeting yesterday",
+            "I’ve had three meetings this week but I did not have a meeting yesterday",
+            "I've had three meetings this week but I didn’t have a meeting yesterday",
+            "I've had three meetings this week but I didn't have a meeting yesterday",
+            "I've had three meetings this week but I did not have a meeting yesterday",
+            "I have had three meetings this week but yesterday I didn’t have any",
+            "I have had three meetings this week but yesterday I didn't have any",
+            "I have had three meetings this week but yesterday I did not have any",
+            "I’ve had three meetings this week but yesterday I didn’t have any",
+            "I’ve had three meetings this week but yesterday I didn't have any",
+            "I’ve had three meetings this week but yesterday I did not have any",
+            "I've had three meetings this week but yesterday I didn’t have any",
+            "I've had three meetings this week but yesterday I didn't have any",
+            "I've had three meetings this week but yesterday I did not have any",
+            "I have had three meetings this week but yesterday I didn’t have any meetings",
+            "I have had three meetings this week but yesterday I didn't have any meetings",
+            "I have had three meetings this week but yesterday I did not have any meetings",
+            "I’ve had three meetings this week but yesterday I didn’t have any meetings",
+            "I’ve had three meetings this week but yesterday I didn't have any meetings",
+            "I’ve had three meetings this week but yesterday I did not have any meetings",
+            "I've had three meetings this week but yesterday I didn’t have any meetings",
+            "I've had three meetings this week but yesterday I didn't have any meetings",
+            "I've had three meetings this week but yesterday I did not have any meetings",
+            "I have had three meetings this week but I had no meetings yesterday",
+            "I’ve had three meetings this week but I had no meetings yesterday",
+            "I've had three meetings this week but I had no meetings yesterday"
+          ],
+          "modelAnswer": "I have had three meetings this week, but I didn’t have any meetings yesterday.",
+          "hint": "this week / yesterday"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Viết rồi so với câu mẫu. Tự kiểm tra: kinh nghiệm dùng hiện tại hoàn thành, chi tiết có mốc dùng quá khứ đơn; không có ago, yesterday, last… trong câu hiện tại hoàn thành.",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 1: Have you ever travelled abroad? Trả lời 3 đến 4 câu: mở bằng hiện tại hoàn thành, kể chi tiết bằng quá khứ đơn.",
+          "rubric": "Câu đầu: have (never) been / travelled; các câu sau: went, stayed, enjoyed + mốc thời gian. Đúng V2, V3. Không có yesterday/ago trong câu have/has.",
+          "sample": "Yes, I have travelled abroad twice. I went to Thailand with my family in 2022, and we stayed in Bangkok for a week. I loved the food there, so I would like to go back one day."
+        },
+        {
+          "prompt": "IELTS Speaking Part 2: Describe a skill you have learned. Viết 5 câu: kỹ năng gì, bạn đã học bao lâu (hiện tại hoàn thành), bạn bắt đầu thế nào (quá khứ đơn).",
+          "rubric": "Có ít nhất hai câu hiện tại hoàn thành (for/since/so far) và hai câu quá khứ đơn (when I started, last year, a teacher taught me).",
+          "sample": "I have learned to play the guitar for about three years. I started when my cousin gave me his old guitar in 2022. At first, I practised only ten minutes a day, but now I practise an hour. I have played in two school concerts so far, and I have made many friends through music."
+        },
+        {
+          "prompt": "IELTS Writing Task 1: Viết 3 câu mô tả biểu đồ cho thấy số người dùng Internet ở một thành phố: năm 2010 là 20%, đến 2020 là 80% (dùng hiện tại hoàn thành cho xu hướng đến nay và quá khứ đơn cho mốc năm).",
+          "rubric": "Có since / over the last decade + has increased; câu mốc năm dùng was / rose to (quá khứ đơn).",
+          "sample": "In 2010, only 20% of residents used the Internet. Since then, the figure has risen steadily, and it reached 80% in 2020. The number of users has more than tripled over the last ten years."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án kiểu TOEIC Part 5 và IELTS",
+      "instruction": "Chia động từ trong ngoặc ở quá khứ đơn hoặc hiện tại hoàn thành.",
+      "items": [
+        {
+          "prompt": "The board ___ (approve) the budget at last Tuesday’s meeting.",
+          "answers": [
+            "approved"
+          ],
+          "explanation": "last Tuesday → approved."
+        },
+        {
+          "prompt": "Since the merger, our customer base ___ (expand) by thirty percent.",
+          "answers": [
+            "has expanded",
+            "’s expanded",
+            "'s expanded",
+            "has grown",
+            "has increased"
+          ],
+          "explanation": "Since the merger → has expanded."
+        },
+        {
+          "prompt": "Ms. Kim ___ (join) the marketing department in 2019 and has led it since 2022.",
+          "answers": [
+            "joined"
+          ],
+          "explanation": "in 2019 → joined."
+        },
+        {
+          "prompt": "Production ___ (not / return) to normal since the power cut.",
+          "answers": [
+            "hasn’t returned",
+            "hasn't returned",
+            "has not returned"
+          ],
+          "explanation": "since + việc còn đến nay → hasn’t returned."
+        },
+        {
+          "prompt": "Last year the government ___ (introduce) a new recycling policy.",
+          "answers": [
+            "introduced"
+          ],
+          "explanation": "Last year → introduced."
+        },
+        {
+          "prompt": "So far this quarter, the team ___ (exceed) its sales target twice.",
+          "answers": [
+            "has exceeded",
+            "’s exceeded",
+            "'s exceeded"
+          ],
+          "explanation": "So far this quarter → has exceeded."
+        }
+      ]
+    }
+  ]
+}

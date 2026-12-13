@@ -1,0 +1,1030 @@
+{
+  "id": "b1-32-menh-de-quan-he-xac-dinh",
+  "slug": "menh-de-quan-he-xac-dinh",
+  "title": "Bài 32: Mệnh đề quan hệ xác định (who, which, that)",
+  "level": "B1",
+  "order": 32,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Mệnh đề quan hệ: gắn thêm thông tin cho danh từ",
+      "body": "Relative clause. Thay vì hai câu ngắn (*I have a friend. She works in a bank.*), ta nối thành một câu: **I have a friend who works in a bank.** Phần **who works in a bank** là mệnh đề quan hệ, đứng ngay sau danh từ nó bổ nghĩa và cho biết **người nào / vật nào**.\nTiếng Việt dùng “mà, người mà, cái mà”. Tiếng Anh dùng **who, which, that**."
+    },
+    {
+      "type": "table",
+      "title": "Chọn who, which hay that",
+      "headers": [
+        "Từ",
+        "Dùng cho",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "**who**",
+          "**người**",
+          "The woman **who** called you is my aunt."
+        ],
+        [
+          "**which**",
+          "**vật, sự việc**",
+          "The laptop **which** I bought is fast."
+        ],
+        [
+          "**that**",
+          "người **hoặc** vật",
+          "The man **that** lives next door is a doctor. / The book **that** I read was long."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Cách dùng: xác định danh từ nào",
+      "body": "Mệnh đề quan hệ **xác định** (defining) cho biết chính xác ta nói về ai, cái nào. **Không có dấu phẩy** trước nó. Bỏ nó đi thì câu thiếu nghĩa."
+    },
+    {
+      "type": "example",
+      "en": "The girl who sits next to me is Lan.",
+      "vi": "Cô gái ngồi cạnh tôi là Lan.",
+      "note": "không có Who…, ta không biết cô gái nào"
+    },
+    {
+      "type": "example",
+      "en": "This is the book which changed my life.",
+      "vi": "Đây là cuốn sách đã thay đổi cuộc đời tôi."
+    },
+    {
+      "type": "example",
+      "en": "I like people that make me laugh.",
+      "vi": "Tôi thích những người làm tôi cười."
+    },
+    {
+      "type": "text",
+      "title": "Who/which/that làm chủ ngữ: không thể bỏ",
+      "body": "Khi who/which/that **đứng ngay trước động từ** (nó là chủ ngữ của mệnh đề), bắt buộc phải có."
+    },
+    {
+      "type": "example",
+      "en": "The teacher who taught me English is retired.",
+      "vi": "Thầy giáo dạy tôi tiếng Anh đã nghỉ hưu."
+    },
+    {
+      "type": "example",
+      "en": "I need a phone that has a good camera.",
+      "vi": "Tôi cần một chiếc điện thoại có camera tốt."
+    },
+    {
+      "type": "text",
+      "title": "Who/which/that làm tân ngữ: có thể bỏ",
+      "body": "Khi sau who/which/that là **chủ ngữ mới** (I, she, we, the manager…), từ này là tân ngữ và có thể bỏ trong cả văn nói và văn viết."
+    },
+    {
+      "type": "example",
+      "en": "The film (which / that) we watched was boring.",
+      "vi": "Bộ phim chúng tôi xem rất chán.",
+      "note": "có thể bỏ which/that"
+    },
+    {
+      "type": "example",
+      "en": "The man (who / that) I met is a doctor.",
+      "vi": "Người đàn ông tôi gặp là bác sĩ.",
+      "note": "có thể bỏ who/that"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Mẹo kiểm tra",
+      "body": "Nhìn từ **ngay sau who/which/that**. Là **động từ** → đây là chủ ngữ, **không được bỏ**. Là **chủ ngữ mới** (I, we, she…) → đây là tân ngữ, **có thể bỏ**."
+    },
+    {
+      "type": "text",
+      "title": "Không thêm đại từ thừa",
+      "body": "Tiếng Việt nói “cuốn sách mà tôi đọc **nó**”. Tiếng Anh **không** nhắc lại đại từ."
+    },
+    {
+      "type": "example",
+      "en": "The book that I read was long.",
+      "vi": "Cuốn sách tôi đọc rất dài.",
+      "note": "không nói: that I read it"
+    },
+    {
+      "type": "table",
+      "title": "Sai thường gặp",
+      "headers": [
+        "Sai",
+        "Đúng"
+      ],
+      "rows": [
+        [
+          "The book which I read it was long.",
+          "The book **which I read** was long."
+        ],
+        [
+          "The woman who she lives here is my aunt.",
+          "The woman **who lives** here is my aunt."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Where và whose (biết thêm)",
+      "body": "**where** thay cho nơi chốn: *The café where we met is closed.* **whose** chỉ sở hữu: *The man whose car was stolen called the police.*"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Speaking Part 1, 2:** “I live in a flat which is close to my school”, “Describe a person who has influenced you”. Mệnh đề quan hệ giúp câu dài và tự nhiên hơn (tăng điểm Grammatical Range). **IELTS Writing Task 2:** “People who live in cities…”. **TOEIC Part 5:** chọn who / which / that (“Employees who work overtime…”)."
+    },
+    {
+      "type": "table",
+      "title": "Từ hay gặp khi thi (cấp B1)",
+      "headers": [
+        "Từ / cụm",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "employee",
+          "nhân viên",
+          "Employees who work late get a bonus."
+        ],
+        [
+          "applicant",
+          "người nộp đơn",
+          "The applicant who has the most experience will win."
+        ],
+        [
+          "colleague",
+          "đồng nghiệp",
+          "She is a colleague who always helps me."
+        ],
+        [
+          "device",
+          "thiết bị",
+          "I use a device that tracks my sleep."
+        ],
+        [
+          "influence",
+          "ảnh hưởng",
+          "He is a person who influenced me a lot."
+        ],
+        [
+          "facility",
+          "cơ sở vật chất",
+          "The gym is a facility which all staff can use."
+        ],
+        [
+          "neighbourhood",
+          "khu phố",
+          "I live in a neighbourhood that is quiet."
+        ],
+        [
+          "environment",
+          "môi trường",
+          "Cars which use petrol harm the environment."
+        ],
+        [
+          "role model",
+          "hình mẫu",
+          "My mother is a role model who inspires me."
+        ],
+        [
+          "be famous for",
+          "nổi tiếng vì",
+          "It is a city which is famous for its food."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "The man which lives next door is a doctor.",
+          "The man **who** (hoặc that) lives next door…",
+          "Người → who/that, không dùng which."
+        ],
+        [
+          "The book who I read was long.",
+          "The book **which / that** I read was long.",
+          "Vật → which/that."
+        ],
+        [
+          "The girl who she sits next to me is Lan.",
+          "The girl **who sits** next to me is Lan.",
+          "Không nhắc lại đại từ she."
+        ],
+        [
+          "This is the phone that I bought it.",
+          "This is the phone **that I bought**.",
+          "Không có it ở cuối."
+        ],
+        [
+          "The people who lives here are friendly.",
+          "The people who **live** here are friendly.",
+          "Động từ hòa theo danh từ đứng trước (people → live)."
+        ],
+        [
+          "The woman, who lives next door, … (khi cần xác định)",
+          "The woman **who lives next door** …",
+          "Mệnh đề xác định không có dấu phẩy."
+        ],
+        [
+          "I met a man whose he is a pilot.",
+          "I met a man **who is** a pilot.",
+          "who thay chủ ngữ; whose chỉ sở hữu."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Từ",
+        "Thay cho",
+        "Có thể bỏ khi là tân ngữ?",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "who",
+          "người",
+          "Có",
+          "The man (who) I met is kind."
+        ],
+        [
+          "which",
+          "vật",
+          "Có",
+          "The film (which) I saw was good."
+        ],
+        [
+          "that",
+          "người hoặc vật",
+          "Có",
+          "The book (that) I read was long."
+        ],
+        [
+          "where",
+          "nơi chốn",
+          "—",
+          "The place where we met is closed."
+        ],
+        [
+          "whose",
+          "sở hữu",
+          "Không",
+          "The woman whose bag was stolen is upset."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Ghi nhớ",
+      "body": "**who** cho người, **which** cho vật, **that** cho cả hai. Đặt mệnh đề quan hệ **ngay sau danh từ** cần bổ nghĩa. Không nhắc lại đại từ. Từ làm **chủ ngữ** thì giữ, từ làm **tân ngữ** thì có thể bỏ."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Chạm vào từ nối đúng",
+      "instruction": "Chạm vào who, which hoặc that trong câu.",
+      "items": [
+        {
+          "sentence": "The woman who called you is my aunt.",
+          "answerIndex": 2,
+          "explanation": "who thay cho người (the woman)."
+        },
+        {
+          "sentence": "The laptop which I bought is fast.",
+          "answerIndex": 2,
+          "explanation": "which thay cho vật (the laptop)."
+        },
+        {
+          "sentence": "I know a man that speaks five languages.",
+          "answerIndex": 4,
+          "explanation": "that có thể thay cho người."
+        },
+        {
+          "sentence": "This is the film that won an award.",
+          "answerIndex": 4,
+          "explanation": "that thay cho vật (the film)."
+        },
+        {
+          "sentence": "She is the teacher who helped me.",
+          "answerIndex": 4,
+          "explanation": "who → người."
+        },
+        {
+          "sentence": "The book which she gave me is old.",
+          "answerIndex": 2,
+          "explanation": "which → vật."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Who, which hay that?",
+      "instruction": "Chọn đáp án đúng.",
+      "items": [
+        {
+          "prompt": "The man ___ lives next door is a doctor.",
+          "options": [
+            "who",
+            "which",
+            "whose"
+          ],
+          "answer": 0,
+          "explanation": "The man là người → who."
+        },
+        {
+          "prompt": "The phone ___ I bought is very cheap.",
+          "options": [
+            "who",
+            "which",
+            "where"
+          ],
+          "answer": 1,
+          "explanation": "The phone là vật → which."
+        },
+        {
+          "prompt": "I like people ___ make me laugh.",
+          "options": [
+            "who",
+            "which",
+            "what"
+          ],
+          "answer": 0,
+          "explanation": "people → who (hoặc that)."
+        },
+        {
+          "prompt": "The café ___ we met is closed.",
+          "options": [
+            "who",
+            "where",
+            "which"
+          ],
+          "answer": 1,
+          "explanation": "Chỉ nơi chốn → where."
+        },
+        {
+          "prompt": "The woman ___ bag was stolen called the police.",
+          "options": [
+            "who",
+            "whose",
+            "which"
+          ],
+          "answer": 1,
+          "explanation": "Sở hữu (cái túi của người phụ nữ) → whose."
+        },
+        {
+          "prompt": "This is the book ___ changed my life.",
+          "options": [
+            "who",
+            "that",
+            "where"
+          ],
+          "answer": 1,
+          "explanation": "Vật → that/which; ở đây that."
+        },
+        {
+          "prompt": "The students ___ study hard usually pass.",
+          "options": [
+            "who",
+            "which",
+            "whose"
+          ],
+          "answer": 0,
+          "explanation": "students → who."
+        },
+        {
+          "prompt": "The car ___ I want costs a lot.",
+          "options": [
+            "which",
+            "who",
+            "where"
+          ],
+          "answer": 0,
+          "explanation": "The car (vật) → which; bỏ được vì I là chủ ngữ mới."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: điền who / which / that",
+      "instruction": "Gõ một từ (có hai đáp án thì gõ một trong hai).",
+      "items": [
+        {
+          "prompt": "The girl ___ sits next to me is Lan.",
+          "answers": [
+            "who",
+            "that"
+          ],
+          "explanation": "Người → who hoặc that."
+        },
+        {
+          "prompt": "I bought a bag ___ was very cheap.",
+          "answers": [
+            "which",
+            "that"
+          ],
+          "explanation": "Vật → which hoặc that."
+        },
+        {
+          "prompt": "The man ___ I met was kind.",
+          "answers": [
+            "who",
+            "that",
+            "whom"
+          ],
+          "explanation": "Người, là tân ngữ → who/that (bỏ được)."
+        },
+        {
+          "prompt": "She works for a company ___ makes shoes.",
+          "answers": [
+            "which",
+            "that"
+          ],
+          "explanation": "Vật (company) → which/that."
+        },
+        {
+          "prompt": "These are the students ___ won the prize.",
+          "answers": [
+            "who",
+            "that"
+          ],
+          "explanation": "Người → who/that."
+        },
+        {
+          "prompt": "Is this the film ___ you told me about?",
+          "answers": [
+            "which",
+            "that"
+          ],
+          "explanation": "Vật → which/that."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền vào email tuyển dụng (TOEIC Part 6)",
+      "instruction": "Công ty đăng thông báo tuyển dụng. Điền who, which, that, where hoặc whose. Có chỗ chấp nhận hai đáp án.",
+      "items": [
+        {
+          "prompt": "We are looking for a person ___ has experience in sales.",
+          "answers": [
+            "who",
+            "that"
+          ],
+          "explanation": "person → who/that."
+        },
+        {
+          "prompt": "The candidate ___ we choose will start in March.",
+          "answers": [
+            "who",
+            "that",
+            "whom"
+          ],
+          "explanation": "Tân ngữ: who/that/whom."
+        },
+        {
+          "prompt": "You will work in an office ___ is close to the city centre.",
+          "answers": [
+            "which",
+            "that"
+          ],
+          "explanation": "office (vật) làm chủ ngữ → which/that."
+        },
+        {
+          "prompt": "Our company has a training programme ___ helps new staff.",
+          "answers": [
+            "which",
+            "that"
+          ],
+          "explanation": "programme → which/that."
+        },
+        {
+          "prompt": "The manager ___ team is the biggest will give a short talk.",
+          "answers": [
+            "whose"
+          ],
+          "explanation": "Sở hữu → whose."
+        },
+        {
+          "prompt": "Employees ___ complete the course will receive a certificate.",
+          "answers": [
+            "who",
+            "that"
+          ],
+          "explanation": "Employees → who/that."
+        },
+        {
+          "prompt": "The building ___ our office is located is very modern.",
+          "answers": [
+            "where"
+          ],
+          "explanation": "Nơi chốn → where."
+        },
+        {
+          "prompt": "Please send your CV to the person ___ name is on the form.",
+          "answers": [
+            "whose"
+          ],
+          "explanation": "whose name = tên của người đó."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu",
+      "instruction": "Sắp xếp các từ thành câu đúng.",
+      "items": [
+        {
+          "prompt": "Người đàn ông sống bên cạnh là bác sĩ.",
+          "words": [
+            "The",
+            "man",
+            "who",
+            "lives",
+            "next",
+            "door",
+            "is",
+            "a",
+            "doctor"
+          ],
+          "answer": "The man who lives next door is a doctor",
+          "explanation": "Who đứng ngay sau danh từ."
+        },
+        {
+          "prompt": "Đây là cuốn sách đã thay đổi cuộc đời tôi.",
+          "words": [
+            "This",
+            "is",
+            "the",
+            "book",
+            "that",
+            "changed",
+            "my",
+            "life"
+          ],
+          "answer": "This is the book that changed my life",
+          "explanation": "that + động từ."
+        },
+        {
+          "prompt": "Tôi thích những người làm tôi cười.",
+          "words": [
+            "I",
+            "like",
+            "people",
+            "who",
+            "make",
+            "me",
+            "laugh"
+          ],
+          "answer": "I like people who make me laugh",
+          "explanation": "people → who make."
+        },
+        {
+          "prompt": "Nhà hàng chúng tôi gặp nhau đã đóng cửa.",
+          "words": [
+            "The",
+            "restaurant",
+            "where",
+            "we",
+            "met",
+            "is",
+            "closed"
+          ],
+          "answer": "The restaurant where we met is closed",
+          "explanation": "where = nơi chốn."
+        },
+        {
+          "prompt": "Cô ấy là giáo viên đã dạy tôi tiếng Anh.",
+          "words": [
+            "She",
+            "is",
+            "the",
+            "teacher",
+            "who",
+            "taught",
+            "me",
+            "English"
+          ],
+          "answer": "She is the teacher who taught me English",
+          "explanation": "who taught."
+        },
+        {
+          "prompt": "Chiếc điện thoại tôi mua rất rẻ.",
+          "words": [
+            "The",
+            "phone",
+            "which",
+            "I",
+            "bought",
+            "was",
+            "very",
+            "cheap"
+          ],
+          "answer": "The phone which I bought was very cheap",
+          "explanation": "which + chủ ngữ mới."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa (hoặc bỏ từ thừa).",
+      "items": [
+        {
+          "sentence": "The man which lives next door is a doctor.",
+          "wrongIndex": 2,
+          "correction": "who",
+          "explanation": "Người → who (hoặc that).",
+          "accepted": [
+            "who",
+            "that",
+            "The man who lives next door is a doctor."
+          ]
+        },
+        {
+          "sentence": "The book who I read was long.",
+          "wrongIndex": 2,
+          "correction": "which",
+          "explanation": "Vật → which/that.",
+          "accepted": [
+            "which",
+            "that",
+            "The book which I read was long."
+          ]
+        },
+        {
+          "sentence": "The girl who she sits next to me is Lan.",
+          "wrongIndex": 3,
+          "correction": "bỏ she",
+          "explanation": "Không nhắc lại đại từ.",
+          "remove": true
+        },
+        {
+          "sentence": "This is the phone that I bought it.",
+          "wrongIndex": 7,
+          "correction": "bỏ it",
+          "explanation": "Không nhắc lại tân ngữ.",
+          "remove": true
+        },
+        {
+          "sentence": "The people who lives here are friendly.",
+          "wrongIndex": 3,
+          "correction": "live",
+          "explanation": "people → live.",
+          "accepted": [
+            "live",
+            "The people who live here are friendly."
+          ]
+        },
+        {
+          "sentence": "He is the man which I told you about.",
+          "wrongIndex": 4,
+          "correction": "who",
+          "explanation": "Người → who/that.",
+          "accepted": [
+            "who",
+            "that",
+            "whom",
+            "He is the man who I told you about."
+          ]
+        },
+        {
+          "sentence": "I like the film who we watched.",
+          "wrongIndex": 4,
+          "correction": "which",
+          "explanation": "Vật → which/that.",
+          "accepted": [
+            "which",
+            "that",
+            "I like the film which we watched."
+          ]
+        },
+        {
+          "sentence": "The café which we met is closed.",
+          "wrongIndex": 2,
+          "correction": "where",
+          "explanation": "Nơi chốn → where.",
+          "accepted": [
+            "where",
+            "The café where we met is closed."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: nối hai câu thành một",
+      "instruction": "Gõ từ nối còn thiếu (who / which / that / whose / where).",
+      "items": [
+        {
+          "prompt": "I have a friend. She speaks four languages. → I have a friend ___ speaks four languages.",
+          "answers": [
+            "who",
+            "that"
+          ],
+          "explanation": "Người → who/that."
+        },
+        {
+          "prompt": "It is a gadget. It tracks your sleep. → It is a gadget ___ tracks your sleep.",
+          "answers": [
+            "which",
+            "that"
+          ],
+          "explanation": "Vật → which/that."
+        },
+        {
+          "prompt": "That is the man. His car was stolen. → That is the man ___ car was stolen.",
+          "answers": [
+            "whose"
+          ],
+          "explanation": "Sở hữu → whose."
+        },
+        {
+          "prompt": "This is the town. I was born there. → This is the town ___ I was born.",
+          "answers": [
+            "where"
+          ],
+          "explanation": "Nơi chốn → where."
+        },
+        {
+          "prompt": "The girl is my sister. You met her. → The girl ___ you met is my sister.",
+          "answers": [
+            "who",
+            "that",
+            "whom"
+          ],
+          "explanation": "Tân ngữ → who/that."
+        },
+        {
+          "prompt": "The report is on my desk. It explains the problem. → The report ___ explains the problem is on my desk.",
+          "answers": [
+            "which",
+            "that"
+          ],
+          "explanation": "Vật → which/that."
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch câu dài",
+      "instruction": "Dịch sang tiếng Anh, dùng who / which / that / where / whose. Viết tắt hay viết đủ đều được.",
+      "items": [
+        {
+          "prompt": "Người đàn ông ngồi cạnh tôi trên máy bay là một nhà báo nổi tiếng.",
+          "answers": [
+            "The man who sat next to me on the plane was a famous journalist",
+            "The man who was sitting next to me on the plane was a famous journalist",
+            "The man that sat next to me on the plane was a famous journalist",
+            "The man that was sitting next to me on the plane was a famous journalist",
+            "The man who sat next to me on the flight was a famous journalist",
+            "The man that sat next to me on the flight was a famous journalist",
+            "The man sitting next to me on the plane was a famous journalist",
+            "The man who sat beside me on the plane was a famous journalist"
+          ],
+          "modelAnswer": "The man who sat next to me on the plane was a famous journalist.",
+          "hint": "who + động từ"
+        },
+        {
+          "prompt": "Tôi đang tìm một công việc cho tôi cơ hội học hỏi và phát triển.",
+          "answers": [
+            "I am looking for a job that gives me a chance to learn and grow",
+            "I am looking for a job which gives me a chance to learn and grow",
+            "I’m looking for a job that gives me a chance to learn and grow",
+            "I’m looking for a job which gives me a chance to learn and grow",
+            "I am looking for a job that gives me the chance to learn and develop",
+            "I am looking for a job which gives me the chance to learn and develop",
+            "I am looking for a job that gives me an opportunity to learn and grow",
+            "I am looking for a job which gives me an opportunity to learn and grow",
+            "I am looking for a job that gives me the opportunity to learn and grow",
+            "I am looking for a job which gives me the opportunity to learn and grow",
+            "I’m looking for a job that gives me an opportunity to learn and grow",
+            "I’m looking for a job which gives me an opportunity to learn and grow",
+            "I’m looking for a job that gives me the opportunity to learn and develop",
+            "I’m looking for a job which gives me the opportunity to learn and develop",
+            "I am looking for a job that gives me an opportunity to learn and develop",
+            "I am looking for a job which gives me an opportunity to learn and develop"
+          ],
+          "modelAnswer": "I am looking for a job that gives me an opportunity to learn and grow.",
+          "hint": "that gives"
+        },
+        {
+          "prompt": "Công ty cần một nhân viên biết nói tiếng Nhật và đã có ít nhất hai năm kinh nghiệm.",
+          "answers": [
+            "The company needs an employee who can speak Japanese and has at least two years of experience",
+            "The company needs an employee who can speak Japanese and has at least two years’ experience",
+            "The company needs an employee that can speak Japanese and has at least two years of experience",
+            "The company needs an employee that can speak Japanese and has at least two years’ experience",
+            "The company needs a staff member who can speak Japanese and has at least two years of experience",
+            "The company needs an employee who speaks Japanese and has at least two years of experience",
+            "The company needs an employee who speaks Japanese and has at least two years’ experience",
+            "The company needs an employee that speaks Japanese and has at least two years of experience",
+            "The company is looking for an employee who can speak Japanese and has at least two years of experience",
+            "The company is looking for an employee who speaks Japanese and has at least two years of experience"
+          ],
+          "modelAnswer": "The company needs an employee who can speak Japanese and has at least two years of experience.",
+          "hint": "who … and has"
+        },
+        {
+          "prompt": "Thành phố nơi tôi sinh ra nổi tiếng với món ăn đường phố.",
+          "answers": [
+            "The city where I was born is famous for its street food",
+            "The city where I was born is famous for street food",
+            "The city that I was born in is famous for its street food",
+            "The city which I was born in is famous for its street food",
+            "The city in which I was born is famous for its street food",
+            "The town where I was born is famous for its street food",
+            "The town where I was born is famous for street food"
+          ],
+          "modelAnswer": "The city where I was born is famous for its street food.",
+          "hint": "where"
+        },
+        {
+          "prompt": "Cô ấy là người phụ nữ có con trai vừa thắng giải nhất cuộc thi toán.",
+          "answers": [
+            "She is the woman whose son has just won first prize in the maths competition",
+            "She is the woman whose son has just won first prize in the math competition",
+            "She is the woman whose son just won first prize in the maths competition",
+            "She is the woman whose son has just won the first prize in the maths competition",
+            "She is the woman whose son has just won first prize in the mathematics competition",
+            "She is the woman whose son just won first prize in the math competition",
+            "She is the woman whose son has just won first place in the maths competition",
+            "She is the woman whose son has just won first place in the math competition",
+            "She is the woman whose son just won first place in the maths competition"
+          ],
+          "modelAnswer": "She is the woman whose son has just won first prize in the maths competition.",
+          "hint": "whose"
+        },
+        {
+          "prompt": "Những người sống ở thành phố lớn thường phải đối mặt với tiếng ồn và ô nhiễm.",
+          "answers": [
+            "People who live in big cities often have to deal with noise and pollution",
+            "People who live in big cities often have to face noise and pollution",
+            "People who live in large cities often have to deal with noise and pollution",
+            "People who live in large cities often have to face noise and pollution",
+            "People who live in big cities often face noise and pollution",
+            "People who live in large cities often face noise and pollution",
+            "People that live in big cities often have to deal with noise and pollution",
+            "People that live in big cities often have to face noise and pollution",
+            "People who live in big cities often have to cope with noise and pollution",
+            "People who live in big cities often suffer from noise and pollution",
+            "People who live in large cities often suffer from noise and pollution"
+          ],
+          "modelAnswer": "People who live in big cities often have to deal with noise and pollution.",
+          "hint": "IELTS Writing: who live"
+        },
+        {
+          "prompt": "Chiếc máy in mà chúng tôi mua tháng trước đã bị hỏng.",
+          "answers": [
+            "The printer that we bought last month has broken down",
+            "The printer which we bought last month has broken down",
+            "The printer we bought last month has broken down",
+            "The printer that we bought last month is broken",
+            "The printer which we bought last month is broken",
+            "The printer we bought last month is broken",
+            "The printer that we bought last month has stopped working",
+            "The printer which we bought last month has stopped working",
+            "The printer we bought last month has stopped working",
+            "The printer that we bought last month doesn’t work",
+            "The printer that we bought last month does not work"
+          ],
+          "modelAnswer": "The printer we bought last month has broken down.",
+          "hint": "tân ngữ: có thể bỏ that/which"
+        },
+        {
+          "prompt": "Tôi thích làm việc với những đồng nghiệp biết lắng nghe và luôn sẵn sàng giúp đỡ.",
+          "answers": [
+            "I like working with colleagues who listen and are always ready to help",
+            "I like working with colleagues who listen and are always willing to help",
+            "I like working with colleagues who listen well and are always ready to help",
+            "I like working with colleagues who can listen and are always ready to help",
+            "I like working with colleagues that listen and are always ready to help",
+            "I like working with colleagues that listen and are always willing to help",
+            "I like to work with colleagues who listen and are always ready to help",
+            "I like to work with colleagues who listen and are always willing to help",
+            "I like working with coworkers who listen and are always ready to help",
+            "I like working with coworkers who listen and are always willing to help",
+            "I enjoy working with colleagues who listen and are always ready to help"
+          ],
+          "modelAnswer": "I like working with colleagues who listen and are always ready to help.",
+          "hint": "who … and are"
+        },
+        {
+          "prompt": "Đây là ứng dụng mà tôi dùng để học từ vựng mỗi ngày.",
+          "answers": [
+            "This is the app that I use to learn vocabulary every day",
+            "This is the app which I use to learn vocabulary every day",
+            "This is the app I use to learn vocabulary every day",
+            "This is the application that I use to learn vocabulary every day",
+            "This is the application which I use to learn vocabulary every day",
+            "This is the application I use to learn vocabulary every day",
+            "This is the app that I use to learn new words every day",
+            "This is the app which I use to learn new words every day",
+            "This is the app I use to learn new words every day",
+            "This is the app that I use for learning vocabulary every day",
+            "This is the app I use for learning vocabulary every day"
+          ],
+          "modelAnswer": "This is the app I use to learn vocabulary every day.",
+          "hint": "bỏ được vì I là chủ ngữ mới"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Viết rồi so với câu mẫu. Tự kiểm tra: who/which/that đúng loại danh từ? Mệnh đề đứng ngay sau danh từ? Không nhắc lại đại từ thừa?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 2: Describe a person who has influenced you. Viết 4 đến 5 câu, có ít nhất ba mệnh đề quan hệ (who, which, that, whose).",
+          "rubric": "Có ít nhất ba mệnh đề quan hệ đúng; who cho người; không nhắc lại đại từ thừa; có lý do ảnh hưởng.",
+          "sample": "The person who has influenced me most is my English teacher. She is a woman who never gives up, and she taught me skills that I still use today. She also recommended books which improved my vocabulary. Her advice, which I still remember, made me a more confident learner."
+        },
+        {
+          "prompt": "IELTS Speaking Part 1: Describe your home or neighbourhood. Viết 3 đến 4 câu có who / which / where.",
+          "rubric": "Có mệnh đề với where hoặc which; thông tin cụ thể (gần trường, hàng xóm, tiện ích).",
+          "sample": "I live in a flat which is close to the city centre. It is in a neighbourhood where everything is convenient. My neighbours, who are very friendly, often say hello in the lift."
+        },
+        {
+          "prompt": "IELTS Writing Task 2: Viết 3 câu mở đầu về những người làm việc tại nhà, dùng who và that.",
+          "rubric": "Dùng who cho người; that/which cho vật; câu học thuật rõ ràng.",
+          "sample": "People who work from home often save time that they would spend commuting. However, employees who rarely meet colleagues may feel isolated. This is a problem that many companies now need to solve."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án kiểu TOEIC Part 5 và IELTS",
+      "instruction": "Điền who / which / that / where / whose.",
+      "items": [
+        {
+          "prompt": "Candidates ___ submit their applications late will not be considered.",
+          "answers": [
+            "who",
+            "that"
+          ],
+          "explanation": "Candidates → who/that."
+        },
+        {
+          "prompt": "The software ___ our team developed has been downloaded by thousands of users.",
+          "answers": [
+            "which",
+            "that"
+          ],
+          "explanation": "software → which/that."
+        },
+        {
+          "prompt": "The consultant ___ report we reviewed will join us on Tuesday.",
+          "answers": [
+            "whose"
+          ],
+          "explanation": "report của chuyên gia → whose."
+        },
+        {
+          "prompt": "This is the hall ___ the annual conference will be held.",
+          "answers": [
+            "where"
+          ],
+          "explanation": "Nơi chốn → where."
+        },
+        {
+          "prompt": "Citizens ___ recycle regularly help to protect the environment.",
+          "answers": [
+            "who",
+            "that"
+          ],
+          "explanation": "Citizens → who/that."
+        },
+        {
+          "prompt": "A factor ___ affects the price of oil is the level of demand.",
+          "answers": [
+            "which",
+            "that"
+          ],
+          "explanation": "A factor → which/that."
+        }
+      ]
+    }
+  ]
+}
