@@ -1,0 +1,1464 @@
+{
+  "id": "a2-26-have-to-must-should",
+  "slug": "have-to-must-should",
+  "title": "Bài 26: Have to, must, should (nghĩa vụ và lời khuyên)",
+  "level": "A2",
+  "order": 26,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Ba cách nói “phải” và “nên”",
+      "body": "Tiếng Việt chỉ có “phải” và “nên”. Tiếng Anh phân biệt kỹ hơn: **have to** (bị bắt buộc bởi quy định, hoàn cảnh), **must** (bắt buộc mạnh, thường do người nói hoặc luật) và **should** (nên, lời khuyên). Cả ba đi với **động từ nguyên mẫu không to**; riêng have to có đuôi **to**."
+    },
+    {
+      "type": "table",
+      "title": "So sánh nhanh",
+      "headers": [
+        "",
+        "have to",
+        "must",
+        "should"
+      ],
+      "rows": [
+        [
+          "Nghĩa",
+          "phải (hoàn cảnh, quy định bên ngoài)",
+          "phải (mạnh; luật, ý kiến người nói)",
+          "nên (lời khuyên)"
+        ],
+        [
+          "Công thức",
+          "S + have / has to + V",
+          "S + must + V",
+          "S + should + V"
+        ],
+        [
+          "Phủ định",
+          "**don’t / doesn’t have to** = không cần",
+          "**mustn’t** = cấm",
+          "**shouldn’t** = không nên"
+        ],
+        [
+          "Câu hỏi",
+          "**Do / Does** + S + have to + V?",
+          "(ít dùng) Must I…?",
+          "**Should** + S + V?"
+        ],
+        [
+          "Quá khứ",
+          "**had to** + V",
+          "không có (dùng had to)",
+          "không đổi"
+        ],
+        [
+          "Ví dụ",
+          "I have to get up at five.",
+          "You must wear a seat belt.",
+          "You should see a doctor."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "1. Have to / has to: nghĩa vụ từ hoàn cảnh hoặc quy định",
+      "body": "Với he / she / it dùng **has to**. Câu hỏi và phủ định mượn trợ động từ **do / does / did**, nên động từ chính về nguyên mẫu."
+    },
+    {
+      "type": "example",
+      "en": "I have to get up at five every day.",
+      "vi": "Ngày nào tôi cũng phải dậy lúc năm giờ."
+    },
+    {
+      "type": "example",
+      "en": "She has to work on Saturday.",
+      "vi": "Cô ấy phải đi làm vào thứ Bảy."
+    },
+    {
+      "type": "example",
+      "en": "Do you have to wear a uniform?",
+      "vi": "Bạn có phải mặc đồng phục không?"
+    },
+    {
+      "type": "example",
+      "en": "I had to work late yesterday.",
+      "vi": "Hôm qua tôi phải làm thêm giờ.",
+      "note": "quá khứ: had to"
+    },
+    {
+      "type": "text",
+      "title": "2. Must: bắt buộc mạnh, và MUSTN’T là CẤM",
+      "body": "**Must** dùng cho luật, nội quy, biển báo hoặc điều bạn rất tin là cần. **Mustn’t** nghĩa là **cấm**, không phải “không cần”."
+    },
+    {
+      "type": "example",
+      "en": "You must wear a helmet. It’s the law.",
+      "vi": "Bạn phải đội mũ bảo hiểm. Đó là luật."
+    },
+    {
+      "type": "example",
+      "en": "Visitors mustn’t take photos in the museum.",
+      "vi": "Khách tham quan không được chụp ảnh trong bảo tàng.",
+      "note": "cấm"
+    },
+    {
+      "type": "text",
+      "title": "3. Don’t have to khác mustn’t",
+      "body": "**Don’t / doesn’t have to** = **không cần, không bắt buộc** (làm hay không đều được). **Mustn’t** = **cấm**. Hai cụm này hoàn toàn khác nghĩa."
+    },
+    {
+      "type": "example",
+      "en": "You don’t have to pay. It’s free.",
+      "vi": "Bạn không cần trả tiền. Miễn phí.",
+      "note": "không bắt buộc"
+    },
+    {
+      "type": "example",
+      "en": "You mustn’t park here.",
+      "vi": "Bạn không được đỗ xe ở đây.",
+      "note": "cấm"
+    },
+    {
+      "type": "text",
+      "title": "4. Should: lời khuyên",
+      "body": "Dùng **should / shouldn’t** để khuyên, thường đi với **I think**. Hỏi xin lời khuyên: **Should I…?**"
+    },
+    {
+      "type": "example",
+      "en": "You look tired. You should go to bed early.",
+      "vi": "Trông bạn mệt. Bạn nên đi ngủ sớm.",
+      "note": "I think you should…"
+    },
+    {
+      "type": "example",
+      "en": "You shouldn’t eat so much sugar.",
+      "vi": "Bạn không nên ăn nhiều đường."
+    },
+    {
+      "type": "example",
+      "en": "Should I take an umbrella?",
+      "vi": "Tôi có nên mang ô không?"
+    },
+    {
+      "type": "table",
+      "title": "Dấu hiệu nhận biết",
+      "headers": [
+        "Bạn thấy…",
+        "Dùng",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Luật, nội quy, biển báo, “bắt buộc”",
+          "**must / mustn’t**",
+          "You must stop at a red light."
+        ],
+        [
+          "Lịch, công việc, hoàn cảnh buộc phải",
+          "**have to / has to**",
+          "I have to finish by Friday."
+        ],
+        [
+          "**I think… / Why don’t you…? / It’s a good idea to…**",
+          "**should**",
+          "I think you should call him."
+        ],
+        [
+          "“Không cần”, “không bắt buộc”",
+          "**don’t / doesn’t have to**",
+          "You don’t have to come."
+        ],
+        [
+          "“Cấm”, “không được phép”",
+          "**mustn’t**",
+          "You mustn’t smoke here."
+        ],
+        [
+          "**yesterday, last week** + bắt buộc",
+          "**had to**",
+          "We had to wait."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Từ hay gặp khi thi",
+      "headers": [
+        "Từ / cụm",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "be required to / be obliged to",
+          "bị yêu cầu / buộc phải",
+          "Applicants are required to submit a CV."
+        ],
+        [
+          "regulations / rules / policy",
+          "quy định / nội quy / chính sách",
+          "Company policy says staff must wear ID."
+        ],
+        [
+          "compulsory / mandatory",
+          "bắt buộc",
+          "Attendance is compulsory."
+        ],
+        [
+          "optional",
+          "tùy chọn",
+          "The training is optional."
+        ],
+        [
+          "submit / comply with",
+          "nộp / tuân thủ",
+          "All staff must comply with the rules."
+        ],
+        [
+          "deadline",
+          "hạn chót",
+          "You have to meet the deadline."
+        ],
+        [
+          "advisable / recommend",
+          "nên / khuyên",
+          "It is advisable to book early."
+        ],
+        [
+          "be allowed to / be permitted to",
+          "được phép",
+          "Visitors are not allowed to enter."
+        ],
+        [
+          "safety instructions",
+          "hướng dẫn an toàn",
+          "Passengers must follow the safety instructions."
+        ],
+        [
+          "fine / penalty",
+          "tiền phạt / hình phạt",
+          "You have to pay a fine."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Speaking Part 1 và 3**: Do you have to get up early? What should people do to stay healthy? Trả lời: “I have to get up at six for work. I think people should exercise every day.”\n**TOEIC Part 1, 4, 7**: biển báo và thông báo: “Visitors must sign in at the front desk.” “Employees don’t have to attend the optional workshop.” “Passengers should arrive two hours before departure.”"
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "She must to go now.",
+          "She must go now.",
+          "Sau must không có to."
+        ],
+        [
+          "He have to work today.",
+          "He has to work today.",
+          "He/She/It đi với has to."
+        ],
+        [
+          "He has to goes to school.",
+          "He has to go to school.",
+          "Sau has to là nguyên mẫu."
+        ],
+        [
+          "Do I must pay now?",
+          "Do I have to pay now?",
+          "Must không dùng do/does."
+        ],
+        [
+          "You don’t must smoke here.",
+          "You mustn’t smoke here.",
+          "Phủ định của must là mustn’t."
+        ],
+        [
+          "I should to study more.",
+          "I should study more.",
+          "Sau should không có to."
+        ],
+        [
+          "Yesterday I must work late.",
+          "Yesterday I had to work late.",
+          "Must không có quá khứ → had to."
+        ],
+        [
+          "You mustn’t pay. It’s free.",
+          "You don’t have to pay. It’s free.",
+          "Mustn’t = cấm; “không cần” là don’t have to."
+        ],
+        [
+          "Does she has to wear a uniform?",
+          "Does she have to wear a uniform?",
+          "Sau does: have (nguyên mẫu)."
+        ],
+        [
+          "You should to see a doctor.",
+          "You should see a doctor.",
+          "Should + động từ nguyên mẫu."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Dạng",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Phải (hoàn cảnh)",
+          "have / has to + V",
+          "I have to go."
+        ],
+        [
+          "Phải (mạnh, luật)",
+          "must + V",
+          "You must stop."
+        ],
+        [
+          "Cấm",
+          "mustn’t + V",
+          "You mustn’t talk."
+        ],
+        [
+          "Không cần",
+          "don’t / doesn’t have to + V",
+          "You don’t have to pay."
+        ],
+        [
+          "Nên",
+          "should + V",
+          "You should rest."
+        ],
+        [
+          "Không nên",
+          "shouldn’t + V",
+          "You shouldn’t shout."
+        ],
+        [
+          "Quá khứ của phải",
+          "had to + V",
+          "We had to wait."
+        ],
+        [
+          "Câu hỏi",
+          "Do / Does … have to …? / Should …?",
+          "Does he have to go?"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Ghi nhớ",
+      "body": "Sau **must / should** là động từ nguyên mẫu **không to**. **Don’t have to** = không cần; **mustn’t** = cấm. Quá khứ của “phải” là **had to**."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Nhận biết (rất dễ)",
+      "instruction": "Chạm vào TỪ chính cho biết nghĩa vụ hoặc lời khuyên (must, mustn’t, has / have, don’t, should…).",
+      "items": [
+        {
+          "sentence": "You must wear a seat belt.",
+          "answerIndex": 1,
+          "explanation": "Must: bắt buộc."
+        },
+        {
+          "sentence": "She has to get up at five.",
+          "answerIndex": 1,
+          "explanation": "Has to: phải."
+        },
+        {
+          "sentence": "You should see a doctor.",
+          "answerIndex": 1,
+          "explanation": "Should: lời khuyên."
+        },
+        {
+          "sentence": "Visitors mustn’t take photos here.",
+          "answerIndex": 1,
+          "explanation": "Mustn’t: cấm."
+        },
+        {
+          "sentence": "We don’t have to pay for parking.",
+          "answerIndex": 1,
+          "explanation": "Don’t have to: không cần."
+        },
+        {
+          "sentence": "Do I have to bring my passport?",
+          "answerIndex": 2,
+          "explanation": "Have to: phải."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Chọn đáp án đúng (dễ)",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "You ___ wear a helmet. It is the law.",
+          "options": [
+            "must",
+            "mustn’t",
+            "doesn’t have to"
+          ],
+          "answer": 0,
+          "explanation": "Luật → must."
+        },
+        {
+          "prompt": "She ___ to work on Saturday.",
+          "options": [
+            "have",
+            "has",
+            "must"
+          ],
+          "answer": 1,
+          "explanation": "She → has to."
+        },
+        {
+          "prompt": "You ___ smoke here. It is forbidden.",
+          "options": [
+            "mustn’t",
+            "don’t have to",
+            "have to"
+          ],
+          "answer": 0,
+          "explanation": "Cấm → mustn’t."
+        },
+        {
+          "prompt": "You ___ come early. (không bắt buộc)",
+          "options": [
+            "don’t have to",
+            "mustn’t",
+            "must"
+          ],
+          "answer": 0,
+          "explanation": "Không cần → don’t have to."
+        },
+        {
+          "prompt": "I have a headache. I think I ___ see a doctor.",
+          "options": [
+            "should",
+            "must to",
+            "has to"
+          ],
+          "answer": 0,
+          "explanation": "Lời khuyên → should."
+        },
+        {
+          "prompt": "___ she have to wear a uniform?",
+          "options": [
+            "Does",
+            "Do",
+            "Must to"
+          ],
+          "answer": 0,
+          "explanation": "She → Does."
+        },
+        {
+          "prompt": "We ___ to finish the report by Friday.",
+          "options": [
+            "have",
+            "has",
+            "must"
+          ],
+          "answer": 0,
+          "explanation": "We → have to."
+        },
+        {
+          "prompt": "Last week I ___ work late.",
+          "options": [
+            "had to",
+            "must",
+            "have to"
+          ],
+          "answer": 0,
+          "explanation": "Quá khứ → had to."
+        },
+        {
+          "prompt": "You ___ drink more water. It is good for you.",
+          "options": [
+            "should",
+            "mustn’t",
+            "have"
+          ],
+          "answer": 0,
+          "explanation": "Lời khuyên → should."
+        },
+        {
+          "prompt": "Do I ___ to pay now?",
+          "options": [
+            "have",
+            "has",
+            "must"
+          ],
+          "answer": 0,
+          "explanation": "Do I have to…?"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền đoạn văn: nội quy trường và công ty",
+      "instruction": "Gõ must, mustn’t, have to, has to, don’t / doesn’t have to, had to hoặc should theo gợi ý trong ngoặc. Có chỗ chấp nhận hai đáp án.",
+      "items": [
+        {
+          "prompt": "Students ___ wear a uniform on Mondays. (bắt buộc, nội quy trường)",
+          "answers": [
+            "have to",
+            "must"
+          ],
+          "explanation": "Bắt buộc → have to / must."
+        },
+        {
+          "prompt": "You ___ use your phone during the exam. (cấm)",
+          "answers": [
+            "mustn’t",
+            "must not"
+          ],
+          "explanation": "Cấm → mustn’t."
+        },
+        {
+          "prompt": "Lan lives near school, so she ___ take the bus. (không cần)",
+          "answers": [
+            "doesn’t have to",
+            "does not have to"
+          ],
+          "explanation": "She → doesn’t have to."
+        },
+        {
+          "prompt": "You look tired. You ___ go to bed early. (lời khuyên)",
+          "answers": [
+            "should"
+          ],
+          "explanation": "Lời khuyên → should."
+        },
+        {
+          "prompt": "He ___ eat so much sugar. It is bad for his health. (không nên)",
+          "answers": [
+            "shouldn’t",
+            "should not"
+          ],
+          "explanation": "Không nên → shouldn’t."
+        },
+        {
+          "prompt": "I ___ finish this report today. The deadline is tomorrow morning. (bắt buộc)",
+          "answers": [
+            "have to",
+            "must"
+          ],
+          "explanation": "Bắt buộc → have to / must."
+        },
+        {
+          "prompt": "Our manager ___ attend the conference in May. (bắt buộc, he)",
+          "answers": [
+            "has to",
+            "must"
+          ],
+          "explanation": "He → has to / must."
+        },
+        {
+          "prompt": "___ you have to work on Sundays? (một từ)",
+          "answers": [
+            "Do"
+          ],
+          "explanation": "Do + you + have to."
+        },
+        {
+          "prompt": "We ___ pay for the tickets. They are free. (không cần)",
+          "answers": [
+            "don’t have to",
+            "do not have to"
+          ],
+          "explanation": "Không cần → don’t have to."
+        },
+        {
+          "prompt": "Yesterday I ___ get up at five. (quá khứ)",
+          "answers": [
+            "had to"
+          ],
+          "explanation": "Quá khứ → had to."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô theo đúng thứ tự. Có must, have to và should.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "car",
+            "the",
+            "in",
+            "belt",
+            "seat",
+            "a",
+            "wear",
+            "must",
+            "You"
+          ],
+          "answer": "You must wear a seat belt in the car.",
+          "explanation": "must + V.",
+          "alsoAccept": [
+            "In the car you must wear a seat belt."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "Saturday",
+            "on",
+            "work",
+            "to",
+            "has",
+            "She"
+          ],
+          "answer": "She has to work on Saturday.",
+          "explanation": "has to + V.",
+          "alsoAccept": [
+            "On Saturday she has to work."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "parking",
+            "for",
+            "pay",
+            "to",
+            "have",
+            "don’t",
+            "You"
+          ],
+          "answer": "You don’t have to pay for parking.",
+          "explanation": "don’t have to + V."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "passport",
+            "my",
+            "bring",
+            "I",
+            "Should"
+          ],
+          "answer": "Should I bring my passport?",
+          "explanation": "Should + S + V?"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "museum",
+            "the",
+            "in",
+            "photos",
+            "take",
+            "mustn’t",
+            "Visitors"
+          ],
+          "answer": "Visitors mustn’t take photos in the museum.",
+          "explanation": "mustn’t + V."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "sick",
+            "feel",
+            "you",
+            "if",
+            "doctor",
+            "a",
+            "see",
+            "should",
+            "You"
+          ],
+          "answer": "You should see a doctor if you feel sick.",
+          "explanation": "should + V.",
+          "alsoAccept": [
+            "If you feel sick you should see a doctor."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Câu chỉ cần bỏ một từ thì chỉ cần chạm vào từ thừa.",
+      "items": [
+        {
+          "sentence": "She must to go now.",
+          "wrongIndex": 2,
+          "correction": "bỏ to",
+          "explanation": "Sau must không có to.",
+          "remove": true
+        },
+        {
+          "sentence": "He have to work today.",
+          "wrongIndex": 1,
+          "correction": "has",
+          "explanation": "He → has to.",
+          "accepted": [
+            "has",
+            "He has to work today."
+          ]
+        },
+        {
+          "sentence": "Do I must pay now?",
+          "wrongIndex": 2,
+          "correction": "have to",
+          "explanation": "Do I have to…? (must không đi với do)",
+          "accepted": [
+            "have to",
+            "Do I have to pay now?"
+          ]
+        },
+        {
+          "sentence": "I should to study more.",
+          "wrongIndex": 2,
+          "correction": "bỏ to",
+          "explanation": "Sau should không có to.",
+          "remove": true
+        },
+        {
+          "sentence": "She has to goes to school.",
+          "wrongIndex": 3,
+          "correction": "go",
+          "explanation": "Sau has to: nguyên mẫu.",
+          "accepted": [
+            "go",
+            "She has to go to school."
+          ]
+        },
+        {
+          "sentence": "You mustn’t pay. It is free.",
+          "wrongIndex": 1,
+          "correction": "don’t have to",
+          "explanation": "Không cần = don’t have to.",
+          "accepted": [
+            "don’t have to",
+            "You don’t have to pay. It is free."
+          ]
+        },
+        {
+          "sentence": "He don’t have to work on Sunday.",
+          "wrongIndex": 1,
+          "correction": "doesn’t",
+          "explanation": "He → doesn’t.",
+          "accepted": [
+            "doesn’t",
+            "He doesn’t have to work on Sunday."
+          ]
+        },
+        {
+          "sentence": "Yesterday I must work late.",
+          "wrongIndex": 2,
+          "correction": "had to",
+          "explanation": "Quá khứ → had to.",
+          "accepted": [
+            "had to",
+            "Yesterday I had to work late."
+          ]
+        },
+        {
+          "sentence": "We has to wear uniforms.",
+          "wrongIndex": 1,
+          "correction": "have",
+          "explanation": "We → have to.",
+          "accepted": [
+            "have",
+            "We have to wear uniforms."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch sang tiếng Anh (khó nhất)",
+      "instruction": "Dịch sang tiếng Anh. Kiểm tra: must / have to / should đúng nghĩa? don’t have to hay mustn’t? Sau must / should không có to?",
+      "items": [
+        {
+          "prompt": "Nhân viên phải nộp báo cáo trước thứ Sáu, nhưng họ không phải làm việc vào cuối tuần.",
+          "answers": [
+            "Employees must submit the report before Friday, but they don’t have to work on weekends.",
+            "Employees must submit the report before Friday, but they don't have to work at weekends",
+            "Employees must submit the report before Friday, but they don't have to work on the weekend",
+            "Employees must submit the report before Friday, but they do not have to work on weekends",
+            "Employees must submit the report before Friday, but they do not have to work at weekends",
+            "Employees must submit the report before Friday, but they do not have to work on the weekend",
+            "Employees must submit the report by Friday, but they don't have to work on weekends",
+            "Employees must submit the report by Friday, but they don't have to work at weekends",
+            "Employees must submit the report by Friday, but they don't have to work on the weekend",
+            "Employees must submit the report by Friday, but they do not have to work on weekends",
+            "Employees must submit the report by Friday, but they do not have to work at weekends",
+            "Employees must submit the report by Friday, but they do not have to work on the weekend",
+            "Employees must submit their reports before Friday, but they don't have to work on weekends",
+            "Employees must submit their reports before Friday, but they don't have to work at weekends",
+            "Employees must submit their reports before Friday, but they don't have to work on the weekend",
+            "Employees must submit their reports before Friday, but they do not have to work on weekends",
+            "Employees must submit their reports before Friday, but they do not have to work at weekends",
+            "Employees must submit their reports before Friday, but they do not have to work on the weekend",
+            "Employees must submit their reports by Friday, but they don't have to work on weekends",
+            "Employees must submit their reports by Friday, but they don't have to work at weekends",
+            "Employees must submit their reports by Friday, but they don't have to work on the weekend",
+            "Employees must submit their reports by Friday, but they do not have to work on weekends",
+            "Employees must submit their reports by Friday, but they do not have to work at weekends",
+            "Employees must submit their reports by Friday, but they do not have to work on the weekend",
+            "Employees have to submit the report before Friday, but they don't have to work on weekends",
+            "Employees have to submit the report before Friday, but they don't have to work at weekends",
+            "Employees have to submit the report before Friday, but they don't have to work on the weekend",
+            "Employees have to submit the report before Friday, but they do not have to work on weekends",
+            "Employees have to submit the report before Friday, but they do not have to work at weekends",
+            "Employees have to submit the report before Friday, but they do not have to work on the weekend",
+            "Employees have to submit the report by Friday, but they don't have to work on weekends",
+            "Employees have to submit the report by Friday, but they don't have to work at weekends",
+            "Employees have to submit the report by Friday, but they don't have to work on the weekend",
+            "Employees have to submit the report by Friday, but they do not have to work on weekends",
+            "Employees have to submit the report by Friday, but they do not have to work at weekends",
+            "Employees have to submit the report by Friday, but they do not have to work on the weekend",
+            "Employees have to submit their reports before Friday, but they don't have to work on weekends",
+            "Employees have to submit their reports before Friday, but they don't have to work at weekends",
+            "Employees have to submit their reports before Friday, but they don't have to work on the weekend",
+            "Employees have to submit their reports before Friday, but they do not have to work on weekends",
+            "Employees have to submit their reports before Friday, but they do not have to work at weekends",
+            "Employees have to submit their reports before Friday, but they do not have to work on the weekend",
+            "Employees have to submit their reports by Friday, but they don't have to work on weekends",
+            "Employees have to submit their reports by Friday, but they don't have to work at weekends",
+            "Employees have to submit their reports by Friday, but they don't have to work on the weekend",
+            "Employees have to submit their reports by Friday, but they do not have to work on weekends",
+            "Employees have to submit their reports by Friday, but they do not have to work at weekends",
+            "Employees have to submit their reports by Friday, but they do not have to work on the weekend",
+            "Staff must submit the report before Friday, but they don't have to work on weekends",
+            "Staff must submit the report before Friday, but they don't have to work at weekends",
+            "Staff must submit the report before Friday, but they don't have to work on the weekend",
+            "Staff must submit the report before Friday, but they do not have to work on weekends",
+            "Staff must submit the report before Friday, but they do not have to work at weekends",
+            "Staff must submit the report before Friday, but they do not have to work on the weekend",
+            "Staff must submit the report by Friday, but they don't have to work on weekends",
+            "Staff must submit the report by Friday, but they don't have to work at weekends",
+            "Staff must submit the report by Friday, but they don't have to work on the weekend",
+            "Staff must submit the report by Friday, but they do not have to work on weekends",
+            "Staff must submit the report by Friday, but they do not have to work at weekends",
+            "Staff must submit the report by Friday, but they do not have to work on the weekend",
+            "Staff must submit their reports before Friday, but they don't have to work on weekends",
+            "Staff must submit their reports before Friday, but they don't have to work at weekends",
+            "Staff must submit their reports before Friday, but they don't have to work on the weekend",
+            "Staff must submit their reports before Friday, but they do not have to work on weekends",
+            "Staff must submit their reports before Friday, but they do not have to work at weekends",
+            "Staff must submit their reports before Friday, but they do not have to work on the weekend",
+            "Staff must submit their reports by Friday, but they don't have to work on weekends",
+            "Staff must submit their reports by Friday, but they don't have to work at weekends",
+            "Staff must submit their reports by Friday, but they don't have to work on the weekend",
+            "Staff must submit their reports by Friday, but they do not have to work on weekends",
+            "Staff must submit their reports by Friday, but they do not have to work at weekends",
+            "Staff must submit their reports by Friday, but they do not have to work on the weekend",
+            "Staff have to submit the report before Friday, but they don't have to work on weekends",
+            "Staff have to submit the report before Friday, but they don't have to work at weekends",
+            "Staff have to submit the report before Friday, but they don't have to work on the weekend",
+            "Staff have to submit the report before Friday, but they do not have to work on weekends",
+            "Staff have to submit the report before Friday, but they do not have to work at weekends",
+            "Staff have to submit the report before Friday, but they do not have to work on the weekend",
+            "Staff have to submit the report by Friday, but they don't have to work on weekends",
+            "Staff have to submit the report by Friday, but they don't have to work at weekends",
+            "Staff have to submit the report by Friday, but they don't have to work on the weekend",
+            "Staff have to submit the report by Friday, but they do not have to work on weekends",
+            "Staff have to submit the report by Friday, but they do not have to work at weekends",
+            "Staff have to submit the report by Friday, but they do not have to work on the weekend",
+            "Staff have to submit their reports before Friday, but they don't have to work on weekends",
+            "Staff have to submit their reports before Friday, but they don't have to work at weekends",
+            "Staff have to submit their reports before Friday, but they don't have to work on the weekend",
+            "Staff have to submit their reports before Friday, but they do not have to work on weekends",
+            "Staff have to submit their reports before Friday, but they do not have to work at weekends",
+            "Staff have to submit their reports before Friday, but they do not have to work on the weekend",
+            "Staff have to submit their reports by Friday, but they don't have to work on weekends",
+            "Staff have to submit their reports by Friday, but they don't have to work at weekends",
+            "Staff have to submit their reports by Friday, but they don't have to work on the weekend",
+            "Staff have to submit their reports by Friday, but they do not have to work on weekends",
+            "Staff have to submit their reports by Friday, but they do not have to work at weekends",
+            "Staff have to submit their reports by Friday, but they do not have to work on the weekend"
+          ],
+          "modelAnswer": "Employees must submit the report before Friday, but they don’t have to work on weekends.",
+          "hint": "TOEIC: must / don’t have to"
+        },
+        {
+          "prompt": "Bạn không nên uống quá nhiều cà phê vì nó có thể làm bạn mất ngủ.",
+          "answers": [
+            "You shouldn’t drink too much coffee because it can keep you awake.",
+            "You shouldn't drink too much coffee because it can make you lose sleep",
+            "You shouldn't drink too much coffee because it can stop you from sleeping",
+            "You shouldn't drink too much coffee because it can cause insomnia",
+            "You shouldn't drink too much coffee because it may keep you awake",
+            "You shouldn't drink too much coffee because it may make you lose sleep",
+            "You shouldn't drink too much coffee because it may stop you from sleeping",
+            "You shouldn't drink too much coffee because it may cause insomnia",
+            "You shouldn't drink too much coffee because it could keep you awake",
+            "You shouldn't drink too much coffee because it could make you lose sleep",
+            "You shouldn't drink too much coffee because it could stop you from sleeping",
+            "You shouldn't drink too much coffee because it could cause insomnia",
+            "You shouldn't drink a lot of coffee because it can keep you awake",
+            "You shouldn't drink a lot of coffee because it can make you lose sleep",
+            "You shouldn't drink a lot of coffee because it can stop you from sleeping",
+            "You shouldn't drink a lot of coffee because it can cause insomnia",
+            "You shouldn't drink a lot of coffee because it may keep you awake",
+            "You shouldn't drink a lot of coffee because it may make you lose sleep",
+            "You shouldn't drink a lot of coffee because it may stop you from sleeping",
+            "You shouldn't drink a lot of coffee because it may cause insomnia",
+            "You shouldn't drink a lot of coffee because it could keep you awake",
+            "You shouldn't drink a lot of coffee because it could make you lose sleep",
+            "You shouldn't drink a lot of coffee because it could stop you from sleeping",
+            "You shouldn't drink a lot of coffee because it could cause insomnia",
+            "You should not drink too much coffee because it can keep you awake",
+            "You should not drink too much coffee because it can make you lose sleep",
+            "You should not drink too much coffee because it can stop you from sleeping",
+            "You should not drink too much coffee because it can cause insomnia",
+            "You should not drink too much coffee because it may keep you awake",
+            "You should not drink too much coffee because it may make you lose sleep",
+            "You should not drink too much coffee because it may stop you from sleeping",
+            "You should not drink too much coffee because it may cause insomnia",
+            "You should not drink too much coffee because it could keep you awake",
+            "You should not drink too much coffee because it could make you lose sleep",
+            "You should not drink too much coffee because it could stop you from sleeping",
+            "You should not drink too much coffee because it could cause insomnia",
+            "You should not drink a lot of coffee because it can keep you awake",
+            "You should not drink a lot of coffee because it can make you lose sleep",
+            "You should not drink a lot of coffee because it can stop you from sleeping",
+            "You should not drink a lot of coffee because it can cause insomnia",
+            "You should not drink a lot of coffee because it may keep you awake",
+            "You should not drink a lot of coffee because it may make you lose sleep",
+            "You should not drink a lot of coffee because it may stop you from sleeping",
+            "You should not drink a lot of coffee because it may cause insomnia",
+            "You should not drink a lot of coffee because it could keep you awake",
+            "You should not drink a lot of coffee because it could make you lose sleep",
+            "You should not drink a lot of coffee because it could stop you from sleeping",
+            "You should not drink a lot of coffee because it could cause insomnia"
+          ],
+          "modelAnswer": "You shouldn’t drink too much coffee because it can keep you awake.",
+          "hint": "IELTS Part 3: health advice"
+        },
+        {
+          "prompt": "Khách tham quan không được chụp ảnh trong bảo tàng, và phải để túi ở quầy.",
+          "answers": [
+            "Visitors must not take photos in the museum, and they must leave their bags at the desk.",
+            "Visitors must not take photos in the museum, and they must leave their bags at the counter",
+            "Visitors must not take photos in the museum, and they must leave their bags at the reception",
+            "Visitors must not take photos in the museum, and they must leave bags at the desk",
+            "Visitors must not take photos in the museum, and they must leave bags at the counter",
+            "Visitors must not take photos in the museum, and they must leave bags at the reception",
+            "Visitors must not take photos in the museum, and they have to leave their bags at the desk",
+            "Visitors must not take photos in the museum, and they have to leave their bags at the counter",
+            "Visitors must not take photos in the museum, and they have to leave their bags at the reception",
+            "Visitors must not take photos in the museum, and they have to leave bags at the desk",
+            "Visitors must not take photos in the museum, and they have to leave bags at the counter",
+            "Visitors must not take photos in the museum, and they have to leave bags at the reception",
+            "Visitors must not take pictures in the museum, and they must leave their bags at the desk",
+            "Visitors must not take pictures in the museum, and they must leave their bags at the counter",
+            "Visitors must not take pictures in the museum, and they must leave their bags at the reception",
+            "Visitors must not take pictures in the museum, and they must leave bags at the desk",
+            "Visitors must not take pictures in the museum, and they must leave bags at the counter",
+            "Visitors must not take pictures in the museum, and they must leave bags at the reception",
+            "Visitors must not take pictures in the museum, and they have to leave their bags at the desk",
+            "Visitors must not take pictures in the museum, and they have to leave their bags at the counter",
+            "Visitors must not take pictures in the museum, and they have to leave their bags at the reception",
+            "Visitors must not take pictures in the museum, and they have to leave bags at the desk",
+            "Visitors must not take pictures in the museum, and they have to leave bags at the counter",
+            "Visitors must not take pictures in the museum, and they have to leave bags at the reception",
+            "Visitors mustn't take photos in the museum, and they must leave their bags at the desk",
+            "Visitors mustn't take photos in the museum, and they must leave their bags at the counter",
+            "Visitors mustn't take photos in the museum, and they must leave their bags at the reception",
+            "Visitors mustn't take photos in the museum, and they must leave bags at the desk",
+            "Visitors mustn't take photos in the museum, and they must leave bags at the counter",
+            "Visitors mustn't take photos in the museum, and they must leave bags at the reception",
+            "Visitors mustn't take photos in the museum, and they have to leave their bags at the desk",
+            "Visitors mustn't take photos in the museum, and they have to leave their bags at the counter",
+            "Visitors mustn't take photos in the museum, and they have to leave their bags at the reception",
+            "Visitors mustn't take photos in the museum, and they have to leave bags at the desk",
+            "Visitors mustn't take photos in the museum, and they have to leave bags at the counter",
+            "Visitors mustn't take photos in the museum, and they have to leave bags at the reception",
+            "Visitors mustn't take pictures in the museum, and they must leave their bags at the desk",
+            "Visitors mustn't take pictures in the museum, and they must leave their bags at the counter",
+            "Visitors mustn't take pictures in the museum, and they must leave their bags at the reception",
+            "Visitors mustn't take pictures in the museum, and they must leave bags at the desk",
+            "Visitors mustn't take pictures in the museum, and they must leave bags at the counter",
+            "Visitors mustn't take pictures in the museum, and they must leave bags at the reception",
+            "Visitors mustn't take pictures in the museum, and they have to leave their bags at the desk",
+            "Visitors mustn't take pictures in the museum, and they have to leave their bags at the counter",
+            "Visitors mustn't take pictures in the museum, and they have to leave their bags at the reception",
+            "Visitors mustn't take pictures in the museum, and they have to leave bags at the desk",
+            "Visitors mustn't take pictures in the museum, and they have to leave bags at the counter",
+            "Visitors mustn't take pictures in the museum, and they have to leave bags at the reception"
+          ],
+          "modelAnswer": "Visitors must not take photos in the museum, and they must leave their bags at the desk.",
+          "hint": "must not / must"
+        },
+        {
+          "prompt": "Hôm qua tôi phải làm thêm giờ nên không đi ăn tối với bạn được.",
+          "answers": [
+            "Yesterday I had to work overtime, so I couldn’t have dinner with you.",
+            "Yesterday I had to work overtime, so I couldn't eat dinner with you",
+            "Yesterday I had to work overtime, so I could not have dinner with you",
+            "Yesterday I had to work overtime, so I could not eat dinner with you",
+            "Yesterday I had to work overtime, so I wasn't able to have dinner with you",
+            "Yesterday I had to work overtime, so I wasn't able to eat dinner with you",
+            "Yesterday I had to work overtime, so I was not able to have dinner with you",
+            "Yesterday I had to work overtime, so I was not able to eat dinner with you",
+            "Yesterday I had to work late, so I couldn't have dinner with you",
+            "Yesterday I had to work late, so I couldn't eat dinner with you",
+            "Yesterday I had to work late, so I could not have dinner with you",
+            "Yesterday I had to work late, so I could not eat dinner with you",
+            "Yesterday I had to work late, so I wasn't able to have dinner with you",
+            "Yesterday I had to work late, so I wasn't able to eat dinner with you",
+            "Yesterday I had to work late, so I was not able to have dinner with you",
+            "Yesterday I had to work late, so I was not able to eat dinner with you",
+            "Yesterday I had to stay late at work, so I couldn't have dinner with you",
+            "Yesterday I had to stay late at work, so I couldn't eat dinner with you",
+            "Yesterday I had to stay late at work, so I could not have dinner with you",
+            "Yesterday I had to stay late at work, so I could not eat dinner with you",
+            "Yesterday I had to stay late at work, so I wasn't able to have dinner with you",
+            "Yesterday I had to stay late at work, so I wasn't able to eat dinner with you",
+            "Yesterday I had to stay late at work, so I was not able to have dinner with you",
+            "Yesterday I had to stay late at work, so I was not able to eat dinner with you"
+          ],
+          "modelAnswer": "Yesterday I had to work overtime, so I couldn’t have dinner with you.",
+          "hint": "had to"
+        },
+        {
+          "prompt": "Theo quy định, tất cả hành khách phải xuất trình hộ chiếu, nhưng trẻ em dưới hai tuổi thì không cần.",
+          "answers": [
+            "According to the regulations, all passengers must show their passports, but children under two don’t have to.",
+            "According to the regulations, all passengers must show their passports, but children under two do not have to",
+            "According to the regulations, all passengers must show their passports, but children under 2 don't have to",
+            "According to the regulations, all passengers must show their passports, but children under 2 do not have to",
+            "According to the regulations, all passengers must show their passports, but kids under two don't have to",
+            "According to the regulations, all passengers must show their passports, but kids under two do not have to",
+            "According to the regulations, all passengers must show their passports, but kids under 2 don't have to",
+            "According to the regulations, all passengers must show their passports, but kids under 2 do not have to",
+            "According to the regulations, all passengers must present their passports, but children under two don't have to",
+            "According to the regulations, all passengers must present their passports, but children under two do not have to",
+            "According to the regulations, all passengers must present their passports, but children under 2 don't have to",
+            "According to the regulations, all passengers must present their passports, but children under 2 do not have to",
+            "According to the regulations, all passengers must present their passports, but kids under two don't have to",
+            "According to the regulations, all passengers must present their passports, but kids under two do not have to",
+            "According to the regulations, all passengers must present their passports, but kids under 2 don't have to",
+            "According to the regulations, all passengers must present their passports, but kids under 2 do not have to",
+            "According to the regulations, all passengers have to show their passports, but children under two don't have to",
+            "According to the regulations, all passengers have to show their passports, but children under two do not have to",
+            "According to the regulations, all passengers have to show their passports, but children under 2 don't have to",
+            "According to the regulations, all passengers have to show their passports, but children under 2 do not have to",
+            "According to the regulations, all passengers have to show their passports, but kids under two don't have to",
+            "According to the regulations, all passengers have to show their passports, but kids under two do not have to",
+            "According to the regulations, all passengers have to show their passports, but kids under 2 don't have to",
+            "According to the regulations, all passengers have to show their passports, but kids under 2 do not have to",
+            "According to the regulations, all passengers have to present their passports, but children under two don't have to",
+            "According to the regulations, all passengers have to present their passports, but children under two do not have to",
+            "According to the regulations, all passengers have to present their passports, but children under 2 don't have to",
+            "According to the regulations, all passengers have to present their passports, but children under 2 do not have to",
+            "According to the regulations, all passengers have to present their passports, but kids under two don't have to",
+            "According to the regulations, all passengers have to present their passports, but kids under two do not have to",
+            "According to the regulations, all passengers have to present their passports, but kids under 2 don't have to",
+            "According to the regulations, all passengers have to present their passports, but kids under 2 do not have to",
+            "According to the rules, all passengers must show their passports, but children under two don't have to",
+            "According to the rules, all passengers must show their passports, but children under two do not have to",
+            "According to the rules, all passengers must show their passports, but children under 2 don't have to",
+            "According to the rules, all passengers must show their passports, but children under 2 do not have to",
+            "According to the rules, all passengers must show their passports, but kids under two don't have to",
+            "According to the rules, all passengers must show their passports, but kids under two do not have to",
+            "According to the rules, all passengers must show their passports, but kids under 2 don't have to",
+            "According to the rules, all passengers must show their passports, but kids under 2 do not have to",
+            "According to the rules, all passengers must present their passports, but children under two don't have to",
+            "According to the rules, all passengers must present their passports, but children under two do not have to",
+            "According to the rules, all passengers must present their passports, but children under 2 don't have to",
+            "According to the rules, all passengers must present their passports, but children under 2 do not have to",
+            "According to the rules, all passengers must present their passports, but kids under two don't have to",
+            "According to the rules, all passengers must present their passports, but kids under two do not have to",
+            "According to the rules, all passengers must present their passports, but kids under 2 don't have to",
+            "According to the rules, all passengers must present their passports, but kids under 2 do not have to",
+            "According to the rules, all passengers have to show their passports, but children under two don't have to",
+            "According to the rules, all passengers have to show their passports, but children under two do not have to",
+            "According to the rules, all passengers have to show their passports, but children under 2 don't have to",
+            "According to the rules, all passengers have to show their passports, but children under 2 do not have to",
+            "According to the rules, all passengers have to show their passports, but kids under two don't have to",
+            "According to the rules, all passengers have to show their passports, but kids under two do not have to",
+            "According to the rules, all passengers have to show their passports, but kids under 2 don't have to",
+            "According to the rules, all passengers have to show their passports, but kids under 2 do not have to",
+            "According to the rules, all passengers have to present their passports, but children under two don't have to",
+            "According to the rules, all passengers have to present their passports, but children under two do not have to",
+            "According to the rules, all passengers have to present their passports, but children under 2 don't have to",
+            "According to the rules, all passengers have to present their passports, but children under 2 do not have to",
+            "According to the rules, all passengers have to present their passports, but kids under two don't have to",
+            "According to the rules, all passengers have to present their passports, but kids under two do not have to",
+            "According to the rules, all passengers have to present their passports, but kids under 2 don't have to",
+            "According to the rules, all passengers have to present their passports, but kids under 2 do not have to",
+            "Under the regulations, all passengers must show their passports, but children under two don't have to",
+            "Under the regulations, all passengers must show their passports, but children under two do not have to",
+            "Under the regulations, all passengers must show their passports, but children under 2 don't have to",
+            "Under the regulations, all passengers must show their passports, but children under 2 do not have to",
+            "Under the regulations, all passengers must show their passports, but kids under two don't have to",
+            "Under the regulations, all passengers must show their passports, but kids under two do not have to",
+            "Under the regulations, all passengers must show their passports, but kids under 2 don't have to",
+            "Under the regulations, all passengers must show their passports, but kids under 2 do not have to",
+            "Under the regulations, all passengers must present their passports, but children under two don't have to",
+            "Under the regulations, all passengers must present their passports, but children under two do not have to",
+            "Under the regulations, all passengers must present their passports, but children under 2 don't have to",
+            "Under the regulations, all passengers must present their passports, but children under 2 do not have to",
+            "Under the regulations, all passengers must present their passports, but kids under two don't have to",
+            "Under the regulations, all passengers must present their passports, but kids under two do not have to",
+            "Under the regulations, all passengers must present their passports, but kids under 2 don't have to",
+            "Under the regulations, all passengers must present their passports, but kids under 2 do not have to",
+            "Under the regulations, all passengers have to show their passports, but children under two don't have to",
+            "Under the regulations, all passengers have to show their passports, but children under two do not have to",
+            "Under the regulations, all passengers have to show their passports, but children under 2 don't have to",
+            "Under the regulations, all passengers have to show their passports, but children under 2 do not have to",
+            "Under the regulations, all passengers have to show their passports, but kids under two don't have to",
+            "Under the regulations, all passengers have to show their passports, but kids under two do not have to",
+            "Under the regulations, all passengers have to show their passports, but kids under 2 don't have to",
+            "Under the regulations, all passengers have to show their passports, but kids under 2 do not have to",
+            "Under the regulations, all passengers have to present their passports, but children under two don't have to",
+            "Under the regulations, all passengers have to present their passports, but children under two do not have to",
+            "Under the regulations, all passengers have to present their passports, but children under 2 don't have to",
+            "Under the regulations, all passengers have to present their passports, but children under 2 do not have to",
+            "Under the regulations, all passengers have to present their passports, but kids under two don't have to",
+            "Under the regulations, all passengers have to present their passports, but kids under two do not have to",
+            "Under the regulations, all passengers have to present their passports, but kids under 2 don't have to",
+            "Under the regulations, all passengers have to present their passports, but kids under 2 do not have to",
+            "Under the rules, all passengers must show their passports, but children under two don't have to",
+            "Under the rules, all passengers must show their passports, but children under two do not have to",
+            "Under the rules, all passengers must show their passports, but children under 2 don't have to",
+            "Under the rules, all passengers must show their passports, but children under 2 do not have to",
+            "Under the rules, all passengers must show their passports, but kids under two don't have to",
+            "Under the rules, all passengers must show their passports, but kids under two do not have to",
+            "Under the rules, all passengers must show their passports, but kids under 2 don't have to",
+            "Under the rules, all passengers must show their passports, but kids under 2 do not have to",
+            "Under the rules, all passengers must present their passports, but children under two don't have to",
+            "Under the rules, all passengers must present their passports, but children under two do not have to",
+            "Under the rules, all passengers must present their passports, but children under 2 don't have to",
+            "Under the rules, all passengers must present their passports, but children under 2 do not have to",
+            "Under the rules, all passengers must present their passports, but kids under two don't have to",
+            "Under the rules, all passengers must present their passports, but kids under two do not have to",
+            "Under the rules, all passengers must present their passports, but kids under 2 don't have to",
+            "Under the rules, all passengers must present their passports, but kids under 2 do not have to",
+            "Under the rules, all passengers have to show their passports, but children under two don't have to",
+            "Under the rules, all passengers have to show their passports, but children under two do not have to",
+            "Under the rules, all passengers have to show their passports, but children under 2 don't have to",
+            "Under the rules, all passengers have to show their passports, but children under 2 do not have to",
+            "Under the rules, all passengers have to show their passports, but kids under two don't have to",
+            "Under the rules, all passengers have to show their passports, but kids under two do not have to",
+            "Under the rules, all passengers have to show their passports, but kids under 2 don't have to",
+            "Under the rules, all passengers have to show their passports, but kids under 2 do not have to",
+            "Under the rules, all passengers have to present their passports, but children under two don't have to",
+            "Under the rules, all passengers have to present their passports, but children under two do not have to",
+            "Under the rules, all passengers have to present their passports, but children under 2 don't have to",
+            "Under the rules, all passengers have to present their passports, but children under 2 do not have to",
+            "Under the rules, all passengers have to present their passports, but kids under two don't have to",
+            "Under the rules, all passengers have to present their passports, but kids under two do not have to",
+            "Under the rules, all passengers have to present their passports, but kids under 2 don't have to",
+            "Under the rules, all passengers have to present their passports, but kids under 2 do not have to"
+          ],
+          "modelAnswer": "According to the regulations, all passengers must show their passports, but children under two don’t have to.",
+          "hint": "TOEIC: regulations"
+        },
+        {
+          "prompt": "Tôi nghĩ bạn nên nộp đơn sớm, vì bạn phải nộp trước ngày 30 tháng 6.",
+          "answers": [
+            "I think you should apply early because you have to submit the application by June 30.",
+            "I think you should apply early because you have to submit the application by 30 June",
+            "I think you should apply early because you have to submit the application by June 30th",
+            "I think you should apply early because you have to submit the application by the 30th of June",
+            "I think you should apply early because you have to submit the application before June 30",
+            "I think you should apply early because you have to submit the application before 30 June",
+            "I think you should apply early because you have to submit the application before June 30th",
+            "I think you should apply early because you have to submit the application before the 30th of June",
+            "I think you should apply early because you have to submit your application by June 30",
+            "I think you should apply early because you have to submit your application by 30 June",
+            "I think you should apply early because you have to submit your application by June 30th",
+            "I think you should apply early because you have to submit your application by the 30th of June",
+            "I think you should apply early because you have to submit your application before June 30",
+            "I think you should apply early because you have to submit your application before 30 June",
+            "I think you should apply early because you have to submit your application before June 30th",
+            "I think you should apply early because you have to submit your application before the 30th of June",
+            "I think you should apply early because you have to submit it by June 30",
+            "I think you should apply early because you have to submit it by 30 June",
+            "I think you should apply early because you have to submit it by June 30th",
+            "I think you should apply early because you have to submit it by the 30th of June",
+            "I think you should apply early because you have to submit it before June 30",
+            "I think you should apply early because you have to submit it before 30 June",
+            "I think you should apply early because you have to submit it before June 30th",
+            "I think you should apply early because you have to submit it before the 30th of June",
+            "I think you should apply early because you must submit the application by June 30",
+            "I think you should apply early because you must submit the application by 30 June",
+            "I think you should apply early because you must submit the application by June 30th",
+            "I think you should apply early because you must submit the application by the 30th of June",
+            "I think you should apply early because you must submit the application before June 30",
+            "I think you should apply early because you must submit the application before 30 June",
+            "I think you should apply early because you must submit the application before June 30th",
+            "I think you should apply early because you must submit the application before the 30th of June",
+            "I think you should apply early because you must submit your application by June 30",
+            "I think you should apply early because you must submit your application by 30 June",
+            "I think you should apply early because you must submit your application by June 30th",
+            "I think you should apply early because you must submit your application by the 30th of June",
+            "I think you should apply early because you must submit your application before June 30",
+            "I think you should apply early because you must submit your application before 30 June",
+            "I think you should apply early because you must submit your application before June 30th",
+            "I think you should apply early because you must submit your application before the 30th of June",
+            "I think you should apply early because you must submit it by June 30",
+            "I think you should apply early because you must submit it by 30 June",
+            "I think you should apply early because you must submit it by June 30th",
+            "I think you should apply early because you must submit it by the 30th of June",
+            "I think you should apply early because you must submit it before June 30",
+            "I think you should apply early because you must submit it before 30 June",
+            "I think you should apply early because you must submit it before June 30th",
+            "I think you should apply early because you must submit it before the 30th of June",
+            "You should apply early because you have to submit the application by June 30",
+            "You should apply early because you have to submit the application by 30 June",
+            "You should apply early because you have to submit the application by June 30th",
+            "You should apply early because you have to submit the application by the 30th of June",
+            "You should apply early because you have to submit the application before June 30",
+            "You should apply early because you have to submit the application before 30 June",
+            "You should apply early because you have to submit the application before June 30th",
+            "You should apply early because you have to submit the application before the 30th of June",
+            "You should apply early because you have to submit your application by June 30",
+            "You should apply early because you have to submit your application by 30 June",
+            "You should apply early because you have to submit your application by June 30th",
+            "You should apply early because you have to submit your application by the 30th of June",
+            "You should apply early because you have to submit your application before June 30",
+            "You should apply early because you have to submit your application before 30 June",
+            "You should apply early because you have to submit your application before June 30th",
+            "You should apply early because you have to submit your application before the 30th of June",
+            "You should apply early because you have to submit it by June 30",
+            "You should apply early because you have to submit it by 30 June",
+            "You should apply early because you have to submit it by June 30th",
+            "You should apply early because you have to submit it by the 30th of June",
+            "You should apply early because you have to submit it before June 30",
+            "You should apply early because you have to submit it before 30 June",
+            "You should apply early because you have to submit it before June 30th",
+            "You should apply early because you have to submit it before the 30th of June",
+            "You should apply early because you must submit the application by June 30",
+            "You should apply early because you must submit the application by 30 June",
+            "You should apply early because you must submit the application by June 30th",
+            "You should apply early because you must submit the application by the 30th of June",
+            "You should apply early because you must submit the application before June 30",
+            "You should apply early because you must submit the application before 30 June",
+            "You should apply early because you must submit the application before June 30th",
+            "You should apply early because you must submit the application before the 30th of June",
+            "You should apply early because you must submit your application by June 30",
+            "You should apply early because you must submit your application by 30 June",
+            "You should apply early because you must submit your application by June 30th",
+            "You should apply early because you must submit your application by the 30th of June",
+            "You should apply early because you must submit your application before June 30",
+            "You should apply early because you must submit your application before 30 June",
+            "You should apply early because you must submit your application before June 30th",
+            "You should apply early because you must submit your application before the 30th of June",
+            "You should apply early because you must submit it by June 30",
+            "You should apply early because you must submit it by 30 June",
+            "You should apply early because you must submit it by June 30th",
+            "You should apply early because you must submit it by the 30th of June",
+            "You should apply early because you must submit it before June 30",
+            "You should apply early because you must submit it before 30 June",
+            "You should apply early because you must submit it before June 30th",
+            "You should apply early because you must submit it before the 30th of June"
+          ],
+          "modelAnswer": "I think you should apply early because you have to submit the application by June 30.",
+          "hint": "should / have to"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Viết câu trả lời của riêng bạn rồi so với câu mẫu. Tự kiểm tra: have to / must / should dùng đúng nghĩa; sau must, should không có to; mustn’t hay don’t have to; quá khứ là had to?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 1: Do you have to get up early on weekdays? What do you have to do every day? Trả lời 3 câu, dùng have to / has to.",
+          "rubric": "have to / has to đúng chủ ngữ; sau đó là nguyên mẫu; có một câu phủ định don’t have to hoặc quá khứ had to.",
+          "sample": "I have to get up at six on weekdays because my class starts at seven. I have to take the bus, and I have to finish my homework before dinner. On Sundays I don’t have to get up early."
+        },
+        {
+          "prompt": "IELTS Speaking Part 3: What should people do to stay healthy? Viết 3 câu dùng should / shouldn’t.",
+          "rubric": "should / shouldn’t + nguyên mẫu (không to); lời khuyên cụ thể (exercise, sleep, sugar); có I think.",
+          "sample": "I think people should exercise at least three times a week. They should eat more vegetables and sleep eight hours a night. They shouldn’t drink too many sugary drinks."
+        },
+        {
+          "prompt": "TOEIC kiểu thông báo: Viết 3 câu nội quy cho khách tham quan: một điều bắt buộc, một điều cấm, một điều không cần.",
+          "rubric": "must / have to cho bắt buộc; mustn’t cho cấm; don’t have to cho không cần; động từ nguyên mẫu.",
+          "sample": "Visitors must sign in at the front desk. Visitors mustn’t bring food into the library. Members don’t have to pay an entrance fee."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: must, have to, should",
+      "instruction": "Gõ từ thích hợp.",
+      "items": [
+        {
+          "prompt": "You ___ be quiet in the library. (bắt buộc, một từ)",
+          "answers": [
+            "must"
+          ],
+          "explanation": "Must."
+        },
+        {
+          "prompt": "She ___ to work today. (một từ)",
+          "answers": [
+            "has"
+          ],
+          "explanation": "Has to."
+        },
+        {
+          "prompt": "You ___ eat fast food every day. (không nên, một từ)",
+          "answers": [
+            "shouldn’t"
+          ],
+          "explanation": "Shouldn’t."
+        },
+        {
+          "prompt": "We ___ to leave now. (một từ)",
+          "answers": [
+            "have"
+          ],
+          "explanation": "Have to."
+        },
+        {
+          "prompt": "You ___ park here. (cấm, một từ)",
+          "answers": [
+            "mustn’t"
+          ],
+          "explanation": "Mustn’t."
+        },
+        {
+          "prompt": "I ___ study harder. (lời khuyên, một từ)",
+          "answers": [
+            "should"
+          ],
+          "explanation": "Should."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: phủ định, câu hỏi, quá khứ",
+      "instruction": "Gõ cả cụm ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "He ___ (not / have to) wear a tie. (gõ cả cụm)",
+          "answers": [
+            "doesn’t have to",
+            "does not have to"
+          ],
+          "explanation": "He → doesn’t have to."
+        },
+        {
+          "prompt": "___ I have to bring my ID? (một từ)",
+          "answers": [
+            "Do"
+          ],
+          "explanation": "Do I have to…?"
+        },
+        {
+          "prompt": "I ___ (have to) go home early yesterday. (gõ cả cụm)",
+          "answers": [
+            "had to"
+          ],
+          "explanation": "Quá khứ → had to."
+        },
+        {
+          "prompt": "___ she have to work on Sunday? (một từ)",
+          "answers": [
+            "Does"
+          ],
+          "explanation": "She → Does."
+        },
+        {
+          "prompt": "Staff ___ wash their hands. (bắt buộc, một từ)",
+          "answers": [
+            "must"
+          ],
+          "explanation": "Must."
+        },
+        {
+          "prompt": "___ I take an umbrella? (xin lời khuyên, một từ)",
+          "answers": [
+            "Should"
+          ],
+          "explanation": "Should I…?"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: TOEIC và IELTS",
+      "instruction": "Gõ cả cụm ở chỗ trống. Có câu chấp nhận hai đáp án.",
+      "items": [
+        {
+          "prompt": "All visitors ___ sign in at the front desk. (bắt buộc)",
+          "answers": [
+            "must",
+            "have to"
+          ],
+          "explanation": "Bắt buộc → must / have to."
+        },
+        {
+          "prompt": "Applicants ___ submit their CV by Friday. (bắt buộc)",
+          "answers": [
+            "must",
+            "have to"
+          ],
+          "explanation": "Must / have to."
+        },
+        {
+          "prompt": "Employees ___ use their personal phones during meetings. (cấm)",
+          "answers": [
+            "mustn’t",
+            "must not"
+          ],
+          "explanation": "Cấm → mustn’t."
+        },
+        {
+          "prompt": "You ___ pay in cash. Cards are accepted. (không cần)",
+          "answers": [
+            "don’t have to",
+            "do not have to"
+          ],
+          "explanation": "Không cần → don’t have to."
+        },
+        {
+          "prompt": "Customers ___ keep their receipts. (lời khuyên)",
+          "answers": [
+            "should"
+          ],
+          "explanation": "Lời khuyên → should."
+        },
+        {
+          "prompt": "Passengers ___ to arrive two hours before departure. (bắt buộc, một từ)",
+          "answers": [
+            "have"
+          ],
+          "explanation": "Passengers → have to."
+        }
+      ]
+    }
+  ]
+}

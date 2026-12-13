@@ -1,0 +1,1181 @@
+{
+  "id": "a2-24-so-sanh-hon-nhat",
+  "slug": "so-sanh-hon-nhat",
+  "title": "Bài 24: So sánh hơn và so sánh nhất",
+  "level": "A2",
+  "order": 24,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "So sánh hơn, so sánh nhất và so sánh bằng",
+      "body": "Khi muốn nói “cao hơn, đắt hơn, tốt nhất”, tiếng Anh biến đổi **tính từ**. Có ba mức: **so sánh hơn** (hai đối tượng, dùng **than**), **so sánh nhất** (từ ba đối tượng trở lên, dùng **the**) và **so sánh bằng** (**as … as**). Cách biến đổi phụ thuộc vào độ dài của tính từ."
+    },
+    {
+      "type": "table",
+      "title": "Tính từ ngắn và tính từ dài",
+      "headers": [
+        "Loại",
+        "So sánh hơn",
+        "So sánh nhất",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "**Ngắn** (1 âm tiết): thêm -er / -est",
+          "tall → **taller than**",
+          "tall → **the tallest**",
+          "He is taller than me. She is the tallest in the class."
+        ],
+        [
+          "Tận cùng **-e**: thêm -r / -st",
+          "nice → **nicer**",
+          "nice → **the nicest**",
+          "This room is nicer."
+        ],
+        [
+          "Phụ âm + **y**: đổi y thành -ier / -iest",
+          "easy → **easier**",
+          "easy → **the easiest**",
+          "This test is easier than the last one."
+        ],
+        [
+          "**Một nguyên âm + một phụ âm**: gấp đôi phụ âm",
+          "big → **bigger**, hot → **hotter**",
+          "big → **the biggest**",
+          "My room is bigger than yours."
+        ],
+        [
+          "**Dài** (2 âm tiết trở lên): more / most",
+          "expensive → **more expensive than**",
+          "expensive → **the most expensive**",
+          "Taxis are more expensive than buses."
+        ],
+        [
+          "**Bất quy tắc**",
+          "good → **better**, bad → **worse**, far → **farther / further**",
+          "good → **the best**, bad → **the worst**, far → **the farthest / furthest**",
+          "Today is worse than yesterday."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "1. So sánh hơn: A + be + adj-er / more adj + than + B",
+      "body": "Dùng khi so sánh **hai** người hoặc vật. Sau **than** có thể là danh từ, đại từ tân ngữ (than me) hoặc một mệnh đề (than I expected)."
+    },
+    {
+      "type": "example",
+      "en": "My house is bigger than yours.",
+      "vi": "Nhà tôi to hơn nhà bạn."
+    },
+    {
+      "type": "example",
+      "en": "Hanoi is more crowded than Hue.",
+      "vi": "Hà Nội đông hơn Huế."
+    },
+    {
+      "type": "example",
+      "en": "She speaks English better than me.",
+      "vi": "Cô ấy nói tiếng Anh giỏi hơn tôi.",
+      "note": "trạng từ cũng so sánh: better, more carefully"
+    },
+    {
+      "type": "text",
+      "title": "Nhấn mạnh mức độ: much, a lot, far, a bit, slightly",
+      "body": "Đặt trước so sánh hơn để nói “hơn rất nhiều / hơn một chút”. Không dùng very trước so sánh hơn."
+    },
+    {
+      "type": "example",
+      "en": "Sales were much higher this year than last year.",
+      "vi": "Doanh số năm nay cao hơn nhiều so với năm ngoái."
+    },
+    {
+      "type": "example",
+      "en": "The new phone is slightly cheaper.",
+      "vi": "Chiếc điện thoại mới rẻ hơn một chút."
+    },
+    {
+      "type": "text",
+      "title": "2. So sánh nhất: the + adj-est / the most + adj",
+      "body": "Dùng khi nói một người hoặc vật **vượt trội trong nhóm** từ ba trở lên. Luôn có **the**. Thường kết thúc bằng **in** + nơi chốn/nhóm (in the class, in Vietnam) hoặc **of** + tập hợp (of all, of the three)."
+    },
+    {
+      "type": "example",
+      "en": "She is the tallest girl in my class.",
+      "vi": "Cô ấy là cô gái cao nhất lớp tôi."
+    },
+    {
+      "type": "example",
+      "en": "This is the most expensive hotel in the city.",
+      "vi": "Đây là khách sạn đắt nhất thành phố."
+    },
+    {
+      "type": "example",
+      "en": "Hanoi is one of the most beautiful cities in Vietnam.",
+      "vi": "Hà Nội là một trong những thành phố đẹp nhất Việt Nam.",
+      "note": "one of the + so sánh nhất + danh từ số nhiều"
+    },
+    {
+      "type": "text",
+      "title": "3. So sánh bằng: as … as",
+      "body": "**as + adj + as** = bằng. Phủ định **not as + adj + as** = không bằng (kém hơn). Giữa hai as là tính từ nguyên mẫu, không đổi dạng."
+    },
+    {
+      "type": "example",
+      "en": "My brother is as tall as my father.",
+      "vi": "Em tôi cao bằng bố tôi."
+    },
+    {
+      "type": "example",
+      "en": "The train is not as cheap as the bus.",
+      "vi": "Tàu không rẻ bằng xe buýt."
+    },
+    {
+      "type": "example",
+      "en": "Prices in Hanoi are twice as high as in Hue.",
+      "vi": "Giá ở Hà Nội cao gấp đôi ở Huế.",
+      "note": "twice / three times as … as"
+    },
+    {
+      "type": "table",
+      "title": "Dấu hiệu nhận biết",
+      "headers": [
+        "Bạn thấy…",
+        "Dùng",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "**than**",
+          "so sánh hơn",
+          "It’s colder than yesterday."
+        ],
+        [
+          "**the** + … + **in / of**",
+          "so sánh nhất",
+          "the best student in the school"
+        ],
+        [
+          "**as … as**, **not as … as**",
+          "so sánh bằng",
+          "as old as, not as big as"
+        ],
+        [
+          "**one of the** …",
+          "so sánh nhất + danh từ số nhiều",
+          "one of the biggest companies"
+        ],
+        [
+          "**much, far, a lot, slightly, a bit** + tính từ",
+          "so sánh hơn nhấn mạnh",
+          "far better"
+        ],
+        [
+          "**the … the …** (càng… càng…)",
+          "so sánh kép (nâng cao)",
+          "The more you practise, the better you speak."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Từ hay gặp khi thi",
+      "headers": [
+        "Từ / cụm",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "significantly higher / lower",
+          "cao / thấp hơn đáng kể",
+          "Sales were significantly higher in 2020."
+        ],
+        [
+          "slightly more / less",
+          "hơn / ít hơn một chút",
+          "Prices are slightly lower."
+        ],
+        [
+          "the highest / the lowest",
+          "cao nhất / thấp nhất",
+          "Tokyo had the highest population."
+        ],
+        [
+          "the majority / the minority",
+          "đa số / thiểu số",
+          "The majority of students prefer online classes."
+        ],
+        [
+          "twice as many as",
+          "gấp đôi",
+          "There were twice as many men as women."
+        ],
+        [
+          "more affordable",
+          "dễ chi trả hơn",
+          "This plan is more affordable."
+        ],
+        [
+          "the most popular",
+          "phổ biến nhất",
+          "It is the most popular tourist spot."
+        ],
+        [
+          "compared with / in comparison with",
+          "so với",
+          "Compared with 2010, the figure was much higher."
+        ],
+        [
+          "convenient / reliable",
+          "tiện lợi / đáng tin",
+          "Trains are more reliable than buses."
+        ],
+        [
+          "advantage / disadvantage",
+          "ưu điểm / nhược điểm",
+          "The main advantage is that it is cheaper."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Writing Task 1**: mô tả biểu đồ bằng so sánh: “Tokyo had the highest population, which was nearly twice as large as that of Hanoi.”\n**IELTS Speaking Part 1 và 3**: Do you prefer city or countryside? Which is better, public transport or a car? Trả lời bằng so sánh hơn + because.\n**TOEIC Part 5 và 7**: điền dạng so sánh: “Our new model is ___ than the old one.” (more efficient). Email so sánh báo giá."
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "She is more taller than me.",
+          "She is taller than me.",
+          "Tính từ ngắn dùng -er, không thêm more."
+        ],
+        [
+          "This is the most best restaurant.",
+          "This is the best restaurant.",
+          "Best đã là so sánh nhất."
+        ],
+        [
+          "It is more cheap.",
+          "It is cheaper.",
+          "Cheap là tính từ ngắn → cheaper."
+        ],
+        [
+          "This film is interestinger.",
+          "This film is more interesting.",
+          "Tính từ dài dùng more."
+        ],
+        [
+          "Today is hotter then yesterday.",
+          "Today is hotter than yesterday.",
+          "So sánh dùng than (then là “rồi”)."
+        ],
+        [
+          "My car is more good.",
+          "My car is better.",
+          "good → better (bất quy tắc)."
+        ],
+        [
+          "He is not as tall than me.",
+          "He is not as tall as me.",
+          "as … as, không dùng than."
+        ],
+        [
+          "She is the taller girl in the class.",
+          "She is the tallest girl in the class.",
+          "Từ ba người trở lên dùng so sánh nhất."
+        ],
+        [
+          "It is very bigger than before.",
+          "It is much bigger than before.",
+          "Không dùng very trước so sánh hơn; dùng much / a lot."
+        ],
+        [
+          "Hanoi is the more crowded city.",
+          "Hanoi is the most crowded city.",
+          "Tính từ dài + the most."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Dạng",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "So sánh hơn (ngắn)",
+          "adj-er + than",
+          "taller than"
+        ],
+        [
+          "So sánh hơn (dài)",
+          "more + adj + than",
+          "more expensive than"
+        ],
+        [
+          "So sánh nhất (ngắn)",
+          "the adj-est (+ in / of)",
+          "the tallest in the class"
+        ],
+        [
+          "So sánh nhất (dài)",
+          "the most + adj (+ in / of)",
+          "the most beautiful of all"
+        ],
+        [
+          "So sánh bằng",
+          "as + adj + as",
+          "as old as"
+        ],
+        [
+          "Kém hơn",
+          "not as + adj + as / less + adj + than",
+          "not as cheap as"
+        ],
+        [
+          "Bất quy tắc",
+          "good–better–best, bad–worse–worst, far–farther–farthest",
+          "the best"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Ghi nhớ",
+      "body": "Hai đối tượng → **-er / more … than**. Từ ba đối tượng → **the -est / the most**. Bằng nhau → **as … as**. Tính từ ngắn dùng -er, dài dùng more, và không bao giờ dùng cả hai cùng lúc."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Nhận biết (rất dễ)",
+      "instruction": "Chạm vào TỪ SO SÁNH (bigger, more, tallest, most, worse…) trong mỗi câu.",
+      "items": [
+        {
+          "sentence": "My house is bigger than yours.",
+          "answerIndex": 3,
+          "explanation": "Bigger: so sánh hơn của big."
+        },
+        {
+          "sentence": "Hanoi is more crowded than Hue.",
+          "answerIndex": 2,
+          "explanation": "More + tính từ dài: so sánh hơn."
+        },
+        {
+          "sentence": "She is the tallest girl in my class.",
+          "answerIndex": 3,
+          "explanation": "Tallest: so sánh nhất."
+        },
+        {
+          "sentence": "This phone is cheaper than that one.",
+          "answerIndex": 3,
+          "explanation": "Cheaper: so sánh hơn."
+        },
+        {
+          "sentence": "It is the most popular restaurant in the city.",
+          "answerIndex": 3,
+          "explanation": "The most + tính từ dài: so sánh nhất."
+        },
+        {
+          "sentence": "Today is worse than yesterday.",
+          "answerIndex": 2,
+          "explanation": "Worse: so sánh hơn bất quy tắc của bad."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Chọn đáp án đúng (dễ)",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "My brother is ___ than me. (tall)",
+          "options": [
+            "taller",
+            "more tall",
+            "tallest"
+          ],
+          "answer": 0,
+          "explanation": "Tính từ ngắn: taller than."
+        },
+        {
+          "prompt": "This book is ___ than that one. (interesting)",
+          "options": [
+            "more interesting",
+            "interestinger",
+            "most interesting"
+          ],
+          "answer": 0,
+          "explanation": "Tính từ dài: more interesting than."
+        },
+        {
+          "prompt": "She is the ___ student in the class. (good)",
+          "options": [
+            "best",
+            "better",
+            "goodest"
+          ],
+          "answer": 0,
+          "explanation": "The + so sánh nhất: best."
+        },
+        {
+          "prompt": "Today is ___ than yesterday. (hot)",
+          "options": [
+            "hotter",
+            "hoter",
+            "more hot"
+          ],
+          "answer": 0,
+          "explanation": "Gấp đôi t: hotter."
+        },
+        {
+          "prompt": "Which is ___, the bus or the train? (fast)",
+          "options": [
+            "faster",
+            "more fast",
+            "fastly"
+          ],
+          "answer": 0,
+          "explanation": "Hai đối tượng: faster."
+        },
+        {
+          "prompt": "It is the ___ day of the year. (cold)",
+          "options": [
+            "coldest",
+            "colder",
+            "most cold"
+          ],
+          "answer": 0,
+          "explanation": "The + coldest."
+        },
+        {
+          "prompt": "This exam was ___ than the last one. (bad)",
+          "options": [
+            "worse",
+            "badder",
+            "worst"
+          ],
+          "answer": 0,
+          "explanation": "Bad → worse."
+        },
+        {
+          "prompt": "Lan is as tall ___ her sister.",
+          "options": [
+            "as",
+            "than",
+            "the"
+          ],
+          "answer": 0,
+          "explanation": "as … as."
+        },
+        {
+          "prompt": "He drives ___ than me. (carefully)",
+          "options": [
+            "more carefully",
+            "carefullier",
+            "most carefully"
+          ],
+          "answer": 0,
+          "explanation": "Trạng từ dài: more carefully."
+        },
+        {
+          "prompt": "This is the ___ beautiful beach I have ever seen.",
+          "options": [
+            "most",
+            "more",
+            "much"
+          ],
+          "answer": 0,
+          "explanation": "The most + tính từ dài."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền đoạn văn: so sánh ba căn hộ",
+      "instruction": "Căn A: 300 đô, 40 m², cách trung tâm 5 phút. Căn B: 450 đô, 65 m², cách 15 phút. Căn C: 600 đô, 90 m², cách 30 phút. Gõ dạng so sánh của tính từ trong ngoặc (gõ cả cụm, ví dụ: more expensive, the cheapest).",
+      "items": [
+        {
+          "prompt": "Apartment B is ___ than apartment A. (expensive)",
+          "answers": [
+            "more expensive"
+          ],
+          "explanation": "B đắt hơn A: more expensive."
+        },
+        {
+          "prompt": "Apartment A is the ___ of the three. (cheap)",
+          "answers": [
+            "cheapest"
+          ],
+          "explanation": "A rẻ nhất: the cheapest."
+        },
+        {
+          "prompt": "Apartment C is ___ than apartment B. (big)",
+          "answers": [
+            "bigger"
+          ],
+          "explanation": "Gấp đôi g: bigger."
+        },
+        {
+          "prompt": "Apartment C is the ___ of all. (spacious)",
+          "answers": [
+            "most spacious"
+          ],
+          "explanation": "Tính từ dài: the most spacious."
+        },
+        {
+          "prompt": "Apartment A is ___ to the city centre than C. (close)",
+          "answers": [
+            "closer"
+          ],
+          "explanation": "Close → closer."
+        },
+        {
+          "prompt": "Apartment A is the ___ apartment to the centre. (close)",
+          "answers": [
+            "closest"
+          ],
+          "explanation": "Close → the closest."
+        },
+        {
+          "prompt": "Apartment C is ___ from the centre than A. (far)",
+          "answers": [
+            "farther",
+            "further"
+          ],
+          "explanation": "Far → farther / further."
+        },
+        {
+          "prompt": "Apartment B is not as ___ as C. (big)",
+          "answers": [
+            "big"
+          ],
+          "explanation": "as … as giữ nguyên tính từ."
+        },
+        {
+          "prompt": "The rent of A is much ___ than that of C. (low)",
+          "answers": [
+            "lower"
+          ],
+          "explanation": "Low → lower."
+        },
+        {
+          "prompt": "A is the ___ choice for a student. (good)",
+          "answers": [
+            "best"
+          ],
+          "explanation": "Good → best."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô theo đúng thứ tự. Có so sánh hơn, nhất và bằng.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "yours",
+            "than",
+            "bigger",
+            "is",
+            "house",
+            "My"
+          ],
+          "answer": "My house is bigger than yours.",
+          "explanation": "adj-er + than."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "city",
+            "the",
+            "in",
+            "hotel",
+            "expensive",
+            "most",
+            "the",
+            "is",
+            "This"
+          ],
+          "answer": "This is the most expensive hotel in the city.",
+          "explanation": "the most + adj + in …"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "brother",
+            "her",
+            "than",
+            "faster",
+            "runs",
+            "She"
+          ],
+          "answer": "She runs faster than her brother.",
+          "explanation": "faster than."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "bus",
+            "the",
+            "as",
+            "cheap",
+            "as",
+            "not",
+            "is",
+            "train",
+            "The"
+          ],
+          "answer": "The train is not as cheap as the bus.",
+          "explanation": "not as … as."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "Vietnam",
+            "in",
+            "cities",
+            "beautiful",
+            "most",
+            "the",
+            "of",
+            "one",
+            "is",
+            "Hanoi"
+          ],
+          "answer": "Hanoi is one of the most beautiful cities in Vietnam.",
+          "explanation": "one of the + so sánh nhất + danh từ số nhiều."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "year",
+            "last",
+            "than",
+            "year",
+            "this",
+            "higher",
+            "much",
+            "were",
+            "Sales"
+          ],
+          "answer": "Sales were much higher this year than last year.",
+          "explanation": "much + so sánh hơn.",
+          "alsoAccept": [
+            "This year sales were much higher than last year."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Câu chỉ cần bỏ một từ thì chỉ cần chạm vào từ thừa.",
+      "items": [
+        {
+          "sentence": "She is more taller than me.",
+          "wrongIndex": 2,
+          "correction": "bỏ more",
+          "explanation": "Tính từ ngắn: chỉ dùng -er.",
+          "remove": true
+        },
+        {
+          "sentence": "This is the most best restaurant.",
+          "wrongIndex": 3,
+          "correction": "bỏ most",
+          "explanation": "Best đã là so sánh nhất.",
+          "remove": true
+        },
+        {
+          "sentence": "My car is gooder than yours.",
+          "wrongIndex": 3,
+          "correction": "better",
+          "explanation": "Good → better.",
+          "accepted": [
+            "better",
+            "My car is better than yours."
+          ]
+        },
+        {
+          "sentence": "This film is interestinger than that one.",
+          "wrongIndex": 3,
+          "correction": "more interesting",
+          "explanation": "Tính từ dài dùng more.",
+          "accepted": [
+            "more interesting",
+            "This film is more interesting than that one."
+          ]
+        },
+        {
+          "sentence": "Today is hotter then yesterday.",
+          "wrongIndex": 3,
+          "correction": "than",
+          "explanation": "So sánh dùng than.",
+          "accepted": [
+            "than",
+            "Today is hotter than yesterday."
+          ]
+        },
+        {
+          "sentence": "He is not as tall than me.",
+          "wrongIndex": 5,
+          "correction": "as",
+          "explanation": "not as … as.",
+          "accepted": [
+            "as",
+            "He is not as tall as me."
+          ]
+        },
+        {
+          "sentence": "This is the more important meeting of the year.",
+          "wrongIndex": 3,
+          "correction": "most",
+          "explanation": "So sánh nhất: the most important.",
+          "accepted": [
+            "most",
+            "This is the most important meeting of the year."
+          ]
+        },
+        {
+          "sentence": "The weather is bad than yesterday.",
+          "wrongIndex": 3,
+          "correction": "worse",
+          "explanation": "So sánh hơn của bad là worse.",
+          "accepted": [
+            "worse",
+            "The weather is worse than yesterday."
+          ]
+        },
+        {
+          "sentence": "It is very bigger than before.",
+          "wrongIndex": 2,
+          "correction": "much",
+          "explanation": "Không dùng very trước so sánh hơn.",
+          "accepted": [
+            "much",
+            "It is much bigger than before."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch sang tiếng Anh (khó nhất)",
+      "instruction": "Dịch sang tiếng Anh. Kiểm tra: tính từ ngắn dùng -er/-est, tính từ dài dùng more/most, đã có than / the / as … as đúng chỗ chưa?",
+      "items": [
+        {
+          "prompt": "Năm 2020, số người dùng điện thoại thông minh cao hơn nhiều so với năm 2010.",
+          "answers": [
+            "In 2020, the number of smartphone users was much higher than in 2010.",
+            "In 2020, the number of smartphone users was much higher than that in 2010",
+            "In 2020, the number of smartphone users was much higher than it was in 2010",
+            "In 2020, the number of smartphone users was significantly higher than in 2010",
+            "In 2020, the number of smartphone users was significantly higher than that in 2010",
+            "In 2020, the number of smartphone users was significantly higher than it was in 2010",
+            "In 2020, the number of smartphone users was far higher than in 2010",
+            "In 2020, the number of smartphone users was far higher than that in 2010",
+            "In 2020, the number of smartphone users was far higher than it was in 2010",
+            "In 2020, the number of people using smartphones was much higher than in 2010",
+            "In 2020, the number of people using smartphones was much higher than that in 2010",
+            "In 2020, the number of people using smartphones was much higher than it was in 2010",
+            "In 2020, the number of people using smartphones was significantly higher than in 2010",
+            "In 2020, the number of people using smartphones was significantly higher than that in 2010",
+            "In 2020, the number of people using smartphones was significantly higher than it was in 2010",
+            "In 2020, the number of people using smartphones was far higher than in 2010",
+            "In 2020, the number of people using smartphones was far higher than that in 2010",
+            "In 2020, the number of people using smartphones was far higher than it was in 2010"
+          ],
+          "modelAnswer": "In 2020, the number of smartphone users was much higher than in 2010.",
+          "hint": "IELTS Writing Task 1"
+        },
+        {
+          "prompt": "Đây là khách sạn đắt nhất thành phố, nhưng không phải là khách sạn tốt nhất.",
+          "answers": [
+            "This is the most expensive hotel in the city, but it is not the best one.",
+            "This is the most expensive hotel in the city, but it is not the best hotel",
+            "This is the most expensive hotel in the city, but it isn't the best one",
+            "This is the most expensive hotel in the city, but it isn't the best hotel",
+            "This is the most expensive hotel in the city, but it's not the best one",
+            "This is the most expensive hotel in the city, but it's not the best hotel",
+            "This is the most expensive hotel in town, but it is not the best one",
+            "This is the most expensive hotel in town, but it is not the best hotel",
+            "This is the most expensive hotel in town, but it isn't the best one",
+            "This is the most expensive hotel in town, but it isn't the best hotel",
+            "This is the most expensive hotel in town, but it's not the best one",
+            "This is the most expensive hotel in town, but it's not the best hotel",
+            "This is the most expensive hotel in the city, but it is not the best",
+            "This is the most expensive hotel in the city, but it's not the best",
+            "This is the most expensive hotel in the city, but it isn't the best",
+            "This is the most expensive hotel in town, but it is not the best",
+            "This is the most expensive hotel in town, but it's not the best",
+            "This is the most expensive hotel in town, but it isn't the best"
+          ],
+          "modelAnswer": "This is the most expensive hotel in the city, but it is not the best one.",
+          "hint": "the most expensive … the best"
+        },
+        {
+          "prompt": "Cuộc sống ở thành phố đắt đỏ hơn ở quê, nhưng có nhiều cơ hội việc làm hơn.",
+          "answers": [
+            "Life in the city is more expensive than life in the countryside, but there are more job opportunities.",
+            "Life in the city is more expensive than life in the countryside, but there are more opportunities for work",
+            "Life in the city is more expensive than life in the countryside, but there are more jobs",
+            "Life in the city is more expensive than living in the countryside, but there are more job opportunities",
+            "Life in the city is more expensive than living in the countryside, but there are more opportunities for work",
+            "Life in the city is more expensive than living in the countryside, but there are more jobs",
+            "Living in the city is more expensive than life in the countryside, but there are more job opportunities",
+            "Living in the city is more expensive than life in the countryside, but there are more opportunities for work",
+            "Living in the city is more expensive than life in the countryside, but there are more jobs",
+            "Living in the city is more expensive than living in the countryside, but there are more job opportunities",
+            "Living in the city is more expensive than living in the countryside, but there are more opportunities for work",
+            "Living in the city is more expensive than living in the countryside, but there are more jobs",
+            "Life in the city is more expensive than in the countryside, but there are more job opportunities",
+            "Life in the city is more expensive than in the countryside, but there are more opportunities for work",
+            "Life in the city is more expensive than in the countryside, but there are more jobs",
+            "Living in the city is more expensive than in the countryside, but there are more job opportunities",
+            "Living in the city is more expensive than in the countryside, but there are more opportunities for work",
+            "Living in the city is more expensive than in the countryside, but there are more jobs"
+          ],
+          "modelAnswer": "Life in the city is more expensive than life in the countryside, but there are more job opportunities.",
+          "hint": "IELTS Part 3: city vs countryside"
+        },
+        {
+          "prompt": "Gói dịch vụ này rẻ hơn gói kia, nhưng không nhanh bằng.",
+          "answers": [
+            "This service plan is cheaper than the other one, but it is not as fast.",
+            "This service plan is cheaper than the other one, but it is not as fast as the other one",
+            "This service plan is cheaper than the other one, but it's not as fast as the other one",
+            "This service plan is cheaper than the other one, but it's not as fast",
+            "This service plan is cheaper than the other one, but it isn't as fast as the other one",
+            "This service plan is cheaper than the other one, but it isn't as fast",
+            "This service plan is cheaper than the other plan, but it is not as fast as the other one",
+            "This service plan is cheaper than the other plan, but it is not as fast",
+            "This service plan is cheaper than the other plan, but it's not as fast as the other one",
+            "This service plan is cheaper than the other plan, but it's not as fast",
+            "This service plan is cheaper than the other plan, but it isn't as fast as the other one",
+            "This service plan is cheaper than the other plan, but it isn't as fast",
+            "This service plan is cheaper than the other package, but it is not as fast as the other one",
+            "This service plan is cheaper than the other package, but it is not as fast",
+            "This service plan is cheaper than the other package, but it's not as fast as the other one",
+            "This service plan is cheaper than the other package, but it's not as fast",
+            "This service plan is cheaper than the other package, but it isn't as fast as the other one",
+            "This service plan is cheaper than the other package, but it isn't as fast",
+            "This service package is cheaper than the other one, but it is not as fast as the other one",
+            "This service package is cheaper than the other one, but it is not as fast",
+            "This service package is cheaper than the other one, but it's not as fast as the other one",
+            "This service package is cheaper than the other one, but it's not as fast",
+            "This service package is cheaper than the other one, but it isn't as fast as the other one",
+            "This service package is cheaper than the other one, but it isn't as fast",
+            "This service package is cheaper than the other plan, but it is not as fast as the other one",
+            "This service package is cheaper than the other plan, but it is not as fast",
+            "This service package is cheaper than the other plan, but it's not as fast as the other one",
+            "This service package is cheaper than the other plan, but it's not as fast",
+            "This service package is cheaper than the other plan, but it isn't as fast as the other one",
+            "This service package is cheaper than the other plan, but it isn't as fast",
+            "This service package is cheaper than the other package, but it is not as fast as the other one",
+            "This service package is cheaper than the other package, but it is not as fast",
+            "This service package is cheaper than the other package, but it's not as fast as the other one",
+            "This service package is cheaper than the other package, but it's not as fast",
+            "This service package is cheaper than the other package, but it isn't as fast as the other one",
+            "This service package is cheaper than the other package, but it isn't as fast"
+          ],
+          "modelAnswer": "This service plan is cheaper than the other one, but it is not as fast.",
+          "hint": "cheaper than / not as fast as"
+        },
+        {
+          "prompt": "Tôi nghĩ tàu điện ngầm thuận tiện hơn xe buýt, và nó cũng là phương tiện nhanh nhất trong thành phố.",
+          "answers": [
+            "I think the metro is more convenient than the bus, and it is also the fastest way to travel in the city.",
+            "I think the metro is more convenient than the bus, and it is also the fastest means of transport in the city",
+            "I think the metro is more convenient than the bus, and it is also the fastest form of transport in the city",
+            "I think the metro is more convenient than the bus, and it is the fastest way to travel in the city",
+            "I think the metro is more convenient than the bus, and it is the fastest means of transport in the city",
+            "I think the metro is more convenient than the bus, and it is the fastest form of transport in the city",
+            "I think the metro is more convenient than the bus, and it's also the fastest way to travel in the city",
+            "I think the metro is more convenient than the bus, and it's also the fastest means of transport in the city",
+            "I think the metro is more convenient than the bus, and it's also the fastest form of transport in the city",
+            "I think the metro is more convenient than the bus, and it's the fastest way to travel in the city",
+            "I think the metro is more convenient than the bus, and it's the fastest means of transport in the city",
+            "I think the metro is more convenient than the bus, and it's the fastest form of transport in the city",
+            "I think the subway is more convenient than the bus, and it is also the fastest way to travel in the city",
+            "I think the subway is more convenient than the bus, and it is also the fastest means of transport in the city",
+            "I think the subway is more convenient than the bus, and it is also the fastest form of transport in the city",
+            "I think the subway is more convenient than the bus, and it is the fastest way to travel in the city",
+            "I think the subway is more convenient than the bus, and it is the fastest means of transport in the city",
+            "I think the subway is more convenient than the bus, and it is the fastest form of transport in the city",
+            "I think the subway is more convenient than the bus, and it's also the fastest way to travel in the city",
+            "I think the subway is more convenient than the bus, and it's also the fastest means of transport in the city",
+            "I think the subway is more convenient than the bus, and it's also the fastest form of transport in the city",
+            "I think the subway is more convenient than the bus, and it's the fastest way to travel in the city",
+            "I think the subway is more convenient than the bus, and it's the fastest means of transport in the city",
+            "I think the subway is more convenient than the bus, and it's the fastest form of transport in the city",
+            "I think the underground is more convenient than the bus, and it is also the fastest way to travel in the city",
+            "I think the underground is more convenient than the bus, and it is also the fastest means of transport in the city",
+            "I think the underground is more convenient than the bus, and it is also the fastest form of transport in the city",
+            "I think the underground is more convenient than the bus, and it is the fastest way to travel in the city",
+            "I think the underground is more convenient than the bus, and it is the fastest means of transport in the city",
+            "I think the underground is more convenient than the bus, and it is the fastest form of transport in the city",
+            "I think the underground is more convenient than the bus, and it's also the fastest way to travel in the city",
+            "I think the underground is more convenient than the bus, and it's also the fastest means of transport in the city",
+            "I think the underground is more convenient than the bus, and it's also the fastest form of transport in the city",
+            "I think the underground is more convenient than the bus, and it's the fastest way to travel in the city",
+            "I think the underground is more convenient than the bus, and it's the fastest means of transport in the city",
+            "I think the underground is more convenient than the bus, and it's the fastest form of transport in the city"
+          ],
+          "modelAnswer": "I think the metro is more convenient than the bus, and it is also the fastest way to travel in the city.",
+          "hint": "IELTS Part 3: transport"
+        },
+        {
+          "prompt": "Giá nhà ở Hà Nội cao gấp đôi giá nhà ở Huế.",
+          "answers": [
+            "House prices in Hanoi are twice as high as those in Hue.",
+            "House prices in Hanoi are twice as high as those in Huế",
+            "House prices in Hanoi are twice as high as in Hue",
+            "House prices in Hanoi are twice as high as in Huế",
+            "House prices in Ha Noi are twice as high as those in Hue",
+            "House prices in Ha Noi are twice as high as those in Huế",
+            "House prices in Ha Noi are twice as high as in Hue",
+            "House prices in Ha Noi are twice as high as in Huế",
+            "Housing prices in Hanoi are twice as high as those in Hue",
+            "Housing prices in Hanoi are twice as high as those in Huế",
+            "Housing prices in Hanoi are twice as high as in Hue",
+            "Housing prices in Hanoi are twice as high as in Huế",
+            "Housing prices in Ha Noi are twice as high as those in Hue",
+            "Housing prices in Ha Noi are twice as high as those in Huế",
+            "Housing prices in Ha Noi are twice as high as in Hue",
+            "Housing prices in Ha Noi are twice as high as in Huế",
+            "Property prices in Hanoi are twice as high as those in Hue",
+            "Property prices in Hanoi are twice as high as those in Huế",
+            "Property prices in Hanoi are twice as high as in Hue",
+            "Property prices in Hanoi are twice as high as in Huế",
+            "Property prices in Ha Noi are twice as high as those in Hue",
+            "Property prices in Ha Noi are twice as high as those in Huế",
+            "Property prices in Ha Noi are twice as high as in Hue",
+            "Property prices in Ha Noi are twice as high as in Huế",
+            "House prices in Hanoi are double those in Hue",
+            "House prices in Hanoi are double those in Huế",
+            "House prices in Hanoi are double the prices in Hue",
+            "House prices in Hanoi are double the prices in Huế",
+            "House prices in Ha Noi are double those in Hue",
+            "House prices in Ha Noi are double those in Huế",
+            "House prices in Ha Noi are double the prices in Hue",
+            "House prices in Ha Noi are double the prices in Huế",
+            "Housing prices in Hanoi are double those in Hue",
+            "Housing prices in Hanoi are double those in Huế",
+            "Housing prices in Hanoi are double the prices in Hue",
+            "Housing prices in Hanoi are double the prices in Huế",
+            "Housing prices in Ha Noi are double those in Hue",
+            "Housing prices in Ha Noi are double those in Huế",
+            "Housing prices in Ha Noi are double the prices in Hue",
+            "Housing prices in Ha Noi are double the prices in Huế",
+            "Property prices in Hanoi are double those in Hue",
+            "Property prices in Hanoi are double those in Huế",
+            "Property prices in Hanoi are double the prices in Hue",
+            "Property prices in Hanoi are double the prices in Huế",
+            "Property prices in Ha Noi are double those in Hue",
+            "Property prices in Ha Noi are double those in Huế",
+            "Property prices in Ha Noi are double the prices in Hue",
+            "Property prices in Ha Noi are double the prices in Huế"
+          ],
+          "modelAnswer": "House prices in Hanoi are twice as high as those in Hue.",
+          "hint": "twice as … as"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Viết câu trả lời của riêng bạn rồi so với câu mẫu. Tự kiểm tra: dùng -er/more đúng loại tính từ? Có than, the + so sánh nhất, as … as đúng chỗ? Có tránh more + -er?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 1: Do you prefer living in a city or in the countryside? Why? Trả lời 3 câu, dùng ít nhất hai so sánh hơn.",
+          "rubric": "Có so sánh hơn đúng (cheaper, more convenient, quieter) kèm than; có lý do; không có more + -er.",
+          "sample": "I prefer living in the city because it is more convenient than the countryside. There are more jobs, and public transport is faster. However, the countryside is quieter and the air is cleaner."
+        },
+        {
+          "prompt": "IELTS Speaking Part 3: What is the best way to travel in your country? Viết 3 câu, dùng the + so sánh nhất và một so sánh hơn.",
+          "rubric": "The best / the most … đúng; có than; có lý do (cheaper, faster, safer).",
+          "sample": "I think the train is the best way to travel in Vietnam. It is cheaper than a plane and safer than a motorbike. It is also the most comfortable choice for long trips."
+        },
+        {
+          "prompt": "TOEIC kiểu email: Viết 3 câu so sánh hai báo giá của nhà cung cấp A và B (giá, thời gian giao, chất lượng).",
+          "rubric": "Dùng so sánh hơn (cheaper, faster, more reliable) với than; có as … as hoặc the most …; thông tin thương mại hợp lý.",
+          "sample": "Supplier A is cheaper than Supplier B, but delivery is slower. Supplier B is more reliable, and its products are not as expensive as we expected. I think B is the best choice for this order."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: so sánh hơn",
+      "instruction": "Gõ dạng so sánh hơn của tính từ (gõ cả cụm nếu có more).",
+      "items": [
+        {
+          "prompt": "big → ___",
+          "answers": [
+            "bigger"
+          ],
+          "explanation": "Gấp đôi g."
+        },
+        {
+          "prompt": "happy → ___",
+          "answers": [
+            "happier"
+          ],
+          "explanation": "Phụ âm + y → ier."
+        },
+        {
+          "prompt": "good → ___",
+          "answers": [
+            "better"
+          ],
+          "explanation": "Bất quy tắc."
+        },
+        {
+          "prompt": "expensive → ___",
+          "answers": [
+            "more expensive"
+          ],
+          "explanation": "Tính từ dài."
+        },
+        {
+          "prompt": "cheap → ___",
+          "answers": [
+            "cheaper"
+          ],
+          "explanation": "Thêm -er."
+        },
+        {
+          "prompt": "bad → ___",
+          "answers": [
+            "worse"
+          ],
+          "explanation": "Bất quy tắc."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: so sánh nhất",
+      "instruction": "Gõ dạng so sánh nhất của tính từ, kể cả the (gõ cả cụm).",
+      "items": [
+        {
+          "prompt": "tall → ___",
+          "answers": [
+            "the tallest"
+          ],
+          "explanation": "The + -est."
+        },
+        {
+          "prompt": "easy → ___",
+          "answers": [
+            "the easiest"
+          ],
+          "explanation": "Phụ âm + y → iest."
+        },
+        {
+          "prompt": "interesting → ___",
+          "answers": [
+            "the most interesting"
+          ],
+          "explanation": "Tính từ dài."
+        },
+        {
+          "prompt": "far → ___",
+          "answers": [
+            "the farthest",
+            "the furthest"
+          ],
+          "explanation": "Far → farthest / furthest."
+        },
+        {
+          "prompt": "good → ___",
+          "answers": [
+            "the best"
+          ],
+          "explanation": "Bất quy tắc."
+        },
+        {
+          "prompt": "hot → ___",
+          "answers": [
+            "the hottest"
+          ],
+          "explanation": "Gấp đôi t."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: IELTS Writing và TOEIC",
+      "instruction": "Gõ dạng so sánh đúng của tính từ trong ngoặc (gõ cả cụm).",
+      "items": [
+        {
+          "prompt": "Prices are ___ in Tokyo than in Hanoi. (high)",
+          "answers": [
+            "higher"
+          ],
+          "explanation": "High → higher."
+        },
+        {
+          "prompt": "This is ___ affordable option for small businesses. (the / affordable)",
+          "answers": [
+            "the most"
+          ],
+          "explanation": "The most affordable."
+        },
+        {
+          "prompt": "Online shopping is ___ than shopping in stores. (convenient)",
+          "answers": [
+            "more convenient"
+          ],
+          "explanation": "Tính từ dài."
+        },
+        {
+          "prompt": "Sales were ___ in July than in June. (low)",
+          "answers": [
+            "lower"
+          ],
+          "explanation": "Low → lower."
+        },
+        {
+          "prompt": "It is one of the ___ cities in Asia. (crowded)",
+          "answers": [
+            "most crowded"
+          ],
+          "explanation": "One of the + most crowded."
+        },
+        {
+          "prompt": "Our service is ___ than our competitors’. (fast)",
+          "answers": [
+            "faster"
+          ],
+          "explanation": "Fast → faster."
+        }
+      ]
+    }
+  ]
+}

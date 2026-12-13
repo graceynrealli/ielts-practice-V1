@@ -1,0 +1,1202 @@
+{
+  "id": "a2-27-lien-tu",
+  "slug": "lien-tu",
+  "title": "Bài 27: Liên từ and, but, because, so, when",
+  "level": "A2",
+  "order": 27,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Liên từ nối hai ý thành một câu",
+      "body": "Chỉ nói câu ngắn như “I like tea. I like coffee.” nghe rất rời rạc. **Liên từ** (conjunction) nối hai từ hoặc hai mệnh đề để câu mạch lạc: “I like tea **and** coffee.” Đây là cách nhanh nhất để nâng điểm **IELTS Speaking** (Fluency) và để đọc hiểu các email TOEIC."
+    },
+    {
+      "type": "table",
+      "title": "Sáu liên từ cần thuộc",
+      "headers": [
+        "Liên từ",
+        "Nghĩa, chức năng",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "**and**",
+          "và, thêm thông tin cùng hướng",
+          "I like tea and coffee."
+        ],
+        [
+          "**but**",
+          "nhưng, hai ý đối lập",
+          "She is tired, but she is happy."
+        ],
+        [
+          "**or**",
+          "hoặc, lựa chọn",
+          "Do you want tea or coffee?"
+        ],
+        [
+          "**because**",
+          "bởi vì, nêu LÝ DO (trả lời Why?)",
+          "I stayed home because I was ill."
+        ],
+        [
+          "**so**",
+          "nên, nêu KẾT QUẢ",
+          "It was raining, so we stayed inside."
+        ],
+        [
+          "**when**",
+          "khi, nói THỜI ĐIỂM",
+          "When I was a child, I lived in Hue."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "1. And, but, or: nối hai ý ngang hàng",
+      "body": "**And** nối ý cùng hướng; **but** nối ý trái ngược; **or** nối lựa chọn. Khi nối **hai mệnh đề đầy đủ** (có chủ ngữ + động từ), thường thêm dấu phẩy trước and / but / or."
+    },
+    {
+      "type": "example",
+      "en": "I live in Hue, and my brother lives in Hanoi.",
+      "vi": "Tôi sống ở Huế, và anh tôi sống ở Hà Nội."
+    },
+    {
+      "type": "example",
+      "en": "The hotel is cheap, but it is very clean.",
+      "vi": "Khách sạn rẻ nhưng rất sạch.",
+      "note": "but nối hai ý tưởng như đối lập"
+    },
+    {
+      "type": "example",
+      "en": "Would you like to meet on Tuesday or Wednesday?",
+      "vi": "Bạn muốn họp vào thứ Ba hay thứ Tư?"
+    },
+    {
+      "type": "text",
+      "title": "2. Because và so: lý do và kết quả",
+      "body": "**Because** + LÝ DO: “I stayed home **because** I was ill.” (Vì sao ở nhà? Vì ốm.)\n**So** + KẾT QUẢ: “I was ill, **so** I stayed home.” (Ốm, nên ở nhà.)\nHai câu trên cùng nghĩa, chỉ đổi thứ tự lý do và kết quả. **Không dùng cả because và so trong một câu** (khác tiếng Việt “Vì… nên…”)."
+    },
+    {
+      "type": "example",
+      "en": "I stayed home because I was ill.",
+      "vi": "Tôi ở nhà vì tôi bị ốm."
+    },
+    {
+      "type": "example",
+      "en": "It was cold, so I wore a coat.",
+      "vi": "Trời lạnh nên tôi mặc áo khoác."
+    },
+    {
+      "type": "example",
+      "en": "Because it was raining, we took a taxi.",
+      "vi": "Vì trời mưa, chúng tôi đi taxi.",
+      "note": "because ở đầu câu → dấu phẩy sau mệnh đề"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Because of + danh từ",
+      "body": "**Because of** đứng trước **danh từ** hoặc cụm danh từ: “The flight was delayed because of the weather.” **Because** đứng trước một **mệnh đề** có chủ ngữ + động từ: “…because the weather was bad.”"
+    },
+    {
+      "type": "text",
+      "title": "3. When: khi nào",
+      "body": "**When** + mệnh đề: nói **thời điểm** việc xảy ra. Có thể đứng đầu hoặc giữa câu. Đứng đầu thì có dấu phẩy sau mệnh đề.\nVới tương lai, mệnh đề sau **when** dùng **thì hiện tại**, không dùng will: “I will call you **when I arrive**.” (không phải when I will arrive)."
+    },
+    {
+      "type": "example",
+      "en": "When I was a child, I lived in the countryside.",
+      "vi": "Hồi nhỏ tôi sống ở quê.",
+      "note": "quá khứ: when + was / V-ed"
+    },
+    {
+      "type": "example",
+      "en": "Please call me when you arrive at the hotel.",
+      "vi": "Khi bạn đến khách sạn, làm ơn gọi cho tôi.",
+      "note": "tương lai: when + hiện tại"
+    },
+    {
+      "type": "table",
+      "title": "Dấu phẩy: khi nào dùng?",
+      "headers": [
+        "Cấu trúc",
+        "Dấu phẩy",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Mệnh đề 1 **, and / but / so** mệnh đề 2",
+          "có phẩy trước liên từ",
+          "I was tired, so I went to bed."
+        ],
+        [
+          "**Because / When** + mệnh đề, + mệnh đề chính",
+          "có phẩy sau mệnh đề đầu",
+          "When I got home, I cooked dinner."
+        ],
+        [
+          "Mệnh đề chính + **because / when** + mệnh đề",
+          "thường không phẩy",
+          "I cooked dinner when I got home."
+        ],
+        [
+          "Nối hai **từ** (tea and coffee)",
+          "không phẩy",
+          "I like tea and coffee."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Dấu hiệu nhận biết",
+      "headers": [
+        "Bạn thấy…",
+        "Dùng",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Hai ý cùng hướng, bổ sung",
+          "**and**",
+          "She sings and dances."
+        ],
+        [
+          "Hai ý trái nhau",
+          "**but**",
+          "He is young, but he is wise."
+        ],
+        [
+          "Hai lựa chọn",
+          "**or**",
+          "Tea or coffee?"
+        ],
+        [
+          "Câu hỏi **Why?** hoặc cần lý do",
+          "**because**",
+          "Why are you late? Because the bus was slow."
+        ],
+        [
+          "Nói kết quả của việc trước",
+          "**so**",
+          "I was hungry, so I ate."
+        ],
+        [
+          "Câu hỏi **When?**, hoặc “vào lúc”",
+          "**when**",
+          "I smile when I see you."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Từ hay gặp khi thi",
+      "headers": [
+        "Từ / cụm",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "also / too / as well",
+          "cũng",
+          "I also like cooking."
+        ],
+        [
+          "however",
+          "tuy nhiên (đầu câu mới)",
+          "It is cheap. However, it is far."
+        ],
+        [
+          "for example",
+          "ví dụ",
+          "I enjoy sports, for example, football."
+        ],
+        [
+          "first / then / after that / finally",
+          "trình tự",
+          "First I cook, then I eat."
+        ],
+        [
+          "as soon as",
+          "ngay khi",
+          "I will call you as soon as I arrive."
+        ],
+        [
+          "although",
+          "mặc dù (B1)",
+          "Although it was late, we kept working."
+        ],
+        [
+          "because of",
+          "vì (+ danh từ)",
+          "because of the traffic"
+        ],
+        [
+          "so that",
+          "để (mục đích)",
+          "I study hard so that I can pass."
+        ],
+        [
+          "while",
+          "trong khi",
+          "I listen to music while I study."
+        ],
+        [
+          "delay / cancel because of",
+          "hoãn / hủy vì",
+          "The meeting was cancelled because of the storm."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Speaking Part 1**: “Do you like your job?” “Yes, I do, because my colleagues are friendly, but the pay isn’t very high.” Mỗi câu trả lời nên có ít nhất một **because** hoặc **but**. Part 2: kể chuyện bằng and, then, so, when.\n**TOEIC Part 5, 6**: điền liên từ vào email: “The meeting was moved ___ the manager was ill.” (because); “Please call me ___ you arrive.” (when)."
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "Because I was tired, so I went to bed.",
+          "Because I was tired, I went to bed. / I was tired, so I went to bed.",
+          "Chỉ dùng một: because hoặc so."
+        ],
+        [
+          "Because I was late.",
+          "I was angry because I was late.",
+          "Because + mệnh đề phải đi kèm mệnh đề chính."
+        ],
+        [
+          "I like him but he is kind.",
+          "I like him because he is kind.",
+          "Lý do → because, không phải but."
+        ],
+        [
+          "She was ill, because she stayed home.",
+          "She was ill, so she stayed home.",
+          "Kết quả → so."
+        ],
+        [
+          "I will call you when I will arrive.",
+          "I will call you when I arrive.",
+          "Sau when không dùng will."
+        ],
+        [
+          "He is poor and he is happy.",
+          "He is poor, but he is happy.",
+          "Hai ý trái nhau → but."
+        ],
+        [
+          "I like coffee but tea.",
+          "I like coffee and tea.",
+          "Hai danh từ cùng hướng → and."
+        ],
+        [
+          "Because of I was late, I ran.",
+          "Because I was late, I ran. / Because of the traffic, I was late.",
+          "Because of + danh từ; because + mệnh đề."
+        ],
+        [
+          "When I was a child, I am shy.",
+          "When I was a child, I was shy.",
+          "Hai vế cùng thì quá khứ."
+        ],
+        [
+          "I stayed home, and I was ill.",
+          "I stayed home because I was ill.",
+          "Nói lý do, không chỉ nối bằng and."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Liên từ",
+        "Dạng",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "and",
+          "A and B / mệnh đề, and mệnh đề",
+          "I cook and he cleans."
+        ],
+        [
+          "but",
+          "mệnh đề, but mệnh đề",
+          "I am tired, but I am happy."
+        ],
+        [
+          "or",
+          "A or B",
+          "tea or coffee"
+        ],
+        [
+          "because",
+          "kết quả because lý do / Because lý do, kết quả",
+          "I smiled because I was happy."
+        ],
+        [
+          "so",
+          "lý do, so kết quả",
+          "I was happy, so I smiled."
+        ],
+        [
+          "when",
+          "When + mệnh đề, mệnh đề",
+          "When I arrive, I call."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Ghi nhớ",
+      "body": "**And** thêm, **but** đối lập, **or** lựa chọn, **because** lý do, **so** kết quả, **when** thời điểm. Không dùng because và so cùng lúc. Sau when (tương lai) dùng hiện tại."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Nhận biết (rất dễ)",
+      "instruction": "Chạm vào LIÊN TỪ (and, but, or, because, so, when) trong mỗi câu.",
+      "items": [
+        {
+          "sentence": "I like tea and coffee.",
+          "answerIndex": 3,
+          "explanation": "And: nối hai danh từ."
+        },
+        {
+          "sentence": "She is tired but she is happy.",
+          "answerIndex": 3,
+          "explanation": "But: hai ý đối lập."
+        },
+        {
+          "sentence": "He stayed home because he was ill.",
+          "answerIndex": 3,
+          "explanation": "Because: nêu lý do."
+        },
+        {
+          "sentence": "It was raining, so we stayed inside.",
+          "answerIndex": 3,
+          "explanation": "So: nêu kết quả."
+        },
+        {
+          "sentence": "When I was a child, I lived in Hue.",
+          "answerIndex": 0,
+          "explanation": "When: nói thời điểm."
+        },
+        {
+          "sentence": "Do you want tea or coffee?",
+          "answerIndex": 4,
+          "explanation": "Or: lựa chọn."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Chọn đáp án đúng (dễ)",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "I like cats ___ dogs.",
+          "options": [
+            "and",
+            "but",
+            "so"
+          ],
+          "answer": 0,
+          "explanation": "Hai điều cùng hướng → and."
+        },
+        {
+          "prompt": "She is rich, ___ she isn’t happy.",
+          "options": [
+            "so",
+            "but",
+            "because"
+          ],
+          "answer": 1,
+          "explanation": "Hai ý đối lập → but."
+        },
+        {
+          "prompt": "I stayed home ___ I was sick.",
+          "options": [
+            "because",
+            "so",
+            "but"
+          ],
+          "answer": 0,
+          "explanation": "Lý do → because."
+        },
+        {
+          "prompt": "It was cold, ___ I wore a coat.",
+          "options": [
+            "because",
+            "so",
+            "or"
+          ],
+          "answer": 1,
+          "explanation": "Kết quả → so."
+        },
+        {
+          "prompt": "___ I arrive, I will call you.",
+          "options": [
+            "When",
+            "Because",
+            "So"
+          ],
+          "answer": 0,
+          "explanation": "Thời điểm → When."
+        },
+        {
+          "prompt": "Would you like tea ___ coffee?",
+          "options": [
+            "or",
+            "and",
+            "because"
+          ],
+          "answer": 0,
+          "explanation": "Lựa chọn → or."
+        },
+        {
+          "prompt": "He didn’t come ___ he had a meeting.",
+          "options": [
+            "because",
+            "so",
+            "but"
+          ],
+          "answer": 0,
+          "explanation": "Lý do → because."
+        },
+        {
+          "prompt": "I was hungry, ___ I ate a sandwich.",
+          "options": [
+            "so",
+            "because",
+            "or"
+          ],
+          "answer": 0,
+          "explanation": "Kết quả → so."
+        },
+        {
+          "prompt": "I like the film, ___ it is too long.",
+          "options": [
+            "but",
+            "so",
+            "or"
+          ],
+          "answer": 0,
+          "explanation": "Đối lập → but."
+        },
+        {
+          "prompt": "___ the lesson ended, we went home.",
+          "options": [
+            "When",
+            "But",
+            "Or"
+          ],
+          "answer": 0,
+          "explanation": "Thời điểm → When."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền đoạn văn: ngày hôm qua của Lan",
+      "instruction": "Gõ một liên từ: and, but, or, because, so hoặc when.",
+      "items": [
+        {
+          "prompt": "Yesterday I got up early ___ I went to school. (nối hai việc liên tiếp)",
+          "answers": [
+            "and"
+          ],
+          "explanation": "Hai việc nối tiếp → and."
+        },
+        {
+          "prompt": "I was tired ___ I studied until midnight. (lý do)",
+          "answers": [
+            "because"
+          ],
+          "explanation": "Lý do → because."
+        },
+        {
+          "prompt": "I wanted to sleep, ___ I had to finish my homework.",
+          "answers": [
+            "but"
+          ],
+          "explanation": "Đối lập → but."
+        },
+        {
+          "prompt": "I finished my homework late, ___ I slept only five hours. (kết quả)",
+          "answers": [
+            "so"
+          ],
+          "explanation": "Kết quả → so."
+        },
+        {
+          "prompt": "___ I got to school, I met my friend Nam.",
+          "answers": [
+            "When"
+          ],
+          "explanation": "Thời điểm → When."
+        },
+        {
+          "prompt": "Nam asked me, “Do you want tea ___ coffee?”",
+          "answers": [
+            "or"
+          ],
+          "explanation": "Lựa chọn → or."
+        },
+        {
+          "prompt": "I chose tea ___ I don’t like coffee.",
+          "answers": [
+            "because"
+          ],
+          "explanation": "Lý do → because."
+        },
+        {
+          "prompt": "It was raining, ___ we took the bus. (kết quả)",
+          "answers": [
+            "so"
+          ],
+          "explanation": "Kết quả → so."
+        },
+        {
+          "prompt": "We were late ___ the bus was slow.",
+          "answers": [
+            "because"
+          ],
+          "explanation": "Lý do → because."
+        },
+        {
+          "prompt": "The teacher was angry, ___ she didn’t say anything.",
+          "answers": [
+            "but"
+          ],
+          "explanation": "Đối lập → but."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô theo đúng thứ tự. Có hai mệnh đề nối bằng liên từ.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "useful",
+            "is",
+            "it",
+            "because",
+            "English",
+            "like",
+            "I"
+          ],
+          "answer": "I like English because it is useful.",
+          "explanation": "Mệnh đề chính + because + lý do.",
+          "alsoAccept": [
+            "Because it is useful I like English."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "working",
+            "kept",
+            "she",
+            "but",
+            "tired",
+            "was",
+            "She"
+          ],
+          "answer": "She was tired, but she kept working.",
+          "explanation": "mệnh đề, but mệnh đề."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "started",
+            "meeting",
+            "the",
+            "office",
+            "the",
+            "at",
+            "arrived",
+            "I",
+            "When"
+          ],
+          "answer": "When I arrived at the office, the meeting started.",
+          "explanation": "When + mệnh đề, mệnh đề chính.",
+          "alsoAccept": [
+            "The meeting started when I arrived at the office."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "home",
+            "at",
+            "stayed",
+            "we",
+            "so",
+            "raining",
+            "was",
+            "It"
+          ],
+          "answer": "It was raining, so we stayed at home.",
+          "explanation": "lý do, so kết quả."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "coffee",
+            "or",
+            "tea",
+            "want",
+            "you",
+            "Do"
+          ],
+          "answer": "Do you want tea or coffee?",
+          "explanation": "A or B."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "Hanoi",
+            "in",
+            "lives",
+            "brother",
+            "my",
+            "and",
+            "Hue",
+            "in",
+            "live",
+            "I"
+          ],
+          "answer": "I live in Hue and my brother lives in Hanoi.",
+          "explanation": "mệnh đề and mệnh đề."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Câu chỉ cần bỏ một từ thì chỉ cần chạm vào từ thừa.",
+      "items": [
+        {
+          "sentence": "Because I was tired, so I went to bed.",
+          "wrongIndex": 4,
+          "correction": "bỏ so",
+          "explanation": "Chỉ dùng because hoặc so.",
+          "remove": true
+        },
+        {
+          "sentence": "I like him but he is kind.",
+          "wrongIndex": 3,
+          "correction": "because",
+          "explanation": "Lý do → because.",
+          "accepted": [
+            "because",
+            "I like him because he is kind."
+          ]
+        },
+        {
+          "sentence": "She was ill, because she stayed home.",
+          "wrongIndex": 3,
+          "correction": "so",
+          "explanation": "Kết quả → so.",
+          "accepted": [
+            "so",
+            "She was ill, so she stayed home."
+          ]
+        },
+        {
+          "sentence": "I will call you when I will arrive.",
+          "wrongIndex": 6,
+          "correction": "bỏ will",
+          "explanation": "Sau when (tương lai) dùng hiện tại.",
+          "remove": true
+        },
+        {
+          "sentence": "He is poor and he is happy.",
+          "wrongIndex": 3,
+          "correction": "but",
+          "explanation": "Hai ý trái nhau → but.",
+          "accepted": [
+            "but",
+            "He is poor but he is happy."
+          ]
+        },
+        {
+          "sentence": "I didn’t go out so it was raining.",
+          "wrongIndex": 4,
+          "correction": "because",
+          "explanation": "Lý do → because.",
+          "accepted": [
+            "because",
+            "I didn’t go out because it was raining."
+          ]
+        },
+        {
+          "sentence": "I like coffee but tea.",
+          "wrongIndex": 3,
+          "correction": "and",
+          "explanation": "Hai danh từ cùng hướng → and.",
+          "accepted": [
+            "and",
+            "I like coffee and tea."
+          ]
+        },
+        {
+          "sentence": "She didn’t come so she was busy.",
+          "wrongIndex": 3,
+          "correction": "because",
+          "explanation": "Lý do → because.",
+          "accepted": [
+            "because",
+            "She didn’t come because she was busy."
+          ]
+        },
+        {
+          "sentence": "When I will get home, I will cook.",
+          "wrongIndex": 2,
+          "correction": "bỏ will",
+          "explanation": "Sau when dùng hiện tại.",
+          "remove": true
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch sang tiếng Anh (khó nhất)",
+      "instruction": "Dịch sang tiếng Anh. Kiểm tra: and / but / because / so / when đúng chức năng? Không dùng because và so cùng lúc? Sau when (tương lai) dùng hiện tại?",
+      "items": [
+        {
+          "prompt": "Tôi thích sống ở thành phố vì có nhiều việc làm, nhưng tôi không thích giao thông ở đây.",
+          "answers": [
+            "I like living in the city because there are many jobs, but I don’t like the traffic here.",
+            "I like living in the city because there are many jobs, but I don't like the traffic",
+            "I like living in the city because there are many jobs, but I don't like traffic here",
+            "I like living in the city because there are many jobs, but I don't like traffic",
+            "I like living in the city because there are many jobs, but I do not like the traffic here",
+            "I like living in the city because there are many jobs, but I do not like the traffic",
+            "I like living in the city because there are many jobs, but I do not like traffic here",
+            "I like living in the city because there are many jobs, but I do not like traffic",
+            "I like living in the city because there are many job opportunities, but I don't like the traffic here",
+            "I like living in the city because there are many job opportunities, but I don't like the traffic",
+            "I like living in the city because there are many job opportunities, but I don't like traffic here",
+            "I like living in the city because there are many job opportunities, but I don't like traffic",
+            "I like living in the city because there are many job opportunities, but I do not like the traffic here",
+            "I like living in the city because there are many job opportunities, but I do not like the traffic",
+            "I like living in the city because there are many job opportunities, but I do not like traffic here",
+            "I like living in the city because there are many job opportunities, but I do not like traffic",
+            "I like living in the city because there are a lot of jobs, but I don't like the traffic here",
+            "I like living in the city because there are a lot of jobs, but I don't like the traffic",
+            "I like living in the city because there are a lot of jobs, but I don't like traffic here",
+            "I like living in the city because there are a lot of jobs, but I don't like traffic",
+            "I like living in the city because there are a lot of jobs, but I do not like the traffic here",
+            "I like living in the city because there are a lot of jobs, but I do not like the traffic",
+            "I like living in the city because there are a lot of jobs, but I do not like traffic here",
+            "I like living in the city because there are a lot of jobs, but I do not like traffic",
+            "I like living in the city because there are a lot of job opportunities, but I don't like the traffic here",
+            "I like living in the city because there are a lot of job opportunities, but I don't like the traffic",
+            "I like living in the city because there are a lot of job opportunities, but I don't like traffic here",
+            "I like living in the city because there are a lot of job opportunities, but I don't like traffic",
+            "I like living in the city because there are a lot of job opportunities, but I do not like the traffic here",
+            "I like living in the city because there are a lot of job opportunities, but I do not like the traffic",
+            "I like living in the city because there are a lot of job opportunities, but I do not like traffic here",
+            "I like living in the city because there are a lot of job opportunities, but I do not like traffic",
+            "I like living in the city because there are lots of jobs, but I don't like the traffic here",
+            "I like living in the city because there are lots of jobs, but I don't like the traffic",
+            "I like living in the city because there are lots of jobs, but I don't like traffic here",
+            "I like living in the city because there are lots of jobs, but I don't like traffic",
+            "I like living in the city because there are lots of jobs, but I do not like the traffic here",
+            "I like living in the city because there are lots of jobs, but I do not like the traffic",
+            "I like living in the city because there are lots of jobs, but I do not like traffic here",
+            "I like living in the city because there are lots of jobs, but I do not like traffic",
+            "I like living in the city because there are lots of job opportunities, but I don't like the traffic here",
+            "I like living in the city because there are lots of job opportunities, but I don't like the traffic",
+            "I like living in the city because there are lots of job opportunities, but I don't like traffic here",
+            "I like living in the city because there are lots of job opportunities, but I don't like traffic",
+            "I like living in the city because there are lots of job opportunities, but I do not like the traffic here",
+            "I like living in the city because there are lots of job opportunities, but I do not like the traffic",
+            "I like living in the city because there are lots of job opportunities, but I do not like traffic here",
+            "I like living in the city because there are lots of job opportunities, but I do not like traffic"
+          ],
+          "modelAnswer": "I like living in the city because there are many jobs, but I don’t like the traffic here.",
+          "hint": "IELTS Part 1: because / but"
+        },
+        {
+          "prompt": "Chuyến bay bị hoãn vì thời tiết xấu, và chúng tôi phải đợi ở sân bay ba tiếng.",
+          "answers": [
+            "The flight was delayed because of the bad weather, and we had to wait at the airport for three hours.",
+            "The flight was delayed because of the bad weather, and we had to wait at the airport for 3 hours",
+            "The flight was delayed because of the bad weather, and we had to wait in the airport for three hours",
+            "The flight was delayed because of the bad weather, and we had to wait in the airport for 3 hours",
+            "The flight was delayed because of the bad weather, and we waited at the airport for three hours",
+            "The flight was delayed because of the bad weather, and we waited at the airport for 3 hours",
+            "The flight was delayed because of the bad weather, and we waited in the airport for three hours",
+            "The flight was delayed because of the bad weather, and we waited in the airport for 3 hours",
+            "The flight was delayed because the weather was bad, and we had to wait at the airport for three hours",
+            "The flight was delayed because the weather was bad, and we had to wait at the airport for 3 hours",
+            "The flight was delayed because the weather was bad, and we had to wait in the airport for three hours",
+            "The flight was delayed because the weather was bad, and we had to wait in the airport for 3 hours",
+            "The flight was delayed because the weather was bad, and we waited at the airport for three hours",
+            "The flight was delayed because the weather was bad, and we waited at the airport for 3 hours",
+            "The flight was delayed because the weather was bad, and we waited in the airport for three hours",
+            "The flight was delayed because the weather was bad, and we waited in the airport for 3 hours"
+          ],
+          "modelAnswer": "The flight was delayed because of the bad weather, and we had to wait at the airport for three hours.",
+          "hint": "TOEIC: because of / and"
+        },
+        {
+          "prompt": "Khi tôi còn nhỏ, tôi sống ở quê, và tôi thường chơi ngoài trời với bạn bè.",
+          "answers": [
+            "When I was a child, I lived in the countryside, and I often played outside with my friends.",
+            "When I was a child, I lived in the countryside, and I often played outdoors with my friends",
+            "When I was a child, I lived in the countryside, and I usually played outside with my friends",
+            "When I was a child, I lived in the countryside, and I usually played outdoors with my friends",
+            "When I was a child, I lived in the village, and I often played outside with my friends",
+            "When I was a child, I lived in the village, and I often played outdoors with my friends",
+            "When I was a child, I lived in the village, and I usually played outside with my friends",
+            "When I was a child, I lived in the village, and I usually played outdoors with my friends",
+            "When I was young, I lived in the countryside, and I often played outside with my friends",
+            "When I was young, I lived in the countryside, and I often played outdoors with my friends",
+            "When I was young, I lived in the countryside, and I usually played outside with my friends",
+            "When I was young, I lived in the countryside, and I usually played outdoors with my friends",
+            "When I was young, I lived in the village, and I often played outside with my friends",
+            "When I was young, I lived in the village, and I often played outdoors with my friends",
+            "When I was young, I lived in the village, and I usually played outside with my friends",
+            "When I was young, I lived in the village, and I usually played outdoors with my friends",
+            "When I was little, I lived in the countryside, and I often played outside with my friends",
+            "When I was little, I lived in the countryside, and I often played outdoors with my friends",
+            "When I was little, I lived in the countryside, and I usually played outside with my friends",
+            "When I was little, I lived in the countryside, and I usually played outdoors with my friends",
+            "When I was little, I lived in the village, and I often played outside with my friends",
+            "When I was little, I lived in the village, and I often played outdoors with my friends",
+            "When I was little, I lived in the village, and I usually played outside with my friends",
+            "When I was little, I lived in the village, and I usually played outdoors with my friends"
+          ],
+          "modelAnswer": "When I was a child, I lived in the countryside, and I often played outside with my friends.",
+          "hint": "IELTS Part 1: childhood"
+        },
+        {
+          "prompt": "Công ty đã tăng giá vì chi phí nguyên liệu tăng, nhưng khách hàng vẫn tiếp tục mua.",
+          "answers": [
+            "The company raised its prices because the cost of materials rose, but customers kept buying.",
+            "The company raised its prices because the cost of materials rose, but customers continued to buy",
+            "The company raised its prices because the cost of materials rose, but customers still bought",
+            "The company raised its prices because the cost of materials rose, but customers kept on buying",
+            "The company raised its prices because the cost of materials rose, but clients kept buying",
+            "The company raised its prices because the cost of materials rose, but clients continued to buy",
+            "The company raised its prices because the cost of materials rose, but clients still bought",
+            "The company raised its prices because the cost of materials rose, but clients kept on buying",
+            "The company raised its prices because the cost of materials increased, but customers kept buying",
+            "The company raised its prices because the cost of materials increased, but customers continued to buy",
+            "The company raised its prices because the cost of materials increased, but customers still bought",
+            "The company raised its prices because the cost of materials increased, but customers kept on buying",
+            "The company raised its prices because the cost of materials increased, but clients kept buying",
+            "The company raised its prices because the cost of materials increased, but clients continued to buy",
+            "The company raised its prices because the cost of materials increased, but clients still bought",
+            "The company raised its prices because the cost of materials increased, but clients kept on buying",
+            "The company raised its prices because material costs rose, but customers kept buying",
+            "The company raised its prices because material costs rose, but customers continued to buy",
+            "The company raised its prices because material costs rose, but customers still bought",
+            "The company raised its prices because material costs rose, but customers kept on buying",
+            "The company raised its prices because material costs rose, but clients kept buying",
+            "The company raised its prices because material costs rose, but clients continued to buy",
+            "The company raised its prices because material costs rose, but clients still bought",
+            "The company raised its prices because material costs rose, but clients kept on buying",
+            "The company raised its prices because material costs increased, but customers kept buying",
+            "The company raised its prices because material costs increased, but customers continued to buy",
+            "The company raised its prices because material costs increased, but customers still bought",
+            "The company raised its prices because material costs increased, but customers kept on buying",
+            "The company raised its prices because material costs increased, but clients kept buying",
+            "The company raised its prices because material costs increased, but clients continued to buy",
+            "The company raised its prices because material costs increased, but clients still bought",
+            "The company raised its prices because material costs increased, but clients kept on buying",
+            "The company increased its prices because the cost of materials rose, but customers kept buying",
+            "The company increased its prices because the cost of materials rose, but customers continued to buy",
+            "The company increased its prices because the cost of materials rose, but customers still bought",
+            "The company increased its prices because the cost of materials rose, but customers kept on buying",
+            "The company increased its prices because the cost of materials rose, but clients kept buying",
+            "The company increased its prices because the cost of materials rose, but clients continued to buy",
+            "The company increased its prices because the cost of materials rose, but clients still bought",
+            "The company increased its prices because the cost of materials rose, but clients kept on buying",
+            "The company increased its prices because the cost of materials increased, but customers kept buying",
+            "The company increased its prices because the cost of materials increased, but customers continued to buy",
+            "The company increased its prices because the cost of materials increased, but customers still bought",
+            "The company increased its prices because the cost of materials increased, but customers kept on buying",
+            "The company increased its prices because the cost of materials increased, but clients kept buying",
+            "The company increased its prices because the cost of materials increased, but clients continued to buy",
+            "The company increased its prices because the cost of materials increased, but clients still bought",
+            "The company increased its prices because the cost of materials increased, but clients kept on buying",
+            "The company increased its prices because material costs rose, but customers kept buying",
+            "The company increased its prices because material costs rose, but customers continued to buy",
+            "The company increased its prices because material costs rose, but customers still bought",
+            "The company increased its prices because material costs rose, but customers kept on buying",
+            "The company increased its prices because material costs rose, but clients kept buying",
+            "The company increased its prices because material costs rose, but clients continued to buy",
+            "The company increased its prices because material costs rose, but clients still bought",
+            "The company increased its prices because material costs rose, but clients kept on buying",
+            "The company increased its prices because material costs increased, but customers kept buying",
+            "The company increased its prices because material costs increased, but customers continued to buy",
+            "The company increased its prices because material costs increased, but customers still bought",
+            "The company increased its prices because material costs increased, but customers kept on buying",
+            "The company increased its prices because material costs increased, but clients kept buying",
+            "The company increased its prices because material costs increased, but clients continued to buy",
+            "The company increased its prices because material costs increased, but clients still bought",
+            "The company increased its prices because material costs increased, but clients kept on buying"
+          ],
+          "modelAnswer": "The company raised its prices because the cost of materials rose, but customers kept buying.",
+          "hint": "IELTS Writing / TOEIC"
+        },
+        {
+          "prompt": "Bạn muốn họp vào sáng thứ Ba hay chiều thứ Tư? Khi bạn quyết định, hãy cho tôi biết.",
+          "answers": [
+            "Would you like to meet on Tuesday morning or Wednesday afternoon? When you decide, please let me know.",
+            "Would you like to meet on Tuesday morning or Wednesday afternoon? When you decide, please tell me",
+            "Would you like to meet on Tuesday morning or Wednesday afternoon? When you decide, let me know",
+            "Do you want to meet on Tuesday morning or Wednesday afternoon? When you decide, please let me know",
+            "Do you want to meet on Tuesday morning or Wednesday afternoon? When you decide, please tell me",
+            "Do you want to meet on Tuesday morning or Wednesday afternoon? When you decide, let me know",
+            "Shall we meet on Tuesday morning or Wednesday afternoon? When you decide, please let me know",
+            "Shall we meet on Tuesday morning or Wednesday afternoon? When you decide, please tell me",
+            "Shall we meet on Tuesday morning or Wednesday afternoon? When you decide, let me know"
+          ],
+          "modelAnswer": "Would you like to meet on Tuesday morning or Wednesday afternoon? When you decide, please let me know.",
+          "hint": "TOEIC: or / when"
+        },
+        {
+          "prompt": "Tôi học tiếng Anh mỗi ngày vì tôi muốn đi du học, và tôi không có nhiều thời gian rảnh.",
+          "answers": [
+            "I study English every day because I want to study abroad, and I don’t have much free time.",
+            "I study English every day because I want to study abroad, and I don't have a lot of free time",
+            "I study English every day because I want to study abroad, and I do not have much free time",
+            "I study English every day because I want to study abroad, and I do not have a lot of free time",
+            "I study English every day because I want to study overseas, and I don't have much free time",
+            "I study English every day because I want to study overseas, and I don't have a lot of free time",
+            "I study English every day because I want to study overseas, and I do not have much free time",
+            "I study English every day because I want to study overseas, and I do not have a lot of free time",
+            "I learn English every day because I want to study abroad, and I don't have much free time",
+            "I learn English every day because I want to study abroad, and I don't have a lot of free time",
+            "I learn English every day because I want to study abroad, and I do not have much free time",
+            "I learn English every day because I want to study abroad, and I do not have a lot of free time",
+            "I learn English every day because I want to study overseas, and I don't have much free time",
+            "I learn English every day because I want to study overseas, and I don't have a lot of free time",
+            "I learn English every day because I want to study overseas, and I do not have much free time",
+            "I learn English every day because I want to study overseas, and I do not have a lot of free time",
+            "I practise English every day because I want to study abroad, and I don't have much free time",
+            "I practise English every day because I want to study abroad, and I don't have a lot of free time",
+            "I practise English every day because I want to study abroad, and I do not have much free time",
+            "I practise English every day because I want to study abroad, and I do not have a lot of free time",
+            "I practise English every day because I want to study overseas, and I don't have much free time",
+            "I practise English every day because I want to study overseas, and I don't have a lot of free time",
+            "I practise English every day because I want to study overseas, and I do not have much free time",
+            "I practise English every day because I want to study overseas, and I do not have a lot of free time",
+            "I practice English every day because I want to study abroad, and I don't have much free time",
+            "I practice English every day because I want to study abroad, and I don't have a lot of free time",
+            "I practice English every day because I want to study abroad, and I do not have much free time",
+            "I practice English every day because I want to study abroad, and I do not have a lot of free time",
+            "I practice English every day because I want to study overseas, and I don't have much free time",
+            "I practice English every day because I want to study overseas, and I don't have a lot of free time",
+            "I practice English every day because I want to study overseas, and I do not have much free time",
+            "I practice English every day because I want to study overseas, and I do not have a lot of free time"
+          ],
+          "modelAnswer": "I study English every day because I want to study abroad, and I don’t have much free time.",
+          "hint": "because …, and …"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Viết câu trả lời của riêng bạn rồi so với câu mẫu. Tự kiểm tra: dùng and, but, because, so, when đúng chức năng? Có dấu phẩy phù hợp? Không dùng because và so cùng lúc?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 1: Do you like your job or your studies? Why? Trả lời 3 câu, dùng because và but.",
+          "rubric": "Có because + lý do; có but nối hai ý đối lập; không dùng because và so cùng một câu.",
+          "sample": "Yes, I like my studies because I learn something new every day. My teachers are friendly, but the homework is sometimes heavy. I like it, so I don’t mind."
+        },
+        {
+          "prompt": "IELTS Speaking Part 1: What do you usually do on weekends? Viết 4 câu, dùng and, then, when và so.",
+          "rubric": "Có and nối hoạt động; có when + mệnh đề; có so + kết quả; câu ngắn, mạch lạc.",
+          "sample": "On Saturdays I get up late and have breakfast with my family. When it is sunny, we go to the park. I like walking, so I often take a long walk. Then I cook dinner."
+        },
+        {
+          "prompt": "TOEIC kiểu email: Viết 3 câu xin lỗi vì trả lời chậm: lý do (because), kết quả (so) và hứa hẹn (when).",
+          "rubric": "because + lý do; so + kết quả; when + hiện tại cho tương lai; dùng lịch sự (I’m sorry, please).",
+          "sample": "I’m sorry for the late reply because I was travelling last week. I didn’t check my email, so I missed your message. I will send you the file when I get back to the office."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: chọn liên từ",
+      "instruction": "Gõ một liên từ: and, but, or, because, so hoặc when.",
+      "items": [
+        {
+          "prompt": "I like tea ___ coffee. (cùng hướng)",
+          "answers": [
+            "and"
+          ],
+          "explanation": "And."
+        },
+        {
+          "prompt": "He is small, ___ he is strong. (đối lập)",
+          "answers": [
+            "but"
+          ],
+          "explanation": "But."
+        },
+        {
+          "prompt": "Do you prefer buses ___ trains?",
+          "answers": [
+            "or"
+          ],
+          "explanation": "Or."
+        },
+        {
+          "prompt": "I stayed home ___ I was ill. (lý do)",
+          "answers": [
+            "because"
+          ],
+          "explanation": "Because."
+        },
+        {
+          "prompt": "It was cold, ___ I wore a coat. (kết quả)",
+          "answers": [
+            "so"
+          ],
+          "explanation": "So."
+        },
+        {
+          "prompt": "___ I get home, I take a shower. (thời điểm)",
+          "answers": [
+            "When"
+          ],
+          "explanation": "When."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: nối ý trong câu",
+      "instruction": "Gõ một liên từ ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "I was tired ___ I went to bed early. (kết quả)",
+          "answers": [
+            "so"
+          ],
+          "explanation": "Kết quả → so."
+        },
+        {
+          "prompt": "She stayed at home ___ she was sick. (lý do)",
+          "answers": [
+            "because"
+          ],
+          "explanation": "Lý do → because."
+        },
+        {
+          "prompt": "I called him ___ he didn’t answer. (đối lập)",
+          "answers": [
+            "but"
+          ],
+          "explanation": "Đối lập → but."
+        },
+        {
+          "prompt": "___ I get home, I will take a shower. (khi)",
+          "answers": [
+            "When"
+          ],
+          "explanation": "When."
+        },
+        {
+          "prompt": "I like coffee ___ tea. (cùng hướng)",
+          "answers": [
+            "and"
+          ],
+          "explanation": "And."
+        },
+        {
+          "prompt": "Would you like to go by bus ___ by taxi?",
+          "answers": [
+            "or"
+          ],
+          "explanation": "Or."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: email, thông báo và IELTS",
+      "instruction": "Gõ một liên từ ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "The meeting was cancelled ___ the manager was ill.",
+          "answers": [
+            "because"
+          ],
+          "explanation": "Lý do → because."
+        },
+        {
+          "prompt": "Sales rose, ___ the company hired more staff. (kết quả)",
+          "answers": [
+            "so"
+          ],
+          "explanation": "Kết quả → so."
+        },
+        {
+          "prompt": "Please call me ___ you arrive at the hotel.",
+          "answers": [
+            "when"
+          ],
+          "explanation": "Thời điểm → when."
+        },
+        {
+          "prompt": "The service was fast, ___ it was expensive.",
+          "answers": [
+            "but"
+          ],
+          "explanation": "Đối lập → but."
+        },
+        {
+          "prompt": "You can pay by card ___ in cash.",
+          "answers": [
+            "or"
+          ],
+          "explanation": "Lựa chọn → or."
+        },
+        {
+          "prompt": "I prefer the metro ___ it is cheaper.",
+          "answers": [
+            "because"
+          ],
+          "explanation": "Lý do → because."
+        }
+      ]
+    }
+  ]
+}
