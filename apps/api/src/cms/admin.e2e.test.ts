@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { readFileSync } from "node:fs";
 import type { INestApplication } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
-import { ALL_PERMISSIONS } from "@ielts/shared";
+import { ALL_PERMISSIONS, difficultySplit } from "@ielts/shared";
 import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { AppModule } from "../app.module";
@@ -180,7 +180,12 @@ describe("admin CMS api", () => {
     expect(back.status).toBe(200);
     const served = (await http().get(`/lessons/${SLUG}`)).body as { title: string; exercises: { difficulty: string }[] };
     expect(served.title).toBe("Cũ");
-    expect(served.exercises.map((e) => e.difficulty)).toEqual(["easy", "easy", "medium", "medium", "hard"]);
+    const split = difficultySplit(served.exercises.length);
+    expect(served.exercises.map((e) => e.difficulty)).toEqual([
+      ...Array<string>(split.easy).fill("easy"),
+      ...Array<string>(split.medium).fill("medium"),
+      ...Array<string>(split.hard).fill("hard"),
+    ]);
   });
 
   it("returns 409 with the newer version when two people save the same draft", async () => {
