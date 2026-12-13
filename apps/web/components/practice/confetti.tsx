@@ -7,13 +7,19 @@ const DURATION_MS = 2600;
 
 interface Piece { x: number; y: number; vx: number; vy: number; r: number; c: string; a: number; va: number }
 
-/** Short celebration on a canvas. Renders nothing when the learner prefers reduced motion. */
+/** The Settings choice (<html data-motion>) wins; before it is set, follow the device. */
+const reducedMotion = (): boolean => {
+  const choice = document.documentElement.dataset["motion"];
+  return choice ? choice === "off" : window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+};
+
+/** Short celebration on a canvas. Draws nothing when motion is off (Settings or the device). */
 export const Confetti = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!canvas || reducedMotion()) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const dpr = window.devicePixelRatio || 1;

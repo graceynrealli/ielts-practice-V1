@@ -1,5 +1,6 @@
 import { Nunito } from "next/font/google";
 import type { ReactNode } from "react";
+import { MotionApplier } from "../components/motion-applier";
 import { SessionGuard } from "../components/session-guard";
 import { SiteHeader } from "../components/site-header";
 import "./globals.css";
@@ -12,6 +13,7 @@ const RootLayout = ({ children }: { children: ReactNode }) => (
   <html lang="vi" className={nunito.variable}>
     <body>
       <SessionGuard />
+      <MotionApplier />
       <SiteHeader />
       <main className="page">{children}</main>
       <footer className="site-footer"><a href="/privacy">Chính sách quyền riêng tư</a></footer>

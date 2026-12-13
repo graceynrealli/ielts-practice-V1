@@ -22,3 +22,4 @@ export type Health = z.infer<typeof healthSchema>;
 export * from "./client";
 export * from "./lesson-segments";
 export * from "./design-tokens";
+export * from "./sound";

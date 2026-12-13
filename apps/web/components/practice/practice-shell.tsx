@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  advance, check, correctAnswerText, explanationText, initialState, isSupported, levelTally, nextLevel,
+  advance, answerSound, check, correctAnswerText, correctRunLength, explanationText, finishSound, initialState, isPassed, isSupported, levelTally, nextLevel,
   resultFor, responseText, selfMark, skip, startRetry, timeLimitSeconds, timeUp, type PracticeState,
   type Difficulty, type Exercise, type ItemResponse, type Lesson, type PracticeResult,
 } from "@ielts/shared";
@@ -11,6 +11,8 @@ import { InlineText } from "../inline-text";
 import { bubblePrompt, ItemInput } from "./item-input";
 import { Mascot, type MascotMood } from "./mascot";
 import { pickerHref } from "../../lib/practice-level";
+import { playSound, preloadSounds } from "../../lib/sound";
+import { SOUND_EVENTS } from "@ielts/shared";
 import { ResultView, type XpLine } from "./result-view";
 import { announcementFor, remainingFraction, urgencyOf, useCountdown } from "./use-countdown";
 
@@ -81,10 +83,26 @@ export const PracticeShell = ({ lesson, exercises: given, difficulty, xpLine, ne
     started.current = true;
     callbacks.current.onStart?.();
   }, []);
+  useEffect(() => preloadSounds(SOUND_EVENTS), []);
+
+  // Sound for a just-checked answer (FEAT-015): right, wrong, time out, or a combo at 5 and 10 in a row.
+  const soundedFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (state.phase !== "checked") return;
+    const key = `${round}:${state.levelIndex}:${state.itemIndex}:${state.cursor}`;
+    if (soundedFor.current === key) return;
+    soundedFor.current = key;
+    const last = state.results[state.results.length - 1];
+    if (!last) return;
+    const sound = answerSound({ correct: last.correct, timedOut: last.timedOut === true, correctInARow: correctRunLength(state.results) });
+    if (sound) playSound(sound);
+  }, [state, round]);
+
   const reportedRound = useRef(-1);
   useEffect(() => {
     if (state.phase !== "finished" || state.results.length === 0 || reportedRound.current === round) return;
     reportedRound.current = round;
+    playSound(finishSound({ passed: isPassed(state.results), mode: state.mode, firstTry: round === 0 }));
     const retrying = state.mode === "retry";
     callbacks.current.onFinish?.({
       mode: state.mode,
@@ -178,7 +196,7 @@ export const PracticeShell = ({ lesson, exercises: given, difficulty, xpLine, ne
           <p className="pr-big" role="status">{total === 0 ? "Đã xong cấp này." : `Bạn đúng ${right}/${total} câu`}</p>
         </div>
         <div className="pr-foot">
-          <button type="button" className="btn btn-block" onClick={() => move(nextLevel(state, exercises))}>
+          <button type="button" className="btn btn-block" onClick={() => { playSound("tap"); move(nextLevel(state, exercises)); }}>
             {last ? "Xem kết quả" : "Sang cấp tiếp"}
           </button>
         </div>
@@ -204,7 +222,7 @@ export const PracticeShell = ({ lesson, exercises: given, difficulty, xpLine, ne
           </div>
         </div>
         <div className="pr-foot">
-          <button type="button" className="btn btn-block" onClick={() => setIntroDone(introKey)}>Bắt đầu</button>
+          <button type="button" className="btn btn-block" onClick={() => { playSound("tap"); setIntroDone(introKey); }}>Bắt đầu</button>
         </div>
       </div>
     );
@@ -336,7 +354,7 @@ export const PracticeShell = ({ lesson, exercises: given, difficulty, xpLine, ne
             type="button"
             className={`btn btn-block${sheetKind === "wrong" ? " pr-btn-red" : sheetKind === "out" ? " pr-btn-sun" : ""}`}
             disabled={needsSelfMark}
-            onClick={() => move(advance(state, exercises))}
+            onClick={() => { playSound("tap"); move(advance(state, exercises)); }}
           >
             {exercise.type === "open" ? "Mình đã đối chiếu" : isLastItem ? (retrying ? "Xem kết quả" : "Xong cấp này") : "Câu tiếp"}
           </button>
