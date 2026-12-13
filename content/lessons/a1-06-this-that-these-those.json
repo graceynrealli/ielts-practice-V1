@@ -4,7 +4,7 @@
   "title": "Bài 06: Từ chỉ định: this, that, these, those",
   "level": "A1",
   "order": 6,
-  "version": 2,
+  "version": 3,
   "sections": [
     {
       "type": "text",
@@ -520,6 +520,26 @@
           "prompt": "A: I passed the driving test! B: ___ is great news!",
           "answers": ["that", "it", "this"],
           "explanation": "Phản hồi điều người khác vừa nói thường dùng That (Hello, it is/this is cũng gặp)."
+        },
+        {
+          "prompt": "A: Whose are ___ keys here on the table? B: They are mine.",
+          "answers": ["these"],
+          "explanation": "Keys số nhiều, ở gần → these."
+        },
+        {
+          "prompt": "Listen to ___ song! I love it. (bài đang phát ở đây)",
+          "answers": ["this"],
+          "explanation": "Đang nghe, ở gần, số ít → this."
+        },
+        {
+          "prompt": "A: Who is ___ woman over there? B: She is my aunt.",
+          "answers": ["that"],
+          "explanation": "Số ít, ở xa → that."
+        },
+        {
+          "prompt": "___ shoes I’m wearing now are too small.",
+          "answers": ["these"],
+          "explanation": "Shoes số nhiều, đang mang trên chân (gần) → these."
         }
       ]
     },
@@ -591,6 +611,34 @@
           "correction": "Those",
           "accepted": ["Those", "Those people over there are very friendly."],
           "explanation": "people là số nhiều, over there = xa → Those people."
+        },
+        {
+          "sentence": "Who are that boys over there?",
+          "wrongIndex": 2,
+          "correction": "those",
+          "accepted": ["those", "Who are those boys over there?"],
+          "explanation": "Boys số nhiều, ở xa → those."
+        },
+        {
+          "sentence": "Hello, that is Lan speaking. Is that Minh?",
+          "wrongIndex": 1,
+          "correction": "this",
+          "accepted": ["this", "Hello, this is Lan speaking. Is that Minh?"],
+          "explanation": "Nói về mình trên điện thoại: this is. Hỏi người kia: Is that…?"
+        },
+        {
+          "sentence": "How much are those shoes over here?",
+          "wrongIndex": 3,
+          "correction": "these",
+          "accepted": ["these", "How much are these shoes over here?"],
+          "explanation": "Over here = gần → these."
+        },
+        {
+          "sentence": "That glass of water here is mine.",
+          "wrongIndex": 0,
+          "correction": "This",
+          "accepted": ["This", "This glass of water here is mine."],
+          "explanation": "Here = gần → This."
         }
       ]
     },
@@ -639,6 +687,18 @@
           "answer": "Those are not my shoes, but these are mine.",
           "alsoAccept": ["These are not my shoes, but those are mine.", "These are mine, but those are not my shoes."],
           "explanation": "those (xa) và these (gần) đều đứng một mình, mỗi vế dùng are."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["?", "Minh’s", "are they", "or", "your keys,", "Are these"],
+          "answer": "Are these your keys, or are they Minh’s?",
+          "explanation": "Số nhiều, gần → these/they."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["this class", "in", "are", "over there", "Those students"],
+          "answer": "Those students over there are in this class.",
+          "explanation": "Students ở xa → those; this class là lớp đang học (gần)."
         }
       ]
     },
@@ -683,6 +743,102 @@
           "answers": ["This water is clean but those glasses are dirty", "This water is clean but those cups are dirty", "This water is clean but those mugs are dirty", "This water is clean and those glasses are dirty", "This water is clean and those cups are dirty", "This water is clean and those mugs are dirty"],
           "hint": "water không đếm được",
           "modelAnswer": "This water is clean, but those glasses are dirty."
+        },
+        {
+          "prompt": "Cái túi này của tôi, còn những cái túi kia của chị gái tôi.",
+          "answers": ["This bag is mine and those bags are my sister's", "This bag is mine and those are my sister's", "This is my bag and those bags are my sister's", "This is my bag and those are my sister's"],
+          "modelAnswer": "This bag is mine and those bags are my sister's"
+        },
+        {
+          "prompt": "Đây là bạn tôi, Nam. Còn kia là em gái của anh ấy.",
+          "answers": ["This is my friend Nam And that is his younger sister", "This is my friend Nam And that is his sister", "This is my friend Nam that is his younger sister", "This is my friend Nam that is his sister"],
+          "modelAnswer": "This is my friend Nam And that is his younger sister"
+        },
+        {
+          "prompt": "Những ngày này tôi thức dậy sớm, nhưng ngày xưa tôi thức dậy muộn.",
+          "answers": ["These days I get up early but in those days I got up late", "These days I get up early but in those days I woke up late", "These days I wake up early but in those days I got up late", "These days I wake up early but in those days I woke up late"],
+          "modelAnswer": "These days I get up early but in those days I got up late"
+        },
+        {
+          "prompt": "Ai là những người kia? Họ là bạn học của tôi.",
+          "answers": ["Who are those people They are my classmates", "Who are those people They are my friends", "Who are those people They are my schoolmates", "Who are those students They are my classmates", "Who are those students They are my friends", "Who are those students They are my schoolmates"],
+          "modelAnswer": "Who are those people They are my classmates"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: this, that, these, those",
+      "instruction": "Gõ this, that, these hoặc those.",
+      "items": [
+        {
+          "prompt": "___ book here is mine. (gần, số ít)",
+          "answers": ["this"],
+          "explanation": "Gần + số ít → this."
+        },
+        {
+          "prompt": "___ cars over there are new. (xa, số nhiều)",
+          "answers": ["those"],
+          "explanation": "Xa + số nhiều → those."
+        },
+        {
+          "prompt": "What is ___ on the table? (gần, số ít)",
+          "answers": ["this"],
+          "explanation": "Gần + số ít → this."
+        },
+        {
+          "prompt": "___ are my glasses. (gần, số nhiều)",
+          "answers": ["these"],
+          "explanation": "Gần + số nhiều → these."
+        },
+        {
+          "prompt": "Who is ___ man over there? (xa, số ít)",
+          "answers": ["that"],
+          "explanation": "Xa + số ít → that."
+        },
+        {
+          "prompt": "Are ___ your pens here? (gần, số nhiều)",
+          "answers": ["these"],
+          "explanation": "Gần + số nhiều → these."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: đoạn hội thoại ở chợ",
+      "instruction": "Gõ từ thích hợp.",
+      "items": [
+        {
+          "prompt": "A: How much are ___ apples here? B: Ten thousand a kilo.",
+          "answers": ["these"],
+          "explanation": "Apples ở gần → these."
+        },
+        {
+          "prompt": "A: And ___ oranges over there? B: They are fifteen thousand.",
+          "answers": ["those"],
+          "explanation": "Oranges ở xa → those."
+        },
+        {
+          "prompt": "A: I’ll take ___ one. (cái ở gần) B: OK.",
+          "answers": ["this"],
+          "explanation": "Gần, số ít → this."
+        },
+        {
+          "prompt": "A: Is ___ your bag on the floor? B: No, it isn’t.",
+          "answers": ["that"],
+          "explanation": "Ở xa, số ít → that."
+        },
+        {
+          "prompt": "A: Who is ___? (nghe điện thoại, hỏi người gọi) B: It’s Lan.",
+          "answers": ["that"],
+          "explanation": "Hỏi người ở đầu dây bên kia: Who is that?"
+        },
+        {
+          "prompt": "___ days I go to the market on Sundays. (dạo này)",
+          "answers": ["these"],
+          "explanation": "These days = dạo này."
         }
       ]
     }

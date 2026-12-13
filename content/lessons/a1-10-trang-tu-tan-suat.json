@@ -4,7 +4,7 @@
   "title": "Bài 10: Trạng từ chỉ tần suất",
   "level": "A1",
   "order": 10,
-  "version": 2,
+  "version": 3,
   "sections": [
     {
       "type": "text",
@@ -353,6 +353,26 @@
           "prompt": "Nam doesn’t ___ out for dinner. (eat / often)",
           "answers": ["often eat"],
           "explanation": "Câu phủ định: doesn’t + trạng từ + động từ nguyên mẫu (không -s): doesn’t often eat."
+        },
+        {
+          "prompt": "How ___ do you wash your hair? (bao lâu một lần)",
+          "answers": ["often"],
+          "explanation": "How often = bao lâu một lần."
+        },
+        {
+          "prompt": "Minh ___ (never / be) late for school, because he gets up at five.",
+          "answers": ["is never"],
+          "explanation": "Never đứng sau to be."
+        },
+        {
+          "prompt": "My parents ___ (sometimes / visit) us on Sundays.",
+          "answers": ["sometimes visit"],
+          "explanation": "Trạng từ tần suất đứng trước động từ thường."
+        },
+        {
+          "prompt": "We ___ (can / usually) finish the work before noon.",
+          "answers": ["can usually finish"],
+          "explanation": "Trạng từ tần suất đứng sau trợ động từ can, trước động từ chính."
         }
       ]
     },
@@ -399,6 +419,18 @@
           "words": ["I", "can", "never", "remember", "her name"],
           "answer": "I can never remember her name.",
           "explanation": "Trạng từ never đứng sau can, trước động từ chính."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["?", "after school", "play football", "they", "do", "How often"],
+          "answer": "How often do they play football after school?",
+          "explanation": "How often + do + chủ ngữ + động từ nguyên mẫu."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["come home late", "when I", "angry", "is never", "My mother"],
+          "answer": "My mother is never angry when I come home late.",
+          "explanation": "Never đứng sau to be is."
         }
       ]
     },
@@ -463,6 +495,34 @@
           "correction": "I always drink water in the morning.",
           "accepted": ["always", "always drink", "I always", "I always drink water in the morning."],
           "explanation": "Always không đứng đầu câu thông thường: I always drink…"
+        },
+        {
+          "sentence": "They usually are tired after the exam.",
+          "wrongIndex": 1,
+          "correction": "They are usually tired after the exam.",
+          "accepted": ["They are usually tired after the exam.", "are", "are usually", "usually are", "They are usually tired after the exam."],
+          "explanation": "Trạng từ tần suất đứng sau to be."
+        },
+        {
+          "sentence": "He doesn’t always eats breakfast.",
+          "wrongIndex": 3,
+          "correction": "eat",
+          "accepted": ["eat", "He doesn’t always eat breakfast."],
+          "explanation": "Sau doesn’t, động từ nguyên mẫu: eat."
+        },
+        {
+          "sentence": "How often do you goes swimming?",
+          "wrongIndex": 4,
+          "correction": "go",
+          "accepted": ["go", "How often do you go swimming?"],
+          "explanation": "Sau do, động từ nguyên mẫu: go."
+        },
+        {
+          "sentence": "I go to the gym two time a week.",
+          "wrongIndex": 6,
+          "correction": "times",
+          "accepted": ["times", "I go to the gym two times a week."],
+          "explanation": "Hai lần trở lên: two times."
         }
       ]
     },
@@ -507,6 +567,31 @@
           "answers": ["How often do you visit your grandparents Twice a month", "How often do you see your grandparents Twice a month", "How often do you visit your grandparents I visit them twice a month", "How often do you visit your grandparents I see them twice a month", "How often do you see your grandparents I visit them twice a month", "How often do you see your grandparents I see them twice a month", "How often do you visit your grandparents Two times a month", "How often do you see your grandparents Two times a month"],
           "hint": "How often…?",
           "modelAnswer": "How often do you visit your grandparents? Twice a month."
+        },
+        {
+          "prompt": "Bố mẹ tôi thỉnh thoảng đi dạo sau bữa tối, nhưng họ hiếm khi đi xem phim.",
+          "answers": ["My parents sometimes go for a walk after dinner but they rarely go to the cinema", "My parents sometimes go for a walk after dinner but they rarely go to the movies", "My parents sometimes go for a walk after dinner but they rarely watch movies", "My parents sometimes go for a walk after dinner but they seldom go to the cinema", "My parents sometimes go for a walk after dinner but they seldom go to the movies", "My parents sometimes go for a walk after dinner but they seldom watch movies", "My parents sometimes take a walk after dinner but they rarely go to the cinema", "My parents sometimes take a walk after dinner but they rarely go to the movies", "My parents sometimes take a walk after dinner but they rarely watch movies", "My parents sometimes take a walk after dinner but they seldom go to the cinema", "My parents sometimes take a walk after dinner but they seldom go to the movies", "My parents sometimes take a walk after dinner but they seldom watch movies"],
+          "modelAnswer": "My parents sometimes go for a walk after dinner but they rarely go to the cinema"
+        },
+        {
+          "prompt": "Bạn có bao giờ ăn sáng ở trường không? – Có, nhưng không thường xuyên.",
+          "answers": ["Do you ever have breakfast at school Yes I do but not often", "Do you ever have breakfast at school Yes I do but not very often", "Do you ever eat breakfast at school Yes I do but not often", "Do you ever eat breakfast at school Yes I do but not very often"],
+          "modelAnswer": "Do you ever have breakfast at school Yes I do but not often"
+        },
+        {
+          "prompt": "Em trai tôi luôn chơi game sau giờ học, và nó không bao giờ làm bài tập trước bữa tối.",
+          "answers": ["My younger brother always plays games after school and he never does his homework before dinner", "My younger brother always plays video games after school and he never does his homework before dinner", "My younger brother always plays computer games after school and he never does his homework before dinner", "My brother always plays games after school and he never does his homework before dinner", "My brother always plays video games after school and he never does his homework before dinner", "My brother always plays computer games after school and he never does his homework before dinner"],
+          "modelAnswer": "My younger brother always plays games after school and he never does his homework before dinner"
+        },
+        {
+          "prompt": "Chúng tôi thường đi học bằng xe buýt, nhưng đôi khi chúng tôi đi bộ.",
+          "answers": ["We usually go to school by bus but sometimes we walk", "We usually go to school by bus but sometimes we go on foot", "We usually go to school by bus but sometimes we walk to school", "We usually get to school by bus but sometimes we walk", "We usually get to school by bus but sometimes we go on foot", "We usually get to school by bus but sometimes we walk to school"],
+          "modelAnswer": "We usually go to school by bus but sometimes we walk"
+        },
+        {
+          "prompt": "Cô ấy bao lâu gọi điện cho bà một lần? – Ba lần một tuần.",
+          "answers": ["How often does she call her grandmother Three times a week", "How often does she call her grandmother About three times a week", "How often does she call her grandmother She calls her three times a week", "How often does she call her grandma Three times a week", "How often does she call her grandma About three times a week", "How often does she call her grandma She calls her three times a week", "How often does she phone her grandmother Three times a week", "How often does she phone her grandmother About three times a week", "How often does she phone her grandmother She calls her three times a week", "How often does she phone her grandma Three times a week", "How often does she phone her grandma About three times a week", "How often does she phone her grandma She calls her three times a week"],
+          "modelAnswer": "How often does she call her grandmother Three times a week"
         }
       ]
     },
@@ -530,6 +615,120 @@
           "prompt": "Viết một câu hỏi bắt đầu bằng How often về một người bạn, rồi viết 2 câu trả lời: một câu về bạn (dùng to be) và một câu về người thân (dùng động từ thường, có -s).",
           "rubric": "Câu hỏi đúng cấu trúc How often + do/does + chủ ngữ + động từ nguyên mẫu. Câu về bạn dùng to be với trạng từ đứng sau am/is/are. Câu về người thân có trạng từ trước động từ thường và động từ có -s.",
           "sample": "How often does your friend play football? – I rarely play football, but my brother is always on the pitch: he usually plays with his friends twice a week."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: trạng từ tần suất",
+      "instruction": "Gõ trạng từ tần suất thích hợp: always, usually, often, sometimes, rarely, never.",
+      "items": [
+        {
+          "prompt": "100%: I ___ brush my teeth in the morning.",
+          "answers": ["always"],
+          "explanation": "100% = always."
+        },
+        {
+          "prompt": "0%: He ___ drinks coffee. He doesn’t like it.",
+          "answers": ["never"],
+          "explanation": "0% = never."
+        },
+        {
+          "prompt": "80%: We ___ eat dinner at 7 p.m.",
+          "answers": ["usually"],
+          "explanation": "80% = usually."
+        },
+        {
+          "prompt": "50%: She ___ goes to the cinema.",
+          "answers": ["sometimes"],
+          "explanation": "50% = sometimes."
+        },
+        {
+          "prompt": "10%: They ___ eat out.",
+          "answers": ["rarely", "seldom"],
+          "explanation": "10% = rarely/seldom."
+        },
+        {
+          "prompt": "How ___ do you play football?",
+          "answers": ["often"],
+          "explanation": "How often = bao lâu một lần."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: thói quen của cô Hoa",
+      "instruction": "Viết cả cụm gồm trạng từ tần suất và động từ chia đúng (hoặc to be).",
+      "items": [
+        {
+          "prompt": "Ms. Hoa ___ (always / get up) at six.",
+          "answers": ["always gets up"],
+          "explanation": "Trạng từ đứng trước động từ thường; She → gets up."
+        },
+        {
+          "prompt": "She ___ (never / be) late for work.",
+          "answers": ["is never"],
+          "explanation": "Never đứng sau to be."
+        },
+        {
+          "prompt": "She ___ (usually / eat) breakfast at home.",
+          "answers": ["usually eats"],
+          "explanation": "Usually trước động từ; eat → eats."
+        },
+        {
+          "prompt": "She ___ (not / often / drive) to work.",
+          "answers": ["doesn’t often drive", "does not often drive"],
+          "explanation": "Phủ định: doesn’t + trạng từ + động từ nguyên mẫu."
+        },
+        {
+          "prompt": "Her students ___ (sometimes / be) noisy.",
+          "answers": ["are sometimes"],
+          "explanation": "Sometimes đứng sau to be are."
+        },
+        {
+          "prompt": "___ she ___ (ever / go) to the cinema? Ghi cả cụm.",
+          "answers": ["Does she ever go"],
+          "explanation": "Câu hỏi: Does + she + ever + go?"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: trả lời IELTS Speaking Part 1",
+      "instruction": "Viết cả cụm gồm trạng từ tần suất và động từ chia đúng (hoặc to be).",
+      "items": [
+        {
+          "prompt": "I ___ (rarely / eat) out because I prefer home cooking.",
+          "answers": ["rarely eat"],
+          "explanation": "Trạng từ tần suất trước động từ thường."
+        },
+        {
+          "prompt": "My friends and I ___ (hardly ever / meet) on weekdays.",
+          "answers": ["hardly ever meet"],
+          "explanation": "Hardly ever = gần như không bao giờ; đứng trước động từ."
+        },
+        {
+          "prompt": "I ___ (almost always / spend) my evenings with my family.",
+          "answers": ["almost always spend"],
+          "explanation": "Almost always đứng trước động từ thường."
+        },
+        {
+          "prompt": "My sister ___ (be / generally) quite busy at weekends.",
+          "answers": ["is generally"],
+          "explanation": "Generally đứng sau to be."
+        },
+        {
+          "prompt": "We ___ (seldom / have) time to cook big meals.",
+          "answers": ["seldom have"],
+          "explanation": "Seldom = hiếm khi, đứng trước động từ."
+        },
+        {
+          "prompt": "___ I go to bed before ten, but not always. (thường, đặt đầu câu)",
+          "answers": ["usually", "normally", "generally"],
+          "explanation": "Trạng từ tần suất có thể đứng đầu câu."
         }
       ]
     }

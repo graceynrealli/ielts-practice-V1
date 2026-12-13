@@ -4,7 +4,7 @@
   "title": "Bài 04: Danh từ đếm được và không đếm được",
   "level": "A1",
   "order": 4,
-  "version": 2,
+  "version": 3,
   "sections": [
     {
       "type": "text",
@@ -564,6 +564,26 @@
           "prompt": "Before going home, Lan says, “Thank you for your ___!” (lời khuyên)",
           "answers": ["advice"],
           "explanation": "advice không đếm được: không thêm -s, không dùng a/an."
+        },
+        {
+          "prompt": "There isn’t ___ butter in the fridge, but there are some eggs.",
+          "answers": ["much", "any"],
+          "explanation": "Butter không đếm được; câu phủ định dùng much hoặc any."
+        },
+        {
+          "prompt": "I need two ___ of paper for the printer. (hai tờ)",
+          "answers": ["sheets", "pieces"],
+          "explanation": "Giấy không đếm được: đếm bằng đơn vị sheets/pieces of paper."
+        },
+        {
+          "prompt": "How ___ rice do you eat every day?",
+          "answers": ["much"],
+          "explanation": "Rice không đếm được → How much."
+        },
+        {
+          "prompt": "There ___ too many cars in the city centre at 8 a.m.",
+          "answers": ["are"],
+          "explanation": "Cars đếm được số nhiều → are."
         }
       ]
     },
@@ -642,6 +662,34 @@
           "correction": "bỏ a",
           "remove": true,
           "explanation": "Không dùng a trước many: There are many people. Bỏ a."
+        },
+        {
+          "sentence": "She gave me some good advices about studying abroad.",
+          "wrongIndex": 5,
+          "correction": "advice",
+          "accepted": ["advice", "She gave me some good advice about studying abroad."],
+          "explanation": "advice không đếm được, không thêm -s."
+        },
+        {
+          "sentence": "We don’t have many time before the film starts.",
+          "wrongIndex": 3,
+          "correction": "much",
+          "accepted": ["much", "We don’t have much time before the film starts."],
+          "explanation": "time (thời gian) không đếm được → much."
+        },
+        {
+          "sentence": "How much people came to the party?",
+          "wrongIndex": 1,
+          "correction": "many",
+          "accepted": ["many", "How many people came to the party?"],
+          "explanation": "People đếm được → How many."
+        },
+        {
+          "sentence": "The weather are terrible today, so we stay at home.",
+          "wrongIndex": 2,
+          "correction": "is",
+          "accepted": ["is", "The weather is terrible today, so we stay at home."],
+          "explanation": "weather không đếm được → is."
         }
       ]
     },
@@ -680,6 +728,120 @@
           "prompt": "IELTS Speaking Part 1: What do you usually buy at the supermarket? Viết 2 đến 3 câu, dùng a few với danh từ đếm được và a little với danh từ không đếm được.",
           "rubric": "a few + danh từ đếm được số nhiều (a few apples), a little + danh từ không đếm được (a little sugar). Không đảo hai cách dùng. Kiểm tra -s và đơn vị (a kilo of, a bottle of) nếu có.",
           "sample": "I usually buy a few vegetables and some fruit. I also buy a little sugar and a bottle of oil every week."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: đếm được hay không đếm được",
+      "instruction": "Gõ một từ vào chỗ trống. Chú ý gợi ý trong ngoặc.",
+      "items": [
+        {
+          "prompt": "I have two ___ in my bag. (book)",
+          "answers": ["books"],
+          "explanation": "Sau two, danh từ đếm được thêm -s: books."
+        },
+        {
+          "prompt": "There is some ___ on the table. (bread)",
+          "answers": ["bread"],
+          "explanation": "Bread không đếm được, giữ nguyên."
+        },
+        {
+          "prompt": "We have three ___ today. (class)",
+          "answers": ["classes"],
+          "explanation": "Class tận cùng -s → classes."
+        },
+        {
+          "prompt": "How ___ students are in your class?",
+          "answers": ["many"],
+          "explanation": "Students đếm được → How many."
+        },
+        {
+          "prompt": "How ___ milk do you drink every day?",
+          "answers": ["much"],
+          "explanation": "Milk không đếm được → How much."
+        },
+        {
+          "prompt": "She eats a ___ of rice for lunch. (một bát)",
+          "answers": ["bowl"],
+          "explanation": "Đơn vị của rice: a bowl of rice."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: ở siêu thị",
+      "instruction": "Gõ từ còn thiếu. Một số câu có hai đáp án đúng.",
+      "items": [
+        {
+          "prompt": "I need three ___ of milk for the cake. (chai hoặc hộp)",
+          "answers": ["bottles", "cartons"],
+          "explanation": "Milk không đếm được: đếm bằng bottles/cartons of milk."
+        },
+        {
+          "prompt": "There aren’t ___ eggs left, so I’ll buy some.",
+          "answers": ["many", "any"],
+          "explanation": "Eggs đếm được; câu phủ định dùng many hoặc any."
+        },
+        {
+          "prompt": "Is there ___ cheese in the sandwich?",
+          "answers": ["any"],
+          "explanation": "Câu hỏi với danh từ không đếm được → any."
+        },
+        {
+          "prompt": "She gave me a lot of useful ___ about the trip. (information)",
+          "answers": ["information"],
+          "explanation": "Information không đếm được, không thêm -s."
+        },
+        {
+          "prompt": "The furniture in this shop ___ very expensive. (to be)",
+          "answers": ["is"],
+          "explanation": "Furniture không đếm được → is."
+        },
+        {
+          "prompt": "Two ___ of bread, please. (hai lát)",
+          "answers": ["slices", "pieces"],
+          "explanation": "Bread đếm bằng slices/pieces."
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Phần thêm · Dịch câu dài",
+      "instruction": "Dịch sang tiếng Anh. Chú ý much/many, đơn vị đếm và động từ số ít với danh từ không đếm được.",
+      "items": [
+        {
+          "prompt": "Tôi cần một lời khuyên về việc học tiếng Anh, nhưng tôi không có nhiều thời gian.",
+          "answers": ["I need a piece of advice about learning English but I don't have much time", "I need a piece of advice about learning English but I don't have a lot of time", "I need a piece of advice about studying English but I don't have much time", "I need a piece of advice about studying English but I don't have a lot of time", "I need some advice about learning English but I don't have much time", "I need some advice about learning English but I don't have a lot of time", "I need some advice about studying English but I don't have much time", "I need some advice about studying English but I don't have a lot of time"],
+          "modelAnswer": "I need a piece of advice about learning English but I don't have much time"
+        },
+        {
+          "prompt": "Có rất nhiều đồ nội thất trong phòng khách, nhưng chỉ có một chiếc ghế sofa.",
+          "answers": ["There is a lot of furniture in the living room but there is only one sofa", "There is a lot of furniture in the living room but there is only a sofa", "There is a lot of furniture in the living room but only one sofa", "There is a lot of furniture in the living room but only a sofa", "There is lots of furniture in the living room but there is only one sofa", "There is lots of furniture in the living room but there is only a sofa", "There is lots of furniture in the living room but only one sofa", "There is lots of furniture in the living room but only a sofa"],
+          "modelAnswer": "There is a lot of furniture in the living room but there is only one sofa"
+        },
+        {
+          "prompt": "Hôm nay tin tức không tốt: hai chiếc xe buýt bị hỏng và nhiều người đi làm muộn.",
+          "answers": ["The news is not good today two buses broke down and many people were late for work", "The news is not good today two buses broke down and many people are late for work", "The news is not good today two buses broke down and a lot of people were late for work", "The news is not good today two buses broke down and a lot of people are late for work", "The news is not good today two buses have broken down and many people were late for work", "The news is not good today two buses have broken down and many people are late for work", "The news is not good today two buses have broken down and a lot of people were late for work", "The news is not good today two buses have broken down and a lot of people are late for work", "The news isn't good today two buses broke down and many people were late for work", "The news isn't good today two buses broke down and many people are late for work", "The news isn't good today two buses broke down and a lot of people were late for work", "The news isn't good today two buses broke down and a lot of people are late for work", "The news isn't good today two buses have broken down and many people were late for work", "The news isn't good today two buses have broken down and many people are late for work", "The news isn't good today two buses have broken down and a lot of people were late for work", "The news isn't good today two buses have broken down and a lot of people are late for work"],
+          "modelAnswer": "The news is not good today two buses broke down and many people were late for work"
+        },
+        {
+          "prompt": "Bạn uống bao nhiêu nước mỗi ngày? – Khoảng hai lít.",
+          "answers": ["How much water do you drink every day About two litres", "How much water do you drink every day About two liters", "How much water do you drink every day Around two litres", "How much water do you drink every day Around two liters", "How much water do you drink every day two litres", "How much water do you drink every day two liters", "How much water do you drink a day About two litres", "How much water do you drink a day About two liters", "How much water do you drink a day Around two litres", "How much water do you drink a day Around two liters", "How much water do you drink a day two litres", "How much water do you drink a day two liters"],
+          "modelAnswer": "How much water do you drink every day About two litres"
+        },
+        {
+          "prompt": "Cô ấy mua hai cân gạo, một chai dầu ăn và một ít rau ở chợ.",
+          "answers": ["She buys two kilos of rice a bottle of cooking oil and some vegetables at the market", "She buys two kilos of rice a bottle of cooking oil and some vegetables in the market", "She buys two kilos of rice a bottle of cooking oil and a few vegetables at the market", "She buys two kilos of rice a bottle of cooking oil and a few vegetables in the market", "She buys two kilos of rice a bottle of oil and some vegetables at the market", "She buys two kilos of rice a bottle of oil and some vegetables in the market", "She buys two kilos of rice a bottle of oil and a few vegetables at the market", "She buys two kilos of rice a bottle of oil and a few vegetables in the market", "She buys two kilograms of rice a bottle of cooking oil and some vegetables at the market", "She buys two kilograms of rice a bottle of cooking oil and some vegetables in the market", "She buys two kilograms of rice a bottle of cooking oil and a few vegetables at the market", "She buys two kilograms of rice a bottle of cooking oil and a few vegetables in the market", "She buys two kilograms of rice a bottle of oil and some vegetables at the market", "She buys two kilograms of rice a bottle of oil and some vegetables in the market", "She buys two kilograms of rice a bottle of oil and a few vegetables at the market", "She buys two kilograms of rice a bottle of oil and a few vegetables in the market", "She bought two kilos of rice a bottle of cooking oil and some vegetables at the market", "She bought two kilos of rice a bottle of cooking oil and some vegetables in the market", "She bought two kilos of rice a bottle of cooking oil and a few vegetables at the market", "She bought two kilos of rice a bottle of cooking oil and a few vegetables in the market", "She bought two kilos of rice a bottle of oil and some vegetables at the market", "She bought two kilos of rice a bottle of oil and some vegetables in the market", "She bought two kilos of rice a bottle of oil and a few vegetables at the market", "She bought two kilos of rice a bottle of oil and a few vegetables in the market", "She bought two kilograms of rice a bottle of cooking oil and some vegetables at the market", "She bought two kilograms of rice a bottle of cooking oil and some vegetables in the market", "She bought two kilograms of rice a bottle of cooking oil and a few vegetables at the market", "She bought two kilograms of rice a bottle of cooking oil and a few vegetables in the market", "She bought two kilograms of rice a bottle of oil and some vegetables at the market", "She bought two kilograms of rice a bottle of oil and some vegetables in the market", "She bought two kilograms of rice a bottle of oil and a few vegetables at the market", "She bought two kilograms of rice a bottle of oil and a few vegetables in the market"],
+          "modelAnswer": "She buys two kilos of rice a bottle of cooking oil and some vegetables at the market"
+        },
+        {
+          "prompt": "Bạn có thể cho tôi vài lời khuyên và một ít thông tin về khóa học này không?",
+          "answers": ["Could you give me some advice and some information about this course", "Could you give me some advice and a little information about this course", "Could you give me a few pieces of advice and some information about this course", "Could you give me a few pieces of advice and a little information about this course", "Can you give me some advice and some information about this course", "Can you give me some advice and a little information about this course", "Can you give me a few pieces of advice and some information about this course", "Can you give me a few pieces of advice and a little information about this course"],
+          "modelAnswer": "Could you give me some advice and some information about this course"
         }
       ]
     }

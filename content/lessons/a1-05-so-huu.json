@@ -4,7 +4,7 @@
   "title": "Bài 05: Tính từ sở hữu, đại từ sở hữu và sở hữu cách",
   "level": "A1",
   "order": 5,
-  "version": 2,
+  "version": 3,
   "sections": [
     {
       "type": "text",
@@ -582,6 +582,26 @@
           "prompt": "The ___ names are on the list. (nhiều cô gái)",
           "answers": ["girls'"],
           "explanation": "girls là số nhiều có -s → chỉ thêm dấu ': girls'."
+        },
+        {
+          "prompt": "A: Whose pencils are these? B: They are ___. (the teacher)",
+          "answers": ["the teacher’s", "teacher’s"],
+          "explanation": "Sở hữu của một người: thêm ’s."
+        },
+        {
+          "prompt": "My brother and I love ___ new school. (we)",
+          "answers": ["our"],
+          "explanation": "We → tính từ sở hữu our."
+        },
+        {
+          "prompt": "Dogs wag ___ tails when they are happy.",
+          "answers": ["their"],
+          "explanation": "Dogs số nhiều → their."
+        },
+        {
+          "prompt": "This isn’t my seat. ___ is next to the window.",
+          "answers": ["mine"],
+          "explanation": "Đại từ sở hữu thay my seat → mine."
         }
       ]
     },
@@ -660,6 +680,34 @@
           "correction": "bỏ The",
           "remove": true,
           "explanation": "Không dùng the trước tính từ sở hữu: My bike. Bỏ The."
+        },
+        {
+          "sentence": "My parents car is old but it still runs well.",
+          "wrongIndex": 1,
+          "correction": "parents’",
+          "accepted": ["parents’", "My parents’ car is old but it still runs well."],
+          "explanation": "Parents đã có -s: thêm dấu ’ → parents’."
+        },
+        {
+          "sentence": "Her bike is new, but my is old.",
+          "wrongIndex": 5,
+          "correction": "mine",
+          "accepted": ["mine", "Her bike is new, but mine is old."],
+          "explanation": "Không có danh từ sau → dùng đại từ sở hữu mine."
+        },
+        {
+          "sentence": "A friend of Lan is waiting outside.",
+          "wrongIndex": 3,
+          "correction": "Lan’s",
+          "accepted": ["Lan’s", "A friend of Lan’s is waiting outside."],
+          "explanation": "A friend of + sở hữu: Lan’s (hoặc mine, yours)."
+        },
+        {
+          "sentence": "The women toilets are on the first floor.",
+          "wrongIndex": 1,
+          "correction": "women’s",
+          "accepted": ["women’s", "The women’s toilets are on the first floor."],
+          "explanation": "Danh từ số nhiều bất quy tắc (women) + ’s."
         }
       ]
     },
@@ -716,6 +764,135 @@
           "answers": ["His cat's name is Mimi and my cat's name is Kiki", "His cat's name is Mimi and mine is Kiki", "His cat's name is Mimi but my cat's name is Kiki", "His cat's name is Mimi but mine is Kiki", "His cat's name is Mimi while my cat's name is Kiki", "His cat's name is Mimi while mine is Kiki", "His cat's name is Mimi, my cat's name is Kiki", "His cat's name is Mimi, mine is Kiki", "The name of his cat is Mimi and the name of my cat is Kiki", "The name of his cat is Mimi but the name of my cat is Kiki", "The name of his cat is Mimi while the name of my cat is Kiki", "The name of his cat is Mimi, the name of my cat is Kiki", "His cat is called Mimi and mine is called Kiki", "His cat is named Mimi and mine is named Kiki"],
           "hint": "Dùng 's và đại từ sở hữu cho vế sau.",
           "modelAnswer": "His cat's name is Mimi, and mine is Kiki."
+        },
+        {
+          "prompt": "Tôi thích xe đạp của bạn hơn xe của anh ấy.",
+          "answers": ["I like your bike more than his", "I like your bike more than his bike", "I prefer your bike to his", "I prefer your bike to his bike"],
+          "modelAnswer": "I like your bike more than his"
+        },
+        {
+          "prompt": "Đây không phải bút của tôi, nhưng nó giống bút của Nam.",
+          "answers": ["This is not my pen but it looks like Nam's", "This is not my pen but it looks like Nam's pen", "This is not my pen but it is like Nam's", "This is not my pen but it is like Nam's pen", "This isn't my pen but it looks like Nam's", "This isn't my pen but it looks like Nam's pen", "This isn't my pen but it is like Nam's", "This isn't my pen but it is like Nam's pen"],
+          "modelAnswer": "This is not my pen but it looks like Nam's"
+        },
+        {
+          "prompt": "Con trai của chị tôi học cùng lớp với con gái của anh ấy.",
+          "answers": ["My sister's son is in the same class as his daughter", "My sister's son is in the same class with his daughter", "My sister's son studies in the same class as his daughter", "My sister's son studies in the same class with his daughter"],
+          "modelAnswer": "My sister's son is in the same class as his daughter"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: my, your, his, her",
+      "instruction": "Gõ tính từ sở hữu hoặc đại từ sở hữu thích hợp.",
+      "items": [
+        {
+          "prompt": "I have a dog. ___ name is Max. (I)",
+          "answers": ["my"],
+          "explanation": "I → my."
+        },
+        {
+          "prompt": "Lan is my friend. ___ brother is a doctor. (she)",
+          "answers": ["her"],
+          "explanation": "She → her."
+        },
+        {
+          "prompt": "Mr. Binh has a car. ___ car is red. (he)",
+          "answers": ["his"],
+          "explanation": "He → his."
+        },
+        {
+          "prompt": "We love ___ teacher. (we)",
+          "answers": ["our"],
+          "explanation": "We → our."
+        },
+        {
+          "prompt": "This is not your bag. It is ___. (I)",
+          "answers": ["mine"],
+          "explanation": "Không có danh từ phía sau → mine."
+        },
+        {
+          "prompt": "Is this ___ pen? (you)",
+          "answers": ["your"],
+          "explanation": "You → your."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: đoạn văn về gia đình",
+      "instruction": "Điền đại từ hoặc dạng sở hữu thích hợp (có thể là ’s).",
+      "items": [
+        {
+          "prompt": "My uncle has two daughters. ___ names are Hoa and Lan. (they)",
+          "answers": ["their"],
+          "explanation": "Hai cô con gái → their."
+        },
+        {
+          "prompt": "The red house is ___. (we)",
+          "answers": ["ours"],
+          "explanation": "Không có danh từ → ours."
+        },
+        {
+          "prompt": "My grandmother’s kitchen is bigger than ___. (I)",
+          "answers": ["mine"],
+          "explanation": "Thay my kitchen → mine."
+        },
+        {
+          "prompt": "That is my sister’s room, and this is my ___ room. (parents)",
+          "answers": ["parents’"],
+          "explanation": "Parents + ’ → parents’."
+        },
+        {
+          "prompt": "The baby is waving ___ hands. (it)",
+          "answers": ["its"],
+          "explanation": "Its (không có dấu ’) là tính từ sở hữu của it."
+        },
+        {
+          "prompt": "A friend of ___ is coming for dinner. (you)",
+          "answers": ["yours"],
+          "explanation": "A friend of + đại từ sở hữu: yours."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "hard",
+      "title": "Phần thêm · Sắp xếp câu dài",
+      "instruction": "Sắp xếp các từ thành câu đúng. Chú ý ’s, s’ và đại từ sở hữu.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["?", "Nam’s", "or", "yours", "pen", "this", "Is"],
+          "answer": "Is this pen yours or Nam’s?",
+          "explanation": "Yours (đại từ sở hữu) và Nam’s (sở hữu cách) không cần danh từ phía sau."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["ours", "than", "bigger", "is", "house", "My parents’"],
+          "answer": "My parents’ house is bigger than ours.",
+          "explanation": "Parents’ + house; ours thay our house."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["found it", "I", "but", "her phone,", "lost", "A friend of mine"],
+          "answer": "A friend of mine lost her phone, but I found it.",
+          "explanation": "A friend of mine: a friend of + đại từ sở hữu."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["my sister’s", "They are", "?", "are these", "Whose keys"],
+          "answer": "Whose keys are these? They are my sister’s.",
+          "explanation": "Whose hỏi chủ sở hữu; my sister’s = keys của chị tôi."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["in ours", "not", "in their room,", "are", "toys", "The children’s"],
+          "answer": "The children’s toys are in their room, not in ours.",
+          "explanation": "Children là số nhiều bất quy tắc → children’s; ours = our room."
         }
       ]
     }
