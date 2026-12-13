@@ -4,7 +4,7 @@
   "title": "Bài 12: Thì hiện tại đơn",
   "level": "A1",
   "order": 12,
-  "version": 2,
+  "version": 3,
   "sections": [
     {
       "type": "text",
@@ -797,6 +797,21 @@
           "answers": ["She doesn't usually have breakfast because she gets up late", "She doesn't usually have breakfast because she wakes up late", "She doesn't usually eat breakfast because she gets up late", "She doesn't usually eat breakfast because she wakes up late", "She does not usually have breakfast because she gets up late", "She does not usually have breakfast because she wakes up late", "She does not usually eat breakfast because she gets up late", "She does not usually eat breakfast because she wakes up late", "She usually doesn't have breakfast because she gets up late", "She usually doesn't have breakfast because she wakes up late", "She usually doesn't eat breakfast because she gets up late", "She usually doesn't eat breakfast because she wakes up late", "She usually does not have breakfast because she gets up late", "She usually does not have breakfast because she wakes up late", "She usually does not eat breakfast because she gets up late", "She usually does not eat breakfast because she wakes up late", "She doesn't often have breakfast because she gets up late", "She doesn't often have breakfast because she wakes up late", "She doesn't often eat breakfast because she gets up late", "She doesn't often eat breakfast because she wakes up late", "She does not often have breakfast because she gets up late", "She does not often have breakfast because she wakes up late", "She does not often eat breakfast because she gets up late", "She does not often eat breakfast because she wakes up late", "She often doesn't have breakfast because she gets up late", "She often doesn't have breakfast because she wakes up late", "She often doesn't eat breakfast because she gets up late", "She often doesn't eat breakfast because she wakes up late", "She doesn’t usually have breakfast because she gets up late."],
           "hint": "doesn’t usually / gets up",
           "modelAnswer": "She doesn’t usually have breakfast because she gets up late."
+        },
+        {
+          "prompt": "Công ty chúng tôi tuyển hơn hai trăm nhân viên và mở cửa từ thứ Hai đến thứ Sáu.",
+          "answers": ["Our company employs more than two hundred people and opens from Monday to Friday", "Our company employs more than two hundred people and is open from Monday to Friday", "Our company employs more than two hundred employees and opens from Monday to Friday", "Our company employs more than two hundred employees and is open from Monday to Friday", "Our company employs more than two hundred staff and opens from Monday to Friday", "Our company employs more than two hundred staff and is open from Monday to Friday", "Our company employs more than 200 people and opens from Monday to Friday", "Our company employs more than 200 people and is open from Monday to Friday", "Our company employs more than 200 employees and opens from Monday to Friday", "Our company employs more than 200 employees and is open from Monday to Friday", "Our company employs more than 200 staff and opens from Monday to Friday", "Our company employs more than 200 staff and is open from Monday to Friday", "Our company employs over two hundred people and opens from Monday to Friday", "Our company employs over two hundred people and is open from Monday to Friday", "Our company employs over two hundred employees and opens from Monday to Friday", "Our company employs over two hundred employees and is open from Monday to Friday", "Our company employs over two hundred staff and opens from Monday to Friday", "Our company employs over two hundred staff and is open from Monday to Friday", "Our company employs over 200 people and opens from Monday to Friday", "Our company employs over 200 people and is open from Monday to Friday", "Our company employs over 200 employees and opens from Monday to Friday", "Our company employs over 200 employees and is open from Monday to Friday", "Our company employs over 200 staff and opens from Monday to Friday", "Our company employs over 200 staff and is open from Monday to Friday", "Our company hires more than two hundred people and opens from Monday to Friday", "Our company hires more than two hundred people and is open from Monday to Friday", "Our company hires more than two hundred employees and opens from Monday to Friday", "Our company hires more than two hundred employees and is open from Monday to Friday", "Our company hires more than two hundred staff and opens from Monday to Friday", "Our company hires more than two hundred staff and is open from Monday to Friday", "Our company hires more than 200 people and opens from Monday to Friday", "Our company hires more than 200 people and is open from Monday to Friday", "Our company hires more than 200 employees and opens from Monday to Friday", "Our company hires more than 200 employees and is open from Monday to Friday", "Our company hires more than 200 staff and opens from Monday to Friday", "Our company hires more than 200 staff and is open from Monday to Friday", "Our company hires over two hundred people and opens from Monday to Friday", "Our company hires over two hundred people and is open from Monday to Friday", "Our company hires over two hundred employees and opens from Monday to Friday", "Our company hires over two hundred employees and is open from Monday to Friday", "Our company hires over two hundred staff and opens from Monday to Friday", "Our company hires over two hundred staff and is open from Monday to Friday", "Our company hires over 200 people and opens from Monday to Friday", "Our company hires over 200 people and is open from Monday to Friday", "Our company hires over 200 employees and opens from Monday to Friday", "Our company hires over 200 employees and is open from Monday to Friday", "Our company hires over 200 staff and opens from Monday to Friday", "Our company hires over 200 staff and is open from Monday to Friday"],
+          "modelAnswer": "Our company employs more than two hundred people and opens from Monday to Friday"
+        },
+        {
+          "prompt": "Nước sôi ở 100 độ C, nhưng ở trên núi cao nó sôi ở nhiệt độ thấp hơn.",
+          "answers": ["Water boils at 100 degrees, but in the mountains it boils at a lower temperature", "Water boils at 100 degrees, but at high altitude it boils at a lower temperature", "Water boils at 100 degrees Celsius, but in the mountains it boils at a lower temperature", "Water boils at 100 degrees Celsius, but at high altitude it boils at a lower temperature"],
+          "modelAnswer": "Water boils at 100 degrees, but in the mountains it boils at a lower temperature"
+        },
+        {
+          "prompt": "Nhiều học sinh ở nước tôi học thêm vào buổi tối vì họ không thích học một mình.",
+          "answers": ["Many students in my country take extra classes in the evening because they don't like studying alone", "Many students in my country take extra lessons in the evening because they don't like studying alone", "Many students in my country go to extra classes in the evening because they don't like studying alone", "Many students in my country go to extra lessons in the evening because they don't like studying alone"],
+          "modelAnswer": "Many students in my country take extra classes in the evening because they don't like studying alone"
         }
       ]
     },
@@ -820,6 +835,120 @@
           "prompt": "Viết 4 câu mô tả quê bạn: dùng It + động từ có -s, They + động từ không -s, và một câu phủ định.",
           "rubric": "It/số ít: động từ có -s (It has…, it rains…). They/số nhiều: không -s (People live…, they eat…). Có một câu phủ định đúng (It doesn’t… / People don’t…).",
           "sample": "My hometown is a small town in the north. It has a big lake and many old houses. People there work on farms and they sell vegetables at the market. It doesn’t rain much in summer."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: chia động từ",
+      "instruction": "Gõ động từ ở dạng đúng của hiện tại đơn.",
+      "items": [
+        {
+          "prompt": "He ___ (play) football on Sundays.",
+          "answers": ["plays"],
+          "explanation": "He → plays."
+        },
+        {
+          "prompt": "They ___ (live) in Hue.",
+          "answers": ["live"],
+          "explanation": "They → live, không thêm -s."
+        },
+        {
+          "prompt": "She ___ (watch) TV every night.",
+          "answers": ["watches"],
+          "explanation": "Tận cùng -ch → watches."
+        },
+        {
+          "prompt": "I ___ (not / like) coffee.",
+          "answers": ["don’t like", "do not like"],
+          "explanation": "I → don’t + like."
+        },
+        {
+          "prompt": "My dad ___ (go) to work by bike.",
+          "answers": ["goes"],
+          "explanation": "Go → goes."
+        },
+        {
+          "prompt": "The sun ___ (rise) in the east.",
+          "answers": ["rises"],
+          "explanation": "The sun = it → rises."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: email và thông báo công việc",
+      "instruction": "Chia động từ trong ngoặc (gõ cả cụm nếu có phủ định hoặc câu hỏi).",
+      "items": [
+        {
+          "prompt": "The store ___ (open) at 9 a.m. every day.",
+          "answers": ["opens"],
+          "explanation": "The store = it → opens."
+        },
+        {
+          "prompt": "Mr. Tan ___ (work) in the accounting department.",
+          "answers": ["works"],
+          "explanation": "Mr. Tan = he → works."
+        },
+        {
+          "prompt": "The manager ___ (not / attend) the weekly meeting.",
+          "answers": ["doesn’t attend", "does not attend"],
+          "explanation": "The manager = he/she → doesn’t attend."
+        },
+        {
+          "prompt": "___ the office close at six? (Ghi một từ)",
+          "answers": ["does"],
+          "explanation": "Câu hỏi với the office (it) → Does."
+        },
+        {
+          "prompt": "The company ___ (employ) over 200 people.",
+          "answers": ["employs"],
+          "explanation": "Employ tận cùng -y sau nguyên âm → employs."
+        },
+        {
+          "prompt": "Our team ___ (have) a meeting every Monday.",
+          "answers": ["has"],
+          "explanation": "Have → has với it/he/she/team."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: sự thật và thói quen kiểu IELTS",
+      "instruction": "Chia động từ trong ngoặc. Chú ý chủ ngữ số ít và số nhiều.",
+      "items": [
+        {
+          "prompt": "Water ___ (boil) at 100 degrees Celsius.",
+          "answers": ["boils"],
+          "explanation": "Sự thật khoa học dùng hiện tại đơn; water = it."
+        },
+        {
+          "prompt": "Many students ___ (find) it hard to concentrate in the afternoon.",
+          "answers": ["find"],
+          "explanation": "Many students số nhiều → find."
+        },
+        {
+          "prompt": "The earth ___ (go) round the sun.",
+          "answers": ["goes"],
+          "explanation": "The earth = it → goes."
+        },
+        {
+          "prompt": "She hardly ever ___ (eat) fast food.",
+          "answers": ["eats"],
+          "explanation": "Hardly ever đứng trước động từ; she → eats."
+        },
+        {
+          "prompt": "My job ___ (involve) a lot of travelling.",
+          "answers": ["involves"],
+          "explanation": "My job = it → involves."
+        },
+        {
+          "prompt": "A lot of people in my country ___ (prefer) tea to coffee.",
+          "answers": ["prefer"],
+          "explanation": "A lot of people số nhiều → prefer."
         }
       ]
     }

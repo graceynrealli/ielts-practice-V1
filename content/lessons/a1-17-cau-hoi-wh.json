@@ -4,7 +4,7 @@
   "title": "Bài 17: Câu hỏi Wh-",
   "level": "A1",
   "order": 17,
-  "version": 2,
+  "version": 3,
   "sections": [
     {
       "type": "text",
@@ -929,6 +929,21 @@
           "answers": ["What kind of music do you like and when do you usually listen to music", "What kind of music do you like and when do you usually listen to it", "What kind of music do you like and when do you often listen to music", "What kind of music do you like and when do you often listen to it", "What kind of music do you like and when do you listen to music", "What kind of music do you like and when do you listen to it", "What kind of music do you like , when do you usually listen to music", "What kind of music do you like , when do you usually listen to it", "What kind of music do you like , when do you often listen to music", "What kind of music do you like , when do you often listen to it", "What kind of music do you like , when do you listen to music", "What kind of music do you like , when do you listen to it", "What type of music do you like and when do you usually listen to music", "What type of music do you like and when do you usually listen to it", "What type of music do you like and when do you often listen to music", "What type of music do you like and when do you often listen to it", "What type of music do you like and when do you listen to music", "What type of music do you like and when do you listen to it", "What type of music do you like , when do you usually listen to music", "What type of music do you like , when do you usually listen to it", "What type of music do you like , when do you often listen to music", "What type of music do you like , when do you often listen to it", "What type of music do you like , when do you listen to music", "What type of music do you like , when do you listen to it", "What sort of music do you like and when do you usually listen to music", "What sort of music do you like and when do you usually listen to it", "What sort of music do you like and when do you often listen to music", "What sort of music do you like and when do you often listen to it", "What sort of music do you like and when do you listen to music", "What sort of music do you like and when do you listen to it", "What sort of music do you like , when do you usually listen to music", "What sort of music do you like , when do you usually listen to it", "What sort of music do you like , when do you often listen to music", "What sort of music do you like , when do you often listen to it", "What sort of music do you like , when do you listen to music", "What sort of music do you like , when do you listen to it", "What music do you like and when do you usually listen to music", "What music do you like and when do you usually listen to it", "What music do you like and when do you often listen to music", "What music do you like and when do you often listen to it", "What music do you like and when do you listen to music", "What music do you like and when do you listen to it", "What music do you like , when do you usually listen to music", "What music do you like , when do you usually listen to it", "What music do you like , when do you often listen to music", "What music do you like , when do you often listen to it", "What music do you like , when do you listen to music", "What music do you like , when do you listen to it"],
           "hint": "What kind of … do you …",
           "modelAnswer": "What kind of music do you like, and when do you usually listen to music?"
+        },
+        {
+          "prompt": "Bạn thường dành bao nhiêu thời gian học tiếng Anh mỗi ngày?",
+          "answers": ["How much time do you usually spend studying English every day", "How much time do you usually spend studying English a day", "How much time do you usually spend studying English each day", "How much time do you usually spend learning English every day", "How much time do you usually spend learning English a day", "How much time do you usually spend learning English each day", "How much time do you usually spend on studying English every day", "How much time do you usually spend on studying English a day", "How much time do you usually spend on studying English each day", "How much time do you usually spend on learning English every day", "How much time do you usually spend on learning English a day", "How much time do you usually spend on learning English each day"],
+          "modelAnswer": "How much time do you usually spend studying English every day"
+        },
+        {
+          "prompt": "Ai là người nổi tiếng mà bạn thích nhất và tại sao?",
+          "answers": ["Who is your favourite famous person and why", "Who is your favourite celebrity and why", "Who is your favorite famous person and why", "Who is your favorite celebrity and why"],
+          "modelAnswer": "Who is your favourite famous person and why"
+        },
+        {
+          "prompt": "Mấy giờ buổi họp kết thúc và nó diễn ra ở đâu?",
+          "answers": ["What time does the meeting finish and where is it", "What time does the meeting finish and where does it take place", "What time does the meeting finish and where is it held", "What time does the meeting end and where is it", "What time does the meeting end and where does it take place", "What time does the meeting end and where is it held"],
+          "modelAnswer": "What time does the meeting finish and where is it"
         }
       ]
     },
@@ -952,6 +967,120 @@
           "prompt": "Viết một đoạn hội thoại 2 lượt về tần suất: một câu hỏi bắt đầu bằng How often (hoặc How long), và một câu trả lời đầy đủ có trạng từ tần suất hoặc cụm thời gian.",
           "rubric": "Câu hỏi How often + do/does + chủ ngữ + động từ nguyên mẫu. Câu trả lời đầy đủ, có trạng từ tần suất (usually, twice a week…) đúng vị trí.",
           "sample": "A: How often do you visit your grandparents? B: I visit them twice a month, and I usually stay for the weekend."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: từ để hỏi",
+      "instruction": "Gõ từ để hỏi: what, where, when, who, how, why.",
+      "items": [
+        {
+          "prompt": "___ is your name?",
+          "answers": ["what"],
+          "explanation": "Hỏi tên → What."
+        },
+        {
+          "prompt": "___ do you live?",
+          "answers": ["where"],
+          "explanation": "Hỏi nơi chốn → Where."
+        },
+        {
+          "prompt": "___ is your birthday?",
+          "answers": ["when"],
+          "explanation": "Hỏi thời gian → When."
+        },
+        {
+          "prompt": "___ is that man?",
+          "answers": ["who"],
+          "explanation": "Hỏi người → Who."
+        },
+        {
+          "prompt": "___ old are you?",
+          "answers": ["how"],
+          "explanation": "How old = bao nhiêu tuổi."
+        },
+        {
+          "prompt": "___ is your phone number?",
+          "answers": ["what"],
+          "explanation": "What is your phone number?"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: trợ động từ",
+      "instruction": "Gõ do, does, is hoặc are.",
+      "items": [
+        {
+          "prompt": "What time ___ the film start?",
+          "answers": ["does"],
+          "explanation": "The film = it → does."
+        },
+        {
+          "prompt": "Where ___ your parents work?",
+          "answers": ["do"],
+          "explanation": "Your parents = they → do."
+        },
+        {
+          "prompt": "Who ___ you live with?",
+          "answers": ["do"],
+          "explanation": "Who + do + you + động từ."
+        },
+        {
+          "prompt": "How long ___ it take to get there?",
+          "answers": ["does"],
+          "explanation": "It → does."
+        },
+        {
+          "prompt": "Why ___ she crying?",
+          "answers": ["is"],
+          "explanation": "She + is + V-ing."
+        },
+        {
+          "prompt": "Which colour ___ you prefer?",
+          "answers": ["do"],
+          "explanation": "Which + noun + do + you + V?"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: câu hỏi kiểu IELTS Speaking",
+      "instruction": "Gõ từ hoặc cụm để hỏi ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "___ do you spend on your phone every day? (bao nhiêu thời gian)",
+          "answers": ["how much time", "how long"],
+          "explanation": "Time không đếm được → How much time."
+        },
+        {
+          "prompt": "___ is the best way to learn vocabulary?",
+          "answers": ["what"],
+          "explanation": "Hỏi về sự vật → What."
+        },
+        {
+          "prompt": "___ of these two jobs do you prefer?",
+          "answers": ["which"],
+          "explanation": "Chọn trong số nhỏ → Which."
+        },
+        {
+          "prompt": "___ does your company usually hold its annual meeting? (hỏi thời điểm)",
+          "answers": ["when"],
+          "explanation": "Hỏi thời điểm → When."
+        },
+        {
+          "prompt": "___ would you like to visit, and why? (hỏi nơi chốn)",
+          "answers": ["where"],
+          "explanation": "Hỏi nơi chốn → Where."
+        },
+        {
+          "prompt": "___ people in your country use public transport? (bao nhiêu)",
+          "answers": ["how many"],
+          "explanation": "People đếm được → How many."
         }
       ]
     }

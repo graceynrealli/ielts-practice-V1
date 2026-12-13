@@ -4,7 +4,7 @@
   "title": "Bài 15: Trật tự từ trong câu",
   "level": "A1",
   "order": 15,
-  "version": 2,
+  "version": 3,
   "sections": [
     {
       "type": "text",
@@ -634,6 +634,21 @@
           "answers": ["There is a big old wooden table in my room", "There is a large old wooden table in my room", "There's a big old wooden table in my room", "There's a large old wooden table in my room", "In my room there is a big old wooden table", "In my room there is a large old wooden table", "In my room there's a big old wooden table", "In my room there's a large old wooden table", "I have a big old wooden table in my room", "I have a large old wooden table in my room"],
           "hint": "big → old → wooden",
           "modelAnswer": "There is a big old wooden table in my room."
+        },
+        {
+          "prompt": "Tuần trước tôi đọc một bài báo thú vị về biến đổi khí hậu ở thư viện.",
+          "answers": ["Last week I read an interesting article about climate change in the library", "Last week I read an interesting article about climate change at the library", "I read an interesting article about climate change in the library last week", "I read an interesting article about climate change at the library last week"],
+          "modelAnswer": "Last week I read an interesting article about climate change in the library"
+        },
+        {
+          "prompt": "Anh ấy thường làm việc chăm chỉ ở một văn phòng nhỏ gần nhà vào các buổi sáng.",
+          "answers": ["He usually works hard in a small office near his house in the mornings"],
+          "modelAnswer": "He usually works hard in a small office near his house in the mornings"
+        },
+        {
+          "prompt": "Cô giáo của tôi luôn giải thích các bài học khó rất rõ ràng.",
+          "answers": ["My teacher always explains difficult lessons very clearly", "My teacher always explains hard lessons very clearly"],
+          "modelAnswer": "My teacher always explains difficult lessons very clearly"
         }
       ]
     },
@@ -652,6 +667,120 @@
           "prompt": "IELTS Speaking Part 1: What do you usually do at weekends? Viết 2 đến 3 câu: có trạng từ tần suất đúng chỗ, nơi chốn đứng trước thời gian, và một trạng từ cách thức đứng sau tân ngữ.",
           "rubric": "Trạng từ tần suất đứng trước động từ thường (hoặc sau be). Nơi chốn trước thời gian ở cuối câu. Trạng từ cách thức (well, carefully…) đứng sau tân ngữ, không chen giữa động từ và tân ngữ.",
           "sample": "I usually play badminton in the park on Saturday mornings. My friends and I play it very well, but we rarely win. In the evening I often cook dinner for my family."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: xếp từ thành câu",
+      "instruction": "Sắp xếp các từ thành một câu đúng rồi gõ cả câu.",
+      "items": [
+        {
+          "prompt": "likes / she / pho → ___",
+          "answers": ["She likes pho"],
+          "explanation": "Chủ ngữ + động từ + tân ngữ."
+        },
+        {
+          "prompt": "my / is / sister / tall → ___",
+          "answers": ["My sister is tall"],
+          "explanation": "My sister + is + tính từ."
+        },
+        {
+          "prompt": "play / we / football / on Sundays → ___",
+          "answers": ["We play football on Sundays", "On Sundays we play football"],
+          "explanation": "Chủ ngữ + động từ + tân ngữ + thời gian."
+        },
+        {
+          "prompt": "always / he / is / late → ___",
+          "answers": ["He is always late"],
+          "explanation": "Trạng từ tần suất đứng sau to be."
+        },
+        {
+          "prompt": "tea / drinks / my mother / every morning → ___",
+          "answers": ["My mother drinks tea every morning", "Every morning my mother drinks tea"],
+          "explanation": "Thời gian đứng cuối câu."
+        },
+        {
+          "prompt": "has / a small dog / Nam → ___",
+          "answers": ["Nam has a small dog"],
+          "explanation": "Chủ ngữ + has + tân ngữ."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: trật tự tính từ",
+      "instruction": "Gõ các tính từ theo đúng thứ tự (ý kiến, kích thước, tuổi, màu, xuất xứ, chất liệu).",
+      "items": [
+        {
+          "prompt": "She wears a ___ dress. (silk / long / beautiful)",
+          "answers": ["beautiful long silk"],
+          "explanation": "Ý kiến → kích thước → chất liệu."
+        },
+        {
+          "prompt": "I bought a ___ bag. (leather / black / new)",
+          "answers": ["new black leather"],
+          "explanation": "Tuổi → màu → chất liệu."
+        },
+        {
+          "prompt": "He lives in a ___ house. (old / big / wooden)",
+          "answers": ["big old wooden"],
+          "explanation": "Kích thước → tuổi → chất liệu."
+        },
+        {
+          "prompt": "They have a ___ cat. (little / white / lovely)",
+          "answers": ["lovely little white"],
+          "explanation": "Ý kiến → kích thước → màu."
+        },
+        {
+          "prompt": "My uncle drives a ___ car. (red / old / small)",
+          "answers": ["small old red"],
+          "explanation": "Kích thước → tuổi → màu."
+        },
+        {
+          "prompt": "She is a ___ teacher. (Japanese / young / kind)",
+          "answers": ["kind young Japanese"],
+          "explanation": "Ý kiến → tuổi → xuất xứ."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: viết lại câu đủ ý",
+      "instruction": "Sắp xếp các từ thành câu đúng rồi gõ cả câu. Một số câu có hai cách đúng.",
+      "items": [
+        {
+          "prompt": "never / the Internet / uses / my grandmother → ___",
+          "answers": ["My grandmother never uses the Internet"],
+          "explanation": "Never trước động từ thường."
+        },
+        {
+          "prompt": "yesterday / in the market / bought / I / a new black bag → ___",
+          "answers": ["I bought a new black bag in the market yesterday", "Yesterday I bought a new black bag in the market"],
+          "explanation": "Nơi chốn trước thời gian: in the market yesterday."
+        },
+        {
+          "prompt": "very well / English / speaks / our teacher → ___",
+          "answers": ["Our teacher speaks English very well"],
+          "explanation": "Tân ngữ đứng ngay sau động từ, very well đứng sau tân ngữ."
+        },
+        {
+          "prompt": "do / you / visit / the museum / every weekend → ___ ?",
+          "answers": ["Do you visit the museum every weekend"],
+          "explanation": "Câu hỏi: Do + chủ ngữ + động từ."
+        },
+        {
+          "prompt": "usually / at 7 a.m. / starts / our class / on Mondays → ___",
+          "answers": ["Our class usually starts at 7 a.m. on Mondays", "On Mondays our class usually starts at 7 a.m."],
+          "explanation": "Usually trước động từ; giờ trước thứ."
+        },
+        {
+          "prompt": "read / she / an interesting article / about climate change / last night → ___",
+          "answers": ["She read an interesting article about climate change last night", "Last night she read an interesting article about climate change"],
+          "explanation": "Thời gian đứng cuối câu hoặc đầu câu."
         }
       ]
     }
