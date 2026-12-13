@@ -54,6 +54,9 @@ const parseAdminLogin = (env: Env): AppConfig["adminLogin"] => {
   return { username, passwordHash };
 };
 
+/** Folder of the lesson JSON files; the content CLI needs only this, not the auth settings. */
+export const resolveLessonsDir = (env: Env = process.env): string => env["LESSONS_DIR"] ?? join(__dirname, "../../../content/lessons");
+
 export const loadConfig = (env: Env = process.env): AppConfig => {
   const mockAuth = env["AUTH_MOCK"] === "true";
   // Allowlist, not blocklist: a deploy that forgets NODE_ENV must not expose the demo login.
@@ -66,7 +69,7 @@ export const loadConfig = (env: Env = process.env): AppConfig => {
     mockAuth,
     adminEmails: parseClientIds(env["ADMIN_EMAILS"] ?? "").map((e) => e.toLowerCase()),
     adminLogin: parseAdminLogin(env),
-    lessonsDir: env["LESSONS_DIR"] ?? join(__dirname, "../../../content/lessons"),
+    lessonsDir: resolveLessonsDir(env),
     webOrigin: env["WEB_ORIGIN"] ?? "http://localhost:3000",
     accessTtlSeconds: 15 * 60,
     refreshTtlSeconds: 30 * 24 * 60 * 60,
