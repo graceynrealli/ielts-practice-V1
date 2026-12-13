@@ -4,7 +4,7 @@
   "title": "Bài 16: Phủ định và nghi vấn với do",
   "level": "A1",
   "order": 16,
-  "version": 2,
+  "version": 3,
   "sections": [
     {
       "type": "text",
@@ -714,6 +714,21 @@
           "answers": ["What time does the shop open and what time does it close", "What time does the store open and what time does it close", "What time does the shop open and close", "What time does the store open and close", "What time does the shop open and when does it close", "What time does the store open and when does it close", "When does the shop open and close", "When does the store open and close", "When does the shop open and when does it close", "When does the store open and when does it close"],
           "hint": "What time + does",
           "modelAnswer": "What time does the shop open and what time does it close?"
+        },
+        {
+          "prompt": "Anh ấy có làm việc vào cuối tuần không? – Không, anh ấy không làm.",
+          "answers": ["Does he work at the weekend No he doesn't", "Does he work at the weekend No he does not", "Does he work at weekends No he doesn't", "Does he work at weekends No he does not", "Does he work on weekends No he doesn't", "Does he work on weekends No he does not", "Does he work on the weekend No he doesn't", "Does he work on the weekend No he does not", "Does he work on the weekends No he doesn't", "Does he work on the weekends No he does not"],
+          "modelAnswer": "Does he work at the weekend No he doesn't"
+        },
+        {
+          "prompt": "Tại sao nhiều người trẻ không đọc báo mỗi ngày?",
+          "answers": ["Why don't many young people read newspapers every day", "Why don't many young people read newspapers daily", "Why don't many young people read the newspaper every day", "Why don't many young people read the newspaper daily", "Why do not many young people read newspapers every day", "Why do not many young people read newspapers daily", "Why do not many young people read the newspaper every day", "Why do not many young people read the newspaper daily"],
+          "modelAnswer": "Why don't many young people read newspapers every day"
+        },
+        {
+          "prompt": "Xe buýt này không đi đến sân bay, nên bạn phải đi tàu điện ngầm.",
+          "answers": ["This bus doesn't go to the airport so you have to take the metro", "This bus doesn't go to the airport so you have to take the subway", "This bus doesn't go to the airport so you have to take the underground", "This bus does not go to the airport so you have to take the metro", "This bus does not go to the airport so you have to take the subway", "This bus does not go to the airport so you have to take the underground"],
+          "modelAnswer": "This bus doesn't go to the airport so you have to take the metro"
         }
       ]
     },
@@ -737,6 +752,120 @@
           "prompt": "Viết 4 câu hỏi cho một buổi phỏng vấn ngắn với bạn cùng lớp: hai câu bắt đầu bằng Do/Does, hai câu bắt đầu bằng từ để hỏi (What, Where, What time, Why…) và dùng do/does đúng.",
           "rubric": "Hai câu Yes/No đúng Do/Does + chủ ngữ + động từ nguyên mẫu. Hai câu Wh- đúng Wh- + do/does + chủ ngữ + động từ nguyên mẫu. Không thêm -s sau does.",
           "sample": "Do you live near the school? Does your brother study here, too? What time do you usually get up? Where does your mother work?"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: do, does, don’t, doesn’t",
+      "instruction": "Gõ một từ hoặc cụm thích hợp.",
+      "items": [
+        {
+          "prompt": "She ___ (not / like) coffee.",
+          "answers": ["doesn’t like", "does not like"],
+          "explanation": "She → doesn’t + like."
+        },
+        {
+          "prompt": "___ you like pizza? (Gõ một từ)",
+          "answers": ["do"],
+          "explanation": "You → Do."
+        },
+        {
+          "prompt": "He ___ (not / play) football.",
+          "answers": ["doesn’t play", "does not play"],
+          "explanation": "He → doesn’t + play."
+        },
+        {
+          "prompt": "___ she speak English? (Gõ một từ)",
+          "answers": ["does"],
+          "explanation": "She → Does."
+        },
+        {
+          "prompt": "They ___ (not / work) on Sundays.",
+          "answers": ["don’t work", "do not work"],
+          "explanation": "They → don’t + work."
+        },
+        {
+          "prompt": "___ your brother live in Hue? (Gõ một từ)",
+          "answers": ["does"],
+          "explanation": "Your brother = he → Does."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: viết câu hỏi và câu trả lời",
+      "instruction": "Gõ cả câu hỏi hoặc cả cụm.",
+      "items": [
+        {
+          "prompt": "___ ? – Yes, he does. (Nam / like / English)",
+          "answers": ["Does Nam like English"],
+          "explanation": "Does + Nam + like + English?"
+        },
+        {
+          "prompt": "___ ? – No, they don’t. (your parents / drive)",
+          "answers": ["Do your parents drive"],
+          "explanation": "Your parents = they → Do."
+        },
+        {
+          "prompt": "Where ___ your sister work? (Gõ một từ)",
+          "answers": ["does"],
+          "explanation": "Where + does + she + động từ nguyên mẫu."
+        },
+        {
+          "prompt": "He ___ (not / eat) breakfast because he gets up late.",
+          "answers": ["doesn’t eat", "does not eat"],
+          "explanation": "He → doesn’t + eat."
+        },
+        {
+          "prompt": "___ you and your friends often play games? (Gõ một từ)",
+          "answers": ["do"],
+          "explanation": "You and your friends = you → Do."
+        },
+        {
+          "prompt": "What time ___ the bank close? (Gõ một từ)",
+          "answers": ["does"],
+          "explanation": "The bank = it → does."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: kiểu IELTS và TOEIC",
+      "instruction": "Gõ cả câu hỏi hoặc cả cụm ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "___ ? – No, the shop doesn’t open on Sundays. (the shop / open / on Sundays)",
+          "answers": ["Does the shop open on Sundays"],
+          "explanation": "Does + the shop + open?"
+        },
+        {
+          "prompt": "___ ? – Because he doesn’t have enough time. (Why / he / not / join / the club)",
+          "answers": ["Why doesn’t he join the club", "Why does he not join the club"],
+          "explanation": "Why + doesn’t + he + động từ nguyên mẫu."
+        },
+        {
+          "prompt": "The company ___ (not / offer) free parking to visitors.",
+          "answers": ["doesn’t offer", "does not offer"],
+          "explanation": "The company = it → doesn’t offer."
+        },
+        {
+          "prompt": "___ ? – It leaves at 6:45. (What time / the train / leave)",
+          "answers": ["What time does the train leave"],
+          "explanation": "What time + does + the train + leave?"
+        },
+        {
+          "prompt": "How often ___ ? (your manager / hold / a team meeting)",
+          "answers": ["does your manager hold a team meeting"],
+          "explanation": "How often + does + chủ ngữ + động từ nguyên mẫu."
+        },
+        {
+          "prompt": "Most students ___ (not / agree) with this idea.",
+          "answers": ["don’t agree", "do not agree"],
+          "explanation": "Most students = they → don’t agree."
         }
       ]
     }

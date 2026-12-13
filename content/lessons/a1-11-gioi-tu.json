@@ -4,7 +4,7 @@
   "title": "Bài 11: Giới từ in, on, at",
   "level": "A1",
   "order": 11,
-  "version": 2,
+  "version": 3,
   "sections": [
     {
       "type": "text",
@@ -535,6 +535,135 @@
           "answers": ["See you next Monday at 9 a.m. at the school gate", "See you next Monday at 9 am at the school gate", "See you next Monday at 9 in the morning at the school gate", "See you next Monday at 9 o'clock at the school gate", "See you at the school gate at 9 a.m. next Monday", "See you at the school gate at 9 am next Monday", "See you at the school gate at 9 in the morning next Monday", "See you at the school gate at 9 o'clock next Monday", "I'll see you next Monday at 9 a.m. at the school gate", "I'll see you next Monday at 9 am at the school gate", "I'll see you next Monday at 9 in the morning at the school gate", "I'll see you next Monday at 9 o'clock at the school gate", "I will see you next Monday at 9 a.m. at the school gate", "I will see you next Monday at 9 am at the school gate", "I will see you next Monday at 9 in the morning at the school gate", "I will see you next Monday at 9 o'clock at the school gate", "See you on Monday next week at 9 a.m. at the school gate", "See you on Monday next week at 9 am at the school gate", "See you on Monday next week at 9 in the morning at the school gate", "See you on Monday next week at 9 o'clock at the school gate"],
           "hint": "next Monday: không on",
           "modelAnswer": "See you next Monday at 9 a.m. at the school gate."
+        },
+        {
+          "prompt": "Cuộc họp bắt đầu lúc 9 giờ sáng thứ Ba ở phòng họp trên tầng ba.",
+          "answers": ["The meeting starts at 9 a.m. on Tuesday in the meeting room on the third floor", "The meeting starts at 9 a.m. on Tuesday in the conference room on the third floor", "The meeting starts at 9 o'clock in the morning on Tuesday in the meeting room on the third floor", "The meeting starts at 9 o'clock in the morning on Tuesday in the conference room on the third floor", "The meeting starts at nine in the morning on Tuesday in the meeting room on the third floor", "The meeting starts at nine in the morning on Tuesday in the conference room on the third floor", "The meeting begins at 9 a.m. on Tuesday in the meeting room on the third floor", "The meeting begins at 9 a.m. on Tuesday in the conference room on the third floor", "The meeting begins at 9 o'clock in the morning on Tuesday in the meeting room on the third floor", "The meeting begins at 9 o'clock in the morning on Tuesday in the conference room on the third floor", "The meeting begins at nine in the morning on Tuesday in the meeting room on the third floor", "The meeting begins at nine in the morning on Tuesday in the conference room on the third floor"],
+          "modelAnswer": "The meeting starts at 9 a.m. on Tuesday in the meeting room on the third floor"
+        },
+        {
+          "prompt": "Tôi sinh ra ở một ngôi làng nhỏ vào mùa đông năm 1995.",
+          "answers": ["I was born in a small village in the winter of 1995", "I was born in a small village in winter 1995", "I was born in a small village in winter in 1995"],
+          "modelAnswer": "I was born in a small village in the winter of 1995"
+        },
+        {
+          "prompt": "Chuyến bay của tôi cất cánh lúc nửa đêm và hạ cánh ở Singapore vào sáng sớm.",
+          "answers": ["My flight takes off at midnight and lands in Singapore in the early morning", "My flight takes off at midnight and lands in Singapore early in the morning", "My flight takes off at midnight and arrives in Singapore in the early morning", "My flight takes off at midnight and arrives in Singapore early in the morning", "My flight leaves at midnight and lands in Singapore in the early morning", "My flight leaves at midnight and lands in Singapore early in the morning", "My flight leaves at midnight and arrives in Singapore in the early morning", "My flight leaves at midnight and arrives in Singapore early in the morning", "My flight departs at midnight and lands in Singapore in the early morning", "My flight departs at midnight and lands in Singapore early in the morning", "My flight departs at midnight and arrives in Singapore in the early morning", "My flight departs at midnight and arrives in Singapore early in the morning"],
+          "modelAnswer": "My flight takes off at midnight and lands in Singapore in the early morning"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: in, on, at",
+      "instruction": "Gõ in, on hoặc at.",
+      "items": [
+        {
+          "prompt": "I get up ___ 6 a.m.",
+          "answers": ["at"],
+          "explanation": "Giờ giấc → at."
+        },
+        {
+          "prompt": "We have English class ___ Monday.",
+          "answers": ["on"],
+          "explanation": "Thứ trong tuần → on."
+        },
+        {
+          "prompt": "My birthday is ___ May.",
+          "answers": ["in"],
+          "explanation": "Tháng → in."
+        },
+        {
+          "prompt": "The book is ___ the table.",
+          "answers": ["on"],
+          "explanation": "Trên bề mặt → on."
+        },
+        {
+          "prompt": "She lives ___ Hanoi.",
+          "answers": ["in"],
+          "explanation": "Thành phố → in."
+        },
+        {
+          "prompt": "He goes to bed ___ night.",
+          "answers": ["at"],
+          "explanation": "At night là cụm cố định."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: thông báo và lịch trình",
+      "instruction": "Gõ in, on hoặc at.",
+      "items": [
+        {
+          "prompt": "The conference will be held ___ 15 March.",
+          "answers": ["on"],
+          "explanation": "Ngày cụ thể → on."
+        },
+        {
+          "prompt": "Please arrive ___ least ten minutes early.",
+          "answers": ["at"],
+          "explanation": "At least = ít nhất."
+        },
+        {
+          "prompt": "He was born ___ a small town in the north.",
+          "answers": ["in"],
+          "explanation": "Thị trấn → in."
+        },
+        {
+          "prompt": "The speaker stood ___ the front of the room.",
+          "answers": ["at"],
+          "explanation": "At the front of = ở phía trước."
+        },
+        {
+          "prompt": "Our flight departs ___ midnight.",
+          "answers": ["at"],
+          "explanation": "Midnight dùng với at."
+        },
+        {
+          "prompt": "They moved to London ___ the summer of 2018.",
+          "answers": ["in"],
+          "explanation": "Mùa, năm → in."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: kiểu TOEIC Part 5",
+      "instruction": "Gõ giới từ in, on hoặc at (một chỗ trống mỗi câu).",
+      "items": [
+        {
+          "prompt": "Ms. Park will be out of the office ___ Friday, March 3.",
+          "answers": ["on"],
+          "explanation": "Ngày trong tuần kèm ngày tháng → on."
+        },
+        {
+          "prompt": "The sale ends ___ the end of the month.",
+          "answers": ["at"],
+          "explanation": "At the end of = vào cuối."
+        },
+        {
+          "prompt": "Our head office is ___ 25 Nguyen Hue Street, District 1.",
+          "answers": ["at"],
+          "explanation": "Địa chỉ cụ thể có số nhà → at."
+        },
+        {
+          "prompt": "The new branch will open ___ spring.",
+          "answers": ["in"],
+          "explanation": "Mùa → in."
+        },
+        {
+          "prompt": "The package arrived ___ the morning of 5 May.",
+          "answers": ["on"],
+          "explanation": "Buổi của một ngày cụ thể → on the morning of."
+        },
+        {
+          "prompt": "There was a sharp increase in sales ___ the second half of the year.",
+          "answers": ["in"],
+          "explanation": "Khoảng thời gian dài → in."
         }
       ]
     }
