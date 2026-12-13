@@ -4,7 +4,7 @@
   "title": "Bài 14: Thì hiện tại tiếp diễn",
   "level": "A2",
   "order": 14,
-  "version": 1,
+  "version": 2,
   "sections": [
     {
       "type": "text",
@@ -682,117 +682,80 @@
     {
       "type": "choice",
       "difficulty": "medium",
-      "title": "Cấp 3 · Hiện tại đơn hay tiếp diễn?",
-      "instruction": "Đọc kỹ dấu hiệu trong câu rồi chọn thì đúng.",
+      "title": "Cấp 3 · Hiện tại đơn hay tiếp diễn? Có bẫy",
+      "instruction": "Chọn đáp án đúng. Đọc kỹ dấu hiệu (Look!, at the moment, usually, today) và để ý động từ chỉ trạng thái (know, love, have = có) không chia tiếp diễn.",
       "items": [
         {
-          "prompt": "I ___ to school every day.",
-          "options": [
-            "go",
-            "am going"
-          ],
-          "answer": 0,
-          "explanation": "Every day là thói quen nên dùng hiện tại đơn."
-        },
-        {
-          "prompt": "Sorry, I can’t talk. I ___ to school now.",
-          "options": [
-            "go",
-            "am going"
-          ],
+          "prompt": "Look! The baby ___.",
+          "options": ["sleeps", "is sleeping", "sleeping"],
           "answer": 1,
-          "explanation": "Now: việc đang diễn ra."
+          "explanation": "Look! → việc đang diễn ra: is sleeping."
         },
         {
-          "prompt": "Water ___ at 100°C.",
-          "options": [
-            "boils",
-            "is boiling"
-          ],
-          "answer": 0,
-          "explanation": "Sự thật luôn đúng dùng hiện tại đơn."
-        },
-        {
-          "prompt": "Turn off the stove! The water ___.",
-          "options": [
-            "boils",
-            "is boiling"
-          ],
+          "prompt": "My father usually drinks tea, but today he ___ coffee.",
+          "options": ["drinks", "is drinking", "drink"],
           "answer": 1,
-          "explanation": "Nước đang sôi ngay lúc nói."
+          "explanation": "Today = tạm thời, khác thói quen → is drinking."
         },
         {
-          "prompt": "She usually ___ jeans, but today she ___ a dress.",
-          "options": [
-            "wears / is wearing",
-            "is wearing / wears",
-            "wears / wears"
-          ],
+          "prompt": "I ___ what you mean, so you don’t need to explain.",
+          "options": ["know", "am knowing", "knowing"],
           "answer": 0,
-          "explanation": "Usually là thói quen. Today là việc hôm nay, khác thường lệ."
+          "explanation": "know là động từ trạng thái → hiện tại đơn."
         },
         {
-          "prompt": "I ___ the answer to question 3.",
-          "options": [
-            "know",
-            "am knowing"
-          ],
+          "prompt": "She ___ a new phone. She loves it.",
+          "options": ["has", "is having", "have"],
           "answer": 0,
-          "explanation": "Know là động từ trạng thái, không dùng tiếp diễn."
+          "explanation": "have = có (sở hữu) → hiện tại đơn: has."
         },
         {
-          "prompt": "This soup ___ delicious.",
-          "options": [
-            "tastes",
-            "is tasting"
-          ],
-          "answer": 0,
-          "explanation": "Taste ở đây nghĩa là “có vị”, chỉ trạng thái."
-        },
-        {
-          "prompt": "What ___? – I’m a nurse.",
-          "options": [
-            "do you do",
-            "are you doing"
-          ],
-          "answer": 0,
-          "explanation": "What do you do? là hỏi nghề nghiệp. What are you doing? là hỏi đang làm gì."
-        },
-        {
-          "prompt": "I ___ a really good book these days.",
-          "options": [
-            "read",
-            "am reading"
-          ],
+          "prompt": "___ you listening to me?",
+          "options": ["Do", "Are", "Is"],
           "answer": 1,
-          "explanation": "These days: việc tạm thời trong giai đoạn này."
+          "explanation": "Câu hỏi tiếp diễn: Are + you + V-ing?"
         },
         {
-          "prompt": "My brother ___ a new phone. He bought it last week.",
-          "options": [
-            "has",
-            "is having"
-          ],
-          "answer": 0,
-          "explanation": "Have nghĩa là sở hữu thì không dùng tiếp diễn."
-        },
-        {
-          "prompt": "We ___ lunch now. Can I call you later?",
-          "options": [
-            "have",
-            "are having"
-          ],
+          "prompt": "They ___ TV at the moment, so please don’t shout.",
+          "options": ["don’t watch", "aren’t watching", "not watching"],
           "answer": 1,
-          "explanation": "Have lunch là hành động (ăn trưa) nên dùng tiếp diễn được."
+          "explanation": "At the moment → tiếp diễn phủ định: aren’t watching."
         },
         {
-          "prompt": "Lan ___ in Hanoi. She was born there.",
-          "options": [
-            "lives",
-            "is living"
-          ],
+          "prompt": "He ___ in a bank. This week he is working from home.",
+          "options": ["works", "is working", "work"],
           "answer": 0,
-          "explanation": "Sống lâu dài, cố định thì dùng hiện tại đơn."
+          "explanation": "Công việc lâu dài → hiện tại đơn: works."
+        },
+        {
+          "prompt": "I ___ this song. Can you turn it up?",
+          "options": ["am loving", "love", "loves"],
+          "answer": 1,
+          "explanation": "love là động từ trạng thái, chủ ngữ I → love."
+        },
+        {
+          "prompt": "What ___ your brother do? – He’s a teacher.",
+          "options": ["does", "is", "do"],
+          "answer": 0,
+          "explanation": "Hỏi nghề nghiệp (lặp lại): What does he do?"
+        },
+        {
+          "prompt": "Câu nào đúng?",
+          "options": ["She is wanting a coffee.", "She wants a coffee.", "She wanting a coffee."],
+          "answer": 1,
+          "explanation": "want là động từ trạng thái → wants."
+        },
+        {
+          "prompt": "Câu nào đúng?",
+          "options": ["I’m having lunch with my friends now.", "I’m having two sisters.", "I having lunch with my friends now."],
+          "answer": 0,
+          "explanation": "have = ăn (hành động) dùng được tiếp diễn; have = có thì không."
+        },
+        {
+          "prompt": "Câu nào đúng?",
+          "options": ["The sun is rising in the east every morning.", "The sun rises in the east every morning.", "The sun rise in the east every morning."],
+          "answer": 1,
+          "explanation": "Sự thật, lặp lại hằng ngày → hiện tại đơn."
         }
       ]
     },
@@ -800,64 +763,47 @@
       "type": "fill",
       "difficulty": "medium",
       "title": "Cấp 4 · Điền vào đoạn hội thoại",
-      "instruction": "8 giờ tối. Minh gọi điện cho Lan. Chia động từ trong ngoặc. Chỉ viết phần còn thiếu, ví dụ: is cooking. Có câu dùng hiện tại đơn đấy!",
+      "instruction": "Tối thứ Bảy, Lan gọi điện cho Minh. Chia động từ trong ngoặc: chỉ viết phần còn thiếu (ví dụ: is cooking, know). Có câu dùng hiện tại đơn vì động từ trạng thái hoặc thói quen.",
       "items": [
         {
-          "prompt": "Minh: Hi Lan! What ___ (you / do)?",
-          "answers": [
-            "are you doing"
-          ],
-          "explanation": "Câu hỏi: What + are + you + doing?"
+          "prompt": "Lan: Hi Minh! Where ___ (you / go) now? I can hear traffic.",
+          "answers": ["are you going"],
+          "explanation": "Việc đang diễn ra: Where + are + you + going?"
         },
         {
-          "prompt": "Lan: I ___ (watch) a film with my mum.",
-          "answers": [
-            "am watching"
-          ],
-          "explanation": "I đi với am: am watching."
+          "prompt": "Minh: I ___ (walk) to the cinema with my cousin.",
+          "answers": ["am walking", "’m walking", "'m walking"],
+          "explanation": "I đi với am: am walking."
         },
         {
-          "prompt": "Minh: Is your brother with you? Lan: No, he ___ (not / watch) it.",
-          "answers": [
-            "is not watching",
-            "isn’t watching"
-          ],
-          "explanation": "Phủ định: is not (isn’t) + watching."
+          "prompt": "Minh: We usually ___ (go) on Sundays, but tonight is special.",
+          "answers": ["go"],
+          "explanation": "Usually → thói quen → hiện tại đơn: go."
         },
         {
-          "prompt": "Lan: He ___ (play) games in his room.",
-          "answers": [
-            "is playing"
-          ],
-          "explanation": "Đang diễn ra lúc nói chuyện."
+          "prompt": "Lan: Oh, I ___ (know) that cinema. It’s near my school.",
+          "answers": ["know"],
+          "explanation": "know là động từ trạng thái → hiện tại đơn."
         },
         {
-          "prompt": "Lan: He ___ (play) games every evening!",
-          "answers": [
-            "plays"
-          ],
-          "explanation": "Every evening là thói quen nên dùng hiện tại đơn. He → plays."
+          "prompt": "Lan: What film ___ (you / watch) tonight?",
+          "answers": ["are you watching"],
+          "explanation": "Kế hoạch đã hẹn → am/is/are + V-ing: are you watching."
         },
         {
-          "prompt": "Minh: I ___ (need) your help with my English homework.",
-          "answers": [
-            "need"
-          ],
-          "explanation": "Need là động từ trạng thái, không dùng tiếp diễn."
+          "prompt": "Minh: My cousin ___ (have) the tickets, so I don’t know the title.",
+          "answers": ["has"],
+          "explanation": "have = có (sở hữu) → hiện tại đơn: has."
         },
         {
-          "prompt": "Lan: OK! The film ___ (end) now.",
-          "answers": [
-            "is ending"
-          ],
-          "explanation": "End tận cùng -d, thêm -ing bình thường: ending."
+          "prompt": "Lan: Great! I ___ (not / do) anything tonight. I’m at home.",
+          "answers": ["am not doing", "’m not doing", "'m not doing"],
+          "explanation": "Phủ định tiếp diễn: am not doing."
         },
         {
-          "prompt": "Minh: Great. I ___ (leave) my house right now. See you!",
-          "answers": [
-            "am leaving"
-          ],
-          "explanation": "Right now. Leave bỏ e câm: leaving."
+          "prompt": "Lan: My mum ___ (cook) dinner at the moment, so I must go.",
+          "answers": ["is cooking", "’s cooking", "'s cooking"],
+          "explanation": "At the moment → is cooking."
         }
       ]
     },
@@ -865,198 +811,128 @@
       "type": "fix",
       "difficulty": "medium",
       "title": "Cấp 5 · Tìm và sửa lỗi sai",
-      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Với câu cần đổi nhiều chỗ (hoặc đổi cả cụm), hãy gõ cả câu đã sửa. Riêng câu có từ thừa, chỉ cần chạm vào từ thừa.",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Với câu cần đổi nhiều chỗ, hãy gõ cả câu đã sửa.",
       "items": [
         {
-          "sentence": "I going to the market now.",
+          "sentence": "Be quiet! The baby sleeps.",
+          "wrongIndex": 4,
+          "correction": "Be quiet! The baby is sleeping.",
+          "accepted": ["is sleeping.", "baby is sleeping.", "Be quiet! The baby is sleeping."],
+          "explanation": "Be quiet! → việc đang diễn ra: is sleeping."
+        },
+        {
+          "sentence": "I am knowing the answer.",
           "wrongIndex": 1,
-          "correction": "I am going to the market now.",
-          "accepted": [
-            "am going",
-            "I am going to the market now.",
-            "I’m going to the market now."
-          ],
-          "explanation": "Thiếu am."
+          "correction": "I know the answer.",
+          "accepted": ["know", "know the", "I know", "I know the answer."],
+          "explanation": "know là động từ trạng thái, không chia tiếp diễn.",
+          "alsoWrong": [
+            {
+              "index": 2,
+              "correction": "I know the answer.",
+              "accepted": ["know", "know the", "I know", "I know the answer."]
+            }
+          ]
         },
         {
-          "sentence": "She is cook dinner at the moment.",
-          "wrongIndex": 2,
-          "correction": "She is cooking dinner at the moment.",
-          "accepted": [
-            "cooking",
-            "She is cooking dinner at the moment.",
-            "She’s cooking dinner at the moment."
-          ],
-          "explanation": "Có is thì động từ phải có -ing."
-        },
-        {
-          "sentence": "They are runing in the park.",
-          "wrongIndex": 2,
-          "correction": "They are running in the park.",
-          "accepted": [
-            "running",
-            "They are running in the park.",
-            "They’re running in the park."
-          ],
-          "explanation": "Run → running (gấp đôi n)."
-        },
-        {
-          "sentence": "I am wanting a cup of tea.",
-          "wrongIndex": 2,
-          "correction": "I want a cup of tea.",
-          "accepted": [
-            "I want a cup of tea.",
-            "want"
-          ],
-          "explanation": "Want là động từ trạng thái, không dùng tiếp diễn: bỏ am, đổi wanting thành want."
-        },
-        {
-          "sentence": "He is going to work by bus every day.",
-          "wrongIndex": 2,
-          "correction": "He goes to work by bus every day.",
-          "accepted": [
-            "He goes to work by bus every day.",
-            "goes"
-          ],
-          "explanation": "Every day là thói quen nên dùng hiện tại đơn: goes."
-        },
-        {
-          "sentence": "What you are doing?",
+          "sentence": "What you doing now?",
           "wrongIndex": 1,
-          "correction": "What are you doing?",
-          "accepted": [
-            "What are you doing?",
-            "are you"
-          ],
-          "explanation": "Câu hỏi: đưa are lên trước you."
+          "correction": "What are you doing now?",
+          "accepted": ["are", "are you", "What are", "What are you doing now?"],
+          "explanation": "Thiếu are: What are you doing?"
         },
         {
-          "sentence": "Look! It snows.",
-          "wrongIndex": 2,
-          "correction": "Look! It is snowing.",
-          "accepted": [
-            "is snowing",
-            "It is snowing",
-            "It’s snowing",
-            "Look! It is snowing.",
-            "Look! It’s snowing."
-          ],
-          "explanation": "Look! cho biết tuyết đang rơi: is snowing."
-        },
-        {
-          "sentence": "I am agree with you.",
+          "sentence": "She is wanting a new bag.",
           "wrongIndex": 1,
-          "correction": "bỏ am",
-          "remove": true,
-          "explanation": "Agree là động từ, không cần am: I agree with you."
+          "correction": "She wants a new bag.",
+          "accepted": ["wants", "wants a", "She wants", "She wants a new bag."],
+          "explanation": "want là động từ trạng thái → wants.",
+          "alsoWrong": [
+            {
+              "index": 2,
+              "correction": "She wants a new bag.",
+              "accepted": ["wants", "wants a", "She wants", "She wants a new bag."]
+            }
+          ]
         },
         {
-          "sentence": "Are you understanding me?",
+          "sentence": "They aren’t listen to the teacher.",
           "wrongIndex": 2,
-          "correction": "Do you understand me?",
-          "accepted": [
-            "Do you understand me?",
-            "understand"
-          ],
-          "explanation": "Understand không dùng tiếp diễn. Câu hỏi hiện tại đơn dùng Do."
+          "correction": "listening",
+          "accepted": ["listening", "They aren’t listening to the teacher."],
+          "explanation": "Sau aren’t cần V-ing: listening."
+        },
+        {
+          "sentence": "Is he work at the moment?",
+          "wrongIndex": 2,
+          "correction": "working",
+          "accepted": ["working", "Is he working at the moment?"],
+          "explanation": "Is + he + V-ing?"
+        },
+        {
+          "sentence": "My sister studying English this month.",
+          "wrongIndex": 2,
+          "correction": "My sister is studying English this month.",
+          "accepted": ["is", "is studying", "sister is", "My sister is studying English this month."],
+          "explanation": "Thiếu is: is studying."
+        },
+        {
+          "sentence": "We are have lunch now.",
+          "wrongIndex": 2,
+          "correction": "having",
+          "accepted": ["having", "We are having lunch now."],
+          "explanation": "have = ăn (hành động) → are having."
+        },
+        {
+          "sentence": "She don’t cooking dinner now.",
+          "wrongIndex": 1,
+          "correction": "isn’t",
+          "accepted": ["isn’t", "is not", "She isn’t cooking dinner now.", "She is not cooking dinner now."],
+          "explanation": "Tiếp diễn phủ định dùng isn’t, không dùng don’t."
         }
       ]
     },
     {
       "type": "translate",
       "difficulty": "hard",
-      "title": "Cấp 6 · Dịch sang tiếng Anh",
-      "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Viết tắt (I’m, isn’t) hay viết đủ đều được.",
+      "title": "Cấp 6 · Dịch câu dài",
+      "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Mỗi câu có hai vế: chọn hiện tại đơn hay tiếp diễn cho từng vế, và nhớ động từ trạng thái không chia tiếp diễn. Viết tắt hay viết đủ đều được.",
       "items": [
         {
-          "prompt": "Tôi đang học tiếng Anh.",
-          "answers": [
-            "I am studying English.",
-            "I’m studying English.",
-            "I am learning English.",
-            "I’m learning English.",
-            "I am studying English now.",
-            "I’m studying English now.",
-            "I am learning English now.",
-            "I’m learning English now."
-          ],
-          "hint": "Am + studying / learning.",
-          "modelAnswer": "I am studying English."
-        },
-        {
-          "prompt": "Bây giờ trời đang mưa.",
-          "answers": [
-            "It is raining now.",
-            "It’s raining now.",
-            "It is raining right now.",
-            "It’s raining right now.",
-            "Now it is raining.",
-            "Now it’s raining.",
-            "It is raining at the moment.",
-            "It’s raining at the moment."
-          ],
-          "hint": "Thời tiết dùng chủ ngữ It: It is raining.",
-          "modelAnswer": "It is raining now."
-        },
-        {
-          "prompt": "Mẹ tôi không xem TV. Bà ấy đang đọc sách.",
-          "answers": [
-            "My mother is not watching TV. She is reading a book.",
-            "My mother is not watching TV. She’s reading a book.",
-            "My mother isn’t watching TV. She is reading a book.",
-            "My mother isn’t watching TV. She’s reading a book.",
-            "My mum is not watching TV. She is reading a book.",
-            "My mum is not watching TV. She’s reading a book.",
-            "My mum isn’t watching TV. She is reading a book.",
-            "My mum isn’t watching TV. She’s reading a book.",
-            "My mom is not watching TV. She is reading a book.",
-            "My mom is not watching TV. She’s reading a book.",
-            "My mom isn’t watching TV. She is reading a book.",
-            "My mom isn’t watching TV. She’s reading a book.",
-            "My mother is not watching TV. She is reading.",
-            "My mother is not watching TV. She’s reading.",
-            "My mother isn’t watching TV. She is reading.",
-            "My mother isn’t watching TV. She’s reading.",
-            "My mother is not watching TV. She is reading books.",
-            "My mother is not watching TV. She’s reading books.",
-            "My mother isn’t watching TV. She is reading books.",
-            "My mother isn’t watching TV. She’s reading books."
-          ],
-          "hint": "Phủ định: is not watching. Khẳng định: is reading.",
-          "modelAnswer": "My mother is not watching TV. She is reading a book."
-        },
-        {
-          "prompt": "Bạn đang làm gì vậy?",
-          "answers": [
-            "What are you doing?",
-            "What’re you doing?",
-            "What are you doing now?",
-            "What’re you doing now?"
-          ],
-          "hint": "What + are + you + doing?",
-          "modelAnswer": "What are you doing?"
-        },
-        {
-          "prompt": "Anh ấy có đang đợi xe buýt không?",
-          "answers": [
-            "Is he waiting for the bus?",
-            "Is he waiting for a bus?"
-          ],
-          "hint": "Câu hỏi: Is + he + waiting for…?",
-          "modelAnswer": "Is he waiting for the bus?"
+          "prompt": "Bây giờ mẹ tôi đang nấu ăn trong bếp, còn bố tôi đang xem TV.",
+          "answers": ["My mother is cooking in the kitchen and my father is watching TV now", "My mother is cooking in the kitchen and my father is watching TV at the moment", "My mother is cooking in the kitchen and my father is watching TV", "My mother is cooking in the kitchen and my dad is watching TV now", "My mother is cooking in the kitchen and my dad is watching TV at the moment", "My mother is cooking in the kitchen and my dad is watching TV", "My mother is cooking in the kitchen while my father is watching TV now", "My mother is cooking in the kitchen while my father is watching TV at the moment", "My mother is cooking in the kitchen while my father is watching TV", "My mother is cooking in the kitchen while my dad is watching TV now", "My mother is cooking in the kitchen while my dad is watching TV at the moment", "My mother is cooking in the kitchen while my dad is watching TV", "My mother is cooking in the kitchen but my father is watching TV now", "My mother is cooking in the kitchen but my father is watching TV at the moment", "My mother is cooking in the kitchen but my father is watching TV", "My mother is cooking in the kitchen but my dad is watching TV now", "My mother is cooking in the kitchen but my dad is watching TV at the moment", "My mother is cooking in the kitchen but my dad is watching TV", "My mother is cooking in the kitchen , my father is watching TV now", "My mother is cooking in the kitchen , my father is watching TV at the moment", "My mother is cooking in the kitchen , my father is watching TV", "My mother is cooking in the kitchen , my dad is watching TV now", "My mother is cooking in the kitchen , my dad is watching TV at the moment", "My mother is cooking in the kitchen , my dad is watching TV", "My mom is cooking in the kitchen and my father is watching TV now", "My mom is cooking in the kitchen and my father is watching TV at the moment", "My mom is cooking in the kitchen and my father is watching TV", "My mom is cooking in the kitchen and my dad is watching TV now", "My mom is cooking in the kitchen and my dad is watching TV at the moment", "My mom is cooking in the kitchen and my dad is watching TV", "My mom is cooking in the kitchen while my father is watching TV now", "My mom is cooking in the kitchen while my father is watching TV at the moment", "My mom is cooking in the kitchen while my father is watching TV", "My mom is cooking in the kitchen while my dad is watching TV now", "My mom is cooking in the kitchen while my dad is watching TV at the moment", "My mom is cooking in the kitchen while my dad is watching TV", "My mom is cooking in the kitchen but my father is watching TV now", "My mom is cooking in the kitchen but my father is watching TV at the moment", "My mom is cooking in the kitchen but my father is watching TV", "My mom is cooking in the kitchen but my dad is watching TV now", "My mom is cooking in the kitchen but my dad is watching TV at the moment", "My mom is cooking in the kitchen but my dad is watching TV", "My mom is cooking in the kitchen , my father is watching TV now", "My mom is cooking in the kitchen , my father is watching TV at the moment", "My mom is cooking in the kitchen , my father is watching TV", "My mom is cooking in the kitchen , my dad is watching TV now", "My mom is cooking in the kitchen , my dad is watching TV at the moment", "My mom is cooking in the kitchen , my dad is watching TV", "My mum is cooking in the kitchen and my father is watching TV now", "My mum is cooking in the kitchen and my father is watching TV at the moment", "My mum is cooking in the kitchen and my father is watching TV", "My mum is cooking in the kitchen and my dad is watching TV now", "My mum is cooking in the kitchen and my dad is watching TV at the moment", "My mum is cooking in the kitchen and my dad is watching TV", "My mum is cooking in the kitchen while my father is watching TV now", "My mum is cooking in the kitchen while my father is watching TV at the moment", "My mum is cooking in the kitchen while my father is watching TV", "My mum is cooking in the kitchen while my dad is watching TV now", "My mum is cooking in the kitchen while my dad is watching TV at the moment", "My mum is cooking in the kitchen while my dad is watching TV", "My mum is cooking in the kitchen but my father is watching TV now", "My mum is cooking in the kitchen but my father is watching TV at the moment", "My mum is cooking in the kitchen but my father is watching TV", "My mum is cooking in the kitchen but my dad is watching TV now", "My mum is cooking in the kitchen but my dad is watching TV at the moment", "My mum is cooking in the kitchen but my dad is watching TV", "My mum is cooking in the kitchen , my father is watching TV now", "My mum is cooking in the kitchen , my father is watching TV at the moment", "My mum is cooking in the kitchen , my father is watching TV", "My mum is cooking in the kitchen , my dad is watching TV now", "My mum is cooking in the kitchen , my dad is watching TV at the moment", "My mum is cooking in the kitchen , my dad is watching TV", "Now my mother is cooking in the kitchen and my father is watching TV", "Now my mother is cooking in the kitchen and my dad is watching TV", "Now my mother is cooking in the kitchen while my father is watching TV", "Now my mother is cooking in the kitchen while my dad is watching TV", "Now my mother is cooking in the kitchen but my father is watching TV", "Now my mother is cooking in the kitchen but my dad is watching TV", "Now my mother is cooking in the kitchen , my father is watching TV", "Now my mother is cooking in the kitchen , my dad is watching TV", "Now my mom is cooking in the kitchen and my father is watching TV", "Now my mom is cooking in the kitchen and my dad is watching TV", "Now my mom is cooking in the kitchen while my father is watching TV", "Now my mom is cooking in the kitchen while my dad is watching TV", "Now my mom is cooking in the kitchen but my father is watching TV", "Now my mom is cooking in the kitchen but my dad is watching TV", "Now my mom is cooking in the kitchen , my father is watching TV", "Now my mom is cooking in the kitchen , my dad is watching TV", "Now my mum is cooking in the kitchen and my father is watching TV", "Now my mum is cooking in the kitchen and my dad is watching TV", "Now my mum is cooking in the kitchen while my father is watching TV", "Now my mum is cooking in the kitchen while my dad is watching TV", "Now my mum is cooking in the kitchen but my father is watching TV", "Now my mum is cooking in the kitchen but my dad is watching TV", "Now my mum is cooking in the kitchen , my father is watching TV", "Now my mum is cooking in the kitchen , my dad is watching TV", "My mother's cooking in the kitchen and my father's watching TV now", "My mother's cooking in the kitchen and my father's watching TV at the moment", "My mother's cooking in the kitchen and my father's watching TV", "My mother's cooking in the kitchen and my dad's watching TV now", "My mother's cooking in the kitchen and my dad's watching TV at the moment", "My mother's cooking in the kitchen and my dad's watching TV", "My mother's cooking in the kitchen while my father's watching TV now", "My mother's cooking in the kitchen while my father's watching TV at the moment", "My mother's cooking in the kitchen while my father's watching TV", "My mother's cooking in the kitchen while my dad's watching TV now", "My mother's cooking in the kitchen while my dad's watching TV at the moment", "My mother's cooking in the kitchen while my dad's watching TV", "My mother's cooking in the kitchen but my father's watching TV now", "My mother's cooking in the kitchen but my father's watching TV at the moment", "My mother's cooking in the kitchen but my father's watching TV", "My mother's cooking in the kitchen but my dad's watching TV now", "My mother's cooking in the kitchen but my dad's watching TV at the moment", "My mother's cooking in the kitchen but my dad's watching TV", "My mother's cooking in the kitchen , my father's watching TV now", "My mother's cooking in the kitchen , my father's watching TV at the moment", "My mother's cooking in the kitchen , my father's watching TV", "My mother's cooking in the kitchen , my dad's watching TV now", "My mother's cooking in the kitchen , my dad's watching TV at the moment", "My mother's cooking in the kitchen , my dad's watching TV", "My mom's cooking in the kitchen and my father's watching TV now", "My mom's cooking in the kitchen and my father's watching TV at the moment", "My mom's cooking in the kitchen and my father's watching TV", "My mom's cooking in the kitchen and my dad's watching TV now", "My mom's cooking in the kitchen and my dad's watching TV at the moment", "My mom's cooking in the kitchen and my dad's watching TV", "My mom's cooking in the kitchen while my father's watching TV now", "My mom's cooking in the kitchen while my father's watching TV at the moment", "My mom's cooking in the kitchen while my father's watching TV", "My mom's cooking in the kitchen while my dad's watching TV now", "My mom's cooking in the kitchen while my dad's watching TV at the moment", "My mom's cooking in the kitchen while my dad's watching TV", "My mom's cooking in the kitchen but my father's watching TV now", "My mom's cooking in the kitchen but my father's watching TV at the moment", "My mom's cooking in the kitchen but my father's watching TV", "My mom's cooking in the kitchen but my dad's watching TV now", "My mom's cooking in the kitchen but my dad's watching TV at the moment", "My mom's cooking in the kitchen but my dad's watching TV", "My mom's cooking in the kitchen , my father's watching TV now", "My mom's cooking in the kitchen , my father's watching TV at the moment", "My mom's cooking in the kitchen , my father's watching TV", "My mom's cooking in the kitchen , my dad's watching TV now", "My mom's cooking in the kitchen , my dad's watching TV at the moment", "My mom's cooking in the kitchen , my dad's watching TV", "My mum's cooking in the kitchen and my father's watching TV now", "My mum's cooking in the kitchen and my father's watching TV at the moment", "My mum's cooking in the kitchen and my father's watching TV", "My mum's cooking in the kitchen and my dad's watching TV now", "My mum's cooking in the kitchen and my dad's watching TV at the moment", "My mum's cooking in the kitchen and my dad's watching TV", "My mum's cooking in the kitchen while my father's watching TV now", "My mum's cooking in the kitchen while my father's watching TV at the moment", "My mum's cooking in the kitchen while my father's watching TV", "My mum's cooking in the kitchen while my dad's watching TV now", "My mum's cooking in the kitchen while my dad's watching TV at the moment", "My mum's cooking in the kitchen while my dad's watching TV", "My mum's cooking in the kitchen but my father's watching TV now", "My mum's cooking in the kitchen but my father's watching TV at the moment", "My mum's cooking in the kitchen but my father's watching TV", "My mum's cooking in the kitchen but my dad's watching TV now", "My mum's cooking in the kitchen but my dad's watching TV at the moment", "My mum's cooking in the kitchen but my dad's watching TV", "My mum's cooking in the kitchen , my father's watching TV now", "My mum's cooking in the kitchen , my father's watching TV at the moment", "My mum's cooking in the kitchen , my father's watching TV", "My mum's cooking in the kitchen , my dad's watching TV now", "My mum's cooking in the kitchen , my dad's watching TV at the moment", "My mum's cooking in the kitchen , my dad's watching TV", "My mother is cooking in the kitchen now and my father is watching TV", "My mother is cooking in the kitchen now and my dad is watching TV", "My mother is cooking in the kitchen now while my father is watching TV", "My mother is cooking in the kitchen now while my dad is watching TV", "My mother is cooking in the kitchen now but my father is watching TV", "My mother is cooking in the kitchen now but my dad is watching TV", "My mother is cooking in the kitchen now , my father is watching TV", "My mother is cooking in the kitchen now , my dad is watching TV", "My mom is cooking in the kitchen now and my father is watching TV", "My mom is cooking in the kitchen now and my dad is watching TV", "My mom is cooking in the kitchen now while my father is watching TV", "My mom is cooking in the kitchen now while my dad is watching TV", "My mom is cooking in the kitchen now but my father is watching TV", "My mom is cooking in the kitchen now but my dad is watching TV", "My mom is cooking in the kitchen now , my father is watching TV", "My mom is cooking in the kitchen now , my dad is watching TV", "My mum is cooking in the kitchen now and my father is watching TV", "My mum is cooking in the kitchen now and my dad is watching TV", "My mum is cooking in the kitchen now while my father is watching TV", "My mum is cooking in the kitchen now while my dad is watching TV", "My mum is cooking in the kitchen now but my father is watching TV", "My mum is cooking in the kitchen now but my dad is watching TV", "My mum is cooking in the kitchen now , my father is watching TV", "My mum is cooking in the kitchen now , my dad is watching TV"],
+          "hint": "am/is/are + V-ing",
+          "modelAnswer": "My mother is cooking in the kitchen now, and my father is watching TV."
         },
         {
           "prompt": "Tôi thường uống trà, nhưng hôm nay tôi đang uống cà phê.",
-          "answers": [
-            "I usually drink tea, but today I am drinking coffee.",
-            "I usually drink tea, but today I’m drinking coffee.",
-            "I often drink tea, but today I am drinking coffee.",
-            "I often drink tea, but today I’m drinking coffee.",
-            "I usually drink tea, but I am drinking coffee today.",
-            "I usually drink tea, but I’m drinking coffee today."
-          ],
-          "hint": "Thói quen: drink (hiện tại đơn). Hôm nay: am drinking.",
-          "modelAnswer": "I usually drink tea, but today I am drinking coffee."
+          "answers": ["I usually drink tea but today I am drinking coffee", "I usually drink tea but today I'm drinking coffee", "I usually drink tea , today I am drinking coffee", "I usually drink tea , today I'm drinking coffee", "I usually drink tea but I am drinking coffee today", "I usually drink tea but I'm drinking coffee today", "I usually drink tea , I am drinking coffee today", "I usually drink tea , I'm drinking coffee today", "I usually drink tea, but today I’m drinking coffee."],
+          "hint": "usually / today",
+          "modelAnswer": "I usually drink tea, but today I’m drinking coffee."
+        },
+        {
+          "prompt": "Bạn đang học gì vào lúc này? – Tôi đang ôn thi IELTS.",
+          "answers": ["What are you studying at the moment I am studying for the IELTS test", "What are you studying at the moment I am studying for the IELTS exam", "What are you studying at the moment I am preparing for the IELTS test", "What are you studying at the moment I am preparing for the IELTS exam", "What are you studying at the moment I'm studying for the IELTS test", "What are you studying at the moment I'm studying for the IELTS exam", "What are you studying at the moment I'm preparing for the IELTS test", "What are you studying at the moment I'm preparing for the IELTS exam", "What are you studying now I am studying for the IELTS test", "What are you studying now I am studying for the IELTS exam", "What are you studying now I am preparing for the IELTS test", "What are you studying now I am preparing for the IELTS exam", "What are you studying now I'm studying for the IELTS test", "What are you studying now I'm studying for the IELTS exam", "What are you studying now I'm preparing for the IELTS test", "What are you studying now I'm preparing for the IELTS exam", "What are you studying these days I am studying for the IELTS test", "What are you studying these days I am studying for the IELTS exam", "What are you studying these days I am preparing for the IELTS test", "What are you studying these days I am preparing for the IELTS exam", "What are you studying these days I'm studying for the IELTS test", "What are you studying these days I'm studying for the IELTS exam", "What are you studying these days I'm preparing for the IELTS test", "What are you studying these days I'm preparing for the IELTS exam", "What are you studying at the moment I am studying for IELTS", "What are you studying at the moment I am preparing for IELTS", "What are you studying at the moment I'm studying for IELTS", "What are you studying at the moment I'm preparing for IELTS", "What are you studying now I am studying for IELTS", "What are you studying now I am preparing for IELTS", "What are you studying now I'm studying for IELTS", "What are you studying now I'm preparing for IELTS", "What are you studying these days I am studying for IELTS", "What are you studying these days I am preparing for IELTS", "What are you studying these days I'm studying for IELTS", "What are you studying these days I'm preparing for IELTS", "What are you studying at the moment I am studying for the IELTS", "What are you studying at the moment I am preparing for the IELTS", "What are you studying at the moment I'm studying for the IELTS", "What are you studying at the moment I'm preparing for the IELTS", "What are you studying now I am studying for the IELTS", "What are you studying now I am preparing for the IELTS", "What are you studying now I'm studying for the IELTS", "What are you studying now I'm preparing for the IELTS", "What are you studying these days I am studying for the IELTS", "What are you studying these days I am preparing for the IELTS", "What are you studying these days I'm studying for the IELTS", "What are you studying these days I'm preparing for the IELTS", "What are you studying at the moment? I’m studying for the IELTS test."],
+          "hint": "at the moment / for the IELTS test",
+          "modelAnswer": "What are you studying at the moment? I’m studying for the IELTS test."
+        },
+        {
+          "prompt": "Tôi biết câu trả lời, nhưng tôi không muốn nói.",
+          "answers": ["I know the answer but I don't want to say", "I know the answer but I don't want to tell you", "I know the answer but I don't want to say it", "I know the answer but I don't want to tell", "I know the answer but I do not want to say", "I know the answer but I do not want to tell you", "I know the answer but I do not want to say it", "I know the answer but I do not want to tell", "I know the answer , I don't want to say", "I know the answer , I don't want to tell you", "I know the answer , I don't want to say it", "I know the answer , I don't want to tell", "I know the answer , I do not want to say", "I know the answer , I do not want to tell you", "I know the answer , I do not want to say it", "I know the answer , I do not want to tell", "I know the answer, but I don’t want to say."],
+          "hint": "know / want: không tiếp diễn",
+          "modelAnswer": "I know the answer, but I don’t want to say."
+        },
+        {
+          "prompt": "Nhìn kìa! Bọn trẻ đang chơi trong công viên và trời không mưa.",
+          "answers": ["Look The children are playing in the park and it isn't raining", "Look The children are playing in the park and it is not raining", "Look The children are playing in the park and it's not raining", "Look The children are playing in the park but it isn't raining", "Look The children are playing in the park but it is not raining", "Look The children are playing in the park but it's not raining", "Look The kids are playing in the park and it isn't raining", "Look The kids are playing in the park and it is not raining", "Look The kids are playing in the park and it's not raining", "Look The kids are playing in the park but it isn't raining", "Look The kids are playing in the park but it is not raining", "Look The kids are playing in the park but it's not raining", "Look! The children are playing in the park and it isn’t raining."],
+          "hint": "Look! → tiếp diễn",
+          "modelAnswer": "Look! The children are playing in the park and it isn’t raining."
+        },
+        {
+          "prompt": "Tuần này chị tôi ở nhà vì chị ấy đang ốm.",
+          "answers": ["My older sister is staying at home this week because she is ill", "My older sister is staying at home this week because she is sick", "My elder sister is staying at home this week because she is ill", "My elder sister is staying at home this week because she is sick", "My younger sister is staying at home this week because she is ill", "My younger sister is staying at home this week because she is sick", "My sister is staying at home this week because she is ill", "My sister is staying at home this week because she is sick", "My older sister is staying at home this week because she's ill", "My older sister is staying at home this week because she's sick", "My elder sister is staying at home this week because she's ill", "My elder sister is staying at home this week because she's sick", "My younger sister is staying at home this week because she's ill", "My younger sister is staying at home this week because she's sick", "My sister is staying at home this week because she's ill", "My sister is staying at home this week because she's sick", "My older sister is at home this week because she is ill", "My older sister is at home this week because she is sick", "My elder sister is at home this week because she is ill", "My elder sister is at home this week because she is sick", "My younger sister is at home this week because she is ill", "My younger sister is at home this week because she is sick", "My sister is at home this week because she is ill", "My sister is at home this week because she is sick", "My older sister's staying at home this week because she's ill", "My older sister's staying at home this week because she's sick", "My elder sister's staying at home this week because she's ill", "My elder sister's staying at home this week because she's sick", "My younger sister's staying at home this week because she's ill", "My younger sister's staying at home this week because she's sick", "My sister's staying at home this week because she's ill", "My sister's staying at home this week because she's sick"],
+          "hint": "this week: tạm thời",
+          "modelAnswer": "My sister is staying at home this week because she is ill."
         }
       ]
     },
@@ -1064,22 +940,22 @@
       "type": "open",
       "difficulty": "hard",
       "title": "Cấp 7 · Viết câu kiểu IELTS",
-      "instruction": "Tự trả lời rồi so với câu mẫu. Tự kiểm tra: đã có am/is/are chưa? Động từ đã có -ing chưa?",
+      "instruction": "Viết rồi so với câu mẫu. Tự kiểm tra: đã có am/is/are chưa? V-ing đúng chính tả chưa? Việc lặp lại / lâu dài dùng hiện tại đơn chưa? Động từ trạng thái có bị chia tiếp diễn nhầm không?",
       "items": [
         {
-          "prompt": "IELTS Speaking: “Do you work or are you a student? What are you studying at the moment?”",
-          "rubric": "Trả lời đúng câu hỏi; dùng hiện tại tiếp diễn cho việc đang học (am/is/are + V-ing); không dùng tiếp diễn với động từ trạng thái.",
-          "sample": "I’m a student. At the moment I’m studying English because I’m preparing for the IELTS test."
+          "prompt": "Mô tả những gì đang xảy ra quanh bạn ngay lúc này trong 3 câu (ít nhất hai câu dùng am/is/are + V-ing).",
+          "rubric": "Có ít nhất hai câu am/is/are + V-ing đúng chính tả -ing; nêu rõ ai đang làm gì ở đâu. Không dùng tiếp diễn với động từ trạng thái (want, know, like).",
+          "sample": "I’m sitting at my desk and I’m writing in English. My mother is cooking in the kitchen, and my brother is playing games in his room."
         },
         {
-          "prompt": "Viết về bạn: Ngay lúc này bạn đang ở đâu và đang làm gì?",
-          "rubric": "Có đủ am/is/are + V-ing cho việc đang làm; nêu nơi chốn; viết đúng chính tả -ing (bỏ e, gấp đôi phụ âm).",
-          "sample": "I’m sitting at home. I’m doing my English homework and I’m listening to music."
+          "prompt": "IELTS Speaking: Are you working or studying? What are you studying at the moment? Trả lời 3 đến 4 câu, kết hợp một câu thói quen (hiện tại đơn) và một câu việc đang làm dạo này (tiếp diễn).",
+          "rubric": "Một câu hiện tại đơn cho việc lâu dài / thói quen và một câu tiếp diễn cho giai đoạn hiện tại (I’m studying…, I’m preparing for…). Đúng am/is/are + V-ing; không dùng tiếp diễn cho động từ trạng thái.",
+          "sample": "I’m a student. I study business at a university in Hanoi, and I have classes every morning. At the moment I’m preparing for the IELTS test, so I’m learning new words every day."
         },
         {
-          "prompt": "Tả lại cảnh phố mưa ở đầu bài (trời mưa, xe buýt đang tới, người phụ nữ cầm ô đang đi bộ, con mèo đang ngủ) bằng 2 đến 3 câu.",
-          "rubric": "Mỗi việc đang xảy ra dùng am/is/are + V-ing; chủ ngữ số ít dùng is, số nhiều dùng are; không bỏ is/are.",
-          "sample": "It is raining. A woman is walking with an umbrella. The bus is coming and a cat is sleeping."
+          "prompt": "Viết 3 câu so sánh thói quen với việc khác thường dạo này: dùng I usually … but this week / today I’m …",
+          "rubric": "Câu thói quen dùng hiện tại đơn và trạng từ tần suất; vế sau dùng am/is/are + V-ing với this week / today / at the moment. Không dùng tiếp diễn với động từ trạng thái.",
+          "sample": "I usually go to work by bike, but this week I’m taking the bus because it’s raining. My sister usually cooks dinner, but today she’s working late."
         }
       ]
     }

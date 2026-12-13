@@ -612,7 +612,7 @@
           "sentence": "Why she doesn’t eat meat?",
           "wrongIndex": 1,
           "correction": "Why doesn’t she eat meat?",
-          "accepted": ["Why doesn’t she eat meat?", "Why does she not eat meat?"],
+          "accepted": ["doesn’t", "doesn’t she", "Why doesn’t", "does", "does she", "Why does", "not", "not eat", "she not", "Why doesn’t she eat meat?", "Why does she not eat meat?"],
           "explanation": "Câu hỏi Wh-: Why + doesn’t + she + động từ nguyên mẫu."
         },
         {
@@ -633,7 +633,7 @@
           "sentence": "I don’t busy today.",
           "wrongIndex": 1,
           "correction": "I’m not busy today.",
-          "accepted": ["I’m not busy today.", "I am not busy today."],
+          "accepted": ["I’m not", "I’m not busy", "am not", "am not busy", "I am not", "I’m not busy today.", "I am not busy today."],
           "explanation": "Busy là tính từ nên dùng to be: I’m not busy."
         },
         {
@@ -668,7 +668,7 @@
           "sentence": "Do you can swim?",
           "wrongIndex": 0,
           "correction": "Can you swim?",
-          "accepted": ["Can you swim?"],
+          "accepted": ["Can", "Can you", "Can you swim?"],
           "explanation": "Can là động từ khuyết thiếu, không dùng do: Can you swim?"
         }
       ]

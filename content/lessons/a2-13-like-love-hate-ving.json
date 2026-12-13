@@ -4,7 +4,7 @@
   "title": "Bài 13: Like, love, hate + V-ing",
   "level": "A2",
   "order": 13,
-  "version": 1,
+  "version": 2,
   "sections": [
     {
       "type": "text",
@@ -579,59 +579,43 @@
     {
       "type": "fill",
       "difficulty": "medium",
-      "title": "Cấp 3 · Điền vào đoạn văn",
-      "instruction": "Đọc đoạn văn của Minh (Hi, I’m Minh). Bảy câu dưới đây nối tiếp nhau thành một đoạn. Viết dạng đúng của từ trong ngoặc.",
+      "title": "Cấp 3 · Điền vào đoạn văn: Hoa và gia đình",
+      "instruction": "Đọc đoạn văn của Hoa. Viết dạng đúng của động từ trong ngoặc: V-ing hoặc to V (nếu có would like), và chú ý quy tắc chính tả khi thêm -ing. Câu cuối chọn to hoặc than.",
       "items": [
         {
-          "prompt": "In my free time, I love ___ (play) football with my friends.",
-          "answers": [
-            "playing",
-            "to play"
-          ],
-          "explanation": "Love + V-ing (to play cũng đúng, nhưng playing tự nhiên hơn khi nói sở thích)."
+          "prompt": "I love ___ (cook) for my family at the weekend.",
+          "answers": ["cooking", "to cook"],
+          "explanation": "Love + V-ing (to cook cũng đúng, nhưng cooking tự nhiên hơn khi nói sở thích)."
         },
         {
-          "prompt": "I also enjoy ___ (swim) at the weekend.",
-          "answers": [
-            "swimming"
-          ],
-          "explanation": "Enjoy chỉ + V-ing. swim → swimming."
+          "prompt": "My brother is really into ___ (run); he runs every morning.",
+          "answers": ["running"],
+          "explanation": "Sau into dùng V-ing; run → running (gấp đôi n)."
         },
         {
-          "prompt": "My sister Lan ___ (like) dancing,",
-          "answers": [
-            "likes"
-          ],
-          "explanation": "My sister Lan = she → likes."
+          "prompt": "He doesn’t mind ___ (get) up early.",
+          "answers": ["getting"],
+          "explanation": "Don’t mind chỉ + V-ing; get → getting (gấp đôi t)."
         },
         {
-          "prompt": "but she hates ___ (get) up early.",
-          "answers": [
-            "getting",
-            "to get"
-          ],
-          "explanation": "Hate + V-ing. get → getting."
+          "prompt": "But he can’t stand ___ (wait) for the bus in the rain.",
+          "answers": ["waiting"],
+          "explanation": "Can’t stand chỉ + V-ing."
         },
         {
-          "prompt": "My parents don’t mind ___ (cook) dinner for us.",
-          "answers": [
-            "cooking"
-          ],
-          "explanation": "Don’t mind chỉ + V-ing."
+          "prompt": "Next year, I’d like ___ (visit) Japan with my friends.",
+          "answers": ["to visit"],
+          "explanation": "would like (’d like) = muốn → to V."
         },
         {
-          "prompt": "I prefer reading comics ___ (to / than) watching TV.",
-          "answers": [
-            "to"
-          ],
-          "explanation": "Prefer A to B."
+          "prompt": "My sister is interested in ___ (learn) Korean.",
+          "answers": ["learning"],
+          "explanation": "Sau giới từ in luôn là V-ing; learn → learning."
         },
         {
-          "prompt": "Next summer, I would like ___ (visit) Da Nang.",
-          "answers": [
-            "to visit"
-          ],
-          "explanation": "Would like = muốn → to V."
+          "prompt": "I prefer walking ___ driving. (to / than)",
+          "answers": ["to"],
+          "explanation": "Prefer + V-ing + to + V-ing, không dùng than."
         }
       ]
     },
@@ -642,91 +626,67 @@
       "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa (từ đúng hoặc cả câu đúng).",
       "items": [
         {
-          "sentence": "I like read books.",
+          "sentence": "She enjoys to travel by train.",
           "wrongIndex": 2,
-          "correction": "I like reading books.",
-          "accepted": [
-            "reading",
-            "to read",
-            "I like reading books.",
-            "I like to read books."
-          ],
-          "explanation": "Sau like dùng V-ing (hoặc to V)."
+          "correction": "She enjoys travelling by train.",
+          "accepted": ["travelling", "travelling by", "enjoys travelling", "traveling", "traveling by", "enjoys traveling", "She enjoys travelling by train.", "She enjoys traveling by train."],
+          "explanation": "Enjoy chỉ đi với V-ing: enjoys travelling.",
+          "alsoWrong": [
+            {
+              "index": 3,
+              "correction": "She enjoys travelling by train.",
+              "accepted": ["travelling", "travelling by", "enjoys travelling", "traveling", "traveling by", "enjoys traveling", "She enjoys travelling by train.", "She enjoys traveling by train."]
+            }
+          ]
         },
         {
-          "sentence": "She enjoys to cook.",
+          "sentence": "My sister like drawing pictures.",
           "wrongIndex": 2,
-          "correction": "She enjoys cooking.",
-          "accepted": [
-            "cooking",
-            "She enjoys cooking."
-          ],
-          "explanation": "Enjoy chỉ đi với V-ing."
+          "correction": "likes",
+          "accepted": ["likes", "My sister likes drawing pictures."],
+          "explanation": "She/He/It → likes (thêm -s)."
         },
         {
-          "sentence": "My mother love gardening.",
+          "sentence": "I’m interested on learning Korean.",
           "wrongIndex": 2,
-          "correction": "My mother loves gardening.",
-          "accepted": [
-            "loves",
-            "My mother loves gardening."
-          ],
-          "explanation": "My mother = she → loves."
+          "correction": "in",
+          "accepted": ["in", "I’m interested in learning Korean."],
+          "explanation": "interested in + V-ing."
         },
         {
-          "sentence": "I don’t mind to help you.",
+          "sentence": "He doesn’t likes swimming in the sea.",
+          "wrongIndex": 2,
+          "correction": "like",
+          "accepted": ["like", "He doesn’t like swimming in the sea."],
+          "explanation": "Sau doesn’t, động từ nguyên mẫu: like."
+        },
+        {
+          "sentence": "They hate geting up early.",
+          "wrongIndex": 2,
+          "correction": "getting",
+          "accepted": ["getting", "They hate getting up early."],
+          "explanation": "get → getting (gấp đôi t)."
+        },
+        {
+          "sentence": "I’d like going to Japan next summer.",
+          "wrongIndex": 2,
+          "correction": "I’d like to go to Japan next summer.",
+          "accepted": ["to go", "to go to", "like to go", "I would", "I would like", "I’d like to go to Japan next summer.", "I would like to go to Japan next summer."],
+          "explanation": "would like + to V: I’d like to go."
+        },
+        {
+          "sentence": "Do you enjoy play chess?",
           "wrongIndex": 3,
-          "correction": "I don’t mind helping you.",
-          "accepted": [
-            "helping",
-            "helping you",
-            "I don’t mind helping you.",
-            "I do not mind helping you."
-          ],
-          "explanation": "Don’t mind + V-ing."
-        },
-        {
-          "sentence": "He is enjoy playing games.",
-          "wrongIndex": 1,
-          "correction": "He enjoys playing games.",
-          "accepted": [
-            "enjoys",
-            "He enjoys",
-            "He enjoys playing games."
-          ],
-          "explanation": "Enjoy là động từ thường: bỏ is, thêm -s."
-        },
-        {
-          "sentence": "I would like going to Japan.",
-          "wrongIndex": 3,
-          "correction": "I would like to go to Japan.",
-          "accepted": [
-            "to go",
-            "go",
-            "I would like to go to Japan.",
-            "I’d like to go to Japan."
-          ],
-          "explanation": "Would like = muốn → to V."
+          "correction": "playing",
+          "accepted": ["playing", "Do you enjoy playing chess?"],
+          "explanation": "Enjoy + V-ing."
         },
         {
           "sentence": "I prefer tea than coffee.",
           "wrongIndex": 3,
-          "correction": "I prefer tea to coffee.",
-          "accepted": [
-            "to",
-            "I prefer tea to coffee."
-          ],
+          "correction": "to",
+          "accepted": ["to", "I prefer tea to coffee."],
           "explanation": "Prefer A to B, không dùng than."
-        },
-        {
-          "sentence": "We love swiming in the river.",
-          "wrongIndex": 2,
-          "correction": "We love swimming in the river.",
-          "accepted": [
-            "swimming",
-            "We love swimming in the river."
-          ],
-          "explanation": "swim → swimming (gấp đôi m)."
         }
       ]
     },
@@ -734,164 +694,88 @@
       "type": "order",
       "difficulty": "medium",
       "title": "Cấp 5 · Sắp xếp thành câu đúng",
-      "instruction": "Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.",
+      "instruction": "Chạm vào các ô từ theo đúng thứ tự. Câu dài hơn: có prefer … to …, giới từ + V-ing và phủ định.",
       "items": [
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": [
-            "I",
-            "really",
-            "enjoy",
-            "listening",
-            "to music"
-          ],
-          "answer": "I really enjoy listening to music.",
-          "explanation": "Really đứng trước enjoy; enjoy + V-ing."
+          "words": ["My brother", "really", "enjoys", "playing", "football", "with his friends"],
+          "answer": "My brother really enjoys playing football with his friends.",
+          "explanation": "Really đứng trước enjoys; enjoys + V-ing."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": [
-            "she",
-            "doesn’t",
-            "like",
-            "getting up",
-            "early"
-          ],
-          "answer": "She doesn’t like getting up early.",
-          "explanation": "Phủ định: doesn’t + like + V-ing."
+          "words": ["I", "prefer", "walking", "to", "driving", "in the city centre"],
+          "answer": "I prefer walking to driving in the city centre.",
+          "explanation": "Prefer + V-ing + to + V-ing."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": [
-            "do",
-            "you",
-            "like",
-            "cooking",
-            "?"
-          ],
-          "answer": "Do you like cooking?",
-          "explanation": "Câu hỏi: Do + you + like + V-ing?"
+          "words": ["Does", "your sister", "like", "going", "to the cinema", "at weekends", "?"],
+          "answer": "Does your sister like going to the cinema at weekends?",
+          "explanation": "Does + chủ ngữ + like + V-ing?"
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": [
-            "my father",
-            "can’t stand",
-            "waiting",
-            "in traffic"
-          ],
-          "answer": "My father can’t stand waiting in traffic.",
+          "words": ["I", "don’t mind", "washing", "the dishes", "after dinner"],
+          "answer": "I don’t mind washing the dishes after dinner.",
+          "alsoAccept": ["After dinner I don’t mind washing the dishes."],
+          "explanation": "Don’t mind + V-ing."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["She", "is", "interested in", "learning", "Korean", "and Japanese"],
+          "answer": "She is interested in learning Korean and Japanese.",
+          "explanation": "Sau giới từ in dùng V-ing."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["They", "can’t stand", "waiting", "in a long queue"],
+          "answer": "They can’t stand waiting in a long queue.",
           "explanation": "Can’t stand + V-ing."
-        },
-        {
-          "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": [
-            "I",
-            "prefer",
-            "walking",
-            "to",
-            "driving"
-          ],
-          "answer": "I prefer walking to driving.",
-          "explanation": "Prefer V-ing to V-ing."
-        },
-        {
-          "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": [
-            "I",
-            "would like",
-            "to learn",
-            "the guitar"
-          ],
-          "answer": "I would like to learn the guitar.",
-          "explanation": "Would like + to V."
         }
       ]
     },
     {
       "type": "translate",
       "difficulty": "hard",
-      "title": "Cấp 6 · Dịch sang tiếng Anh",
-      "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Nếu khác câu mẫu, hãy tự so sánh: đã dùng V-ing chưa, có thêm -s với He/She chưa?",
+      "title": "Cấp 6 · Dịch câu dài",
+      "instruction": "Dịch sang tiếng Anh. Mỗi câu có hai vế: kiểm tra V-ing sau love / like / enjoy / don’t mind / can’t stand / giới từ, to V sau would like, và -s với He/She.",
       "items": [
         {
-          "prompt": "Tôi rất thích đọc sách.",
-          "answers": [
-            "I love reading books.",
-            "I love reading.",
-            "I really like reading books.",
-            "I really like reading.",
-            "I really enjoy reading.",
-            "I really enjoy reading books.",
-            "I like reading books very much.",
-            "I like reading very much.",
-            "I love to read books.",
-            "I love to read."
-          ],
-          "hint": "Love / really like / really enjoy + V-ing.",
-          "modelAnswer": "I love reading books."
+          "prompt": "Em trai tôi rất thích chơi game, nhưng nó không thích làm bài tập về nhà.",
+          "answers": ["My younger brother loves playing games but he doesn't like doing his homework", "My younger brother loves playing games but he doesn't like doing homework", "My younger brother loves playing games but he doesn't enjoy doing his homework", "My younger brother loves playing games but he doesn't enjoy doing homework", "My younger brother loves playing games but he does not like doing his homework", "My younger brother loves playing games but he does not like doing homework", "My younger brother loves playing games but he does not enjoy doing his homework", "My younger brother loves playing games but he does not enjoy doing homework", "My younger brother loves playing games and he doesn't like doing his homework", "My younger brother loves playing games and he doesn't like doing homework", "My younger brother loves playing games and he doesn't enjoy doing his homework", "My younger brother loves playing games and he doesn't enjoy doing homework", "My younger brother loves playing games and he does not like doing his homework", "My younger brother loves playing games and he does not like doing homework", "My younger brother loves playing games and he does not enjoy doing his homework", "My younger brother loves playing games and he does not enjoy doing homework", "My younger brother loves playing games , he doesn't like doing his homework", "My younger brother loves playing games , he doesn't like doing homework", "My younger brother loves playing games , he doesn't enjoy doing his homework", "My younger brother loves playing games , he doesn't enjoy doing homework", "My younger brother loves playing games , he does not like doing his homework", "My younger brother loves playing games , he does not like doing homework", "My younger brother loves playing games , he does not enjoy doing his homework", "My younger brother loves playing games , he does not enjoy doing homework", "My younger brother loves playing video games but he doesn't like doing his homework", "My younger brother loves playing video games but he doesn't like doing homework", "My younger brother loves playing video games but he doesn't enjoy doing his homework", "My younger brother loves playing video games but he doesn't enjoy doing homework", "My younger brother loves playing video games but he does not like doing his homework", "My younger brother loves playing video games but he does not like doing homework", "My younger brother loves playing video games but he does not enjoy doing his homework", "My younger brother loves playing video games but he does not enjoy doing homework", "My younger brother loves playing video games and he doesn't like doing his homework", "My younger brother loves playing video games and he doesn't like doing homework", "My younger brother loves playing video games and he doesn't enjoy doing his homework", "My younger brother loves playing video games and he doesn't enjoy doing homework", "My younger brother loves playing video games and he does not like doing his homework", "My younger brother loves playing video games and he does not like doing homework", "My younger brother loves playing video games and he does not enjoy doing his homework", "My younger brother loves playing video games and he does not enjoy doing homework", "My younger brother loves playing video games , he doesn't like doing his homework", "My younger brother loves playing video games , he doesn't like doing homework", "My younger brother loves playing video games , he doesn't enjoy doing his homework", "My younger brother loves playing video games , he doesn't enjoy doing homework", "My younger brother loves playing video games , he does not like doing his homework", "My younger brother loves playing video games , he does not like doing homework", "My younger brother loves playing video games , he does not enjoy doing his homework", "My younger brother loves playing video games , he does not enjoy doing homework", "My younger brother really likes playing games but he doesn't like doing his homework", "My younger brother really likes playing games but he doesn't like doing homework", "My younger brother really likes playing games but he doesn't enjoy doing his homework", "My younger brother really likes playing games but he doesn't enjoy doing homework", "My younger brother really likes playing games but he does not like doing his homework", "My younger brother really likes playing games but he does not like doing homework", "My younger brother really likes playing games but he does not enjoy doing his homework", "My younger brother really likes playing games but he does not enjoy doing homework", "My younger brother really likes playing games and he doesn't like doing his homework", "My younger brother really likes playing games and he doesn't like doing homework", "My younger brother really likes playing games and he doesn't enjoy doing his homework", "My younger brother really likes playing games and he doesn't enjoy doing homework", "My younger brother really likes playing games and he does not like doing his homework", "My younger brother really likes playing games and he does not like doing homework", "My younger brother really likes playing games and he does not enjoy doing his homework", "My younger brother really likes playing games and he does not enjoy doing homework", "My younger brother really likes playing games , he doesn't like doing his homework", "My younger brother really likes playing games , he doesn't like doing homework", "My younger brother really likes playing games , he doesn't enjoy doing his homework", "My younger brother really likes playing games , he doesn't enjoy doing homework", "My younger brother really likes playing games , he does not like doing his homework", "My younger brother really likes playing games , he does not like doing homework", "My younger brother really likes playing games , he does not enjoy doing his homework", "My younger brother really likes playing games , he does not enjoy doing homework", "My younger brother really likes playing video games but he doesn't like doing his homework", "My younger brother really likes playing video games but he doesn't like doing homework", "My younger brother really likes playing video games but he doesn't enjoy doing his homework", "My younger brother really likes playing video games but he doesn't enjoy doing homework", "My younger brother really likes playing video games but he does not like doing his homework", "My younger brother really likes playing video games but he does not like doing homework", "My younger brother really likes playing video games but he does not enjoy doing his homework", "My younger brother really likes playing video games but he does not enjoy doing homework", "My younger brother really likes playing video games and he doesn't like doing his homework", "My younger brother really likes playing video games and he doesn't like doing homework", "My younger brother really likes playing video games and he doesn't enjoy doing his homework", "My younger brother really likes playing video games and he doesn't enjoy doing homework", "My younger brother really likes playing video games and he does not like doing his homework", "My younger brother really likes playing video games and he does not like doing homework", "My younger brother really likes playing video games and he does not enjoy doing his homework", "My younger brother really likes playing video games and he does not enjoy doing homework", "My younger brother really likes playing video games , he doesn't like doing his homework", "My younger brother really likes playing video games , he doesn't like doing homework", "My younger brother really likes playing video games , he doesn't enjoy doing his homework", "My younger brother really likes playing video games , he doesn't enjoy doing homework", "My younger brother really likes playing video games , he does not like doing his homework", "My younger brother really likes playing video games , he does not like doing homework", "My younger brother really likes playing video games , he does not enjoy doing his homework", "My younger brother really likes playing video games , he does not enjoy doing homework", "My younger brother really enjoys playing games but he doesn't like doing his homework", "My younger brother really enjoys playing games but he doesn't like doing homework", "My younger brother really enjoys playing games but he doesn't enjoy doing his homework", "My younger brother really enjoys playing games but he doesn't enjoy doing homework", "My younger brother really enjoys playing games but he does not like doing his homework", "My younger brother really enjoys playing games but he does not like doing homework", "My younger brother really enjoys playing games but he does not enjoy doing his homework", "My younger brother really enjoys playing games but he does not enjoy doing homework", "My younger brother really enjoys playing games and he doesn't like doing his homework", "My younger brother really enjoys playing games and he doesn't like doing homework", "My younger brother really enjoys playing games and he doesn't enjoy doing his homework", "My younger brother really enjoys playing games and he doesn't enjoy doing homework", "My younger brother really enjoys playing games and he does not like doing his homework", "My younger brother really enjoys playing games and he does not like doing homework", "My younger brother really enjoys playing games and he does not enjoy doing his homework", "My younger brother really enjoys playing games and he does not enjoy doing homework", "My younger brother really enjoys playing games , he doesn't like doing his homework", "My younger brother really enjoys playing games , he doesn't like doing homework", "My younger brother really enjoys playing games , he doesn't enjoy doing his homework", "My younger brother really enjoys playing games , he doesn't enjoy doing homework", "My younger brother really enjoys playing games , he does not like doing his homework", "My younger brother really enjoys playing games , he does not like doing homework", "My younger brother really enjoys playing games , he does not enjoy doing his homework", "My younger brother really enjoys playing games , he does not enjoy doing homework", "My younger brother really enjoys playing video games but he doesn't like doing his homework", "My younger brother really enjoys playing video games but he doesn't like doing homework", "My younger brother really enjoys playing video games but he doesn't enjoy doing his homework", "My younger brother really enjoys playing video games but he doesn't enjoy doing homework", "My younger brother really enjoys playing video games but he does not like doing his homework", "My younger brother really enjoys playing video games but he does not like doing homework", "My younger brother really enjoys playing video games but he does not enjoy doing his homework", "My younger brother really enjoys playing video games but he does not enjoy doing homework", "My younger brother really enjoys playing video games and he doesn't like doing his homework", "My younger brother really enjoys playing video games and he doesn't like doing homework", "My younger brother really enjoys playing video games and he doesn't enjoy doing his homework", "My younger brother really enjoys playing video games and he doesn't enjoy doing homework", "My younger brother really enjoys playing video games and he does not like doing his homework", "My younger brother really enjoys playing video games and he does not like doing homework", "My younger brother really enjoys playing video games and he does not enjoy doing his homework", "My younger brother really enjoys playing video games and he does not enjoy doing homework", "My younger brother really enjoys playing video games , he doesn't like doing his homework", "My younger brother really enjoys playing video games , he doesn't like doing homework", "My younger brother really enjoys playing video games , he doesn't enjoy doing his homework", "My younger brother really enjoys playing video games , he doesn't enjoy doing homework", "My younger brother really enjoys playing video games , he does not like doing his homework", "My younger brother really enjoys playing video games , he does not like doing homework", "My younger brother really enjoys playing video games , he does not enjoy doing his homework", "My younger brother really enjoys playing video games , he does not enjoy doing homework", "My little brother loves playing games but he doesn't like doing his homework", "My little brother loves playing games but he doesn't like doing homework", "My little brother loves playing games but he doesn't enjoy doing his homework", "My little brother loves playing games but he doesn't enjoy doing homework", "My little brother loves playing games but he does not like doing his homework", "My little brother loves playing games but he does not like doing homework", "My little brother loves playing games but he does not enjoy doing his homework", "My little brother loves playing games but he does not enjoy doing homework", "My little brother loves playing games and he doesn't like doing his homework", "My little brother loves playing games and he doesn't like doing homework", "My little brother loves playing games and he doesn't enjoy doing his homework", "My little brother loves playing games and he doesn't enjoy doing homework", "My little brother loves playing games and he does not like doing his homework", "My little brother loves playing games and he does not like doing homework", "My little brother loves playing games and he does not enjoy doing his homework", "My little brother loves playing games and he does not enjoy doing homework", "My little brother loves playing games , he doesn't like doing his homework", "My little brother loves playing games , he doesn't like doing homework", "My little brother loves playing games , he doesn't enjoy doing his homework", "My little brother loves playing games , he doesn't enjoy doing homework", "My little brother loves playing games , he does not like doing his homework", "My little brother loves playing games , he does not like doing homework", "My little brother loves playing games , he does not enjoy doing his homework", "My little brother loves playing games , he does not enjoy doing homework", "My little brother loves playing video games but he doesn't like doing his homework", "My little brother loves playing video games but he doesn't like doing homework", "My little brother loves playing video games but he doesn't enjoy doing his homework", "My little brother loves playing video games but he doesn't enjoy doing homework", "My little brother loves playing video games but he does not like doing his homework", "My little brother loves playing video games but he does not like doing homework", "My little brother loves playing video games but he does not enjoy doing his homework", "My little brother loves playing video games but he does not enjoy doing homework", "My little brother loves playing video games and he doesn't like doing his homework", "My little brother loves playing video games and he doesn't like doing homework", "My little brother loves playing video games and he doesn't enjoy doing his homework", "My little brother loves playing video games and he doesn't enjoy doing homework", "My little brother loves playing video games and he does not like doing his homework", "My little brother loves playing video games and he does not like doing homework", "My little brother loves playing video games and he does not enjoy doing his homework", "My little brother loves playing video games and he does not enjoy doing homework", "My little brother loves playing video games , he doesn't like doing his homework", "My little brother loves playing video games , he doesn't like doing homework", "My little brother loves playing video games , he doesn't enjoy doing his homework", "My little brother loves playing video games , he doesn't enjoy doing homework", "My little brother loves playing video games , he does not like doing his homework", "My little brother loves playing video games , he does not like doing homework", "My little brother loves playing video games , he does not enjoy doing his homework", "My little brother loves playing video games , he does not enjoy doing homework", "My little brother really likes playing games but he doesn't like doing his homework", "My little brother really likes playing games but he doesn't like doing homework", "My little brother really likes playing games but he doesn't enjoy doing his homework", "My little brother really likes playing games but he doesn't enjoy doing homework", "My little brother really likes playing games but he does not like doing his homework", "My little brother really likes playing games but he does not like doing homework", "My little brother really likes playing games but he does not enjoy doing his homework", "My little brother really likes playing games but he does not enjoy doing homework", "My little brother really likes playing games and he doesn't like doing his homework", "My little brother really likes playing games and he doesn't like doing homework", "My little brother really likes playing games and he doesn't enjoy doing his homework", "My little brother really likes playing games and he doesn't enjoy doing homework", "My little brother really likes playing games and he does not like doing his homework", "My little brother really likes playing games and he does not like doing homework", "My little brother really likes playing games and he does not enjoy doing his homework", "My little brother really likes playing games and he does not enjoy doing homework", "My little brother really likes playing games , he doesn't like doing his homework", "My little brother really likes playing games , he doesn't like doing homework", "My little brother really likes playing games , he doesn't enjoy doing his homework", "My little brother really likes playing games , he doesn't enjoy doing homework", "My little brother really likes playing games , he does not like doing his homework", "My little brother really likes playing games , he does not like doing homework", "My little brother really likes playing games , he does not enjoy doing his homework", "My little brother really likes playing games , he does not enjoy doing homework", "My little brother really likes playing video games but he doesn't like doing his homework", "My little brother really likes playing video games but he doesn't like doing homework", "My little brother really likes playing video games but he doesn't enjoy doing his homework", "My little brother really likes playing video games but he doesn't enjoy doing homework", "My little brother really likes playing video games but he does not like doing his homework", "My little brother really likes playing video games but he does not like doing homework", "My little brother really likes playing video games but he does not enjoy doing his homework", "My little brother really likes playing video games but he does not enjoy doing homework", "My little brother really likes playing video games and he doesn't like doing his homework", "My little brother really likes playing video games and he doesn't like doing homework", "My little brother really likes playing video games and he doesn't enjoy doing his homework", "My little brother really likes playing video games and he doesn't enjoy doing homework", "My little brother really likes playing video games and he does not like doing his homework", "My little brother really likes playing video games and he does not like doing homework", "My little brother really likes playing video games and he does not enjoy doing his homework", "My little brother really likes playing video games and he does not enjoy doing homework", "My little brother really likes playing video games , he doesn't like doing his homework", "My little brother really likes playing video games , he doesn't like doing homework", "My little brother really likes playing video games , he doesn't enjoy doing his homework", "My little brother really likes playing video games , he doesn't enjoy doing homework", "My little brother really likes playing video games , he does not like doing his homework", "My little brother really likes playing video games , he does not like doing homework", "My little brother really likes playing video games , he does not enjoy doing his homework", "My little brother really likes playing video games , he does not enjoy doing homework", "My little brother really enjoys playing games but he doesn't like doing his homework", "My little brother really enjoys playing games but he doesn't like doing homework", "My little brother really enjoys playing games but he doesn't enjoy doing his homework", "My little brother really enjoys playing games but he doesn't enjoy doing homework", "My little brother really enjoys playing games but he does not like doing his homework", "My little brother really enjoys playing games but he does not like doing homework", "My little brother really enjoys playing games but he does not enjoy doing his homework", "My little brother really enjoys playing games but he does not enjoy doing homework", "My little brother really enjoys playing games and he doesn't like doing his homework", "My little brother really enjoys playing games and he doesn't like doing homework", "My little brother really enjoys playing games and he doesn't enjoy doing his homework", "My little brother really enjoys playing games and he doesn't enjoy doing homework", "My little brother really enjoys playing games and he does not like doing his homework", "My little brother really enjoys playing games and he does not like doing homework", "My little brother really enjoys playing games and he does not enjoy doing his homework", "My little brother really enjoys playing games and he does not enjoy doing homework", "My little brother really enjoys playing games , he doesn't like doing his homework", "My little brother really enjoys playing games , he doesn't like doing homework", "My little brother really enjoys playing games , he doesn't enjoy doing his homework", "My little brother really enjoys playing games , he doesn't enjoy doing homework", "My little brother really enjoys playing games , he does not like doing his homework", "My little brother really enjoys playing games , he does not like doing homework", "My little brother really enjoys playing games , he does not enjoy doing his homework", "My little brother really enjoys playing games , he does not enjoy doing homework", "My little brother really enjoys playing video games but he doesn't like doing his homework", "My little brother really enjoys playing video games but he doesn't like doing homework", "My little brother really enjoys playing video games but he doesn't enjoy doing his homework", "My little brother really enjoys playing video games but he doesn't enjoy doing homework", "My little brother really enjoys playing video games but he does not like doing his homework", "My little brother really enjoys playing video games but he does not like doing homework", "My little brother really enjoys playing video games but he does not enjoy doing his homework", "My little brother really enjoys playing video games but he does not enjoy doing homework", "My little brother really enjoys playing video games and he doesn't like doing his homework", "My little brother really enjoys playing video games and he doesn't like doing homework", "My little brother really enjoys playing video games and he doesn't enjoy doing his homework", "My little brother really enjoys playing video games and he doesn't enjoy doing homework", "My little brother really enjoys playing video games and he does not like doing his homework", "My little brother really enjoys playing video games and he does not like doing homework", "My little brother really enjoys playing video games and he does not enjoy doing his homework", "My little brother really enjoys playing video games and he does not enjoy doing homework", "My little brother really enjoys playing video games , he doesn't like doing his homework", "My little brother really enjoys playing video games , he doesn't like doing homework", "My little brother really enjoys playing video games , he doesn't enjoy doing his homework", "My little brother really enjoys playing video games , he doesn't enjoy doing homework", "My little brother really enjoys playing video games , he does not like doing his homework", "My little brother really enjoys playing video games , he does not like doing homework", "My little brother really enjoys playing video games , he does not enjoy doing his homework", "My little brother really enjoys playing video games , he does not enjoy doing homework", "My brother loves playing games but he doesn't like doing his homework", "My brother loves playing games but he doesn't like doing homework", "My brother loves playing games but he doesn't enjoy doing his homework", "My brother loves playing games but he doesn't enjoy doing homework", "My brother loves playing games but he does not like doing his homework", "My brother loves playing games but he does not like doing homework", "My brother loves playing games but he does not enjoy doing his homework", "My brother loves playing games but he does not enjoy doing homework", "My brother loves playing games and he doesn't like doing his homework", "My brother loves playing games and he doesn't like doing homework", "My brother loves playing games and he doesn't enjoy doing his homework", "My brother loves playing games and he doesn't enjoy doing homework", "My brother loves playing games and he does not like doing his homework", "My brother loves playing games and he does not like doing homework", "My brother loves playing games and he does not enjoy doing his homework", "My brother loves playing games and he does not enjoy doing homework", "My brother loves playing games , he doesn't like doing his homework", "My brother loves playing games , he doesn't like doing homework", "My brother loves playing games , he doesn't enjoy doing his homework", "My brother loves playing games , he doesn't enjoy doing homework", "My brother loves playing games , he does not like doing his homework", "My brother loves playing games , he does not like doing homework", "My brother loves playing games , he does not enjoy doing his homework", "My brother loves playing games , he does not enjoy doing homework", "My brother loves playing video games but he doesn't like doing his homework", "My brother loves playing video games but he doesn't like doing homework", "My brother loves playing video games but he doesn't enjoy doing his homework", "My brother loves playing video games but he doesn't enjoy doing homework", "My brother loves playing video games but he does not like doing his homework", "My brother loves playing video games but he does not like doing homework", "My brother loves playing video games but he does not enjoy doing his homework", "My brother loves playing video games but he does not enjoy doing homework", "My brother loves playing video games and he doesn't like doing his homework", "My brother loves playing video games and he doesn't like doing homework", "My brother loves playing video games and he doesn't enjoy doing his homework", "My brother loves playing video games and he doesn't enjoy doing homework", "My brother loves playing video games and he does not like doing his homework", "My brother loves playing video games and he does not like doing homework", "My brother loves playing video games and he does not enjoy doing his homework", "My brother loves playing video games and he does not enjoy doing homework", "My brother loves playing video games , he doesn't like doing his homework", "My brother loves playing video games , he doesn't like doing homework", "My brother loves playing video games , he doesn't enjoy doing his homework", "My brother loves playing video games , he doesn't enjoy doing homework", "My brother loves playing video games , he does not like doing his homework", "My brother loves playing video games , he does not like doing homework", "My brother loves playing video games , he does not enjoy doing his homework", "My brother loves playing video games , he does not enjoy doing homework", "My brother really likes playing games but he doesn't like doing his homework", "My brother really likes playing games but he doesn't like doing homework", "My brother really likes playing games but he doesn't enjoy doing his homework", "My brother really likes playing games but he doesn't enjoy doing homework", "My brother really likes playing games but he does not like doing his homework", "My brother really likes playing games but he does not like doing homework", "My brother really likes playing games but he does not enjoy doing his homework", "My brother really likes playing games but he does not enjoy doing homework", "My brother really likes playing games and he doesn't like doing his homework", "My brother really likes playing games and he doesn't like doing homework", "My brother really likes playing games and he doesn't enjoy doing his homework", "My brother really likes playing games and he doesn't enjoy doing homework", "My brother really likes playing games and he does not like doing his homework", "My brother really likes playing games and he does not like doing homework", "My brother really likes playing games and he does not enjoy doing his homework", "My brother really likes playing games and he does not enjoy doing homework", "My brother really likes playing games , he doesn't like doing his homework", "My brother really likes playing games , he doesn't like doing homework", "My brother really likes playing games , he doesn't enjoy doing his homework", "My brother really likes playing games , he doesn't enjoy doing homework", "My brother really likes playing games , he does not like doing his homework", "My brother really likes playing games , he does not like doing homework", "My brother really likes playing games , he does not enjoy doing his homework", "My brother really likes playing games , he does not enjoy doing homework", "My brother really likes playing video games but he doesn't like doing his homework", "My brother really likes playing video games but he doesn't like doing homework", "My brother really likes playing video games but he doesn't enjoy doing his homework", "My brother really likes playing video games but he doesn't enjoy doing homework", "My brother really likes playing video games but he does not like doing his homework", "My brother really likes playing video games but he does not like doing homework", "My brother really likes playing video games but he does not enjoy doing his homework", "My brother really likes playing video games but he does not enjoy doing homework", "My brother really likes playing video games and he doesn't like doing his homework", "My brother really likes playing video games and he doesn't like doing homework", "My brother really likes playing video games and he doesn't enjoy doing his homework", "My brother really likes playing video games and he doesn't enjoy doing homework", "My brother really likes playing video games and he does not like doing his homework", "My brother really likes playing video games and he does not like doing homework", "My brother really likes playing video games and he does not enjoy doing his homework", "My brother really likes playing video games and he does not enjoy doing homework", "My brother really likes playing video games , he doesn't like doing his homework", "My brother really likes playing video games , he doesn't like doing homework", "My brother really likes playing video games , he doesn't enjoy doing his homework", "My brother really likes playing video games , he doesn't enjoy doing homework", "My brother really likes playing video games , he does not like doing his homework", "My brother really likes playing video games , he does not like doing homework", "My brother really likes playing video games , he does not enjoy doing his homework", "My brother really likes playing video games , he does not enjoy doing homework", "My brother really enjoys playing games but he doesn't like doing his homework", "My brother really enjoys playing games but he doesn't like doing homework", "My brother really enjoys playing games but he doesn't enjoy doing his homework", "My brother really enjoys playing games but he doesn't enjoy doing homework", "My brother really enjoys playing games but he does not like doing his homework", "My brother really enjoys playing games but he does not like doing homework", "My brother really enjoys playing games but he does not enjoy doing his homework", "My brother really enjoys playing games but he does not enjoy doing homework", "My brother really enjoys playing games and he doesn't like doing his homework", "My brother really enjoys playing games and he doesn't like doing homework", "My brother really enjoys playing games and he doesn't enjoy doing his homework", "My brother really enjoys playing games and he doesn't enjoy doing homework", "My brother really enjoys playing games and he does not like doing his homework", "My brother really enjoys playing games and he does not like doing homework", "My brother really enjoys playing games and he does not enjoy doing his homework", "My brother really enjoys playing games and he does not enjoy doing homework", "My brother really enjoys playing games , he doesn't like doing his homework", "My brother really enjoys playing games , he doesn't like doing homework", "My brother really enjoys playing games , he doesn't enjoy doing his homework", "My brother really enjoys playing games , he doesn't enjoy doing homework", "My brother really enjoys playing games , he does not like doing his homework", "My brother really enjoys playing games , he does not like doing homework", "My brother really enjoys playing games , he does not enjoy doing his homework", "My brother really enjoys playing games , he does not enjoy doing homework", "My brother really enjoys playing video games but he doesn't like doing his homework", "My brother really enjoys playing video games but he doesn't like doing homework", "My brother really enjoys playing video games but he doesn't enjoy doing his homework", "My brother really enjoys playing video games but he doesn't enjoy doing homework", "My brother really enjoys playing video games but he does not like doing his homework", "My brother really enjoys playing video games but he does not like doing homework", "My brother really enjoys playing video games but he does not enjoy doing his homework", "My brother really enjoys playing video games but he does not enjoy doing homework", "My brother really enjoys playing video games and he doesn't like doing his homework", "My brother really enjoys playing video games and he doesn't like doing homework", "My brother really enjoys playing video games and he doesn't enjoy doing his homework", "My brother really enjoys playing video games and he doesn't enjoy doing homework", "My brother really enjoys playing video games and he does not like doing his homework", "My brother really enjoys playing video games and he does not like doing homework", "My brother really enjoys playing video games and he does not enjoy doing his homework", "My brother really enjoys playing video games and he does not enjoy doing homework", "My brother really enjoys playing video games , he doesn't like doing his homework", "My brother really enjoys playing video games , he doesn't like doing homework", "My brother really enjoys playing video games , he doesn't enjoy doing his homework", "My brother really enjoys playing video games , he doesn't enjoy doing homework", "My brother really enjoys playing video games , he does not like doing his homework", "My brother really enjoys playing video games , he does not like doing homework", "My brother really enjoys playing video games , he does not enjoy doing his homework", "My brother really enjoys playing video games , he does not enjoy doing homework", "My brother loves playing games, but he doesn’t like doing homework."],
+          "hint": "loves / doesn’t like + V-ing",
+          "modelAnswer": "My brother loves playing games, but he doesn’t like doing homework."
         },
         {
-          "prompt": "Em gái tôi thích vẽ tranh.",
-          "answers": [
-            "My sister likes drawing.",
-            "My younger sister likes drawing.",
-            "My little sister likes drawing.",
-            "My sister likes painting.",
-            "My younger sister likes painting.",
-            "My little sister likes painting.",
-            "My sister likes drawing pictures.",
-            "My younger sister likes drawing pictures.",
-            "My little sister likes drawing pictures."
-          ],
-          "hint": "Sister = she → likes. Vẽ tranh = drawing / painting.",
-          "modelAnswer": "My sister likes drawing."
+          "prompt": "Tôi thích đi bộ hơn lái xe, đặc biệt là vào buổi sáng.",
+          "answers": ["I prefer walking to driving , especially in the morning", "I prefer walking to driving especially in the morning"],
+          "hint": "prefer … to …",
+          "modelAnswer": "I prefer walking to driving, especially in the morning."
         },
         {
-          "prompt": "Tôi không thích dậy sớm.",
-          "answers": [
-            "I don’t like getting up early.",
-            "I do not like getting up early.",
-            "I don’t like waking up early.",
-            "I do not like waking up early.",
-            "I don’t like to get up early.",
-            "I do not like to get up early.",
-            "I don’t like to wake up early.",
-            "I do not like to wake up early."
-          ],
-          "hint": "Don’t like + V-ing. get → getting.",
-          "modelAnswer": "I don’t like getting up early."
+          "prompt": "Bạn có thích đi du lịch một mình không? – Không, tôi thích đi cùng bạn bè hơn.",
+          "answers": ["Do you like travelling alone No I prefer travelling with friends", "Do you like travelling alone No I prefer traveling with friends", "Do you like travelling on your own No I prefer travelling with friends", "Do you like travelling on your own No I prefer traveling with friends", "Do you like traveling alone No I prefer travelling with friends", "Do you like traveling alone No I prefer traveling with friends", "Do you like traveling on your own No I prefer travelling with friends", "Do you like traveling on your own No I prefer traveling with friends"],
+          "hint": "like + V-ing / prefer",
+          "modelAnswer": "Do you like travelling alone? No, I prefer travelling with friends."
         },
         {
-          "prompt": "Bạn có thích nấu ăn không?",
-          "answers": [
-            "Do you like cooking?",
-            "Do you enjoy cooking?",
-            "Do you like to cook?"
-          ],
-          "hint": "Câu hỏi: Do you like + V-ing?",
-          "modelAnswer": "Do you like cooking?"
+          "prompt": "Cô ấy quan tâm đến việc học tiếng Nhật và muốn đến Tokyo năm sau.",
+          "answers": ["She is interested in learning Japanese and she would like to go to Tokyo next year", "She is interested in learning Japanese and she would like to travel to Tokyo next year", "She is interested in learning Japanese and she'd like to go to Tokyo next year", "She is interested in learning Japanese and she'd like to travel to Tokyo next year", "She is interested in learning Japanese and she wants to go to Tokyo next year", "She is interested in learning Japanese and she wants to travel to Tokyo next year", "She is interested in learning Japanese , she would like to go to Tokyo next year", "She is interested in learning Japanese , she would like to travel to Tokyo next year", "She is interested in learning Japanese , she'd like to go to Tokyo next year", "She is interested in learning Japanese , she'd like to travel to Tokyo next year", "She is interested in learning Japanese , she wants to go to Tokyo next year", "She is interested in learning Japanese , she wants to travel to Tokyo next year", "She's interested in learning Japanese and she would like to go to Tokyo next year", "She's interested in learning Japanese and she would like to travel to Tokyo next year", "She's interested in learning Japanese and she'd like to go to Tokyo next year", "She's interested in learning Japanese and she'd like to travel to Tokyo next year", "She's interested in learning Japanese and she wants to go to Tokyo next year", "She's interested in learning Japanese and she wants to travel to Tokyo next year", "She's interested in learning Japanese , she would like to go to Tokyo next year", "She's interested in learning Japanese , she would like to travel to Tokyo next year", "She's interested in learning Japanese , she'd like to go to Tokyo next year", "She's interested in learning Japanese , she'd like to travel to Tokyo next year", "She's interested in learning Japanese , she wants to go to Tokyo next year", "She's interested in learning Japanese , she wants to travel to Tokyo next year", "She is interested in learning Japanese and would like to go to Tokyo next year", "She is interested in learning Japanese and would like to travel to Tokyo next year", "She is interested in learning Japanese , would like to go to Tokyo next year", "She is interested in learning Japanese , would like to travel to Tokyo next year", "She's interested in learning Japanese and would like to go to Tokyo next year", "She's interested in learning Japanese and would like to travel to Tokyo next year", "She's interested in learning Japanese , would like to go to Tokyo next year", "She's interested in learning Japanese , would like to travel to Tokyo next year"],
+          "hint": "interested in + V-ing / would like to V",
+          "modelAnswer": "She is interested in learning Japanese and she would like to go to Tokyo next year."
         },
         {
-          "prompt": "Tôi thích đi bộ hơn lái xe.",
-          "answers": [
-            "I prefer walking to driving."
-          ],
-          "hint": "Prefer V-ing to V-ing.",
-          "modelAnswer": "I prefer walking to driving."
+          "prompt": "Tôi không ngại dậy sớm, nhưng tôi không chịu nổi việc đi ngủ muộn.",
+          "answers": ["I don't mind getting up early but I can't stand going to bed late", "I don't mind getting up early but I can't stand staying up late", "I don't mind getting up early , I can't stand going to bed late", "I don't mind getting up early , I can't stand staying up late", "I don't mind waking up early but I can't stand going to bed late", "I don't mind waking up early but I can't stand staying up late", "I don't mind waking up early , I can't stand going to bed late", "I don't mind waking up early , I can't stand staying up late", "I do not mind getting up early but I can't stand going to bed late", "I do not mind getting up early but I can't stand staying up late", "I do not mind getting up early , I can't stand going to bed late", "I do not mind getting up early , I can't stand staying up late", "I do not mind waking up early but I can't stand going to bed late", "I do not mind waking up early but I can't stand staying up late", "I do not mind waking up early , I can't stand going to bed late", "I do not mind waking up early , I can't stand staying up late", "I don’t mind getting up early, but I can’t stand going to bed late."],
+          "hint": "don’t mind / can’t stand + V-ing",
+          "modelAnswer": "I don’t mind getting up early, but I can’t stand going to bed late."
         },
         {
-          "prompt": "Tôi muốn học tiếng Nhật.",
-          "answers": [
-            "I would like to learn Japanese.",
-            "I’d like to learn Japanese.",
-            "I would like to study Japanese.",
-            "I’d like to study Japanese.",
-            "I want to learn Japanese.",
-            "I want to study Japanese."
-          ],
-          "hint": "“Muốn” = would like / want + to V.",
-          "modelAnswer": "I would like to learn Japanese."
+          "prompt": "(IELTS) Tôi rất mê nghe nhạc, nhất là khi tôi học bài.",
+          "answers": ["I'm really into listening to music , especially when I study", "I'm really into listening to music , especially when I am studying", "I'm really into listening to music , especially when I'm studying", "I'm really into listening to music , especially while I study", "I'm really into listening to music , especially while I am studying", "I'm really into listening to music , especially while I'm studying", "I'm really into listening to music , particularly when I study", "I'm really into listening to music , particularly when I am studying", "I'm really into listening to music , particularly when I'm studying", "I'm really into listening to music , particularly while I study", "I'm really into listening to music , particularly while I am studying", "I'm really into listening to music , particularly while I'm studying", "I'm really into listening to music especially when I study", "I'm really into listening to music especially when I am studying", "I'm really into listening to music especially when I'm studying", "I'm really into listening to music especially while I study", "I'm really into listening to music especially while I am studying", "I'm really into listening to music especially while I'm studying", "I'm really into listening to music particularly when I study", "I'm really into listening to music particularly when I am studying", "I'm really into listening to music particularly when I'm studying", "I'm really into listening to music particularly while I study", "I'm really into listening to music particularly while I am studying", "I'm really into listening to music particularly while I'm studying", "I am really into listening to music , especially when I study", "I am really into listening to music , especially when I am studying", "I am really into listening to music , especially when I'm studying", "I am really into listening to music , especially while I study", "I am really into listening to music , especially while I am studying", "I am really into listening to music , especially while I'm studying", "I am really into listening to music , particularly when I study", "I am really into listening to music , particularly when I am studying", "I am really into listening to music , particularly when I'm studying", "I am really into listening to music , particularly while I study", "I am really into listening to music , particularly while I am studying", "I am really into listening to music , particularly while I'm studying", "I am really into listening to music especially when I study", "I am really into listening to music especially when I am studying", "I am really into listening to music especially when I'm studying", "I am really into listening to music especially while I study", "I am really into listening to music especially while I am studying", "I am really into listening to music especially while I'm studying", "I am really into listening to music particularly when I study", "I am really into listening to music particularly when I am studying", "I am really into listening to music particularly when I'm studying", "I am really into listening to music particularly while I study", "I am really into listening to music particularly while I am studying", "I am really into listening to music particularly while I'm studying", "I really love listening to music , especially when I study", "I really love listening to music , especially when I am studying", "I really love listening to music , especially when I'm studying", "I really love listening to music , especially while I study", "I really love listening to music , especially while I am studying", "I really love listening to music , especially while I'm studying", "I really love listening to music , particularly when I study", "I really love listening to music , particularly when I am studying", "I really love listening to music , particularly when I'm studying", "I really love listening to music , particularly while I study", "I really love listening to music , particularly while I am studying", "I really love listening to music , particularly while I'm studying", "I really love listening to music especially when I study", "I really love listening to music especially when I am studying", "I really love listening to music especially when I'm studying", "I really love listening to music especially while I study", "I really love listening to music especially while I am studying", "I really love listening to music especially while I'm studying", "I really love listening to music particularly when I study", "I really love listening to music particularly when I am studying", "I really love listening to music particularly when I'm studying", "I really love listening to music particularly while I study", "I really love listening to music particularly while I am studying", "I really love listening to music particularly while I'm studying", "I really like listening to music , especially when I study", "I really like listening to music , especially when I am studying", "I really like listening to music , especially when I'm studying", "I really like listening to music , especially while I study", "I really like listening to music , especially while I am studying", "I really like listening to music , especially while I'm studying", "I really like listening to music , particularly when I study", "I really like listening to music , particularly when I am studying", "I really like listening to music , particularly when I'm studying", "I really like listening to music , particularly while I study", "I really like listening to music , particularly while I am studying", "I really like listening to music , particularly while I'm studying", "I really like listening to music especially when I study", "I really like listening to music especially when I am studying", "I really like listening to music especially when I'm studying", "I really like listening to music especially while I study", "I really like listening to music especially while I am studying", "I really like listening to music especially while I'm studying", "I really like listening to music particularly when I study", "I really like listening to music particularly when I am studying", "I really like listening to music particularly when I'm studying", "I really like listening to music particularly while I study", "I really like listening to music particularly while I am studying", "I really like listening to music particularly while I'm studying", "I love listening to music , especially when I study", "I love listening to music , especially when I am studying", "I love listening to music , especially when I'm studying", "I love listening to music , especially while I study", "I love listening to music , especially while I am studying", "I love listening to music , especially while I'm studying", "I love listening to music , particularly when I study", "I love listening to music , particularly when I am studying", "I love listening to music , particularly when I'm studying", "I love listening to music , particularly while I study", "I love listening to music , particularly while I am studying", "I love listening to music , particularly while I'm studying", "I love listening to music especially when I study", "I love listening to music especially when I am studying", "I love listening to music especially when I'm studying", "I love listening to music especially while I study", "I love listening to music especially while I am studying", "I love listening to music especially while I'm studying", "I love listening to music particularly when I study", "I love listening to music particularly when I am studying", "I love listening to music particularly when I'm studying", "I love listening to music particularly while I study", "I love listening to music particularly while I am studying", "I love listening to music particularly while I'm studying", "I like listening to music , especially when I study", "I like listening to music , especially when I am studying", "I like listening to music , especially when I'm studying", "I like listening to music , especially while I study", "I like listening to music , especially while I am studying", "I like listening to music , especially while I'm studying", "I like listening to music , particularly when I study", "I like listening to music , particularly when I am studying", "I like listening to music , particularly when I'm studying", "I like listening to music , particularly while I study", "I like listening to music , particularly while I am studying", "I like listening to music , particularly while I'm studying", "I like listening to music especially when I study", "I like listening to music especially when I am studying", "I like listening to music especially when I'm studying", "I like listening to music especially while I study", "I like listening to music especially while I am studying", "I like listening to music especially while I'm studying", "I like listening to music particularly when I study", "I like listening to music particularly when I am studying", "I like listening to music particularly when I'm studying", "I like listening to music particularly while I study", "I like listening to music particularly while I am studying", "I like listening to music particularly while I'm studying", "I’m really into listening to music, especially when I study."],
+          "hint": "into + V-ing",
+          "modelAnswer": "I’m really into listening to music, especially when I study."
         }
       ]
     },
@@ -899,22 +783,22 @@
       "type": "open",
       "difficulty": "hard",
       "title": "Cấp 7 · IELTS Speaking Part 1: nói về sở thích",
-      "instruction": "Ba câu hỏi IELTS thật: viết 2 đến 3 câu về bạn rồi đọc to, sau đó so với câu mẫu. Tự kiểm tra: đã dùng V-ing sau love / like / enjoy chưa? Có lý do hoặc ví dụ chưa?",
+      "instruction": "Viết 2 đến 3 câu cho mỗi đề, rồi so với câu mẫu. Tự kiểm tra: đã dùng V-ing sau love / like / enjoy / don’t mind / can’t stand chưa, to V sau would like chưa? Có đổi từ thay vì lặp lại like không? Có lý do hoặc ví dụ chưa?",
       "items": [
         {
-          "prompt": "IELTS: Do you like reading?",
-          "rubric": "Trả lời Yes/No trước; dùng love/enjoy/like + V-ing đúng dạng (có -s với He/She); có lý do hoặc ví dụ.",
-          "sample": "Yes, I do. I really enjoy reading novels, especially before bed, because it helps me relax."
+          "prompt": "IELTS: What do you like doing at the weekend? Dùng ít nhất ba động từ cảm xúc khác nhau + V-ing, có một câu phủ định.",
+          "rubric": "Ít nhất ba động từ khác nhau (love, enjoy, like, don’t mind, can’t stand…) + V-ing đúng dạng chính tả. Có một câu phủ định đúng (don’t/doesn’t + động từ cảm xúc + V-ing). Không lặp lại “like”.",
+          "sample": "I love going out with my friends, and we usually enjoy having lunch in a café. I don’t really like staying at home all day, but I don’t mind cooking in the evening."
         },
         {
-          "prompt": "IELTS: What do you like doing in your free time?",
-          "rubric": "Dùng ít nhất hai động từ cảm xúc khác nhau (love, enjoy, don’t like…) + V-ing; không lặp lại “like”; có thể thêm một ví dụ.",
-          "sample": "I love listening to music and I enjoy going for a walk in the park. I don’t really like watching TV."
+          "prompt": "IELTS: Is there anything you don’t like doing? Why? Viết 3 câu, dùng hate hoặc can’t stand + V-ing và một lý do.",
+          "rubric": "Dùng hate / can’t stand / don’t like + V-ing đúng; có lý do bằng because hoặc so; động từ chia đúng với chủ ngữ.",
+          "sample": "Yes, I hate waiting in long queues. I can’t stand standing for a long time because my feet get tired. So I usually go shopping early."
         },
         {
-          "prompt": "IELTS: Is there anything you don’t like doing?",
-          "rubric": "Dùng hate / don’t like / can’t stand + V-ing; có ví dụ cụ thể hoặc một việc bạn không ngại (don’t mind + V-ing).",
-          "sample": "Yes, I hate doing housework, especially washing the dishes. But I don’t mind cooking."
+          "prompt": "IELTS: What would you like to do next year? Viết 3 câu: một câu dùng would like to + V, một câu dùng love / enjoy + V-ing về sở thích hiện tại, và một lý do.",
+          "rubric": "would like (’d like) + to V (không dùng V-ing). Câu về sở thích hiện tại dùng V-ing. Có lý do, động từ đúng dạng.",
+          "sample": "Next year, I’d like to travel to Japan with my friends. I really love trying new food, and I enjoy learning about different cultures. That’s why Japan is my dream place."
         }
       ]
     }
