@@ -4,7 +4,7 @@
   "title": "Bài 04: Danh từ đếm được và không đếm được",
   "level": "A1",
   "order": 4,
-  "version": 1,
+  "version": 2,
   "sections": [
     {
       "type": "text",
@@ -512,165 +512,174 @@
     {
       "type": "fill",
       "difficulty": "medium",
-      "title": "Cấp 3 · Trung bình",
-      "instruction": "Gõ một từ vào chỗ trống.",
+      "title": "Cấp 3 · Điền từ trong đoạn văn",
+      "instruction": "Đọc đoạn văn về một buổi sáng ở chợ của Lan. Gõ một từ hoặc cụm từ vào chỗ trống. Nhiều chỗ không có gợi ý dạng từ: bạn phải tự quyết định đếm được hay không đếm được.",
       "items": [
         {
-          "prompt": "I have two ___. (child)",
+          "prompt": "Lan goes to the market every Saturday. She always buys two ___ of rice. (hai cân)",
+          "answers": ["kilos", "kilograms", "kilogrammes", "kgs", "kg"],
+          "explanation": "Danh từ không đếm được (rice) đếm bằng đơn vị + of. Số nhiều thì thêm -s vào đơn vị: two kilos of rice."
+        },
+        {
+          "prompt": "There ___ a lot of fresh vegetables at the market today.",
+          "answers": ["are"],
+          "explanation": "vegetables có -s là số nhiều → are. (a lot of không đổi động từ; động từ theo danh từ đứng sau.)"
+        },
+        {
+          "prompt": "She asks the seller, “How ___ oranges can I buy for twenty thousand dong?”",
+          "answers": ["many"],
+          "explanation": "oranges đếm được, số nhiều → How many."
+        },
+        {
+          "prompt": "The seller smiles and gives her ___ orange as a gift.",
+          "answers": ["an", "one"],
+          "explanation": "orange bắt đầu bằng âm nguyên âm → an orange. (one orange cũng đúng.)"
+        },
+        {
+          "prompt": "Lan also needs some ___ for the soup. (tomato)",
+          "answers": ["tomatoes"],
+          "explanation": "Tomato tận cùng -o → thêm -es: tomatoes."
+        },
+        {
+          "prompt": "The news ___ not good today: the price of meat is higher this week.",
+          "answers": ["is"],
+          "explanation": "news có -s nhưng là danh từ không đếm được, đi với is."
+        },
+        {
+          "prompt": "At the next stall, she buys a ___ of bread. (một ổ)",
+          "answers": ["loaf"],
+          "explanation": "bread không đếm được; muốn đếm dùng a loaf of bread."
+        },
+        {
+          "prompt": "Two small ___ are playing near the stall. (child)",
           "answers": ["children"],
           "explanation": "Số nhiều bất quy tắc: child → children."
         },
         {
-          "prompt": "There are three ___ in the room. (box)",
-          "answers": ["boxes"],
-          "explanation": "Từ tận cùng bằng -x thêm -es: boxes."
+          "prompt": "She doesn’t have ___ money left, so she buys only a little sugar.",
+          "answers": ["much", "any", "a lot of", "lots of", "enough"],
+          "explanation": "money không đếm được: dùng much, any, a lot of… Không dùng many (many chỉ đi với danh từ đếm được)."
         },
         {
-          "prompt": "My ___ hurt after the long walk. (foot)",
-          "answers": ["feet"],
-          "explanation": "Số nhiều bất quy tắc: foot → feet."
-        },
-        {
-          "prompt": "Can I have a ___ of water, please? (một cốc)",
-          "answers": ["glass", "cup"],
-          "explanation": "a glass of water (một cốc nước). a cup of water cũng được."
-        },
-        {
-          "prompt": "She bought a ___ of bread. (một ổ)",
-          "answers": ["loaf"],
-          "explanation": "a loaf of bread = một ổ bánh mì."
-        },
-        {
-          "prompt": "Let me give you a ___ of advice. (một lời)",
-          "answers": ["piece"],
-          "explanation": "advice không đếm được, muốn đếm dùng a piece of advice."
-        },
-        {
-          "prompt": "There are many ___ at the bus stop. (person)",
-          "answers": ["people"],
-          "explanation": "Số nhiều của person là people."
-        },
-        {
-          "prompt": "How ___ rice do you need? (much / many)",
-          "answers": ["much"],
-          "explanation": "rice không đếm được: How much."
-        },
-        {
-          "prompt": "We don't have ___ time. (much / many)",
-          "answers": ["much"],
-          "explanation": "time (thời gian) không đếm được: much time."
-        },
-        {
-          "prompt": "I eat two ___ every day. (banana)",
-          "answers": ["bananas"],
-          "explanation": "Số đếm two thì danh từ thêm -s: bananas."
+          "prompt": "Before going home, Lan says, “Thank you for your ___!” (lời khuyên)",
+          "answers": ["advice"],
+          "explanation": "advice không đếm được: không thêm -s, không dùng a/an."
         }
       ]
     },
     {
       "type": "fix",
       "difficulty": "medium",
-      "title": "Cấp 4 · Khó",
-      "instruction": "Mỗi câu có một từ sai. Bấm vào từ sai.",
+      "title": "Cấp 4 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi, và lỗi nằm ở chỗ khó thấy hơn trước (động từ, đơn vị đếm, từ chỉ lượng). Chạm vào từ sai rồi gõ cách sửa. Câu có từ thừa thì chỉ cần chạm vào từ thừa.",
       "items": [
         {
-          "sentence": "I need some informations about the course.",
-          "wrongIndex": 3,
-          "correction": "information",
-          "explanation": "information không đếm được, không thêm -s."
+          "sentence": "I did all my homeworks before dinner.",
+          "wrongIndex": 4,
+          "correction": "homework",
+          "accepted": ["homework", "I did all my homework before dinner."],
+          "explanation": "homework không đếm được, không thêm -s."
         },
         {
-          "sentence": "She has a long hair.",
+          "sentence": "There is two glasses of water on the table.",
+          "wrongIndex": 1,
+          "correction": "are",
+          "accepted": ["are", "There are two glasses of water on the table."],
+          "explanation": "Chủ ngữ thật là two glasses (số nhiều) → There are two glasses of water."
+        },
+        {
+          "sentence": "The news about the exam are very good.",
+          "wrongIndex": 5,
+          "correction": "is",
+          "accepted": ["is", "The news about the exam is very good."],
+          "explanation": "news có -s nhưng là số ít → is."
+        },
+        {
+          "sentence": "She drinks two cups of teas every afternoon.",
+          "wrongIndex": 5,
+          "correction": "tea",
+          "accepted": ["tea", "She drinks two cups of tea every afternoon."],
+          "explanation": "Số nhiều thêm vào đơn vị (cups), danh từ không đếm được tea giữ nguyên."
+        },
+        {
+          "sentence": "Could you give me an information about the bus to Hue?",
+          "wrongIndex": 4,
+          "correction": "some",
+          "accepted": ["some", "a piece of", "Could you give me some information about the bus to Hue?", "Could you give me a piece of information about the bus to Hue?"],
+          "explanation": "information không đếm được: some information hoặc a piece of information."
+        },
+        {
+          "sentence": "How many sugar do you put in your coffee?",
+          "wrongIndex": 1,
+          "correction": "much",
+          "accepted": ["much", "How much sugar do you put in your coffee?"],
+          "explanation": "sugar không đếm được → How much."
+        },
+        {
+          "sentence": "We need to buy some new furnitures for the living room.",
+          "wrongIndex": 6,
+          "correction": "furniture",
+          "accepted": ["furniture", "We need to buy some new furniture for the living room."],
+          "explanation": "furniture không đếm được, không thêm -s."
+        },
+        {
+          "sentence": "There is only a few milk left in the fridge.",
+          "wrongIndex": 4,
+          "correction": "little",
+          "accepted": ["little", "There is only a little milk left in the fridge."],
+          "explanation": "milk không đếm được → a little milk. a few chỉ đi với danh từ đếm được số nhiều."
+        },
+        {
+          "sentence": "People in my village is very friendly.",
+          "wrongIndex": 4,
+          "correction": "are",
+          "accepted": ["are", "People in my village are very friendly."],
+          "explanation": "people là số nhiều (dù không có -s) → are."
+        },
+        {
+          "sentence": "There are a many people at the bus stop today.",
           "wrongIndex": 2,
           "correction": "bỏ a",
           "remove": true,
-          "explanation": "Tóc nói chung không đếm được, bỏ a: She has long hair."
-        },
-        {
-          "sentence": "There are three cat in the garden.",
-          "wrongIndex": 3,
-          "correction": "cats",
-          "explanation": "Sau three phải là số nhiều: cats."
-        },
-        {
-          "sentence": "How many money do you have?",
-          "wrongIndex": 1,
-          "correction": "much",
-          "explanation": "money không đếm được: How much."
-        },
-        {
-          "sentence": "We bought new furnitures for our house.",
-          "wrongIndex": 3,
-          "correction": "furniture",
-          "explanation": "furniture không đếm được."
-        },
-        {
-          "sentence": "My mother gave me an advice.",
-          "wrongIndex": 4,
-          "correction": "a piece of",
-          "explanation": "advice không đi với a/an, dùng a piece of advice hoặc some advice."
-        },
-        {
-          "sentence": "Water are very important for our health.",
-          "wrongIndex": 1,
-          "correction": "is",
-          "explanation": "Danh từ không đếm được chia động từ số ít: is."
-        },
-        {
-          "sentence": "I have a lot of homeworks today.",
-          "wrongIndex": 5,
-          "correction": "homework",
-          "explanation": "homework không đếm được."
-        },
-        {
-          "sentence": "There is many people in the park.",
-          "wrongIndex": 1,
-          "correction": "are",
-          "explanation": "people là số nhiều nên dùng are."
-        },
-        {
-          "sentence": "Can I have a bread, please?",
-          "wrongIndex": 3,
-          "correction": "some",
-          "explanation": "bread không đếm được. Dùng some bread hoặc a piece of bread."
+          "explanation": "Không dùng a trước many: There are many people. Bỏ a."
         }
       ]
     },
     {
       "type": "open",
       "difficulty": "hard",
-      "title": "Cấp 5 · Khó nhất",
-      "instruction": "Tự viết câu tiếng Anh theo yêu cầu. Xem câu mẫu để so sánh. Tự kiểm tra: số nhiều đã có -s chưa, many/much dùng đúng chưa.",
+      "title": "Cấp 5 · Viết câu kiểu IELTS",
+      "instruction": "Viết 2 đến 3 câu cho mỗi đề, rồi so với câu mẫu. Đề không gợi ý sẵn từ: bạn tự chọn danh từ và tự kiểm tra từng yêu cầu trong gợi ý chấm (-s, a/an, many/much, đơn vị + of).",
       "items": [
         {
-          "prompt": "Kể về đồ trong cặp của bạn. Dùng số đếm + danh từ số nhiều.",
-          "rubric": "Có số đếm từ 2 trở lên và danh từ đếm được ở số nhiều có -s (three pens, two notebooks). Lỗi hay gặp: quên -s sau số đếm.",
-          "sample": "I have three pens and two notebooks in my bag."
+          "prompt": "IELTS Speaking Part 1: What do you usually have for breakfast? Viết 2 đến 3 câu. Dùng ít nhất một đơn vị đếm (a bowl of, a cup of…) và một danh từ đếm được số nhiều.",
+          "rubric": "Có đơn vị + of trước danh từ không đếm được (a bowl of rice, a cup of coffee) và không thêm -s vào danh từ đó. Có một danh từ đếm được số nhiều đúng (two eggs). Lỗi hay gặp: a rice, a coffee với nghĩa chung, quên -s sau số đếm.",
+          "sample": "I usually have a bowl of noodles and a cup of coffee. Sometimes I eat two boiled eggs, too."
         },
         {
-          "prompt": "Viết câu về đồ uống buổi sáng, dùng a glass of hoặc a cup of.",
-          "rubric": "Dùng đơn vị + of trước danh từ không đếm được (a glass of milk, a cup of tea). Không thêm -s vào danh từ không đếm được, không dùng a trước nó.",
-          "sample": "I drink a glass of milk every morning."
+          "prompt": "Mô tả đồ đạc trong phòng của bạn trong 2 câu: một câu dùng furniture (không đếm được) và một câu dùng số đếm + danh từ số nhiều.",
+          "rubric": "furniture không thêm -s, không dùng a/an, động từ số ít (My furniture is…). Câu kia có số đếm từ 2 trở lên và danh từ có -s (two windows, three chairs).",
+          "sample": "There is not much furniture in my room. I have a bed, a small desk and two chairs."
         },
         {
-          "prompt": "Hỏi một người bạn về tiền, dùng How much.",
-          "rubric": "Câu hỏi bắt đầu bằng How much + danh từ không đếm được (money). Không dùng How many với money.",
-          "sample": "How much money do you spend on food every week?"
+          "prompt": "Viết một câu hỏi bắt đầu bằng How much và một câu trả lời dùng not much hoặc a little.",
+          "rubric": "How much + danh từ không đếm được (money, time, water, milk…). Câu trả lời dùng not much hoặc a little với danh từ không đếm được. Không dùng How much với danh từ đếm được số nhiều.",
+          "sample": "How much time do you spend on your homework every day? – Not much. I spend a little time on it after dinner."
         },
         {
-          "prompt": "Viết câu phủ định với many, nói về bạn bè hoặc anh chị em.",
-          "rubric": "Câu phủ định có many + danh từ đếm được số nhiều (friends, brothers). Không dùng many với danh từ không đếm được.",
-          "sample": "I don't have many friends at my new school."
+          "prompt": "IELTS Speaking Part 1: Do you spend a lot of time on homework? Trả lời 2 câu, dùng much hoặc a lot of với homework.",
+          "rubric": "homework không đếm được: không viết homeworks, không dùng many, không dùng a/an. Dùng much (trong câu phủ định / câu hỏi) hoặc a lot of. Động từ chia số ít nếu homework làm chủ ngữ.",
+          "sample": "Yes, I do. I have a lot of homework every day. My homework usually takes about two hours."
         },
         {
-          "prompt": "Viết câu với a piece of advice hoặc some information.",
-          "rubric": "Dùng a piece of advice hoặc some information. Không viết an advice, advices, informations.",
-          "sample": "My teacher gave me a piece of advice about the IELTS test."
+          "prompt": "Một người bạn hỏi: “How can I improve my English?” Viết 3 câu khuyên bạn, dùng a piece of advice (hoặc some advice) và một danh từ đếm được số nhiều có a few.",
+          "rubric": "Dùng a piece of advice hoặc some advice (không viết an advice, advices). a few đi với danh từ đếm được số nhiều (a few words, a few books). Động từ đúng số.",
+          "sample": "Here is a piece of advice: learn a few new words every day. Also, read some short stories and listen to English songs."
         },
         {
-          "prompt": "Viết 2 câu: một câu có a few, một câu có a little.",
-          "rubric": "a few đi với danh từ đếm được số nhiều (a few eggs), a little đi với danh từ không đếm được (a little milk). Không đảo hai cách dùng.",
-          "sample": "I have a few eggs. There is a little milk in the fridge."
+          "prompt": "IELTS Speaking Part 1: What do you usually buy at the supermarket? Viết 2 đến 3 câu, dùng a few với danh từ đếm được và a little với danh từ không đếm được.",
+          "rubric": "a few + danh từ đếm được số nhiều (a few apples), a little + danh từ không đếm được (a little sugar). Không đảo hai cách dùng. Kiểm tra -s và đơn vị (a kilo of, a bottle of) nếu có.",
+          "sample": "I usually buy a few vegetables and some fruit. I also buy a little sugar and a bottle of oil every week."
         }
       ]
     }

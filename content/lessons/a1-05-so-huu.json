@@ -4,7 +4,7 @@
   "title": "Bài 05: Tính từ sở hữu, đại từ sở hữu và sở hữu cách",
   "level": "A1",
   "order": 5,
-  "version": 1,
+  "version": 2,
   "sections": [
     {
       "type": "text",
@@ -520,243 +520,202 @@
     {
       "type": "fill",
       "difficulty": "medium",
-      "title": "Cấp 3 · Trung bình",
-      "instruction": "Điền dạng sở hữu đúng của từ trong ngoặc",
+      "title": "Cấp 3 · Điền vào đoạn hội thoại",
+      "instruction": "Điền dạng sở hữu đúng: tính từ sở hữu (my…), đại từ sở hữu (mine…) hoặc sở hữu cách ('s, s'). Ở nhiều câu không có gợi ý trong ngoặc: hãy nhìn có danh từ phía sau hay không, và ai là người sở hữu.",
       "items": [
         {
-          "prompt": "(I) This is ___ bag.",
-          "answers": [
-            "my"
-          ],
-          "explanation": "Có danh từ bag → my."
+          "prompt": "Lan and Mai are sisters. ___ parents are teachers.",
+          "answers": ["their"],
+          "explanation": "Lan and Mai = they, và sau chỗ trống có danh từ parents → their."
         },
         {
-          "prompt": "(she) The red bike is ___.",
-          "answers": [
-            "hers"
-          ],
-          "explanation": "Cuối câu, không có danh từ → hers."
+          "prompt": "A: Is this your pen? B: No, ___ is in my bag.",
+          "answers": ["mine"],
+          "explanation": "Không có danh từ phía sau, người sở hữu là I → mine."
         },
         {
-          "prompt": "(we) ___ classroom is very clean.",
-          "answers": [
-            "our"
-          ],
-          "explanation": "Có danh từ classroom → our."
+          "prompt": "The red scarf is not hers. It is ___. (Mai)",
+          "answers": ["Mai's"],
+          "explanation": "Không có danh từ phía sau, người sở hữu là một cái tên → Mai's."
         },
         {
-          "prompt": "(they) Is this house ___?",
-          "answers": [
-            "theirs"
-          ],
-          "explanation": "Không có danh từ sau → theirs."
+          "prompt": "We forgot our tickets, but they remembered ___. (they)",
+          "answers": ["theirs"],
+          "explanation": "Cuối câu, không có danh từ → theirs."
         },
         {
-          "prompt": "(Peter) ___ dog is very friendly.",
-          "answers": [
-            "Peter's"
-          ],
-          "explanation": "Tên người + 's."
+          "prompt": "The cat is cleaning ___ paws.",
+          "answers": ["its"],
+          "explanation": "Con mèo là it, sau chỗ trống có danh từ paws → its (không có dấu ')."
         },
         {
-          "prompt": "(he) He lives with ___ parents.",
-          "answers": [
-            "his"
-          ],
-          "explanation": "Có danh từ parents → his."
+          "prompt": "That is the ___ room. (nhiều người đàn ông)",
+          "answers": ["men's"],
+          "explanation": "men là số nhiều không có -s → thêm 's: men's."
         },
         {
-          "prompt": "(my sister) This is ___ room.",
-          "answers": [
-            "my sister's"
-          ],
-          "explanation": "Danh từ số ít + 's."
+          "prompt": "A friend of ___ gave me this book. (I)",
+          "answers": ["mine"],
+          "explanation": "Sau of dùng đại từ sở hữu: a friend of mine."
         },
         {
-          "prompt": "(you) Is this pen ___ or mine?",
-          "answers": [
-            "yours"
-          ],
-          "explanation": "So sánh với mine, không có danh từ → yours."
+          "prompt": "Is this ___ idea, or is it Tom's? (you)",
+          "answers": ["your"],
+          "explanation": "Có danh từ idea ở sau → your."
         },
         {
-          "prompt": "(the students) The ___ books are on the desk. (nhiều học sinh)",
-          "answers": [
-            "students'"
-          ],
-          "explanation": "Số nhiều có s → chỉ thêm '."
+          "prompt": "The twins left ___ bags in the classroom.",
+          "answers": ["their"],
+          "explanation": "The twins = they, sau chỗ trống có danh từ bags → their."
         },
         {
-          "prompt": "(it) The bird is building ___ nest.",
-          "answers": [
-            "its"
-          ],
-          "explanation": "its không có dấu '."
+          "prompt": "Whose jacket is this? – It’s ___. (my father)",
+          "answers": ["my father's"],
+          "explanation": "Trả lời câu hỏi Whose: danh từ số ít + 's → my father's."
         },
         {
-          "prompt": "(James) This is ___ car.",
-          "answers": [
-            "James's",
-            "James'"
-          ],
-          "explanation": "Tên tận cùng bằng s: James's hoặc James'."
+          "prompt": "My room is bigger than ___. (you)",
+          "answers": ["yours"],
+          "explanation": "So sánh với phòng của bạn, không lặp danh từ → yours."
         },
         {
-          "prompt": "(Tom and Anna, nhà chung) This is ___ house.",
-          "answers": [
-            "Tom and Anna's"
-          ],
-          "explanation": "Sở hữu chung → 's chỉ ở người cuối."
+          "prompt": "The ___ names are on the list. (nhiều cô gái)",
+          "answers": ["girls'"],
+          "explanation": "girls là số nhiều có -s → chỉ thêm dấu ': girls'."
         }
       ]
     },
     {
       "type": "fix",
       "difficulty": "medium",
-      "title": "Cấp 4 · Khó",
-      "instruction": "Tìm lỗi sai: bấm vào từ bị sai",
+      "title": "Cấp 4 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi về cách dùng sở hữu. Chạm vào từ sai rồi gõ cách sửa. Câu có từ thừa thì chỉ cần chạm vào từ thừa.",
       "items": [
         {
-          "sentence": "This book is my .",
+          "sentence": "These keys aren’t my. Are they yours?",
           "wrongIndex": 3,
           "correction": "mine",
-          "explanation": "Sau is không có danh từ → mine."
+          "accepted": ["mine", "These keys aren’t mine. Are they yours?"],
+          "explanation": "Cuối câu, không có danh từ → mine."
         },
         {
-          "sentence": "Mine car is very old .",
+          "sentence": "A friend of my told me about this school.",
+          "wrongIndex": 3,
+          "correction": "mine",
+          "accepted": ["mine", "A friend of mine told me about this school."],
+          "explanation": "Sau of dùng đại từ sở hữu: a friend of mine."
+        },
+        {
+          "sentence": "The students books are on the table.",
+          "wrongIndex": 1,
+          "correction": "students'",
+          "accepted": ["students'", "The students' books are on the table."],
+          "explanation": "Nhiều học sinh → students' books (số nhiều có -s chỉ thêm ')."
+        },
+        {
+          "sentence": "Who’s umbrella is this, yours or Hoa’s?",
           "wrongIndex": 0,
-          "correction": "My",
-          "explanation": "Có danh từ car → My."
+          "correction": "Whose",
+          "accepted": ["Whose", "Whose umbrella is this, yours or Hoa’s?"],
+          "explanation": "Hỏi “của ai” dùng Whose. Who’s = Who is."
         },
         {
-          "sentence": "Nam loves her mother .",
-          "wrongIndex": 2,
-          "correction": "his",
-          "explanation": "Nam là con trai → his.",
-          "hint": "Nam là con trai."
+          "sentence": "Anna is very proud of she son.",
+          "wrongIndex": 5,
+          "correction": "her",
+          "accepted": ["her", "Anna is very proud of her son."],
+          "explanation": "Trước danh từ son cần tính từ sở hữu: her."
         },
         {
-          "sentence": "The dog is wagging it's tail .",
+          "sentence": "Their house is bigger than our.",
+          "wrongIndex": 5,
+          "correction": "ours",
+          "accepted": ["ours", "Their house is bigger than ours."],
+          "explanation": "Không có danh từ phía sau → ours."
+        },
+        {
+          "sentence": "The company has changed it’s name.",
           "wrongIndex": 4,
           "correction": "its",
-          "explanation": "it's = it is. Của nó → its."
+          "accepted": ["its", "The company has changed its name."],
+          "explanation": "it’s = it is. Của nó → its."
         },
         {
-          "sentence": "Is this pen your ?",
-          "wrongIndex": 3,
-          "correction": "yours",
-          "explanation": "Không có danh từ sau → yours."
-        },
-        {
-          "sentence": "My friends name is Hoa .",
-          "wrongIndex": 1,
-          "correction": "friend's",
-          "explanation": "Thiếu 's: my friend's name."
-        },
-        {
-          "sentence": "This is my parent's house .",
-          "wrongIndex": 3,
-          "correction": "parents'",
-          "explanation": "Hai người → số nhiều parents → parents'.",
-          "hint": "Ngôi nhà của bố và mẹ."
-        },
-        {
-          "sentence": "Whose bag is this ? – It's Lan .",
-          "wrongIndex": 7,
+          "sentence": "I borrowed Lans dictionary yesterday.",
+          "wrongIndex": 2,
           "correction": "Lan's",
-          "explanation": "Trả lời “của Lan” → Lan's."
+          "accepted": ["Lan's", "I borrowed Lan's dictionary yesterday."],
+          "explanation": "Thiếu dấu ': Lan's dictionary."
         },
         {
-          "sentence": "The womens' toilet is on the left .",
+          "sentence": "The childrens toys are in the box.",
           "wrongIndex": 1,
-          "correction": "women's",
-          "explanation": "women không có s → women's."
+          "correction": "children's",
+          "accepted": ["children's", "The children's toys are in the box."],
+          "explanation": "children đã là số nhiều, nên thêm 's: children's toys."
         },
         {
-          "sentence": "I met a friend of my yesterday .",
-          "wrongIndex": 5,
-          "correction": "mine",
-          "explanation": "Sau of dùng đại từ: a friend of mine."
+          "sentence": "The my bike is new.",
+          "wrongIndex": 0,
+          "correction": "bỏ The",
+          "remove": true,
+          "explanation": "Không dùng the trước tính từ sở hữu: My bike. Bỏ The."
         }
       ]
     },
     {
       "type": "translate",
       "difficulty": "hard",
-      "title": "Cấp 5 · Khó nhất",
-      "instruction": "Viết câu: viết lại hoặc dịch sang tiếng Anh",
+      "title": "Cấp 5 · Viết lại và dịch",
+      "instruction": "Viết câu tiếng Anh theo yêu cầu, rồi kiểm tra. Mỗi đề cần dùng đúng ít nhất hai dạng sở hữu khác nhau. Gợi ý rất ngắn.",
       "items": [
         {
-          "prompt": "Viết lại dùng đại từ sở hữu: This is my book.",
-          "answers": [
-            "this book is mine"
-          ],
-          "hint": "Gợi ý: This book is ...",
-          "modelAnswer": "This book is mine."
+          "prompt": "Viết lại, dùng đại từ sở hữu để khỏi lặp danh từ: My bag is blue and your bag is red.",
+          "answers": ["My bag is blue and yours is red", "My bag is blue but yours is red", "My bag is blue, yours is red", "My bag is blue while yours is red", "My bag is blue whereas yours is red"],
+          "hint": "Chỉ giữ danh từ của vế đầu.",
+          "modelAnswer": "My bag is blue, and yours is red."
         },
         {
-          "prompt": "Viết lại dùng đại từ sở hữu: That is her car.",
-          "answers": [
-            "that car is hers"
-          ],
-          "hint": "Gợi ý: That car is ...",
-          "modelAnswer": "That car is hers."
+          "prompt": "Viết lại bằng 's: The room of my parents is next to the room of my brother.",
+          "answers": ["My parents' room is next to my brother's room", "My parents' room is next to my brother's"],
+          "hint": "Hai chỗ đều dùng sở hữu cách.",
+          "modelAnswer": "My parents' room is next to my brother's room."
         },
         {
-          "prompt": "Viết lại dùng 's: the bike of Nam",
-          "answers": [
-            "nam's bike"
-          ],
-          "hint": "Gợi ý: Người + 's + vật",
-          "modelAnswer": "Nam's bike"
+          "prompt": "Dịch: Đó không phải là cuốn sách của tôi. Của bạn ở trên bàn.",
+          "answers": ["That is not my book yours is on the table", "That is not my book yours is on the desk", "That is not my book your book is on the table", "That is not my book your book is on the desk", "That isn't my book yours is on the table", "That isn't my book yours is on the desk", "That isn't my book your book is on the table", "That isn't my book your book is on the desk", "That's not my book yours is on the table", "That's not my book yours is on the desk", "That's not my book your book is on the table", "That's not my book your book is on the desk", "This is not my book yours is on the table", "This is not my book yours is on the desk", "This is not my book your book is on the table", "This is not my book your book is on the desk", "This isn't my book yours is on the table", "This isn't my book yours is on the desk", "This isn't my book your book is on the table", "This isn't my book your book is on the desk", "It is not my book yours is on the table", "It is not my book yours is on the desk", "It is not my book your book is on the table", "It is not my book your book is on the desk", "It isn't my book yours is on the table", "It isn't my book yours is on the desk", "It isn't my book your book is on the table", "It isn't my book your book is on the desk", "It's not my book yours is on the table", "It's not my book yours is on the desk", "It's not my book your book is on the table", "It's not my book your book is on the desk", "That book is not mine yours is on the table", "That book is not mine yours is on the desk", "That book is not mine your book is on the table", "That book is not mine your book is on the desk", "That book isn't mine yours is on the table", "That book isn't mine yours is on the desk", "That book isn't mine your book is on the table", "That book isn't mine your book is on the desk", "This book is not mine yours is on the table", "This book is not mine yours is on the desk", "This book is not mine your book is on the table", "This book is not mine your book is on the desk", "This book isn't mine yours is on the table", "This book isn't mine yours is on the desk", "This book isn't mine your book is on the table", "This book isn't mine your book is on the desk"],
+          "hint": "Dùng my và yours.",
+          "modelAnswer": "That is not my book. Yours is on the table."
         },
         {
-          "prompt": "Dịch: Đây là mẹ của tôi.",
-          "answers": [
-            "this is my mother",
-            "this is my mom",
-            "this is my mum"
-          ],
-          "hint": "Gợi ý: This is ...",
-          "modelAnswer": "This is my mother."
-        },
-        {
-          "prompt": "Dịch: Cái túi này của ai?",
-          "answers": [
-            "whose bag is this",
-            "whose is this bag"
-          ],
-          "hint": "Gợi ý: bắt đầu bằng Whose",
-          "modelAnswer": "Whose bag is this?"
+          "prompt": "Dịch: Cái cặp này của ai? Của em gái Nam.",
+          "answers": ["Whose bag is this It is Nam's sister's bag", "Whose bag is this It is Nam's sister's backpack", "Whose bag is this It is Nam's sister's schoolbag", "Whose bag is this It is Nam's sister's", "Whose bag is this It's Nam's sister's bag", "Whose bag is this It's Nam's sister's backpack", "Whose bag is this It's Nam's sister's schoolbag", "Whose bag is this It's Nam's sister's", "Whose bag is this That is Nam's sister's bag", "Whose bag is this That is Nam's sister's backpack", "Whose bag is this That is Nam's sister's schoolbag", "Whose bag is this That is Nam's sister's", "Whose bag is this That's Nam's sister's bag", "Whose bag is this That's Nam's sister's backpack", "Whose bag is this That's Nam's sister's schoolbag", "Whose bag is this That's Nam's sister's", "Whose bag is this This is Nam's sister's bag", "Whose bag is this This is Nam's sister's backpack", "Whose bag is this This is Nam's sister's schoolbag", "Whose bag is this This is Nam's sister's", "Whose bag is this It belongs to Nam's sister's bag", "Whose bag is this It belongs to Nam's sister's backpack", "Whose bag is this It belongs to Nam's sister's schoolbag", "Whose bag is this It belongs to Nam's sister's", "Whose bag is that It is Nam's sister's bag", "Whose bag is that It is Nam's sister's backpack", "Whose bag is that It is Nam's sister's schoolbag", "Whose bag is that It is Nam's sister's", "Whose bag is that It's Nam's sister's bag", "Whose bag is that It's Nam's sister's backpack", "Whose bag is that It's Nam's sister's schoolbag", "Whose bag is that It's Nam's sister's", "Whose bag is that That is Nam's sister's bag", "Whose bag is that That is Nam's sister's backpack", "Whose bag is that That is Nam's sister's schoolbag", "Whose bag is that That is Nam's sister's", "Whose bag is that That's Nam's sister's bag", "Whose bag is that That's Nam's sister's backpack", "Whose bag is that That's Nam's sister's schoolbag", "Whose bag is that That's Nam's sister's", "Whose bag is that This is Nam's sister's bag", "Whose bag is that This is Nam's sister's backpack", "Whose bag is that This is Nam's sister's schoolbag", "Whose bag is that This is Nam's sister's", "Whose bag is that It belongs to Nam's sister's bag", "Whose bag is that It belongs to Nam's sister's backpack", "Whose bag is that It belongs to Nam's sister's schoolbag", "Whose bag is that It belongs to Nam's sister's", "Whose backpack is this It is Nam's sister's bag", "Whose backpack is this It is Nam's sister's backpack", "Whose backpack is this It is Nam's sister's schoolbag", "Whose backpack is this It is Nam's sister's", "Whose backpack is this It's Nam's sister's bag", "Whose backpack is this It's Nam's sister's backpack", "Whose backpack is this It's Nam's sister's schoolbag", "Whose backpack is this It's Nam's sister's", "Whose backpack is this That is Nam's sister's bag", "Whose backpack is this That is Nam's sister's backpack", "Whose backpack is this That is Nam's sister's schoolbag", "Whose backpack is this That is Nam's sister's", "Whose backpack is this That's Nam's sister's bag", "Whose backpack is this That's Nam's sister's backpack", "Whose backpack is this That's Nam's sister's schoolbag", "Whose backpack is this That's Nam's sister's", "Whose backpack is this This is Nam's sister's bag", "Whose backpack is this This is Nam's sister's backpack", "Whose backpack is this This is Nam's sister's schoolbag", "Whose backpack is this This is Nam's sister's", "Whose backpack is this It belongs to Nam's sister's bag", "Whose backpack is this It belongs to Nam's sister's backpack", "Whose backpack is this It belongs to Nam's sister's schoolbag", "Whose backpack is this It belongs to Nam's sister's", "Whose backpack is that It is Nam's sister's bag", "Whose backpack is that It is Nam's sister's backpack", "Whose backpack is that It is Nam's sister's schoolbag", "Whose backpack is that It is Nam's sister's", "Whose backpack is that It's Nam's sister's bag", "Whose backpack is that It's Nam's sister's backpack", "Whose backpack is that It's Nam's sister's schoolbag", "Whose backpack is that It's Nam's sister's", "Whose backpack is that That is Nam's sister's bag", "Whose backpack is that That is Nam's sister's backpack", "Whose backpack is that That is Nam's sister's schoolbag", "Whose backpack is that That is Nam's sister's", "Whose backpack is that That's Nam's sister's bag", "Whose backpack is that That's Nam's sister's backpack", "Whose backpack is that That's Nam's sister's schoolbag", "Whose backpack is that That's Nam's sister's", "Whose backpack is that This is Nam's sister's bag", "Whose backpack is that This is Nam's sister's backpack", "Whose backpack is that This is Nam's sister's schoolbag", "Whose backpack is that This is Nam's sister's", "Whose backpack is that It belongs to Nam's sister's bag", "Whose backpack is that It belongs to Nam's sister's backpack", "Whose backpack is that It belongs to Nam's sister's schoolbag", "Whose backpack is that It belongs to Nam's sister's", "Whose schoolbag is this It is Nam's sister's bag", "Whose schoolbag is this It is Nam's sister's backpack", "Whose schoolbag is this It is Nam's sister's schoolbag", "Whose schoolbag is this It is Nam's sister's", "Whose schoolbag is this It's Nam's sister's bag", "Whose schoolbag is this It's Nam's sister's backpack", "Whose schoolbag is this It's Nam's sister's schoolbag", "Whose schoolbag is this It's Nam's sister's", "Whose schoolbag is this That is Nam's sister's bag", "Whose schoolbag is this That is Nam's sister's backpack", "Whose schoolbag is this That is Nam's sister's schoolbag", "Whose schoolbag is this That is Nam's sister's", "Whose schoolbag is this That's Nam's sister's bag", "Whose schoolbag is this That's Nam's sister's backpack", "Whose schoolbag is this That's Nam's sister's schoolbag", "Whose schoolbag is this That's Nam's sister's", "Whose schoolbag is this This is Nam's sister's bag", "Whose schoolbag is this This is Nam's sister's backpack", "Whose schoolbag is this This is Nam's sister's schoolbag", "Whose schoolbag is this This is Nam's sister's", "Whose schoolbag is this It belongs to Nam's sister's bag", "Whose schoolbag is this It belongs to Nam's sister's backpack", "Whose schoolbag is this It belongs to Nam's sister's schoolbag", "Whose schoolbag is this It belongs to Nam's sister's", "Whose schoolbag is that It is Nam's sister's bag", "Whose schoolbag is that It is Nam's sister's backpack", "Whose schoolbag is that It is Nam's sister's schoolbag", "Whose schoolbag is that It is Nam's sister's", "Whose schoolbag is that It's Nam's sister's bag", "Whose schoolbag is that It's Nam's sister's backpack", "Whose schoolbag is that It's Nam's sister's schoolbag", "Whose schoolbag is that It's Nam's sister's", "Whose schoolbag is that That is Nam's sister's bag", "Whose schoolbag is that That is Nam's sister's backpack", "Whose schoolbag is that That is Nam's sister's schoolbag", "Whose schoolbag is that That is Nam's sister's", "Whose schoolbag is that That's Nam's sister's bag", "Whose schoolbag is that That's Nam's sister's backpack", "Whose schoolbag is that That's Nam's sister's schoolbag", "Whose schoolbag is that That's Nam's sister's", "Whose schoolbag is that This is Nam's sister's bag", "Whose schoolbag is that This is Nam's sister's backpack", "Whose schoolbag is that This is Nam's sister's schoolbag", "Whose schoolbag is that This is Nam's sister's", "Whose schoolbag is that It belongs to Nam's sister's bag", "Whose schoolbag is that It belongs to Nam's sister's backpack", "Whose schoolbag is that It belongs to Nam's sister's schoolbag", "Whose schoolbag is that It belongs to Nam's sister's", "Whose is this bag It is Nam's sister's bag", "Whose is this bag It is Nam's sister's backpack", "Whose is this bag It is Nam's sister's schoolbag", "Whose is this bag It is Nam's sister's", "Whose is this bag It's Nam's sister's bag", "Whose is this bag It's Nam's sister's backpack", "Whose is this bag It's Nam's sister's schoolbag", "Whose is this bag It's Nam's sister's", "Whose is this backpack It is Nam's sister's bag", "Whose is this backpack It is Nam's sister's backpack", "Whose is this backpack It is Nam's sister's schoolbag", "Whose is this backpack It is Nam's sister's", "Whose is this backpack It's Nam's sister's bag", "Whose is this backpack It's Nam's sister's backpack", "Whose is this backpack It's Nam's sister's schoolbag", "Whose is this backpack It's Nam's sister's", "Whose is this schoolbag It is Nam's sister's bag", "Whose is this schoolbag It is Nam's sister's backpack", "Whose is this schoolbag It is Nam's sister's schoolbag", "Whose is this schoolbag It is Nam's sister's", "Whose is this schoolbag It's Nam's sister's bag", "Whose is this schoolbag It's Nam's sister's backpack", "Whose is this schoolbag It's Nam's sister's schoolbag", "Whose is this schoolbag It's Nam's sister's", "Whose bag is this It belongs to Nam's sister", "Whose bag is that It belongs to Nam's sister", "Whose backpack is this It belongs to Nam's sister", "Whose backpack is that It belongs to Nam's sister", "Whose schoolbag is this It belongs to Nam's sister", "Whose schoolbag is that It belongs to Nam's sister"],
+          "hint": "Dùng Whose và 's.",
+          "modelAnswer": "Whose bag is this? It's Nam's sister's."
         },
         {
           "prompt": "Dịch: Nhà của chúng tôi nhỏ, nhưng nhà của họ thì to.",
-          "answers": [
-            "our house is small but theirs is big",
-            "our house is small but their house is big"
-          ],
-          "hint": "Gợi ý: dùng our và theirs",
+          "answers": ["Our house is small but theirs is big", "Our house is small but theirs is large", "Our house is small but their house is big", "Our house is small but their house is large", "Our house is small and theirs is big", "Our house is small and theirs is large", "Our house is small and their house is big", "Our house is small and their house is large", "Our home is small but theirs is big", "Our home is small but theirs is large", "Our home is small but their home is big", "Our home is small but their home is large", "Our home is small and theirs is big", "Our home is small and theirs is large", "Our home is small and their home is big", "Our home is small and their home is large"],
+          "hint": "Dùng our và theirs.",
           "modelAnswer": "Our house is small, but theirs is big."
         },
         {
-          "prompt": "Dịch: Con mèo của anh ấy tên là Mimi.",
-          "answers": [
-            "his cat's name is mimi",
-            "the name of his cat is mimi",
-            "his cat is called mimi",
-            "his cat is named mimi"
-          ],
-          "hint": "Gợi ý: His cat's name ...",
-          "modelAnswer": "His cat's name is Mimi."
+          "prompt": "Dịch: Con mèo của chị ấy thích đồ chơi của nó hơn đồ chơi của tôi.",
+          "answers": ["Her cat likes its own toys more than mine", "Her cat likes its own toys more than my toys", "Her cat likes its own toys more than it likes mine", "Her cat likes its own toys more than it likes my toys", "Her cat likes its own toys better than mine", "Her cat likes its own toys better than my toys", "Her cat likes its own toys better than it likes mine", "Her cat likes its own toys better than it likes my toys", "Her cat likes its toys more than mine", "Her cat likes its toys more than my toys", "Her cat likes its toys more than it likes mine", "Her cat likes its toys more than it likes my toys", "Her cat likes its toys better than mine", "Her cat likes its toys better than my toys", "Her cat likes its toys better than it likes mine", "Her cat likes its toys better than it likes my toys", "Her cat prefers its own toys to mine", "Her cat prefers its own toys to my toys", "Her cat prefers its toys to mine", "Her cat prefers its toys to my toys"],
+          "hint": "Cần her, its và một đại từ sở hữu.",
+          "modelAnswer": "Her cat likes its toys more than mine."
         },
         {
-          "prompt": "Dịch: Đây là phòng của các con tôi.",
-          "answers": [
-            "this is my children's room",
-            "this is my kids' room"
-          ],
-          "hint": "Gợi ý: children + 's",
-          "modelAnswer": "This is my children's room."
+          "prompt": "Dịch: Đây là phòng của các con tôi, và kia là phòng của bố mẹ tôi.",
+          "answers": ["This is my children's bed room and that is my parents' bed room", "This is my children's bed room and that is my parents' bed", "This is my children's bed room and that is my parents' room", "This is my children's bed room and that is my parents'", "This is my children's bed room and that's my parents' bed room", "This is my children's bed room and that's my parents' bed", "This is my children's bed room and that's my parents' room", "This is my children's bed room and that's my parents'", "This is my children's bed room. that is my parents' bed room", "This is my children's bed room. that is my parents' bed", "This is my children's bed room. that is my parents' room", "This is my children's bed room. that is my parents'", "This is my children's bed room. that's my parents' bed room", "This is my children's bed room. that's my parents' bed", "This is my children's bed room. that's my parents' room", "This is my children's bed room. that's my parents'", "This is my children's bed room but that is my parents' bed room", "This is my children's bed room but that is my parents' bed", "This is my children's bed room but that is my parents' room", "This is my children's bed room but that is my parents'", "This is my children's bed room but that's my parents' bed room", "This is my children's bed room but that's my parents' bed", "This is my children's bed room but that's my parents' room", "This is my children's bed room but that's my parents'", "This is my children's bed room, that is my parents' bed room", "This is my children's bed room, that is my parents' bed", "This is my children's bed room, that is my parents' room", "This is my children's bed room, that is my parents'", "This is my children's bed room, that's my parents' bed room", "This is my children's bed room, that's my parents' bed", "This is my children's bed room, that's my parents' room", "This is my children's bed room, that's my parents'", "This is my children's room and that is my parents' bed room", "This is my children's room and that is my parents' bed", "This is my children's room and that is my parents' room", "This is my children's room and that is my parents'", "This is my children's room and that's my parents' bed room", "This is my children's room and that's my parents' bed", "This is my children's room and that's my parents' room", "This is my children's room and that's my parents'", "This is my children's room. that is my parents' bed room", "This is my children's room. that is my parents' bed", "This is my children's room. that is my parents' room", "This is my children's room. that is my parents'", "This is my children's room. that's my parents' bed room", "This is my children's room. that's my parents' bed", "This is my children's room. that's my parents' room", "This is my children's room. that's my parents'", "This is my children's room but that is my parents' bed room", "This is my children's room but that is my parents' bed", "This is my children's room but that is my parents' room", "This is my children's room but that is my parents'", "This is my children's room but that's my parents' bed room", "This is my children's room but that's my parents' bed", "This is my children's room but that's my parents' room", "This is my children's room but that's my parents'", "This is my children's room, that is my parents' bed room", "This is my children's room, that is my parents' bed", "This is my children's room, that is my parents' room", "This is my children's room, that is my parents'", "This is my children's room, that's my parents' bed room", "This is my children's room, that's my parents' bed", "This is my children's room, that's my parents' room", "This is my children's room, that's my parents'", "This is my kids' bed room and that is my parents' bed room", "This is my kids' bed room and that is my parents' bed", "This is my kids' bed room and that is my parents' room", "This is my kids' bed room and that is my parents'", "This is my kids' bed room and that's my parents' bed room", "This is my kids' bed room and that's my parents' bed", "This is my kids' bed room and that's my parents' room", "This is my kids' bed room and that's my parents'", "This is my kids' bed room. that is my parents' bed room", "This is my kids' bed room. that is my parents' bed", "This is my kids' bed room. that is my parents' room", "This is my kids' bed room. that is my parents'", "This is my kids' bed room. that's my parents' bed room", "This is my kids' bed room. that's my parents' bed", "This is my kids' bed room. that's my parents' room", "This is my kids' bed room. that's my parents'", "This is my kids' bed room but that is my parents' bed room", "This is my kids' bed room but that is my parents' bed", "This is my kids' bed room but that is my parents' room", "This is my kids' bed room but that is my parents'", "This is my kids' bed room but that's my parents' bed room", "This is my kids' bed room but that's my parents' bed", "This is my kids' bed room but that's my parents' room", "This is my kids' bed room but that's my parents'", "This is my kids' bed room, that is my parents' bed room", "This is my kids' bed room, that is my parents' bed", "This is my kids' bed room, that is my parents' room", "This is my kids' bed room, that is my parents'", "This is my kids' bed room, that's my parents' bed room", "This is my kids' bed room, that's my parents' bed", "This is my kids' bed room, that's my parents' room", "This is my kids' bed room, that's my parents'", "This is my kids' room and that is my parents' bed room", "This is my kids' room and that is my parents' bed", "This is my kids' room and that is my parents' room", "This is my kids' room and that is my parents'", "This is my kids' room and that's my parents' bed room", "This is my kids' room and that's my parents' bed", "This is my kids' room and that's my parents' room", "This is my kids' room and that's my parents'", "This is my kids' room. that is my parents' bed room", "This is my kids' room. that is my parents' bed", "This is my kids' room. that is my parents' room", "This is my kids' room. that is my parents'", "This is my kids' room. that's my parents' bed room", "This is my kids' room. that's my parents' bed", "This is my kids' room. that's my parents' room", "This is my kids' room. that's my parents'", "This is my kids' room but that is my parents' bed room", "This is my kids' room but that is my parents' bed", "This is my kids' room but that is my parents' room", "This is my kids' room but that is my parents'", "This is my kids' room but that's my parents' bed room", "This is my kids' room but that's my parents' bed", "This is my kids' room but that's my parents' room", "This is my kids' room but that's my parents'", "This is my kids' room, that is my parents' bed room", "This is my kids' room, that is my parents' bed", "This is my kids' room, that is my parents' room", "This is my kids' room, that is my parents'", "This is my kids' room, that's my parents' bed room", "This is my kids' room, that's my parents' bed", "This is my kids' room, that's my parents' room", "This is my kids' room, that's my parents'"],
+          "hint": "children + 's, parents + '.",
+          "modelAnswer": "This is my children's room, and that is my parents' room."
+        },
+        {
+          "prompt": "Dịch: Tên của mèo của anh ấy là Mimi, còn tên của mèo của tôi là Kiki.",
+          "answers": ["His cat's name is Mimi and my cat's name is Kiki", "His cat's name is Mimi and mine is Kiki", "His cat's name is Mimi but my cat's name is Kiki", "His cat's name is Mimi but mine is Kiki", "His cat's name is Mimi while my cat's name is Kiki", "His cat's name is Mimi while mine is Kiki", "His cat's name is Mimi, my cat's name is Kiki", "His cat's name is Mimi, mine is Kiki", "The name of his cat is Mimi and the name of my cat is Kiki", "The name of his cat is Mimi but the name of my cat is Kiki", "The name of his cat is Mimi while the name of my cat is Kiki", "The name of his cat is Mimi, the name of my cat is Kiki", "His cat is called Mimi and mine is called Kiki", "His cat is named Mimi and mine is named Kiki"],
+          "hint": "Dùng 's và đại từ sở hữu cho vế sau.",
+          "modelAnswer": "His cat's name is Mimi, and mine is Kiki."
         }
       ]
     }

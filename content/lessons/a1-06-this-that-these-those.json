@@ -4,7 +4,7 @@
   "title": "Bài 06: Từ chỉ định: this, that, these, those",
   "level": "A1",
   "order": 6,
-  "version": 1,
+  "version": 2,
   "sections": [
     {
       "type": "text",
@@ -468,58 +468,58 @@
     {
       "type": "fill",
       "difficulty": "medium",
-      "title": "Cấp 3 · Điền từ",
-      "instruction": "Gõ this, that, these hoặc those vào ô trống.",
+      "title": "Cấp 3 · Điền từ theo ngữ cảnh",
+      "instruction": "Gõ this, that, these, those (hoặc it / they ở câu trả lời). Không có chữ (gần) / (xa) trong ngoặc: hãy tìm manh mối trong câu như here, over there, is, are, people, water, thời gian.",
       "items": [
         {
-          "prompt": "___ book is interesting. (gần)",
+          "prompt": "Look at ___ birds over there. They are flying south.",
+          "answers": ["those"],
+          "explanation": "over there = xa; birds số nhiều → those."
+        },
+        {
+          "prompt": "___ water in my glass here is too cold.",
           "answers": ["this"],
-          "explanation": "Gần + book (1 cuốn) → this."
+          "explanation": "here = gần; water không đếm được, coi như số ít → this."
         },
         {
-          "prompt": "___ house is very big. (xa)",
-          "answers": ["that"],
-          "explanation": "Xa + house (1 cái) → that."
-        },
-        {
-          "prompt": "___ flowers are beautiful. (gần)",
+          "prompt": "A: What are ___? (A cầm mấy chiếc chìa khóa trong tay) B: They are my keys.",
           "answers": ["these"],
-          "explanation": "Gần + flowers (nhiều) → these."
+          "explanation": "Vật ở gần tay A, số nhiều (They are) → these."
         },
         {
-          "prompt": "___ cars are expensive. (xa)",
-          "answers": ["those"],
-          "explanation": "Xa + cars (nhiều) → those."
-        },
-        {
-          "prompt": "What are ___? — They are keys. (chìa khóa trong tay bạn)",
-          "answers": ["these"],
-          "explanation": "are + They (nhiều), trong tay (gần) → these."
-        },
-        {
-          "prompt": "Can you see ___ mountains? They are very far.",
-          "answers": ["those"],
-          "explanation": "mountains số nhiều, very far (rất xa) → those."
-        },
-        {
-          "prompt": "___ water is cold. (cốc nước bạn đang cầm)",
+          "prompt": "I’m very busy ___ week, but next week I’ll be free.",
           "answers": ["this"],
-          "explanation": "water không đếm được nên dùng như số ít; gần → this."
+          "explanation": "Tuần hiện tại → this week."
         },
         {
-          "prompt": "Who are ___ people over there?",
+          "prompt": "In ___ days, people wrote letters. Now everyone uses email.",
           "answers": ["those"],
-          "explanation": "people là số nhiều, over there = xa → those."
+          "explanation": "Thời gian đã qua, đã xa → those days."
         },
         {
-          "prompt": "I'm reading ___ book now. It's in my hand.",
+          "prompt": "A: Are these your shoes? B: Yes, ___ are.",
+          "answers": ["they", "these"],
+          "explanation": "Trả lời câu hỏi với these dùng they, không lặp these."
+        },
+        {
+          "prompt": "A: Is that your bike over there? B: No, ___ isn’t. Mine is red.",
+          "answers": ["it", "that"],
+          "explanation": "Trả lời câu hỏi với that dùng it."
+        },
+        {
+          "prompt": "___ people over there are my cousins.",
+          "answers": ["those"],
+          "explanation": "people là số nhiều; over there = xa → those."
+        },
+        {
+          "prompt": "Hello, ___ is Minh speaking. Is Lan at home?",
           "answers": ["this"],
-          "explanation": "in my hand (gần) + book (1 cuốn) → this."
+          "explanation": "Trên điện thoại, tự giới thiệu bằng This is…"
         },
         {
-          "prompt": "In ___ days, my grandfather was a farmer. (hồi đó)",
-          "answers": ["those"],
-          "explanation": "Thời gian xa trong quá khứ, days số nhiều → in those days."
+          "prompt": "A: I passed the driving test! B: ___ is great news!",
+          "answers": ["that", "it", "this"],
+          "explanation": "Phản hồi điều người khác vừa nói thường dùng That (Hello, it is/this is cũng gặp)."
         }
       ]
     },
@@ -527,153 +527,162 @@
       "type": "fix",
       "difficulty": "medium",
       "title": "Cấp 4 · Tìm và sửa lỗi",
-      "instruction": "Mỗi câu có đúng 1 từ sai. Bấm vào từ sai để xem đáp án.",
+      "instruction": "Mỗi câu có đúng một từ sai. Chạm vào từ sai rồi gõ cách sửa. Hãy kiểm tra cả danh từ lẫn động từ trong câu: ba thứ phải cùng số ít hoặc cùng số nhiều.",
       "items": [
         {
-          "sentence": "This books are very old.",
-          "wrongIndex": 0,
-          "correction": "These",
-          "explanation": "books và are đều là số nhiều → These books."
-        },
-        {
-          "sentence": "Those car is very fast.",
-          "wrongIndex": 0,
-          "correction": "That",
-          "explanation": "car và is đều là số ít → That car."
-        },
-        {
-          "sentence": "Those is my house over there.",
-          "wrongIndex": 0,
-          "correction": "That",
-          "explanation": "is là số ít → That is my house."
-        },
-        {
-          "sentence": "Look at that birds in the sky!",
-          "wrongIndex": 2,
-          "correction": "those",
-          "explanation": "birds số nhiều → those birds."
-        },
-        {
-          "sentence": "These water is very cold.",
+          "sentence": "These water is very dirty, so don’t drink it.",
           "wrongIndex": 0,
           "correction": "This",
-          "explanation": "water không đếm được, luôn dùng this / that."
+          "accepted": ["This", "This water is very dirty, so don’t drink it."],
+          "explanation": "water không đếm được, đi với is → This water."
         },
         {
-          "sentence": "Is that your bag? — Yes, that is.",
-          "wrongIndex": 6,
-          "correction": "it",
-          "explanation": "Câu trả lời dùng it: Yes, it is."
-        },
-        {
-          "sentence": "What are these? — These are pencils.",
+          "sentence": "Those shoes over there is too expensive for me.",
           "wrongIndex": 4,
-          "correction": "They",
-          "explanation": "Câu trả lời dùng they: They are pencils."
+          "correction": "are",
+          "accepted": ["are", "Those shoes over there are too expensive for me."],
+          "explanation": "shoes là số nhiều nên dùng are."
         },
         {
-          "sentence": "This children are my students.",
-          "wrongIndex": 0,
-          "correction": "These",
-          "explanation": "children là số nhiều → These children."
+          "sentence": "Look at this men near the door. They are waiters.",
+          "wrongIndex": 2,
+          "correction": "these",
+          "accepted": ["these", "those", "Look at these men near the door. They are waiters.", "Look at those men near the door. They are waiters."],
+          "explanation": "men là số nhiều → these men (hoặc those men)."
         },
         {
-          "sentence": "Do you remember this summer we went to Da Lat ten years ago?",
+          "sentence": "A: Are these your keys? B: Yes, it are.",
+          "wrongIndex": 7,
+          "correction": "they",
+          "accepted": ["they", "A: Are these your keys? B: Yes, they are."],
+          "explanation": "Trả lời câu hỏi số nhiều dùng they: Yes, they are."
+        },
+        {
+          "sentence": "A: Is that your bag? B: No, they isn’t.",
+          "wrongIndex": 7,
+          "correction": "it",
+          "accepted": ["it", "A: Is that your bag? B: No, it isn’t."],
+          "explanation": "bag là một vật (số ít): trả lời dùng it: No, it isn’t."
+        },
+        {
+          "sentence": "I’m very busy these week.",
           "wrongIndex": 3,
-          "correction": "that",
-          "explanation": "Chuyện đã qua lâu rồi (ten years ago) → that summer."
+          "correction": "this",
+          "accepted": ["this", "I’m very busy this week."],
+          "explanation": "week là số ít → this week."
+        },
+        {
+          "sentence": "In that days, we didn’t have mobile phones.",
+          "wrongIndex": 1,
+          "correction": "those",
+          "accepted": ["those", "In those days, we didn’t have mobile phones."],
+          "explanation": "days là số nhiều → those days."
+        },
+        {
+          "sentence": "Hello, I is Minh speaking.",
+          "wrongIndex": 1,
+          "correction": "this",
+          "accepted": ["this", "Hello, this is Minh speaking."],
+          "explanation": "Trên điện thoại tự giới thiệu bằng This is…, không dùng I is."
+        },
+        {
+          "sentence": "This people over there are very friendly.",
+          "wrongIndex": 0,
+          "correction": "Those",
+          "accepted": ["Those", "Those people over there are very friendly."],
+          "explanation": "people là số nhiều, over there = xa → Those people."
         }
       ]
     },
     {
       "type": "order",
       "difficulty": "hard",
-      "title": "Cấp 5 · Sắp xếp câu",
-      "instruction": "Bấm lần lượt các từ để tạo câu đúng. Bấm vào từ đã chọn để bỏ ra.",
+      "title": "Cấp 5 · Sắp xếp câu dài",
+      "instruction": "Bấm lần lượt các ô để tạo câu đúng. Câu dài hơn: hãy chọn this / that / these / those theo khoảng cách và số lượng trước.",
       "items": [
         {
-          "prompt": "Câu kết thúc bằng dấu \".\"",
-          "words": ["is", "This", "pen", "my"],
-          "answer": "This is my pen.",
-          "explanation": "This is… dùng để giới thiệu 1 vật ở gần: This is my pen."
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["Are", "those", "your", "friends", "over", "there", "?"],
+          "answer": "Are those your friends over there?",
+          "alsoAccept": ["Are those over there your friends?"],
+          "explanation": "Over there = xa, friends = số nhiều → those. Câu hỏi: Are + those + …?"
         },
         {
-          "prompt": "Câu kết thúc bằng dấu \".\"",
-          "words": ["books", "These", "new", "are"],
-          "answer": "These books are new.",
-          "alsoAccept": ["These are new books."],
-          "explanation": "books số nhiều, động từ are → These books are new. (Bản HTML cũ cũng chấp nhận: These are new books.)"
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["These", "books", "on", "the", "desk", "are", "very", "old"],
+          "answer": "These books on the desk are very old.",
+          "explanation": "books số nhiều, ở gần (on the desk) → These books … are."
         },
         {
-          "prompt": "Câu kết thúc bằng dấu \"?\"",
-          "words": ["that", "Who", "man", "is"],
-          "answer": "Who is that man?",
-          "explanation": "man là 1 người, động từ is → Who is that man?"
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["Is", "that", "man", "over", "there", "your", "English", "teacher", "?"],
+          "answer": "Is that man over there your English teacher?",
+          "explanation": "man số ít, over there = xa → that man; câu hỏi dùng Is."
         },
         {
-          "prompt": "Câu kết thúc bằng dấu \"?\"",
-          "words": ["your", "Are", "shoes", "those"],
-          "answer": "Are those your shoes?",
-          "explanation": "shoes số nhiều, động từ are → Are those your shoes?"
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["In those days", "we", "had", "no phones"],
+          "answer": "In those days, we had no phones.",
+          "alsoAccept": ["We had no phones in those days."],
+          "explanation": "Thời gian đã qua → those days; phần giữa câu giữ nguyên."
         },
         {
-          "prompt": "Câu kết thúc bằng dấu \".\"",
-          "words": ["was", "That", "great", "a", "day"],
-          "answer": "That was a great day.",
-          "explanation": "was và day là số ít → That was a great day."
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["Hello,", "this", "is", "Minh.", "Is", "that", "Lan", "?"],
+          "answer": "Hello, this is Minh. Is that Lan?",
+          "alsoAccept": ["Hello, is that Lan? This is Minh."],
+          "explanation": "Trên điện thoại: This is… (tôi là), Is that…? (có phải … không)."
         },
         {
-          "prompt": "Câu kết thúc bằng dấu \".\"",
-          "words": ["people", "kind", "Those", "very", "are"],
-          "answer": "Those people are very kind.",
-          "explanation": "people là số nhiều, động từ are → Those people are very kind."
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["Those", "are", "not", "my", "shoes", "but", "these", "are", "mine"],
+          "answer": "Those are not my shoes, but these are mine.",
+          "alsoAccept": ["These are not my shoes, but those are mine.", "These are mine, but those are not my shoes."],
+          "explanation": "those (xa) và these (gần) đều đứng một mình, mỗi vế dùng are."
         }
       ]
     },
     {
       "type": "translate",
       "difficulty": "hard",
-      "title": "Cấp 6 · Tự viết câu (khó)",
-      "instruction": "Dịch câu tiếng Việt sang tiếng Anh.",
+      "title": "Cấp 6 · Dịch câu dài",
+      "instruction": "Dịch sang tiếng Anh. Mỗi câu có nhiều vế: chọn this / that / these / those đúng ở từng vế, và nhớ trả lời bằng it / they khi cần. Gợi ý rất ngắn.",
       "items": [
         {
-          "prompt": "Đây là bố tôi.",
-          "answers": ["this is my father", "this is my dad"],
-          "modelAnswer": "This is my father."
+          "prompt": "Những chiếc áo kia đắt, nhưng những chiếc áo này rẻ.",
+          "answers": ["Those shirts are expensive, but these shirts are cheap", "Those shirts are expensive, but these jackets are cheap", "Those shirts are expensive, but these clothes are cheap", "Those shirts are expensive, but these T-shirts are cheap", "Those shirts are expensive, but these coats are cheap", "Those shirts are expensive, but these dresses are cheap", "Those shirts are expensive, but these ones are cheap", "Those shirts are expensive, but these are cheap", "Those shirts are expensive, and these shirts are cheap", "Those shirts are expensive, and these jackets are cheap", "Those shirts are expensive, and these clothes are cheap", "Those shirts are expensive, and these T-shirts are cheap", "Those shirts are expensive, and these coats are cheap", "Those shirts are expensive, and these dresses are cheap", "Those shirts are expensive, and these ones are cheap", "Those shirts are expensive, and these are cheap", "Those shirts are expensive but these shirts are cheap", "Those shirts are expensive but these jackets are cheap", "Those shirts are expensive but these clothes are cheap", "Those shirts are expensive but these T-shirts are cheap", "Those shirts are expensive but these coats are cheap", "Those shirts are expensive but these dresses are cheap", "Those shirts are expensive but these ones are cheap", "Those shirts are expensive but these are cheap", "Those shirts are expensive and these shirts are cheap", "Those shirts are expensive and these jackets are cheap", "Those shirts are expensive and these clothes are cheap", "Those shirts are expensive and these T-shirts are cheap", "Those shirts are expensive and these coats are cheap", "Those shirts are expensive and these dresses are cheap", "Those shirts are expensive and these ones are cheap", "Those shirts are expensive and these are cheap", "Those shirts are costly, but these shirts are cheap", "Those shirts are costly, but these jackets are cheap", "Those shirts are costly, but these clothes are cheap", "Those shirts are costly, but these T-shirts are cheap", "Those shirts are costly, but these coats are cheap", "Those shirts are costly, but these dresses are cheap", "Those shirts are costly, but these ones are cheap", "Those shirts are costly, but these are cheap", "Those shirts are costly, and these shirts are cheap", "Those shirts are costly, and these jackets are cheap", "Those shirts are costly, and these clothes are cheap", "Those shirts are costly, and these T-shirts are cheap", "Those shirts are costly, and these coats are cheap", "Those shirts are costly, and these dresses are cheap", "Those shirts are costly, and these ones are cheap", "Those shirts are costly, and these are cheap", "Those shirts are costly but these shirts are cheap", "Those shirts are costly but these jackets are cheap", "Those shirts are costly but these clothes are cheap", "Those shirts are costly but these T-shirts are cheap", "Those shirts are costly but these coats are cheap", "Those shirts are costly but these dresses are cheap", "Those shirts are costly but these ones are cheap", "Those shirts are costly but these are cheap", "Those shirts are costly and these shirts are cheap", "Those shirts are costly and these jackets are cheap", "Those shirts are costly and these clothes are cheap", "Those shirts are costly and these T-shirts are cheap", "Those shirts are costly and these coats are cheap", "Those shirts are costly and these dresses are cheap", "Those shirts are costly and these ones are cheap", "Those shirts are costly and these are cheap", "Those shirts are pricey, but these shirts are cheap", "Those shirts are pricey, but these jackets are cheap", "Those shirts are pricey, but these clothes are cheap", "Those shirts are pricey, but these T-shirts are cheap", "Those shirts are pricey, but these coats are cheap", "Those shirts are pricey, but these dresses are cheap", "Those shirts are pricey, but these ones are cheap", "Those shirts are pricey, but these are cheap", "Those shirts are pricey, and these shirts are cheap", "Those shirts are pricey, and these jackets are cheap", "Those shirts are pricey, and these clothes are cheap", "Those shirts are pricey, and these T-shirts are cheap", "Those shirts are pricey, and these coats are cheap", "Those shirts are pricey, and these dresses are cheap", "Those shirts are pricey, and these ones are cheap", "Those shirts are pricey, and these are cheap", "Those shirts are pricey but these shirts are cheap", "Those shirts are pricey but these jackets are cheap", "Those shirts are pricey but these clothes are cheap", "Those shirts are pricey but these T-shirts are cheap", "Those shirts are pricey but these coats are cheap", "Those shirts are pricey but these dresses are cheap", "Those shirts are pricey but these ones are cheap", "Those shirts are pricey but these are cheap", "Those shirts are pricey and these shirts are cheap", "Those shirts are pricey and these jackets are cheap", "Those shirts are pricey and these clothes are cheap", "Those shirts are pricey and these T-shirts are cheap", "Those shirts are pricey and these coats are cheap", "Those shirts are pricey and these dresses are cheap", "Those shirts are pricey and these ones are cheap", "Those shirts are pricey and these are cheap", "Those jackets are expensive, but these shirts are cheap", "Those jackets are expensive, but these jackets are cheap", "Those jackets are expensive, but these clothes are cheap", "Those jackets are expensive, but these T-shirts are cheap", "Those jackets are expensive, but these coats are cheap", "Those jackets are expensive, but these dresses are cheap", "Those jackets are expensive, but these ones are cheap", "Those jackets are expensive, but these are cheap", "Those jackets are expensive, and these shirts are cheap", "Those jackets are expensive, and these jackets are cheap", "Those jackets are expensive, and these clothes are cheap", "Those jackets are expensive, and these T-shirts are cheap", "Those jackets are expensive, and these coats are cheap", "Those jackets are expensive, and these dresses are cheap", "Those jackets are expensive, and these ones are cheap", "Those jackets are expensive, and these are cheap", "Those jackets are expensive but these shirts are cheap", "Those jackets are expensive but these jackets are cheap", "Those jackets are expensive but these clothes are cheap", "Those jackets are expensive but these T-shirts are cheap", "Those jackets are expensive but these coats are cheap", "Those jackets are expensive but these dresses are cheap", "Those jackets are expensive but these ones are cheap", "Those jackets are expensive but these are cheap", "Those jackets are expensive and these shirts are cheap", "Those jackets are expensive and these jackets are cheap", "Those jackets are expensive and these clothes are cheap", "Those jackets are expensive and these T-shirts are cheap", "Those jackets are expensive and these coats are cheap", "Those jackets are expensive and these dresses are cheap", "Those jackets are expensive and these ones are cheap", "Those jackets are expensive and these are cheap", "Those jackets are costly, but these shirts are cheap", "Those jackets are costly, but these jackets are cheap", "Those jackets are costly, but these clothes are cheap", "Those jackets are costly, but these T-shirts are cheap", "Those jackets are costly, but these coats are cheap", "Those jackets are costly, but these dresses are cheap", "Those jackets are costly, but these ones are cheap", "Those jackets are costly, but these are cheap", "Those jackets are costly, and these shirts are cheap", "Those jackets are costly, and these jackets are cheap", "Those jackets are costly, and these clothes are cheap", "Those jackets are costly, and these T-shirts are cheap", "Those jackets are costly, and these coats are cheap", "Those jackets are costly, and these dresses are cheap", "Those jackets are costly, and these ones are cheap", "Those jackets are costly, and these are cheap", "Those jackets are costly but these shirts are cheap", "Those jackets are costly but these jackets are cheap", "Those jackets are costly but these clothes are cheap", "Those jackets are costly but these T-shirts are cheap", "Those jackets are costly but these coats are cheap", "Those jackets are costly but these dresses are cheap", "Those jackets are costly but these ones are cheap", "Those jackets are costly but these are cheap", "Those jackets are costly and these shirts are cheap", "Those jackets are costly and these jackets are cheap", "Those jackets are costly and these clothes are cheap", "Those jackets are costly and these T-shirts are cheap", "Those jackets are costly and these coats are cheap", "Those jackets are costly and these dresses are cheap", "Those jackets are costly and these ones are cheap", "Those jackets are costly and these are cheap", "Those jackets are pricey, but these shirts are cheap", "Those jackets are pricey, but these jackets are cheap", "Those jackets are pricey, but these clothes are cheap", "Those jackets are pricey, but these T-shirts are cheap", "Those jackets are pricey, but these coats are cheap", "Those jackets are pricey, but these dresses are cheap", "Those jackets are pricey, but these ones are cheap", "Those jackets are pricey, but these are cheap", "Those jackets are pricey, and these shirts are cheap", "Those jackets are pricey, and these jackets are cheap", "Those jackets are pricey, and these clothes are cheap", "Those jackets are pricey, and these T-shirts are cheap", "Those jackets are pricey, and these coats are cheap", "Those jackets are pricey, and these dresses are cheap", "Those jackets are pricey, and these ones are cheap", "Those jackets are pricey, and these are cheap", "Those jackets are pricey but these shirts are cheap", "Those jackets are pricey but these jackets are cheap", "Those jackets are pricey but these clothes are cheap", "Those jackets are pricey but these T-shirts are cheap", "Those jackets are pricey but these coats are cheap", "Those jackets are pricey but these dresses are cheap", "Those jackets are pricey but these ones are cheap", "Those jackets are pricey but these are cheap", "Those jackets are pricey and these shirts are cheap", "Those jackets are pricey and these jackets are cheap", "Those jackets are pricey and these clothes are cheap", "Those jackets are pricey and these T-shirts are cheap", "Those jackets are pricey and these coats are cheap", "Those jackets are pricey and these dresses are cheap", "Those jackets are pricey and these ones are cheap", "Those jackets are pricey and these are cheap", "Those clothes are expensive, but these shirts are cheap", "Those clothes are expensive, but these jackets are cheap", "Those clothes are expensive, but these clothes are cheap", "Those clothes are expensive, but these T-shirts are cheap", "Those clothes are expensive, but these coats are cheap", "Those clothes are expensive, but these dresses are cheap", "Those clothes are expensive, but these ones are cheap", "Those clothes are expensive, but these are cheap", "Those clothes are expensive, and these shirts are cheap", "Those clothes are expensive, and these jackets are cheap", "Those clothes are expensive, and these clothes are cheap", "Those clothes are expensive, and these T-shirts are cheap", "Those clothes are expensive, and these coats are cheap", "Those clothes are expensive, and these dresses are cheap", "Those clothes are expensive, and these ones are cheap", "Those clothes are expensive, and these are cheap", "Those clothes are expensive but these shirts are cheap", "Those clothes are expensive but these jackets are cheap", "Those clothes are expensive but these clothes are cheap", "Those clothes are expensive but these T-shirts are cheap", "Those clothes are expensive but these coats are cheap", "Those clothes are expensive but these dresses are cheap", "Those clothes are expensive but these ones are cheap", "Those clothes are expensive but these are cheap", "Those clothes are expensive and these shirts are cheap", "Those clothes are expensive and these jackets are cheap", "Those clothes are expensive and these clothes are cheap", "Those clothes are expensive and these T-shirts are cheap", "Those clothes are expensive and these coats are cheap", "Those clothes are expensive and these dresses are cheap", "Those clothes are expensive and these ones are cheap", "Those clothes are expensive and these are cheap", "Those clothes are costly, but these shirts are cheap", "Those clothes are costly, but these jackets are cheap", "Those clothes are costly, but these clothes are cheap", "Those clothes are costly, but these T-shirts are cheap", "Those clothes are costly, but these coats are cheap", "Those clothes are costly, but these dresses are cheap", "Those clothes are costly, but these ones are cheap", "Those clothes are costly, but these are cheap", "Those clothes are costly, and these shirts are cheap", "Those clothes are costly, and these jackets are cheap", "Those clothes are costly, and these clothes are cheap", "Those clothes are costly, and these T-shirts are cheap", "Those clothes are costly, and these coats are cheap", "Those clothes are costly, and these dresses are cheap", "Those clothes are costly, and these ones are cheap", "Those clothes are costly, and these are cheap", "Those clothes are costly but these shirts are cheap", "Those clothes are costly but these jackets are cheap", "Those clothes are costly but these clothes are cheap", "Those clothes are costly but these T-shirts are cheap", "Those clothes are costly but these coats are cheap", "Those clothes are costly but these dresses are cheap", "Those clothes are costly but these ones are cheap", "Those clothes are costly but these are cheap", "Those clothes are costly and these shirts are cheap", "Those clothes are costly and these jackets are cheap", "Those clothes are costly and these clothes are cheap", "Those clothes are costly and these T-shirts are cheap", "Those clothes are costly and these coats are cheap", "Those clothes are costly and these dresses are cheap", "Those clothes are costly and these ones are cheap", "Those clothes are costly and these are cheap", "Those clothes are pricey, but these shirts are cheap", "Those clothes are pricey, but these jackets are cheap", "Those clothes are pricey, but these clothes are cheap", "Those clothes are pricey, but these T-shirts are cheap", "Those clothes are pricey, but these coats are cheap", "Those clothes are pricey, but these dresses are cheap", "Those clothes are pricey, but these ones are cheap", "Those clothes are pricey, but these are cheap", "Those clothes are pricey, and these shirts are cheap", "Those clothes are pricey, and these jackets are cheap", "Those clothes are pricey, and these clothes are cheap", "Those clothes are pricey, and these T-shirts are cheap", "Those clothes are pricey, and these coats are cheap", "Those clothes are pricey, and these dresses are cheap", "Those clothes are pricey, and these ones are cheap", "Those clothes are pricey, and these are cheap", "Those clothes are pricey but these shirts are cheap", "Those clothes are pricey but these jackets are cheap", "Those clothes are pricey but these clothes are cheap", "Those clothes are pricey but these T-shirts are cheap", "Those clothes are pricey but these coats are cheap", "Those clothes are pricey but these dresses are cheap", "Those clothes are pricey but these ones are cheap", "Those clothes are pricey but these are cheap", "Those clothes are pricey and these shirts are cheap", "Those clothes are pricey and these jackets are cheap", "Those clothes are pricey and these clothes are cheap", "Those clothes are pricey and these T-shirts are cheap", "Those clothes are pricey and these coats are cheap", "Those clothes are pricey and these dresses are cheap", "Those clothes are pricey and these ones are cheap", "Those clothes are pricey and these are cheap", "Those T-shirts are expensive, but these shirts are cheap", "Those T-shirts are expensive, but these jackets are cheap", "Those T-shirts are expensive, but these clothes are cheap", "Those T-shirts are expensive, but these T-shirts are cheap", "Those T-shirts are expensive, but these coats are cheap", "Those T-shirts are expensive, but these dresses are cheap", "Those T-shirts are expensive, but these ones are cheap", "Those T-shirts are expensive, but these are cheap", "Those T-shirts are expensive, and these shirts are cheap", "Those T-shirts are expensive, and these jackets are cheap", "Those T-shirts are expensive, and these clothes are cheap", "Those T-shirts are expensive, and these T-shirts are cheap", "Those T-shirts are expensive, and these coats are cheap", "Those T-shirts are expensive, and these dresses are cheap", "Those T-shirts are expensive, and these ones are cheap", "Those T-shirts are expensive, and these are cheap", "Those T-shirts are expensive but these shirts are cheap", "Those T-shirts are expensive but these jackets are cheap", "Those T-shirts are expensive but these clothes are cheap", "Those T-shirts are expensive but these T-shirts are cheap", "Those T-shirts are expensive but these coats are cheap", "Those T-shirts are expensive but these dresses are cheap", "Those T-shirts are expensive but these ones are cheap", "Those T-shirts are expensive but these are cheap", "Those T-shirts are expensive and these shirts are cheap", "Those T-shirts are expensive and these jackets are cheap", "Those T-shirts are expensive and these clothes are cheap", "Those T-shirts are expensive and these T-shirts are cheap", "Those T-shirts are expensive and these coats are cheap", "Those T-shirts are expensive and these dresses are cheap", "Those T-shirts are expensive and these ones are cheap", "Those T-shirts are expensive and these are cheap", "Those T-shirts are costly, but these shirts are cheap", "Those T-shirts are costly, but these jackets are cheap", "Those T-shirts are costly, but these clothes are cheap", "Those T-shirts are costly, but these T-shirts are cheap", "Those T-shirts are costly, but these coats are cheap", "Those T-shirts are costly, but these dresses are cheap", "Those T-shirts are costly, but these ones are cheap", "Those T-shirts are costly, but these are cheap", "Those T-shirts are costly, and these shirts are cheap", "Those T-shirts are costly, and these jackets are cheap", "Those T-shirts are costly, and these clothes are cheap", "Those T-shirts are costly, and these T-shirts are cheap", "Those T-shirts are costly, and these coats are cheap", "Those T-shirts are costly, and these dresses are cheap", "Those T-shirts are costly, and these ones are cheap", "Those T-shirts are costly, and these are cheap", "Those T-shirts are costly but these shirts are cheap", "Those T-shirts are costly but these jackets are cheap", "Those T-shirts are costly but these clothes are cheap", "Those T-shirts are costly but these T-shirts are cheap", "Those T-shirts are costly but these coats are cheap", "Those T-shirts are costly but these dresses are cheap", "Those T-shirts are costly but these ones are cheap", "Those T-shirts are costly but these are cheap", "Those T-shirts are costly and these shirts are cheap", "Those T-shirts are costly and these jackets are cheap", "Those T-shirts are costly and these clothes are cheap", "Those T-shirts are costly and these T-shirts are cheap", "Those T-shirts are costly and these coats are cheap", "Those T-shirts are costly and these dresses are cheap", "Those T-shirts are costly and these ones are cheap", "Those T-shirts are costly and these are cheap", "Those T-shirts are pricey, but these shirts are cheap", "Those T-shirts are pricey, but these jackets are cheap", "Those T-shirts are pricey, but these clothes are cheap", "Those T-shirts are pricey, but these T-shirts are cheap", "Those T-shirts are pricey, but these coats are cheap", "Those T-shirts are pricey, but these dresses are cheap", "Those T-shirts are pricey, but these ones are cheap", "Those T-shirts are pricey, but these are cheap", "Those T-shirts are pricey, and these shirts are cheap", "Those T-shirts are pricey, and these jackets are cheap", "Those T-shirts are pricey, and these clothes are cheap", "Those T-shirts are pricey, and these T-shirts are cheap", "Those T-shirts are pricey, and these coats are cheap", "Those T-shirts are pricey, and these dresses are cheap", "Those T-shirts are pricey, and these ones are cheap", "Those T-shirts are pricey, and these are cheap", "Those T-shirts are pricey but these shirts are cheap", "Those T-shirts are pricey but these jackets are cheap", "Those T-shirts are pricey but these clothes are cheap", "Those T-shirts are pricey but these T-shirts are cheap", "Those T-shirts are pricey but these coats are cheap", "Those T-shirts are pricey but these dresses are cheap", "Those T-shirts are pricey but these ones are cheap", "Those T-shirts are pricey but these are cheap", "Those T-shirts are pricey and these shirts are cheap", "Those T-shirts are pricey and these jackets are cheap", "Those T-shirts are pricey and these clothes are cheap", "Those T-shirts are pricey and these T-shirts are cheap", "Those T-shirts are pricey and these coats are cheap", "Those T-shirts are pricey and these dresses are cheap", "Those T-shirts are pricey and these ones are cheap", "Those T-shirts are pricey and these are cheap", "Those coats are expensive, but these shirts are cheap", "Those coats are expensive, but these jackets are cheap", "Those coats are expensive, but these clothes are cheap", "Those coats are expensive, but these T-shirts are cheap", "Those coats are expensive, but these coats are cheap", "Those coats are expensive, but these dresses are cheap", "Those coats are expensive, but these ones are cheap", "Those coats are expensive, but these are cheap", "Those coats are expensive, and these shirts are cheap", "Those coats are expensive, and these jackets are cheap", "Those coats are expensive, and these clothes are cheap", "Those coats are expensive, and these T-shirts are cheap", "Those coats are expensive, and these coats are cheap", "Those coats are expensive, and these dresses are cheap", "Those coats are expensive, and these ones are cheap", "Those coats are expensive, and these are cheap", "Those coats are expensive but these shirts are cheap", "Those coats are expensive but these jackets are cheap", "Those coats are expensive but these clothes are cheap", "Those coats are expensive but these T-shirts are cheap", "Those coats are expensive but these coats are cheap", "Those coats are expensive but these dresses are cheap", "Those coats are expensive but these ones are cheap", "Those coats are expensive but these are cheap", "Those coats are expensive and these shirts are cheap", "Those coats are expensive and these jackets are cheap", "Those coats are expensive and these clothes are cheap", "Those coats are expensive and these T-shirts are cheap", "Those coats are expensive and these coats are cheap", "Those coats are expensive and these dresses are cheap", "Those coats are expensive and these ones are cheap", "Those coats are expensive and these are cheap", "Those coats are costly, but these shirts are cheap", "Those coats are costly, but these jackets are cheap", "Those coats are costly, but these clothes are cheap", "Those coats are costly, but these T-shirts are cheap", "Those coats are costly, but these coats are cheap", "Those coats are costly, but these dresses are cheap", "Those coats are costly, but these ones are cheap", "Those coats are costly, but these are cheap", "Those coats are costly, and these shirts are cheap", "Those coats are costly, and these jackets are cheap", "Those coats are costly, and these clothes are cheap", "Those coats are costly, and these T-shirts are cheap", "Those coats are costly, and these coats are cheap", "Those coats are costly, and these dresses are cheap", "Those coats are costly, and these ones are cheap", "Those coats are costly, and these are cheap", "Those coats are costly but these shirts are cheap", "Those coats are costly but these jackets are cheap", "Those coats are costly but these clothes are cheap", "Those coats are costly but these T-shirts are cheap", "Those coats are costly but these coats are cheap", "Those coats are costly but these dresses are cheap", "Those coats are costly but these ones are cheap", "Those coats are costly but these are cheap", "Those coats are costly and these shirts are cheap", "Those coats are costly and these jackets are cheap", "Those coats are costly and these clothes are cheap", "Those coats are costly and these T-shirts are cheap", "Those coats are costly and these coats are cheap", "Those coats are costly and these dresses are cheap", "Those coats are costly and these ones are cheap", "Those coats are costly and these are cheap", "Those coats are pricey, but these shirts are cheap", "Those coats are pricey, but these jackets are cheap", "Those coats are pricey, but these clothes are cheap", "Those coats are pricey, but these T-shirts are cheap", "Those coats are pricey, but these coats are cheap", "Those coats are pricey, but these dresses are cheap", "Those coats are pricey, but these ones are cheap", "Those coats are pricey, but these are cheap", "Those coats are pricey, and these shirts are cheap", "Those coats are pricey, and these jackets are cheap", "Those coats are pricey, and these clothes are cheap", "Those coats are pricey, and these T-shirts are cheap", "Those coats are pricey, and these coats are cheap", "Those coats are pricey, and these dresses are cheap", "Those coats are pricey, and these ones are cheap", "Those coats are pricey, and these are cheap", "Those coats are pricey but these shirts are cheap", "Those coats are pricey but these jackets are cheap", "Those coats are pricey but these clothes are cheap", "Those coats are pricey but these T-shirts are cheap", "Those coats are pricey but these coats are cheap", "Those coats are pricey but these dresses are cheap", "Those coats are pricey but these ones are cheap", "Those coats are pricey but these are cheap", "Those coats are pricey and these shirts are cheap", "Those coats are pricey and these jackets are cheap", "Those coats are pricey and these clothes are cheap", "Those coats are pricey and these T-shirts are cheap", "Those coats are pricey and these coats are cheap", "Those coats are pricey and these dresses are cheap", "Those coats are pricey and these ones are cheap", "Those coats are pricey and these are cheap", "Those dresses are expensive, but these shirts are cheap", "Those dresses are expensive, but these jackets are cheap", "Those dresses are expensive, but these clothes are cheap", "Those dresses are expensive, but these T-shirts are cheap", "Those dresses are expensive, but these coats are cheap", "Those dresses are expensive, but these dresses are cheap", "Those dresses are expensive, but these ones are cheap", "Those dresses are expensive, but these are cheap", "Those dresses are expensive, and these shirts are cheap", "Those dresses are expensive, and these jackets are cheap", "Those dresses are expensive, and these clothes are cheap", "Those dresses are expensive, and these T-shirts are cheap", "Those dresses are expensive, and these coats are cheap", "Those dresses are expensive, and these dresses are cheap", "Those dresses are expensive, and these ones are cheap", "Those dresses are expensive, and these are cheap", "Those dresses are expensive but these shirts are cheap", "Those dresses are expensive but these jackets are cheap", "Those dresses are expensive but these clothes are cheap", "Those dresses are expensive but these T-shirts are cheap", "Those dresses are expensive but these coats are cheap", "Those dresses are expensive but these dresses are cheap", "Those dresses are expensive but these ones are cheap", "Those dresses are expensive but these are cheap", "Those dresses are expensive and these shirts are cheap", "Those dresses are expensive and these jackets are cheap", "Those dresses are expensive and these clothes are cheap", "Those dresses are expensive and these T-shirts are cheap", "Those dresses are expensive and these coats are cheap", "Those dresses are expensive and these dresses are cheap", "Those dresses are expensive and these ones are cheap", "Those dresses are expensive and these are cheap", "Those dresses are costly, but these shirts are cheap", "Those dresses are costly, but these jackets are cheap", "Those dresses are costly, but these clothes are cheap", "Those dresses are costly, but these T-shirts are cheap", "Those dresses are costly, but these coats are cheap", "Those dresses are costly, but these dresses are cheap", "Those dresses are costly, but these ones are cheap", "Those dresses are costly, but these are cheap", "Those dresses are costly, and these shirts are cheap", "Those dresses are costly, and these jackets are cheap", "Those dresses are costly, and these clothes are cheap", "Those dresses are costly, and these T-shirts are cheap", "Those dresses are costly, and these coats are cheap", "Those dresses are costly, and these dresses are cheap", "Those dresses are costly, and these ones are cheap", "Those dresses are costly, and these are cheap", "Those dresses are costly but these shirts are cheap", "Those dresses are costly but these jackets are cheap", "Those dresses are costly but these clothes are cheap", "Those dresses are costly but these T-shirts are cheap", "Those dresses are costly but these coats are cheap", "Those dresses are costly but these dresses are cheap", "Those dresses are costly but these ones are cheap", "Those dresses are costly but these are cheap", "Those dresses are costly and these shirts are cheap", "Those dresses are costly and these jackets are cheap", "Those dresses are costly and these clothes are cheap", "Those dresses are costly and these T-shirts are cheap", "Those dresses are costly and these coats are cheap", "Those dresses are costly and these dresses are cheap", "Those dresses are costly and these ones are cheap", "Those dresses are costly and these are cheap", "Those dresses are pricey, but these shirts are cheap", "Those dresses are pricey, but these jackets are cheap", "Those dresses are pricey, but these clothes are cheap", "Those dresses are pricey, but these T-shirts are cheap", "Those dresses are pricey, but these coats are cheap", "Those dresses are pricey, but these dresses are cheap", "Those dresses are pricey, but these ones are cheap", "Those dresses are pricey, but these are cheap", "Those dresses are pricey, and these shirts are cheap", "Those dresses are pricey, and these jackets are cheap", "Those dresses are pricey, and these clothes are cheap", "Those dresses are pricey, and these T-shirts are cheap", "Those dresses are pricey, and these coats are cheap", "Those dresses are pricey, and these dresses are cheap", "Those dresses are pricey, and these ones are cheap", "Those dresses are pricey, and these are cheap", "Those dresses are pricey but these shirts are cheap", "Those dresses are pricey but these jackets are cheap", "Those dresses are pricey but these clothes are cheap", "Those dresses are pricey but these T-shirts are cheap", "Those dresses are pricey but these coats are cheap", "Those dresses are pricey but these dresses are cheap", "Those dresses are pricey but these ones are cheap", "Those dresses are pricey but these are cheap", "Those dresses are pricey and these shirts are cheap", "Those dresses are pricey and these jackets are cheap", "Those dresses are pricey and these clothes are cheap", "Those dresses are pricey and these T-shirts are cheap", "Those dresses are pricey and these coats are cheap", "Those dresses are pricey and these dresses are cheap", "Those dresses are pricey and these ones are cheap", "Those dresses are pricey and these are cheap"],
+          "hint": "shirts; expensive / cheap",
+          "modelAnswer": "Those shirts are expensive, but these shirts are cheap."
         },
         {
-          "prompt": "Những quả táo kia rất đỏ.",
-          "answers": ["those apples are very red"],
-          "modelAnswer": "Those apples are very red."
+          "prompt": "Ai là người đàn ông kia? Ông ấy là giáo viên tiếng Anh của tôi.",
+          "answers": ["Who is that man He is my English teacher", "Who is that man He's my English teacher", "Who is that man That man is my English teacher", "Who is that man That is my English teacher", "Who is that man That's my English teacher", "Who's that man He is my English teacher", "Who's that man He's my English teacher", "Who's that man That man is my English teacher", "Who's that man That is my English teacher", "Who's that man That's my English teacher"],
+          "hint": "Who + is + …?",
+          "modelAnswer": "Who is that man? He is my English teacher."
         },
         {
-          "prompt": "Mấy cái bút này là của bạn phải không?",
-          "answers": ["are these your pens", "are these pens yours"],
-          "modelAnswer": "Are these your pens?"
+          "prompt": "Dạo này tôi rất bận, nhưng tuần này tôi rảnh.",
+          "answers": ["These days I am very busy but this week I am free", "These days I am very busy but this week I'm free", "These days I am very busy and this week I am free", "These days I am very busy and this week I'm free", "These days I'm very busy but this week I am free", "These days I'm very busy but this week I'm free", "These days I'm very busy and this week I am free", "These days I'm very busy and this week I'm free", "These days I am very busy but I am free this week", "These days I am very busy but I'm free this week", "These days I am very busy and I am free this week", "These days I am very busy and I'm free this week", "These days I'm very busy but I am free this week", "These days I'm very busy but I'm free this week", "These days I'm very busy and I am free this week", "These days I'm very busy and I'm free this week"],
+          "hint": "These days / this week",
+          "modelAnswer": "These days I am very busy, but this week I am free."
         },
         {
-          "prompt": "Cái túi kia màu gì?",
-          "answers": ["what colour is that bag", "what color is that bag"],
-          "modelAnswer": "What colour is that bag?"
+          "prompt": "Kia có phải là những quả táo của bạn không? – Vâng, đúng thế.",
+          "answers": ["Are those your apples Yes they are", "Are those your apples Yes those are", "Are those your apples Yes they are my apples", "Are those your apples Yes that's right", "Are those your apples Yes, they are", "Are those your apples Yes, those are", "Are those your apples Yes, they are my apples", "Are those your apples Yes, that's right", "Are those apples yours Yes they are", "Are those apples yours Yes those are", "Are those apples yours Yes that's right", "Are those apples yours Yes, they are", "Are those apples yours Yes, those are", "Are those apples yours Yes, that's right"],
+          "hint": "Trả lời bằng they",
+          "modelAnswer": "Are those your apples? Yes, they are."
         },
         {
-          "prompt": "Tuần này tôi rất bận.",
-          "answers": [
-            "i am very busy this week",
-            "i'm very busy this week",
-            "this week i am very busy",
-            "this week i'm very busy"
-          ],
-          "modelAnswer": "I am very busy this week."
+          "prompt": "Xin chào, Minh đây. Đây có phải là Lan không?",
+          "answers": ["Hello this is Minh Is this Lan", "Hello this is Minh Is that Lan", "Hello this is Minh speaking Is this Lan", "Hello this is Minh speaking Is that Lan", "Hello Minh speaking Is this Lan", "Hello Minh speaking Is that Lan"],
+          "hint": "Điện thoại: this is…",
+          "modelAnswer": "Hello, this is Minh. Is that Lan?"
         },
         {
-          "prompt": "Hồi đó, chúng tôi rất nghèo.",
-          "answers": [
-            "in those days we were very poor",
-            "in those days, we were very poor",
-            "we were very poor in those days"
-          ],
-          "modelAnswer": "In those days we were very poor."
+          "prompt": "Nước này sạch, nhưng những chiếc ly kia bẩn.",
+          "answers": ["This water is clean but those glasses are dirty", "This water is clean but those cups are dirty", "This water is clean but those mugs are dirty", "This water is clean and those glasses are dirty", "This water is clean and those cups are dirty", "This water is clean and those mugs are dirty"],
+          "hint": "water không đếm được",
+          "modelAnswer": "This water is clean, but those glasses are dirty."
         }
       ]
     }

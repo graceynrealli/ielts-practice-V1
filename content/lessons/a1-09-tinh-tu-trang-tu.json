@@ -4,7 +4,7 @@
   "title": "Bài 09: Tính từ và trạng từ chỉ cách thức",
   "level": "A1",
   "order": 9,
-  "version": 1,
+  "version": 2,
   "sections": [
     {
       "type": "text",
@@ -381,148 +381,148 @@
     {
       "type": "choice",
       "difficulty": "medium",
-      "title": "Cấp 3 · Chọn đáp án",
-      "instruction": "Chọn từ đúng cho chỗ trống.",
+      "title": "Cấp 3 · Chọn đáp án có bẫy",
+      "instruction": "Chọn từ đúng. Có những từ trông giống trạng từ nhưng là tính từ (friendly), và những cặp từ nghĩa khác hẳn (hard / hardly, late / lately).",
       "items": [
         {
-          "prompt": "He is a ___ driver.",
-          "options": ["careful", "carefully"],
+          "prompt": "My neighbour is very ___. She always says hello to everyone.",
+          "options": ["friendly", "friendlily", "friendlyly"],
           "answer": 0,
-          "explanation": "Trước danh từ driver dùng tính từ."
+          "explanation": "friendly có đuôi -ly nhưng là tính từ; sau is (động từ to be) dùng tính từ."
         },
         {
-          "prompt": "He drives ___.",
-          "options": ["careful", "carefully"],
+          "prompt": "He studied ___ for the exam, so he passed easily.",
+          "options": ["hard", "hardly", "hards"],
+          "answer": 0,
+          "explanation": "hard vừa là tính từ vừa là trạng từ (học chăm chỉ). hardly nghĩa là “hầu như không”."
+        },
+        {
+          "prompt": "The soup smells ___. What is in it?",
+          "options": ["good", "well", "goodly"],
+          "answer": 0,
+          "explanation": "Sau smell (có mùi) dùng tính từ: good."
+        },
+        {
+          "prompt": "She speaks English ___, so everyone understands her.",
+          "options": ["fluent", "fluently", "fluenty"],
           "answer": 1,
-          "explanation": "Mô tả cách lái (drives) dùng trạng từ."
+          "explanation": "Mô tả cách nói (speaks) dùng trạng từ: fluent → fluently."
         },
         {
-          "prompt": "Your English is very ___.",
-          "options": ["good", "well"],
-          "answer": 0,
-          "explanation": "Sau is dùng tính từ: good."
-        },
-        {
-          "prompt": "Lan speaks English very ___.",
-          "options": ["good", "well"],
+          "prompt": "I can ___ hear you. Please speak louder.",
+          "options": ["hard", "hardly", "hardily"],
           "answer": 1,
-          "explanation": "Mô tả cách nói (speaks) dùng trạng từ well."
+          "explanation": "hardly = hầu như không: I can hardly hear you."
         },
         {
-          "prompt": "The music is too ___. Please turn it down.",
-          "options": ["loud", "loudly"],
+          "prompt": "He arrived ___, so he missed the first part of the film.",
+          "options": ["late", "lately", "latly"],
           "answer": 0,
-          "explanation": "Sau is dùng tính từ: loud (to, ồn)."
+          "explanation": "Trạng từ của late là late (đến muộn). lately nghĩa là “gần đây”."
         },
         {
-          "prompt": "Please don't talk so ___. The baby is sleeping.",
-          "options": ["loud", "loudly"],
+          "prompt": "You look ___. Did you sleep well last night?",
+          "options": ["tired", "tiredly", "tire"],
+          "answer": 0,
+          "explanation": "Sau look (trông) dùng tính từ: tired."
+        },
+        {
+          "prompt": "The students listened to the teacher ___.",
+          "options": ["careful", "carefully", "carefuly"],
           "answer": 1,
-          "explanation": "Mô tả cách nói (talk) dùng trạng từ loudly."
+          "explanation": "Mô tả cách nghe (listened) dùng trạng từ; careful + ly = carefully (hai chữ l)."
         },
         {
-          "prompt": "This soup tastes ___.",
-          "options": ["delicious", "deliciously"],
+          "prompt": "I feel ___ today. I think I have a cold.",
+          "options": ["bad", "badly"],
           "answer": 0,
-          "explanation": "taste = có vị, nói về món súp, nên dùng tính từ."
+          "explanation": "Sau feel (cảm thấy) dùng tính từ: feel bad."
         },
         {
-          "prompt": "You look ___ today!",
-          "options": ["happy", "happily"],
-          "answer": 0,
-          "explanation": "look = trông có vẻ, nói về bạn, nên dùng tính từ."
-        },
-        {
-          "prompt": "She looked ___ at the photo.",
-          "options": ["careful", "carefully"],
+          "prompt": "Câu nào đúng?",
+          "options": ["He works hardly.", "He works hard.", "He works hardy."],
           "answer": 1,
-          "explanation": "look at = nhìn vào (hành động), nên dùng trạng từ."
+          "explanation": "works hard = làm việc chăm chỉ. hardly có nghĩa khác."
         },
         {
-          "prompt": "He studied ___ for the test.",
-          "options": ["hard", "hardly"],
-          "answer": 0,
-          "explanation": "hard = chăm chỉ. hardly = hầu như không, sai nghĩa."
-        },
-        {
-          "prompt": "The train arrived ___.",
-          "options": ["late", "lately"],
-          "answer": 0,
-          "explanation": "late = muộn. lately = gần đây, sai nghĩa."
-        },
-        {
-          "prompt": "She smiled at me ___.",
-          "options": ["friendly", "in a friendly way"],
+          "prompt": "Câu nào đúng?",
+          "options": ["She is a very good cook, and she cooks good.", "She is a very good cook, and she cooks well.", "She is a very well cook, and she cooks well."],
           "answer": 1,
-          "explanation": "friendly là tính từ, không mô tả được hành động smiled."
+          "explanation": "Trước danh từ cook dùng tính từ good; sau động từ cooks dùng trạng từ well."
+        },
+        {
+          "prompt": "Câu nào đúng?",
+          "options": ["He speaks very well English.", "He very well speaks English.", "He speaks English very well."],
+          "answer": 2,
+          "explanation": "Trạng từ đứng sau tân ngữ: speaks English very well."
         }
       ]
     },
     {
       "type": "fill",
       "difficulty": "medium",
-      "title": "Cấp 4 · Điền từ",
-      "instruction": "Viết dạng đúng của từ trong ngoặc: giữ nguyên tính từ hoặc đổi sang trạng từ.",
+      "title": "Cấp 4 · Điền dạng đúng",
+      "instruction": "Viết dạng đúng của từ trong ngoặc: giữ nguyên tính từ hoặc đổi sang trạng từ. Tự quyết định bằng cách xem từ đó bổ nghĩa cho danh từ, hay cho động từ.",
       "items": [
         {
-          "prompt": "The children are playing ___ in the garden. (happy)",
-          "answers": ["happily"],
-          "explanation": "Mô tả cách chơi (playing): happy → happily."
-        },
-        {
-          "prompt": "It was a ___ day. (sunny)",
-          "answers": ["sunny"],
-          "explanation": "Trước danh từ day: giữ tính từ."
-        },
-        {
-          "prompt": "The test was ___. (easy)",
+          "prompt": "The exam was not ___, so many students got low marks. (easy)",
           "answers": ["easy"],
-          "explanation": "Sau was: dùng tính từ."
+          "explanation": "Sau was (to be) dùng tính từ: easy."
         },
         {
-          "prompt": "Mai answered all the questions ___. (easy)",
+          "prompt": "She answered all the questions ___. (easy)",
           "answers": ["easily"],
-          "explanation": "Mô tả cách trả lời: easy → easily."
+          "explanation": "Mô tả cách trả lời (answered) → trạng từ: easy → easily."
         },
         {
-          "prompt": "Please close the door ___. (quiet)",
+          "prompt": "He drove ___ on the wet road. (dangerous)",
+          "answers": ["dangerously"],
+          "explanation": "Mô tả cách lái xe → trạng từ: dangerous → dangerously."
+        },
+        {
+          "prompt": "The food at this restaurant tastes ___. (wonderful)",
+          "answers": ["wonderful"],
+          "explanation": "Sau taste (có vị) dùng tính từ: wonderful."
+        },
+        {
+          "prompt": "The baby is sleeping ___. (quiet)",
           "answers": ["quietly"],
-          "explanation": "Mô tả cách đóng cửa, đứng sau tân ngữ the door."
+          "explanation": "Mô tả cách ngủ → trạng từ: quietly."
         },
         {
-          "prompt": "My dad is a ___ cook. (good)",
-          "answers": ["good"],
-          "explanation": "Trước danh từ cook (đầu bếp): tính từ good."
+          "prompt": "She smiled at me in a ___ way. (friendly)",
+          "answers": ["friendly"],
+          "explanation": "Trước danh từ way dùng tính từ; friendly không có dạng trạng từ."
         },
         {
-          "prompt": "My dad cooks very ___. (good)",
+          "prompt": "He plays the guitar ___. (good)",
           "answers": ["well"],
-          "explanation": "Mô tả cách nấu (cooks): good → well."
+          "explanation": "Trạng từ của good là well."
         },
         {
-          "prompt": "He played ___ and lost the game. (bad)",
+          "prompt": "The children were ___ when they heard the news. (happy)",
+          "answers": ["happy"],
+          "explanation": "Sau were (to be) dùng tính từ: happy."
+        },
+        {
+          "prompt": "Please speak ___. I don’t understand fast English. (slow)",
+          "answers": ["slowly"],
+          "explanation": "Mô tả cách nói (speak) → trạng từ: slowly."
+        },
+        {
+          "prompt": "The team played ___ and lost the match. (bad)",
           "answers": ["badly"],
-          "explanation": "Mô tả cách chơi: bad → badly."
+          "explanation": "Mô tả cách chơi (played) → trạng từ: bad → badly."
         },
         {
-          "prompt": "She can run very ___. (fast)",
-          "answers": ["fast"],
-          "explanation": "fast giữ nguyên khi làm trạng từ."
+          "prompt": "She looks ___ in that red dress. (beautiful)",
+          "answers": ["beautiful"],
+          "explanation": "Sau look (trông) dùng tính từ: beautiful."
         },
         {
-          "prompt": "The flowers smell ___. (sweet)",
-          "answers": ["sweet"],
-          "explanation": "smell = có mùi: dùng tính từ."
-        },
-        {
-          "prompt": "He speaks English ___. (perfect)",
-          "answers": ["perfectly"],
-          "explanation": "Mô tả cách nói, đứng sau tân ngữ English."
-        },
-        {
-          "prompt": "I don't feel ___. I think I'm sick. (good)",
-          "answers": ["well", "good"],
-          "explanation": "well ở đây là tính từ nghĩa “khỏe”. I don't feel well là cách nói chuẩn nhất."
+          "prompt": "He ran ___ to catch the bus. (fast)",
+          "answers": ["fast", "quickly"],
+          "explanation": "fast vừa là tính từ vừa là trạng từ; không có “fastly”."
         }
       ]
     },
@@ -530,138 +530,149 @@
       "type": "fix",
       "difficulty": "medium",
       "title": "Cấp 5 · Tìm lỗi sai",
-      "instruction": "Mỗi câu có một từ sai. Chạm vào từ đó.",
+      "instruction": "Mỗi câu có một từ sai. Chạm vào từ đó rồi gõ cách sửa (từ đúng hoặc cả câu đúng). Chú ý vị trí của trạng từ và những từ dễ nhầm như hard / hardly.",
       "items": [
         {
-          "sentence": "She is a girl beautiful.",
-          "wrongIndex": 4,
-          "correction": "She is a beautiful girl.",
-          "accepted": ["She is a beautiful girl.", "beautiful girl", "a beautiful girl"],
-          "explanation": "Tính từ phải đứng trước danh từ girl. Câu đúng: She is a beautiful girl."
-        },
-        {
-          "sentence": "He drives very careful.",
+          "sentence": "He always drives careful when it rains.",
           "wrongIndex": 3,
           "correction": "carefully",
-          "explanation": "Mô tả cách lái nên cần trạng từ. Câu đúng: He drives very carefully."
+          "accepted": ["carefully", "He always drives carefully when it rains."],
+          "explanation": "Mô tả cách lái (drives) → trạng từ: carefully."
         },
         {
-          "sentence": "They are goods students.",
-          "wrongIndex": 2,
-          "correction": "good",
-          "explanation": "Tính từ không thêm -s. Câu đúng: They are good students."
+          "sentence": "That idea sounds greatly.",
+          "wrongIndex": 3,
+          "correction": "great",
+          "accepted": ["great", "That idea sounds great."],
+          "explanation": "Sau sound (nghe có vẻ) dùng tính từ: great."
         },
         {
-          "sentence": "My mother cooks very good.",
+          "sentence": "The teacher explained clearly the new lesson.",
+          "wrongIndex": 3,
+          "correction": "The teacher explained the new lesson clearly.",
+          "accepted": ["The teacher explained the new lesson clearly.", "The teacher clearly explained the new lesson."],
+          "explanation": "Trạng từ đứng sau tân ngữ (the new lesson): explained the new lesson clearly."
+        },
+        {
+          "sentence": "My friend is a quickly learner.",
           "wrongIndex": 4,
-          "correction": "well",
-          "explanation": "Mô tả cách nấu: dùng well. Câu đúng: My mother cooks very well."
+          "correction": "quick",
+          "accepted": ["quick", "My friend is a quick learner."],
+          "explanation": "Trước danh từ learner dùng tính từ: quick."
         },
         {
-          "sentence": "I feel badly today.",
-          "wrongIndex": 2,
-          "correction": "bad",
-          "explanation": "Sau feel (cảm thấy) dùng tính từ. Câu đúng: I feel bad today."
-        },
-        {
-          "sentence": "He works very hardly.",
+          "sentence": "The cake tastes well.",
           "wrongIndex": 3,
+          "correction": "good",
+          "accepted": ["good", "The cake tastes good."],
+          "explanation": "Sau taste (có vị) dùng tính từ good; well không dùng ở đây."
+        },
+        {
+          "sentence": "She studies hardly every night, so she gets good marks.",
+          "wrongIndex": 2,
           "correction": "hard",
-          "explanation": "hardly = hầu như không. Chăm chỉ là hard. Câu đúng: He works very hard."
+          "accepted": ["hard", "She studies hard every night, so she gets good marks."],
+          "explanation": "hard = chăm chỉ; hardly = hầu như không. Câu này cần nghĩa chăm chỉ."
         },
         {
-          "sentence": "She speaks well English.",
+          "sentence": "He speaks to his sister very angry.",
+          "wrongIndex": 6,
+          "correction": "angrily",
+          "accepted": ["angrily", "He speaks to his sister very angrily."],
+          "explanation": "Mô tả cách nói (speaks) → trạng từ: angrily."
+        },
+        {
+          "sentence": "They are friendlily to everyone.",
           "wrongIndex": 2,
-          "correction": "She speaks English well.",
-          "accepted": ["She speaks English well.", "English well"],
-          "explanation": "Trạng từ đứng sau tân ngữ English. Câu đúng: She speaks English well."
-        },
-        {
-          "sentence": "The soup smells deliciously.",
-          "wrongIndex": 3,
-          "correction": "delicious",
-          "explanation": "smell = có mùi: dùng tính từ. Câu đúng: The soup smells delicious."
+          "correction": "friendly",
+          "accepted": ["friendly", "They are friendly to everyone."],
+          "explanation": "Không có trạng từ “friendlily”; sau are dùng tính từ friendly."
         }
       ]
     },
     {
       "type": "order",
       "difficulty": "hard",
-      "title": "Cấp 6 · Sắp xếp câu",
-      "instruction": "Chạm vào các từ theo đúng thứ tự để tạo câu.",
+      "title": "Cấp 6 · Sắp xếp câu dài",
+      "instruction": "Bấm lần lượt các ô để tạo câu đúng. Câu dài hơn, có cả tính từ lẫn trạng từ: tìm danh từ trước, rồi đặt tính từ phía trước nó.",
       "items": [
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["beautifully", "sings", "she"],
-          "answer": "She sings beautifully.",
-          "explanation": "Chủ ngữ + động từ + trạng từ."
+          "words": ["She", "is", "a", "good", "singer", "and", "she", "sings", "very", "beautifully"],
+          "answer": "She is a good singer, and she sings very beautifully.",
+          "alsoAccept": ["She sings very beautifully, and she is a good singer."],
+          "explanation": "Tính từ good đứng trước singer; trạng từ beautifully đứng sau động từ sings."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["driver", "is", "careful", "he", "a"],
-          "answer": "He is a careful driver.",
-          "explanation": "Tính từ careful đứng trước danh từ driver."
+          "words": ["The", "old", "man", "walked", "slowly", "across", "the", "quiet", "street"],
+          "answer": "The old man walked slowly across the quiet street.",
+          "alsoAccept": ["The old man walked across the quiet street slowly.", "The old man slowly walked across the quiet street.", "Slowly the old man walked across the quiet street."],
+          "explanation": "Tính từ old, quiet đứng trước danh từ; slowly bổ nghĩa động từ walked."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["well", "English", "Nam", "speaks"],
-          "answer": "Nam speaks English well.",
-          "explanation": "Trạng từ well đứng sau tân ngữ English."
+          "words": ["Our", "new", "teacher", "speaks", "English", "very", "clearly"],
+          "answer": "Our new teacher speaks English very clearly.",
+          "explanation": "Trạng từ clearly đứng sau tân ngữ English."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["quickly", "the", "opened", "she", "door"],
-          "answer": "She opened the door quickly.",
-          "explanation": "Trạng từ đứng sau tân ngữ the door."
+          "words": ["Does", "he", "drive", "carefully", "when", "the", "road", "is", "wet", "?"],
+          "answer": "Does he drive carefully when the road is wet?",
+          "alsoAccept": ["When the road is wet, does he drive carefully?"],
+          "explanation": "Trạng từ carefully đứng sau drive; wet (tính từ) đứng sau is."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["tired", "mother", "today", "looks", "your"],
-          "answer": "Your mother looks tired today.",
-          "explanation": "look (trông) + tính từ tired."
+          "words": ["The", "soup", "tastes", "good", "but", "it", "smells", "terrible"],
+          "answer": "The soup tastes good, but it smells terrible.",
+          "alsoAccept": ["The soup smells terrible, but it tastes good."],
+          "explanation": "Sau tastes và smells dùng tính từ: good, terrible."
         }
       ]
     },
     {
       "type": "translate",
       "difficulty": "hard",
-      "title": "Cấp 7 · Viết câu",
-      "instruction": "Dịch sang tiếng Anh. Không cần viết dấu chấm cuối câu.",
+      "title": "Cấp 7 · Dịch câu dài",
+      "instruction": "Dịch sang tiếng Anh. Mỗi câu có tính từ lẫn trạng từ, nên hãy hỏi: từ này nói về người/vật hay về cách làm? Không cần viết dấu chấm cuối câu.",
       "items": [
         {
-          "prompt": "Cô ấy là một ca sĩ giỏi.",
-          "answers": ["she is a good singer", "she's a good singer"],
-          "modelAnswer": "She is a good singer."
+          "prompt": "Cô ấy là một giáo viên kiên nhẫn và cô ấy giải thích bài rất rõ ràng.",
+          "answers": ["She is a patient teacher and she explains the lesson very clearly", "She is a patient teacher and she explains lessons very clearly", "She is a patient teacher and she explains the lessons very clearly", "She is a patient teacher and explains the lesson very clearly", "She is a patient teacher and explains lessons very clearly", "She is a patient teacher and explains the lessons very clearly", "She is a patient teacher , she explains the lesson very clearly", "She is a patient teacher , she explains lessons very clearly", "She is a patient teacher , she explains the lessons very clearly", "She is a patient teacher , explains the lesson very clearly", "She is a patient teacher , explains lessons very clearly", "She is a patient teacher , explains the lessons very clearly", "She's a patient teacher and she explains the lesson very clearly", "She's a patient teacher and she explains lessons very clearly", "She's a patient teacher and she explains the lessons very clearly", "She's a patient teacher and explains the lesson very clearly", "She's a patient teacher and explains lessons very clearly", "She's a patient teacher and explains the lessons very clearly", "She's a patient teacher , she explains the lesson very clearly", "She's a patient teacher , she explains lessons very clearly", "She's a patient teacher , she explains the lessons very clearly", "She's a patient teacher , explains the lesson very clearly", "She's a patient teacher , explains lessons very clearly", "She's a patient teacher , explains the lessons very clearly"],
+          "hint": "patient / clearly",
+          "modelAnswer": "She is a patient teacher, and she explains the lesson very clearly."
         },
         {
-          "prompt": "Cô ấy hát hay.",
-          "answers": ["she sings well", "she sings beautifully"],
-          "modelAnswer": "She sings well."
+          "prompt": "Anh ấy làm việc rất chăm chỉ, nhưng hôm nay anh ấy đi muộn.",
+          "answers": ["He works very hard but he is late today", "He works very hard but today he is late", "He works very hard but he's late today", "He works very hard but today he's late", "He works very hard but he was late today", "He works very hard but he came late today", "He works very hard but he arrived late today", "He works very hard but he is late for work today", "He works very hard and he is late today", "He works very hard and today he is late", "He works very hard and he's late today", "He works very hard and today he's late", "He works very hard and he was late today", "He works very hard and he came late today", "He works very hard and he arrived late today", "He works very hard and he is late for work today"],
+          "hint": "hard / late",
+          "modelAnswer": "He works very hard, but he is late today."
         },
         {
-          "prompt": "Anh ấy chạy rất nhanh.",
-          "answers": ["he runs very fast", "he runs very quickly"],
-          "modelAnswer": "He runs very fast."
+          "prompt": "Món súp này có vị rất ngon, nhưng nó có mùi lạ.",
+          "answers": ["This soup tastes very good but it smells strange", "This soup tastes very good but it smells weird", "This soup tastes very good but it smells funny", "This soup tastes very good but it smells odd", "This soup tastes very good and it smells strange", "This soup tastes very good and it smells weird", "This soup tastes very good and it smells funny", "This soup tastes very good and it smells odd", "This soup tastes great but it smells strange", "This soup tastes great but it smells weird", "This soup tastes great but it smells funny", "This soup tastes great but it smells odd", "This soup tastes great and it smells strange", "This soup tastes great and it smells weird", "This soup tastes great and it smells funny", "This soup tastes great and it smells odd", "This soup tastes delicious but it smells strange", "This soup tastes delicious but it smells weird", "This soup tastes delicious but it smells funny", "This soup tastes delicious but it smells odd", "This soup tastes delicious and it smells strange", "This soup tastes delicious and it smells weird", "This soup tastes delicious and it smells funny", "This soup tastes delicious and it smells odd"],
+          "hint": "taste / smell + tính từ",
+          "modelAnswer": "This soup tastes very good, but it smells strange."
         },
         {
-          "prompt": "Xin hãy nói chậm.",
-          "answers": [
-            "please speak slowly",
-            "please talk slowly",
-            "speak slowly please",
-            "speak slowly, please"
-          ],
-          "modelAnswer": "Please speak slowly."
+          "prompt": "Cô ấy nấu ăn rất giỏi, và cô ấy cũng hát rất hay.",
+          "answers": ["She cooks very well and she also sings very well", "She cooks very well and she also sings very beautifully", "She cooks very well and she also sings very nicely", "She cooks very well and she also sings really well", "She cooks very well and she also sings really beautifully", "She cooks very well and she also sings really nicely", "She cooks very well and she also sings well", "She cooks very well and she also sings beautifully", "She cooks very well and she also sings nicely", "She cooks very well and also sings very well", "She cooks very well and also sings very beautifully", "She cooks very well and also sings very nicely", "She cooks very well and also sings really well", "She cooks very well and also sings really beautifully", "She cooks very well and also sings really nicely", "She cooks very well and also sings well", "She cooks very well and also sings beautifully", "She cooks very well and also sings nicely", "She cooks very well , she also sings very well", "She cooks very well , she also sings very beautifully", "She cooks very well , she also sings very nicely", "She cooks very well , she also sings really well", "She cooks very well , she also sings really beautifully", "She cooks very well , she also sings really nicely", "She cooks very well , she also sings well", "She cooks very well , she also sings beautifully", "She cooks very well , she also sings nicely", "She cooks very well , also sings very well", "She cooks very well , also sings very beautifully", "She cooks very well , also sings very nicely", "She cooks very well , also sings really well", "She cooks very well , also sings really beautifully", "She cooks very well , also sings really nicely", "She cooks very well , also sings well", "She cooks very well , also sings beautifully", "She cooks very well , also sings nicely", "She cooks really well and she also sings very well", "She cooks really well and she also sings very beautifully", "She cooks really well and she also sings very nicely", "She cooks really well and she also sings really well", "She cooks really well and she also sings really beautifully", "She cooks really well and she also sings really nicely", "She cooks really well and she also sings well", "She cooks really well and she also sings beautifully", "She cooks really well and she also sings nicely", "She cooks really well and also sings very well", "She cooks really well and also sings very beautifully", "She cooks really well and also sings very nicely", "She cooks really well and also sings really well", "She cooks really well and also sings really beautifully", "She cooks really well and also sings really nicely", "She cooks really well and also sings well", "She cooks really well and also sings beautifully", "She cooks really well and also sings nicely", "She cooks really well , she also sings very well", "She cooks really well , she also sings very beautifully", "She cooks really well , she also sings very nicely", "She cooks really well , she also sings really well", "She cooks really well , she also sings really beautifully", "She cooks really well , she also sings really nicely", "She cooks really well , she also sings well", "She cooks really well , she also sings beautifully", "She cooks really well , she also sings nicely", "She cooks really well , also sings very well", "She cooks really well , also sings very beautifully", "She cooks really well , also sings very nicely", "She cooks really well , also sings really well", "She cooks really well , also sings really beautifully", "She cooks really well , also sings really nicely", "She cooks really well , also sings well", "She cooks really well , also sings beautifully", "She cooks really well , also sings nicely", "She cooks very well and she sings very well too", "She cooks very well and she sings very beautifully too", "She cooks very well and she sings very nicely too", "She cooks very well and she sings really well too", "She cooks very well and she sings really beautifully too", "She cooks very well and she sings really nicely too", "She cooks very well and she sings well too", "She cooks very well and she sings beautifully too", "She cooks very well and she sings nicely too", "She cooks very well and sings very well too", "She cooks very well and sings very beautifully too", "She cooks very well and sings very nicely too", "She cooks very well and sings really well too", "She cooks very well and sings really beautifully too", "She cooks very well and sings really nicely too", "She cooks very well and sings well too", "She cooks very well and sings beautifully too", "She cooks very well and sings nicely too", "She cooks very well , she sings very well too", "She cooks very well , she sings very beautifully too", "She cooks very well , she sings very nicely too", "She cooks very well , she sings really well too", "She cooks very well , she sings really beautifully too", "She cooks very well , she sings really nicely too", "She cooks very well , she sings well too", "She cooks very well , she sings beautifully too", "She cooks very well , she sings nicely too", "She cooks very well , sings very well too", "She cooks very well , sings very beautifully too", "She cooks very well , sings very nicely too", "She cooks very well , sings really well too", "She cooks very well , sings really beautifully too", "She cooks very well , sings really nicely too", "She cooks very well , sings well too", "She cooks very well , sings beautifully too", "She cooks very well , sings nicely too", "She cooks really well and she sings very well too", "She cooks really well and she sings very beautifully too", "She cooks really well and she sings very nicely too", "She cooks really well and she sings really well too", "She cooks really well and she sings really beautifully too", "She cooks really well and she sings really nicely too", "She cooks really well and she sings well too", "She cooks really well and she sings beautifully too", "She cooks really well and she sings nicely too", "She cooks really well and sings very well too", "She cooks really well and sings very beautifully too", "She cooks really well and sings very nicely too", "She cooks really well and sings really well too", "She cooks really well and sings really beautifully too", "She cooks really well and sings really nicely too", "She cooks really well and sings well too", "She cooks really well and sings beautifully too", "She cooks really well and sings nicely too", "She cooks really well , she sings very well too", "She cooks really well , she sings very beautifully too", "She cooks really well , she sings very nicely too", "She cooks really well , she sings really well too", "She cooks really well , she sings really beautifully too", "She cooks really well , she sings really nicely too", "She cooks really well , she sings well too", "She cooks really well , she sings beautifully too", "She cooks really well , she sings nicely too", "She cooks really well , sings very well too", "She cooks really well , sings very beautifully too", "She cooks really well , sings very nicely too", "She cooks really well , sings really well too", "She cooks really well , sings really beautifully too", "She cooks really well , sings really nicely too", "She cooks really well , sings well too", "She cooks really well , sings beautifully too", "She cooks really well , sings nicely too"],
+          "hint": "well",
+          "modelAnswer": "She cooks very well, and she also sings beautifully."
         },
         {
-          "prompt": "Bạn trông có vẻ mệt.",
-          "answers": ["you look tired", "you seem tired"],
-          "modelAnswer": "You look tired."
+          "prompt": "Con rùa đi rất chậm, nhưng con thỏ chạy rất nhanh.",
+          "answers": ["The turtle walks very slowly but the rabbit runs very fast", "The turtle walks very slowly but the rabbit runs very quickly", "The turtle walks very slowly and the rabbit runs very fast", "The turtle walks very slowly and the rabbit runs very quickly", "The tortoise walks very slowly but the rabbit runs very fast", "The tortoise walks very slowly but the rabbit runs very quickly", "The tortoise walks very slowly and the rabbit runs very fast", "The tortoise walks very slowly and the rabbit runs very quickly"],
+          "hint": "slowly / fast",
+          "modelAnswer": "The turtle walks very slowly, but the rabbit runs very fast."
         },
         {
-          "prompt": "Họ làm việc chăm chỉ.",
-          "answers": ["they work hard", "they work very hard"],
-          "modelAnswer": "They work hard."
+          "prompt": "Anh ấy là một tài xế cẩn thận và anh ấy lái xe rất cẩn thận khi trời mưa.",
+          "answers": ["He is a careful driver and he drives very carefully when it rains", "He is a careful driver and he drives very carefully when it is raining", "He is a careful driver and he drives very carefully when it's raining", "He is a careful driver and he drives very carefully in the rain", "He is a careful driver , he drives very carefully when it rains", "He is a careful driver , he drives very carefully when it is raining", "He is a careful driver , he drives very carefully when it's raining", "He is a careful driver , he drives very carefully in the rain", "He's a careful driver and he drives very carefully when it rains", "He's a careful driver and he drives very carefully when it is raining", "He's a careful driver and he drives very carefully when it's raining", "He's a careful driver and he drives very carefully in the rain", "He's a careful driver , he drives very carefully when it rains", "He's a careful driver , he drives very carefully when it is raining", "He's a careful driver , he drives very carefully when it's raining", "He's a careful driver , he drives very carefully in the rain", "He is a careful driver and drives very carefully when it rains", "He is a careful driver and drives very carefully when it is raining", "He is a careful driver and drives very carefully when it's raining", "He is a careful driver and drives very carefully in the rain", "He is a careful driver , drives very carefully when it rains", "He is a careful driver , drives very carefully when it is raining", "He is a careful driver , drives very carefully when it's raining", "He is a careful driver , drives very carefully in the rain"],
+          "hint": "careful / carefully",
+          "modelAnswer": "He is a careful driver, and he drives very carefully when it rains."
         }
       ]
     }
