@@ -77,6 +77,8 @@ export class MemoryStore implements Store {
     if (row) Object.assign(row, { failedCount: 0, lockedUntil: null });
   }
 
+  async ping(): Promise<void> {}
+
   async findUser(id: string): Promise<UserRecord | null> {
     return this.users.get(id) ?? null;
   }

@@ -72,6 +72,8 @@ export type ProgressPutRecord = ProgressRecord & { xpAwarded: number };
 export type Store = {
   upsertUserByGoogle(googleSub: string, email: string, name: string): Promise<UserRecord>;
   findUser(id: string): Promise<UserRecord | null>;
+  /** One cheap query that wakes a sleeping database. Returns nothing: the result must never reach a client. */
+  ping(): Promise<void>;
   findPasswordCredential(username: string): Promise<PasswordCredentialRecord | null>;
   /** Creates or replaces the credential of `userId`; a new hash clears any lock and failure count. */
   savePasswordCredential(userId: string, username: string, passwordHash: string): Promise<void>;
