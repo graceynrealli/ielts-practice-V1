@@ -415,6 +415,8 @@ a.hrow:hover .hist-title { text-decoration: underline; }
 .adm-ok { padding: 10px 14px; color: var(--green-ink); background: var(--mint-soft); border-radius: 14px; }
 .adm-issues { margin: 6px 0 0; padding: 10px 14px 10px 30px; color: var(--red-ink); background: var(--red-soft); border-radius: 14px; }
 .adm-issues code { margin-left: 8px; font-size: .75rem; opacity: .7; }
+.adm-field-error { display: block; margin-top: 4px; color: var(--red-ink); font-size: .85rem; font-weight: 700; }
+.adm-field input[aria-invalid="true"], .adm-field textarea[aria-invalid="true"] { border-color: var(--red); }
 .adm-summary { margin: 10px 0; }
 .adm-log { list-style: none; display: grid; gap: 6px; padding: 0; }
 .adm-log li { display: grid; grid-template-columns: 190px 1fr auto; gap: 12px; padding: 8px 0; border-bottom: 2px solid var(--line); }
