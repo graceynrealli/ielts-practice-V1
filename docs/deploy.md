@@ -275,3 +275,19 @@ DATABASE_URL="postgres://...@localhost:16380/..." pnpm --filter @ielts/api db:mi
 ## Bảo mật nhắc lại
 - Không dán secret vào chat, issue, PR hay file trong repo. Nếu lỡ lộ: tạo lại token/khóa (Vercel token, `fly tokens`, `JWT_SECRET`, mật khẩu DB) và cập nhật các nơi dùng.
 - Chỉ `.env.example` được commit; `.env` nằm trong `.gitignore`.
+
+## Phần 7. Cập nhật bài học đã có trong database **[Việc của bạn]**
+
+Khi file trong `content/lessons` có `version` mới hơn bản đang chạy, lệnh `content update` publish nội dung file thành phiên bản mới. Bài bạn đã sửa tay trong /admin được bỏ qua (thêm `--force` để đè).
+
+Chạy trên máy bạn (cần Node 20 và pnpm), với chuỗi kết nối Neon của bạn. Không gửi chuỗi này cho ai và không commit nó.
+
+```
+pnpm install
+pnpm --filter @ielts/api build
+cd apps/api
+DATABASE_URL="<chuỗi kết nối Neon>" node dist/cli/content.js update --dry-run   # xem trước
+DATABASE_URL="<chuỗi kết nối Neon>" node dist/cli/content.js update             # chạy thật
+```
+
+API tự nạp lại bài đã publish sau khoảng 30 giây, không cần deploy lại.
