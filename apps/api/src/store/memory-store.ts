@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { DEFAULT_XP_CONFIG, DIFFICULTIES, difficultySchema, highestOf, xpFor, type Difficulty, type ProgressStatus, type XpValues } from "@ielts/shared";
 import { highestCandidate, normalizeLevelEntries } from "./levels";
 import type {
+  PasswordCredentialRecord,
   AttemptCreatedRecord,
   AttemptRecord,
   ListAttemptsOptions,
@@ -49,6 +50,31 @@ export class MemoryStore implements Store {
     const user = { id: existing?.id ?? randomUUID(), googleSub, email, name };
     this.users.set(user.id, user);
     return user;
+  }
+
+  private readonly credentials = new Map<string, PasswordCredentialRecord>();
+
+  async findPasswordCredential(username: string): Promise<PasswordCredentialRecord | null> {
+    const row = this.credentials.get(username);
+    return row ? { ...row } : null;
+  }
+
+  async savePasswordCredential(userId: string, username: string, passwordHash: string): Promise<void> {
+    for (const [name, row] of this.credentials) if (row.userId === userId) this.credentials.delete(name);
+    this.credentials.set(username, { userId, username, passwordHash, failedCount: 0, lockedUntil: null });
+  }
+
+  async addPasswordFailure(username: string, lockedUntil: (failedCount: number) => Date | null): Promise<void> {
+    const row = this.credentials.get(username);
+    if (!row) return;
+    row.failedCount += 1;
+    const until = lockedUntil(row.failedCount);
+    if (until) row.lockedUntil = until;
+  }
+
+  async clearPasswordFailures(username: string): Promise<void> {
+    const row = this.credentials.get(username);
+    if (row) Object.assign(row, { failedCount: 0, lockedUntil: null });
   }
 
   async findUser(id: string): Promise<UserRecord | null> {

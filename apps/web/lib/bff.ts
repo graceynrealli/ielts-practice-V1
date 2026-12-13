@@ -1,5 +1,5 @@
 import { PRESENCE_COOKIE } from "./gate";
-import { authTokensSchema, googleLoginSchema, meSchema, type AuthTokens, type Me } from "@ielts/shared";
+import { authTokensSchema, googleLoginSchema, passwordLoginSchema, meSchema, type AuthTokens, type Me } from "@ielts/shared";
 
 /**
  * Pure logic of the thin backend-for-frontend (FEAT-005, AC5-AC8). The browser talks to Next's /api/...;
@@ -224,22 +224,31 @@ export const getSession = async (deps: BffDeps, session: SessionCookies): Promis
   return { ...json(200, { user: user.data }), ops: result.ops };
 };
 
-export type LoginInput = { kind: "google"; idToken: string } | { kind: "mock" };
+export type LoginInput = { kind: "google"; idToken: string } | { kind: "mock" } | { kind: "password"; username: string; password: string };
 
 /** Reads the login request body. Anything else is rejected (null). */
 export const parseLoginBody = (raw: unknown): LoginInput | null => {
   if (typeof raw !== "object" || raw === null) return null;
   if ((raw as { mock?: unknown }).mock === true) return { kind: "mock" };
+  if ("username" in raw) {
+    const password = passwordLoginSchema.safeParse(raw);
+    return password.success ? { kind: "password", ...password.data } : null;
+  }
   const parsed = googleLoginSchema.safeParse(raw);
   return parsed.success ? { kind: "google", idToken: parsed.data.idToken } : null;
 };
 
+const callLoginApi = (deps: BffDeps, input: LoginInput): Promise<Response | null> => {
+  if (input.kind === "mock") return callApi(deps, "/auth/mock", { method: "POST" });
+  if (input.kind === "password") {
+    return callApi(deps, "/auth/password", { method: "POST", body: JSON.stringify({ username: input.username, password: input.password }) });
+  }
+  return callApi(deps, "/auth/google", { method: "POST", body: JSON.stringify({ idToken: input.idToken }) });
+};
+
 export const login = async (deps: BffDeps, input: LoginInput, mockAllowed: boolean): Promise<BffResult> => {
   if (input.kind === "mock" && !mockAllowed) return json(404, { message: "Not found" });
-  const res =
-    input.kind === "mock"
-      ? await callApi(deps, "/auth/mock", { method: "POST" })
-      : await callApi(deps, "/auth/google", { method: "POST", body: JSON.stringify({ idToken: input.idToken }) });
+  const res = await callLoginApi(deps, input);
   if (!res) return UNAVAILABLE;
   if (res.status === 400 || res.status === 401) return json(401, { message: "Login rejected" });
   if (res.status === 404 || res.status === 429) return json(res.status, { message: "Login unavailable" });

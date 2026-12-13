@@ -13,6 +13,7 @@ import {
 } from "@ielts/shared";
 import { highestCandidate, normalizeLevelEntries } from "./levels";
 import type {
+  PasswordCredentialRecord,
   AttemptCreatedRecord,
   AttemptRecord,
   ListAttemptsOptions,
@@ -107,6 +108,27 @@ export class PrismaStore implements Store, OnModuleDestroy {
       update: { email, name },
       create: { googleSub, email, name },
     });
+  }
+
+  async findPasswordCredential(username: string): Promise<PasswordCredentialRecord | null> {
+    return this.db.passwordCredential.findUnique({ where: { username } });
+  }
+
+  async savePasswordCredential(userId: string, username: string, passwordHash: string): Promise<void> {
+    const data = { username, passwordHash, failedCount: 0, lockedUntil: null };
+    await this.db.passwordCredential.upsert({ where: { userId }, update: data, create: { userId, ...data } });
+  }
+
+  async addPasswordFailure(username: string, lockedUntil: (failedCount: number) => Date | null): Promise<void> {
+    await this.db.$transaction(async (tx) => {
+      const row = await tx.passwordCredential.update({ where: { username }, data: { failedCount: { increment: 1 } } });
+      const until = lockedUntil(row.failedCount);
+      if (until) await tx.passwordCredential.update({ where: { username }, data: { lockedUntil: until } });
+    });
+  }
+
+  async clearPasswordFailures(username: string): Promise<void> {
+    await this.db.passwordCredential.updateMany({ where: { username }, data: { failedCount: 0, lockedUntil: null } });
   }
 
   async findUser(id: string): Promise<UserRecord | null> {

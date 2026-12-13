@@ -78,6 +78,10 @@ export class CmsService implements OnModuleInit {
   /** Called on login: an email listed in ADMIN_EMAILS becomes an admin. */
   async grantAdminIfListed(userId: string, email: string): Promise<void> {
     if (!this.config.adminEmails.includes(email.trim().toLowerCase())) return;
+    await this.grantAdminRole(userId);
+  }
+
+  async grantAdminRole(userId: string): Promise<void> {
     const admin = await this.store.findRoleByKey(ADMIN_ROLE_KEY);
     if (admin) await this.store.addUserRole(userId, admin.id);
   }

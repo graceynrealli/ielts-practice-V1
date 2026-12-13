@@ -90,6 +90,19 @@ export const loginWithGoogle = async (idToken: string): Promise<Me | null> => {
   return ((await res.json()) as { user: Me }).user;
 };
 
+export type PasswordLoginResult = "ok" | "rejected" | "too-many" | "error";
+
+/** Admin sign-in. The answer for every wrong name or password is the same on purpose ("rejected"). */
+export const loginWithPassword = async (username: string, password: string): Promise<PasswordLoginResult> => {
+  const res = await fetch("/api/auth/login", { ...jsonInit("POST", { username, password }), credentials: "same-origin" });
+  if (res.ok) {
+    writeHint(true);
+    return "ok";
+  }
+  if (res.status === 401 || res.status === 400) return "rejected";
+  return res.status === 429 ? "too-many" : "error";
+};
+
 export const mockLogin = async (): Promise<boolean> => {
   const res = await fetch("/api/auth/login", { ...jsonInit("POST", { mock: true }), credentials: "same-origin" });
   if (res.ok) writeHint(true);

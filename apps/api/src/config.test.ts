@@ -25,3 +25,25 @@ describe("loadConfig", () => {
     expect(loadConfig({ ...base, GOOGLE_CLIENT_ID: "a", AUTH_MOCK: "1" }).mockAuth).toBe(false);
   });
 });
+
+describe("loadConfig admin login", () => {
+  const env = { ...base, GOOGLE_CLIENT_ID: "a" };
+  const hash = `scrypt$32768$8$1$${"A".repeat(22)}$${"B".repeat(86)}`;
+
+  it("has no admin login unless both variables are set", () => {
+    expect(loadConfig(env).adminLogin).toBeNull();
+  });
+
+  it("reads and lower-cases the username", () => {
+    expect(loadConfig({ ...env, ADMIN_USERNAME: " Admin ", ADMIN_PASSWORD_HASH: hash }).adminLogin).toEqual({ username: "admin", passwordHash: hash });
+  });
+
+  it("refuses a half-set pair", () => {
+    expect(() => loadConfig({ ...env, ADMIN_USERNAME: "admin" })).toThrow(/together/);
+    expect(() => loadConfig({ ...env, ADMIN_PASSWORD_HASH: hash })).toThrow(/together/);
+  });
+
+  it("refuses a plain password where a hash belongs", () => {
+    expect(() => loadConfig({ ...env, ADMIN_USERNAME: "admin", ADMIN_PASSWORD_HASH: "plain-text-password" })).toThrow(/not a hash/);
+  });
+});

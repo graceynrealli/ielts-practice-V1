@@ -79,6 +79,7 @@ Dùng để chạy thử, chưa có người dùng thật. Thông tin dưới đ
 | `GOOGLE_CLIENT_ID` | Client id Web (cách nhau dấu phẩy nếu có thêm Android/iOS) hoặc `chua-co` tạm thời |
 | `WEB_ORIGIN` | Địa chỉ web Vercel, không có `/` cuối. Chưa có thì tạm điền `https://example.com`, sửa lại sau khi có |
 | `ADMIN_EMAILS` | Email Google (cách nhau dấu phẩy) tự thành Quản trị khi đăng nhập | Để vào trang `/admin` soạn bài (FEAT-013). Đặt email của bạn. Lần khởi động đầu với database trống, API tự nhập 14 bài từ `content/lessons`. |
+| `ADMIN_USERNAME` và `ADMIN_PASSWORD_HASH` | Tên đăng nhập và **mã băm** mật khẩu của tài khoản Quản trị (FEAT-016) | Tùy chọn, đặt cả hai hoặc không đặt. Tạo mã băm ở máy bạn: `pnpm --filter @ielts/api build && pnpm --filter @ielts/api admin:hash` (gõ mật khẩu, tối thiểu 12 ký tự, lệnh in ra chuỗi `scrypt$...`). Dán chuỗi đó vào Render, không dán mật khẩu. Mỗi lần khởi động API đồng bộ tài khoản theo hai biến này; muốn đổi mật khẩu thì tạo mã băm mới và đổi biến. Sai mật khẩu 5 lần thì tài khoản bị khóa 15 phút. |
 
    `JWT_SECRET` do Render tự tạo (đủ dài), `NODE_ENV=production` đã có sẵn trong `render.yaml`. **Không đặt `AUTH_MOCK`.**
 4. Bấm **Apply**/**Create**. Render build image từ `apps/api/Dockerfile` (vài phút), chạy migration Prisma rồi khởi động API. Lần đầu có thể mất 5 đến 10 phút.

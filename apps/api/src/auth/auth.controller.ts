@@ -1,6 +1,6 @@
 import { Body, Controller, HttpCode, Post } from "@nestjs/common";
 import { Throttle } from "@nestjs/throttler";
-import { googleLoginSchema, logoutSchema, refreshSchema, type AuthTokens } from "@ielts/shared";
+import { googleLoginSchema, passwordLoginSchema, logoutSchema, refreshSchema, type AuthTokens } from "@ielts/shared";
 import { AuthService } from "./auth.service";
 import { parseBody } from "./parse";
 
@@ -14,6 +14,14 @@ export class AuthController {
   @HttpCode(200)
   google(@Body() body: unknown): Promise<AuthTokens> {
     return this.auth.loginWithGoogle(parseBody(googleLoginSchema, body).idToken);
+  }
+
+  /** Admin accounts only (no signup exists). Per-IP class limit above, plus a per-account lock after repeated failures. */
+  @Post("password")
+  @HttpCode(200)
+  password(@Body() body: unknown): Promise<AuthTokens> {
+    const { username, password } = parseBody(passwordLoginSchema, body);
+    return this.auth.loginWithPassword(username, password);
   }
 
   /** 404 unless AUTH_MOCK=true; the config refuses that flag in production. */

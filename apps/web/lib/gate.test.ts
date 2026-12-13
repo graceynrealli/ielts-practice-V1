@@ -13,7 +13,12 @@ describe("isPublicPath", () => {
 
 describe("gateRedirect (AC1-AC3)", () => {
   it("sends a signed-out visitor from every private page to /welcome", () => {
-    for (const p of ["/", "/roadmap", "/lessons/a1-04", "/me", "/settings", "/admin"]) expect(gateRedirect(p, false)).toBe("/welcome");
+    for (const p of ["/", "/roadmap", "/lessons/a1-04", "/me", "/settings"]) expect(gateRedirect(p, false)).toBe("/welcome");
+  });
+  it("sends a signed-out visitor from /admin pages to the admin sign-in, which stays open", () => {
+    for (const p of ["/admin", "/admin/xp", "/admin/lessons/a1-04"]) expect(gateRedirect(p, false)).toBe("/admin/login");
+    expect(gateRedirect("/admin/login", false)).toBeNull();
+    expect(gateRedirect("/administrator", false)).toBe("/welcome");
   });
   it("lets a signed-out visitor open /welcome and /privacy", () => {
     expect(gateRedirect("/welcome", false)).toBeNull();

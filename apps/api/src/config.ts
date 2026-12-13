@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { isValidPasswordHash } from "./auth/password-hash";
 
 export type AppConfig = {
   jwtSecret: string;
@@ -9,6 +10,8 @@ export type AppConfig = {
   lessonsDir: string;
   /** Lower-case emails that become admins on login (ADMIN_EMAILS, comma-separated). */
   adminEmails: string[];
+  /** Admin account kept in step with ADMIN_USERNAME + ADMIN_PASSWORD_HASH on every start; null = password login has no bootstrap. */
+  adminLogin: { username: string; passwordHash: string } | null;
   webOrigin: string;
   accessTtlSeconds: number;
   refreshTtlSeconds: number;
@@ -32,10 +35,24 @@ const requireJwtSecret = (env: Env): string => {
   return secret;
 };
 
+/** Login name: lower-case letters, digits and . _ - @ +; so both "admin" and an email work. */
+export const USERNAME_PATTERN = /^[a-z0-9._@+-]{3,254}$/;
+
 const MOCK_AUTH_ENVIRONMENTS = ["development", "test"];
 
 const parseClientIds = (raw: string): string[] =>
   raw.split(",").map((id) => id.trim()).filter(Boolean);
+
+const parseAdminLogin = (env: Env): AppConfig["adminLogin"] => {
+  const username = (env["ADMIN_USERNAME"] ?? "").trim().toLowerCase();
+  const passwordHash = (env["ADMIN_PASSWORD_HASH"] ?? "").trim();
+  if (!username && !passwordHash) return null;
+  if (!username || !passwordHash) throw new Error("ADMIN_USERNAME and ADMIN_PASSWORD_HASH must be set together");
+  if (!USERNAME_PATTERN.test(username)) throw new Error("ADMIN_USERNAME is not a valid username");
+  // A plain password pasted by mistake must stop the start, not become the stored secret.
+  if (!isValidPasswordHash(passwordHash)) throw new Error("ADMIN_PASSWORD_HASH is not a hash made by `admin:hash`");
+  return { username, passwordHash };
+};
 
 export const loadConfig = (env: Env = process.env): AppConfig => {
   const mockAuth = env["AUTH_MOCK"] === "true";
@@ -48,6 +65,7 @@ export const loadConfig = (env: Env = process.env): AppConfig => {
     googleClientIds: mockAuth ? parseClientIds(env["GOOGLE_CLIENT_ID"] ?? "") : parseClientIds(required(env, "GOOGLE_CLIENT_ID")),
     mockAuth,
     adminEmails: parseClientIds(env["ADMIN_EMAILS"] ?? "").map((e) => e.toLowerCase()),
+    adminLogin: parseAdminLogin(env),
     lessonsDir: env["LESSONS_DIR"] ?? join(__dirname, "../../../content/lessons"),
     webOrigin: env["WEB_ORIGIN"] ?? "http://localhost:3000",
     accessTtlSeconds: 15 * 60,
