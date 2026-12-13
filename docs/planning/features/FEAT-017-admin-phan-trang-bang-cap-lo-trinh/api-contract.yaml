@@ -1,0 +1,79 @@
+openapi: 3.0.3
+info:
+  title: IELTS Practice API - FEAT-017 admin phân trang, cấp, lộ trình (BẢN NHÁP, chốt khi bắt đầu thực thi)
+  version: 0.8.0-draft
+  description: |
+    Chỉ đổi `/admin/lessons` và `/admin/users` (GET) và thêm `/admin/levels`, `/admin/tracks`.
+    Mọi điểm cuối cần JWT; thiếu quyền trả 403. Các điểm cuối khác của FEAT-013 giữ nguyên.
+paths:
+  /admin/lessons:
+    get:
+      summary: Danh sách bài, phân trang và lọc (quyền lesson.read_draft)
+      parameters:
+        - { $ref: '#/components/parameters/page' }
+        - { $ref: '#/components/parameters/pageSize' }
+        - { name: q, in: query, schema: { type: string, maxLength: 100 }, description: Tìm trong tên bài và mã bài }
+        - { name: level, in: query, schema: { type: string }, description: Mã cấp, ví dụ A1 }
+        - { name: track, in: query, schema: { type: string }, description: Khóa lộ trình, ví dụ grammar }
+        - { name: status, in: query, schema: { type: string, enum: [draft, in_review, published, superseded] }, description: Trạng thái bản mới nhất }
+        - { name: archived, in: query, schema: { type: boolean, default: false } }
+      responses:
+        '200':
+          description: Một trang
+          content: { application/json: { schema: { $ref: '#/components/schemas/LessonPage' } } }
+        '400': { description: Tham số sai (pageSize quá 100, level hay track không tồn tại) }
+  /admin/users:
+    get:
+      summary: Người dùng và vai trò, phân trang (quyền user.manage)
+      parameters:
+        - { $ref: '#/components/parameters/page' }
+        - { $ref: '#/components/parameters/pageSize' }
+        - { name: q, in: query, schema: { type: string, maxLength: 100 }, description: Tìm trong tên và email }
+      responses:
+        '200':
+          description: Một trang
+          content: { application/json: { schema: { $ref: '#/components/schemas/UserPage' } } }
+  /admin/levels:
+    get:
+      summary: Các cấp theo thứ tự, kèm số bài (quyền lesson.read_draft)
+      responses:
+        '200': { description: Danh sách, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Taxon' } } } } }
+  /admin/tracks:
+    get:
+      summary: Các lộ trình theo thứ tự, kèm số bài (quyền lesson.read_draft)
+      responses:
+        '200': { description: Danh sách, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Taxon' } } } } }
+components:
+  parameters:
+    page: { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+    pageSize: { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+  schemas:
+    Taxon:
+      type: object
+      required: [key, name, order, lessonCount]
+      properties:
+        key: { type: string, description: Mã cấp (A1) hoặc khóa lộ trình (grammar) }
+        name: { type: string }
+        order: { type: integer }
+        lessonCount: { type: integer, description: Số bài chưa lưu trữ }
+    Page:
+      type: object
+      required: [total, page, pageSize]
+      properties:
+        total: { type: integer, minimum: 0 }
+        page: { type: integer, minimum: 1 }
+        pageSize: { type: integer, minimum: 1 }
+    LessonPage:
+      allOf:
+        - { $ref: '#/components/schemas/Page' }
+        - type: object
+          required: [items]
+          properties:
+            items: { type: array, items: { $ref: 'FEAT-013 api-contract.yaml#/components/schemas/LessonSummary' } }
+    UserPage:
+      allOf:
+        - { $ref: '#/components/schemas/Page' }
+        - type: object
+          required: [items]
+          properties:
+            items: { type: array, items: { $ref: 'FEAT-013 api-contract.yaml#/components/schemas/AdminUser' } }
