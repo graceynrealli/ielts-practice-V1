@@ -36,13 +36,13 @@ export const StatCards = ({ streak, completed, total, attempts, totalXp }: Props
 export const XpByDifficulty = ({ xp }: { xp: XpValues | null }) => {
   if (!xp || DIFFICULTIES.every((d) => xp[d] === 0)) return null;
   return (
-    <section className="card me-card" aria-label="XP theo mức">
-      <h2>XP theo mức</h2>
+    <section className="card me-card" aria-label="XP theo cấp">
+      <h2>XP theo cấp</h2>
       <ul className="xp-split">
         {DIFFICULTIES.map((d) => (
           <li key={d}>
             <span className={`lv-badge lv-badge-${d}`}>{DIFFICULTY_LABEL[d]}</span>
-            <strong aria-label={`Mức ${DIFFICULTY_LABEL[d]}: ${xp[d]} điểm XP`}>{xp[d]} XP</strong>
+            <strong aria-label={`Cấp ${DIFFICULTY_LABEL[d]}: ${xp[d]} điểm XP`}>{xp[d]} XP</strong>
           </li>
         ))}
       </ul>

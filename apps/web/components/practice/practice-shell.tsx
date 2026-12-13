@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  advance, answerSound, check, correctAnswerText, correctRunLength, explanationText, finishSound, initialState, isPassed, isSupported, levelTally, nextLevel,
+  advance, answerSound, DIFFICULTIES, exercisesForDifficulty, check, correctAnswerText, correctRunLength, explanationText, finishSound, initialState, isPassed, isSupported, levelTally, nextLevel,
   resultFor, responseText, selfMark, skip, startRetry, timeLimitSeconds, timeUp, type PracticeState,
   type Difficulty, type Exercise, type ItemResponse, type Lesson, type PracticeResult,
 } from "@ielts/shared";
@@ -42,8 +42,9 @@ export interface FinishedRun {
 
 export const PracticeShell = ({ lesson, exercises: given, difficulty, xpLine, nextSlug = null, onStart, onFinish }: Props) => {
   const exercises = given ?? lesson.exercises;
+  const availableLevels = DIFFICULTIES.filter((d) => exercisesForDifficulty(lesson, d).exercises.some((e) => e.items.length > 0));
   const exitHref = difficulty ? pickerHref(lesson.slug) : `/lessons/${lesson.slug}`;
-  const exitLabel = difficulty ? "Thoát, chọn mức khác" : "Thoát về bài học";
+  const exitLabel = difficulty ? "Thoát, chọn cấp khác" : "Thoát về bài học";
   const [state, setState] = useState<PracticeState>(() => initialState(exercises));
   /** The first full run, kept while the learner retries wrong items (its score is not replaced). */
   const [firstRun, setFirstRun] = useState<PracticeState | null>(null);
@@ -140,7 +141,7 @@ export const PracticeShell = ({ lesson, exercises: given, difficulty, xpLine, ne
       <span aria-hidden="true">✕</span>
     </Link>
   );
-  const backLink = <Link href={exitHref} className="back">{difficulty ? "← Chọn mức khác" : "← Về bài học"}</Link>;
+  const backLink = <Link href={exitHref} className="back">{difficulty ? "← Chọn cấp khác" : "← Về bài học"}</Link>;
 
   if (exercises.every((e) => e.items.length === 0)) {
     return (
@@ -162,6 +163,7 @@ export const PracticeShell = ({ lesson, exercises: given, difficulty, xpLine, ne
         state={state}
         firstRun={firstRun}
         nextSlug={nextSlug}
+        availableLevels={availableLevels}
         onRetryWrong={retryWrong}
         onRestart={restart}
       />
@@ -181,8 +183,8 @@ export const PracticeShell = ({ lesson, exercises: given, difficulty, xpLine, ne
   const count = exercise.items.length;
   const position = retrying
     ? `Làm lại câu sai · Câu ${state.cursor + 1}/${state.queue.length}`
-    : `Cấp ${state.levelIndex + 1}/${exercises.length} · Câu ${state.itemIndex + 1}/${count}`;
-  const levelLabel = retrying ? "Làm lại câu sai" : `Cấp ${state.levelIndex + 1}/${exercises.length}`;
+    : `Phần ${state.levelIndex + 1}/${exercises.length} · Câu ${state.itemIndex + 1}/${count}`;
+  const levelLabel = retrying ? "Làm lại câu sai" : `Phần ${state.levelIndex + 1}/${exercises.length}`;
 
   if (state.phase === "level-done") {
     const { right, total } = levelTally(state, state.levelIndex);
@@ -193,11 +195,11 @@ export const PracticeShell = ({ lesson, exercises: given, difficulty, xpLine, ne
         <div className="pr-center">
           <Mascot mood="cheer" size={120} />
           <h1 className="pr-title">{exercise.title}</h1>
-          <p className="pr-big" role="status">{total === 0 ? "Đã xong cấp này." : `Bạn đúng ${right}/${total} câu`}</p>
+          <p className="pr-big" role="status">{total === 0 ? "Đã xong phần này." : `Bạn đúng ${right}/${total} câu`}</p>
         </div>
         <div className="pr-foot">
           <button type="button" className="btn btn-block" onClick={() => { playSound("tap"); move(nextLevel(state, exercises)); }}>
-            {last ? "Xem kết quả" : "Sang cấp tiếp"}
+            {last ? "Xem kết quả" : "Sang phần tiếp"}
           </button>
         </div>
       </div>
@@ -256,7 +258,7 @@ export const PracticeShell = ({ lesson, exercises: given, difficulty, xpLine, ne
         <div
           className="pr-bar"
           role="progressbar"
-          aria-label="Tiến độ cấp này"
+          aria-label="Tiến độ phần này"
           aria-valuemin={0}
           aria-valuemax={segments}
           aria-valuenow={done + (checked ? 1 : 0)}
@@ -356,7 +358,7 @@ export const PracticeShell = ({ lesson, exercises: given, difficulty, xpLine, ne
             disabled={needsSelfMark}
             onClick={() => { playSound("tap"); move(advance(state, exercises)); }}
           >
-            {exercise.type === "open" ? "Mình đã đối chiếu" : isLastItem ? (retrying ? "Xem kết quả" : "Xong cấp này") : "Câu tiếp"}
+            {exercise.type === "open" ? "Mình đã đối chiếu" : isLastItem ? (retrying ? "Xem kết quả" : "Xong phần này") : "Câu tiếp"}
           </button>
         </div>
       ) : (

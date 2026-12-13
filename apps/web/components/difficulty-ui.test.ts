@@ -15,7 +15,7 @@ describe("LessonRow badge (AC12)", () => {
     const html = renderToStaticMarkup(createElement(LessonRow, { lesson, state: "done", offset: 0, entry: { ...entry, highestDifficulty: "medium" } }));
     expect(html).toContain("lv-badge-medium");
     expect(html).toContain("Vừa");
-    expect(html).toContain("Mức cao nhất: Vừa");
+    expect(html).toContain("Cấp cao nhất: Vừa");
   });
   it("shows no badge when the highest level is unknown (lesson done before FEAT-014)", () => {
     const html = renderToStaticMarkup(createElement(LessonRow, { lesson, state: "done", offset: 0, entry: { ...entry, highestDifficulty: null } }));
@@ -42,34 +42,42 @@ const view = (props: Partial<Parameters<typeof ResultView>[0]> & { state: Practi
 describe("ResultView with a level (AC10, AC38)", () => {
   it("passed: level name, Đạt, +X XP, next lesson and pick another level", () => {
     const html = view({ state: finished(true), xpLine: { kind: "earned", xp: 20 } });
-    expect(html).toContain("Mức Dễ");
+    expect(html).toContain("Cấp Dễ");
     expect(html).toContain("Đạt");
     expect(html).toContain("+20");
     expect(html).toContain("Nhận thêm 20 điểm XP");
-    expect(html).toContain("Bài tiếp theo");
-    expect(html).toContain("Chọn mức khác");
+    expect(html).toContain("Sang bài tiếp theo");
+    expect(html).toContain('href="/lessons/bai-sau/practice/easy"');
+    expect(html).toContain("Chọn cấp khác");
     expect(html).toContain('href="/lessons/so-huu/practice"');
-    expect(html).not.toContain("Làm lại mức này");
+    expect(html).toContain("Ôn lại cấp này");
+    expect(html).not.toContain("Làm lại câu sai");
+  });
+
+  it("passed: offers the harder cấp when it exists", () => {
+    const html = view({ state: finished(true), availableLevels: ["easy", "medium"] });
+    expect(html).toContain("Khó hơn: cấp Vừa");
+    expect(html).toContain('href="/lessons/so-huu/practice/medium"');
   });
 
   it("passed again: no +XP, says it was received", () => {
     const html = view({ state: finished(true), xpLine: { kind: "already" } });
-    expect(html).toContain("Bạn đã nhận XP của mức này rồi");
+    expect(html).toContain("Bạn đã nhận XP của cấp này rồi");
     expect(html).not.toContain("pr-stat-xp");
   });
 
   it("failed: Chưa đạt, redo the level first, retry wrong, pick another; no XP", () => {
     const html = view({ state: finished(false) });
     expect(html).toContain("Chưa đạt");
-    expect(html.indexOf("Làm lại mức này")).toBeLessThan(html.indexOf("Làm lại câu sai"));
-    expect(html.indexOf("Làm lại câu sai")).toBeLessThan(html.indexOf("Chọn mức khác"));
+    expect(html.indexOf("Làm lại câu sai")).toBeLessThan(html.indexOf("Ôn lại cấp này"));
+    expect(html.indexOf("Ôn lại cấp này")).toBeLessThan(html.indexOf("Sang bài tiếp theo"));
     expect(html).not.toContain("XP");
-    expect(html).not.toContain("Bài tiếp theo");
+    expect(html).not.toContain("Khó hơn");
   });
 
   it("passed with no next lesson goes back to the roadmap", () => {
     const html = view({ state: finished(true), nextSlug: null });
-    expect(html).toContain("Về lộ trình");
+    expect(html).toContain("Về Lộ trình");
   });
 
   it("never shows the old fake XP (right x 10)", () => {

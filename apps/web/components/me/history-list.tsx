@@ -27,7 +27,7 @@ export const HistoryList = ({ items, startHref }: { items: readonly HistoryItem[
               <span className="hist-title">
                 {item.title}
                 <span className="muted hist-when">
-                  {item.difficulty ? `Mức ${DIFFICULTY_LABEL[item.difficulty]} · ` : ""}
+                  {item.difficulty ? `Cấp ${DIFFICULTY_LABEL[item.difficulty]} · ` : ""}
                   {item.when}
                 </span>
               </span>

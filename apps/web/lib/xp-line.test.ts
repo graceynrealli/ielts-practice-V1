@@ -14,7 +14,7 @@ describe("xpLineFor", () => {
   });
   it("says it was already received on a repeat pass", () => {
     const line = xpLineFor({ ...base, receipt: { xpAwarded: 0, firstPass: false, totalXp: 5 } });
-    expect(xpLineText(line)).toBe("Bạn đã nhận XP của mức này rồi");
+    expect(xpLineText(line)).toBe("Bạn đã nhận XP của cấp này rồi");
   });
   it("never shows XP for a fail or a retry, even with a receipt", () => {
     const receipt = { xpAwarded: 20, firstPass: true, totalXp: 20 };

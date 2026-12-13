@@ -117,8 +117,8 @@ describe("XP in the UI (AC43, AC44, AC48)", () => {
 
   it("XpByDifficulty lists each level and hides when there is no XP or no split", () => {
     const html = renderToStaticMarkup(createElement(XpByDifficulty, { xp: { easy: 10, medium: 20, hard: 0 } }));
-    expect(html).toContain("Mức Dễ: 10 điểm XP");
-    expect(html).toContain("Mức Vừa: 20 điểm XP");
+    expect(html).toContain("Cấp Dễ: 10 điểm XP");
+    expect(html).toContain("Cấp Vừa: 20 điểm XP");
     expect(renderToStaticMarkup(createElement(XpByDifficulty, { xp: { easy: 0, medium: 0, hard: 0 } }))).toBe("");
     expect(renderToStaticMarkup(createElement(XpByDifficulty, { xp: null }))).toBe("");
   });
@@ -126,7 +126,7 @@ describe("XP in the UI (AC43, AC44, AC48)", () => {
   it("HistoryList shows level and +XP for screen readers too, and nothing for 0 XP", () => {
     const item = (id: string, xp: number): HistoryItem => ({ id, title: "Bài 05", href: null, score: 100, when: "hôm nay", difficulty: "hard", xpAwarded: xp });
     const html = renderToStaticMarkup(createElement(HistoryList, { items: [item("a", 30), item("b", 0)], startHref: null }));
-    expect(html).toContain("Mức Khó");
+    expect(html).toContain("Cấp Khó");
     expect(html).toContain("+30 XP");
     expect(html).toContain("Nhận thêm 30 điểm XP");
     expect(html.match(/hist-xp/g)).toHaveLength(1);

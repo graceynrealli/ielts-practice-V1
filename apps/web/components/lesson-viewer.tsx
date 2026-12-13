@@ -103,7 +103,7 @@ export const LessonViewer = ({ slug, title, levelLabel, sections, practice }: Pr
                 <Mascot mood="cheer" size={96} />
                 <p className="title">Sẵn sàng luyện tập chưa?</p>
                 <p className="sub">
-                  {practice.questions} câu, chia theo mức Dễ, Vừa, Khó. Bạn chọn mức vừa sức. Đúng hết thì đạt.
+                  {practice.questions} câu, chia theo cấp Dễ, Vừa, Khó. Bạn chọn cấp vừa sức. Đúng hết thì đạt.
                 </p>
               </div>
             ) : null}

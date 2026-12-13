@@ -1,4 +1,4 @@
-import { DIFFICULTY_LABEL, type Difficulty, type LevelStatus } from "@ielts/shared";
+import { DIFFICULTIES, DIFFICULTY_LABEL, type Difficulty, type LevelStatus } from "@ielts/shared";
 
 export const pickerHref = (slug: string): string => `/lessons/${slug}/practice`;
 export const levelHref = (slug: string, difficulty: Difficulty): string => `/lessons/${slug}/practice/${difficulty}`;
@@ -18,7 +18,7 @@ export interface CardInfo {
 /** Spoken name of a card: level, size, state and XP, in one sentence (AC31). */
 export const cardLabel = ({ difficulty, questions, status, maxXp }: CardInfo): string =>
   [
-    `Mức ${DIFFICULTY_LABEL[difficulty]}`,
+    `Cấp ${DIFFICULTY_LABEL[difficulty]}`,
     `${questions} câu`,
     STATUS_TEXT[status],
     status !== "passed" && maxXp !== null && maxXp > 0 ? `tối đa cộng ${maxXp} điểm XP` : null,
@@ -36,38 +36,61 @@ export const nextCardIndex = (key: string, index: number, count: number): number
   return null;
 };
 
-export type ResultAction = "restart" | "retry-wrong" | "pick-level" | "next" | "roadmap";
+export type ResultAction = "restart" | "retry-wrong" | "level" | "next" | "roadmap";
 export interface ResultButton {
   action: ResultAction;
+  /** Set for "level": the cấp this button opens. */
+  difficulty?: Difficulty;
   primary: boolean;
 }
 
+export interface ResultPlan {
+  /** "Làm cấp khác": harder, easier, redo, retry wrong. */
+  other: ResultButton[];
+  /** "Sang bài tiếp theo", or back to the roadmap on the last lesson. */
+  forward: ResultButton;
+}
+
+const rank = (d: Difficulty): number => DIFFICULTIES.indexOf(d);
+
 /**
- * AC10. Failed full run: "Làm lại mức này" first, then "Làm lại câu sai" (only if something is wrong),
- * then "Chọn mức khác". Passed: "Bài tiếp theo" or "Về lộ trình", and "Chọn mức khác".
- * A retry of wrong items keeps the full-run choices so the learner can still redo the level.
+ * End of one cấp (= end of the lesson run), FEAT-015. Two groups: another cấp (harder, easier, redo; retry wrong first
+ * when something is wrong) and the next lesson. Passed: the next lesson is the main button. Not passed: the first
+ * "other" button is (retry wrong, else redo). The harder cấp is offered only after a pass of the current one.
  */
-export const resultButtons = (input: { mode: "full" | "retry"; passed: boolean; wrongCount: number; hasNext: boolean }): ResultButton[] => {
-  const { mode, passed, wrongCount, hasNext } = input;
-  const forward: ResultAction = hasNext ? "next" : "roadmap";
-  if (mode === "full" && passed) {
-    return [
-      { action: forward, primary: true },
-      { action: "pick-level", primary: false },
-    ];
+export const resultPlan = (input: {
+  mode: "full" | "retry";
+  passed: boolean;
+  wrongCount: number;
+  hasNext: boolean;
+  difficulty: Difficulty | undefined;
+  /** Cấp that have questions in this lesson. */
+  available: readonly Difficulty[];
+}): ResultPlan => {
+  const { mode, passed, wrongCount, hasNext, difficulty, available } = input;
+  const forwardAction: ResultAction = hasNext ? "next" : "roadmap";
+  const done = mode === "full" && passed;
+  const other: ResultButton[] = [];
+  if (wrongCount > 0 && !done) other.push({ action: "retry-wrong", primary: false });
+  if (difficulty !== undefined) {
+    const harder = available.filter((d) => rank(d) > rank(difficulty)).sort((a, b) => rank(a) - rank(b))[0];
+    if (done && harder !== undefined) other.push({ action: "level", difficulty: harder, primary: false });
+    const easier = available.filter((d) => rank(d) < rank(difficulty)).sort((a, b) => rank(b) - rank(a));
+    for (const d of easier) other.push({ action: "level", difficulty: d, primary: false });
   }
-  const buttons: ResultButton[] = [];
-  if (mode === "retry" && wrongCount > 0) buttons.push({ action: "retry-wrong", primary: true });
-  buttons.push({ action: "restart", primary: buttons.length === 0 });
-  if (mode === "full" && wrongCount > 0) buttons.push({ action: "retry-wrong", primary: false });
-  buttons.push({ action: "pick-level", primary: false });
-  return buttons;
+  other.push({ action: "restart", primary: false });
+  const first = other[0];
+  if (!done && first) first.primary = true;
+  return { other, forward: { action: forwardAction, primary: done } };
 };
 
-export const RESULT_BUTTON_TEXT: Record<ResultAction, string> = {
-  restart: "Làm lại mức này",
+export const RESULT_BUTTON_TEXT: Record<Exclude<ResultAction, "level">, string> = {
+  restart: "Ôn lại cấp này",
   "retry-wrong": "Làm lại câu sai",
-  "pick-level": "Chọn mức khác",
-  next: "Bài tiếp theo",
-  roadmap: "Về lộ trình",
+  next: "Sang bài tiếp theo",
+  roadmap: "Về Lộ trình",
 };
+
+/** "Khó hơn: cấp Vừa" / "Dễ hơn: cấp Dễ". */
+export const levelButtonText = (target: Difficulty, current: Difficulty): string =>
+  `${rank(target) > rank(current) ? "Khó hơn" : "Dễ hơn"}: cấp ${DIFFICULTY_LABEL[target]}`;

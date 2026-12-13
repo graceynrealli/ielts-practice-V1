@@ -510,3 +510,5 @@ a.hrow:hover .hist-title { text-decoration: underline; }
 .switch-knob { position: absolute; left: 4px; top: 10px; width: 24px; height: 24px; background: #fff; border-radius: 50%; box-shadow: 0 2px 0 rgba(0, 0, 0, .18); transition: transform .15s; }
 .switch-on .switch-knob { transform: translateX(28px); }
 html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; transition: none !important; }
+
+.pr-group { margin: 10px 0 0; font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--muted, #6b7b73); text-align: left; }

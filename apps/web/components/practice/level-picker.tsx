@@ -62,17 +62,17 @@ const Inner = ({ lessonId, slug, title, summary }: Props) => {
       <header className="lv-head">
         <Mascot mood="cheer" size={72} />
         <div>
-          <h1>Chọn mức luyện tập</h1>
-          <p className="sub">{title}. Đạt khi đúng hết các câu của mức.</p>
+          <h1>Chọn cấp luyện tập</h1>
+          <p className="sub">{title}. Đạt khi đúng hết các câu của cấp.</p>
         </div>
       </header>
 
       {!ready ? (
-        <ul className="lv-list" aria-busy="true" aria-label="Đang tải các mức">
+        <ul className="lv-list" aria-busy="true" aria-label="Đang tải các cấp">
           {summary.map((s) => <li key={s.difficulty} className="lv-skeleton" aria-hidden="true" />)}
         </ul>
       ) : (
-        <ul className="lv-list" aria-label="Các mức luyện tập" ref={listRef} onKeyDown={onKeyDown}>
+        <ul className="lv-list" aria-label="Các cấp luyện tập" ref={listRef} onKeyDown={onKeyDown}>
           {summary.map((s) => {
             const status: LevelStatus = levelStatusOf(levels, s.difficulty);
             const maxXp = xp ? xp[s.difficulty] : null;

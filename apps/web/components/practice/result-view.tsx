@@ -1,6 +1,6 @@
 import { DIFFICULTY_LABEL, isPassed, scoreOf, type Difficulty, type Exercise } from "@ielts/shared";
 import Link from "next/link";
-import { pickerHref, RESULT_BUTTON_TEXT, resultButtons, type ResultAction } from "../../lib/practice-level";
+import { levelButtonText, levelHref, pickerHref, RESULT_BUTTON_TEXT, resultPlan, type ResultButton } from "../../lib/practice-level";
 import { NO_XP_LINE, xpLineText, type XpLine } from "../../lib/xp-line";
 import { InlineText } from "../inline-text";
 import { Confetti } from "./confetti";
@@ -19,13 +19,15 @@ interface Props {
   /** Results of the first full run, when `state` is a retry of it. */
   firstRun: PracticeState | null;
   nextSlug: string | null;
+  /** Cấp that have questions in this lesson (other cấp to offer). */
+  availableLevels?: readonly Difficulty[];
   onRetryWrong: () => void;
   onRestart: () => void;
 }
 
 const scoreLine = (score: number | null): string => (score === null ? "Bạn đã làm xong." : `Điểm: ${score}%`);
 
-export const ResultView = ({ lessonSlug, difficulty, xpLine = NO_XP_LINE, exercises, state, firstRun, nextSlug, onRetryWrong, onRestart }: Props) => {
+export const ResultView = ({ lessonSlug, difficulty, xpLine = NO_XP_LINE, exercises, state, firstRun, nextSlug, availableLevels = [], onRetryWrong, onRestart }: Props) => {
   const wrong = wrongResults(state);
   const retrying = state.mode === "retry";
   const score = scoreOf(state.results);
@@ -35,20 +37,24 @@ export const ResultView = ({ lessonSlug, difficulty, xpLine = NO_XP_LINE, exerci
   const graded = state.results.filter((r) => r.correct !== null).length;
   const showPass = !retrying && score !== null;
   const celebrate = showPass && passed;
-  const levelName = difficulty ? `Mức ${DIFFICULTY_LABEL[difficulty]}` : null;
+  const levelName = difficulty ? `Cấp ${DIFFICULTY_LABEL[difficulty]}` : null;
   const xpText = xpLineText(xpLine);
-  const buttons = resultButtons({ mode: state.mode, passed, wrongCount: wrong.length, hasNext: nextSlug !== null })
-    .filter((b) => difficulty !== undefined || b.action !== "pick-level");
-  const run = (action: ResultAction) => {
-    if (action === "restart") onRestart();
-    else if (action === "retry-wrong") onRetryWrong();
+  const plan = resultPlan({ mode: state.mode, passed, wrongCount: wrong.length, hasNext: nextSlug !== null, difficulty, available: availableLevels });
+  const renderButton = (b: ResultButton) => {
+    const className = `btn${b.primary ? "" : " btn-secondary"} btn-block`;
+    if (b.action === "next" && nextSlug) return <Link key="next" href={levelHref(nextSlug, "easy")} className={className}>{RESULT_BUTTON_TEXT.next} →</Link>;
+    if (b.action === "next" || b.action === "roadmap") return <Link key="roadmap" href="/roadmap" className={className}>{RESULT_BUTTON_TEXT.roadmap}</Link>;
+    if (b.action === "level" && b.difficulty && difficulty) return <Link key={b.difficulty} href={levelHref(lessonSlug, b.difficulty)} className={className}>{levelButtonText(b.difficulty, difficulty)}</Link>;
+    if (b.action === "level") return null;
+    const onClick = b.action === "restart" ? onRestart : onRetryWrong;
+    return <button key={b.action} type="button" className={className} onClick={onClick}>{RESULT_BUTTON_TEXT[b.action]}</button>;
   };
   const good = score === null || retrying || passed;
   return (
     <div className="practice-root">
       {celebrate && <Confetti />}
       <div className="pr-top">
-        <Link href={difficulty ? pickerHref(lessonSlug) : `/lessons/${lessonSlug}`} className="pr-close" aria-label={difficulty ? "Thoát, chọn mức khác" : "Thoát về bài học"}><span aria-hidden="true">✕</span></Link>
+        <Link href={difficulty ? pickerHref(lessonSlug) : `/lessons/${lessonSlug}`} className="pr-close" aria-label={difficulty ? "Thoát, chọn cấp khác" : "Thoát về bài học"}><span aria-hidden="true">✕</span></Link>
         <span className="pr-position">{levelName ? `${levelName} · ` : ""}{retrying ? "Kết quả làm lại câu sai" : "Kết quả"}</span>
       </div>
       <h1 className="sr-only">{levelName ? `${levelName}: ` : ""}{retrying ? "Kết quả làm lại câu sai" : passed ? "Đạt" : "Chưa đạt"}</h1>
@@ -103,15 +109,18 @@ export const ResultView = ({ lessonSlug, difficulty, xpLine = NO_XP_LINE, exerci
       )}
 
       <div className="pr-foot pr-stack">
-        {buttons.map(({ action, primary }) => {
-          const className = `btn${primary ? "" : " btn-secondary"} btn-block`;
-          if (action === "next" && nextSlug) return <Link key={action} href={`/lessons/${nextSlug}`} className={className}>{RESULT_BUTTON_TEXT[action]}</Link>;
-          if (action === "roadmap") return <Link key={action} href="/roadmap" className={className}>{RESULT_BUTTON_TEXT[action]}</Link>;
-          if (action === "pick-level") return <Link key={action} href={pickerHref(lessonSlug)} className={className}>{RESULT_BUTTON_TEXT[action]}</Link>;
-          return <button key={action} type="button" className={className} onClick={() => run(action)}>{RESULT_BUTTON_TEXT[action]}</button>;
-        })}
+        {plan.forward.primary && renderButton(plan.forward)}
+        <p className="pr-group">Làm cấp khác</p>
+        {plan.other.map(renderButton)}
+        {!plan.forward.primary && (
+          <>
+            <p className="pr-group">Sang bài tiếp theo</p>
+            {renderButton(plan.forward)}
+          </>
+        )}
+        {plan.forward.primary && difficulty && <Link href={pickerHref(lessonSlug)} className="link-btn">Chọn cấp khác</Link>}
         {state.mode === "full" && !passed && wrong.length > 0 && (
-          <p className="muted note">Làm lại câu sai chỉ để ôn, không làm mức này đạt.</p>
+          <p className="muted note">Làm lại câu sai chỉ để ôn, không làm cấp này đạt.</p>
         )}
       </div>
     </div>
