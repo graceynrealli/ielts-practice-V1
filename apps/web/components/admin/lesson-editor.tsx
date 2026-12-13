@@ -13,7 +13,7 @@ import { SectionView } from "../lesson-sections";
 import { PracticeShell } from "../practice/practice-shell";
 import { useCan } from "./admin-shell";
 import { ExerciseEditor } from "./exercise-editor";
-import { Field, Issues, NumberField, SelectField } from "./fields";
+import { Field, FieldErrors, Issues, IssuesProvider, NumberField, SelectField } from "./fields";
 import { STATUS_LABEL } from "./lesson-list";
 import { SectionsEditor } from "./section-editor";
 
@@ -290,15 +290,16 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
         ))}
       </div>
 
+      <IssuesProvider issues={issues}>
       <fieldset className="adm-fieldset" disabled={!editable || busy}>
         {tab === "info" && (
           <div className="adm-grid">
-            <Field label="Mã bài (không đổi sau khi tạo)" value={draft.id} onChange={(id) => change({ ...draft, id })} />
-            <Field label="Slug (đường dẫn)" value={draft.slug} onChange={(slug) => change({ ...draft, slug })} />
-            <Field label="Tên bài" value={draft.title} onChange={(title) => change({ ...draft, title })} />
-            <SelectField label="Trình độ" value={draft.level} options={LEVELS.map((l) => ({ value: l, label: l }))} onChange={(level) => change({ ...draft, level })} />
-            <NumberField label="Thứ tự trong trình độ" value={draft.order} min={1} onChange={(order) => change({ ...draft, order })} />
-            <NumberField label="Phiên bản nội dung" value={draft.version} min={1} onChange={(version) => change({ ...draft, version })} />
+            <Field name="id" label="Mã bài (không đổi sau khi tạo)" value={draft.id} onChange={(id) => change({ ...draft, id })} />
+            <Field name="slug" label="Slug (đường dẫn)" value={draft.slug} onChange={(slug) => change({ ...draft, slug })} />
+            <Field name="title" label="Tên bài" value={draft.title} onChange={(title) => change({ ...draft, title })} />
+            <SelectField name="level" label="Trình độ" value={draft.level} options={LEVELS.map((l) => ({ value: l, label: l }))} onChange={(level) => change({ ...draft, level })} />
+            <NumberField name="order" label="Thứ tự trong trình độ" value={draft.order} min={1} onChange={(order) => change({ ...draft, order })} />
+            <NumberField name="version" label="Phiên bản nội dung" value={draft.version} min={1} onChange={(version) => change({ ...draft, version })} />
             <div className="adm-pick">
               <span className="adm-label">Lộ trình</span>
               <div className="chips" role="group" aria-label="Lộ trình">
@@ -310,10 +311,11 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
                   );
                 })}
               </div>
+              <FieldErrors name="tracks" />
             </div>
           </div>
         )}
-        {tab === "theory" && <SectionsEditor sections={draft.sections} issues={issues} onChange={(sections) => change({ ...draft, sections })} />}
+        {tab === "theory" && <SectionsEditor sections={draft.sections} onChange={(sections) => change({ ...draft, sections })} />}
         {tab === "exercises" && (
           <div>
             <ul className="adm-groups" aria-label="Số cấp theo mức">
@@ -324,7 +326,7 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
               ))}
             </ul>
             {exercises.map((e, i) => (
-              <ExerciseEditor key={i} exercise={e} index={i} count={exercises.length} issues={issues} prefilled={editable && unconfirmed[i] === true}
+              <ExerciseEditor key={i} exercise={e} index={i} count={exercises.length} prefilled={editable && unconfirmed[i] === true}
                 onConfirm={() => setUnconfirmed(replaceAt(unconfirmed, i, false))}
                 onChange={(next) => setExercises(replaceAt(exercises, i, next), next.difficulty !== e.difficulty ? replaceAt(unconfirmed, i, false) : unconfirmed)}
                 onMove={(d) => setExercises(move(exercises, i, d), move(unconfirmed, i, d))}
@@ -339,6 +341,7 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
           </div>
         )}
       </fieldset>
+      </IssuesProvider>
       {tab === "preview" && <Preview lesson={draft} />}
     </div>
   );

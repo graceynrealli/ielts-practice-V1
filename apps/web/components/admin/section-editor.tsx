@@ -1,8 +1,8 @@
 "use client";
 
-import type { ContentIssue, Section } from "@ielts/shared";
-import { SECTION_TYPES, issuesUnder, removeAt, replaceAt, blankSection } from "../../lib/lesson-draft";
-import { Card, Field, Issues, BlockTools, StringList } from "./fields";
+import type { Section } from "@ielts/shared";
+import { SECTION_TYPES, removeAt, replaceAt, blankSection } from "../../lib/lesson-draft";
+import { Card, Field, FieldErrors, FieldScope, BlockTools, StringList } from "./fields";
 
 const label = (type: Section["type"]): string => SECTION_TYPES.find((s) => s.type === type)?.label ?? type;
 
@@ -13,21 +13,25 @@ const TableBody = ({ section, onChange }: { section: Extract<Section, { type: "t
   const width = section.headers.length;
   return (
     <>
-      <StringList label="Tiêu đề cột" values={section.headers} min={1} onChange={(headers) => onChange({
+      <StringList name="headers" label="Tiêu đề cột" values={section.headers} min={1} onChange={(headers) => onChange({
         ...section, headers,
         rows: section.rows.map((r) => Array.from({ length: headers.length }, (_, i) => r[i] ?? "")),
       })} addLabel="+ Thêm cột" />
       <div className="adm-list">
         <span className="adm-label">Các hàng</span>
         {section.rows.map((row, r) => (
-          <div key={r} className="adm-row">
+          <div key={r}>
+          <div className="adm-row">
             {Array.from({ length: width }, (_, c) => (
               <input key={c} type="text" aria-label={`Hàng ${r + 1} cột ${c + 1}`} value={row[c] ?? ""}
                 onChange={(e) => onChange({ ...section, rows: replaceAt(section.rows, r, replaceAt(Array.from({ length: width }, (_, i) => row[i] ?? ""), c, e.target.value)) })} />
             ))}
             <button type="button" className="adm-x" aria-label={`Xóa hàng ${r + 1}`} disabled={section.rows.length <= 1} onClick={() => onChange({ ...section, rows: removeAt(section.rows, r) })}>×</button>
           </div>
+          <FieldErrors name={`rows.${r}`} deep />
+          </div>
         ))}
+        <FieldErrors name="rows" />
         <button type="button" className="btn btn-secondary btn-small" onClick={() => onChange({ ...section, rows: [...section.rows, Array.from({ length: width }, () => "")] })}>+ Thêm hàng</button>
       </div>
     </>
@@ -39,23 +43,23 @@ const SectionBody = ({ section, onChange }: { section: Section; onChange: (s: Se
     case "text":
       return (
         <>
-          <Field label="Tiêu đề (tùy chọn)" value={section.title ?? ""} onChange={(v) => onChange(optional(section, "title", v))} />
-          <Field label="Nội dung (dùng **đậm** để nhấn mạnh)" value={section.body} onChange={(body) => onChange({ ...section, body })} multiline />
+          <Field name="title" label="Tiêu đề (tùy chọn)" value={section.title ?? ""} onChange={(v) => onChange(optional(section, "title", v))} />
+          <Field name="body" label="Nội dung (dùng **đậm** để nhấn mạnh)" value={section.body} onChange={(body) => onChange({ ...section, body })} multiline />
         </>
       );
     case "table":
       return (
         <>
-          <Field label="Tiêu đề (tùy chọn)" value={section.title ?? ""} onChange={(v) => onChange(optional(section, "title", v))} />
+          <Field name="title" label="Tiêu đề (tùy chọn)" value={section.title ?? ""} onChange={(v) => onChange(optional(section, "title", v))} />
           <TableBody section={section} onChange={onChange} />
         </>
       );
     case "example":
       return (
         <>
-          <Field label="Câu tiếng Anh" value={section.en} onChange={(en) => onChange({ ...section, en })} />
-          <Field label="Nghĩa tiếng Việt" value={section.vi} onChange={(vi) => onChange({ ...section, vi })} />
-          <Field label="Ghi chú (tùy chọn)" value={section.note ?? ""} onChange={(v) => onChange(optional(section, "note", v))} />
+          <Field name="en" label="Câu tiếng Anh" value={section.en} onChange={(en) => onChange({ ...section, en })} />
+          <Field name="vi" label="Nghĩa tiếng Việt" value={section.vi} onChange={(vi) => onChange({ ...section, vi })} />
+          <Field name="note" label="Ghi chú (tùy chọn)" value={section.note ?? ""} onChange={(v) => onChange(optional(section, "note", v))} />
         </>
       );
     case "tip":
@@ -71,14 +75,14 @@ const SectionBody = ({ section, onChange }: { section: Section; onChange: (s: Se
               ))}
             </div>
           </div>
-          <Field label="Tiêu đề (tùy chọn)" value={section.title ?? ""} onChange={(v) => onChange(optional(section, "title", v))} />
-          <Field label="Nội dung" value={section.body} onChange={(body) => onChange({ ...section, body })} multiline />
+          <Field name="title" label="Tiêu đề (tùy chọn)" value={section.title ?? ""} onChange={(v) => onChange(optional(section, "title", v))} />
+          <Field name="body" label="Nội dung" value={section.body} onChange={(body) => onChange({ ...section, body })} multiline />
         </>
       );
   }
 };
 
-export const SectionsEditor = ({ sections, issues, onChange }: { sections: readonly Section[]; issues: readonly ContentIssue[]; onChange: (s: Section[]) => void }) => (
+export const SectionsEditor = ({ sections, onChange }: { sections: readonly Section[]; onChange: (s: Section[]) => void }) => (
   <div>
     {sections.map((section, i) => (
       <Card key={i} title={`${i + 1}. ${label(section.type)}`} tools={
@@ -86,8 +90,10 @@ export const SectionsEditor = ({ sections, issues, onChange }: { sections: reado
           onMove={(d) => { const t = i + d; const next = [...sections]; const a = next[i]; const b = next[t]; if (a && b) { next[i] = b; next[t] = a; onChange(next); } }}
           onRemove={() => onChange(removeAt(sections, i))} />
       }>
-        <SectionBody section={section} onChange={(next) => onChange(replaceAt(sections, i, next))} />
-        <Issues issues={issuesUnder(issues, `sections.${i}`)} />
+        <FieldScope path={`sections.${i}`}>
+          <SectionBody section={section} onChange={(next) => onChange(replaceAt(sections, i, next))} />
+          <FieldErrors name="" />
+        </FieldScope>
       </Card>
     ))}
     <div className="chips" role="group" aria-label="Thêm khối lý thuyết">
