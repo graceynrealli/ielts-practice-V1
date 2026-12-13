@@ -4,6 +4,29 @@ Trạng thái: **đề xuất**. Chưa soạn bài nào. grace chốt danh sách
 
 Mỗi bài theo khuôn đã có: giải thích tiếng Việt, ví dụ tiếng Anh, bảng tóm tắt, lỗi người Việt hay gặp, bài tập Dễ/Vừa/Khó (7 dạng: choice, tap, fill, fix, order, translate, open). Số bài tiếp nối từ 20. Mã bài `a1-NN-tên`, `a2-NN-…`, `b1-NN-…`, `b2-NN-…`, `c1-NN-…`, `c2-NN-…`.
 
+## Nguyên tắc theo cấp: càng lên cao càng phong phú và sát đề thi
+
+grace yêu cầu (13/12): cấp càng cao thì từ và câu càng phong phú, và phải là loại hay gặp khi thi IELTS và TOEIC. Áp dụng cho cả lời giải thích, ví dụ và bài tập:
+
+| Cấp | Từ vựng và câu | Gặp ở đâu trong thi |
+|---|---|---|
+| A1 | Từ cơ bản hằng ngày (gia đình, trường, chợ), câu đơn 5 đến 8 từ | IELTS Speaking Part 1 (giới thiệu), TOEIC Part 1 và 2 (mô tả ảnh, hỏi đáp ngắn) |
+| A2 | Thêm công việc, du lịch, kế hoạch; câu có hai vế (and, but, because) | IELTS Speaking Part 1 và 2; TOEIC Part 2, 3, 5 (điền từ ngắn) |
+| B1 | Chủ đề quen thuộc có ý kiến và kinh nghiệm; câu phức có mệnh đề phụ | IELTS Speaking Part 2 và 3, Writing Task 1; TOEIC Part 3, 4, 5, 6 |
+| B2 | Từ học thuật phổ thông (collocation, từ nối), văn phong trang trọng vừa | IELTS Writing Task 2 và Reading; TOEIC Part 5, 6, 7 (email, thông báo) |
+| C1 | Từ học thuật và cụm cố định (Academic Word List), câu dài nhiều tầng | IELTS Writing band 7+, Speaking Part 3 band 7+, Reading đoạn khó |
+| C2 | Sắc thái, thành ngữ, văn phong linh hoạt theo ngữ cảnh | IELTS band 8.5 đến 9; sửa và viết lại văn bản dài |
+
+Cách làm cụ thể cho mỗi bài từ A2 trở lên:
+
+1. Ví dụ và bài tập lấy ngữ cảnh thi thật: Speaking (trả lời Part 1 đến 3), Writing Task 1 (mô tả biểu đồ) và Task 2 (nêu ý kiến), TOEIC (email công việc, thông báo, lịch họp).
+2. Từ vựng tăng dần: mỗi bài kèm 8 đến 12 từ hoặc cụm hay gặp trong thi ở đúng cấp đó (bảng "Từ hay gặp khi thi").
+3. Bài tập Khó dùng câu dài và đúng dạng đề thi (điền từ kiểu TOEIC Part 5, sửa lỗi, viết lại câu, viết đoạn kiểu IELTS).
+4. Mỗi bài ghi rõ phần thi nào hay dùng cấu trúc đó (một dòng "Dùng khi thi").
+5. Với C1 và C2: không chỉ ngữ pháp, mà cả cụm và collocation của chủ đề IELTS (môi trường, giáo dục, công nghệ, sức khỏe, đô thị).
+
+Việc này cũng áp dụng cho 14 bài hiện có khi thêm bài tập: các phần Khó dùng ngữ cảnh IELTS/TOEIC ở mức A1, A2 (đã làm ở đợt thêm bài tập).
+
 ## Đã có (14 bài)
 
 | Cấp | Bài |
@@ -68,5 +91,5 @@ Ghi chú: số 04 đến 19 đã đặt tên theo bộ bài gốc; 01 đến 03,
 
 1. Danh sách và thứ tự ở trên có ổn không (thêm, bớt, đổi cấp).
 2. A1 01, 02, 03, 07, 08: soạn lại hay đã có?
-3. C1 và C2 viết theo hướng IELTS Writing/Speaking (khuyến nghị) hay ngữ pháp học thuật chung.
+3. Nguyên tắc "càng lên cao càng phong phú, sát đề IELTS và TOEIC" ở trên đã đúng ý chưa; C1 và C2 có thêm phần từ vựng và collocation theo chủ đề không.
 4. Mỗi bài mất cùng công sức với 14 bài đã có, nên 46 bài cần chia luồng và đi từng đợt. Gợi ý đợt đầu: A2 (8 bài) rồi B1.
