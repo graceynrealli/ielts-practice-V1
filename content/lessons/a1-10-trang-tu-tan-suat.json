@@ -4,7 +4,7 @@
   "title": "Bài 10: Trạng từ chỉ tần suất",
   "level": "A1",
   "order": 10,
-  "version": 1,
+  "version": 2,
   "sections": [
     {
       "type": "text",
@@ -321,38 +321,38 @@
     {
       "type": "fill",
       "difficulty": "medium",
-      "title": "Cấp 3 · Điền từ theo lịch tuần",
-      "instruction": "Nhìn lịch tuần của Linh trong bảng ở phần bài học (drink milk 7/7, walk to school 6/7, watch TV 5/7, cook dinner 3/7, eat fast food 1/7, be late for school 0/7). Viết trạng từ và chia động từ trong ngoặc. Ví dụ: always drinks.",
+      "title": "Cấp 3 · Điền từ theo lịch tuần của Nam",
+      "instruction": "Lịch tuần của Nam (số ngày trong 7 ngày): ride his bike to school 6/7, have lunch at home 7/7, play chess 3/7, go to the cinema 1/7, be late for class 0/7. Viết trạng từ và chia động từ (hoặc to be) trong ngoặc, theo đúng thứ tự.",
       "items": [
         {
-          "prompt": "Linh ___ (drink) milk for breakfast.",
-          "answers": ["always drinks"],
-          "explanation": "7/7 ngày → always. Linh (She) → drinks."
+          "prompt": "Nam ___ (ride) his bike to school.",
+          "answers": ["usually rides"],
+          "explanation": "6/7 ngày → usually. Nam = He → rides."
         },
         {
-          "prompt": "Linh ___ (walk) to school.",
-          "answers": ["usually walks"],
-          "explanation": "6/7 ngày → usually. Đừng quên -s: walks."
+          "prompt": "Nam ___ (have) lunch at home.",
+          "answers": ["always has"],
+          "explanation": "7/7 ngày → always. Have với He → has (đặc biệt)."
         },
         {
-          "prompt": "Linh ___ (watch) TV in the evening.",
-          "answers": ["often watches"],
-          "explanation": "5/7 ngày → often. Watch tận cùng -ch nên thêm -es: watches."
-        },
-        {
-          "prompt": "Linh ___ (cook) dinner.",
-          "answers": ["sometimes cooks"],
-          "explanation": "3/7 ngày → sometimes."
-        },
-        {
-          "prompt": "Linh ___ (eat) fast food.",
-          "answers": ["rarely eats", "seldom eats", "hardly ever eats"],
-          "explanation": "1/7 ngày → rarely (hoặc seldom, hardly ever)."
-        },
-        {
-          "prompt": "Linh ___ (be) late for school.",
+          "prompt": "Nam ___ (be) late for class.",
           "answers": ["is never"],
           "explanation": "0/7 ngày → never. Với to be, trạng từ đứng SAU: is never."
+        },
+        {
+          "prompt": "Nam ___ (play) chess with his grandfather.",
+          "answers": ["sometimes plays"],
+          "explanation": "3/7 ngày → sometimes. Play + He → plays."
+        },
+        {
+          "prompt": "Nam ___ (go) to the cinema.",
+          "answers": ["rarely goes", "seldom goes", "hardly ever goes"],
+          "explanation": "1/7 ngày → rarely / seldom / hardly ever. Go + He → goes."
+        },
+        {
+          "prompt": "Nam doesn’t ___ out for dinner. (eat / often)",
+          "answers": ["often eat"],
+          "explanation": "Câu phủ định: doesn’t + trạng từ + động từ nguyên mẫu (không -s): doesn’t often eat."
         }
       ]
     },
@@ -360,43 +360,45 @@
       "type": "order",
       "difficulty": "medium",
       "title": "Cấp 4 · Sắp xếp thành câu đúng",
-      "instruction": "Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.",
+      "instruction": "Chạm vào các ô từ theo đúng thứ tự. Có câu hỏi, câu phủ định và câu dùng to be: nhớ “sau BE, trước THƯỜNG”.",
       "items": [
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["I", "always", "have", "breakfast"],
-          "answer": "I always have breakfast.",
-          "explanation": "Động từ thường have, always đứng trước."
+          "words": ["Does", "your sister", "usually", "walk", "to work", "?"],
+          "answer": "Does your sister usually walk to work?",
+          "explanation": "Câu hỏi: Does + chủ ngữ + trạng từ + động từ nguyên mẫu."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["she", "is", "never", "late"],
-          "answer": "She is never late.",
-          "explanation": "To be is, never đứng sau."
+          "words": ["They", "don’t", "often", "eat out", "on weekdays"],
+          "answer": "They don’t often eat out on weekdays.",
+          "alsoAccept": ["On weekdays they don’t often eat out.", "They don’t eat out often on weekdays."],
+          "explanation": "Phủ định: don’t + trạng từ + động từ nguyên mẫu."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["my brother", "usually", "plays", "football", "after school"],
-          "answer": "My brother usually plays football after school.",
-          "explanation": "Usually trước động từ plays."
+          "words": ["How often", "does", "she", "visit", "her grandparents", "?"],
+          "answer": "How often does she visit her grandparents?",
+          "explanation": "How often + does + chủ ngữ + động từ nguyên mẫu?"
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["we", "are", "often", "tired", "on Monday"],
-          "answer": "We are often tired on Monday.",
-          "explanation": "Often sau to be are."
+          "words": ["We", "sometimes", "have", "dinner", "at my aunt’s house"],
+          "answer": "We sometimes have dinner at my aunt’s house.",
+          "alsoAccept": ["Sometimes we have dinner at my aunt’s house.", "We have dinner at my aunt’s house sometimes."],
+          "explanation": "sometimes đứng trước động từ thường have."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["how often", "do", "you", "go", "swimming", "?"],
-          "answer": "How often do you go swimming?",
-          "explanation": "How often + do + chủ ngữ + động từ."
+          "words": ["Is", "he", "usually", "angry", "in the morning", "?"],
+          "answer": "Is he usually angry in the morning?",
+          "explanation": "Câu hỏi với to be: Is + chủ ngữ + trạng từ + tính từ."
         },
         {
           "prompt": "Sắp xếp các từ thành câu đúng.",
-          "words": ["do", "you", "usually", "walk", "to work", "?"],
-          "answer": "Do you usually walk to work?",
-          "explanation": "Câu hỏi: Do + chủ ngữ + trạng từ + động từ."
+          "words": ["I", "can", "never", "remember", "her name"],
+          "answer": "I can never remember her name.",
+          "explanation": "Trạng từ never đứng sau can, trước động từ chính."
         }
       ]
     },
@@ -404,152 +406,130 @@
       "type": "fix",
       "difficulty": "medium",
       "title": "Cấp 5 · Tìm và sửa lỗi sai",
-      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa (từ đúng hoặc cả câu đúng).",
+      "instruction": "Mỗi câu có MỘT lỗi: sai vị trí trạng từ, sai dạng động từ, hoặc phủ định hai lần. Chạm vào từ sai rồi gõ cách sửa (từ đúng hoặc cả câu đúng). Câu có từ thừa thì chỉ cần chạm vào từ thừa.",
       "items": [
         {
-          "sentence": "I go always to the park.",
+          "sentence": "My father always is tired after work.",
           "wrongIndex": 2,
-          "correction": "I always go to the park.",
-          "accepted": ["I always go to the park."],
-          "explanation": "Always đứng trước động từ thường go."
-        },
-        {
-          "sentence": "She always is busy.",
-          "wrongIndex": 1,
-          "correction": "She is always busy.",
-          "accepted": ["She is always busy."],
+          "correction": "My father is always tired after work.",
+          "accepted": ["My father is always tired after work."],
           "explanation": "Always đứng sau to be is."
         },
         {
-          "sentence": "He usually drink tea.",
-          "wrongIndex": 2,
-          "correction": "drinks",
-          "accepted": ["drinks", "He usually drinks tea."],
-          "explanation": "He → drinks (thêm -s)."
-        },
-        {
-          "sentence": "They don’t never eat fish.",
-          "wrongIndex": 1,
-          "correction": "They never eat fish.",
-          "accepted": ["They never eat fish.", "They don't ever eat fish."],
-          "explanation": "Không dùng don’t với never (hai lần phủ định)."
-        },
-        {
-          "sentence": "Do you sometimes goes to the gym?",
+          "sentence": "Does he usually goes to bed late?",
           "wrongIndex": 3,
           "correction": "go",
-          "accepted": ["go", "Do you sometimes go to the gym?"],
-          "explanation": "Sau Do, động từ nguyên mẫu: go."
+          "accepted": ["go", "Does he usually go to bed late?"],
+          "explanation": "Sau Does, động từ nguyên mẫu: go."
         },
         {
-          "sentence": "My mother cooks dinner every days.",
-          "wrongIndex": 5,
-          "correction": "day",
-          "accepted": ["day", "every day", "My mother cooks dinner every day."],
-          "explanation": "Every đi với danh từ số ít: every day."
+          "sentence": "We don’t never eat meat.",
+          "wrongIndex": 1,
+          "correction": "bỏ don’t",
+          "remove": true,
+          "explanation": "never đã mang nghĩa phủ định. Bỏ don’t: We never eat meat. (Sửa never thành ever cũng đúng.)"
         },
         {
-          "sentence": "How often you play games?",
+          "sentence": "She goes usually to the market on Sunday.",
           "wrongIndex": 2,
-          "correction": "How often do you play games?",
-          "accepted": ["How often do you play games?"],
-          "explanation": "Câu hỏi cần trợ động từ do."
+          "correction": "She usually goes to the market on Sunday.",
+          "accepted": ["She usually goes to the market on Sunday."],
+          "explanation": "Usually đứng trước động từ thường goes."
         },
         {
-          "sentence": "We are late often for class.",
-          "wrongIndex": 3,
-          "correction": "We are often late for class.",
-          "accepted": ["We are often late for class."],
-          "explanation": "Often đứng ngay sau to be are, trước late."
+          "sentence": "How often you go to the cinema?",
+          "wrongIndex": 2,
+          "correction": "How often do you go to the cinema?",
+          "accepted": ["How often do you go to the cinema?"],
+          "explanation": "Câu hỏi How often cần trợ động từ do: How often do you go…?"
+        },
+        {
+          "sentence": "Linh sometime cooks dinner for her family.",
+          "wrongIndex": 1,
+          "correction": "sometimes",
+          "accepted": ["sometimes", "Linh sometimes cooks dinner for her family."],
+          "explanation": "Trạng từ là sometimes (có -s)."
+        },
+        {
+          "sentence": "We have English class three time a week.",
+          "wrongIndex": 5,
+          "correction": "times",
+          "accepted": ["times", "We have English class three times a week."],
+          "explanation": "Từ 3 lần trở lên dùng times: three times a week."
+        },
+        {
+          "sentence": "Always I drink water in the morning.",
+          "wrongIndex": 0,
+          "correction": "I always drink water in the morning.",
+          "accepted": ["I always drink water in the morning."],
+          "explanation": "Always không đứng đầu câu thông thường: I always drink…"
         }
       ]
     },
     {
       "type": "translate",
       "difficulty": "hard",
-      "title": "Cấp 6 · Dịch và viết câu",
-      "instruction": "Dịch sang tiếng Anh. Nếu khác câu mẫu, hãy tự so sánh: trạng từ có đúng chỗ không, có thêm -s chưa?",
+      "title": "Cấp 6 · Dịch câu dài",
+      "instruction": "Dịch sang tiếng Anh. Mỗi câu có hai vế: kiểm tra vị trí trạng từ ở từng vế (sau BE, trước động từ thường) và -s với He/She/It. Gợi ý rất ngắn.",
       "items": [
         {
-          "prompt": "Tôi luôn đánh răng trước khi đi ngủ.",
-          "answers": [
-            "I always brush my teeth before bed.",
-            "I always brush my teeth before I go to bed.",
-            "I always brush my teeth before going to bed."
-          ],
-          "hint": "Always trước động từ brush.",
-          "modelAnswer": "I always brush my teeth before bed."
+          "prompt": "Bố tôi hiếm khi ăn tối ở nhà vì ông ấy thường làm việc muộn.",
+          "answers": ["My father rarely has dinner at home because he usually works late", "My father rarely has dinner at home because he often works late", "My father rarely eats dinner at home because he usually works late", "My father rarely eats dinner at home because he often works late", "My father seldom has dinner at home because he usually works late", "My father seldom has dinner at home because he often works late", "My father seldom eats dinner at home because he usually works late", "My father seldom eats dinner at home because he often works late", "My father hardly ever has dinner at home because he usually works late", "My father hardly ever has dinner at home because he often works late", "My father hardly ever eats dinner at home because he usually works late", "My father hardly ever eats dinner at home because he often works late", "My dad rarely has dinner at home because he usually works late", "My dad rarely has dinner at home because he often works late", "My dad rarely eats dinner at home because he usually works late", "My dad rarely eats dinner at home because he often works late", "My dad seldom has dinner at home because he usually works late", "My dad seldom has dinner at home because he often works late", "My dad seldom eats dinner at home because he usually works late", "My dad seldom eats dinner at home because he often works late", "My dad hardly ever has dinner at home because he usually works late", "My dad hardly ever has dinner at home because he often works late", "My dad hardly ever eats dinner at home because he usually works late", "My dad hardly ever eats dinner at home because he often works late"],
+          "hint": "rarely / usually",
+          "modelAnswer": "My father rarely has dinner at home because he usually works late."
         },
         {
-          "prompt": "Bố tôi thường đọc báo vào buổi sáng.",
-          "answers": [
-            "My father usually reads the newspaper in the morning.",
-            "My dad usually reads the newspaper in the morning.",
-            "My father often reads the newspaper in the morning.",
-            "My father usually reads the news in the morning."
-          ],
-          "hint": "“Thường” ở đây dịch usually hoặc often đều được. Nhớ reads (có -s).",
-          "modelAnswer": "My father usually reads the newspaper in the morning."
+          "prompt": "Bạn có thường đi bơi vào cuối tuần không? – Không, tôi hiếm khi đi bơi.",
+          "answers": ["Do you often go swimming at the weekend No I rarely go swimming", "Do you often go swimming at the weekend No I rarely swim", "Do you often go swimming at the weekend No I seldom go swimming", "Do you often go swimming at the weekend No I seldom swim", "Do you often go swimming at the weekend No I hardly ever go swimming", "Do you often go swimming at the weekend No I hardly ever swim", "Do you often go swimming at the weekend No , rarely go swimming", "Do you often go swimming at the weekend No , rarely swim", "Do you often go swimming at the weekend No , seldom go swimming", "Do you often go swimming at the weekend No , seldom swim", "Do you often go swimming at the weekend No , hardly ever go swimming", "Do you often go swimming at the weekend No , hardly ever swim", "Do you often go swimming at weekends No I rarely go swimming", "Do you often go swimming at weekends No I rarely swim", "Do you often go swimming at weekends No I seldom go swimming", "Do you often go swimming at weekends No I seldom swim", "Do you often go swimming at weekends No I hardly ever go swimming", "Do you often go swimming at weekends No I hardly ever swim", "Do you often go swimming at weekends No , rarely go swimming", "Do you often go swimming at weekends No , rarely swim", "Do you often go swimming at weekends No , seldom go swimming", "Do you often go swimming at weekends No , seldom swim", "Do you often go swimming at weekends No , hardly ever go swimming", "Do you often go swimming at weekends No , hardly ever swim", "Do you often go swimming at the weekends No I rarely go swimming", "Do you often go swimming at the weekends No I rarely swim", "Do you often go swimming at the weekends No I seldom go swimming", "Do you often go swimming at the weekends No I seldom swim", "Do you often go swimming at the weekends No I hardly ever go swimming", "Do you often go swimming at the weekends No I hardly ever swim", "Do you often go swimming at the weekends No , rarely go swimming", "Do you often go swimming at the weekends No , rarely swim", "Do you often go swimming at the weekends No , seldom go swimming", "Do you often go swimming at the weekends No , seldom swim", "Do you often go swimming at the weekends No , hardly ever go swimming", "Do you often go swimming at the weekends No , hardly ever swim", "Do you often go swimming on the weekend No I rarely go swimming", "Do you often go swimming on the weekend No I rarely swim", "Do you often go swimming on the weekend No I seldom go swimming", "Do you often go swimming on the weekend No I seldom swim", "Do you often go swimming on the weekend No I hardly ever go swimming", "Do you often go swimming on the weekend No I hardly ever swim", "Do you often go swimming on the weekend No , rarely go swimming", "Do you often go swimming on the weekend No , rarely swim", "Do you often go swimming on the weekend No , seldom go swimming", "Do you often go swimming on the weekend No , seldom swim", "Do you often go swimming on the weekend No , hardly ever go swimming", "Do you often go swimming on the weekend No , hardly ever swim", "Do you often go swimming on weekends No I rarely go swimming", "Do you often go swimming on weekends No I rarely swim", "Do you often go swimming on weekends No I seldom go swimming", "Do you often go swimming on weekends No I seldom swim", "Do you often go swimming on weekends No I hardly ever go swimming", "Do you often go swimming on weekends No I hardly ever swim", "Do you often go swimming on weekends No , rarely go swimming", "Do you often go swimming on weekends No , rarely swim", "Do you often go swimming on weekends No , seldom go swimming", "Do you often go swimming on weekends No , seldom swim", "Do you often go swimming on weekends No , hardly ever go swimming", "Do you often go swimming on weekends No , hardly ever swim", "Do you often go swimming on the weekends No I rarely go swimming", "Do you often go swimming on the weekends No I rarely swim", "Do you often go swimming on the weekends No I seldom go swimming", "Do you often go swimming on the weekends No I seldom swim", "Do you often go swimming on the weekends No I hardly ever go swimming", "Do you often go swimming on the weekends No I hardly ever swim", "Do you often go swimming on the weekends No , rarely go swimming", "Do you often go swimming on the weekends No , rarely swim", "Do you often go swimming on the weekends No , seldom go swimming", "Do you often go swimming on the weekends No , seldom swim", "Do you often go swimming on the weekends No , hardly ever go swimming", "Do you often go swimming on the weekends No , hardly ever swim", "Do you often swim at the weekend No I rarely go swimming", "Do you often swim at the weekend No I rarely swim", "Do you often swim at the weekend No I seldom go swimming", "Do you often swim at the weekend No I seldom swim", "Do you often swim at the weekend No I hardly ever go swimming", "Do you often swim at the weekend No I hardly ever swim", "Do you often swim at the weekend No , rarely go swimming", "Do you often swim at the weekend No , rarely swim", "Do you often swim at the weekend No , seldom go swimming", "Do you often swim at the weekend No , seldom swim", "Do you often swim at the weekend No , hardly ever go swimming", "Do you often swim at the weekend No , hardly ever swim", "Do you often swim at weekends No I rarely go swimming", "Do you often swim at weekends No I rarely swim", "Do you often swim at weekends No I seldom go swimming", "Do you often swim at weekends No I seldom swim", "Do you often swim at weekends No I hardly ever go swimming", "Do you often swim at weekends No I hardly ever swim", "Do you often swim at weekends No , rarely go swimming", "Do you often swim at weekends No , rarely swim", "Do you often swim at weekends No , seldom go swimming", "Do you often swim at weekends No , seldom swim", "Do you often swim at weekends No , hardly ever go swimming", "Do you often swim at weekends No , hardly ever swim", "Do you often swim at the weekends No I rarely go swimming", "Do you often swim at the weekends No I rarely swim", "Do you often swim at the weekends No I seldom go swimming", "Do you often swim at the weekends No I seldom swim", "Do you often swim at the weekends No I hardly ever go swimming", "Do you often swim at the weekends No I hardly ever swim", "Do you often swim at the weekends No , rarely go swimming", "Do you often swim at the weekends No , rarely swim", "Do you often swim at the weekends No , seldom go swimming", "Do you often swim at the weekends No , seldom swim", "Do you often swim at the weekends No , hardly ever go swimming", "Do you often swim at the weekends No , hardly ever swim", "Do you often swim on the weekend No I rarely go swimming", "Do you often swim on the weekend No I rarely swim", "Do you often swim on the weekend No I seldom go swimming", "Do you often swim on the weekend No I seldom swim", "Do you often swim on the weekend No I hardly ever go swimming", "Do you often swim on the weekend No I hardly ever swim", "Do you often swim on the weekend No , rarely go swimming", "Do you often swim on the weekend No , rarely swim", "Do you often swim on the weekend No , seldom go swimming", "Do you often swim on the weekend No , seldom swim", "Do you often swim on the weekend No , hardly ever go swimming", "Do you often swim on the weekend No , hardly ever swim", "Do you often swim on weekends No I rarely go swimming", "Do you often swim on weekends No I rarely swim", "Do you often swim on weekends No I seldom go swimming", "Do you often swim on weekends No I seldom swim", "Do you often swim on weekends No I hardly ever go swimming", "Do you often swim on weekends No I hardly ever swim", "Do you often swim on weekends No , rarely go swimming", "Do you often swim on weekends No , rarely swim", "Do you often swim on weekends No , seldom go swimming", "Do you often swim on weekends No , seldom swim", "Do you often swim on weekends No , hardly ever go swimming", "Do you often swim on weekends No , hardly ever swim", "Do you often swim on the weekends No I rarely go swimming", "Do you often swim on the weekends No I rarely swim", "Do you often swim on the weekends No I seldom go swimming", "Do you often swim on the weekends No I seldom swim", "Do you often swim on the weekends No I hardly ever go swimming", "Do you often swim on the weekends No I hardly ever swim", "Do you often swim on the weekends No , rarely go swimming", "Do you often swim on the weekends No , rarely swim", "Do you often swim on the weekends No , seldom go swimming", "Do you often swim on the weekends No , seldom swim", "Do you often swim on the weekends No , hardly ever go swimming", "Do you often swim on the weekends No , hardly ever swim", "Do you usually go swimming at the weekend No I rarely go swimming", "Do you usually go swimming at the weekend No I rarely swim", "Do you usually go swimming at the weekend No I seldom go swimming", "Do you usually go swimming at the weekend No I seldom swim", "Do you usually go swimming at the weekend No I hardly ever go swimming", "Do you usually go swimming at the weekend No I hardly ever swim", "Do you usually go swimming at the weekend No , rarely go swimming", "Do you usually go swimming at the weekend No , rarely swim", "Do you usually go swimming at the weekend No , seldom go swimming", "Do you usually go swimming at the weekend No , seldom swim", "Do you usually go swimming at the weekend No , hardly ever go swimming", "Do you usually go swimming at the weekend No , hardly ever swim", "Do you usually go swimming at weekends No I rarely go swimming", "Do you usually go swimming at weekends No I rarely swim", "Do you usually go swimming at weekends No I seldom go swimming", "Do you usually go swimming at weekends No I seldom swim", "Do you usually go swimming at weekends No I hardly ever go swimming", "Do you usually go swimming at weekends No I hardly ever swim", "Do you usually go swimming at weekends No , rarely go swimming", "Do you usually go swimming at weekends No , rarely swim", "Do you usually go swimming at weekends No , seldom go swimming", "Do you usually go swimming at weekends No , seldom swim", "Do you usually go swimming at weekends No , hardly ever go swimming", "Do you usually go swimming at weekends No , hardly ever swim", "Do you usually go swimming at the weekends No I rarely go swimming", "Do you usually go swimming at the weekends No I rarely swim", "Do you usually go swimming at the weekends No I seldom go swimming", "Do you usually go swimming at the weekends No I seldom swim", "Do you usually go swimming at the weekends No I hardly ever go swimming", "Do you usually go swimming at the weekends No I hardly ever swim", "Do you usually go swimming at the weekends No , rarely go swimming", "Do you usually go swimming at the weekends No , rarely swim", "Do you usually go swimming at the weekends No , seldom go swimming", "Do you usually go swimming at the weekends No , seldom swim", "Do you usually go swimming at the weekends No , hardly ever go swimming", "Do you usually go swimming at the weekends No , hardly ever swim", "Do you usually go swimming on the weekend No I rarely go swimming", "Do you usually go swimming on the weekend No I rarely swim", "Do you usually go swimming on the weekend No I seldom go swimming", "Do you usually go swimming on the weekend No I seldom swim", "Do you usually go swimming on the weekend No I hardly ever go swimming", "Do you usually go swimming on the weekend No I hardly ever swim", "Do you usually go swimming on the weekend No , rarely go swimming", "Do you usually go swimming on the weekend No , rarely swim", "Do you usually go swimming on the weekend No , seldom go swimming", "Do you usually go swimming on the weekend No , seldom swim", "Do you usually go swimming on the weekend No , hardly ever go swimming", "Do you usually go swimming on the weekend No , hardly ever swim", "Do you usually go swimming on weekends No I rarely go swimming", "Do you usually go swimming on weekends No I rarely swim", "Do you usually go swimming on weekends No I seldom go swimming", "Do you usually go swimming on weekends No I seldom swim", "Do you usually go swimming on weekends No I hardly ever go swimming", "Do you usually go swimming on weekends No I hardly ever swim", "Do you usually go swimming on weekends No , rarely go swimming", "Do you usually go swimming on weekends No , rarely swim", "Do you usually go swimming on weekends No , seldom go swimming", "Do you usually go swimming on weekends No , seldom swim", "Do you usually go swimming on weekends No , hardly ever go swimming", "Do you usually go swimming on weekends No , hardly ever swim", "Do you usually go swimming on the weekends No I rarely go swimming", "Do you usually go swimming on the weekends No I rarely swim", "Do you usually go swimming on the weekends No I seldom go swimming", "Do you usually go swimming on the weekends No I seldom swim", "Do you usually go swimming on the weekends No I hardly ever go swimming", "Do you usually go swimming on the weekends No I hardly ever swim", "Do you usually go swimming on the weekends No , rarely go swimming", "Do you usually go swimming on the weekends No , rarely swim", "Do you usually go swimming on the weekends No , seldom go swimming", "Do you usually go swimming on the weekends No , seldom swim", "Do you usually go swimming on the weekends No , hardly ever go swimming", "Do you usually go swimming on the weekends No , hardly ever swim", "Do you usually swim at the weekend No I rarely go swimming", "Do you usually swim at the weekend No I rarely swim", "Do you usually swim at the weekend No I seldom go swimming", "Do you usually swim at the weekend No I seldom swim", "Do you usually swim at the weekend No I hardly ever go swimming", "Do you usually swim at the weekend No I hardly ever swim", "Do you usually swim at the weekend No , rarely go swimming", "Do you usually swim at the weekend No , rarely swim", "Do you usually swim at the weekend No , seldom go swimming", "Do you usually swim at the weekend No , seldom swim", "Do you usually swim at the weekend No , hardly ever go swimming", "Do you usually swim at the weekend No , hardly ever swim", "Do you usually swim at weekends No I rarely go swimming", "Do you usually swim at weekends No I rarely swim", "Do you usually swim at weekends No I seldom go swimming", "Do you usually swim at weekends No I seldom swim", "Do you usually swim at weekends No I hardly ever go swimming", "Do you usually swim at weekends No I hardly ever swim", "Do you usually swim at weekends No , rarely go swimming", "Do you usually swim at weekends No , rarely swim", "Do you usually swim at weekends No , seldom go swimming", "Do you usually swim at weekends No , seldom swim", "Do you usually swim at weekends No , hardly ever go swimming", "Do you usually swim at weekends No , hardly ever swim", "Do you usually swim at the weekends No I rarely go swimming", "Do you usually swim at the weekends No I rarely swim", "Do you usually swim at the weekends No I seldom go swimming", "Do you usually swim at the weekends No I seldom swim", "Do you usually swim at the weekends No I hardly ever go swimming", "Do you usually swim at the weekends No I hardly ever swim", "Do you usually swim at the weekends No , rarely go swimming", "Do you usually swim at the weekends No , rarely swim", "Do you usually swim at the weekends No , seldom go swimming", "Do you usually swim at the weekends No , seldom swim", "Do you usually swim at the weekends No , hardly ever go swimming", "Do you usually swim at the weekends No , hardly ever swim", "Do you usually swim on the weekend No I rarely go swimming", "Do you usually swim on the weekend No I rarely swim", "Do you usually swim on the weekend No I seldom go swimming", "Do you usually swim on the weekend No I seldom swim", "Do you usually swim on the weekend No I hardly ever go swimming", "Do you usually swim on the weekend No I hardly ever swim", "Do you usually swim on the weekend No , rarely go swimming", "Do you usually swim on the weekend No , rarely swim", "Do you usually swim on the weekend No , seldom go swimming", "Do you usually swim on the weekend No , seldom swim", "Do you usually swim on the weekend No , hardly ever go swimming", "Do you usually swim on the weekend No , hardly ever swim", "Do you usually swim on weekends No I rarely go swimming", "Do you usually swim on weekends No I rarely swim", "Do you usually swim on weekends No I seldom go swimming", "Do you usually swim on weekends No I seldom swim", "Do you usually swim on weekends No I hardly ever go swimming", "Do you usually swim on weekends No I hardly ever swim", "Do you usually swim on weekends No , rarely go swimming", "Do you usually swim on weekends No , rarely swim", "Do you usually swim on weekends No , seldom go swimming", "Do you usually swim on weekends No , seldom swim", "Do you usually swim on weekends No , hardly ever go swimming", "Do you usually swim on weekends No , hardly ever swim", "Do you usually swim on the weekends No I rarely go swimming", "Do you usually swim on the weekends No I rarely swim", "Do you usually swim on the weekends No I seldom go swimming", "Do you usually swim on the weekends No I seldom swim", "Do you usually swim on the weekends No I hardly ever go swimming", "Do you usually swim on the weekends No I hardly ever swim", "Do you usually swim on the weekends No , rarely go swimming", "Do you usually swim on the weekends No , rarely swim", "Do you usually swim on the weekends No , seldom go swimming", "Do you usually swim on the weekends No , seldom swim", "Do you usually swim on the weekends No , hardly ever go swimming", "Do you usually swim on the weekends No , hardly ever swim"],
+          "hint": "often / rarely",
+          "modelAnswer": "Do you often go swimming at the weekend? No, I rarely go swimming."
         },
         {
-          "prompt": "Họ hiếm khi đi du lịch.",
-          "answers": [
-            "They rarely travel.",
-            "They seldom travel.",
-            "They hardly ever travel.",
-            "They rarely go travelling.",
-            "They rarely go traveling."
-          ],
-          "hint": "Hiếm khi = rarely / seldom / hardly ever.",
-          "modelAnswer": "They rarely travel."
+          "prompt": "Cô ấy không bao giờ đến muộn, và cô ấy luôn làm bài tập trước khi đi ngủ.",
+          "answers": ["She is never late and she always does her homework before bed", "She is never late and she always does her homework before she goes to bed", "She is never late and she always does her homework before going to bed", "She is never late and always does her homework before bed", "She is never late and always does her homework before she goes to bed", "She is never late and always does her homework before going to bed", "She is never late , she always does her homework before bed", "She is never late , she always does her homework before she goes to bed", "She is never late , she always does her homework before going to bed", "She is never late , always does her homework before bed", "She is never late , always does her homework before she goes to bed", "She is never late , always does her homework before going to bed", "She's never late and she always does her homework before bed", "She's never late and she always does her homework before she goes to bed", "She's never late and she always does her homework before going to bed", "She's never late and always does her homework before bed", "She's never late and always does her homework before she goes to bed", "She's never late and always does her homework before going to bed", "She's never late , she always does her homework before bed", "She's never late , she always does her homework before she goes to bed", "She's never late , she always does her homework before going to bed", "She's never late , always does her homework before bed", "She's never late , always does her homework before she goes to bed", "She's never late , always does her homework before going to bed"],
+          "hint": "never (với to be) / always",
+          "modelAnswer": "She is never late, and she always does her homework before bed."
         },
         {
-          "prompt": "Cô ấy không bao giờ đến muộn.",
-          "answers": ["She is never late."],
-          "hint": "“Đến muộn” = be late. Never đứng sau is.",
-          "modelAnswer": "She is never late."
+          "prompt": "Chúng tôi thường ăn cơm với gia đình vào Chủ nhật, và thỉnh thoảng chúng tôi đi xem phim.",
+          "answers": ["We usually have dinner with our family on Sundays and sometimes we go to the cinema", "We usually have dinner with our family on Sundays and sometimes we go to the movies", "We usually have dinner with our family on Sundays and sometimes we watch a film", "We usually have dinner with our family on Sundays and sometimes we watch a movie", "We usually have dinner with our family on Sundays and we sometimes go to the cinema", "We usually have dinner with our family on Sundays and we sometimes go to the movies", "We usually have dinner with our family on Sundays and we sometimes watch a film", "We usually have dinner with our family on Sundays and we sometimes watch a movie", "We usually have dinner with our family on Sundays , sometimes we go to the cinema", "We usually have dinner with our family on Sundays , sometimes we go to the movies", "We usually have dinner with our family on Sundays , sometimes we watch a film", "We usually have dinner with our family on Sundays , sometimes we watch a movie", "We usually have dinner with our family on Sundays , we sometimes go to the cinema", "We usually have dinner with our family on Sundays , we sometimes go to the movies", "We usually have dinner with our family on Sundays , we sometimes watch a film", "We usually have dinner with our family on Sundays , we sometimes watch a movie", "We usually have dinner with our family on Sunday and sometimes we go to the cinema", "We usually have dinner with our family on Sunday and sometimes we go to the movies", "We usually have dinner with our family on Sunday and sometimes we watch a film", "We usually have dinner with our family on Sunday and sometimes we watch a movie", "We usually have dinner with our family on Sunday and we sometimes go to the cinema", "We usually have dinner with our family on Sunday and we sometimes go to the movies", "We usually have dinner with our family on Sunday and we sometimes watch a film", "We usually have dinner with our family on Sunday and we sometimes watch a movie", "We usually have dinner with our family on Sunday , sometimes we go to the cinema", "We usually have dinner with our family on Sunday , sometimes we go to the movies", "We usually have dinner with our family on Sunday , sometimes we watch a film", "We usually have dinner with our family on Sunday , sometimes we watch a movie", "We usually have dinner with our family on Sunday , we sometimes go to the cinema", "We usually have dinner with our family on Sunday , we sometimes go to the movies", "We usually have dinner with our family on Sunday , we sometimes watch a film", "We usually have dinner with our family on Sunday , we sometimes watch a movie", "We usually have lunch with our family on Sundays and sometimes we go to the cinema", "We usually have lunch with our family on Sundays and sometimes we go to the movies", "We usually have lunch with our family on Sundays and sometimes we watch a film", "We usually have lunch with our family on Sundays and sometimes we watch a movie", "We usually have lunch with our family on Sundays and we sometimes go to the cinema", "We usually have lunch with our family on Sundays and we sometimes go to the movies", "We usually have lunch with our family on Sundays and we sometimes watch a film", "We usually have lunch with our family on Sundays and we sometimes watch a movie", "We usually have lunch with our family on Sundays , sometimes we go to the cinema", "We usually have lunch with our family on Sundays , sometimes we go to the movies", "We usually have lunch with our family on Sundays , sometimes we watch a film", "We usually have lunch with our family on Sundays , sometimes we watch a movie", "We usually have lunch with our family on Sundays , we sometimes go to the cinema", "We usually have lunch with our family on Sundays , we sometimes go to the movies", "We usually have lunch with our family on Sundays , we sometimes watch a film", "We usually have lunch with our family on Sundays , we sometimes watch a movie", "We usually have lunch with our family on Sunday and sometimes we go to the cinema", "We usually have lunch with our family on Sunday and sometimes we go to the movies", "We usually have lunch with our family on Sunday and sometimes we watch a film", "We usually have lunch with our family on Sunday and sometimes we watch a movie", "We usually have lunch with our family on Sunday and we sometimes go to the cinema", "We usually have lunch with our family on Sunday and we sometimes go to the movies", "We usually have lunch with our family on Sunday and we sometimes watch a film", "We usually have lunch with our family on Sunday and we sometimes watch a movie", "We usually have lunch with our family on Sunday , sometimes we go to the cinema", "We usually have lunch with our family on Sunday , sometimes we go to the movies", "We usually have lunch with our family on Sunday , sometimes we watch a film", "We usually have lunch with our family on Sunday , sometimes we watch a movie", "We usually have lunch with our family on Sunday , we sometimes go to the cinema", "We usually have lunch with our family on Sunday , we sometimes go to the movies", "We usually have lunch with our family on Sunday , we sometimes watch a film", "We usually have lunch with our family on Sunday , we sometimes watch a movie", "We usually have meals with our family on Sundays and sometimes we go to the cinema", "We usually have meals with our family on Sundays and sometimes we go to the movies", "We usually have meals with our family on Sundays and sometimes we watch a film", "We usually have meals with our family on Sundays and sometimes we watch a movie", "We usually have meals with our family on Sundays and we sometimes go to the cinema", "We usually have meals with our family on Sundays and we sometimes go to the movies", "We usually have meals with our family on Sundays and we sometimes watch a film", "We usually have meals with our family on Sundays and we sometimes watch a movie", "We usually have meals with our family on Sundays , sometimes we go to the cinema", "We usually have meals with our family on Sundays , sometimes we go to the movies", "We usually have meals with our family on Sundays , sometimes we watch a film", "We usually have meals with our family on Sundays , sometimes we watch a movie", "We usually have meals with our family on Sundays , we sometimes go to the cinema", "We usually have meals with our family on Sundays , we sometimes go to the movies", "We usually have meals with our family on Sundays , we sometimes watch a film", "We usually have meals with our family on Sundays , we sometimes watch a movie", "We usually have meals with our family on Sunday and sometimes we go to the cinema", "We usually have meals with our family on Sunday and sometimes we go to the movies", "We usually have meals with our family on Sunday and sometimes we watch a film", "We usually have meals with our family on Sunday and sometimes we watch a movie", "We usually have meals with our family on Sunday and we sometimes go to the cinema", "We usually have meals with our family on Sunday and we sometimes go to the movies", "We usually have meals with our family on Sunday and we sometimes watch a film", "We usually have meals with our family on Sunday and we sometimes watch a movie", "We usually have meals with our family on Sunday , sometimes we go to the cinema", "We usually have meals with our family on Sunday , sometimes we go to the movies", "We usually have meals with our family on Sunday , sometimes we watch a film", "We usually have meals with our family on Sunday , sometimes we watch a movie", "We usually have meals with our family on Sunday , we sometimes go to the cinema", "We usually have meals with our family on Sunday , we sometimes go to the movies", "We usually have meals with our family on Sunday , we sometimes watch a film", "We usually have meals with our family on Sunday , we sometimes watch a movie", "We usually eat dinner with our family on Sundays and sometimes we go to the cinema", "We usually eat dinner with our family on Sundays and sometimes we go to the movies", "We usually eat dinner with our family on Sundays and sometimes we watch a film", "We usually eat dinner with our family on Sundays and sometimes we watch a movie", "We usually eat dinner with our family on Sundays and we sometimes go to the cinema", "We usually eat dinner with our family on Sundays and we sometimes go to the movies", "We usually eat dinner with our family on Sundays and we sometimes watch a film", "We usually eat dinner with our family on Sundays and we sometimes watch a movie", "We usually eat dinner with our family on Sundays , sometimes we go to the cinema", "We usually eat dinner with our family on Sundays , sometimes we go to the movies", "We usually eat dinner with our family on Sundays , sometimes we watch a film", "We usually eat dinner with our family on Sundays , sometimes we watch a movie", "We usually eat dinner with our family on Sundays , we sometimes go to the cinema", "We usually eat dinner with our family on Sundays , we sometimes go to the movies", "We usually eat dinner with our family on Sundays , we sometimes watch a film", "We usually eat dinner with our family on Sundays , we sometimes watch a movie", "We usually eat dinner with our family on Sunday and sometimes we go to the cinema", "We usually eat dinner with our family on Sunday and sometimes we go to the movies", "We usually eat dinner with our family on Sunday and sometimes we watch a film", "We usually eat dinner with our family on Sunday and sometimes we watch a movie", "We usually eat dinner with our family on Sunday and we sometimes go to the cinema", "We usually eat dinner with our family on Sunday and we sometimes go to the movies", "We usually eat dinner with our family on Sunday and we sometimes watch a film", "We usually eat dinner with our family on Sunday and we sometimes watch a movie", "We usually eat dinner with our family on Sunday , sometimes we go to the cinema", "We usually eat dinner with our family on Sunday , sometimes we go to the movies", "We usually eat dinner with our family on Sunday , sometimes we watch a film", "We usually eat dinner with our family on Sunday , sometimes we watch a movie", "We usually eat dinner with our family on Sunday , we sometimes go to the cinema", "We usually eat dinner with our family on Sunday , we sometimes go to the movies", "We usually eat dinner with our family on Sunday , we sometimes watch a film", "We usually eat dinner with our family on Sunday , we sometimes watch a movie", "We usually eat lunch with our family on Sundays and sometimes we go to the cinema", "We usually eat lunch with our family on Sundays and sometimes we go to the movies", "We usually eat lunch with our family on Sundays and sometimes we watch a film", "We usually eat lunch with our family on Sundays and sometimes we watch a movie", "We usually eat lunch with our family on Sundays and we sometimes go to the cinema", "We usually eat lunch with our family on Sundays and we sometimes go to the movies", "We usually eat lunch with our family on Sundays and we sometimes watch a film", "We usually eat lunch with our family on Sundays and we sometimes watch a movie", "We usually eat lunch with our family on Sundays , sometimes we go to the cinema", "We usually eat lunch with our family on Sundays , sometimes we go to the movies", "We usually eat lunch with our family on Sundays , sometimes we watch a film", "We usually eat lunch with our family on Sundays , sometimes we watch a movie", "We usually eat lunch with our family on Sundays , we sometimes go to the cinema", "We usually eat lunch with our family on Sundays , we sometimes go to the movies", "We usually eat lunch with our family on Sundays , we sometimes watch a film", "We usually eat lunch with our family on Sundays , we sometimes watch a movie", "We usually eat lunch with our family on Sunday and sometimes we go to the cinema", "We usually eat lunch with our family on Sunday and sometimes we go to the movies", "We usually eat lunch with our family on Sunday and sometimes we watch a film", "We usually eat lunch with our family on Sunday and sometimes we watch a movie", "We usually eat lunch with our family on Sunday and we sometimes go to the cinema", "We usually eat lunch with our family on Sunday and we sometimes go to the movies", "We usually eat lunch with our family on Sunday and we sometimes watch a film", "We usually eat lunch with our family on Sunday and we sometimes watch a movie", "We usually eat lunch with our family on Sunday , sometimes we go to the cinema", "We usually eat lunch with our family on Sunday , sometimes we go to the movies", "We usually eat lunch with our family on Sunday , sometimes we watch a film", "We usually eat lunch with our family on Sunday , sometimes we watch a movie", "We usually eat lunch with our family on Sunday , we sometimes go to the cinema", "We usually eat lunch with our family on Sunday , we sometimes go to the movies", "We usually eat lunch with our family on Sunday , we sometimes watch a film", "We usually eat lunch with our family on Sunday , we sometimes watch a movie", "We usually eat meals with our family on Sundays and sometimes we go to the cinema", "We usually eat meals with our family on Sundays and sometimes we go to the movies", "We usually eat meals with our family on Sundays and sometimes we watch a film", "We usually eat meals with our family on Sundays and sometimes we watch a movie", "We usually eat meals with our family on Sundays and we sometimes go to the cinema", "We usually eat meals with our family on Sundays and we sometimes go to the movies", "We usually eat meals with our family on Sundays and we sometimes watch a film", "We usually eat meals with our family on Sundays and we sometimes watch a movie", "We usually eat meals with our family on Sundays , sometimes we go to the cinema", "We usually eat meals with our family on Sundays , sometimes we go to the movies", "We usually eat meals with our family on Sundays , sometimes we watch a film", "We usually eat meals with our family on Sundays , sometimes we watch a movie", "We usually eat meals with our family on Sundays , we sometimes go to the cinema", "We usually eat meals with our family on Sundays , we sometimes go to the movies", "We usually eat meals with our family on Sundays , we sometimes watch a film", "We usually eat meals with our family on Sundays , we sometimes watch a movie", "We usually eat meals with our family on Sunday and sometimes we go to the cinema", "We usually eat meals with our family on Sunday and sometimes we go to the movies", "We usually eat meals with our family on Sunday and sometimes we watch a film", "We usually eat meals with our family on Sunday and sometimes we watch a movie", "We usually eat meals with our family on Sunday and we sometimes go to the cinema", "We usually eat meals with our family on Sunday and we sometimes go to the movies", "We usually eat meals with our family on Sunday and we sometimes watch a film", "We usually eat meals with our family on Sunday and we sometimes watch a movie", "We usually eat meals with our family on Sunday , sometimes we go to the cinema", "We usually eat meals with our family on Sunday , sometimes we go to the movies", "We usually eat meals with our family on Sunday , sometimes we watch a film", "We usually eat meals with our family on Sunday , sometimes we watch a movie", "We usually eat meals with our family on Sunday , we sometimes go to the cinema", "We usually eat meals with our family on Sunday , we sometimes go to the movies", "We usually eat meals with our family on Sunday , we sometimes watch a film", "We usually eat meals with our family on Sunday , we sometimes watch a movie", "We often have dinner with our family on Sundays and sometimes we go to the cinema", "We often have dinner with our family on Sundays and sometimes we go to the movies", "We often have dinner with our family on Sundays and sometimes we watch a film", "We often have dinner with our family on Sundays and sometimes we watch a movie", "We often have dinner with our family on Sundays and we sometimes go to the cinema", "We often have dinner with our family on Sundays and we sometimes go to the movies", "We often have dinner with our family on Sundays and we sometimes watch a film", "We often have dinner with our family on Sundays and we sometimes watch a movie", "We often have dinner with our family on Sundays , sometimes we go to the cinema", "We often have dinner with our family on Sundays , sometimes we go to the movies", "We often have dinner with our family on Sundays , sometimes we watch a film", "We often have dinner with our family on Sundays , sometimes we watch a movie", "We often have dinner with our family on Sundays , we sometimes go to the cinema", "We often have dinner with our family on Sundays , we sometimes go to the movies", "We often have dinner with our family on Sundays , we sometimes watch a film", "We often have dinner with our family on Sundays , we sometimes watch a movie", "We often have dinner with our family on Sunday and sometimes we go to the cinema", "We often have dinner with our family on Sunday and sometimes we go to the movies", "We often have dinner with our family on Sunday and sometimes we watch a film", "We often have dinner with our family on Sunday and sometimes we watch a movie", "We often have dinner with our family on Sunday and we sometimes go to the cinema", "We often have dinner with our family on Sunday and we sometimes go to the movies", "We often have dinner with our family on Sunday and we sometimes watch a film", "We often have dinner with our family on Sunday and we sometimes watch a movie", "We often have dinner with our family on Sunday , sometimes we go to the cinema", "We often have dinner with our family on Sunday , sometimes we go to the movies", "We often have dinner with our family on Sunday , sometimes we watch a film", "We often have dinner with our family on Sunday , sometimes we watch a movie", "We often have dinner with our family on Sunday , we sometimes go to the cinema", "We often have dinner with our family on Sunday , we sometimes go to the movies", "We often have dinner with our family on Sunday , we sometimes watch a film", "We often have dinner with our family on Sunday , we sometimes watch a movie", "We often have lunch with our family on Sundays and sometimes we go to the cinema", "We often have lunch with our family on Sundays and sometimes we go to the movies", "We often have lunch with our family on Sundays and sometimes we watch a film", "We often have lunch with our family on Sundays and sometimes we watch a movie", "We often have lunch with our family on Sundays and we sometimes go to the cinema", "We often have lunch with our family on Sundays and we sometimes go to the movies", "We often have lunch with our family on Sundays and we sometimes watch a film", "We often have lunch with our family on Sundays and we sometimes watch a movie", "We often have lunch with our family on Sundays , sometimes we go to the cinema", "We often have lunch with our family on Sundays , sometimes we go to the movies", "We often have lunch with our family on Sundays , sometimes we watch a film", "We often have lunch with our family on Sundays , sometimes we watch a movie", "We often have lunch with our family on Sundays , we sometimes go to the cinema", "We often have lunch with our family on Sundays , we sometimes go to the movies", "We often have lunch with our family on Sundays , we sometimes watch a film", "We often have lunch with our family on Sundays , we sometimes watch a movie", "We often have lunch with our family on Sunday and sometimes we go to the cinema", "We often have lunch with our family on Sunday and sometimes we go to the movies", "We often have lunch with our family on Sunday and sometimes we watch a film", "We often have lunch with our family on Sunday and sometimes we watch a movie", "We often have lunch with our family on Sunday and we sometimes go to the cinema", "We often have lunch with our family on Sunday and we sometimes go to the movies", "We often have lunch with our family on Sunday and we sometimes watch a film", "We often have lunch with our family on Sunday and we sometimes watch a movie", "We often have lunch with our family on Sunday , sometimes we go to the cinema", "We often have lunch with our family on Sunday , sometimes we go to the movies", "We often have lunch with our family on Sunday , sometimes we watch a film", "We often have lunch with our family on Sunday , sometimes we watch a movie", "We often have lunch with our family on Sunday , we sometimes go to the cinema", "We often have lunch with our family on Sunday , we sometimes go to the movies", "We often have lunch with our family on Sunday , we sometimes watch a film", "We often have lunch with our family on Sunday , we sometimes watch a movie", "We often have meals with our family on Sundays and sometimes we go to the cinema", "We often have meals with our family on Sundays and sometimes we go to the movies", "We often have meals with our family on Sundays and sometimes we watch a film", "We often have meals with our family on Sundays and sometimes we watch a movie", "We often have meals with our family on Sundays and we sometimes go to the cinema", "We often have meals with our family on Sundays and we sometimes go to the movies", "We often have meals with our family on Sundays and we sometimes watch a film", "We often have meals with our family on Sundays and we sometimes watch a movie", "We often have meals with our family on Sundays , sometimes we go to the cinema", "We often have meals with our family on Sundays , sometimes we go to the movies", "We often have meals with our family on Sundays , sometimes we watch a film", "We often have meals with our family on Sundays , sometimes we watch a movie", "We often have meals with our family on Sundays , we sometimes go to the cinema", "We often have meals with our family on Sundays , we sometimes go to the movies", "We often have meals with our family on Sundays , we sometimes watch a film", "We often have meals with our family on Sundays , we sometimes watch a movie", "We often have meals with our family on Sunday and sometimes we go to the cinema", "We often have meals with our family on Sunday and sometimes we go to the movies", "We often have meals with our family on Sunday and sometimes we watch a film", "We often have meals with our family on Sunday and sometimes we watch a movie", "We often have meals with our family on Sunday and we sometimes go to the cinema", "We often have meals with our family on Sunday and we sometimes go to the movies", "We often have meals with our family on Sunday and we sometimes watch a film", "We often have meals with our family on Sunday and we sometimes watch a movie", "We often have meals with our family on Sunday , sometimes we go to the cinema", "We often have meals with our family on Sunday , sometimes we go to the movies", "We often have meals with our family on Sunday , sometimes we watch a film", "We often have meals with our family on Sunday , sometimes we watch a movie", "We often have meals with our family on Sunday , we sometimes go to the cinema", "We often have meals with our family on Sunday , we sometimes go to the movies", "We often have meals with our family on Sunday , we sometimes watch a film", "We often have meals with our family on Sunday , we sometimes watch a movie", "We often eat dinner with our family on Sundays and sometimes we go to the cinema", "We often eat dinner with our family on Sundays and sometimes we go to the movies", "We often eat dinner with our family on Sundays and sometimes we watch a film", "We often eat dinner with our family on Sundays and sometimes we watch a movie", "We often eat dinner with our family on Sundays and we sometimes go to the cinema", "We often eat dinner with our family on Sundays and we sometimes go to the movies", "We often eat dinner with our family on Sundays and we sometimes watch a film", "We often eat dinner with our family on Sundays and we sometimes watch a movie", "We often eat dinner with our family on Sundays , sometimes we go to the cinema", "We often eat dinner with our family on Sundays , sometimes we go to the movies", "We often eat dinner with our family on Sundays , sometimes we watch a film", "We often eat dinner with our family on Sundays , sometimes we watch a movie", "We often eat dinner with our family on Sundays , we sometimes go to the cinema", "We often eat dinner with our family on Sundays , we sometimes go to the movies", "We often eat dinner with our family on Sundays , we sometimes watch a film", "We often eat dinner with our family on Sundays , we sometimes watch a movie", "We often eat dinner with our family on Sunday and sometimes we go to the cinema", "We often eat dinner with our family on Sunday and sometimes we go to the movies", "We often eat dinner with our family on Sunday and sometimes we watch a film", "We often eat dinner with our family on Sunday and sometimes we watch a movie", "We often eat dinner with our family on Sunday and we sometimes go to the cinema", "We often eat dinner with our family on Sunday and we sometimes go to the movies", "We often eat dinner with our family on Sunday and we sometimes watch a film", "We often eat dinner with our family on Sunday and we sometimes watch a movie", "We often eat dinner with our family on Sunday , sometimes we go to the cinema", "We often eat dinner with our family on Sunday , sometimes we go to the movies", "We often eat dinner with our family on Sunday , sometimes we watch a film", "We often eat dinner with our family on Sunday , sometimes we watch a movie", "We often eat dinner with our family on Sunday , we sometimes go to the cinema", "We often eat dinner with our family on Sunday , we sometimes go to the movies", "We often eat dinner with our family on Sunday , we sometimes watch a film", "We often eat dinner with our family on Sunday , we sometimes watch a movie", "We often eat lunch with our family on Sundays and sometimes we go to the cinema", "We often eat lunch with our family on Sundays and sometimes we go to the movies", "We often eat lunch with our family on Sundays and sometimes we watch a film", "We often eat lunch with our family on Sundays and sometimes we watch a movie", "We often eat lunch with our family on Sundays and we sometimes go to the cinema", "We often eat lunch with our family on Sundays and we sometimes go to the movies", "We often eat lunch with our family on Sundays and we sometimes watch a film", "We often eat lunch with our family on Sundays and we sometimes watch a movie", "We often eat lunch with our family on Sundays , sometimes we go to the cinema", "We often eat lunch with our family on Sundays , sometimes we go to the movies", "We often eat lunch with our family on Sundays , sometimes we watch a film", "We often eat lunch with our family on Sundays , sometimes we watch a movie", "We often eat lunch with our family on Sundays , we sometimes go to the cinema", "We often eat lunch with our family on Sundays , we sometimes go to the movies", "We often eat lunch with our family on Sundays , we sometimes watch a film", "We often eat lunch with our family on Sundays , we sometimes watch a movie", "We often eat lunch with our family on Sunday and sometimes we go to the cinema", "We often eat lunch with our family on Sunday and sometimes we go to the movies", "We often eat lunch with our family on Sunday and sometimes we watch a film", "We often eat lunch with our family on Sunday and sometimes we watch a movie", "We often eat lunch with our family on Sunday and we sometimes go to the cinema", "We often eat lunch with our family on Sunday and we sometimes go to the movies", "We often eat lunch with our family on Sunday and we sometimes watch a film", "We often eat lunch with our family on Sunday and we sometimes watch a movie", "We often eat lunch with our family on Sunday , sometimes we go to the cinema", "We often eat lunch with our family on Sunday , sometimes we go to the movies", "We often eat lunch with our family on Sunday , sometimes we watch a film", "We often eat lunch with our family on Sunday , sometimes we watch a movie", "We often eat lunch with our family on Sunday , we sometimes go to the cinema", "We often eat lunch with our family on Sunday , we sometimes go to the movies", "We often eat lunch with our family on Sunday , we sometimes watch a film", "We often eat lunch with our family on Sunday , we sometimes watch a movie", "We often eat meals with our family on Sundays and sometimes we go to the cinema", "We often eat meals with our family on Sundays and sometimes we go to the movies", "We often eat meals with our family on Sundays and sometimes we watch a film", "We often eat meals with our family on Sundays and sometimes we watch a movie", "We often eat meals with our family on Sundays and we sometimes go to the cinema", "We often eat meals with our family on Sundays and we sometimes go to the movies", "We often eat meals with our family on Sundays and we sometimes watch a film", "We often eat meals with our family on Sundays and we sometimes watch a movie", "We often eat meals with our family on Sundays , sometimes we go to the cinema", "We often eat meals with our family on Sundays , sometimes we go to the movies", "We often eat meals with our family on Sundays , sometimes we watch a film", "We often eat meals with our family on Sundays , sometimes we watch a movie", "We often eat meals with our family on Sundays , we sometimes go to the cinema", "We often eat meals with our family on Sundays , we sometimes go to the movies", "We often eat meals with our family on Sundays , we sometimes watch a film", "We often eat meals with our family on Sundays , we sometimes watch a movie", "We often eat meals with our family on Sunday and sometimes we go to the cinema", "We often eat meals with our family on Sunday and sometimes we go to the movies", "We often eat meals with our family on Sunday and sometimes we watch a film", "We often eat meals with our family on Sunday and sometimes we watch a movie", "We often eat meals with our family on Sunday and we sometimes go to the cinema", "We often eat meals with our family on Sunday and we sometimes go to the movies", "We often eat meals with our family on Sunday and we sometimes watch a film", "We often eat meals with our family on Sunday and we sometimes watch a movie", "We often eat meals with our family on Sunday , sometimes we go to the cinema", "We often eat meals with our family on Sunday , sometimes we go to the movies", "We often eat meals with our family on Sunday , sometimes we watch a film", "We often eat meals with our family on Sunday , sometimes we watch a movie", "We often eat meals with our family on Sunday , we sometimes go to the cinema", "We often eat meals with our family on Sunday , we sometimes go to the movies", "We often eat meals with our family on Sunday , we sometimes watch a film", "We often eat meals with our family on Sunday , we sometimes watch a movie"],
+          "hint": "ăn cơm = have dinner / lunch",
+          "modelAnswer": "We usually have dinner with our family on Sundays, and sometimes we go to the cinema."
         },
         {
-          "prompt": "Bạn có thường đi bơi không?",
-          "answers": [
-            "Do you often go swimming?",
-            "Do you usually go swimming?"
-          ],
-          "hint": "Câu hỏi: Do + you + often + go…?",
-          "modelAnswer": "Do you often go swimming?"
+          "prompt": "Anh trai tôi tập thể dục ba lần một tuần, nhưng anh ấy không bao giờ ăn sáng.",
+          "answers": ["My brother exercises three times a week but he never has breakfast", "My brother exercises three times a week but he never eats breakfast", "My brother exercises three times a week but never has breakfast", "My brother exercises three times a week but never eats breakfast", "My brother exercises three times a week and he never has breakfast", "My brother exercises three times a week and he never eats breakfast", "My brother exercises three times a week and never has breakfast", "My brother exercises three times a week and never eats breakfast", "My brother works out three times a week but he never has breakfast", "My brother works out three times a week but he never eats breakfast", "My brother works out three times a week but never has breakfast", "My brother works out three times a week but never eats breakfast", "My brother works out three times a week and he never has breakfast", "My brother works out three times a week and he never eats breakfast", "My brother works out three times a week and never has breakfast", "My brother works out three times a week and never eats breakfast", "My brother does exercise three times a week but he never has breakfast", "My brother does exercise three times a week but he never eats breakfast", "My brother does exercise three times a week but never has breakfast", "My brother does exercise three times a week but never eats breakfast", "My brother does exercise three times a week and he never has breakfast", "My brother does exercise three times a week and he never eats breakfast", "My brother does exercise three times a week and never has breakfast", "My brother does exercise three times a week and never eats breakfast"],
+          "hint": "three times a week / never",
+          "modelAnswer": "My brother exercises three times a week, but he never has breakfast."
         },
         {
-          "prompt": "Tôi tập thể dục ba lần một tuần.",
-          "answers": [
-            "I exercise three times a week.",
-            "I do exercise three times a week.",
-            "I work out three times a week."
-          ],
-          "hint": "Cụm tần suất đứng cuối câu: three times a week.",
-          "modelAnswer": "I exercise three times a week."
+          "prompt": "Bạn bao lâu đi thăm ông bà một lần? – Hai lần một tháng.",
+          "answers": ["How often do you visit your grandparents Twice a month", "How often do you see your grandparents Twice a month", "How often do you visit your grandparents I visit them twice a month", "How often do you visit your grandparents I see them twice a month", "How often do you see your grandparents I visit them twice a month", "How often do you see your grandparents I see them twice a month", "How often do you visit your grandparents Two times a month", "How often do you see your grandparents Two times a month"],
+          "hint": "How often…?",
+          "modelAnswer": "How often do you visit your grandparents? Twice a month."
         }
       ]
     },
     {
       "type": "open",
       "difficulty": "hard",
-      "title": "Cấp 7 · Viết về bạn",
-      "instruction": "Viết câu trả lời của riêng bạn rồi xem câu mẫu để so sánh. Tự kiểm tra: trạng từ có đúng vị trí chưa? Đã thêm -s với He/She/It chưa?",
+      "title": "Cấp 7 · Viết kiểu IELTS Speaking",
+      "instruction": "Viết 3 đến 4 câu cho mỗi đề, rồi so với câu mẫu. Tự kiểm tra: trạng từ có đúng vị trí không, có -s với He/She/It chưa, có lỡ phủ định hai lần không?",
       "items": [
         {
-          "prompt": "Viết về bạn: Bạn có hay dậy sớm không?",
-          "rubric": "Trạng từ tần suất đứng đúng chỗ (trước động từ thường, sau to be) và động từ chia đúng.",
-          "sample": "I usually get up at 6 o’clock. / I rarely get up early at weekends."
+          "prompt": "IELTS Speaking Part 1: How often do you use the Internet, and what do you usually do online? Dùng ít nhất hai trạng từ tần suất khác nhau.",
+          "rubric": "Có ít nhất hai trạng từ tần suất khác nhau (always, usually, often, sometimes, rarely, never) đặt đúng vị trí. Động từ đúng thì hiện tại đơn. Lỗi hay gặp: đặt trạng từ sau động từ thường, thêm don’t trước never.",
+          "sample": "I use the Internet every day. I usually check the news in the morning, and I often watch videos at night. I rarely play online games."
         },
         {
-          "prompt": "Viết về bạn: Bạn học tiếng Anh bao lâu một lần?",
-          "rubric": "Có trạng từ hoặc cụm tần suất (every day, three times a week…) đúng vị trí; động từ chia đúng.",
-          "sample": "I study English every day. / I often study English in the evening."
+          "prompt": "IELTS Speaking Part 1: Tell me about your weekly routine. Dùng always, never và một cụm tần suất (twice a week, three times a month…).",
+          "rubric": "Dùng always và never đúng vị trí (I always get up…, I am never late). Có một cụm tần suất đứng cuối câu (twice a week). Dùng to be và động từ thường đúng.",
+          "sample": "I always get up at six, and I am never late for work. I go to the gym twice a week. I never eat out on weekdays."
         },
         {
-          "prompt": "Viết về bạn: Có việc gì bạn không bao giờ làm?",
-          "rubric": "Dùng never đúng vị trí và không thêm don’t (never đã mang nghĩa phủ định).",
-          "sample": "I never smoke. / I am never late for work."
+          "prompt": "Viết một câu hỏi bắt đầu bằng How often về một người bạn, rồi viết 2 câu trả lời: một câu về bạn (dùng to be) và một câu về người thân (dùng động từ thường, có -s).",
+          "rubric": "Câu hỏi đúng cấu trúc How often + do/does + chủ ngữ + động từ nguyên mẫu. Câu về bạn dùng to be với trạng từ đứng sau am/is/are. Câu về người thân có trạng từ trước động từ thường và động từ có -s.",
+          "sample": "How often does your friend play football? – I rarely play football, but my brother is always on the pitch: he usually plays with his friends twice a week."
         }
       ]
     }
