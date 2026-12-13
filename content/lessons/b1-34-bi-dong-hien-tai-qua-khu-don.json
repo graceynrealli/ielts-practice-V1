@@ -1,0 +1,1050 @@
+{
+  "id": "b1-34-bi-dong-hien-tai-qua-khu-don",
+  "slug": "bi-dong-hien-tai-qua-khu-don",
+  "title": "Bài 34: Câu bị động (hiện tại đơn và quá khứ đơn)",
+  "level": "B1",
+  "order": 34,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Bị động: nhấn vào việc được làm, không phải người làm",
+      "body": "Passive voice. Câu **chủ động** nói ai làm gì: *The company **built** this office in 2020.* Câu **bị động** đưa đối tượng lên đầu: *This office **was built** in 2020.* Dùng khi **không biết ai làm**, **không quan trọng ai làm**, hoặc muốn nhấn vào kết quả (rất hay gặp trong thông báo, báo cáo, bài viết học thuật).\nTiếng Việt dùng “được, bị”: *Văn phòng này được xây năm 2020.*"
+    },
+    {
+      "type": "table",
+      "title": "Công thức: be + V3",
+      "headers": [
+        "Thì",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Hiện tại đơn",
+          "**am / is / are + V3**",
+          "English **is spoken** in many countries."
+        ],
+        [
+          "Quá khứ đơn",
+          "**was / were + V3**",
+          "The report **was finished** yesterday."
+        ],
+        [
+          "Phủ định",
+          "am/is/are/was/were **not** + V3",
+          "The shop **isn’t opened** on Sundays."
+        ],
+        [
+          "Câu hỏi",
+          "Am/Is/Are/Was/Were + S + V3?",
+          "**Was** the letter **sent**?"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Cách đổi từ chủ động sang bị động",
+      "body": "**Bước 1:** lấy tân ngữ của câu chủ động làm chủ ngữ mới.\n**Bước 2:** dùng **be** đúng thì và số (is/are/was/were), rồi **V3**.\n**Bước 3:** người làm đặt sau **by** (có thể bỏ nếu không quan trọng)."
+    },
+    {
+      "type": "example",
+      "en": "Active: They make this phone in Vietnam.",
+      "vi": "Họ sản xuất chiếc điện thoại này ở Việt Nam."
+    },
+    {
+      "type": "example",
+      "en": "Passive: This phone is made in Vietnam.",
+      "vi": "Chiếc điện thoại này được sản xuất ở Việt Nam.",
+      "note": "bỏ “they” vì không quan trọng"
+    },
+    {
+      "type": "example",
+      "en": "Active: Mr. Lee wrote the report.",
+      "vi": "Ông Lee viết báo cáo."
+    },
+    {
+      "type": "example",
+      "en": "Passive: The report was written by Mr. Lee.",
+      "vi": "Báo cáo được ông Lee viết.",
+      "note": "dùng by khi muốn nêu người làm"
+    },
+    {
+      "type": "table",
+      "title": "Chọn is/are hay was/were",
+      "headers": [
+        "Dấu hiệu",
+        "Dùng",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Chủ ngữ số ít, hiện tại",
+          "**is**",
+          "The room is cleaned every day."
+        ],
+        [
+          "Chủ ngữ số nhiều, hiện tại",
+          "**are**",
+          "The rooms are cleaned every day."
+        ],
+        [
+          "Chủ ngữ số ít, quá khứ",
+          "**was**",
+          "The room was cleaned yesterday."
+        ],
+        [
+          "Chủ ngữ số nhiều, quá khứ",
+          "**were**",
+          "The rooms were cleaned yesterday."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Be + V3 là cặp không tách",
+      "body": "Thiếu **be** là sai: “The letter sent yesterday” (thiếu was). Dùng V2 thay cho V3 cũng sai với động từ bất quy tắc: “was wrote” → **was written**."
+    },
+    {
+      "type": "text",
+      "title": "Khi nào dùng bị động?",
+      "body": "**1. Không biết hoặc không cần nói ai làm:** *My bike was stolen.*\n**2. Việc quan trọng hơn người làm:** *The bridge was built in 1990.*\n**3. Văn phong trang trọng, khoa học, thông báo:** *Visitors are asked not to touch the exhibits.*\n**4. Quy trình:** *First, the paper is cut. Then it is folded.*"
+    },
+    {
+      "type": "example",
+      "en": "Rice is grown in the Mekong Delta.",
+      "vi": "Lúa được trồng ở đồng bằng sông Cửu Long."
+    },
+    {
+      "type": "example",
+      "en": "All applications must be sent before 5 p.m.",
+      "vi": "Mọi hồ sơ phải được gửi trước 5 giờ chiều.",
+      "note": "must + be + V3"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Writing Task 1** (mô tả quy trình / process): “The bottles are collected and then they are washed”. **IELTS Writing Task 2:** “Plastic bags should be banned”. **TOEIC Part 5, 6, 7:** thông báo như “Applications will be accepted until…”, “Your order was shipped on 5 May”, “The office is closed on holidays”."
+    },
+    {
+      "type": "text",
+      "title": "Một số động từ không dùng bị động",
+      "body": "Động từ **không có tân ngữ** (nội động từ) không chuyển sang bị động: **happen, arrive, die, sleep, go, come, exist**. Sai: “The accident was happened.” Đúng: “The accident **happened**.”"
+    },
+    {
+      "type": "table",
+      "title": "Từ hay gặp khi thi (cấp B1)",
+      "headers": [
+        "Từ / cụm",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "be made of / from / in",
+          "làm bằng / từ / ở",
+          "The table is made of wood."
+        ],
+        [
+          "be known as / for",
+          "được biết đến là / vì",
+          "Hue is known for its food."
+        ],
+        [
+          "be located in",
+          "nằm ở",
+          "The hotel is located near the beach."
+        ],
+        [
+          "be held",
+          "được tổ chức",
+          "The conference was held in Hanoi."
+        ],
+        [
+          "be required to",
+          "bị yêu cầu",
+          "Visitors are required to show ID."
+        ],
+        [
+          "be allowed to",
+          "được phép",
+          "Phones are not allowed in the exam room."
+        ],
+        [
+          "be delivered / shipped",
+          "được giao",
+          "Your order will be shipped in two days."
+        ],
+        [
+          "be damaged / destroyed",
+          "bị hư / phá hủy",
+          "The goods were damaged during transport."
+        ],
+        [
+          "be invited to",
+          "được mời tham dự",
+          "Employees are invited to the party."
+        ],
+        [
+          "be introduced",
+          "được giới thiệu / áp dụng",
+          "A new policy was introduced last year."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "The report wrote by Mr. Lee.",
+          "The report **was written** by Mr. Lee.",
+          "Thiếu be và dùng V2."
+        ],
+        [
+          "The window was break.",
+          "The window was **broken**.",
+          "Sau be dùng V3."
+        ],
+        [
+          "English speaks in many countries.",
+          "English **is spoken** in many countries.",
+          "Tiếng Anh “được” nói → bị động."
+        ],
+        [
+          "The accident was happened last night.",
+          "The accident **happened** last night.",
+          "happen không dùng bị động."
+        ],
+        [
+          "The cakes is made by my mother.",
+          "The cakes **are** made by my mother.",
+          "cakes số nhiều → are."
+        ],
+        [
+          "The meeting was cancel.",
+          "The meeting was **cancelled**.",
+          "was + V3."
+        ],
+        [
+          "The room cleaned every day. (thiếu is)",
+          "The room **is cleaned** every day.",
+          "Bắt buộc có is/are."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "",
+        "Chủ động",
+        "Bị động"
+      ],
+      "rows": [
+        [
+          "Hiện tại đơn",
+          "They **clean** the office every day.",
+          "The office **is cleaned** every day."
+        ],
+        [
+          "Quá khứ đơn",
+          "They **cleaned** the office yesterday.",
+          "The office **was cleaned** yesterday."
+        ],
+        [
+          "Phủ định",
+          "They **didn’t clean** it.",
+          "It **wasn’t cleaned**."
+        ],
+        [
+          "Câu hỏi",
+          "**Did** they **clean** it?",
+          "**Was** it **cleaned**?"
+        ],
+        [
+          "Với can / must / will",
+          "They must send it.",
+          "It **must be sent**."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Ghi nhớ",
+      "body": "**Bị động = be + V3.** Hiện tại: am/is/are + V3. Quá khứ: was/were + V3. Tân ngữ lên đầu câu, người làm đặt sau **by** (hoặc bỏ). **be** hợp với chủ ngữ mới, không phải chủ ngữ cũ."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Chạm vào dạng V3 của câu bị động",
+      "instruction": "Chạm vào động từ ở dạng V3 trong câu bị động.",
+      "items": [
+        {
+          "sentence": "English is spoken in many countries.",
+          "answerIndex": 2,
+          "explanation": "is + V3: spoken."
+        },
+        {
+          "sentence": "The report was written yesterday.",
+          "answerIndex": 3,
+          "explanation": "was + V3: written."
+        },
+        {
+          "sentence": "These cakes are made by my mother.",
+          "answerIndex": 3,
+          "explanation": "are + V3: made."
+        },
+        {
+          "sentence": "The window was broken last night.",
+          "answerIndex": 3,
+          "explanation": "was + V3: broken."
+        },
+        {
+          "sentence": "Rice is grown in Vietnam.",
+          "answerIndex": 2,
+          "explanation": "is + V3: grown."
+        },
+        {
+          "sentence": "The letters were sent this morning.",
+          "answerIndex": 3,
+          "explanation": "were + V3: sent."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Chủ động hay bị động? Is/are hay was/were?",
+      "instruction": "Chọn đáp án đúng.",
+      "items": [
+        {
+          "prompt": "This phone ___ in Vietnam.",
+          "options": [
+            "makes",
+            "is made",
+            "made"
+          ],
+          "answer": 1,
+          "explanation": "Điện thoại “được làm” → is made."
+        },
+        {
+          "prompt": "The letters ___ yesterday.",
+          "options": [
+            "were sent",
+            "are sent",
+            "sent"
+          ],
+          "answer": 0,
+          "explanation": "yesterday + số nhiều → were sent."
+        },
+        {
+          "prompt": "English ___ in many countries.",
+          "options": [
+            "speaks",
+            "is spoken",
+            "spoke"
+          ],
+          "answer": 1,
+          "explanation": "English “được nói” → is spoken."
+        },
+        {
+          "prompt": "The window ___ last night.",
+          "options": [
+            "was broken",
+            "is broken",
+            "broke"
+          ],
+          "answer": 0,
+          "explanation": "Quá khứ, số ít, bị động → was broken."
+        },
+        {
+          "prompt": "These rooms ___ every day.",
+          "options": [
+            "are cleaned",
+            "is cleaned",
+            "clean"
+          ],
+          "answer": 0,
+          "explanation": "rooms (số nhiều) → are cleaned."
+        },
+        {
+          "prompt": "My bike ___ yesterday.",
+          "options": [
+            "stole",
+            "was stolen",
+            "is stolen"
+          ],
+          "answer": 1,
+          "explanation": "Xe bị lấy cắp → was stolen."
+        },
+        {
+          "prompt": "The accident ___ last night.",
+          "options": [
+            "happened",
+            "was happened",
+            "was happen"
+          ],
+          "answer": 0,
+          "explanation": "happen không dùng bị động."
+        },
+        {
+          "prompt": "Visitors ___ to show their ID.",
+          "options": [
+            "require",
+            "are required",
+            "is required"
+          ],
+          "answer": 1,
+          "explanation": "Khách “bị yêu cầu” → are required."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: be + V3",
+      "instruction": "Gõ cả cụm be + V3 cho động từ trong ngoặc.",
+      "items": [
+        {
+          "prompt": "This house ___ (build) in 2015.",
+          "answers": [
+            "was built"
+          ],
+          "explanation": "was + V3."
+        },
+        {
+          "prompt": "English ___ (speak) in many countries.",
+          "answers": [
+            "is spoken"
+          ],
+          "explanation": "is + V3."
+        },
+        {
+          "prompt": "The reports ___ (write) by the team.",
+          "answers": [
+            "are written"
+          ],
+          "explanation": "are + V3."
+        },
+        {
+          "prompt": "The window ___ (break) yesterday.",
+          "answers": [
+            "was broken"
+          ],
+          "explanation": "was + V3."
+        },
+        {
+          "prompt": "These shoes ___ (make) in Vietnam.",
+          "answers": [
+            "are made"
+          ],
+          "explanation": "are + V3."
+        },
+        {
+          "prompt": "The room ___ (not / clean) yet.",
+          "answers": [
+            "isn’t cleaned",
+            "isn't cleaned",
+            "is not cleaned"
+          ],
+          "explanation": "isn’t + V3."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền vào thông báo khách sạn (TOEIC Part 6)",
+      "instruction": "Khách sạn đăng thông báo cho khách. Chia động từ trong ngoặc ở bị động (hiện tại đơn, quá khứ đơn hoặc tương lai với will). Chỉ viết phần còn thiếu.",
+      "items": [
+        {
+          "prompt": "Welcome to the Sunrise Hotel. Breakfast ___ (serve) from 6:30 to 9:30 every morning.",
+          "answers": [
+            "is served"
+          ],
+          "explanation": "Breakfast số ít, thói quen → is served."
+        },
+        {
+          "prompt": "Rooms ___ (clean) every day between 10 a.m. and 2 p.m.",
+          "answers": [
+            "are cleaned"
+          ],
+          "explanation": "Rooms số nhiều → are cleaned."
+        },
+        {
+          "prompt": "Please note that smoking ___ (not / allow) in any room.",
+          "answers": [
+            "isn’t allowed",
+            "isn't allowed",
+            "is not allowed"
+          ],
+          "explanation": "smoking số ít → is not allowed."
+        },
+        {
+          "prompt": "The swimming pool ___ (open) in 2022 and is now very popular.",
+          "answers": [
+            "was opened"
+          ],
+          "explanation": "Quá khứ → was opened."
+        },
+        {
+          "prompt": "Free Wi-Fi ___ (provide) in all public areas.",
+          "answers": [
+            "is provided"
+          ],
+          "explanation": "is provided."
+        },
+        {
+          "prompt": "Last week, all the lifts ___ (repair), so they work well now.",
+          "answers": [
+            "were repaired"
+          ],
+          "explanation": "last week → were repaired."
+        },
+        {
+          "prompt": "Guests ___ (ask) to return their key cards at check-out.",
+          "answers": [
+            "are asked"
+          ],
+          "explanation": "Guests → are asked."
+        },
+        {
+          "prompt": "A new gym ___ (add) next month.",
+          "answers": [
+            "will be added",
+            "is going to be added"
+          ],
+          "explanation": "Tương lai: will be added (mở rộng thêm)."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu",
+      "instruction": "Sắp xếp các từ thành câu đúng.",
+      "items": [
+        {
+          "prompt": "Chiếc điện thoại này được sản xuất ở Việt Nam.",
+          "words": [
+            "This",
+            "phone",
+            "is",
+            "made",
+            "in",
+            "Vietnam"
+          ],
+          "answer": "This phone is made in Vietnam",
+          "explanation": "is + V3."
+        },
+        {
+          "prompt": "Bức thư đã được gửi sáng nay.",
+          "words": [
+            "The",
+            "letter",
+            "was",
+            "sent",
+            "this",
+            "morning"
+          ],
+          "answer": "The letter was sent this morning",
+          "explanation": "was + V3.",
+          "alsoAccept": [
+            "This morning the letter was sent"
+          ]
+        },
+        {
+          "prompt": "Tiếng Anh được nói ở nhiều nước.",
+          "words": [
+            "English",
+            "is",
+            "spoken",
+            "in",
+            "many",
+            "countries"
+          ],
+          "answer": "English is spoken in many countries",
+          "explanation": "is spoken."
+        },
+        {
+          "prompt": "Báo cáo được ông Lee viết.",
+          "words": [
+            "The",
+            "report",
+            "was",
+            "written",
+            "by",
+            "Mr.",
+            "Lee"
+          ],
+          "answer": "The report was written by Mr. Lee",
+          "explanation": "by + người làm."
+        },
+        {
+          "prompt": "Điện thoại không được phép dùng trong phòng thi.",
+          "words": [
+            "Phones",
+            "are",
+            "not",
+            "allowed",
+            "in",
+            "the",
+            "exam",
+            "room"
+          ],
+          "answer": "Phones are not allowed in the exam room",
+          "explanation": "are not allowed."
+        },
+        {
+          "prompt": "Hội nghị đã được tổ chức ở Hà Nội năm ngoái.",
+          "words": [
+            "The",
+            "conference",
+            "was",
+            "held",
+            "in",
+            "Hanoi",
+            "last",
+            "year"
+          ],
+          "answer": "The conference was held in Hanoi last year",
+          "explanation": "was held.",
+          "alsoAccept": [
+            "Last year the conference was held in Hanoi"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa.",
+      "items": [
+        {
+          "sentence": "The report wrote by Mr. Lee.",
+          "wrongIndex": 2,
+          "correction": "was written",
+          "explanation": "Bị động: was + V3.",
+          "accepted": [
+            "was written",
+            "The report was written by Mr. Lee."
+          ]
+        },
+        {
+          "sentence": "The window was break last night.",
+          "wrongIndex": 3,
+          "correction": "broken",
+          "explanation": "was + V3: broken.",
+          "accepted": [
+            "broken",
+            "The window was broken last night."
+          ]
+        },
+        {
+          "sentence": "English speaks in many countries.",
+          "wrongIndex": 1,
+          "correction": "is spoken",
+          "explanation": "Bị động: is spoken.",
+          "accepted": [
+            "is spoken",
+            "English is spoken in many countries."
+          ]
+        },
+        {
+          "sentence": "The accident was happened last night.",
+          "wrongIndex": 2,
+          "correction": "bỏ was",
+          "explanation": "happen không dùng bị động.",
+          "remove": true
+        },
+        {
+          "sentence": "These cakes is made by my mother.",
+          "wrongIndex": 2,
+          "correction": "are",
+          "explanation": "cakes số nhiều → are.",
+          "accepted": [
+            "are",
+            "These cakes are made by my mother."
+          ]
+        },
+        {
+          "sentence": "The meeting was cancel yesterday.",
+          "wrongIndex": 3,
+          "correction": "cancelled",
+          "explanation": "was + V3: cancelled.",
+          "accepted": [
+            "cancelled",
+            "canceled",
+            "The meeting was cancelled yesterday."
+          ]
+        },
+        {
+          "sentence": "This office built in 2010.",
+          "wrongIndex": 2,
+          "correction": "was built",
+          "explanation": "Thiếu was: was built.",
+          "accepted": [
+            "was built",
+            "This office was built in 2010."
+          ]
+        },
+        {
+          "sentence": "The goods were damage during transport.",
+          "wrongIndex": 3,
+          "correction": "damaged",
+          "explanation": "were + V3: damaged.",
+          "accepted": [
+            "damaged",
+            "The goods were damaged during transport."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: chủ động hay bị động?",
+      "instruction": "Chia động từ trong ngoặc: chủ động hoặc bị động, quá khứ hoặc hiện tại.",
+      "items": [
+        {
+          "prompt": "My bag ___ (steal) at the station yesterday.",
+          "answers": [
+            "was stolen"
+          ],
+          "explanation": "Túi bị lấy cắp → was stolen."
+        },
+        {
+          "prompt": "The manager ___ (sign) the contract yesterday.",
+          "answers": [
+            "signed"
+          ],
+          "explanation": "Có người làm rõ ràng, chủ động: signed."
+        },
+        {
+          "prompt": "Coffee ___ (grow) by farmers in the Central Highlands.",
+          "answers": [
+            "is grown"
+          ],
+          "explanation": "Cà phê được trồng → is grown."
+        },
+        {
+          "prompt": "The teacher ___ (give) us a lot of homework every week.",
+          "answers": [
+            "gives"
+          ],
+          "explanation": "Chủ động: gives."
+        },
+        {
+          "prompt": "All the tickets ___ (sell) by the box office staff in two hours.",
+          "answers": [
+            "were sold"
+          ],
+          "explanation": "Vé được bán hết → were sold."
+        },
+        {
+          "prompt": "They ___ (not / invite) me to the party.",
+          "answers": [
+            "didn’t invite",
+            "didn't invite",
+            "did not invite"
+          ],
+          "explanation": "Chủ động phủ định: didn’t invite."
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch câu dài",
+      "instruction": "Dịch sang tiếng Anh, dùng câu bị động. Viết tắt hay viết đủ đều được.",
+      "items": [
+        {
+          "prompt": "Chiếc điện thoại này được thiết kế ở Hàn Quốc và được lắp ráp ở Việt Nam.",
+          "answers": [
+            "This phone is designed in Korea and assembled in Vietnam",
+            "This phone is designed in South Korea and assembled in Vietnam",
+            "This phone is designed in Korea and is assembled in Vietnam",
+            "This phone is designed in South Korea and is assembled in Vietnam",
+            "This phone was designed in Korea and assembled in Vietnam",
+            "This phone was designed in South Korea and assembled in Vietnam",
+            "This phone was designed in Korea and was assembled in Vietnam",
+            "This phone was designed in South Korea and was assembled in Vietnam",
+            "This mobile phone is designed in Korea and assembled in Vietnam",
+            "This mobile phone is designed in South Korea and assembled in Vietnam",
+            "This mobile is designed in Korea and assembled in Vietnam",
+            "This smartphone is designed in Korea and assembled in Vietnam",
+            "This smartphone is designed in South Korea and assembled in Vietnam",
+            "This smartphone is designed in Korea and is assembled in Vietnam",
+            "This phone is designed in Korea and put together in Vietnam"
+          ],
+          "modelAnswer": "This phone is designed in Korea and assembled in Vietnam.",
+          "hint": "is designed / assembled"
+        },
+        {
+          "prompt": "Hội nghị năm ngoái được tổ chức ở Đà Nẵng và có hơn 500 người tham dự.",
+          "answers": [
+            "Last year’s conference was held in Da Nang and was attended by more than 500 people",
+            "Last year’s conference was held in Da Nang and more than 500 people attended it",
+            "Last year’s conference was held in Da Nang and more than 500 people attended",
+            "Last year’s conference was held in Da Nang and over 500 people attended it",
+            "Last year’s conference was held in Da Nang and over 500 people attended",
+            "Last year’s conference was held in Da Nang and was attended by over 500 people",
+            "The conference last year was held in Da Nang and was attended by more than 500 people",
+            "The conference last year was held in Da Nang and more than 500 people attended it",
+            "The conference last year was held in Da Nang and more than 500 people attended",
+            "The conference last year was held in Da Nang and over 500 people attended",
+            "The conference last year was held in Da Nang and over 500 people attended it",
+            "The conference last year was held in Da Nang and was attended by over 500 people",
+            "Last year the conference was held in Da Nang and was attended by more than 500 people",
+            "Last year the conference was held in Da Nang and more than 500 people attended it",
+            "Last year the conference was held in Da Nang and more than 500 people attended",
+            "Last year the conference was held in Da Nang and over 500 people attended it",
+            "Last year the conference was held in Da Nang and over 500 people attended",
+            "Last year the conference was held in Da Nang and was attended by over 500 people"
+          ],
+          "modelAnswer": "Last year’s conference was held in Da Nang and was attended by more than 500 people.",
+          "hint": "was held / was attended"
+        },
+        {
+          "prompt": "Đơn hàng của bạn đã được gửi hôm qua và sẽ được giao trong ba ngày.",
+          "answers": [
+            "Your order was shipped yesterday and will be delivered within three days",
+            "Your order was shipped yesterday and will be delivered in three days",
+            "Your order was sent yesterday and will be delivered within three days",
+            "Your order was sent yesterday and will be delivered in three days",
+            "Your order was shipped yesterday and will be delivered within 3 days",
+            "Your order was sent yesterday and will be delivered within 3 days",
+            "Your order was dispatched yesterday and will be delivered within three days",
+            "Your order was shipped yesterday and it will be delivered within three days",
+            "Your order was shipped yesterday and it will be delivered in three days",
+            "Your order was sent yesterday and it will be delivered within three days",
+            "Your order was sent yesterday and it will be delivered in three days"
+          ],
+          "modelAnswer": "Your order was shipped yesterday and will be delivered within three days.",
+          "hint": "TOEIC: was shipped / will be delivered"
+        },
+        {
+          "prompt": "Không được phép chụp ảnh trong bảo tàng, và khách phải gửi túi ở quầy.",
+          "answers": [
+            "Photos are not allowed in the museum and visitors are required to leave their bags at the desk",
+            "Taking photos is not allowed in the museum and visitors are required to leave their bags at the desk",
+            "Photography is not allowed in the museum and visitors are required to leave their bags at the desk",
+            "Photos are not allowed in the museum and visitors must leave their bags at the desk",
+            "Photography is not allowed in the museum and visitors must leave their bags at the desk",
+            "Taking photos is not allowed in the museum and visitors must leave their bags at the desk",
+            "Photos are not allowed in the museum and visitors are asked to leave their bags at the desk",
+            "Photography is not allowed in the museum and visitors are asked to leave their bags at the desk",
+            "Taking photos is not allowed in the museum and visitors are asked to leave their bags at the desk",
+            "Photos are not allowed in the museum and visitors are required to leave their bags at the counter",
+            "Photography is not allowed in the museum and visitors are required to leave their bags at the counter",
+            "Taking photos is not allowed in the museum and visitors are required to leave their bags at the counter",
+            "Photos are not allowed in the museum and visitors must leave their bags at the counter",
+            "Photography is not allowed in the museum and visitors must leave their bags at the counter",
+            "Taking photos is not allowed in the museum and visitors must leave their bags at the counter",
+            "Photos aren’t allowed in the museum and visitors are required to leave their bags at the desk",
+            "Photos aren’t allowed in the museum and visitors must leave their bags at the desk",
+            "Photography isn’t allowed in the museum and visitors must leave their bags at the desk"
+          ],
+          "modelAnswer": "Photos are not allowed in the museum, and visitors are required to leave their bags at the desk.",
+          "hint": "are not allowed / are required"
+        },
+        {
+          "prompt": "Cà phê được trồng ở Tây Nguyên và được xuất khẩu sang nhiều nước.",
+          "answers": [
+            "Coffee is grown in the Central Highlands and exported to many countries",
+            "Coffee is grown in the Central Highlands and is exported to many countries",
+            "Coffee is grown in the Central Highlands and exported to a lot of countries",
+            "Coffee is grown in the Central Highlands and is exported to a lot of countries",
+            "Coffee is grown in the Central Highlands and exported to many other countries",
+            "Coffee is grown in the Central Highlands and is exported to many other countries",
+            "Coffee is grown in the Central Highlands and exported abroad",
+            "Coffee is grown in the Central Highlands and is exported abroad",
+            "Coffee is grown in the Central Highlands and exported to several countries",
+            "Coffee is grown in the Central Highlands and is exported to several countries",
+            "Coffee is grown in the Central Highlands region and exported to many countries",
+            "Coffee is grown in the Central Highlands region and is exported to many countries",
+            "Coffee is grown in the Central Highlands of Vietnam and exported to many countries",
+            "Coffee is grown in the Central Highlands of Vietnam and is exported to many countries"
+          ],
+          "modelAnswer": "Coffee is grown in the Central Highlands and exported to many countries.",
+          "hint": "IELTS: process / facts"
+        },
+        {
+          "prompt": "Đầu tiên, giấy được thu gom, sau đó nó được rửa sạch và cắt nhỏ.",
+          "answers": [
+            "First the paper is collected and then it is washed and cut into small pieces",
+            "First the paper is collected then it is washed and cut into small pieces",
+            "First the paper is collected and then washed and cut into small pieces",
+            "First the paper is collected and then it is cleaned and cut into small pieces",
+            "First the paper is collected and then cleaned and cut into small pieces",
+            "First the paper is collected and then it is washed and cut up",
+            "First the paper is collected and then washed and cut up",
+            "First the paper is collected and after that it is washed and cut into small pieces",
+            "First the paper is collected and after that washed and cut into small pieces",
+            "First paper is collected and then it is washed and cut into small pieces",
+            "First paper is collected and then washed and cut into small pieces",
+            "First the paper is gathered and then it is washed and cut into small pieces",
+            "First the paper is gathered and then washed and cut into small pieces"
+          ],
+          "modelAnswer": "First, the paper is collected, and then it is washed and cut into small pieces.",
+          "hint": "IELTS Writing Task 1: quy trình"
+        },
+        {
+          "prompt": "Tòa nhà này được xây năm 1995 và bị hư hại nặng trong cơn bão năm ngoái.",
+          "answers": [
+            "This building was built in 1995 and was badly damaged in a storm last year",
+            "This building was built in 1995 and was badly damaged in the storm last year",
+            "This building was built in 1995 and was badly damaged in a typhoon last year",
+            "This building was built in 1995 and was badly damaged in the typhoon last year",
+            "This building was built in 1995 and was seriously damaged in a storm last year",
+            "This building was built in 1995 and was seriously damaged in the storm last year",
+            "This building was built in 1995 and was seriously damaged in a typhoon last year",
+            "This building was built in 1995 and was seriously damaged in the typhoon last year",
+            "This building was built in 1995 and badly damaged in a storm last year",
+            "This building was built in 1995 and badly damaged in the storm last year",
+            "This building was built in 1995 and badly damaged in a typhoon last year",
+            "This building was built in 1995 and seriously damaged in a storm last year",
+            "This building was built in 1995 and seriously damaged in the typhoon last year",
+            "This building was built in 1995 and was heavily damaged in a storm last year",
+            "This building was built in 1995 and was heavily damaged in the storm last year",
+            "This building was built in 1995 and was heavily damaged in a typhoon last year"
+          ],
+          "modelAnswer": "This building was built in 1995 and was badly damaged in a storm last year.",
+          "hint": "was built / was damaged"
+        },
+        {
+          "prompt": "Những chiếc túi nhựa nên bị cấm để bảo vệ động vật biển.",
+          "answers": [
+            "Plastic bags should be banned to protect marine animals",
+            "Plastic bags should be banned to protect sea animals",
+            "Plastic bags should be banned in order to protect marine animals",
+            "Plastic bags should be banned in order to protect sea animals",
+            "Plastic bags should be banned to protect marine life",
+            "Plastic bags should be banned in order to protect marine life",
+            "Plastic bags should be banned to protect sea life",
+            "Plastic bags should be banned in order to protect sea life",
+            "Plastic bags should be banned to protect ocean animals",
+            "Plastic bags should be banned in order to protect ocean animals",
+            "Plastic bags should be banned so as to protect marine animals",
+            "Plastic bags should be banned so as to protect sea animals",
+            "Plastic bags should be banned to protect marine wildlife",
+            "Plastic bags should be banned in order to protect marine wildlife",
+            "Plastic bags should be banned to protect wildlife in the sea"
+          ],
+          "modelAnswer": "Plastic bags should be banned to protect marine animals.",
+          "hint": "IELTS Task 2: should be + V3"
+        },
+        {
+          "prompt": "Nhân viên mới sẽ được đào tạo trong hai tuần đầu tiên và được giới thiệu với cả nhóm.",
+          "answers": [
+            "New employees will be trained during the first two weeks and introduced to the whole team",
+            "New employees will be trained during the first two weeks and will be introduced to the whole team",
+            "New employees will be trained in the first two weeks and introduced to the whole team",
+            "New employees will be trained in the first two weeks and will be introduced to the whole team",
+            "New employees will be trained for the first two weeks and introduced to the whole team",
+            "New employees will be trained for the first two weeks and will be introduced to the whole team",
+            "New staff will be trained during the first two weeks and introduced to the whole team",
+            "New staff will be trained in the first two weeks and introduced to the whole team",
+            "New staff will be trained for the first two weeks and introduced to the whole team",
+            "New staff will be trained during the first two weeks and will be introduced to the whole team",
+            "New employees will be trained during the first two weeks and introduced to the entire team",
+            "New employees will be trained in the first two weeks and introduced to the entire team",
+            "New employees will be trained during the first two weeks and introduced to everyone on the team",
+            "New employees will be trained during their first two weeks and introduced to the whole team",
+            "New employees will be trained during their first two weeks and will be introduced to the whole team"
+          ],
+          "modelAnswer": "New employees will be trained during the first two weeks and introduced to the whole team.",
+          "hint": "will be + V3 (mở rộng)"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS và TOEIC",
+      "instruction": "Viết rồi so với câu mẫu. Tự kiểm tra: be + V3 đúng chưa? is/are/was/were hợp chủ ngữ chưa? Có dùng bị động cho nội động từ (happen, arrive) nhầm không?",
+      "items": [
+        {
+          "prompt": "IELTS Writing Task 1: Mô tả quy trình làm giấy tái chế trong 4 câu bằng bị động (collect, wash, cut, press, dry).",
+          "rubric": "Ít nhất bốn câu bị động đúng; dùng First, Then, After that, Finally; is/are + V3; không dùng chủ động thừa.",
+          "sample": "First, used paper is collected from offices and schools. Then it is washed and cut into small pieces. After that, the pieces are mixed with water and pressed into thin sheets. Finally, the sheets are dried and cut to size."
+        },
+        {
+          "prompt": "IELTS Speaking Part 1: Where are you from? What is it famous for? Trả lời 3 đến 4 câu, dùng ít nhất hai câu bị động (is known for, is made, is grown, was built).",
+          "rubric": "Có ít nhất hai cấu trúc be + V3; thông tin về quê hương cụ thể; is/are đúng.",
+          "sample": "I come from Hue, which is known for its imperial city. The city was built in the early nineteenth century, and it is visited by thousands of tourists every year. Local dishes like bun bo are made with beef and lemongrass."
+        },
+        {
+          "prompt": "TOEIC Part 4/7: Viết thông báo ngắn (3 câu) cho nhân viên về việc sửa chữa văn phòng, dùng bị động (will be closed, will be repaired, are asked to).",
+          "rubric": "Có will be + V3 và are asked to + V; thời gian cụ thể; giọng trang trọng.",
+          "sample": "The main lobby will be closed for repairs from Monday to Wednesday. The lifts will also be checked by technicians. All employees are asked to use the side entrance during this time."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án kiểu TOEIC Part 5 và IELTS",
+      "instruction": "Chia động từ trong ngoặc ở dạng bị động.",
+      "items": [
+        {
+          "prompt": "All applications ___ (must / submit) before 5 p.m. on Friday.",
+          "answers": [
+            "must be submitted"
+          ],
+          "explanation": "must + be + V3."
+        },
+        {
+          "prompt": "The annual report ___ (publish) every March.",
+          "answers": [
+            "is published"
+          ],
+          "explanation": "Thói quen/lịch → is published."
+        },
+        {
+          "prompt": "The factory ___ (close) in 2019 because of rising costs.",
+          "answers": [
+            "was closed"
+          ],
+          "explanation": "Quá khứ → was closed."
+        },
+        {
+          "prompt": "Visitors ___ (not / permit) to enter the laboratory without a badge.",
+          "answers": [
+            "aren’t permitted",
+            "aren't permitted",
+            "are not permitted"
+          ],
+          "explanation": "are not permitted."
+        },
+        {
+          "prompt": "Several errors ___ (find) in the earlier version of the document.",
+          "answers": [
+            "were found"
+          ],
+          "explanation": "errors số nhiều, quá khứ → were found."
+        },
+        {
+          "prompt": "In many cities, plastic waste ___ (not / recycle) properly.",
+          "answers": [
+            "isn’t recycled",
+            "isn't recycled",
+            "is not recycled"
+          ],
+          "explanation": "waste không đếm được → is not recycled."
+        }
+      ]
+    }
+  ]
+}

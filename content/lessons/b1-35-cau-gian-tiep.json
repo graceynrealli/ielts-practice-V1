@@ -1,0 +1,1134 @@
+{
+  "id": "b1-35-cau-gian-tiep",
+  "slug": "cau-gian-tiep",
+  "title": "Bài 35: Câu gián tiếp cơ bản",
+  "level": "B1",
+  "order": 35,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Câu gián tiếp: kể lại lời người khác",
+      "body": "Reported speech. **Câu trực tiếp** là lời nói nguyên văn trong ngoặc kép: *Lan said, “I am tired.”* **Câu gián tiếp** là kể lại ý của lời đó, không dùng ngoặc kép: *Lan said (that) she was tired.*\nTiếng Việt chỉ nói “Lan nói là cô ấy mệt”. Tiếng Anh phải **lùi thì** và **đổi đại từ, từ chỉ thời gian**."
+    },
+    {
+      "type": "table",
+      "title": "Ba việc phải làm",
+      "headers": [
+        "Việc",
+        "Ví dụ trực tiếp",
+        "Ví dụ gián tiếp"
+      ],
+      "rows": [
+        [
+          "**1. Đổi đại từ** theo ngôi người kể",
+          "“**I** like **my** job.”",
+          "She said (that) **she** liked **her** job."
+        ],
+        [
+          "**2. Lùi thì** một bậc",
+          "“I **am** tired.”",
+          "He said he **was** tired."
+        ],
+        [
+          "**3. Đổi từ chỉ thời gian, nơi chốn**",
+          "“I’ll come **tomorrow**.”",
+          "She said she would come **the next day**."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Lùi thì: bảng cơ bản",
+      "body": "Khi động từ tường thuật ở **quá khứ** (said, told, asked), thì của lời gốc **lùi một bậc**."
+    },
+    {
+      "type": "table",
+      "title": "Lùi thì",
+      "headers": [
+        "Trực tiếp",
+        "Gián tiếp",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Hiện tại đơn",
+          "→ Quá khứ đơn",
+          "“I **work** here.” → He said he **worked** there."
+        ],
+        [
+          "Hiện tại tiếp diễn",
+          "→ Quá khứ tiếp diễn",
+          "“I **am studying**.” → She said she **was studying**."
+        ],
+        [
+          "Quá khứ đơn",
+          "→ Quá khứ hoàn thành",
+          "“I **lost** my key.” → He said he **had lost** his key."
+        ],
+        [
+          "Hiện tại hoàn thành",
+          "→ Quá khứ hoàn thành",
+          "“I **have finished**.” → She said she **had finished**."
+        ],
+        [
+          "will",
+          "→ would",
+          "“I **will** call.” → He said he **would** call."
+        ],
+        [
+          "can",
+          "→ could",
+          "“I **can** swim.” → She said she **could** swim."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Không cần lùi thì khi…",
+      "body": "Điều vẫn **đúng ở hiện tại** hoặc lời nói **vừa mới** xảy ra: *She said the earth **goes** round the sun.* Hoặc khi động từ tường thuật ở **hiện tại**: *He says he is tired.*"
+    },
+    {
+      "type": "text",
+      "title": "Đổi từ chỉ thời gian và nơi chốn",
+      "body": "Vì nói ở một lúc khác, từ chỉ thời gian đổi theo."
+    },
+    {
+      "type": "table",
+      "title": "Đổi từ",
+      "headers": [
+        "Trực tiếp",
+        "Gián tiếp"
+      ],
+      "rows": [
+        [
+          "now",
+          "then / at that time"
+        ],
+        [
+          "today",
+          "that day"
+        ],
+        [
+          "tonight",
+          "that night"
+        ],
+        [
+          "yesterday",
+          "the day before / the previous day"
+        ],
+        [
+          "tomorrow",
+          "the next day / the following day"
+        ],
+        [
+          "last week",
+          "the week before / the previous week"
+        ],
+        [
+          "next week",
+          "the week after / the following week"
+        ],
+        [
+          "ago",
+          "before"
+        ],
+        [
+          "here",
+          "there"
+        ],
+        [
+          "this / these",
+          "that / those"
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "en": "“I will meet you tomorrow,” he said. → He said he would meet me the next day.",
+      "vi": "“Ngày mai anh sẽ gặp em,” anh ấy nói. → Anh ấy nói anh ấy sẽ gặp tôi hôm sau."
+    },
+    {
+      "type": "text",
+      "title": "Said hay told?",
+      "body": "**said** + (that) + mệnh đề (không có người nghe): *She said (that) she was busy.*\n**told** + **người nghe** + (that) + mệnh đề: *She told **me** (that) she was busy.*\nSai: “She said me” hoặc “She told that…”."
+    },
+    {
+      "type": "text",
+      "title": "Câu hỏi tường thuật",
+      "body": "Dùng **asked** (+ người). Trật tự từ **như câu kể** (chủ ngữ trước động từ), **không dùng do/does/did**, **không có dấu hỏi**."
+    },
+    {
+      "type": "example",
+      "en": "“Where do you live?” → She asked me where I lived.",
+      "vi": "“Bạn sống ở đâu?” → Cô ấy hỏi tôi sống ở đâu."
+    },
+    {
+      "type": "example",
+      "en": "“Are you tired?” → He asked if / whether I was tired.",
+      "vi": "“Bạn mệt không?” → Anh ấy hỏi tôi có mệt không.",
+      "note": "câu Yes/No dùng if hoặc whether"
+    },
+    {
+      "type": "text",
+      "title": "Mệnh lệnh và lời nhờ: told / asked + người + to V",
+      "body": "*“Open the door.” → He told me **to open** the door.*\n*“Don’t be late.” → She told us **not to be** late.*\n*“Could you help me?” → He asked me **to help** him.*"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Speaking Part 2:** kể lại cuộc trò chuyện (“My teacher said that I should…”). **IELTS Writing Task 2:** dẫn quan điểm (“Some people say that…”). **TOEIC Part 3, 4:** nghe hội thoại “He told me the meeting was cancelled” và Part 5 chọn thì đúng (“The manager said that the report ___ ready by Friday”)."
+    },
+    {
+      "type": "table",
+      "title": "Từ hay gặp khi thi (cấp B1)",
+      "headers": [
+        "Từ / cụm",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "announce",
+          "thông báo",
+          "The company announced that it would open a new branch."
+        ],
+        [
+          "explain",
+          "giải thích",
+          "He explained that the system was down."
+        ],
+        [
+          "mention",
+          "đề cập",
+          "She mentioned that she had a meeting."
+        ],
+        [
+          "suggest",
+          "gợi ý",
+          "He suggested that we leave early."
+        ],
+        [
+          "promise",
+          "hứa",
+          "She promised that she would call."
+        ],
+        [
+          "warn",
+          "cảnh báo",
+          "They warned us not to enter."
+        ],
+        [
+          "remind",
+          "nhắc",
+          "He reminded me to send the file."
+        ],
+        [
+          "claim",
+          "cho rằng",
+          "Some people claim that online learning is better."
+        ],
+        [
+          "admit",
+          "thừa nhận",
+          "He admitted that he had made a mistake."
+        ],
+        [
+          "according to",
+          "theo như",
+          "According to the report, sales rose."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "She said me that she was busy.",
+          "She **told** me that she was busy. / She **said** that she was busy.",
+          "said không có người nghe; told cần người nghe."
+        ],
+        [
+          "He said he is tired. (kể lại chuyện hôm qua)",
+          "He said he **was** tired.",
+          "Lùi thì khi tường thuật chuyện đã qua."
+        ],
+        [
+          "She asked me where did I live.",
+          "She asked me where **I lived**.",
+          "Câu hỏi tường thuật không đảo do/did."
+        ],
+        [
+          "He asked me did I like coffee.",
+          "He asked me **if** I liked coffee.",
+          "Câu Yes/No dùng if hoặc whether."
+        ],
+        [
+          "She told me don’t be late.",
+          "She told me **not to be** late.",
+          "told + người + (not) to V."
+        ],
+        [
+          "She said she will come tomorrow.",
+          "She said she **would** come **the next day**.",
+          "Đổi will → would, tomorrow → the next day."
+        ],
+        [
+          "He asked me what was my name.",
+          "He asked me what **my name was**.",
+          "Chủ ngữ trước động từ."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Loại câu",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Câu kể",
+          "S + said (that) + S + V (lùi thì)",
+          "He said he was tired."
+        ],
+        [
+          "Câu kể (có người nghe)",
+          "S + told + O + (that) + …",
+          "She told me she was busy."
+        ],
+        [
+          "Câu hỏi Wh-",
+          "S + asked (O) + Wh- + S + V",
+          "She asked where I lived."
+        ],
+        [
+          "Câu hỏi Yes/No",
+          "S + asked (O) + if/whether + S + V",
+          "He asked if I was ready."
+        ],
+        [
+          "Mệnh lệnh",
+          "S + told + O + (not) to V",
+          "She told us not to talk."
+        ],
+        [
+          "Lời nhờ",
+          "S + asked + O + to V",
+          "He asked me to help."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Ghi nhớ",
+      "body": "**Đổi đại từ, lùi thì, đổi từ chỉ thời gian.** Câu hỏi tường thuật giữ trật tự câu kể (không do/did, không dấu ?). Mệnh lệnh dùng **told / asked + người + to V**. Điều luôn đúng không cần lùi thì."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Chạm vào từ đã đổi",
+      "instruction": "Chạm vào từ đã được lùi thì hoặc đổi trong câu gián tiếp.",
+      "items": [
+        {
+          "sentence": "She said she was tired.",
+          "answerIndex": 3,
+          "explanation": "am → was (lùi thì)."
+        },
+        {
+          "sentence": "He said he would call me.",
+          "answerIndex": 3,
+          "explanation": "will → would."
+        },
+        {
+          "sentence": "They said they had finished.",
+          "answerIndex": 3,
+          "explanation": "have finished → had finished."
+        },
+        {
+          "sentence": "She told me she could swim.",
+          "answerIndex": 4,
+          "explanation": "can → could."
+        },
+        {
+          "sentence": "She said she wanted a coffee.",
+          "answerIndex": 3,
+          "explanation": "want → wanted."
+        },
+        {
+          "sentence": "She asked me where I lived.",
+          "answerIndex": 5,
+          "explanation": "live → lived; trật tự câu kể."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Chọn đáp án đúng",
+      "instruction": "Chọn đáp án đúng cho câu gián tiếp.",
+      "items": [
+        {
+          "prompt": "“I am tired,” he said. → He said he ___ tired.",
+          "options": [
+            "is",
+            "was",
+            "were"
+          ],
+          "answer": 1,
+          "explanation": "Lùi thì: am/is → was."
+        },
+        {
+          "prompt": "“I will call you,” she said. → She said she ___ call me.",
+          "options": [
+            "will",
+            "would",
+            "can"
+          ],
+          "answer": 1,
+          "explanation": "will → would."
+        },
+        {
+          "prompt": "She ___ me that she was busy.",
+          "options": [
+            "said",
+            "told",
+            "asked"
+          ],
+          "answer": 1,
+          "explanation": "Có người nghe (me) → told."
+        },
+        {
+          "prompt": "“Where do you live?” → She asked me where I ___.",
+          "options": [
+            "live",
+            "lived",
+            "did live"
+          ],
+          "answer": 1,
+          "explanation": "Lùi thì và không dùng did."
+        },
+        {
+          "prompt": "“Do you like coffee?” → He asked me ___ I liked coffee.",
+          "options": [
+            "if",
+            "that",
+            "what"
+          ],
+          "answer": 0,
+          "explanation": "Câu Yes/No → if/whether."
+        },
+        {
+          "prompt": "“Don’t be late.” → She told us ___ late.",
+          "options": [
+            "not be",
+            "not to be",
+            "don’t be"
+          ],
+          "answer": 1,
+          "explanation": "told + người + not to V."
+        },
+        {
+          "prompt": "“I can swim.” → She said she ___ swim.",
+          "options": [
+            "can",
+            "could",
+            "would"
+          ],
+          "answer": 1,
+          "explanation": "can → could."
+        },
+        {
+          "prompt": "“I’ll come tomorrow.” → He said he’d come ___.",
+          "options": [
+            "tomorrow",
+            "the next day",
+            "next day ago"
+          ],
+          "answer": 1,
+          "explanation": "tomorrow → the next day."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: lùi thì",
+      "instruction": "Gõ động từ ở dạng đúng trong câu gián tiếp.",
+      "items": [
+        {
+          "prompt": "“I like pizza.” → She said she ___ pizza.",
+          "answers": [
+            "liked"
+          ],
+          "explanation": "like → liked."
+        },
+        {
+          "prompt": "“I am working.” → He said he ___ working.",
+          "answers": [
+            "was"
+          ],
+          "explanation": "am → was."
+        },
+        {
+          "prompt": "“I will help.” → She said she ___ help.",
+          "answers": [
+            "would"
+          ],
+          "explanation": "will → would."
+        },
+        {
+          "prompt": "“I can drive.” → He said he ___ drive.",
+          "answers": [
+            "could"
+          ],
+          "explanation": "can → could."
+        },
+        {
+          "prompt": "“I have finished.” → She said she ___ finished.",
+          "answers": [
+            "had"
+          ],
+          "explanation": "have → had."
+        },
+        {
+          "prompt": "“I lost my keys.” → He said he ___ lost his keys.",
+          "answers": [
+            "had"
+          ],
+          "explanation": "Quá khứ đơn → quá khứ hoàn thành: had lost."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền vào đoạn kể lại cuộc phỏng vấn (TOEIC Part 6)",
+      "instruction": "Một nhân viên kể lại buổi phỏng vấn cho đồng nghiệp. Chia động từ trong ngoặc ở câu gián tiếp. Chỉ viết phần còn thiếu.",
+      "items": [
+        {
+          "prompt": "The manager said that the company ___ (grow) quickly.",
+          "answers": [
+            "was growing",
+            "grew"
+          ],
+          "explanation": "is growing → was growing (hoặc grew)."
+        },
+        {
+          "prompt": "She told me that they ___ (need) two new designers.",
+          "answers": [
+            "needed"
+          ],
+          "explanation": "need → needed."
+        },
+        {
+          "prompt": "She asked me where I ___ (work) at the moment.",
+          "answers": [
+            "was working",
+            "worked"
+          ],
+          "explanation": "Câu hỏi tường thuật, lùi thì."
+        },
+        {
+          "prompt": "I said that I ___ (work) for a small company in Hanoi.",
+          "answers": [
+            "worked",
+            "was working"
+          ],
+          "explanation": "Lùi thì."
+        },
+        {
+          "prompt": "She asked if I ___ (have) any experience in marketing.",
+          "answers": [
+            "had"
+          ],
+          "explanation": "have → had."
+        },
+        {
+          "prompt": "I told her I ___ (can) start the next month.",
+          "answers": [
+            "could"
+          ],
+          "explanation": "can → could."
+        },
+        {
+          "prompt": "She said that she ___ (call) me by Friday.",
+          "answers": [
+            "would call"
+          ],
+          "explanation": "will → would call."
+        },
+        {
+          "prompt": "She asked me ___ (send) my CV again.",
+          "answers": [
+            "to send"
+          ],
+          "explanation": "asked + người + to V."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu",
+      "instruction": "Sắp xếp các từ thành câu gián tiếp đúng.",
+      "items": [
+        {
+          "prompt": "Cô ấy nói là cô ấy mệt.",
+          "words": [
+            "She",
+            "said",
+            "she",
+            "was",
+            "tired"
+          ],
+          "answer": "She said she was tired",
+          "explanation": "said + lùi thì."
+        },
+        {
+          "prompt": "Anh ấy nói với tôi là anh ấy bận.",
+          "words": [
+            "He",
+            "told",
+            "me",
+            "he",
+            "was",
+            "busy"
+          ],
+          "answer": "He told me he was busy",
+          "explanation": "told + người."
+        },
+        {
+          "prompt": "Cô ấy hỏi tôi sống ở đâu.",
+          "words": [
+            "She",
+            "asked",
+            "me",
+            "where",
+            "I",
+            "lived"
+          ],
+          "answer": "She asked me where I lived",
+          "explanation": "Trật tự câu kể."
+        },
+        {
+          "prompt": "Anh ấy hỏi tôi có thích cà phê không.",
+          "words": [
+            "He",
+            "asked",
+            "me",
+            "if",
+            "I",
+            "liked",
+            "coffee"
+          ],
+          "answer": "He asked me if I liked coffee",
+          "explanation": "if + S + V."
+        },
+        {
+          "prompt": "Giáo viên bảo chúng tôi đừng nói chuyện.",
+          "words": [
+            "The",
+            "teacher",
+            "told",
+            "us",
+            "not",
+            "to",
+            "talk"
+          ],
+          "answer": "The teacher told us not to talk",
+          "explanation": "told + người + not to V."
+        },
+        {
+          "prompt": "Quản lý nhờ tôi gửi tập tin.",
+          "words": [
+            "The",
+            "manager",
+            "asked",
+            "me",
+            "to",
+            "send",
+            "the",
+            "file"
+          ],
+          "answer": "The manager asked me to send the file",
+          "explanation": "asked + người + to V."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa.",
+      "items": [
+        {
+          "sentence": "She said me that she was busy.",
+          "wrongIndex": 1,
+          "correction": "told",
+          "explanation": "said không có người nghe; dùng told me.",
+          "accepted": [
+            "told",
+            "She told me that she was busy."
+          ]
+        },
+        {
+          "sentence": "He said he is tired yesterday.",
+          "wrongIndex": 3,
+          "correction": "was",
+          "explanation": "Lùi thì: is → was.",
+          "accepted": [
+            "was",
+            "He said he was tired yesterday."
+          ]
+        },
+        {
+          "sentence": "She asked me where did I live.",
+          "wrongIndex": 4,
+          "correction": "I lived",
+          "explanation": "Không dùng did; chủ ngữ trước động từ.",
+          "accepted": [
+            "I lived",
+            "where I lived",
+            "She asked me where I lived."
+          ],
+          "alsoWrong": [
+            {
+              "index": 6,
+              "correction": "I lived",
+              "accepted": [
+                "I lived",
+                "where I lived",
+                "She asked me where I lived."
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": "He asked me did I like coffee.",
+          "wrongIndex": 3,
+          "correction": "if",
+          "explanation": "Câu Yes/No dùng if/whether.",
+          "accepted": [
+            "if",
+            "if I liked",
+            "if I liked coffee",
+            "whether",
+            "whether I liked",
+            "whether I liked coffee",
+            "He asked me if I liked coffee."
+          ],
+          "alsoWrong": [
+            {
+              "index": 5,
+              "correction": "if",
+              "accepted": [
+                "if",
+                "if I liked",
+                "if I liked coffee",
+                "whether",
+                "whether I liked",
+                "whether I liked coffee",
+                "He asked me if I liked coffee."
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": "She told me don’t be late.",
+          "wrongIndex": 3,
+          "correction": "not to",
+          "explanation": "told + người + not to V.",
+          "accepted": [
+            "not to",
+            "not to be late",
+            "She told me not to be late."
+          ],
+          "alsoWrong": [
+            {
+              "index": 4,
+              "correction": "not to",
+              "accepted": [
+                "not to",
+                "not to be late",
+                "She told me not to be late."
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": "She said she will come tomorrow.",
+          "wrongIndex": 3,
+          "correction": "would",
+          "explanation": "will → would.",
+          "accepted": [
+            "would",
+            "She said she would come tomorrow."
+          ]
+        },
+        {
+          "sentence": "He asked me what was my name.",
+          "wrongIndex": 4,
+          "correction": "my name was",
+          "explanation": "Chủ ngữ trước động từ.",
+          "accepted": [
+            "my name was",
+            "my name",
+            "He asked me what my name was."
+          ],
+          "alsoWrong": [
+            {
+              "index": 5,
+              "correction": "my name was",
+              "accepted": [
+                "my name was",
+                "my name",
+                "He asked me what my name was."
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": "They told that the shop was closed.",
+          "wrongIndex": 1,
+          "correction": "said",
+          "explanation": "told cần người nghe: told us… hoặc said that…",
+          "accepted": [
+            "said",
+            "told us",
+            "They said that the shop was closed."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: said, told, asked, if",
+      "instruction": "Gõ từ hoặc cụm còn thiếu.",
+      "items": [
+        {
+          "prompt": "She ___ me that she was busy.",
+          "answers": [
+            "told"
+          ],
+          "explanation": "Có người nghe → told."
+        },
+        {
+          "prompt": "He ___ that he was tired.",
+          "answers": [
+            "said"
+          ],
+          "explanation": "Không có người nghe → said."
+        },
+        {
+          "prompt": "“Are you ready?” → She asked me ___ I was ready.",
+          "answers": [
+            "if",
+            "whether"
+          ],
+          "explanation": "Câu Yes/No → if/whether."
+        },
+        {
+          "prompt": "“Where is the station?” → He asked where the station ___.",
+          "answers": [
+            "was"
+          ],
+          "explanation": "is → was; chủ ngữ trước động từ."
+        },
+        {
+          "prompt": "“Please sit down.” → She asked me ___ down.",
+          "answers": [
+            "to sit"
+          ],
+          "explanation": "asked + người + to V."
+        },
+        {
+          "prompt": "“Don’t touch it.” → He told us ___ it.",
+          "answers": [
+            "not to touch"
+          ],
+          "explanation": "told + người + not to V."
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch câu dài",
+      "instruction": "Dịch sang tiếng Anh dùng câu gián tiếp, nhớ lùi thì. Viết tắt hay viết đủ đều được.",
+      "items": [
+        {
+          "prompt": "Quản lý nói rằng công ty sẽ mở thêm một chi nhánh ở Đà Nẵng vào năm sau.",
+          "answers": [
+            "The manager said that the company would open another branch in Da Nang the next year",
+            "The manager said that the company would open another branch in Da Nang the following year",
+            "The manager said the company would open another branch in Da Nang the next year",
+            "The manager said the company would open another branch in Da Nang the following year",
+            "The manager said that the company would open a new branch in Da Nang the next year",
+            "The manager said that the company would open a new branch in Da Nang the following year",
+            "The manager said the company would open a new branch in Da Nang the next year",
+            "The manager said the company would open a new branch in Da Nang the following year",
+            "The manager said that the company would open another branch in Da Nang next year",
+            "The manager said that the company would open a new branch in Da Nang next year",
+            "The manager said the company would open another branch in Da Nang next year",
+            "The manager said the company would open a new branch in Da Nang next year",
+            "The manager said that the company would open one more branch in Da Nang the next year",
+            "The manager said that the company was going to open another branch in Da Nang the next year",
+            "The manager said the company was going to open another branch in Da Nang the following year",
+            "The manager said the company was going to open a new branch in Da Nang next year"
+          ],
+          "modelAnswer": "The manager said that the company would open another branch in Da Nang the following year.",
+          "hint": "said + would"
+        },
+        {
+          "prompt": "Cô ấy hỏi tôi đã làm việc ở công ty này bao lâu và tôi có thích công việc không.",
+          "answers": [
+            "She asked me how long I had worked for this company and whether I liked the job",
+            "She asked me how long I had worked for this company and if I liked the job",
+            "She asked me how long I had been working for this company and whether I liked the job",
+            "She asked me how long I had been working for this company and if I liked the job",
+            "She asked me how long I had worked at this company and whether I liked the job",
+            "She asked me how long I had worked at this company and if I liked the job",
+            "She asked me how long I had been working at this company and whether I liked the job",
+            "She asked me how long I had been working at this company and if I liked the job",
+            "She asked me how long I had worked for this company and whether I liked my job",
+            "She asked me how long I had worked for this company and if I liked my job",
+            "She asked me how long I had worked at this company and whether I liked my job",
+            "She asked me how long I had worked at this company and if I liked my job",
+            "She asked me how long I had worked for that company and whether I liked the job",
+            "She asked me how long I had worked for that company and if I liked the job",
+            "She asked me how long I had worked for that company and whether I liked my job",
+            "She asked me how long I had worked for that company and if I liked my job"
+          ],
+          "modelAnswer": "She asked me how long I had worked for this company and whether I liked the job.",
+          "hint": "asked + Wh- + S + V; whether"
+        },
+        {
+          "prompt": "Anh ấy nói với tôi rằng anh ấy đã quên gửi email và sẽ gửi ngay sáng mai.",
+          "answers": [
+            "He told me that he had forgotten to send the email and would send it first thing the next morning",
+            "He told me that he had forgotten to send the email and would send it first thing the following morning",
+            "He told me he had forgotten to send the email and would send it first thing the next morning",
+            "He told me he had forgotten to send the email and would send it first thing the following morning",
+            "He told me that he had forgotten to send the email and that he would send it first thing the next morning",
+            "He told me that he had forgotten to send the email and that he would send it first thing the following morning",
+            "He told me that he had forgotten to send the email and would send it the next morning",
+            "He told me that he had forgotten to send the email and would send it the following morning",
+            "He told me he had forgotten to send the email and would send it the next morning",
+            "He told me he had forgotten to send the email and would send it the following morning",
+            "He told me that he had forgotten to send the email and he would send it the next morning",
+            "He told me that he had forgotten to send the email and he would send it the following morning"
+          ],
+          "modelAnswer": "He told me that he had forgotten to send the email and would send it first thing the next morning.",
+          "hint": "told + had forgotten / would"
+        },
+        {
+          "prompt": "Giáo viên bảo chúng tôi đừng dùng điện thoại và nhắc chúng tôi nộp bài trước thứ Sáu.",
+          "answers": [
+            "The teacher told us not to use our phones and reminded us to hand in our essays before Friday",
+            "The teacher told us not to use our phones and reminded us to submit our essays before Friday",
+            "The teacher told us not to use our phones and reminded us to hand in our assignments before Friday",
+            "The teacher told us not to use our phones and reminded us to submit our assignments before Friday",
+            "The teacher told us not to use our phones and reminded us to hand in our work before Friday",
+            "The teacher told us not to use our phones and reminded us to submit our work before Friday",
+            "The teacher told us not to use our phones and reminded us to hand in our homework before Friday",
+            "The teacher told us not to use our phones and reminded us to submit our homework before Friday",
+            "The teacher told us not to use our mobile phones and reminded us to hand in our essays before Friday",
+            "The teacher told us not to use our mobile phones and reminded us to submit our assignments before Friday",
+            "The teacher told us not to use phones and reminded us to hand in our essays before Friday",
+            "The teacher told us not to use phones and reminded us to submit our assignments before Friday",
+            "The teacher told us not to use phones and reminded us to hand in our homework before Friday",
+            "The teacher told us not to use phones and reminded us to submit our homework before Friday",
+            "The teacher told us not to use our phones and reminded us to hand in our essays by Friday",
+            "The teacher told us not to use our phones and reminded us to submit our assignments by Friday"
+          ],
+          "modelAnswer": "The teacher told us not to use our phones and reminded us to hand in our essays before Friday.",
+          "hint": "told + not to V / reminded + to V"
+        },
+        {
+          "prompt": "Cô ấy nói rằng cô ấy đang học tiếng Nhật và hy vọng sẽ sống ở Tokyo một ngày nào đó.",
+          "answers": [
+            "She said that she was studying Japanese and hoped to live in Tokyo one day",
+            "She said that she was learning Japanese and hoped to live in Tokyo one day",
+            "She said she was studying Japanese and hoped to live in Tokyo one day",
+            "She said she was learning Japanese and hoped to live in Tokyo one day",
+            "She said that she was studying Japanese and hoped to live in Tokyo someday",
+            "She said that she was learning Japanese and hoped to live in Tokyo someday",
+            "She said she was studying Japanese and hoped to live in Tokyo someday",
+            "She said she was learning Japanese and hoped to live in Tokyo someday",
+            "She said that she was studying Japanese and that she hoped to live in Tokyo one day",
+            "She said that she was learning Japanese and that she hoped to live in Tokyo one day",
+            "She said that she was studying Japanese and she hoped to live in Tokyo one day",
+            "She said that she was learning Japanese and she hoped to live in Tokyo one day",
+            "She said that she was studying Japanese and was hoping to live in Tokyo one day",
+            "She said that she was learning Japanese and was hoping to live in Tokyo one day",
+            "She said she was studying Japanese and she hoped to live in Tokyo one day",
+            "She said she was learning Japanese and she hoped to live in Tokyo one day"
+          ],
+          "modelAnswer": "She said that she was studying Japanese and hoped to live in Tokyo one day.",
+          "hint": "đang học → was studying"
+        },
+        {
+          "prompt": "Giám khảo hỏi tôi tôi thường làm gì vào cuối tuần và liệu tôi có thích ở nhà không.",
+          "answers": [
+            "The examiner asked me what I usually did at the weekend and whether I liked staying at home",
+            "The examiner asked me what I usually did at weekends and whether I liked staying at home",
+            "The examiner asked me what I usually did on the weekend and whether I liked staying at home",
+            "The examiner asked me what I usually did on weekends and whether I liked staying at home",
+            "The examiner asked me what I usually did at the weekend and if I liked staying at home",
+            "The examiner asked me what I usually did at weekends and if I liked staying at home",
+            "The examiner asked me what I usually did on the weekend and if I liked staying at home",
+            "The examiner asked me what I usually did on weekends and if I liked staying at home",
+            "The examiner asked me what I usually did at the weekend and whether I liked to stay at home",
+            "The examiner asked me what I usually did at weekends and whether I liked to stay at home",
+            "The examiner asked me what I usually did on weekends and whether I liked to stay at home",
+            "The examiner asked me what I usually did at the weekend and if I liked to stay at home",
+            "The examiner asked me what I usually did at weekends and if I liked to stay at home",
+            "The examiner asked me what I usually did on weekends and if I liked to stay at home",
+            "The examiner asked me what I usually did on the weekend and whether I liked to stay at home",
+            "The examiner asked me what I usually did on the weekend and if I liked to stay at home"
+          ],
+          "modelAnswer": "The examiner asked me what I usually did at the weekend and whether I liked staying at home.",
+          "hint": "IELTS Speaking: asked what… / whether…"
+        },
+        {
+          "prompt": "Công ty thông báo rằng tất cả nhân viên sẽ làm việc tại nhà trong tuần sau vì bão.",
+          "answers": [
+            "The company announced that all employees would work from home the following week because of the storm",
+            "The company announced that all employees would work from home the next week because of the storm",
+            "The company announced that all employees would work from home the following week because of the typhoon",
+            "The company announced that all employees would work from home the next week because of the typhoon",
+            "The company announced that all staff would work from home the following week because of the storm",
+            "The company announced that all staff would work from home the next week because of the storm",
+            "The company announced that all staff would work from home the following week because of the typhoon",
+            "The company announced that all employees would work at home the following week because of the storm",
+            "The company announced that all employees would work at home the next week because of the storm",
+            "The company announced that all employees would work from home next week because of the storm",
+            "The company announced that all employees would work from home the week after because of the storm",
+            "The company announced that all employees would work from home the following week due to the storm",
+            "The company announced that all employees would work from home the next week due to the storm",
+            "The company announced that all staff would work from home next week because of the storm",
+            "The company announced that all staff would work from home the week after because of the storm",
+            "The company announced that all staff would work from home the following week due to the storm"
+          ],
+          "modelAnswer": "The company announced that all employees would work from home the following week because of the storm.",
+          "hint": "TOEIC: announced that … would"
+        },
+        {
+          "prompt": "Một số người cho rằng học trực tuyến hiệu quả hơn, nhưng nhiều giáo viên cảnh báo rằng học sinh dễ mất tập trung.",
+          "answers": [
+            "Some people claim that online learning is more effective but many teachers warn that students are easily distracted",
+            "Some people claim that online learning is more effective but many teachers warn that students lose focus easily",
+            "Some people claim that online learning is more effective but many teachers warn that students get distracted easily",
+            "Some people claim that online learning is more effective but many teachers warn that students can easily lose focus",
+            "Some people claim that online learning is more effective but many teachers warn that students can easily get distracted",
+            "Some people say that online learning is more effective but many teachers warn that students are easily distracted",
+            "Some people say that online learning is more effective but many teachers warn that students lose focus easily",
+            "Some people say that online learning is more effective but many teachers warn that students get distracted easily",
+            "Some people say that online learning is more effective but many teachers warn that students can easily lose focus",
+            "Some people say that online learning is more effective but many teachers warn that students can easily get distracted",
+            "Some people believe that online learning is more effective but many teachers warn that students are easily distracted",
+            "Some people believe that online learning is more effective but many teachers warn that students lose focus easily",
+            "Some people believe that online learning is more effective but many teachers warn that students get distracted easily",
+            "Some people claim that online learning is more effective but many teachers warn that students easily get distracted",
+            "Some people claim that online learning is more effective but many teachers warn that students easily lose focus"
+          ],
+          "modelAnswer": "Some people claim that online learning is more effective, but many teachers warn that students are easily distracted.",
+          "hint": "IELTS Task 2: claim that / warn that (không cần lùi thì: nói chung)"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Viết rồi so với câu mẫu. Tự kiểm tra: đã đổi đại từ, lùi thì, đổi từ chỉ thời gian chưa? Câu hỏi tường thuật có đảo do/did nhầm không?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 2: Describe a piece of advice someone gave you. Viết 4 đến 5 câu kể lại lời khuyên bằng câu gián tiếp.",
+          "rubric": "Có said/told/advised/suggested + that + lùi thì; nêu ai khuyên, khuyên gì, kết quả. Không dùng ngoặc kép.",
+          "sample": "Last year, my teacher told me that I should read English news every day. She said that it would improve my vocabulary and that I could learn natural expressions. At first, I thought that it was boring, but I followed her advice. Now I understand more words, and I am grateful that she suggested it."
+        },
+        {
+          "prompt": "IELTS Speaking Part 1: Kể lại 3 câu hỏi mà giám khảo vừa hỏi bạn bằng câu hỏi tường thuật (asked me what/where/if…).",
+          "rubric": "Có ít nhất hai câu asked me + Wh-/if + S + V (không đảo do/did); lùi thì đúng.",
+          "sample": "The examiner asked me where I was from and what I did there. Then she asked me if I liked my hometown. I told her that I loved it because it was peaceful."
+        },
+        {
+          "prompt": "TOEIC Part 7: Viết email 3 đến 4 câu kể lại cho đồng nghiệp những gì khách hàng nói trong cuộc gọi hôm nay.",
+          "rubric": "Có said/told/asked + lùi thì (would, was, had); đổi từ thời gian (the next day, that day); giọng công việc rõ ràng.",
+          "sample": "Hi Tom, I spoke to Ms. Park today. She said that she was happy with our offer, but she asked if we could lower the price. She told me that she would send her final decision the next day."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án kiểu TOEIC Part 5 và IELTS",
+      "instruction": "Chia động từ trong ngoặc ở câu gián tiếp.",
+      "items": [
+        {
+          "prompt": "The CEO announced that the merger ___ (complete) by the end of June.",
+          "answers": [
+            "would be completed",
+            "would be complete"
+          ],
+          "explanation": "will be completed → would be completed."
+        },
+        {
+          "prompt": "The client asked whether the shipment ___ (arrive) on time.",
+          "answers": [
+            "would arrive",
+            "had arrived",
+            "was going to arrive"
+          ],
+          "explanation": "Câu hỏi tường thuật: would arrive hoặc had arrived."
+        },
+        {
+          "prompt": "Ms. Kim told her assistant ___ (book) a meeting room for Tuesday.",
+          "answers": [
+            "to book"
+          ],
+          "explanation": "told + người + to V."
+        },
+        {
+          "prompt": "The report said that unemployment ___ (fall) over the previous year.",
+          "answers": [
+            "had fallen",
+            "fell"
+          ],
+          "explanation": "Báo cáo kể lại: had fallen (hoặc fell)."
+        },
+        {
+          "prompt": "He explained that he ___ (not / receive) any email from the supplier.",
+          "answers": [
+            "hadn’t received",
+            "hadn't received",
+            "had not received"
+          ],
+          "explanation": "Lùi thì: hadn’t received."
+        },
+        {
+          "prompt": "The guide warned the visitors ___ (not / feed) the animals.",
+          "answers": [
+            "not to feed"
+          ],
+          "explanation": "warn + người + not to V."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1095 @@
+{
+  "id": "b1-36-used-to-would",
+  "slug": "used-to-would",
+  "title": "Bài 36: Used to và would (thói quen trong quá khứ)",
+  "level": "B1",
+  "order": 36,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Used to và would: nhắc chuyện ngày xưa",
+      "body": "Khi muốn nói **ngày xưa tôi thường… (bây giờ không còn nữa)**, tiếng Anh dùng **used to + V** hoặc **would + V**. Tiếng Việt chỉ cần “hồi trước… thường…”. Người học hay dùng quá khứ đơn hoặc hiện tại đơn thay vào, làm mất ý “bây giờ khác rồi”."
+    },
+    {
+      "type": "table",
+      "title": "Hai cấu trúc",
+      "headers": [
+        "",
+        "used to + V",
+        "would + V"
+      ],
+      "rows": [
+        [
+          "Thói quen quá khứ (lặp lại)",
+          "Có",
+          "Có"
+        ],
+        [
+          "Trạng thái quá khứ (sống ở, có, là, biết)",
+          "**Có**",
+          "**Không**"
+        ],
+        [
+          "Nghĩa ngầm",
+          "Bây giờ đã khác",
+          "Hay kể hồi ức"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Used to: thói quen và trạng thái trong quá khứ",
+      "body": "**used to + V nguyên mẫu**. Dùng cho việc lặp lại **và** cho trạng thái (be, have, live, like, know…)."
+    },
+    {
+      "type": "example",
+      "en": "I used to play football every weekend.",
+      "vi": "Hồi trước tôi thường chơi bóng đá mỗi cuối tuần.",
+      "note": "thói quen"
+    },
+    {
+      "type": "example",
+      "en": "She used to live in Hanoi.",
+      "vi": "Cô ấy từng sống ở Hà Nội.",
+      "note": "trạng thái"
+    },
+    {
+      "type": "example",
+      "en": "We used to have a small shop.",
+      "vi": "Chúng tôi từng có một cửa hàng nhỏ.",
+      "note": "trạng thái"
+    },
+    {
+      "type": "text",
+      "title": "Would: chỉ thói quen lặp lại, không dùng cho trạng thái",
+      "body": "Hay đi với **always, every summer, often, on Sundays**. Phải có bối cảnh quá khứ rõ trước đó."
+    },
+    {
+      "type": "example",
+      "en": "When I was a child, I would visit my grandparents every summer.",
+      "vi": "Hồi nhỏ, mùa hè nào tôi cũng đến thăm ông bà.",
+      "note": "thói quen lặp lại"
+    },
+    {
+      "type": "example",
+      "en": "He would always read before bed.",
+      "vi": "Anh ấy lúc nào cũng đọc sách trước khi ngủ."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Quy tắc",
+      "body": "Trạng thái → chỉ **used to**: “I **used to be** shy”, không nói “I would be shy”. Việc lặp lại → **used to** hoặc **would** đều được."
+    },
+    {
+      "type": "text",
+      "title": "Phủ định và câu hỏi: bỏ d",
+      "body": "Dạng phủ định và nghi vấn dùng **did** nên **used** thành **use**."
+    },
+    {
+      "type": "table",
+      "title": "Công thức",
+      "headers": [
+        "Dạng",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Khẳng định",
+          "S + **used to** + V",
+          "I used to smoke."
+        ],
+        [
+          "Phủ định",
+          "S + **didn’t use to** + V",
+          "I didn’t use to like coffee."
+        ],
+        [
+          "Câu hỏi",
+          "**Did** + S + **use to** + V?",
+          "Did you use to live here?"
+        ],
+        [
+          "Would",
+          "S + **would** + V",
+          "We would play outside all day."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Đừng nhầm với be used to",
+      "body": "**be used to + V-ing / danh từ** = **quen với**: *I am used to getting up early.* (Tôi quen dậy sớm rồi.) **get used to** = **dần quen**: *I’m getting used to the weather.*"
+    },
+    {
+      "type": "table",
+      "title": "Used to hay be used to?",
+      "headers": [
+        "",
+        "used to + V",
+        "be/get used to + V-ing"
+      ],
+      "rows": [
+        [
+          "Nghĩa",
+          "Hồi trước hay… (giờ không)",
+          "Quen với…"
+        ],
+        [
+          "Ví dụ",
+          "I **used to live** alone.",
+          "I **am used to living** alone."
+        ],
+        [
+          "Thì",
+          "Chỉ quá khứ",
+          "Mọi thì (am/is/are/was)"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Speaking Part 1 và 2:** “Did you use to…when you were a child?”, “Describe a change in your life”, “How has your hometown changed?”. **IELTS Writing Task 1** (xu hướng quá khứ) và **Task 2** (so sánh trước và nay): “People used to write letters; now they send emails”. **TOEIC Part 7:** thư kể về thay đổi của công ty."
+    },
+    {
+      "type": "table",
+      "title": "Từ hay gặp khi thi (cấp B1)",
+      "headers": [
+        "Từ / cụm",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "in the past",
+          "trong quá khứ",
+          "In the past, people travelled by train."
+        ],
+        [
+          "these days / nowadays",
+          "ngày nay",
+          "Nowadays, most people use smartphones."
+        ],
+        [
+          "when I was a child",
+          "khi tôi còn nhỏ",
+          "When I was a child, I used to…"
+        ],
+        [
+          "no longer / any more",
+          "không còn nữa",
+          "I no longer play the piano."
+        ],
+        [
+          "change",
+          "thay đổi",
+          "My hometown has changed a lot."
+        ],
+        [
+          "traditional",
+          "truyền thống",
+          "We used to wear traditional clothes."
+        ],
+        [
+          "generation",
+          "thế hệ",
+          "My grandparents’ generation lived simply."
+        ],
+        [
+          "childhood",
+          "tuổi thơ",
+          "I have happy memories of my childhood."
+        ],
+        [
+          "lifestyle",
+          "lối sống",
+          "City lifestyles have changed."
+        ],
+        [
+          "compared with",
+          "so với",
+          "Compared with the past, life is easier."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "I use to play football.",
+          "I **used to** play football.",
+          "Quá khứ: used (có d)."
+        ],
+        [
+          "Did you used to live here?",
+          "Did you **use to** live here?",
+          "Sau did dùng use (không d)."
+        ],
+        [
+          "I didn’t used to like coffee.",
+          "I didn’t **use to** like coffee.",
+          "Sau didn’t dùng use."
+        ],
+        [
+          "I would be shy when I was young.",
+          "I **used to be** shy when I was young.",
+          "Trạng thái không dùng would."
+        ],
+        [
+          "She used to going to school by bike.",
+          "She used to **go** to school by bike.",
+          "used to + V nguyên mẫu."
+        ],
+        [
+          "I am used to get up early.",
+          "I am used to **getting** up early.",
+          "be used to + V-ing."
+        ],
+        [
+          "I used to live here now.",
+          "I **live** here now. / I used to live here.",
+          "used to chỉ việc không còn đúng bây giờ."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Ý",
+        "Dùng",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Thói quen cũ",
+          "used to + V / would + V",
+          "I used to cycle to school."
+        ],
+        [
+          "Trạng thái cũ",
+          "used to + V (không would)",
+          "He used to be a teacher."
+        ],
+        [
+          "Phủ định",
+          "didn’t use to + V",
+          "They didn’t use to have a car."
+        ],
+        [
+          "Câu hỏi",
+          "Did + S + use to + V?",
+          "Did you use to like maths?"
+        ],
+        [
+          "Quen với",
+          "be used to + V-ing",
+          "I’m used to working late."
+        ],
+        [
+          "Dần quen",
+          "get used to + V-ing",
+          "I’m getting used to it."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Ghi nhớ",
+      "body": "**used to + V** cho thói quen và trạng thái cũ (giờ đã khác). **would + V** chỉ cho thói quen lặp lại, không cho trạng thái. **didn’t use to / Did … use to** (không có d). **be used to + V-ing** = quen với."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Chạm vào used to / would",
+      "instruction": "Chạm vào từ used, use hoặc would trong câu.",
+      "items": [
+        {
+          "sentence": "I used to play football every weekend.",
+          "answerIndex": 1,
+          "explanation": "used to = hồi trước hay."
+        },
+        {
+          "sentence": "When I was a child, I would visit my grandparents.",
+          "answerIndex": 6,
+          "explanation": "would = thói quen lặp lại ngày xưa."
+        },
+        {
+          "sentence": "She used to live in Hanoi.",
+          "answerIndex": 1,
+          "explanation": "used to chỉ trạng thái cũ."
+        },
+        {
+          "sentence": "We would play outside all day.",
+          "answerIndex": 1,
+          "explanation": "would + V: thói quen cũ."
+        },
+        {
+          "sentence": "Did you use to smoke?",
+          "answerIndex": 2,
+          "explanation": "Sau Did dùng use (không d)."
+        },
+        {
+          "sentence": "He didn’t use to like fish.",
+          "answerIndex": 2,
+          "explanation": "Sau didn’t dùng use."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Chọn đáp án đúng",
+      "instruction": "Chọn đáp án đúng.",
+      "items": [
+        {
+          "prompt": "I ___ play football when I was young.",
+          "options": [
+            "used to",
+            "use to",
+            "am used to"
+          ],
+          "answer": 0,
+          "explanation": "Hồi trước hay chơi → used to."
+        },
+        {
+          "prompt": "Did you ___ live in Hue?",
+          "options": [
+            "used to",
+            "use to",
+            "would"
+          ],
+          "answer": 1,
+          "explanation": "Sau Did dùng use to."
+        },
+        {
+          "prompt": "She ___ be very shy.",
+          "options": [
+            "used to",
+            "would",
+            "is used to"
+          ],
+          "answer": 0,
+          "explanation": "Trạng thái (be shy) → used to."
+        },
+        {
+          "prompt": "When I was a child, we ___ go to the beach every summer.",
+          "options": [
+            "would",
+            "are used to",
+            "use to"
+          ],
+          "answer": 0,
+          "explanation": "Thói quen lặp lại → would (hoặc used to)."
+        },
+        {
+          "prompt": "I didn’t ___ like coffee.",
+          "options": [
+            "used to",
+            "use to",
+            "would"
+          ],
+          "answer": 1,
+          "explanation": "Phủ định: didn’t use to."
+        },
+        {
+          "prompt": "I ___ getting up early now.",
+          "options": [
+            "used to",
+            "am used to",
+            "would"
+          ],
+          "answer": 1,
+          "explanation": "Quen với → am used to + V-ing."
+        },
+        {
+          "prompt": "He ___ have a small shop in the old town.",
+          "options": [
+            "would",
+            "used to",
+            "is used to"
+          ],
+          "answer": 1,
+          "explanation": "Trạng thái (have) → used to."
+        },
+        {
+          "prompt": "People ___ write letters; now they send emails.",
+          "options": [
+            "used to",
+            "are used to",
+            "use to"
+          ],
+          "answer": 0,
+          "explanation": "Thói quen xưa → used to."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: used to / use to",
+      "instruction": "Gõ cụm còn thiếu (used to, use to, would…).",
+      "items": [
+        {
+          "prompt": "I ___ play football when I was young.",
+          "answers": [
+            "used to"
+          ],
+          "explanation": "used to + V."
+        },
+        {
+          "prompt": "Did you ___ live here?",
+          "answers": [
+            "use to"
+          ],
+          "explanation": "Sau Did dùng use to."
+        },
+        {
+          "prompt": "She didn’t ___ like coffee.",
+          "answers": [
+            "use to"
+          ],
+          "explanation": "didn’t use to."
+        },
+        {
+          "prompt": "He ___ be a teacher, but now he is a writer.",
+          "answers": [
+            "used to"
+          ],
+          "explanation": "Trạng thái cũ."
+        },
+        {
+          "prompt": "We ___ visit our grandparents every summer. (thói quen)",
+          "answers": [
+            "used to",
+            "would"
+          ],
+          "explanation": "used to hoặc would đều được."
+        },
+        {
+          "prompt": "I am used to ___ (work) late.",
+          "answers": [
+            "working"
+          ],
+          "explanation": "be used to + V-ing."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền vào đoạn nói IELTS Speaking Part 2",
+      "instruction": "Một thí sinh kể về quê nhà đã thay đổi. Điền used to / use to / would / be used to hoặc chia động từ.",
+      "items": [
+        {
+          "prompt": "When I was a child, my hometown ___ be a quiet fishing village.",
+          "answers": [
+            "used to"
+          ],
+          "explanation": "Trạng thái cũ → used to."
+        },
+        {
+          "prompt": "There ___ be only one small shop in the whole street.",
+          "answers": [
+            "used to"
+          ],
+          "explanation": "There used to be."
+        },
+        {
+          "prompt": "Every morning, my father ___ take his boat out before sunrise.",
+          "answers": [
+            "would",
+            "used to"
+          ],
+          "explanation": "Thói quen lặp lại → would/used to."
+        },
+        {
+          "prompt": "We didn’t ___ have a bridge, so we crossed the river by boat.",
+          "answers": [
+            "use to"
+          ],
+          "explanation": "didn’t use to."
+        },
+        {
+          "prompt": "Now there is a modern bridge, so we ___ (not / need) to take a boat.",
+          "answers": [
+            "don’t need",
+            "don't need",
+            "do not need"
+          ],
+          "explanation": "Hiện tại đơn phủ định: don’t need."
+        },
+        {
+          "prompt": "Tourists never ___ visit the village, but now they come all year.",
+          "answers": [
+            "used to",
+            "would"
+          ],
+          "explanation": "Trước đây không, giờ có."
+        },
+        {
+          "prompt": "I think the old days were nicer, but I am getting ___ (see) the changes.",
+          "answers": [
+            "used to seeing"
+          ],
+          "explanation": "get used to + V-ing."
+        },
+        {
+          "prompt": "Did you ___ spend summers there?",
+          "answers": [
+            "use to"
+          ],
+          "explanation": "Did + use to."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu",
+      "instruction": "Sắp xếp các từ thành câu đúng.",
+      "items": [
+        {
+          "prompt": "Hồi nhỏ tôi hay chơi ở sông.",
+          "words": [
+            "I",
+            "used",
+            "to",
+            "play",
+            "by",
+            "the",
+            "river",
+            "as",
+            "a",
+            "child"
+          ],
+          "answer": "I used to play by the river as a child",
+          "explanation": "used to + V.",
+          "alsoAccept": [
+            "As a child I used to play by the river"
+          ]
+        },
+        {
+          "prompt": "Bạn có từng sống ở Huế không?",
+          "words": [
+            "Did",
+            "you",
+            "use",
+            "to",
+            "live",
+            "in",
+            "Hue"
+          ],
+          "answer": "Did you use to live in Hue",
+          "explanation": "Did + S + use to + V."
+        },
+        {
+          "prompt": "Họ trước đây không có xe hơi.",
+          "words": [
+            "They",
+            "didn’t",
+            "use",
+            "to",
+            "have",
+            "a",
+            "car"
+          ],
+          "answer": "They didn’t use to have a car",
+          "explanation": "didn’t use to."
+        },
+        {
+          "prompt": "Mùa hè nào chúng tôi cũng đến biển.",
+          "words": [
+            "We",
+            "would",
+            "go",
+            "to",
+            "the",
+            "beach",
+            "every",
+            "summer"
+          ],
+          "answer": "We would go to the beach every summer",
+          "explanation": "would + thói quen.",
+          "alsoAccept": [
+            "Every summer we would go to the beach"
+          ]
+        },
+        {
+          "prompt": "Tôi quen dậy sớm rồi.",
+          "words": [
+            "I",
+            "am",
+            "used",
+            "to",
+            "getting",
+            "up",
+            "early"
+          ],
+          "answer": "I am used to getting up early",
+          "explanation": "be used to + V-ing."
+        },
+        {
+          "prompt": "Ông tôi từng là giáo viên.",
+          "words": [
+            "My",
+            "grandfather",
+            "used",
+            "to",
+            "be",
+            "a",
+            "teacher"
+          ],
+          "answer": "My grandfather used to be a teacher",
+          "explanation": "used to be (trạng thái)."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa.",
+      "items": [
+        {
+          "sentence": "I use to play football.",
+          "wrongIndex": 1,
+          "correction": "used",
+          "explanation": "Quá khứ: used to.",
+          "accepted": [
+            "used",
+            "I used to play football."
+          ]
+        },
+        {
+          "sentence": "Did you used to live here?",
+          "wrongIndex": 2,
+          "correction": "use",
+          "explanation": "Sau Did dùng use to.",
+          "accepted": [
+            "use",
+            "Did you use to live here?"
+          ]
+        },
+        {
+          "sentence": "I didn’t used to like coffee.",
+          "wrongIndex": 2,
+          "correction": "use",
+          "explanation": "Sau didn’t dùng use to.",
+          "accepted": [
+            "use",
+            "I didn’t use to like coffee."
+          ]
+        },
+        {
+          "sentence": "I would be very shy when I was young.",
+          "wrongIndex": 1,
+          "correction": "used to",
+          "explanation": "Trạng thái (be) không dùng would.",
+          "accepted": [
+            "used to",
+            "I used to be",
+            "I used to be very shy when I was young."
+          ]
+        },
+        {
+          "sentence": "She used to going to school by bike.",
+          "wrongIndex": 3,
+          "correction": "go",
+          "explanation": "used to + V nguyên mẫu.",
+          "accepted": [
+            "go",
+            "She used to go to school by bike."
+          ]
+        },
+        {
+          "sentence": "I am used to get up early.",
+          "wrongIndex": 4,
+          "correction": "getting",
+          "explanation": "be used to + V-ing.",
+          "accepted": [
+            "getting",
+            "I am used to getting up early."
+          ]
+        },
+        {
+          "sentence": "My father would have a small shop.",
+          "wrongIndex": 2,
+          "correction": "used to",
+          "explanation": "have (trạng thái) → used to.",
+          "accepted": [
+            "used to",
+            "My father used to have a small shop."
+          ]
+        },
+        {
+          "sentence": "We used to play football yesterday.",
+          "wrongIndex": 1,
+          "correction": "played",
+          "explanation": "yesterday là mốc rõ ràng; dùng quá khứ đơn.",
+          "accepted": [
+            "played",
+            "We played football yesterday."
+          ],
+          "alsoWrong": [
+            {
+              "index": 2,
+              "correction": "played",
+              "accepted": [
+                "played",
+                "We played football yesterday."
+              ]
+            },
+            {
+              "index": 3,
+              "correction": "played",
+              "accepted": [
+                "played",
+                "We played football yesterday."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: chọn cấu trúc đúng",
+      "instruction": "Gõ cụm động từ còn thiếu.",
+      "items": [
+        {
+          "prompt": "My grandmother ___ (live) in a village when she was young.",
+          "answers": [
+            "used to live",
+            "lived"
+          ],
+          "explanation": "Trạng thái cũ."
+        },
+        {
+          "prompt": "We ___ (not / have) a TV, so we listened to the radio.",
+          "answers": [
+            "didn’t use to have",
+            "didn't use to have",
+            "did not use to have",
+            "didn’t have",
+            "didn't have",
+            "did not have"
+          ],
+          "explanation": "Phủ định: didn’t use to have."
+        },
+        {
+          "prompt": "___ you use to cycle to school?",
+          "answers": [
+            "Did"
+          ],
+          "explanation": "Câu hỏi quá khứ: Did you use to cycle…?"
+        },
+        {
+          "prompt": "When she was small, she ___ (always / ask) for sweets.",
+          "answers": [
+            "would always ask",
+            "used to always ask",
+            "always used to ask",
+            "was always asking",
+            "always asked"
+          ],
+          "explanation": "Thói quen lặp lại."
+        },
+        {
+          "prompt": "I ___ (be) used to the noise now, so it doesn’t bother me.",
+          "answers": [
+            "am"
+          ],
+          "explanation": "I am used to the noise."
+        },
+        {
+          "prompt": "People ___ (travel) by train before cars became popular.",
+          "answers": [
+            "used to travel",
+            "would travel",
+            "travelled",
+            "traveled"
+          ],
+          "explanation": "Thói quen xưa."
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch câu dài",
+      "instruction": "Dịch sang tiếng Anh dùng used to, would hoặc be used to. Viết tắt hay viết đủ đều được.",
+      "items": [
+        {
+          "prompt": "Hồi nhỏ tôi thường chơi ở sông với bạn bè, nhưng bây giờ tôi không có nhiều thời gian rảnh.",
+          "answers": [
+            "When I was a child I used to play by the river with my friends but now I don’t have much free time",
+            "When I was a child I used to play by the river with my friends but now I do not have much free time",
+            "When I was a child I would play by the river with my friends but now I don’t have much free time",
+            "When I was young I used to play by the river with my friends but now I don’t have much free time",
+            "When I was little I used to play by the river with my friends but now I don’t have much free time",
+            "When I was a child I used to play at the river with my friends but now I don’t have much free time",
+            "When I was a child I used to play near the river with my friends but now I don’t have much free time",
+            "When I was a child I used to play by the river with my friends but now I don’t have a lot of free time",
+            "When I was a child I used to play by the river with my friends but I don’t have much free time now",
+            "When I was a kid I used to play by the river with my friends but now I don’t have much free time",
+            "As a child I used to play by the river with my friends but now I don’t have much free time",
+            "As a child I would play by the river with my friends but now I don’t have much free time",
+            "I used to play by the river with my friends when I was a child but now I don’t have much free time",
+            "I used to play by the river with my friends when I was a child but I don’t have much free time now",
+            "When I was a child I would play by the river with my friends but I don’t have much free time now"
+          ],
+          "modelAnswer": "When I was a child, I used to play by the river with my friends, but now I don’t have much free time.",
+          "hint": "used to / would"
+        },
+        {
+          "prompt": "Thành phố của tôi từng rất yên tĩnh, nhưng bây giờ có quá nhiều xe cộ.",
+          "answers": [
+            "My city used to be very quiet but now there is too much traffic",
+            "My city used to be very quiet but now there are too many cars",
+            "My hometown used to be very quiet but now there is too much traffic",
+            "My hometown used to be very quiet but now there are too many cars",
+            "My city used to be really quiet but now there is too much traffic",
+            "My city used to be really quiet but now there are too many cars",
+            "My city used to be very peaceful but now there is too much traffic",
+            "My city used to be very peaceful but now there are too many cars",
+            "My hometown used to be very peaceful but now there is too much traffic",
+            "My hometown used to be really quiet but now there is too much traffic",
+            "My town used to be very quiet but now there is too much traffic",
+            "My town used to be very quiet but now there are too many cars",
+            "My city used to be very quiet but nowadays there is too much traffic",
+            "My city used to be very quiet but nowadays there are too many cars"
+          ],
+          "modelAnswer": "My city used to be very quiet, but now there is too much traffic.",
+          "hint": "used to be (trạng thái)"
+        },
+        {
+          "prompt": "Bạn có từng chơi nhạc cụ nào khi còn nhỏ không?",
+          "answers": [
+            "Did you use to play any musical instrument when you were a child",
+            "Did you use to play a musical instrument when you were a child",
+            "Did you use to play any musical instruments when you were a child",
+            "Did you use to play any instrument when you were a child",
+            "Did you use to play an instrument when you were a child",
+            "Did you use to play any musical instrument when you were young",
+            "Did you use to play a musical instrument when you were young",
+            "Did you use to play any instrument when you were young",
+            "Did you use to play an instrument when you were young",
+            "Did you ever play any musical instrument when you were a child",
+            "Did you ever play a musical instrument when you were a child",
+            "Did you ever play an instrument when you were a child",
+            "Did you play any musical instrument when you were a child",
+            "Did you play a musical instrument when you were a child",
+            "Did you play an instrument when you were a child",
+            "Did you use to play any musical instrument as a child"
+          ],
+          "modelAnswer": "Did you use to play any musical instrument when you were a child?",
+          "hint": "Did … use to"
+        },
+        {
+          "prompt": "Ông bà tôi không có điện thoại, nên họ thường viết thư cho nhau.",
+          "answers": [
+            "My grandparents didn’t use to have phones so they would write letters to each other",
+            "My grandparents didn’t use to have phones so they used to write letters to each other",
+            "My grandparents didn’t have phones so they used to write letters to each other",
+            "My grandparents didn’t have phones so they would write letters to each other",
+            "My grandparents didn’t use to have phones so they used to write to each other",
+            "My grandparents didn’t use to have phones so they would write to each other",
+            "My grandparents didn’t use to have telephones so they would write letters to each other",
+            "My grandparents didn’t use to have telephones so they used to write letters to each other",
+            "My grandparents didn’t use to have a phone so they would write letters to each other",
+            "My grandparents didn’t use to have a phone so they used to write letters to each other",
+            "My grandparents did not use to have phones so they would write letters to each other",
+            "My grandparents did not use to have phones so they used to write letters to each other",
+            "My grandparents didn’t have phones so they used to write letters to one another",
+            "My grandparents didn’t have phones so they would write letters to one another",
+            "My grandparents didn’t use to have phones so they would write letters to one another"
+          ],
+          "modelAnswer": "My grandparents didn’t use to have phones, so they would write letters to each other.",
+          "hint": "didn’t use to / would"
+        },
+        {
+          "prompt": "Tôi từng rất ghét thức dậy sớm, nhưng bây giờ tôi đã quen với việc đó.",
+          "answers": [
+            "I used to hate getting up early but now I am used to it",
+            "I used to hate getting up early but now I’m used to it",
+            "I used to hate waking up early but now I am used to it",
+            "I used to hate waking up early but now I’m used to it",
+            "I used to hate getting up early but now I am used to doing it",
+            "I used to hate getting up early but now I’m used to doing it",
+            "I used to hate getting up early but now I have got used to it",
+            "I used to hate getting up early but now I’ve got used to it",
+            "I used to hate getting up early but now I have gotten used to it",
+            "I used to hate getting up early but now I’ve gotten used to it",
+            "I used to hate getting up early but I am used to it now",
+            "I used to hate getting up early but I’m used to it now",
+            "I used to hate waking up early but I’m used to it now",
+            "I used to hate waking up early but I am used to it now"
+          ],
+          "modelAnswer": "I used to hate getting up early, but now I am used to it.",
+          "hint": "used to / be used to"
+        },
+        {
+          "prompt": "So với quá khứ, ngày nay mọi người mua sắm trực tuyến nhiều hơn.",
+          "answers": [
+            "Compared with the past people today shop online more",
+            "Compared with the past people shop online more nowadays",
+            "Compared with the past people shop online more these days",
+            "Compared to the past people today shop online more",
+            "Compared to the past people shop online more nowadays",
+            "Compared to the past people shop online more these days",
+            "Compared with the past more people shop online nowadays",
+            "Compared with the past more people shop online these days",
+            "Compared with the past more people shop online today",
+            "Compared to the past more people shop online nowadays",
+            "Compared to the past more people shop online these days",
+            "Compared to the past more people shop online today",
+            "Compared with the past people nowadays shop online more",
+            "Compared to the past people nowadays shop online more",
+            "Compared with the past people shop online more today"
+          ],
+          "modelAnswer": "Compared with the past, people shop online more nowadays.",
+          "hint": "IELTS Writing: so sánh trước và nay"
+        },
+        {
+          "prompt": "Khi còn là sinh viên, tôi thường học ở thư viện đến tối và sau đó đi bộ về ký túc xá.",
+          "answers": [
+            "When I was a student I used to study in the library until the evening and then walk back to the dormitory",
+            "When I was a student I would study in the library until the evening and then walk back to the dormitory",
+            "When I was a student I used to study in the library until evening and then walk back to the dormitory",
+            "When I was a student I would study in the library until evening and then walk back to the dormitory",
+            "When I was a student I used to study at the library until the evening and then walk back to the dormitory",
+            "When I was a student I would study at the library until the evening and then walk back to the dormitory",
+            "When I was a student I used to study in the library until the evening and then I would walk back to the dormitory",
+            "When I was a student I would study in the library until the evening and then I would walk back to the dormitory",
+            "When I was a student I used to study in the library until night and then walk back to the dormitory",
+            "When I was a student I would study in the library until night and then walk back to the dormitory",
+            "When I was a student I used to study in the library until late and then walk back to the dormitory",
+            "When I was a student I would study in the library until late and then walk back to the dormitory",
+            "When I was a student I used to study in the library until the evening and then walk back to my dormitory",
+            "When I was a student I would study in the library until the evening and then walk back to my dormitory",
+            "When I was a student I used to study in the library until the evening and then walk back to the dorm"
+          ],
+          "modelAnswer": "When I was a student, I would study in the library until the evening and then walk back to the dormitory.",
+          "hint": "would + thói quen lặp lại"
+        },
+        {
+          "prompt": "Người ta từng nghĩ rằng việc làm tại nhà không hiệu quả, nhưng giờ nhiều công ty đã quen với mô hình này.",
+          "answers": [
+            "People used to think that working from home was not effective but now many companies are used to this model",
+            "People used to think that working from home was not effective but now many companies are used to this way of working",
+            "People used to think that working from home wasn’t effective but now many companies are used to this model",
+            "People used to think that working from home wasn’t effective but now many companies are used to this way of working",
+            "People used to think that working from home was ineffective but now many companies are used to this model",
+            "People used to think that working from home was ineffective but now many companies are used to this way of working",
+            "People used to think working from home was not effective but now many companies are used to this model",
+            "People used to think working from home wasn’t effective but now many companies are used to this model",
+            "People used to think working from home was not effective but now many companies are used to this way of working",
+            "People used to think working from home wasn’t effective but now many companies are used to this way of working",
+            "People used to think that working from home was not efficient but now many companies are used to this model",
+            "People used to think that working from home was not efficient but now many companies are used to this way of working",
+            "People used to believe that working from home was not effective but now many companies are used to this model",
+            "People used to believe that working from home was not effective but now many companies are used to this way of working",
+            "People used to think that working from home was not effective but now many companies are used to it"
+          ],
+          "modelAnswer": "People used to think that working from home was not effective, but now many companies are used to this model.",
+          "hint": "used to think / are used to"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Viết rồi so với câu mẫu. Tự kiểm tra: used to + V (không phải use to ở khẳng định)? Trạng thái không dùng would? Có đối chiếu trước và nay?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 2: Describe a change in your life. Viết 5 câu so sánh trước và nay, dùng used to và ít nhất một would hoặc be used to.",
+          "rubric": "Ít nhất ba câu used to + V; ít nhất một would (thói quen lặp lại) hoặc be used to + V-ing; có từ nối trước/nay (but now, these days); đúng dạng phủ định/nghi vấn nếu dùng.",
+          "sample": "I used to live with my parents in a small town. We would eat dinner together every night, and I used to walk to school with my cousin. Now I live in Ho Chi Minh City, and I am used to eating alone. I didn’t use to cook, but these days I make simple meals every evening."
+        },
+        {
+          "prompt": "IELTS Speaking Part 1: How has your hometown changed? Trả lời 4 câu có used to và now/these days.",
+          "rubric": "Có used to be / used to have (trạng thái) và thói quen; đối chiếu hiện nay; dùng đúng there used to be.",
+          "sample": "My hometown used to be a quiet village. There used to be only a few shops, and people would sit outside every evening. These days there are many cafés, and the streets are full of motorbikes."
+        },
+        {
+          "prompt": "IELTS Writing Task 1/2: Viết 3 câu mô tả cách mọi người nghe nhạc trong quá khứ và hiện nay.",
+          "rubric": "Dùng used to / would cho quá khứ; hiện tại đơn cho nay; có từ nối (however, nowadays); không dùng used to với mốc thời gian cụ thể.",
+          "sample": "In the past, people used to buy CDs or cassettes to listen to music. They would often share their favourite songs with friends in person. Nowadays, most people stream music on their phones."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án kiểu TOEIC Part 5 và IELTS",
+      "instruction": "Chọn cấu trúc đúng và gõ đáp án.",
+      "items": [
+        {
+          "prompt": "The company ___ (use) paper forms, but all applications are now submitted online.",
+          "answers": [
+            "used to use",
+            "used"
+          ],
+          "explanation": "Việc cũ giờ đã khác → used to use (hoặc quá khứ đơn used)."
+        },
+        {
+          "prompt": "Employees ___ (not / have) flexible hours in the past, but they do now.",
+          "answers": [
+            "didn’t use to have",
+            "didn't use to have",
+            "did not use to have",
+            "didn’t have",
+            "didn't have",
+            "did not have"
+          ],
+          "explanation": "didn’t use to have (hoặc didn’t have)."
+        },
+        {
+          "prompt": "I am not ___ (work) in a noisy open-plan office, so I find it hard to concentrate.",
+          "answers": [
+            "used to working"
+          ],
+          "explanation": "be used to + V-ing."
+        },
+        {
+          "prompt": "Our office ___ (be) on the second floor before we moved last year.",
+          "answers": [
+            "used to be",
+            "was"
+          ],
+          "explanation": "Trạng thái cũ: used to be (hoặc was)."
+        },
+        {
+          "prompt": "Did the shop ___ (open) at 7 a.m. in the past?",
+          "answers": [
+            "use to open"
+          ],
+          "explanation": "Did + use to + V."
+        },
+        {
+          "prompt": "It took me a while ___ (get) used to the new software.",
+          "answers": [
+            "to get"
+          ],
+          "explanation": "take + người + a while + to V."
+        }
+      ]
+    }
+  ]
+}
