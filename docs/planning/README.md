@@ -27,6 +27,7 @@ Thư mục này là nơi duy nhất ghi kế hoạch. Đọc theo thứ tự: `p
 | [FEAT-011](features/FEAT-011-noi-dung-ielts/spec.md) | Nội dung IELTS (tab IELTS) | Giai đoạn 2 | content, backend | 006, 008 |
 | [FEAT-012](features/FEAT-012-kiem-tra-dau-vao/spec.md) | Kiểm tra đầu vào, gợi ý trình độ | Giai đoạn 3 | content, backend, frontend | 004, 006 |
 | [FEAT-013](features/FEAT-013-cms-bai-hoc/spec.md) | CMS bài học (soạn, duyệt, xuất bản, RBAC) | Sau MVP | backend, frontend | 006 |
+| [FEAT-015](features/FEAT-015-duolingo-parity/spec.md) | Giống Duolingo: cổng đăng nhập, âm thanh, cài đặt | Bản nháp chờ grace | frontend | 005, 014 |
 
 Mỗi feature có `spec.md` (PM), `tasks.md` (tech-lead), và `api-contract.yaml` khi API đổi (004, 005, 007, 010, 011, 012; 008 và 009 không đổi hoặc chỉ dùng lại, ghi rõ trong tasks).
 
