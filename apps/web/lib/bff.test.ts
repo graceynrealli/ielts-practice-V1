@@ -288,3 +288,23 @@ describe("presenceOps (T015-1)", () => {
     expect(presenceOps([], true)).toEqual([]);
   });
 });
+
+describe("password login", () => {
+  it("parses a username + password body and ignores Google-shaped ones", () => {
+    expect(parseLoginBody({ username: "admin", password: "secret" })).toEqual({ kind: "password", username: "admin", password: "secret" });
+    expect(parseLoginBody({ username: "admin" })).toBeNull();
+    expect(parseLoginBody({ idToken: "x" })).toEqual({ kind: "google", idToken: "x" });
+  });
+
+  it("sends the credentials to /auth/password, sets cookies and answers a wrong password with a bare 401", async () => {
+    const ok = fake((url) => (url === "/auth/password" ? reply(200, tokens(1)) : reply(200, me)));
+    const r = await login(ok.deps, { kind: "password", username: "admin", password: "pw" }, false);
+    expect(r.status).toBe(200);
+    expect(r.body).not.toContain("pw");
+    expect(JSON.parse(ok.calls[0]?.body ?? "{}")).toEqual({ username: "admin", password: "pw" });
+    const bad = fake(() => reply(401, { message: "Tên đăng nhập hoặc mật khẩu không đúng" }));
+    const rejected = await login(bad.deps, { kind: "password", username: "admin", password: "no" }, false);
+    expect(rejected.status).toBe(401);
+    expect(rejected.ops).toHaveLength(0);
+  });
+});

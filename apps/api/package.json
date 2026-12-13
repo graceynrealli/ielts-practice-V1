@@ -10,6 +10,7 @@
     "db:migrate": "prisma migrate deploy",
     "db:migrate:dev": "prisma migrate dev",
     "postinstall": "prisma generate",
+    "admin:hash": "node dist/cli/admin.js hash",
     "content:seed": "node dist/cli/content.js seed",
     "content:migrate-difficulty": "node dist/cli/content.js migrate-difficulty",
     "content:export": "node dist/cli/content.js export"

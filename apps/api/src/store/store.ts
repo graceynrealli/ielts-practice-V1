@@ -2,6 +2,14 @@ import type { Difficulty, LevelState, ProgressStatus, XpValues } from "@ielts/sh
 
 export type UserRecord = { id: string; googleSub: string; email: string; name: string };
 
+export type PasswordCredentialRecord = {
+  userId: string;
+  username: string;
+  passwordHash: string;
+  failedCount: number;
+  lockedUntil: Date | null;
+};
+
 export type ProgressRecord = {
   lessonId: string;
   status: ProgressStatus;
@@ -64,6 +72,12 @@ export type ProgressPutRecord = ProgressRecord & { xpAwarded: number };
 export type Store = {
   upsertUserByGoogle(googleSub: string, email: string, name: string): Promise<UserRecord>;
   findUser(id: string): Promise<UserRecord | null>;
+  findPasswordCredential(username: string): Promise<PasswordCredentialRecord | null>;
+  /** Creates or replaces the credential of `userId`; a new hash clears any lock and failure count. */
+  savePasswordCredential(userId: string, username: string, passwordHash: string): Promise<void>;
+  /** Adds one failure and returns the new count; sets `lockedUntil` when the caller says so. */
+  addPasswordFailure(username: string, lockedUntil: (failedCount: number) => Date | null): Promise<void>;
+  clearPasswordFailures(username: string): Promise<void>;
   saveRefreshToken(userId: string, tokenHash: string, expiresAt: Date): Promise<void>;
   /** Marks the token revoked and returns its user id, or null if unknown, revoked or expired. */
   consumeRefreshToken(tokenHash: string, now: Date): Promise<string | null>;

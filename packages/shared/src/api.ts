@@ -6,6 +6,11 @@ import type { Track } from "./index";
 export const MAX_SCORE = 100;
 
 export const googleLoginSchema = z.object({ idToken: z.string().min(1) });
+/** Admin password login. Username is a login name or an email; lower-cased by the server. */
+export const passwordLoginSchema = z.object({
+  username: z.string().trim().min(1).max(254),
+  password: z.string().min(1).max(200),
+});
 export const refreshSchema = z.object({ refreshToken: z.string().min(1) });
 export const logoutSchema = z.object({ refreshToken: z.string().min(1) });
 

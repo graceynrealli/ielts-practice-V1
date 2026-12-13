@@ -1,0 +1,60 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { ADMIN_HOME_PATH } from "../../lib/gate";
+import { loginWithPassword, type PasswordLoginResult } from "../../lib/session";
+import { GoogleSignIn } from "../google-sign-in";
+
+const MESSAGES: Record<Exclude<PasswordLoginResult, "ok">, string> = {
+  rejected: "Tên đăng nhập hoặc mật khẩu không đúng.",
+  "too-many": "Bạn thử quá nhiều lần. Chờ một lát rồi thử lại.",
+  error: "Không đăng nhập được. Bạn thử lại nhé.",
+};
+
+/** Admin sign-in: username (or email) + password, or Google. Both end in the same session cookie. */
+export const AdminLogin = () => {
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const goAdmin = () => window.location.assign(ADMIN_HOME_PATH);
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const username = String(form.get("username") ?? "").trim();
+    const password = String(form.get("password") ?? "");
+    if (!username || !password) return setError(MESSAGES.rejected);
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await loginWithPassword(username, password);
+      if (result === "ok") return goAdmin();
+      setError(MESSAGES[result]);
+    } catch {
+      setError(MESSAGES.error);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section className="welcome-card" aria-labelledby="admin-login-title">
+      <h1 id="admin-login-title">Đăng nhập quản trị</h1>
+      <form className="adm-grid" onSubmit={(event) => void onSubmit(event)}>
+        <label className="field">
+          <span>Tên đăng nhập hoặc email</span>
+          <input name="username" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} maxLength={254} required />
+        </label>
+        <label className="field">
+          <span>Mật khẩu</span>
+          <input name="password" type="password" autoComplete="current-password" maxLength={200} required />
+        </label>
+        {error ? <p role="alert">{error}</p> : null}
+        <button type="submit" className="btn btn-block" disabled={busy}>
+          {busy ? "Đang đăng nhập…" : "Đăng nhập"}
+        </button>
+      </form>
+      <p className="sub">hoặc</p>
+      <GoogleSignIn onSignedIn={goAdmin} />
+    </section>
+  );
+};

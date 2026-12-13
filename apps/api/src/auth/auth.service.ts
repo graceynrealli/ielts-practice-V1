@@ -1,19 +1,32 @@
 import { createHash, randomBytes } from "node:crypto";
-import { Inject, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
+import { Inject, Injectable, Logger, NotFoundException, OnModuleInit, UnauthorizedException } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import type { AuthTokens } from "@ielts/shared";
 import { APP_CONFIG, type AppConfig } from "../config";
 import { CmsService } from "../cms/cms.service";
 import { STORE, type Store } from "../store/store";
 import { GOOGLE_VERIFIER, type GoogleVerifier } from "./google-verifier";
+import { hashPassword, verifyPassword } from "./password-hash";
 
 const MOCK_GOOGLE_SUB = "mock-demo-user";
 const SAMPLE_LESSON_ID = "a1-05-so-huu";
 
+/** Lock the account for this long after this many wrong passwords in a row. */
+export const MAX_PASSWORD_FAILURES = 5;
+export const LOCK_MINUTES = 15;
+
+/** Same answer for every failure (unknown name, wrong password, locked): nothing tells an attacker which. */
+const REJECTED = "Tên đăng nhập hoặc mật khẩu không đúng";
+
+// Verified against when the name is unknown, so a miss costs the same time as a wrong password.
+let dummyHash: Promise<string> | null = null;
+
 const hashToken = (token: string): string => createHash("sha256").update(token).digest("hex");
 
 @Injectable()
-export class AuthService {
+export class AuthService implements OnModuleInit {
+  private readonly logger = new Logger(AuthService.name);
+
   constructor(
     @Inject(STORE) private readonly store: Store,
     @Inject(GOOGLE_VERIFIER) private readonly google: GoogleVerifier,
@@ -21,6 +34,41 @@ export class AuthService {
     private readonly jwt: JwtService,
     private readonly cms: CmsService,
   ) {}
+
+  /** Keeps the admin account from ADMIN_USERNAME / ADMIN_PASSWORD_HASH: env is the source of truth, so changing the hash resets the password. */
+  async onModuleInit(): Promise<void> {
+    const login = this.config.adminLogin;
+    if (!login) return;
+    const email = login.username.includes("@") ? login.username : `${login.username}@admin.local`;
+    const user = await this.store.upsertUserByGoogle(`local:${login.username}`, email, "Quản trị viên");
+    const existing = await this.store.findPasswordCredential(login.username);
+    if (existing?.passwordHash !== login.passwordHash) await this.store.savePasswordCredential(user.id, login.username, login.passwordHash);
+    await this.cms.grantAdminRole(user.id);
+    this.logger.log(`Admin password login ready for "${login.username}"`);
+  }
+
+  async loginWithPassword(username: string, password: string): Promise<AuthTokens> {
+    const name = username.trim().toLowerCase();
+    const credential = await this.store.findPasswordCredential(name);
+    const now = new Date();
+    if (!credential) {
+      dummyHash ??= hashPassword("dummy-password-for-timing");
+      await verifyPassword(password, await dummyHash);
+      throw new UnauthorizedException(REJECTED);
+    }
+    const locked = credential.lockedUntil !== null && credential.lockedUntil > now;
+    // Still verify while locked so the time does not reveal the lock; a right password does not unlock early.
+    const ok = await verifyPassword(password, credential.passwordHash);
+    if (locked) throw new UnauthorizedException(REJECTED);
+    if (!ok) {
+      await this.store.addPasswordFailure(name, (count) =>
+        count >= MAX_PASSWORD_FAILURES ? new Date(now.getTime() + LOCK_MINUTES * 60_000) : null,
+      );
+      throw new UnauthorizedException(REJECTED);
+    }
+    await this.store.clearPasswordFailures(name);
+    return this.issueTokens(credential.userId);
+  }
 
   async loginWithGoogle(idToken: string): Promise<AuthTokens> {
     const profile = await this.google.verify(idToken);

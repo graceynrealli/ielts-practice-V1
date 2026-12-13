@@ -19,8 +19,23 @@ model User {
   refreshTokens RefreshToken[]
   roles         UserRole[]
   levelProgress LevelProgress[]
+  passwordCredential PasswordCredential?
 
   @@map("users")
+}
+
+/// Admin password login (not open registration): rows exist only for accounts created from ADMIN_USERNAME/ADMIN_PASSWORD_HASH.
+model PasswordCredential {
+  userId       String    @id @map("user_id")
+  username     String    @unique
+  passwordHash String    @map("password_hash")
+  failedCount  Int       @default(0) @map("failed_count")
+  lockedUntil  DateTime? @map("locked_until")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("password_credentials")
 }
 
 model Progress {
