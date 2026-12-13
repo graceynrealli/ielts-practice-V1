@@ -4,7 +4,7 @@
   "title": "Bài 19: Can, could và câu mệnh lệnh",
   "level": "A2",
   "order": 19,
-  "version": 1,
+  "version": 2,
   "sections": [
     {
       "type": "text",
@@ -604,214 +604,150 @@
     {
       "type": "fill",
       "difficulty": "medium",
-      "title": "Cấp 3 · Điền theo bảng (trung bình)",
-      "instruction": "Nhìn bảng về Minh lúc 5 tuổi và bây giờ (✓ là làm được, ✗ là không): swim ✓ / ✓; ride a bike ✗ / ✓; read ✗ / ✓; cook ✗ / ✗; speak English ✗ / ✓; sing ✓ / ✓. Viết can / can’t / could / couldn’t cùng động từ. Ví dụ: could swim.",
+      "title": "Cấp 3 · Điền theo bảng của Lan",
+      "instruction": "Bảng về Lan lúc 6 tuổi và bây giờ (✓ là làm được, ✗ là không): swim ✗ / ✓; ride a bike ✓ / ✓; drive ✗ / ✗ (Lan 17 tuổi); speak English ✗ / ✓; play the guitar ✗ / ✗; read a map ✗ / ✓. Viết can / can’t / could / couldn’t cùng động từ, hoặc cả câu hỏi theo yêu cầu. Ví dụ: could swim.",
       "items": [
         {
-          "prompt": "When Minh was five, he ___ (swim).",
-          "answers": [
-            "could swim"
-          ],
-          "explanation": "Lúc 5 tuổi: ✓ → could swim."
+          "prompt": "When Lan was six, she ___ (swim).",
+          "answers": ["couldn’t swim", "could not swim"],
+          "explanation": "Lúc 6 tuổi: ✗ → couldn’t swim."
         },
         {
-          "prompt": "When Minh was five, he ___ (ride) a bike.",
-          "answers": [
-            "couldn’t ride",
-            "could not ride"
-          ],
-          "explanation": "Lúc 5 tuổi: ✗ → couldn’t ride."
+          "prompt": "When Lan was six, she ___ (ride) a bike.",
+          "answers": ["could ride"],
+          "explanation": "Lúc 6 tuổi: ✓ → could ride."
         },
         {
-          "prompt": "Now Minh ___ (ride) a bike.",
-          "answers": [
-            "can ride"
-          ],
-          "explanation": "Bây giờ: ✓ → can ride."
+          "prompt": "Now Lan ___ (drive). She is only seventeen.",
+          "answers": ["can’t drive", "cannot drive", "can not drive"],
+          "explanation": "Bây giờ: ✗ → can’t drive."
         },
         {
-          "prompt": "Minh ___ (cook) now.",
-          "answers": [
-            "can’t cook",
-            "cannot cook",
-            "can not cook"
-          ],
-          "explanation": "Bây giờ: ✗ → can’t cook."
+          "prompt": "___ ? – Yes, she can. (Lan / speak / English now)",
+          "answers": ["Can Lan speak English", "Can Lan speak English now"],
+          "explanation": "Câu hỏi: Can + S + V nguyên mẫu?"
         },
         {
-          "prompt": "When he was five, Minh ___ (read).",
-          "answers": [
-            "couldn’t read",
-            "could not read"
-          ],
-          "explanation": "Lúc 5 tuổi: ✗ → couldn’t read."
+          "prompt": "Lan ___ (play) the guitar when she was six, and she still can’t.",
+          "answers": ["couldn’t play", "could not play"],
+          "explanation": "Lúc 6 tuổi ✗ → couldn’t play."
         },
         {
-          "prompt": "Now he ___ (speak) English.",
-          "answers": [
-            "can speak"
-          ],
-          "explanation": "Bây giờ: ✓ → can speak. Không thêm -s vào speak."
+          "prompt": "___ (you / help) me with this map, please? Lan, you can read maps now. (nhờ lịch sự)",
+          "answers": ["Could you help", "Can you help"],
+          "explanation": "Nhờ lịch sự: Could you help me…? (Can you cũng đúng, thân mật hơn)."
         }
       ]
     },
     {
       "type": "order",
       "difficulty": "medium",
-      "title": "Cấp 4 · Sắp xếp thành câu đúng (trung bình)",
-      "instruction": "Chạm vào các ô theo đúng thứ tự. Chạm ô ở dòng trên để bỏ ra.",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô theo đúng thứ tự. Câu dài hơn: có nhờ lịch sự, so sánh quá khứ và hiện tại, mệnh lệnh phủ định.",
       "items": [
         {
-          "prompt": "Ghép 4 ô thành câu:",
-          "words": [
-            "my mother",
-            "can",
-            "speak",
-            "French"
-          ],
-          "answer": "My mother can speak French.",
-          "explanation": "S + can + V."
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["Could", "you", "tell me", "the way", "to the station", "please", "?"],
+          "answer": "Could you tell me the way to the station, please?",
+          "alsoAccept": ["Could you please tell me the way to the station?"],
+          "explanation": "Could + you + động từ nguyên mẫu, please ở cuối."
         },
         {
-          "prompt": "Ghép 5 ô thành câu:",
-          "words": [
-            "can",
-            "you",
-            "play",
-            "the guitar",
-            "?"
-          ],
-          "answer": "Can you play the guitar?",
-          "explanation": "Câu hỏi: Can + S + V?"
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["My little brother", "couldn’t", "swim", "last summer", "but", "he", "can", "now"],
+          "answer": "My little brother couldn’t swim last summer, but he can now.",
+          "alsoAccept": ["Last summer my little brother couldn’t swim, but he can now."],
+          "explanation": "Quá khứ couldn’t, hiện tại can."
         },
         {
-          "prompt": "Ghép 6 ô thành câu:",
-          "words": [
-            "could",
-            "you",
-            "help",
-            "me",
-            ", please",
-            "?"
-          ],
-          "answer": "Could you help me, please?",
-          "explanation": "Nhờ lịch sự: Could you + V…, please?"
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["Please", "don’t", "use", "your phone", "in the exam room"],
+          "answer": "Please don’t use your phone in the exam room.",
+          "alsoAccept": ["Don’t use your phone in the exam room, please."],
+          "explanation": "Please + don’t + V nguyên mẫu."
         },
         {
-          "prompt": "Ghép 4 ô thành câu:",
-          "words": [
-            "I",
-            "couldn’t",
-            "sleep",
-            "last night"
-          ],
-          "answer": "I couldn’t sleep last night.",
-          "explanation": "Quá khứ: couldn’t + V nguyên mẫu."
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["Let’s not", "wait for him", "because", "he", "can’t", "come", "today"],
+          "answer": "Let’s not wait for him because he can’t come today.",
+          "alsoAccept": ["Because he can’t come today, let’s not wait for him."],
+          "explanation": "Let’s not + V; sau can’t là động từ nguyên mẫu."
         },
         {
-          "prompt": "Ghép 4 ô thành câu:",
-          "words": [
-            "don’t",
-            "forget",
-            "your",
-            "umbrella"
-          ],
-          "answer": "Don’t forget your umbrella.",
-          "explanation": "Don’t + V."
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["Can I", "borrow", "your dictionary", "for a moment", "?"],
+          "answer": "Can I borrow your dictionary for a moment?",
+          "explanation": "Xin phép: Can I + V nguyên mẫu?"
         },
         {
-          "prompt": "Ghép 5 ô thành câu:",
-          "words": [
-            "let’s",
-            "not",
-            "go",
-            "out",
-            "tonight"
-          ],
-          "answer": "Let’s not go out tonight.",
-          "explanation": "Phủ định của Let’s là Let’s not + V."
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["Turn right", "at the bank", "then", "go straight", "for two minutes"],
+          "answer": "Turn right at the bank, then go straight for two minutes.",
+          "explanation": "Câu mệnh lệnh mở đầu bằng động từ nguyên mẫu."
         }
       ]
     },
     {
       "type": "fix",
       "difficulty": "medium",
-      "title": "Cấp 5 · Tìm và sửa lỗi sai (khó)",
-      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa (câu chỉ cần bỏ “to” thì chỉ cần chạm). Với câu cần đổi hoặc thêm nhiều chữ, hãy gõ cả câu đã sửa.",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Câu chỉ cần bỏ một từ thì chỉ cần chạm vào từ thừa. Với câu cần đổi nhiều chỗ, hãy gõ cả câu đã sửa.",
       "items": [
         {
-          "sentence": "She can sings very well.",
+          "sentence": "She can’t drives a car yet.",
           "wrongIndex": 2,
-          "correction": "She can sing very well.",
-          "accepted": [
-            "sing",
-            "She can sing very well."
-          ],
-          "explanation": "Sau can là nguyên mẫu: sing."
+          "correction": "drive",
+          "accepted": ["drive", "She can’t drive a car yet."],
+          "explanation": "Sau can’t là động từ nguyên mẫu: drive."
         },
         {
-          "sentence": "I can to swim.",
+          "sentence": "Could you to open the window, please?",
           "wrongIndex": 2,
           "correction": "bỏ to",
           "remove": true,
-          "explanation": "Bỏ “to” sau can: I can swim."
+          "explanation": "Sau could không dùng to. Bỏ to: Could you open…?"
         },
         {
-          "sentence": "Do you can drive?",
+          "sentence": "He cans speak three languages.",
+          "wrongIndex": 1,
+          "correction": "can",
+          "accepted": ["can", "He can speak three languages."],
+          "explanation": "Can không thêm -s, kể cả với He."
+        },
+        {
+          "sentence": "I can’t swim when I was five, but now I swim very well.",
+          "wrongIndex": 1,
+          "correction": "couldn’t",
+          "accepted": ["couldn’t", "could not", "I couldn’t swim when I was five, but now I swim very well.", "I could not swim when I was five, but now I swim very well."],
+          "explanation": "Khả năng trong quá khứ (when I was five) → couldn’t."
+        },
+        {
+          "sentence": "Don’t be run in the corridor.",
+          "wrongIndex": 1,
+          "correction": "bỏ be",
+          "remove": true,
+          "explanation": "Sau don’t là động từ thường nguyên mẫu, không có be: Don’t run. Bỏ be."
+        },
+        {
+          "sentence": "Can you helping me with this bag?",
+          "wrongIndex": 2,
+          "correction": "help",
+          "accepted": ["help", "Can you help me with this bag?"],
+          "explanation": "Sau can là động từ nguyên mẫu: help."
+        },
+        {
+          "sentence": "Lets go to the beach this weekend.",
           "wrongIndex": 0,
-          "correction": "Can you drive?",
-          "accepted": [
-            "Can you drive?",
-            "Can"
-          ],
-          "explanation": "Câu hỏi với can: đưa can lên đầu, bỏ do."
+          "correction": "Let’s",
+          "accepted": ["Let’s", "Let us", "Let’s go to the beach this weekend.", "Let us go to the beach this weekend."],
+          "explanation": "Rủ cùng làm: Let’s + V nguyên mẫu."
         },
         {
-          "sentence": "He don’t can cook.",
-          "wrongIndex": 1,
-          "correction": "He can’t cook.",
-          "accepted": [
-            "He can’t cook.",
-            "He cannot cook.",
-            "He can not cook."
-          ],
-          "explanation": "Phủ định: can’t, không dùng don’t."
-        },
-        {
-          "sentence": "Last year I could rode a horse.",
-          "wrongIndex": 4,
-          "correction": "Last year I could ride a horse.",
-          "accepted": [
-            "ride",
-            "Last year I could ride a horse."
-          ],
-          "explanation": "Sau could: ride, không phải rode."
-        },
-        {
-          "sentence": "Don’t to open the box.",
-          "wrongIndex": 1,
-          "correction": "bỏ to",
-          "remove": true,
-          "explanation": "Sau Don’t không có “to”: Don’t open the box."
-        },
-        {
-          "sentence": "Please, be not noisy.",
-          "wrongIndex": 1,
-          "correction": "Please don’t be noisy.",
-          "accepted": [
-            "Please don’t be noisy.",
-            "Please do not be noisy.",
-            "Don’t be noisy, please.",
-            "Do not be noisy, please."
-          ],
-          "explanation": "Phủ định của mệnh lệnh: Don’t be…"
-        },
-        {
-          "sentence": "Let’s to have lunch.",
-          "wrongIndex": 1,
-          "correction": "bỏ to",
-          "remove": true,
-          "explanation": "Let’s + V nguyên mẫu, không có to: Let’s have lunch."
+          "sentence": "Could I borrow your pen? – Yes, you could.",
+          "wrongIndex": 8,
+          "correction": "can",
+          "accepted": ["can", "Could I borrow your pen? – Yes, you can."],
+          "explanation": "Trả lời đồng ý dùng can: Yes, you can. (Không trả lời Yes, you could.)"
         }
       ]
     },
@@ -819,82 +755,43 @@
       "type": "translate",
       "difficulty": "hard",
       "title": "Cấp 6 · Dịch sang tiếng Anh (khó nhất)",
-      "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Nếu khác câu mẫu, tự so sánh: có “to” thừa không? Động từ đã nguyên mẫu chưa?",
+      "instruction": "Dịch sang tiếng Anh rồi kiểm tra: có “to” thừa không, động từ sau can / could / don’t / let’s đã nguyên mẫu chưa, can hay could cho đúng thời điểm?",
       "items": [
         {
-          "prompt": "Tôi có thể nói tiếng Anh một chút.",
-          "answers": [
-            "I can speak a little English.",
-            "I can speak English a little.",
-            "I can speak a bit of English."
-          ],
-          "hint": "S + can + speak.",
-          "modelAnswer": "I can speak a little English."
+          "prompt": "Bạn có thể nói chậm hơn một chút được không?",
+          "answers": ["Could you speak a little more slowly please", "Could you speak a little more slowly", "Could you speak a little slower please", "Could you speak a little slower", "Could you speak a bit more slowly please", "Could you speak a bit more slowly", "Could you speak a bit slower please", "Could you speak a bit slower", "Could you speak more slowly please", "Could you speak more slowly", "Could you speak slower please", "Could you speak slower", "Can you speak a little more slowly please", "Can you speak a little more slowly", "Can you speak a little slower please", "Can you speak a little slower", "Can you speak a bit more slowly please", "Can you speak a bit more slowly", "Can you speak a bit slower please", "Can you speak a bit slower", "Can you speak more slowly please", "Can you speak more slowly", "Can you speak slower please", "Can you speak slower", "Could you please speak a little more slowly", "Could you please speak a little slower", "Could you please speak a bit more slowly", "Could you please speak a bit slower", "Could you please speak more slowly", "Could you please speak slower", "Can you please speak a little more slowly", "Can you please speak a little slower", "Can you please speak a bit more slowly", "Can you please speak a bit slower", "Can you please speak more slowly", "Can you please speak slower"],
+          "hint": "Could you … please?",
+          "modelAnswer": "Could you speak a bit more slowly, please?"
         },
         {
-          "prompt": "Hồi nhỏ tôi không biết bơi.",
-          "answers": [
-            "I couldn’t swim when I was a child.",
-            "I could not swim when I was a child.",
-            "I couldn’t swim when I was young.",
-            "I could not swim when I was young.",
-            "I couldn’t swim when I was little.",
-            "I could not swim when I was little.",
-            "When I was a child, I couldn’t swim.",
-            "When I was a child, I could not swim.",
-            "When I was young, I couldn’t swim.",
-            "When I was young, I could not swim.",
-            "When I was little, I couldn’t swim.",
-            "When I was little, I could not swim."
-          ],
-          "hint": "Quá khứ: couldn’t swim. “Hồi nhỏ” = when I was a child / young / little.",
-          "modelAnswer": "I couldn’t swim when I was a child."
+          "prompt": "Hồi 10 tuổi tôi biết đi xe đạp, nhưng tôi không biết bơi.",
+          "answers": ["When I was ten , I could ride a bike but I couldn't swim", "When I was ten , I could ride a bike but I could not swim", "When I was ten , I could ride a bike and I couldn't swim", "When I was ten , I could ride a bike and I could not swim", "When I was ten I could ride a bike but I couldn't swim", "When I was ten I could ride a bike but I could not swim", "When I was ten I could ride a bike and I couldn't swim", "When I was ten I could ride a bike and I could not swim", "When I was 10 , I could ride a bike but I couldn't swim", "When I was 10 , I could ride a bike but I could not swim", "When I was 10 , I could ride a bike and I couldn't swim", "When I was 10 , I could ride a bike and I could not swim", "When I was 10 I could ride a bike but I couldn't swim", "When I was 10 I could ride a bike but I could not swim", "When I was 10 I could ride a bike and I couldn't swim", "When I was 10 I could ride a bike and I could not swim", "I could ride a bike but I couldn't swim when I was ten", "I could ride a bike but I couldn't swim when I was 10", "I could ride a bike but I could not swim when I was ten", "I could ride a bike but I could not swim when I was 10", "I could ride a bike and I couldn't swim when I was ten", "I could ride a bike and I couldn't swim when I was 10", "I could ride a bike and I could not swim when I was ten", "I could ride a bike and I could not swim when I was 10", "When I was ten, I could ride a bike, but I couldn’t swim."],
+          "hint": "could / couldn’t",
+          "modelAnswer": "When I was ten, I could ride a bike, but I couldn’t swim."
         },
         {
-          "prompt": "Bạn có thể nói chậm hơn được không? (lịch sự)",
-          "answers": [
-            "Could you speak more slowly, please?",
-            "Could you speak more slowly?",
-            "Could you please speak more slowly?",
-            "Could you speak slower, please?",
-            "Could you speak slower?"
-          ],
-          "hint": "Could you + V…, please? Rất hữu ích trong phòng thi Speaking.",
-          "modelAnswer": "Could you speak more slowly, please?"
+          "prompt": "Xin lỗi, bạn không được hút thuốc ở đây.",
+          "answers": ["Sorry , you can't smoke here", "Sorry , you cannot smoke here", "Sorry , you can not smoke here", "Sorry you can't smoke here", "Sorry you cannot smoke here", "Sorry you can not smoke here", "Sorry , you can't smoke in here", "Sorry , you cannot smoke in here", "Sorry , you can not smoke in here", "Sorry you can't smoke in here", "Sorry you cannot smoke in here", "Sorry you can not smoke in here", "Sorry, you can’t smoke here."],
+          "hint": "can’t = không được phép",
+          "modelAnswer": "Sorry, you can’t smoke here."
         },
         {
-          "prompt": "Đừng mở cửa sổ.",
-          "answers": [
-            "Don’t open the window.",
-            "Do not open the window.",
-            "Please don’t open the window.",
-            "Please do not open the window.",
-            "Don’t open the windows.",
-            "Do not open the windows."
-          ],
-          "hint": "Don’t + open.",
-          "modelAnswer": "Don’t open the window."
+          "prompt": "Đừng quên đóng cửa sổ trước khi ra ngoài nhé.",
+          "answers": ["Please Don't forget to close the window before you go out", "Please Don't forget to close the window before you leave", "Please Don't forget to shut the window before you go out", "Please Don't forget to shut the window before you leave", "Don't forget to close the window before you go out", "Don't forget to close the window before you leave", "Don't forget to shut the window before you go out", "Don't forget to shut the window before you leave", "Please Don't forget to close the window before going out", "Please Don't forget to close the window before leaving", "Please Don't forget to shut the window before going out", "Please Don't forget to shut the window before leaving", "Don't forget to close the window before going out", "Don't forget to close the window before leaving", "Don't forget to shut the window before going out", "Don't forget to shut the window before leaving", "Please Don't forget to close the window before you go out of the house", "Please Don't forget to shut the window before you go out of the house", "Don't forget to close the window before you go out of the house", "Don't forget to shut the window before you go out of the house", "Don’t forget to close the window before you go out."],
+          "hint": "Don’t + V",
+          "modelAnswer": "Don’t forget to close the window before you go out."
         },
         {
-          "prompt": "Tôi mượn bút của bạn được không?",
-          "answers": [
-            "Can I borrow your pen?",
-            "Could I borrow your pen?",
-            "May I borrow your pen?",
-            "Can I borrow your pen, please?",
-            "Could I borrow your pen, please?"
-          ],
-          "hint": "Xin phép: Can/Could I + borrow…? Mượn = borrow.",
-          "modelAnswer": "Can I borrow your pen?"
+          "prompt": "Mình đi ăn tối ở một nhà hàng Ý đi, nhưng đừng đến muộn nhé.",
+          "answers": ["Let's have dinner at an Italian restaurant , but don't be late", "Let's have dinner at an Italian restaurant but don't be late", "Let's eat dinner at an Italian restaurant , but don't be late", "Let's eat dinner at an Italian restaurant but don't be late", "Let's go to an Italian restaurant for dinner , but don't be late", "Let's go to an Italian restaurant for dinner but don't be late", "Let's go for dinner at an Italian restaurant , but don't be late", "Let's go for dinner at an Italian restaurant but don't be late", "Let’s have dinner at an Italian restaurant, but don’t be late."],
+          "hint": "Let’s + V / Don’t be + tính từ",
+          "modelAnswer": "Let’s have dinner at an Italian restaurant, but don’t be late."
         },
         {
-          "prompt": "Chúng ta về nhà thôi.",
-          "answers": [
-            "Let’s go home.",
-            "Let us go home."
-          ],
-          "hint": "Rủ cùng làm: Let’s + go. Home không cần “to”.",
-          "modelAnswer": "Let’s go home."
+          "prompt": "(IELTS) Tôi biết nấu vài món Việt Nam đơn giản, nhưng tôi không biết nấu món Pháp.",
+          "answers": ["I can cook some simple Vietnamese dishes but I can't cook French food", "I can cook some simple Vietnamese dishes but I can't cook French dishes", "I can cook some simple Vietnamese dishes but I can't cook French meals", "I can cook some simple Vietnamese dishes but I cannot cook French food", "I can cook some simple Vietnamese dishes but I cannot cook French dishes", "I can cook some simple Vietnamese dishes but I cannot cook French meals", "I can cook some simple Vietnamese dishes but I can not cook French food", "I can cook some simple Vietnamese dishes but I can not cook French dishes", "I can cook some simple Vietnamese dishes but I can not cook French meals", "I can cook some simple Vietnamese dishes and I can't cook French food", "I can cook some simple Vietnamese dishes and I can't cook French dishes", "I can cook some simple Vietnamese dishes and I can't cook French meals", "I can cook some simple Vietnamese dishes and I cannot cook French food", "I can cook some simple Vietnamese dishes and I cannot cook French dishes", "I can cook some simple Vietnamese dishes and I cannot cook French meals", "I can cook some simple Vietnamese dishes and I can not cook French food", "I can cook some simple Vietnamese dishes and I can not cook French dishes", "I can cook some simple Vietnamese dishes and I can not cook French meals", "I can cook some simple Vietnamese food but I can't cook French food", "I can cook some simple Vietnamese food but I can't cook French dishes", "I can cook some simple Vietnamese food but I can't cook French meals", "I can cook some simple Vietnamese food but I cannot cook French food", "I can cook some simple Vietnamese food but I cannot cook French dishes", "I can cook some simple Vietnamese food but I cannot cook French meals", "I can cook some simple Vietnamese food but I can not cook French food", "I can cook some simple Vietnamese food but I can not cook French dishes", "I can cook some simple Vietnamese food but I can not cook French meals", "I can cook some simple Vietnamese food and I can't cook French food", "I can cook some simple Vietnamese food and I can't cook French dishes", "I can cook some simple Vietnamese food and I can't cook French meals", "I can cook some simple Vietnamese food and I cannot cook French food", "I can cook some simple Vietnamese food and I cannot cook French dishes", "I can cook some simple Vietnamese food and I cannot cook French meals", "I can cook some simple Vietnamese food and I can not cook French food", "I can cook some simple Vietnamese food and I can not cook French dishes", "I can cook some simple Vietnamese food and I can not cook French meals", "I can cook some simple Vietnamese meals but I can't cook French food", "I can cook some simple Vietnamese meals but I can't cook French dishes", "I can cook some simple Vietnamese meals but I can't cook French meals", "I can cook some simple Vietnamese meals but I cannot cook French food", "I can cook some simple Vietnamese meals but I cannot cook French dishes", "I can cook some simple Vietnamese meals but I cannot cook French meals", "I can cook some simple Vietnamese meals but I can not cook French food", "I can cook some simple Vietnamese meals but I can not cook French dishes", "I can cook some simple Vietnamese meals but I can not cook French meals", "I can cook some simple Vietnamese meals and I can't cook French food", "I can cook some simple Vietnamese meals and I can't cook French dishes", "I can cook some simple Vietnamese meals and I can't cook French meals", "I can cook some simple Vietnamese meals and I cannot cook French food", "I can cook some simple Vietnamese meals and I cannot cook French dishes", "I can cook some simple Vietnamese meals and I cannot cook French meals", "I can cook some simple Vietnamese meals and I can not cook French food", "I can cook some simple Vietnamese meals and I can not cook French dishes", "I can cook some simple Vietnamese meals and I can not cook French meals", "I can cook some simple Vietnamese dishes but not French food", "I can cook some simple Vietnamese dishes but not French dishes", "I can cook some simple Vietnamese dishes but not French meals", "I can cook some simple Vietnamese dishes and not French food", "I can cook some simple Vietnamese dishes and not French dishes", "I can cook some simple Vietnamese dishes and not French meals", "I can cook some simple Vietnamese food but not French food", "I can cook some simple Vietnamese food but not French dishes", "I can cook some simple Vietnamese food but not French meals", "I can cook some simple Vietnamese food and not French food", "I can cook some simple Vietnamese food and not French dishes", "I can cook some simple Vietnamese food and not French meals", "I can cook some simple Vietnamese meals but not French food", "I can cook some simple Vietnamese meals but not French dishes", "I can cook some simple Vietnamese meals but not French meals", "I can cook some simple Vietnamese meals and not French food", "I can cook some simple Vietnamese meals and not French dishes", "I can cook some simple Vietnamese meals and not French meals", "I can cook some simple Vietnamese dishes, but I can’t cook French food."],
+          "hint": "can / can’t + V",
+          "modelAnswer": "I can cook some simple Vietnamese dishes, but I can’t cook French food."
         }
       ]
     },
@@ -902,22 +799,22 @@
       "type": "open",
       "difficulty": "hard",
       "title": "Cấp 7 · Viết về bạn",
-      "instruction": "Tự viết rồi so với câu mẫu. Tự kiểm tra: sau can/could/don’t/let’s động từ đã nguyên mẫu chưa? Có “to” thừa không?",
+      "instruction": "Viết rồi so với câu mẫu. Tự kiểm tra: sau can / could / don’t / let’s động từ đã nguyên mẫu chưa? Có “to” thừa hoặc -s sai không? Dùng could cho lịch sự và quá khứ đúng chưa?",
       "items": [
         {
-          "prompt": "IELTS Speaking: Can you cook? Trả lời 1–2 câu về bạn.",
-          "rubric": "Trả lời Yes/No bằng can / can’t rồi thêm một ý; sau can/can’t là động từ nguyên mẫu, không có to hay -s.",
-          "sample": "Yes, I can. I can cook some simple Vietnamese dishes, like fried rice. / Not really. I can’t cook very well, but I can make instant noodles."
+          "prompt": "IELTS Speaking: Can you play any musical instruments? Why or why not? Trả lời 3 câu, dùng can / can’t và could / couldn’t (quá khứ).",
+          "rubric": "Dùng can / can’t cho khả năng hiện tại và could / couldn’t cho quá khứ; sau chúng là động từ nguyên mẫu (không to, không -s). Có lý do hoặc ví dụ.",
+          "sample": "No, I can’t play any instruments, but I can sing a little. When I was a child, I couldn’t read music, so I stopped taking piano lessons."
         },
         {
-          "prompt": "Viết về bạn: Hồi 10 tuổi bạn làm được gì mà bây giờ không làm được (hoặc ngược lại)?",
-          "rubric": "Dùng could / couldn’t cho quá khứ và can / can’t cho hiện tại; động từ sau chúng ở nguyên mẫu.",
-          "sample": "When I was ten, I could do a handstand, but now I can’t. / I couldn’t speak English then, but now I can speak a little."
+          "prompt": "Viết 3 câu nhờ vả và xin phép lịch sự: nhờ giáo viên giúp (Could you…), xin phép làm gì (Could I… hoặc Can I…), và gợi ý với bạn (Let’s… hoặc We could…).",
+          "rubric": "Could you / Could I / Can I + động từ nguyên mẫu; please đúng chỗ; Let’s / We could + động từ nguyên mẫu. Không có to thừa, không thêm -s.",
+          "sample": "Could you explain this exercise again, please? Could I open the window? It’s very hot. Let’s study together after class."
         },
         {
-          "prompt": "Viết 2 câu mệnh lệnh hướng dẫn bạn bè pha cà phê sữa đá.",
-          "rubric": "Mỗi câu mở đầu bằng động từ nguyên mẫu (không có chủ ngữ); có thể dùng Don’t + V cho điều cần tránh.",
-          "sample": "Put two spoons of condensed milk in a glass. Add hot coffee and stir. Don’t forget the ice!"
+          "prompt": "Viết 4 dòng nội quy cho thư viện của trường: ít nhất hai câu dùng Don’t, một câu dùng Please + động từ, một câu dùng can / can’t.",
+          "rubric": "Hai câu Don’t + V nguyên mẫu; một câu Please + V nguyên mẫu; một câu can / can’t + V. Không dùng chủ ngữ trong câu mệnh lệnh.",
+          "sample": "Don’t eat or drink in the library. Don’t talk loudly. Please turn off your phone. You can borrow five books for two weeks."
         }
       ]
     }

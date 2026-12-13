@@ -828,7 +828,7 @@
           "sentence": "What time you get up on Sundays?",
           "wrongIndex": 2,
           "correction": "What time do you get up on Sundays?",
-          "accepted": ["What time do you get up on Sundays?"],
+          "accepted": ["do", "do you", "time do", "What time do you get up on Sundays?"],
           "explanation": "Thiếu trợ động từ do."
         },
         {
@@ -856,7 +856,7 @@
           "sentence": "Why you are late today?",
           "wrongIndex": 1,
           "correction": "Why are you late today?",
-          "accepted": ["Why are you late today?"],
+          "accepted": ["are", "are you", "Why are", "Why are you late today?"],
           "explanation": "Với to be, đảo are lên trước chủ ngữ: Why are you late?"
         },
         {

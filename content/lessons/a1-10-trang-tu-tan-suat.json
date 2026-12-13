@@ -412,7 +412,7 @@
           "sentence": "My father always is tired after work.",
           "wrongIndex": 2,
           "correction": "My father is always tired after work.",
-          "accepted": ["My father is always tired after work."],
+          "accepted": ["is", "is always", "father is", "My father is always tired after work."],
           "explanation": "Always đứng sau to be is."
         },
         {
@@ -433,14 +433,14 @@
           "sentence": "She goes usually to the market on Sunday.",
           "wrongIndex": 2,
           "correction": "She usually goes to the market on Sunday.",
-          "accepted": ["She usually goes to the market on Sunday."],
+          "accepted": ["usually", "usually goes", "She usually", "She usually goes to the market on Sunday."],
           "explanation": "Usually đứng trước động từ thường goes."
         },
         {
           "sentence": "How often you go to the cinema?",
           "wrongIndex": 2,
           "correction": "How often do you go to the cinema?",
-          "accepted": ["How often do you go to the cinema?"],
+          "accepted": ["do", "do you", "often do", "How often do you go to the cinema?"],
           "explanation": "Câu hỏi How often cần trợ động từ do: How often do you go…?"
         },
         {
@@ -461,7 +461,7 @@
           "sentence": "Always I drink water in the morning.",
           "wrongIndex": 0,
           "correction": "I always drink water in the morning.",
-          "accepted": ["I always drink water in the morning."],
+          "accepted": ["always", "always drink", "I always", "I always drink water in the morning."],
           "explanation": "Always không đứng đầu câu thông thường: I always drink…"
         }
       ]

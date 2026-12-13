@@ -550,7 +550,7 @@
           "sentence": "The teacher explained clearly the new lesson.",
           "wrongIndex": 3,
           "correction": "The teacher explained the new lesson clearly.",
-          "accepted": ["The teacher explained the new lesson clearly.", "The teacher clearly explained the new lesson."],
+          "accepted": ["lesson clearly.", "new lesson clearly.", "clearly", "clearly explained", "teacher clearly", "The teacher explained the new lesson clearly.", "The teacher clearly explained the new lesson."],
           "explanation": "Trạng từ đứng sau tân ngữ (the new lesson): explained the new lesson clearly."
         },
         {

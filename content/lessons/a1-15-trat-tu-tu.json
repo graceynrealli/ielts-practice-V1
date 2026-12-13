@@ -532,63 +532,63 @@
           "sentence": "She wore a dress beautiful to the party.",
           "wrongIndex": 4,
           "correction": "She wore a beautiful dress to the party.",
-          "accepted": ["She wore a beautiful dress to the party."],
+          "accepted": ["beautiful", "beautiful dress", "a beautiful", "She wore a beautiful dress to the party."],
           "explanation": "Tính từ beautiful đứng trước danh từ dress."
         },
         {
           "sentence": "I very like this song.",
           "wrongIndex": 1,
           "correction": "I like this song very much.",
-          "accepted": ["I like this song very much.", "I really like this song.", "I really like this song very much."],
+          "accepted": ["song very much.", "this song very much.", "really", "really like", "I really", "I like this song very much.", "I really like this song.", "I really like this song very much."],
           "explanation": "Very không đi trực tiếp với động từ: I like this song very much / I really like this song."
         },
         {
           "sentence": "Is very cold in winter.",
           "wrongIndex": 0,
           "correction": "It is very cold in winter.",
-          "accepted": ["It is very cold in winter.", "It’s very cold in winter."],
+          "accepted": ["It is", "It is very", "It’s", "It’s very", "It is very cold in winter.", "It’s very cold in winter."],
           "explanation": "Câu cần chủ ngữ It."
         },
         {
           "sentence": "He drinks every morning tea.",
           "wrongIndex": 2,
           "correction": "He drinks tea every morning.",
-          "accepted": ["He drinks tea every morning.", "Every morning he drinks tea."],
+          "accepted": ["tea", "tea every", "drinks tea", "morning.", "every morning.", "Every morning he", "Every morning he drinks", "He drinks tea every morning.", "Every morning he drinks tea."],
           "explanation": "Thời gian (every morning) đứng cuối câu, sau tân ngữ tea."
         },
         {
           "sentence": "I study English every night at home.",
           "wrongIndex": 3,
           "correction": "I study English at home every night.",
-          "accepted": ["I study English at home every night."],
+          "accepted": ["at home", "at home every", "English at home", "night.", "every night.", "I study English at home every night."],
           "explanation": "Nơi chốn (at home) đứng trước thời gian (every night)."
         },
         {
           "sentence": "She speaks well English.",
           "wrongIndex": 2,
           "correction": "She speaks English well.",
-          "accepted": ["She speaks English well."],
+          "accepted": ["English well.", "speaks English well.", "She speaks English well."],
           "explanation": "Trạng từ well không chen giữa động từ và tân ngữ."
         },
         {
           "sentence": "They play often tennis.",
           "wrongIndex": 2,
           "correction": "They often play tennis.",
-          "accepted": ["They often play tennis.", "They play tennis often."],
+          "accepted": ["often", "often play", "They often", "tennis often.", "play tennis often.", "They often play tennis.", "They play tennis often."],
           "explanation": "Often đứng trước động từ thường play."
         },
         {
           "sentence": "My sister is a Japanese nice teacher.",
           "wrongIndex": 4,
           "correction": "My sister is a nice Japanese teacher.",
-          "accepted": ["My sister is a nice Japanese teacher."],
+          "accepted": ["nice", "nice Japanese", "a nice", "My sister is a nice Japanese teacher."],
           "explanation": "Ý kiến (nice) đứng trước nguồn gốc (Japanese)."
         },
         {
           "sentence": "My mother very busy today.",
           "wrongIndex": 2,
           "correction": "My mother is very busy today.",
-          "accepted": ["My mother is very busy today.", "My mother’s very busy today.", "My mom is very busy today.", "My mum is very busy today."],
+          "accepted": ["is", "is very", "mother is", "mother’s", "mother’s very", "My mother’s", "mom is", "mom is very", "My mom is", "mum is", "mum is very", "My mum is", "My mother is very busy today.", "My mother’s very busy today.", "My mom is very busy today.", "My mum is very busy today."],
           "explanation": "Thiếu động từ be: My mother is very busy today."
         }
       ]
