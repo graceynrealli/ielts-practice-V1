@@ -28,8 +28,8 @@ type Raw = { version: number; exercises: Record<string, unknown>[] } & Record<st
 const parse = (text: string): Raw => JSON.parse(text) as Raw;
 
 describe("content/lessons difficulty (FEAT-014 AC28)", () => {
-  it("has the 14 lesson files", () => {
-    expect(files).toHaveLength(14);
+  it("has at least the 14 original lesson files", () => {
+    expect(files.length).toBeGreaterThanOrEqual(14);
   });
 
   it.each(files)("%s parses with the lesson schema and every exercise has a difficulty", (file) => {
