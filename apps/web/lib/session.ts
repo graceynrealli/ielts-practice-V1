@@ -14,6 +14,8 @@ import {
   type Stats,
 } from "@ielts/shared";
 import { SESSION_EXPIRED_EVENT } from "./gate";
+import { forgetAdminPermissions } from "./admin-api";
+import { sharedCall } from "./shared-call";
 import type { SyncJob } from "./sync-queue";
 import { XP_TOTAL_KEY } from "./xp-total";
 import { parseReceipt, type XpReceipt } from "./xp-line";
@@ -33,7 +35,7 @@ const readHint = (): boolean => {
   }
 };
 
-const writeHint = (signedIn: boolean): void => {
+const storeHint = (signedIn: boolean): void => {
   try {
     if (signedIn) window.localStorage.setItem(HINT_KEY, "1");
     else {
@@ -43,6 +45,12 @@ const writeHint = (signedIn: boolean): void => {
   } catch {
     // Storage unavailable: the cookie is still the source of truth.
   }
+};
+
+/** Sign-in, sign-out and a 401 change the answer, so the next session check must ask the server again. */
+const writeHint = (signedIn: boolean): void => {
+  storeHint(signedIn);
+  forgetSession();
 };
 
 /** Dev only: the Next route answers 404 unless AUTH_MOCK=true and NODE_ENV is development/test. */
@@ -69,18 +77,29 @@ const ensureOk = (res: Response, path: string): Response => {
   return res;
 };
 
-/** The signed-in user, or null for a guest. Throws only when the server cannot be reached. */
-export const fetchSession = async (): Promise<Me | null> => {
+/** Seconds a session answer is shared between components. Login, logout and a 401 clear it at once. */
+const SESSION_SHARE_MS = 30_000;
+
+const requestSession = async (): Promise<Me | null> => {
   const res = await fetch("/api/session", { credentials: "same-origin", cache: "no-store" });
   if (res.status === 401) {
-    writeHint(false);
+    storeHint(false);
     return null;
   }
   if (!res.ok) throw new ApiError(res.status, `session responded ${res.status}`);
   const body = (await res.json()) as { user: Me };
-  writeHint(true);
+  storeHint(true);
   return body.user;
 };
+
+const sharedSession = sharedCall(requestSession, SESSION_SHARE_MS);
+const forgetSession = (): void => {
+  sharedSession.reset();
+  forgetAdminPermissions();
+};
+
+/** The signed-in user, or null for a guest. Throws only when the server cannot be reached. One request serves every caller for 30 s. */
+export const fetchSession = (): Promise<Me | null> => sharedSession();
 
 /** Exchange a Google ID token for a session cookie (T005-4 calls this). Returns the user or null when rejected. */
 export const loginWithGoogle = async (idToken: string): Promise<Me | null> => {
