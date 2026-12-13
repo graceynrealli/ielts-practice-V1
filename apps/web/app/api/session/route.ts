@@ -5,5 +5,5 @@ import { bffDeps, sessionOf, toResponse } from "../../../lib/bff-http";
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
-  return toResponse(await getSession(bffDeps(), sessionOf(req)));
+  return toResponse(await getSession(bffDeps(), sessionOf(req)), { confirmSession: true });
 }

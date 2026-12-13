@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   ACCESS_COOKIE, REFRESH_COOKIE, callWithSession, clearCookieOps, getSession, isMockEnabled, login, logout,
-  meProxyPath, adminProxyPath, parseLoginBody, isAllowedOrigin, readLimitedBody, refreshOnce, MAX_BODY_BYTES, tokenCookieOps, type BffDeps,
+  meProxyPath, adminProxyPath, parseLoginBody, isAllowedOrigin, readLimitedBody, refreshOnce, MAX_BODY_BYTES, tokenCookieOps, presenceOps, type BffDeps, type CookieOp,
 } from "./bff";
+import { PRESENCE_COOKIE } from "./gate";
 
 type Call = { url: string; method: string; auth: string | null; body: string | null };
 
@@ -265,5 +266,25 @@ describe("adminProxyPath", () => {
     expect(adminProxyPath([], "")).toBeNull();
     expect(adminProxyPath(["..", "me"], "")).toBeNull();
     expect(adminProxyPath(["a/b"], "")).toBeNull();
+  });
+});
+
+describe("presenceOps (T015-1)", () => {
+  const set = (name: string): CookieOp => ({ kind: "set", name, value: "x", options: { httpOnly: true, secure: true, sameSite: "lax", path: "/api", maxAge: 10 } });
+  const clear = (name: string): CookieOp => ({ kind: "clear", name, options: { httpOnly: true, secure: true, sameSite: "lax", path: "/api", maxAge: 0 } });
+
+  it("sets the marker at path / when a refresh token is set", () => {
+    const [op] = presenceOps([set(ACCESS_COOKIE), set(REFRESH_COOKIE)], true);
+    expect(op).toMatchObject({ kind: "set", name: PRESENCE_COOKIE, value: "1", options: { path: "/", httpOnly: true, secure: true } });
+  });
+  it("clears it when the refresh cookie is cleared", () => {
+    expect(presenceOps([clear(ACCESS_COOKIE), clear(REFRESH_COOKIE)], true)).toMatchObject([{ kind: "clear", name: PRESENCE_COOKIE, options: { path: "/", maxAge: 0 } }]);
+  });
+  it("clears it on any 401, so the gate cannot loop", () => {
+    expect(presenceOps([], true, false, 401)).toMatchObject([{ kind: "clear", name: PRESENCE_COOKIE }]);
+  });
+  it("sets it for an older session once the session is confirmed, and does nothing otherwise", () => {
+    expect(presenceOps([], true, true)).toMatchObject([{ kind: "set", name: PRESENCE_COOKIE }]);
+    expect(presenceOps([], true)).toEqual([]);
   });
 });

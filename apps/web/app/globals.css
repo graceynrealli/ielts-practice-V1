@@ -475,3 +475,15 @@ a.hrow:hover .hist-title { text-decoration: underline; }
 .xp-split { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 8px 0 0; padding: 0; list-style: none; }
 .xp-split li { display: flex; align-items: center; gap: 8px; }
 .hist-xp { font-weight: 900; color: var(--amber-ink); }
+
+/* welcome and sign-in (FEAT-015 T015-1) */
+.welcome-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 56px; padding: 28px 0 12px; }
+.welcome-art { display: flex; align-items: center; justify-content: center; width: min(300px, 70vw); aspect-ratio: 1; border-radius: 50%; background: var(--sun-soft); }
+.welcome-copy { display: grid; gap: 16px; width: min(440px, 100%); }
+.welcome-copy h1 { font-size: 2rem; }
+.welcome-copy .sub { font-size: 1.1rem; }
+.welcome-actions { display: grid; gap: 14px; margin-top: 6px; }
+.welcome-card { display: grid; justify-items: center; gap: 14px; width: min(460px, 100%); margin: 24px auto 0; padding: 30px 28px 24px; text-align: center; background: var(--card); border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 26px; }
+.welcome-card .fine { font-size: .85rem; font-weight: 600; color: var(--muted); }
+.gsi-block { display: grid; justify-items: center; gap: 10px; width: 100%; margin-top: 4px; }
+.link-btn { min-height: var(--min-tap); padding: 0 12px; font: inherit; font-weight: 800; color: var(--sky-dark); background: none; border: 0; cursor: pointer; }

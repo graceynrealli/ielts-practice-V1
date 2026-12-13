@@ -13,6 +13,7 @@ import {
   type ProgressUpdate,
   type Stats,
 } from "@ielts/shared";
+import { SESSION_EXPIRED_EVENT } from "./gate";
 import type { SyncJob } from "./sync-queue";
 import { XP_TOTAL_KEY } from "./xp-total";
 import { parseReceipt, type XpReceipt } from "./xp-line";
@@ -49,7 +50,11 @@ export const MOCK_ENABLED = process.env["NEXT_PUBLIC_AUTH_MOCK"] === "true";
 
 const meRequest = async (path: string, init: RequestInit = {}): Promise<Response> => {
   const res = await fetch(`/api/me/${path}`, { ...init, credentials: "same-origin", cache: "no-store" });
-  if (res.status === 401) writeHint(false);
+  if (res.status === 401) {
+    writeHint(false);
+    // Session over (T015-1, AC4). Dev with the mock login keeps its own retry and never leaves the page.
+    if (!MOCK_ENABLED) window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
+  }
   return res;
 };
 
