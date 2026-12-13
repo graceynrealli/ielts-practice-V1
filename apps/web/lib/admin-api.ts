@@ -1,6 +1,7 @@
 "use client";
 
 import { ApiError, xpConfigAdminSchema, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
+import { sharedCall } from "./shared-call";
 
 /** Browser side of the admin calls; they go through the same-origin /api/admin proxy so no token is visible here. */
 
@@ -74,8 +75,17 @@ const send = async (method: string, path: string, body?: unknown): Promise<unkno
 const lessonPath = (id: string, number?: number): string =>
   `lessons/${encodeURIComponent(id)}${number === undefined ? "" : `/versions/${number}`}`;
 
+/** The header link and the admin shell both ask on every page; one request serves them for 30 s. */
+const sharedPermissions = sharedCall(
+  async (): Promise<Permission[]> => ((await send("GET", "me")) as { permissions: Permission[] }).permissions,
+  30_000,
+);
+
+/** Call after sign-in or sign-out so the next check reads the new account. */
+export const forgetAdminPermissions = (): void => sharedPermissions.reset();
+
 export const adminApi = {
-  permissions: async (): Promise<Permission[]> => ((await send("GET", "me")) as { permissions: Permission[] }).permissions,
+  permissions: (): Promise<Permission[]> => sharedPermissions(),
   lessons: async () => (await send("GET", "lessons")) as LessonSummary[],
   versions: async (id: string) => (await send("GET", `${lessonPath(id)}/versions`)) as VersionDto[],
   create: async (content: unknown) => (await send("POST", "lessons", { content })) as VersionDto,
