@@ -1,0 +1,1101 @@
+{
+  "id": "b1-31-cau-dieu-kien-loai-0-1",
+  "slug": "cau-dieu-kien-loai-0-1",
+  "title": "Bài 31: Câu điều kiện loại 0 và loại 1",
+  "level": "B1",
+  "order": 31,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Câu điều kiện: nếu … thì …",
+      "body": "Câu điều kiện (conditional) có hai vế: vế **if** (điều kiện) và vế **kết quả**. Bài này học hai loại đầu:\n**Loại 0:** sự thật luôn đúng, quy luật (nếu bạn đun nước đến 100 độ thì nước sôi).\n**Loại 1:** việc **có thể xảy ra** ở hiện tại hoặc tương lai (nếu mai trời mưa thì tôi ở nhà)."
+    },
+    {
+      "type": "table",
+      "title": "Hai loại câu điều kiện",
+      "headers": [
+        "",
+        "Loại 0",
+        "Loại 1"
+      ],
+      "rows": [
+        [
+          "Ý nghĩa",
+          "Sự thật, quy luật, thói quen",
+          "Khả năng thật ở tương lai"
+        ],
+        [
+          "Vế if",
+          "If + **hiện tại đơn**",
+          "If + **hiện tại đơn**"
+        ],
+        [
+          "Vế kết quả",
+          "**hiện tại đơn**",
+          "**will / can / may + V nguyên mẫu**"
+        ],
+        [
+          "Ví dụ",
+          "If you heat ice, it **melts**.",
+          "If it rains tomorrow, I **will stay** at home."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Loại 0: sự thật luôn đúng",
+      "body": "Cả hai vế đều dùng **hiện tại đơn**. Có thể thay **if** bằng **when** mà nghĩa gần như không đổi."
+    },
+    {
+      "type": "example",
+      "en": "If you heat ice, it melts.",
+      "vi": "Nếu bạn đun nóng đá thì nó tan chảy."
+    },
+    {
+      "type": "example",
+      "en": "If I drink coffee at night, I can’t sleep.",
+      "vi": "Nếu tôi uống cà phê buổi tối thì tôi không ngủ được.",
+      "note": "thói quen, quy luật của bản thân"
+    },
+    {
+      "type": "example",
+      "en": "When customers complain, we always reply within 24 hours.",
+      "vi": "Khi khách hàng phàn nàn, chúng tôi luôn trả lời trong 24 giờ."
+    },
+    {
+      "type": "text",
+      "title": "Loại 1: khả năng thật ở tương lai",
+      "body": "Vế if dùng **hiện tại đơn** (dù nghĩa là tương lai). Vế kết quả dùng **will + V**. Tiếng Việt chỉ nói “nếu mai trời mưa”, nên người học hay viết “If it will rain”: sai."
+    },
+    {
+      "type": "example",
+      "en": "If it rains tomorrow, we will cancel the picnic.",
+      "vi": "Nếu mai trời mưa, chúng tôi sẽ hủy buổi dã ngoại."
+    },
+    {
+      "type": "example",
+      "en": "If you study hard, you will pass the exam.",
+      "vi": "Nếu bạn học chăm, bạn sẽ đậu kỳ thi."
+    },
+    {
+      "type": "example",
+      "en": "If she doesn’t call me, I will call her.",
+      "vi": "Nếu cô ấy không gọi, tôi sẽ gọi cho cô ấy."
+    },
+    {
+      "type": "example",
+      "en": "What will you do if you miss the last bus?",
+      "vi": "Bạn sẽ làm gì nếu lỡ chuyến xe buýt cuối?"
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Quy tắc vàng",
+      "body": "**Không dùng will trong vế if.** Sai: If it will rain. Đúng: If it **rains**. Thay will bằng **can, may, should, must** hoặc câu mệnh lệnh ở vế kết quả cũng được: If you feel tired, **take a break**."
+    },
+    {
+      "type": "table",
+      "title": "Vế kết quả có thể dùng gì?",
+      "headers": [
+        "Dạng",
+        "Ví dụ",
+        "Nghĩa"
+      ],
+      "rows": [
+        [
+          "will + V",
+          "If I see him, I **will tell** him.",
+          "Sẽ (chắc chắn hơn)"
+        ],
+        [
+          "can + V",
+          "If you finish early, you **can leave**.",
+          "Có thể (được phép)"
+        ],
+        [
+          "may / might + V",
+          "If it rains, we **might stay** home.",
+          "Có thể (không chắc)"
+        ],
+        [
+          "should + V",
+          "If you feel sick, you **should see** a doctor.",
+          "Nên"
+        ],
+        [
+          "Mệnh lệnh",
+          "If you need help, **call** me.",
+          "Hãy…"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "If hay unless?",
+      "body": "**Unless = if … not** (trừ khi). Sau unless vẫn dùng **hiện tại đơn**, và **không** thêm not nữa."
+    },
+    {
+      "type": "example",
+      "en": "Unless you hurry, you will miss the train.",
+      "vi": "Trừ khi bạn nhanh lên, nếu không bạn sẽ lỡ tàu.",
+      "note": "= If you don’t hurry, you will miss the train."
+    },
+    {
+      "type": "example",
+      "en": "I won’t go unless she invites me.",
+      "vi": "Tôi sẽ không đi trừ khi cô ấy mời."
+    },
+    {
+      "type": "table",
+      "title": "Dấu phẩy và thứ tự hai vế",
+      "headers": [
+        "Thứ tự",
+        "Ví dụ",
+        "Dấu phẩy"
+      ],
+      "rows": [
+        [
+          "If trước",
+          "**If** it rains, I will stay home.",
+          "Có dấu phẩy sau vế if"
+        ],
+        [
+          "If sau",
+          "I will stay home **if** it rains.",
+          "Không cần dấu phẩy"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Speaking Part 3:** “What will happen if…?”, “If the government raises taxes, people will…”. **IELTS Writing Task 2:** nêu hệ quả (“If cities build more parks, residents will be healthier”). **TOEIC Part 5, 6:** “If you have any questions, please contact us”, “Unless we receive payment by Friday, the order will be cancelled”."
+    },
+    {
+      "type": "table",
+      "title": "Từ hay gặp khi thi (cấp B1)",
+      "headers": [
+        "Từ / cụm",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "unless",
+          "trừ khi",
+          "Unless you apply today, you will lose the offer."
+        ],
+        [
+          "as long as / provided that",
+          "miễn là",
+          "You can go as long as you finish your work."
+        ],
+        [
+          "in case",
+          "phòng khi",
+          "Take an umbrella in case it rains."
+        ],
+        [
+          "otherwise",
+          "nếu không thì",
+          "Hurry up, otherwise we’ll be late."
+        ],
+        [
+          "if you have any questions",
+          "nếu bạn có thắc mắc",
+          "If you have any questions, please contact us."
+        ],
+        [
+          "contact",
+          "liên hệ",
+          "Please contact our customer service."
+        ],
+        [
+          "refund",
+          "hoàn tiền",
+          "We will give you a full refund."
+        ],
+        [
+          "cancel",
+          "hủy",
+          "If you cancel, you will lose your deposit."
+        ],
+        [
+          "deadline",
+          "hạn chót",
+          "If you miss the deadline, you will pay a fine."
+        ],
+        [
+          "consequence",
+          "hậu quả",
+          "If we ignore pollution, the consequences will be serious."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "If it will rain, I will stay home.",
+          "If it **rains**, I will stay home.",
+          "Không dùng will trong vế if."
+        ],
+        [
+          "If I will see him, I will tell him.",
+          "If I **see** him, I will tell him.",
+          "Vế if dùng hiện tại đơn."
+        ],
+        [
+          "If you will study, you pass.",
+          "If you study, you **will pass**.",
+          "Vế kết quả loại 1 cần will + V."
+        ],
+        [
+          "If she studies hard, she will to pass.",
+          "… she will **pass**.",
+          "Sau will là V nguyên mẫu, không có to."
+        ],
+        [
+          "If he don’t come, we start.",
+          "If he **doesn’t** come, we **will start**.",
+          "He → doesn’t; kết quả cần will."
+        ],
+        [
+          "Unless you don’t hurry, you will be late.",
+          "Unless you **hurry**, you will be late.",
+          "Unless đã mang nghĩa phủ định."
+        ],
+        [
+          "If I will be you, I will study.",
+          "(Ý khác: loại 2, học sau.)",
+          "Loại 1 chỉ nói việc có thể xảy ra thật."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Loại",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Loại 0",
+          "If + hiện tại đơn, **hiện tại đơn**",
+          "If water freezes, it becomes ice."
+        ],
+        [
+          "Loại 1",
+          "If + hiện tại đơn, **will + V**",
+          "If I pass, I will celebrate."
+        ],
+        [
+          "Kết quả khác",
+          "If + hiện tại đơn, **can/may/should + V**",
+          "If you’re tired, you should rest."
+        ],
+        [
+          "Mệnh lệnh",
+          "If + hiện tại đơn, **V nguyên mẫu**",
+          "If you see Tom, tell him."
+        ],
+        [
+          "Unless",
+          "Unless + hiện tại đơn, will + V",
+          "Unless you hurry, you’ll miss it."
+        ],
+        [
+          "Đảo vế",
+          "V … **if** + hiện tại đơn",
+          "I’ll help you if you ask."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Ghi nhớ",
+      "body": "**If + hiện tại đơn** ở vế if, luôn luôn. Vế kết quả: **hiện tại đơn** nếu là quy luật (loại 0), **will + V** nếu là khả năng thật ở tương lai (loại 1). **Unless = if … not**."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Chạm vào động từ ở vế if",
+      "instruction": "Chạm vào động từ ở vế if trong câu.",
+      "items": [
+        {
+          "sentence": "If it rains, we will stay home.",
+          "answerIndex": 2,
+          "explanation": "Vế if dùng hiện tại đơn: rains."
+        },
+        {
+          "sentence": "If you study hard, you will pass.",
+          "answerIndex": 2,
+          "explanation": "Vế if: study (hiện tại đơn)."
+        },
+        {
+          "sentence": "If she calls, I will answer.",
+          "answerIndex": 2,
+          "explanation": "calls ở vế if."
+        },
+        {
+          "sentence": "We will go out if the weather is nice.",
+          "answerIndex": 7,
+          "explanation": "Vế if đứng sau: if the weather is nice."
+        },
+        {
+          "sentence": "If they don’t come, we will start.",
+          "answerIndex": 2,
+          "explanation": "Phủ định ở vế if: don’t come."
+        },
+        {
+          "sentence": "If you heat ice, it melts.",
+          "answerIndex": 2,
+          "explanation": "Loại 0: vế if dùng hiện tại đơn (heat)."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Chọn đáp án đúng",
+      "instruction": "Chọn đáp án đúng cho câu điều kiện.",
+      "items": [
+        {
+          "prompt": "If it ___ tomorrow, we will stay home.",
+          "options": [
+            "rains",
+            "will rain",
+            "rained"
+          ],
+          "answer": 0,
+          "explanation": "Vế if dùng hiện tại đơn, không dùng will."
+        },
+        {
+          "prompt": "If you study hard this week, you ___ the exam next Monday.",
+          "options": [
+            "pass",
+            "will pass",
+            "passed"
+          ],
+          "answer": 1,
+          "explanation": "Việc cụ thể trong tương lai (loại 1): will + V."
+        },
+        {
+          "prompt": "If you heat ice, it ___.",
+          "options": [
+            "would melt",
+            "melts",
+            "melted"
+          ],
+          "answer": 1,
+          "explanation": "Loại 0: sự thật → hiện tại đơn."
+        },
+        {
+          "prompt": "If she ___ late, I will call her.",
+          "options": [
+            "is",
+            "will be",
+            "was being"
+          ],
+          "answer": 0,
+          "explanation": "Vế if dùng hiện tại đơn: is."
+        },
+        {
+          "prompt": "___ you hurry, you will miss the bus.",
+          "options": [
+            "Unless",
+            "If",
+            "When"
+          ],
+          "answer": 0,
+          "explanation": "Unless you hurry = if you don’t hurry."
+        },
+        {
+          "prompt": "I will help you if you ___ me.",
+          "options": [
+            "ask",
+            "will ask",
+            "asked"
+          ],
+          "answer": 0,
+          "explanation": "Vế if: ask."
+        },
+        {
+          "prompt": "If I ___ him, I will tell him.",
+          "options": [
+            "see",
+            "will see",
+            "saw"
+          ],
+          "answer": 0,
+          "explanation": "see (hiện tại đơn)."
+        },
+        {
+          "prompt": "If you ___ any questions, please contact us.",
+          "options": [
+            "have",
+            "will have",
+            "are having"
+          ],
+          "answer": 0,
+          "explanation": "Vế if dùng hiện tại đơn: have."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: vế if hay vế kết quả",
+      "instruction": "Gõ động từ ở dạng đúng.",
+      "items": [
+        {
+          "prompt": "If it rains, I ___ (stay) at home.",
+          "answers": [
+            "will stay",
+            "’ll stay",
+            "'ll stay"
+          ],
+          "explanation": "Loại 1: will + V."
+        },
+        {
+          "prompt": "If you ___ (study), you will pass.",
+          "answers": [
+            "study"
+          ],
+          "explanation": "Vế if: hiện tại đơn."
+        },
+        {
+          "prompt": "If she ___ (come), we will start.",
+          "answers": [
+            "comes"
+          ],
+          "explanation": "she → comes."
+        },
+        {
+          "prompt": "If water boils, it ___ (turn) into steam.",
+          "answers": [
+            "turns",
+            "will turn",
+            "’ll turn"
+          ],
+          "explanation": "Quy luật (loại 0): turns. Dạng will turn cũng được chấp nhận."
+        },
+        {
+          "prompt": "If they ___ (not / call), I will go.",
+          "answers": [
+            "don’t call",
+            "don't call",
+            "do not call"
+          ],
+          "explanation": "Phủ định vế if: don’t call."
+        },
+        {
+          "prompt": "I won’t go unless she ___ (invite) me.",
+          "answers": [
+            "invites"
+          ],
+          "explanation": "Unless + hiện tại đơn."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền vào thư trả lời khách hàng (TOEIC Part 6)",
+      "instruction": "Công ty du lịch trả lời khách hàng. Chia động từ trong ngoặc: chỉ viết phần còn thiếu.",
+      "items": [
+        {
+          "prompt": "Dear Ms. Lan, thank you for your email. If you ___ (book) before 30 June, you will get a ten percent discount.",
+          "answers": [
+            "book"
+          ],
+          "explanation": "Vế if dùng hiện tại đơn."
+        },
+        {
+          "prompt": "If the tour ___ (be) full, we will put you on the waiting list.",
+          "answers": [
+            "is"
+          ],
+          "explanation": "the tour = it → is."
+        },
+        {
+          "prompt": "If you ___ (cancel) within 48 hours, we will give you a full refund.",
+          "answers": [
+            "cancel"
+          ],
+          "explanation": "Vế if: cancel."
+        },
+        {
+          "prompt": "Unless we ___ (receive) your payment by Friday, we will cancel the booking.",
+          "answers": [
+            "receive"
+          ],
+          "explanation": "Unless + hiện tại đơn."
+        },
+        {
+          "prompt": "If it ___ (rain) on the day, the guide will change the route.",
+          "answers": [
+            "rains"
+          ],
+          "explanation": "Vế if dùng hiện tại đơn: rains."
+        },
+        {
+          "prompt": "You ___ (get) a free map if you buy the tickets online.",
+          "answers": [
+            "will get",
+            "’ll get",
+            "'ll get",
+            "can get"
+          ],
+          "explanation": "Loại 1: will get (hoặc can get)."
+        },
+        {
+          "prompt": "If you have any questions, please ___ (contact) us.",
+          "answers": [
+            "contact"
+          ],
+          "explanation": "Mệnh lệnh lịch sự ở vế kết quả."
+        },
+        {
+          "prompt": "We ___ (send) you a reminder if you give us your phone number.",
+          "answers": [
+            "will send",
+            "’ll send",
+            "'ll send"
+          ],
+          "explanation": "will send."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu",
+      "instruction": "Sắp xếp các từ thành câu đúng.",
+      "items": [
+        {
+          "prompt": "Nếu mai trời mưa, chúng tôi sẽ ở nhà.",
+          "words": [
+            "If",
+            "it",
+            "rains",
+            "tomorrow",
+            "we",
+            "will",
+            "stay",
+            "home"
+          ],
+          "answer": "If it rains tomorrow we will stay home",
+          "explanation": "If + hiện tại đơn, will + V.",
+          "alsoAccept": [
+            "We will stay home if it rains tomorrow"
+          ]
+        },
+        {
+          "prompt": "Bạn sẽ đậu kỳ thi nếu bạn học chăm.",
+          "words": [
+            "You",
+            "will",
+            "pass",
+            "the",
+            "exam",
+            "if",
+            "you",
+            "study",
+            "hard"
+          ],
+          "answer": "You will pass the exam if you study hard",
+          "explanation": "Vế kết quả trước, không cần phẩy.",
+          "alsoAccept": [
+            "If you study hard you will pass the exam"
+          ]
+        },
+        {
+          "prompt": "Trừ khi bạn nhanh lên, bạn sẽ lỡ tàu.",
+          "words": [
+            "Unless",
+            "you",
+            "hurry",
+            "you",
+            "will",
+            "miss",
+            "the",
+            "train"
+          ],
+          "answer": "Unless you hurry you will miss the train",
+          "explanation": "Unless + hiện tại đơn.",
+          "alsoAccept": [
+            "You will miss the train unless you hurry"
+          ]
+        },
+        {
+          "prompt": "Nếu bạn đun nóng đá, nó sẽ tan.",
+          "words": [
+            "If",
+            "you",
+            "heat",
+            "ice",
+            "it",
+            "melts"
+          ],
+          "answer": "If you heat ice it melts",
+          "explanation": "Loại 0.",
+          "alsoAccept": [
+            "It melts if you heat ice"
+          ]
+        },
+        {
+          "prompt": "Nếu cô ấy không gọi, tôi sẽ gọi cho cô ấy.",
+          "words": [
+            "If",
+            "she",
+            "doesn’t",
+            "call",
+            "I",
+            "will",
+            "call",
+            "her"
+          ],
+          "answer": "If she doesn’t call I will call her",
+          "explanation": "Phủ định ở vế if.",
+          "alsoAccept": [
+            "I will call her if she doesn’t call"
+          ]
+        },
+        {
+          "prompt": "Nếu bạn có thắc mắc, xin liên hệ chúng tôi.",
+          "words": [
+            "If",
+            "you",
+            "have",
+            "any",
+            "questions",
+            "please",
+            "contact",
+            "us"
+          ],
+          "answer": "If you have any questions please contact us",
+          "explanation": "Mệnh lệnh ở vế kết quả.",
+          "alsoAccept": [
+            "Please contact us if you have any questions"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa.",
+      "items": [
+        {
+          "sentence": "If it will rain, I will stay home.",
+          "wrongIndex": 2,
+          "correction": "rains",
+          "explanation": "Không dùng will trong vế if.",
+          "accepted": [
+            "rains",
+            "it rains",
+            "If it rains",
+            "If it rains, I will stay home."
+          ]
+        },
+        {
+          "sentence": "If you study hard this week, you pass the exam next Monday.",
+          "wrongIndex": 7,
+          "correction": "will pass",
+          "explanation": "Việc cụ thể trong tương lai (loại 1): vế kết quả cần will + V.",
+          "accepted": [
+            "will pass",
+            "’ll pass",
+            "If you study hard this week, you will pass the exam next Monday."
+          ]
+        },
+        {
+          "sentence": "If I will see him, I will tell him.",
+          "wrongIndex": 2,
+          "correction": "see",
+          "explanation": "Vế if dùng hiện tại đơn.",
+          "accepted": [
+            "see",
+            "I see him",
+            "If I see him, I will tell him."
+          ]
+        },
+        {
+          "sentence": "Unless you don’t hurry, you will be late.",
+          "wrongIndex": 2,
+          "correction": "hurry",
+          "explanation": "Unless đã có nghĩa phủ định.",
+          "accepted": [
+            "hurry",
+            "you hurry",
+            "Unless you hurry",
+            "If",
+            "If you don’t hurry",
+            "Unless you hurry, you will be late."
+          ],
+          "alsoWrong": [
+            {
+              "index": 0,
+              "correction": "hurry",
+              "accepted": [
+                "hurry",
+                "you hurry",
+                "Unless you hurry",
+                "If",
+                "If you don’t hurry",
+                "Unless you hurry, you will be late."
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": "If she studies hard, she will to pass.",
+          "wrongIndex": 6,
+          "correction": "bỏ to",
+          "explanation": "Sau will là V nguyên mẫu, không có to.",
+          "remove": true
+        },
+        {
+          "sentence": "If he don’t come, we will start.",
+          "wrongIndex": 2,
+          "correction": "doesn’t",
+          "explanation": "He → doesn’t.",
+          "accepted": [
+            "doesn’t",
+            "does not",
+            "If he doesn’t come, we will start."
+          ]
+        },
+        {
+          "sentence": "If you will have any questions, call us.",
+          "wrongIndex": 2,
+          "correction": "have",
+          "explanation": "Vế if dùng hiện tại đơn.",
+          "accepted": [
+            "have",
+            "you have",
+            "If you have any questions, call us."
+          ]
+        },
+        {
+          "sentence": "If you heat ice, it will melted.",
+          "wrongIndex": 6,
+          "correction": "melt",
+          "explanation": "Sau will là V nguyên mẫu: will melt.",
+          "accepted": [
+            "melt",
+            "will melt",
+            "If you heat ice, it melts."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: chia động từ đúng thì",
+      "instruction": "Chia động từ trong ngoặc.",
+      "items": [
+        {
+          "prompt": "If you ___ (not / hurry), you will miss the bus.",
+          "answers": [
+            "don’t hurry",
+            "don't hurry",
+            "do not hurry"
+          ],
+          "explanation": "Vế if phủ định."
+        },
+        {
+          "prompt": "If I ___ (finish) early, I will call you.",
+          "answers": [
+            "finish"
+          ],
+          "explanation": "Vế if: finish."
+        },
+        {
+          "prompt": "If the weather is bad, the match ___ (be) cancelled.",
+          "answers": [
+            "will be",
+            "’ll be",
+            "'ll be"
+          ],
+          "explanation": "Loại 1: will + be (+ cancelled, bị động)."
+        },
+        {
+          "prompt": "If she ___ (arrive) late, she will miss the start of the meeting.",
+          "answers": [
+            "arrives"
+          ],
+          "explanation": "Vế if: she → arrives."
+        },
+        {
+          "prompt": "Metals ___ (expand) if you heat them.",
+          "answers": [
+            "expand"
+          ],
+          "explanation": "Loại 0: sự thật → expand."
+        },
+        {
+          "prompt": "What ___ (you / do) if you lose your passport?",
+          "answers": [
+            "will you do"
+          ],
+          "explanation": "What will you do if…?"
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch câu dài",
+      "instruction": "Dịch sang tiếng Anh. Nhớ: vế if dùng hiện tại đơn, không dùng will. Viết tắt hay viết đủ đều được.",
+      "items": [
+        {
+          "prompt": "Nếu ngày mai trời mưa to, chúng tôi sẽ hoãn buổi họp mặt ngoài trời.",
+          "answers": [
+            "If it rains heavily tomorrow we will postpone the outdoor meeting",
+            "If it rains heavily tomorrow we will postpone the outdoor event",
+            "If it rains heavily tomorrow we will postpone the outdoor gathering",
+            "If it rains hard tomorrow we will postpone the outdoor meeting",
+            "If it rains hard tomorrow we will postpone the outdoor event",
+            "If it rains heavily tomorrow we’ll postpone the outdoor meeting",
+            "If it rains heavily tomorrow we’ll postpone the outdoor event",
+            "If it rains a lot tomorrow we will postpone the outdoor meeting",
+            "We will postpone the outdoor meeting if it rains heavily tomorrow",
+            "We’ll postpone the outdoor meeting if it rains heavily tomorrow",
+            "We will postpone the outdoor event if it rains heavily tomorrow",
+            "We’ll postpone the outdoor event if it rains heavily tomorrow"
+          ],
+          "modelAnswer": "If it rains heavily tomorrow, we will postpone the outdoor meeting.",
+          "hint": "If + hiện tại đơn"
+        },
+        {
+          "prompt": "Nếu bạn nộp hồ sơ trước thứ Sáu, bạn sẽ được mời phỏng vấn.",
+          "answers": [
+            "If you submit your application before Friday you will be invited for an interview",
+            "If you submit your application before Friday you will be invited to an interview",
+            "If you submit your application before Friday you will be invited to interview",
+            "If you submit your application before Friday you will get an interview",
+            "If you send your application before Friday you will be invited for an interview",
+            "If you submit your application by Friday you will be invited for an interview",
+            "If you submit your application by Friday you will be invited to an interview",
+            "If you submit your application before Friday you’ll be invited for an interview",
+            "If you submit your application before Friday you’ll be invited to an interview",
+            "You will be invited for an interview if you submit your application before Friday",
+            "You will be invited to an interview if you submit your application before Friday"
+          ],
+          "modelAnswer": "If you submit your application before Friday, you will be invited for an interview.",
+          "hint": "submit / will be invited"
+        },
+        {
+          "prompt": "Trừ khi chúng ta giảm chi phí, công ty sẽ không có lãi.",
+          "answers": [
+            "Unless we reduce costs the company will not make a profit",
+            "Unless we reduce costs the company won’t make any profit",
+            "Unless we reduce costs the company won’t make a profit",
+            "Unless we cut costs the company will not make a profit",
+            "Unless we cut costs the company won’t make a profit",
+            "Unless we reduce costs the company will not be profitable",
+            "Unless we reduce costs the company won’t be profitable",
+            "Unless we reduce our costs the company will not make a profit",
+            "Unless we reduce our costs the company won’t make a profit",
+            "Unless we reduce the costs the company will not make a profit",
+            "Unless we reduce costs the company will not make any profit"
+          ],
+          "modelAnswer": "Unless we reduce costs, the company won’t make a profit.",
+          "hint": "Unless + hiện tại đơn"
+        },
+        {
+          "prompt": "Nếu bạn thấy mệt, bạn nên nghỉ một chút.",
+          "answers": [
+            "If you feel tired you should take a break",
+            "If you feel tired you should rest",
+            "If you feel tired you should take a rest",
+            "If you feel tired you should have a rest",
+            "If you are tired you should take a break",
+            "If you are tired you should rest",
+            "If you are tired you should take a rest",
+            "If you are tired you should have a rest",
+            "You should take a break if you feel tired",
+            "You should rest if you feel tired",
+            "If you feel tired take a break",
+            "If you are tired take a break"
+          ],
+          "modelAnswer": "If you feel tired, you should take a break.",
+          "hint": "should ở vế kết quả"
+        },
+        {
+          "prompt": "Nếu chính phủ xây thêm công viên, người dân sẽ khỏe mạnh hơn.",
+          "answers": [
+            "If the government builds more parks people will be healthier",
+            "If the government builds more parks residents will be healthier",
+            "If the government builds more parks citizens will be healthier",
+            "If the government builds more parks the residents will be healthier",
+            "If the government builds more parks the citizens will be healthier",
+            "If the government builds more parks the people will be healthier",
+            "If the government builds more parks local people will be healthier",
+            "If the government builds more parks local residents will be healthier",
+            "People will be healthier if the government builds more parks",
+            "Residents will be healthier if the government builds more parks"
+          ],
+          "modelAnswer": "If the government builds more parks, residents will be healthier.",
+          "hint": "IELTS Writing Task 2"
+        },
+        {
+          "prompt": "Bạn sẽ làm gì nếu bạn lỡ chuyến bay?",
+          "answers": [
+            "What will you do if you miss your flight",
+            "What will you do if you miss the flight",
+            "What will you do if you miss your plane",
+            "What will you do if you miss the plane",
+            "What are you going to do if you miss your flight",
+            "What are you going to do if you miss the flight"
+          ],
+          "modelAnswer": "What will you do if you miss your flight?",
+          "hint": "What will you do if…?"
+        },
+        {
+          "prompt": "Nếu bạn muốn hủy đơn hàng, vui lòng liên hệ chúng tôi trong vòng hai ngày.",
+          "answers": [
+            "If you want to cancel your order please contact us within two days",
+            "If you want to cancel your order please contact us within 2 days",
+            "If you want to cancel the order please contact us within two days",
+            "If you wish to cancel your order please contact us within two days",
+            "If you wish to cancel the order please contact us within two days",
+            "Please contact us within two days if you want to cancel your order",
+            "Please contact us within two days if you wish to cancel your order"
+          ],
+          "modelAnswer": "If you want to cancel your order, please contact us within two days.",
+          "hint": "TOEIC: mệnh lệnh ở vế kết quả"
+        },
+        {
+          "prompt": "Nếu bạn uống nước lạnh khi đang ra mồ hôi, bạn có thể bị đau họng.",
+          "answers": [
+            "If you drink cold water when you are sweating you can get a sore throat",
+            "If you drink cold water when you are sweating you may get a sore throat",
+            "If you drink cold water while you are sweating you can get a sore throat",
+            "If you drink cold water when you sweat you can get a sore throat",
+            "If you drink cold water when you sweat you may get a sore throat",
+            "If you drink cold water while you are sweating you may get a sore throat",
+            "If you drink cold water when you are sweating you might get a sore throat",
+            "If you drink cold water when you sweat you might get a sore throat",
+            "If you drink cold water when you are sweating you can have a sore throat",
+            "If you drink cold water when you are sweating you may have a sore throat"
+          ],
+          "modelAnswer": "If you drink cold water when you are sweating, you may get a sore throat.",
+          "hint": "may / can ở vế kết quả"
+        },
+        {
+          "prompt": "Nếu bạn không hiểu câu hỏi, hãy hỏi giám khảo.",
+          "answers": [
+            "If you don’t understand the question ask the examiner",
+            "If you do not understand the question ask the examiner",
+            "If you don't understand the question ask the examiner",
+            "If you don’t understand the question you can ask the examiner",
+            "If you do not understand the question you can ask the examiner",
+            "If you don’t understand the question you should ask the examiner",
+            "If you do not understand the question you should ask the examiner",
+            "If you don’t understand the question please ask the examiner",
+            "If you do not understand the question please ask the examiner"
+          ],
+          "modelAnswer": "If you don’t understand the question, ask the examiner.",
+          "hint": "mệnh lệnh ở vế kết quả"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS và TOEIC",
+      "instruction": "Viết rồi so với câu mẫu. Tự kiểm tra: vế if dùng hiện tại đơn (không có will)? Vế kết quả đúng loại 0 hoặc loại 1? Có dấu phẩy khi if đứng đầu câu?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 3: What will happen if more people work from home? Trả lời 3 đến 4 câu có ít nhất hai câu điều kiện loại 1.",
+          "rubric": "Hai câu If + hiện tại đơn, will + V; nêu cả lợi ích và bất lợi; không dùng will trong vế if.",
+          "sample": "If more people work from home, traffic will become lighter and the air will be cleaner. However, if employees never meet in person, they may feel lonely. Companies will need to organise online activities if they want to keep their teams close."
+        },
+        {
+          "prompt": "IELTS Writing Task 2: Viết 3 câu nêu hậu quả nếu thành phố không xử lý rác thải nhựa (loại 1).",
+          "rubric": "Có if + hiện tại đơn, will + V; từ vựng chủ đề môi trường (pollution, damage, ocean, wildlife).",
+          "sample": "If cities do not reduce plastic waste, the oceans will become more polluted. If this continues, many sea animals will die. Governments will face higher cleaning costs unless they act now."
+        },
+        {
+          "prompt": "TOEIC Part 6: Viết thông báo ngắn 3 câu cho nhân viên về giờ làm khi có bão, dùng If và Unless.",
+          "rubric": "Có một câu if, một câu unless; vế kết quả dùng will hoặc mệnh lệnh; giọng lịch sự, trang trọng.",
+          "sample": "If a typhoon warning is issued, the office will close at noon. Please work from home unless your manager asks you to come in. If you have any questions, contact the HR department."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án kiểu TOEIC Part 5 và IELTS",
+      "instruction": "Chia động từ trong ngoặc hoặc điền unless / if.",
+      "items": [
+        {
+          "prompt": "The warranty will be void ___ the product is opened by an unauthorised person.",
+          "answers": [
+            "if",
+            "once",
+            "when"
+          ],
+          "explanation": "if/once/when the product is opened → bảo hành mất hiệu lực."
+        },
+        {
+          "prompt": "Unless the board ___ (approve) the plan this week, the project will be delayed.",
+          "answers": [
+            "approves"
+          ],
+          "explanation": "Unless + hiện tại đơn."
+        },
+        {
+          "prompt": "If the shipment ___ (not / arrive) by Monday, we will contact the supplier.",
+          "answers": [
+            "doesn’t arrive",
+            "doesn't arrive",
+            "does not arrive"
+          ],
+          "explanation": "the shipment = it → doesn’t arrive."
+        },
+        {
+          "prompt": "If the number of cars ___ (continue) to rise, air pollution will get worse.",
+          "answers": [
+            "continues"
+          ],
+          "explanation": "the number = it → continues."
+        },
+        {
+          "prompt": "Employees ___ (receive) a bonus if they exceed the sales target.",
+          "answers": [
+            "will receive",
+            "’ll receive",
+            "'ll receive",
+            "will get"
+          ],
+          "explanation": "Kết quả loại 1: will receive."
+        },
+        {
+          "prompt": "___ you register before 1 May, you will not be eligible for the discount.",
+          "answers": [
+            "Unless"
+          ],
+          "explanation": "Unless you register = if you don’t register."
+        }
+      ]
+    }
+  ]
+}

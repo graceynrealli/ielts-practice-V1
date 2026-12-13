@@ -1,0 +1,1050 @@
+{
+  "id": "b1-30-qua-khu-tiep-dien",
+  "slug": "qua-khu-tiep-dien",
+  "title": "Bài 30: Quá khứ tiếp diễn và when / while",
+  "level": "B1",
+  "order": 30,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Quá khứ tiếp diễn: “đang làm” vào một lúc trong quá khứ",
+      "body": "Past continuous. Hãy hình dung một **bức ảnh chụp giữa chừng** của quá khứ: lúc 8 giờ tối qua, bạn **đang** nấu ăn, em bạn **đang** xem TV. Việc chưa kết thúc, đang diễn ra.\nCông thức: **was / were + V-ing**. Tiếng Việt dùng “đang”, “lúc đó đang”."
+    },
+    {
+      "type": "table",
+      "title": "Công thức",
+      "headers": [
+        "Dạng",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Khẳng định",
+          "S + **was / were** + V-ing",
+          "I **was cooking** at eight o’clock."
+        ],
+        [
+          "Phủ định",
+          "S + **wasn’t / weren’t** + V-ing",
+          "They **weren’t listening**."
+        ],
+        [
+          "Câu hỏi",
+          "**Was / Were** + S + V-ing…?",
+          "**Were** you **working** at that time?"
+        ],
+        [
+          "Wh-",
+          "Wh- + was/were + S + V-ing?",
+          "What **were** you **doing**?"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Was hay were?",
+      "body": "**I, he, she, it** đi với **was**. **You, we, they** đi với **were**. Đừng quên V-ing: “I was cook” là sai."
+    },
+    {
+      "type": "text",
+      "title": "Cách dùng 1: Việc đang diễn ra tại một thời điểm xác định",
+      "body": "Có mốc giờ hoặc thời điểm cụ thể: **at 8 p.m. yesterday, at that moment, this time last week**."
+    },
+    {
+      "type": "example",
+      "en": "At 8 p.m. yesterday, I was studying English.",
+      "vi": "Lúc 8 giờ tối qua, tôi đang học tiếng Anh."
+    },
+    {
+      "type": "example",
+      "en": "What were you doing at that time?",
+      "vi": "Lúc đó bạn đang làm gì?"
+    },
+    {
+      "type": "example",
+      "en": "This time last year, we were living in Hue.",
+      "vi": "Giờ này năm ngoái, chúng tôi đang sống ở Huế."
+    },
+    {
+      "type": "text",
+      "title": "Cách dùng 2: Một việc đang diễn ra thì một việc khác xen vào",
+      "body": "Việc **dài, nền** dùng quá khứ tiếp diễn. Việc **ngắn, xen vào** dùng quá khứ đơn. Nối bằng **when** hoặc **while**."
+    },
+    {
+      "type": "example",
+      "en": "I was walking home when it started to rain.",
+      "vi": "Tôi đang đi bộ về nhà thì trời bắt đầu mưa.",
+      "note": "walking = dài; started = ngắn xen vào"
+    },
+    {
+      "type": "example",
+      "en": "While she was cooking, the phone rang.",
+      "vi": "Trong lúc cô ấy đang nấu ăn thì điện thoại reo."
+    },
+    {
+      "type": "example",
+      "en": "The manager came in while we were having a meeting.",
+      "vi": "Quản lý bước vào khi chúng tôi đang họp."
+    },
+    {
+      "type": "text",
+      "title": "Cách dùng 3: Hai việc cùng diễn ra song song",
+      "body": "Dùng **while** nối hai việc **đang** xảy ra cùng lúc, cả hai đều tiếp diễn."
+    },
+    {
+      "type": "example",
+      "en": "While I was cooking, my brother was watching TV.",
+      "vi": "Trong lúc tôi nấu ăn thì em trai tôi xem TV."
+    },
+    {
+      "type": "example",
+      "en": "She was typing while he was talking on the phone.",
+      "vi": "Cô ấy đang gõ máy trong lúc anh ấy nói điện thoại."
+    },
+    {
+      "type": "table",
+      "title": "When hay while?",
+      "headers": [
+        "",
+        "when",
+        "while"
+      ],
+      "rows": [
+        [
+          "Theo sau thường là",
+          "việc **ngắn** (quá khứ đơn) hoặc việc xen vào",
+          "việc **dài** (quá khứ tiếp diễn)"
+        ],
+        [
+          "Công thức hay gặp",
+          "… was V-ing **when** + quá khứ đơn",
+          "**While** + was V-ing, + quá khứ đơn"
+        ],
+        [
+          "Ví dụ",
+          "He was sleeping **when** the alarm rang.",
+          "**While** he was sleeping, the alarm rang."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Mẹo",
+      "body": "Sau **while** thường là **was/were + V-ing**. Sau **when** thường là **quá khứ đơn** (việc xảy ra “bất ngờ”). Hai cách nói trên đều đúng và cùng nghĩa."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Speaking Part 2:** kể chuyện quá khứ (“Describe a memorable day”): dùng tiếp diễn để dựng bối cảnh (“It was raining and we were waiting for the bus”), rồi đơn để kể biến cố. **TOEIC Part 4:** thông báo kiểu “While we were upgrading the system, some data was lost.”"
+    },
+    {
+      "type": "text",
+      "title": "Động từ trạng thái vẫn không chia tiếp diễn",
+      "body": "Giống hiện tại tiếp diễn, các động từ **know, like, want, love, believe, understand** dùng quá khứ đơn, không dùng was/were + V-ing."
+    },
+    {
+      "type": "example",
+      "en": "I knew the answer, but I didn’t say anything.",
+      "vi": "Tôi biết đáp án nhưng không nói gì.",
+      "note": "không nói: I was knowing"
+    },
+    {
+      "type": "table",
+      "title": "Từ hay gặp khi thi (cấp B1)",
+      "headers": [
+        "Từ / cụm",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "at that moment",
+          "vào lúc đó",
+          "At that moment, the lights went out."
+        ],
+        [
+          "suddenly",
+          "đột nhiên",
+          "Suddenly, someone knocked on the door."
+        ],
+        [
+          "meanwhile",
+          "trong khi đó",
+          "Meanwhile, my sister was packing."
+        ],
+        [
+          "as",
+          "khi, trong lúc (= while)",
+          "As I was leaving, the phone rang."
+        ],
+        [
+          "all day / all evening",
+          "suốt ngày / suốt tối",
+          "I was working all day."
+        ],
+        [
+          "wait for",
+          "chờ",
+          "We were waiting for the train."
+        ],
+        [
+          "notice",
+          "nhận thấy",
+          "I noticed that she was crying."
+        ],
+        [
+          "realise",
+          "nhận ra",
+          "I realised I was lost."
+        ],
+        [
+          "be in the middle of",
+          "đang giữa chừng",
+          "I was in the middle of a meeting."
+        ],
+        [
+          "interrupt",
+          "ngắt lời, làm gián đoạn",
+          "Sorry, I didn’t mean to interrupt."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "I was watch TV.",
+          "I was **watching** TV.",
+          "was/were cần V-ing."
+        ],
+        [
+          "They was playing.",
+          "They **were** playing.",
+          "They đi với were."
+        ],
+        [
+          "While I cooked, the phone rang.",
+          "While I **was cooking**, the phone rang.",
+          "Việc dài sau while dùng tiếp diễn."
+        ],
+        [
+          "I was walking when I was seeing a dog.",
+          "I was walking when I **saw** a dog.",
+          "Việc ngắn xen vào dùng quá khứ đơn."
+        ],
+        [
+          "I was knowing him.",
+          "I **knew** him.",
+          "know là động từ trạng thái."
+        ],
+        [
+          "Did you sleep when I called? (đang ngủ)",
+          "**Were you sleeping** when I called?",
+          "Hỏi việc đang diễn ra lúc đó → tiếp diễn."
+        ],
+        [
+          "When I was a child, I was playing in the river every day.",
+          "When I was a child, I **played** in the river every day.",
+          "Thói quen quá khứ lặp lại dùng quá khứ đơn."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Ý",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Đang làm lúc ấy",
+          "S + was/were + V-ing",
+          "I was reading at 9 p.m."
+        ],
+        [
+          "Việc dài + việc ngắn xen",
+          "was/were V-ing **when** V2",
+          "I was reading when she called."
+        ],
+        [
+          "Trong lúc",
+          "**While** was/were V-ing, V2",
+          "While I was reading, she called."
+        ],
+        [
+          "Hai việc song song",
+          "**While** … was V-ing, … was V-ing",
+          "He was cooking while I was cleaning."
+        ],
+        [
+          "Phủ định",
+          "wasn’t / weren’t + V-ing",
+          "We weren’t working."
+        ],
+        [
+          "Câu hỏi",
+          "Was/Were + S + V-ing?",
+          "Were you sleeping?"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Ghi nhớ",
+      "body": "**Was/were + V-ing** cho việc đang diễn ra trong quá khứ (nền, bối cảnh). **Quá khứ đơn** cho việc ngắn xen vào hoặc việc đã xong. **While** + tiếp diễn, **when** + quá khứ đơn."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Chạm vào động từ tiếp diễn",
+      "instruction": "Chạm vào từ was hoặc were trong câu.",
+      "items": [
+        {
+          "sentence": "I was cooking when she called.",
+          "answerIndex": 1,
+          "explanation": "was + V-ing: đang nấu (quá khứ tiếp diễn)."
+        },
+        {
+          "sentence": "They were watching TV at eight.",
+          "answerIndex": 1,
+          "explanation": "They đi với were."
+        },
+        {
+          "sentence": "While he was sleeping, it rained.",
+          "answerIndex": 2,
+          "explanation": "was sleeping: việc dài, đang diễn ra."
+        },
+        {
+          "sentence": "We were waiting for the bus.",
+          "answerIndex": 1,
+          "explanation": "We + were + V-ing."
+        },
+        {
+          "sentence": "She was reading when I arrived.",
+          "answerIndex": 1,
+          "explanation": "She + was + V-ing."
+        },
+        {
+          "sentence": "You were talking loudly.",
+          "answerIndex": 1,
+          "explanation": "You + were."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Was/were, when/while",
+      "instruction": "Chọn đáp án đúng.",
+      "items": [
+        {
+          "prompt": "I ___ studying at nine o’clock last night.",
+          "options": [
+            "was",
+            "were",
+            "am"
+          ],
+          "answer": 0,
+          "explanation": "I + was + V-ing."
+        },
+        {
+          "prompt": "They ___ playing football at that time.",
+          "options": [
+            "was",
+            "were",
+            "are"
+          ],
+          "answer": 1,
+          "explanation": "They + were."
+        },
+        {
+          "prompt": "I was walking home ___ it started to rain.",
+          "options": [
+            "when",
+            "while",
+            "during"
+          ],
+          "answer": 0,
+          "explanation": "started to rain là việc ngắn xen vào → when."
+        },
+        {
+          "prompt": "___ she was cooking, the phone rang.",
+          "options": [
+            "During",
+            "While",
+            "Because"
+          ],
+          "answer": 1,
+          "explanation": "was cooking là việc dài → while."
+        },
+        {
+          "prompt": "What ___ you doing at 7 p.m.?",
+          "options": [
+            "was",
+            "were",
+            "did"
+          ],
+          "answer": 1,
+          "explanation": "You + were."
+        },
+        {
+          "prompt": "He ___ watching TV when the lights went out.",
+          "options": [
+            "was",
+            "were",
+            "is"
+          ],
+          "answer": 0,
+          "explanation": "He + was."
+        },
+        {
+          "prompt": "While I ___ reading, my sister was cooking.",
+          "options": [
+            "am",
+            "was",
+            "were"
+          ],
+          "answer": 1,
+          "explanation": "I + was reading."
+        },
+        {
+          "prompt": "She ___ the answer, so she didn’t ask.",
+          "options": [
+            "was knowing",
+            "knew",
+            "was know"
+          ],
+          "answer": 1,
+          "explanation": "know là động từ trạng thái → knew."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: was/were + V-ing",
+      "instruction": "Gõ cả cụm was/were + V-ing cho động từ trong ngoặc.",
+      "items": [
+        {
+          "prompt": "I ___ (read) at nine o’clock.",
+          "answers": [
+            "was reading"
+          ],
+          "explanation": "I + was + V-ing."
+        },
+        {
+          "prompt": "They ___ (play) football.",
+          "answers": [
+            "were playing"
+          ],
+          "explanation": "They + were + V-ing."
+        },
+        {
+          "prompt": "She ___ (not / sleep) at that time.",
+          "answers": [
+            "wasn’t sleeping",
+            "wasn't sleeping",
+            "was not sleeping"
+          ],
+          "explanation": "Phủ định: wasn’t sleeping."
+        },
+        {
+          "prompt": "We ___ (wait) for the bus.",
+          "answers": [
+            "were waiting"
+          ],
+          "explanation": "We + were."
+        },
+        {
+          "prompt": "He ___ (watch) TV when I came in.",
+          "answers": [
+            "was watching"
+          ],
+          "explanation": "He + was watching."
+        },
+        {
+          "prompt": "What ___ (you / do) at eight?",
+          "answers": [
+            "were you doing"
+          ],
+          "explanation": "What were you doing?"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền vào đoạn kể chuyện (IELTS Speaking Part 2)",
+      "instruction": "Một thí sinh kể về ngày mất điện. Chia động từ trong ngoặc: quá khứ đơn hoặc quá khứ tiếp diễn. Chỉ viết phần còn thiếu.",
+      "items": [
+        {
+          "prompt": "It was Saturday evening and I ___ (cook) dinner for my family.",
+          "answers": [
+            "was cooking"
+          ],
+          "explanation": "Dựng bối cảnh → was cooking."
+        },
+        {
+          "prompt": "My father ___ (watch) the news in the living room.",
+          "answers": [
+            "was watching"
+          ],
+          "explanation": "Việc đang diễn ra cùng lúc → was watching."
+        },
+        {
+          "prompt": "Suddenly, all the lights ___ (go) out.",
+          "answers": [
+            "went"
+          ],
+          "explanation": "Suddenly: việc ngắn xen vào → went."
+        },
+        {
+          "prompt": "I ___ (not / see) anything, so I called out to my brother.",
+          "answers": [
+            "didn’t see",
+            "didn't see",
+            "did not see",
+            "couldn’t see",
+            "could not see",
+            "couldn't see"
+          ],
+          "explanation": "Kết quả của việc mất điện: quá khứ đơn."
+        },
+        {
+          "prompt": "While we ___ (look) for candles, the neighbours knocked on the door.",
+          "answers": [
+            "were looking"
+          ],
+          "explanation": "While + were looking."
+        },
+        {
+          "prompt": "They ___ (carry) a big torch and they offered to help.",
+          "answers": [
+            "were carrying",
+            "carried"
+          ],
+          "explanation": "Mô tả lúc đó: were carrying (hoặc carried)."
+        },
+        {
+          "prompt": "We ___ (eat) dinner by candlelight when the power came back.",
+          "answers": [
+            "were eating"
+          ],
+          "explanation": "were eating khi điện sáng lại."
+        },
+        {
+          "prompt": "I ___ (realise) that it was one of the best evenings of the year.",
+          "answers": [
+            "realised",
+            "realized"
+          ],
+          "explanation": "Việc xảy ra sau cùng → realised."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu",
+      "instruction": "Sắp xếp các từ thành câu đúng.",
+      "items": [
+        {
+          "prompt": "Tôi đang đi bộ về nhà thì trời mưa.",
+          "words": [
+            "I",
+            "was",
+            "walking",
+            "home",
+            "when",
+            "it",
+            "rained"
+          ],
+          "answer": "I was walking home when it rained",
+          "explanation": "V dài trước, when + V ngắn."
+        },
+        {
+          "prompt": "Trong lúc cô ấy đang nấu ăn, điện thoại reo.",
+          "words": [
+            "While",
+            "was",
+            "cooking",
+            "she",
+            "the",
+            "phone",
+            "rang"
+          ],
+          "answer": "While she was cooking the phone rang",
+          "explanation": "While + was cooking, quá khứ đơn.",
+          "alsoAccept": [
+            "The phone rang while she was cooking"
+          ]
+        },
+        {
+          "prompt": "Lúc 8 giờ tối qua bạn đang làm gì?",
+          "words": [
+            "were",
+            "What",
+            "you",
+            "doing",
+            "at",
+            "8",
+            "p.m.",
+            "yesterday"
+          ],
+          "answer": "What were you doing at 8 p.m. yesterday",
+          "explanation": "What were you doing…?"
+        },
+        {
+          "prompt": "Họ không nghe khi giáo viên đang nói.",
+          "words": [
+            "They",
+            "weren’t",
+            "listening",
+            "when",
+            "the",
+            "teacher",
+            "was",
+            "talking"
+          ],
+          "answer": "They weren’t listening when the teacher was talking",
+          "explanation": "Phủ định: weren’t listening."
+        },
+        {
+          "prompt": "Anh ấy đang ngủ thì chuông báo thức reo.",
+          "words": [
+            "He",
+            "sleeping",
+            "was",
+            "the",
+            "when",
+            "alarm",
+            "rang"
+          ],
+          "answer": "He was sleeping when the alarm rang",
+          "explanation": "was sleeping + when + rang."
+        },
+        {
+          "prompt": "Tôi đang nấu ăn còn em trai tôi đang xem TV.",
+          "words": [
+            "was",
+            "I",
+            "cooking",
+            "while",
+            "my",
+            "brother",
+            "was",
+            "watching",
+            "TV"
+          ],
+          "answer": "I was cooking while my brother was watching TV",
+          "explanation": "Hai việc song song với while.",
+          "alsoAccept": [
+            "My brother was watching TV while I was cooking"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa.",
+      "items": [
+        {
+          "sentence": "I was watch TV when she called.",
+          "wrongIndex": 2,
+          "correction": "watching",
+          "explanation": "was + V-ing.",
+          "accepted": [
+            "watching",
+            "I was watching TV when she called."
+          ]
+        },
+        {
+          "sentence": "They was playing football at that time.",
+          "wrongIndex": 1,
+          "correction": "were",
+          "explanation": "They → were.",
+          "accepted": [
+            "were",
+            "They were playing football at that time."
+          ]
+        },
+        {
+          "sentence": "While I cooked, the phone rang.",
+          "wrongIndex": 2,
+          "correction": "was cooking",
+          "explanation": "Việc dài sau while dùng was cooking.",
+          "accepted": [
+            "was cooking",
+            "While I was cooking, the phone rang."
+          ]
+        },
+        {
+          "sentence": "I was walking when I was seeing an accident.",
+          "wrongIndex": 6,
+          "correction": "saw",
+          "explanation": "Việc ngắn xen vào → saw.",
+          "accepted": [
+            "saw",
+            "was walking when I saw",
+            "I was walking when I saw an accident."
+          ],
+          "alsoWrong": [
+            {
+              "index": 5,
+              "correction": "saw",
+              "accepted": [
+                "saw",
+                "was walking when I saw",
+                "I was walking when I saw an accident."
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": "She was knowing the answer.",
+          "wrongIndex": 2,
+          "correction": "knew",
+          "explanation": "know là động từ trạng thái → knew.",
+          "accepted": [
+            "knew",
+            "She knew the answer."
+          ],
+          "alsoWrong": [
+            {
+              "index": 1,
+              "correction": "knew",
+              "accepted": [
+                "knew",
+                "She knew the answer."
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": "Were you sleep when I called?",
+          "wrongIndex": 2,
+          "correction": "sleeping",
+          "explanation": "Were + you + V-ing.",
+          "accepted": [
+            "sleeping",
+            "Were you sleeping when I called?"
+          ]
+        },
+        {
+          "sentence": "He was cooking while I were cleaning.",
+          "wrongIndex": 5,
+          "correction": "was",
+          "explanation": "I → was.",
+          "accepted": [
+            "was",
+            "He was cooking while I was cleaning."
+          ]
+        },
+        {
+          "sentence": "When I was a child, I was playing in the river every day.",
+          "wrongIndex": 7,
+          "correction": "played",
+          "explanation": "Thói quen lặp lại ở quá khứ → quá khứ đơn: played.",
+          "accepted": [
+            "played",
+            "When I was a child, I played in the river every day."
+          ],
+          "alsoWrong": [
+            {
+              "index": 6,
+              "correction": "played",
+              "accepted": [
+                "played",
+                "When I was a child, I played in the river every day."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: quá khứ đơn hay tiếp diễn",
+      "instruction": "Chia động từ trong ngoặc.",
+      "items": [
+        {
+          "prompt": "I ___ (walk) in the park when I saw an old friend.",
+          "answers": [
+            "was walking"
+          ],
+          "explanation": "Việc dài: was walking."
+        },
+        {
+          "prompt": "She ___ (break) her arm while she was skiing.",
+          "answers": [
+            "broke"
+          ],
+          "explanation": "Việc ngắn xen vào: broke."
+        },
+        {
+          "prompt": "At 7 p.m. last night, we ___ (have) dinner.",
+          "answers": [
+            "were having"
+          ],
+          "explanation": "Mốc 7 p.m. → were having."
+        },
+        {
+          "prompt": "The phone ___ (ring) while he was taking a shower.",
+          "answers": [
+            "rang"
+          ],
+          "explanation": "rang là việc ngắn."
+        },
+        {
+          "prompt": "They ___ (talk) when the teacher came in.",
+          "answers": [
+            "were talking"
+          ],
+          "explanation": "Đang nói chuyện thì giáo viên vào."
+        },
+        {
+          "prompt": "I ___ (not / understand) the question, so I stayed silent.",
+          "answers": [
+            "didn’t understand",
+            "didn't understand",
+            "did not understand"
+          ],
+          "explanation": "understand là động từ trạng thái."
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch câu dài",
+      "instruction": "Dịch sang tiếng Anh. Chọn quá khứ đơn hay tiếp diễn cho từng vế. Viết tắt hay viết đủ đều được.",
+      "items": [
+        {
+          "prompt": "Tôi đang đợi xe buýt thì một người lạ đến hỏi đường.",
+          "answers": [
+            "I was waiting for the bus when a stranger came and asked me for directions",
+            "I was waiting for the bus when a stranger came up and asked me for directions",
+            "I was waiting for the bus when a stranger asked me for directions",
+            "I was waiting for the bus when a stranger asked me the way",
+            "I was waiting for the bus when a stranger came to ask me for directions",
+            "I was waiting for a bus when a stranger came and asked me for directions",
+            "I was waiting for a bus when a stranger asked me for directions"
+          ],
+          "modelAnswer": "I was waiting for the bus when a stranger asked me for directions.",
+          "hint": "was waiting / asked"
+        },
+        {
+          "prompt": "Trong lúc mẹ tôi đang nấu ăn thì bố tôi đang sửa xe.",
+          "answers": [
+            "While my mother was cooking my father was repairing the car",
+            "While my mother was cooking my father was fixing the car",
+            "While my mother was cooking my father was repairing his car",
+            "While my mother was cooking my father was fixing his car",
+            "While my mum was cooking my dad was repairing the car",
+            "While my mum was cooking my dad was fixing the car",
+            "My mother was cooking while my father was repairing the car",
+            "My mother was cooking while my father was fixing the car"
+          ],
+          "modelAnswer": "While my mother was cooking, my father was repairing the car.",
+          "hint": "hai việc song song"
+        },
+        {
+          "prompt": "Khi tôi đến văn phòng, cuộc họp đã bắt đầu rồi và mọi người đang thảo luận kế hoạch mới.",
+          "answers": [
+            "When I arrived at the office the meeting had already started and everyone was discussing the new plan",
+            "When I arrived at the office the meeting had already started and everybody was discussing the new plan",
+            "When I arrived at the office the meeting had started and everyone was discussing the new plan",
+            "When I got to the office the meeting had already started and everyone was discussing the new plan",
+            "When I got to the office the meeting had started and everyone was discussing the new plan"
+          ],
+          "modelAnswer": "When I arrived at the office, the meeting had already started and everyone was discussing the new plan.",
+          "hint": "Chỉ cần nhớ was discussing; had already started là nâng cao"
+        },
+        {
+          "prompt": "Lúc điện thoại reo, tôi đang họp nên không nghe máy được.",
+          "answers": [
+            "I was in a meeting when the phone rang so I couldn’t answer it",
+            "I was in a meeting when the phone rang so I could not answer it",
+            "I was in a meeting when the phone rang so I couldn't answer it",
+            "I was having a meeting when the phone rang so I couldn’t answer it",
+            "I was having a meeting when the phone rang so I couldn't answer it",
+            "I was having a meeting when the phone rang so I could not answer it",
+            "I was in a meeting when the phone rang so I couldn’t answer",
+            "I was in a meeting when my phone rang so I couldn’t answer it",
+            "I was in a meeting when my phone rang so I couldn't answer it"
+          ],
+          "modelAnswer": "I was in a meeting when the phone rang, so I couldn’t answer it.",
+          "hint": "was in a meeting"
+        },
+        {
+          "prompt": "Chúng tôi đang chuyển dữ liệu sang hệ thống mới thì máy chủ bị hỏng.",
+          "answers": [
+            "We were transferring the data to the new system when the server crashed",
+            "We were transferring the data to the new system when the server broke down",
+            "We were moving the data to the new system when the server crashed",
+            "We were moving the data to the new system when the server broke down",
+            "We were transferring data to the new system when the server crashed",
+            "We were transferring data to the new system when the server broke down",
+            "We were transferring the data to a new system when the server crashed"
+          ],
+          "modelAnswer": "We were transferring the data to the new system when the server crashed.",
+          "hint": "TOEIC: thông báo sự cố"
+        },
+        {
+          "prompt": "Hôm qua trời mưa to nên chúng tôi ở nhà và xem phim cả buổi tối.",
+          "answers": [
+            "It was raining heavily yesterday so we stayed at home and watched films all evening",
+            "It was raining heavily yesterday so we stayed at home and watched movies all evening",
+            "It was raining hard yesterday so we stayed at home and watched films all evening",
+            "It was raining hard yesterday so we stayed at home and watched movies all evening",
+            "It was raining heavily yesterday so we stayed home and watched films all evening",
+            "It was raining heavily yesterday so we stayed home and watched movies all evening",
+            "It rained heavily yesterday so we stayed at home and watched films all evening",
+            "It rained heavily yesterday so we stayed at home and watched movies all evening"
+          ],
+          "modelAnswer": "It was raining heavily yesterday, so we stayed at home and watched films all evening.",
+          "hint": "was raining + quá khứ đơn"
+        },
+        {
+          "prompt": "Tôi biết cô ấy đang nói dối vì cô ấy không nhìn vào mắt tôi.",
+          "answers": [
+            "I knew she was lying because she wasn’t looking me in the eye",
+            "I knew she was lying because she was not looking me in the eye",
+            "I knew she was lying because she didn’t look me in the eye",
+            "I knew that she was lying because she wasn’t looking me in the eye",
+            "I knew that she was lying because she was not looking me in the eye",
+            "I knew she was lying because she wasn't looking me in the eye"
+          ],
+          "modelAnswer": "I knew she was lying because she wasn’t looking me in the eye.",
+          "hint": "knew (trạng thái) / was lying"
+        },
+        {
+          "prompt": "Khi tôi còn nhỏ, tôi chơi ở sông mỗi ngày, và hôm đó tôi đang bơi thì thấy một con cá lớn.",
+          "answers": [
+            "When I was a child I played in the river every day and that day I was swimming when I saw a big fish",
+            "When I was a child I played in the river every day and that day I was swimming when I saw a huge fish",
+            "When I was young I played in the river every day and that day I was swimming when I saw a big fish",
+            "When I was little I played in the river every day and that day I was swimming when I saw a big fish",
+            "When I was a child I played in the river every day and one day I was swimming when I saw a big fish",
+            "When I was a child I played in the river every day and one day I was swimming when I saw a huge fish",
+            "When I was a child I played in the river every day and on that day I was swimming when I saw a big fish"
+          ],
+          "modelAnswer": "When I was a child, I played in the river every day, and that day I was swimming when I saw a big fish.",
+          "hint": "thói quen: played / việc đang làm: was swimming"
+        },
+        {
+          "prompt": "Anh ấy không nghe thấy tiếng chuông vì anh ấy đang đeo tai nghe.",
+          "answers": [
+            "He didn’t hear the bell because he was wearing headphones",
+            "He didn’t hear the bell because he was wearing earphones",
+            "He didn’t hear the bell because he was wearing his headphones",
+            "He did not hear the bell because he was wearing headphones",
+            "He did not hear the bell because he was wearing his headphones",
+            "He did not hear the bell because he was wearing earphones",
+            "He couldn’t hear the bell because he was wearing headphones",
+            "He couldn’t hear the bell because he was wearing earphones",
+            "He couldn’t hear the bell because he was wearing his headphones",
+            "He didn't hear the bell because he was wearing headphones"
+          ],
+          "modelAnswer": "He didn’t hear the bell because he was wearing headphones.",
+          "hint": "didn’t hear / was wearing"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Kể chuyện kiểu IELTS",
+      "instruction": "Viết rồi so với câu mẫu. Tự kiểm tra: tiếp diễn dựng bối cảnh, quá khứ đơn kể biến cố, dùng đúng when/while, không chia tiếp diễn với động từ trạng thái.",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 2: Describe a time when something unexpected happened. Viết 4 đến 5 câu, có ít nhất hai câu was/were + V-ing và hai câu quá khứ đơn.",
+          "rubric": "Có bối cảnh (was/were + V-ing) và biến cố (V2) nối bằng when/while; thì đúng; đủ chi tiết (ở đâu, khi nào, cảm xúc).",
+          "sample": "Last summer I was waiting for a train at the station when I realised I had lost my bag. I was talking to my friend, so I wasn’t paying attention. I ran back to the café, and the waiter was holding my bag in his hand. I felt very relieved."
+        },
+        {
+          "prompt": "IELTS Speaking Part 1: What were you doing at this time yesterday? Trả lời 2 đến 3 câu.",
+          "rubric": "Có at this time yesterday + was/were + V-ing; chủ ngữ đúng với was/were.",
+          "sample": "At this time yesterday I was having lunch with my coworkers. We were talking about our weekend plans, and my friend was showing us photos of her trip."
+        },
+        {
+          "prompt": "TOEIC Part 4: Viết 3 câu thông báo cho khách hàng về sự cố: một việc đang diễn ra thì hệ thống gặp lỗi (when/while).",
+          "rubric": "Có while + was/were + V-ing; có quá khứ đơn cho sự cố (crashed, stopped, went down); giọng lịch sự.",
+          "sample": "While we were updating our website yesterday, the system crashed. Many customers were trying to place orders at that time. We apologise for the inconvenience and are working to fix the problem."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án kiểu TOEIC Part 5 và IELTS",
+      "instruction": "Chia động từ trong ngoặc: quá khứ đơn hoặc quá khứ tiếp diễn.",
+      "items": [
+        {
+          "prompt": "While the technicians ___ (upgrade) the network, the server suddenly shut down.",
+          "answers": [
+            "were upgrading"
+          ],
+          "explanation": "While + were upgrading."
+        },
+        {
+          "prompt": "The CEO ___ (give) a presentation when the projector stopped working.",
+          "answers": [
+            "was giving"
+          ],
+          "explanation": "Việc đang diễn ra thì máy chiếu hỏng."
+        },
+        {
+          "prompt": "As I ___ (leave) the office, I noticed a message from the client.",
+          "answers": [
+            "was leaving"
+          ],
+          "explanation": "As = while → was leaving."
+        },
+        {
+          "prompt": "Many shoppers ___ (queue) outside when the store finally opened.",
+          "answers": [
+            "were queuing",
+            "were queueing",
+            "were waiting"
+          ],
+          "explanation": "Đang xếp hàng thì cửa hàng mở."
+        },
+        {
+          "prompt": "She ___ (not / pay) attention, so she missed the announcement.",
+          "answers": [
+            "wasn’t paying",
+            "wasn't paying",
+            "was not paying"
+          ],
+          "explanation": "was not paying attention."
+        },
+        {
+          "prompt": "What ___ (you / do) when the fire alarm went off?",
+          "answers": [
+            "were you doing"
+          ],
+          "explanation": "What were you doing when…?"
+        }
+      ]
+    }
+  ]
+}
