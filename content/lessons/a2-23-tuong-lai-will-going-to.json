@@ -1,0 +1,1389 @@
+{
+  "id": "a2-23-tuong-lai-will-going-to",
+  "slug": "tuong-lai-will-going-to",
+  "title": "Bài 23: Tương lai với will và be going to",
+  "level": "A2",
+  "order": 23,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Hai cách chính để nói về tương lai",
+      "body": "Tiếng Việt chỉ cần thêm “sẽ, định, sắp”. Tiếng Anh dùng hai cấu trúc phổ biến: **will + động từ nguyên mẫu** và **am / is / are going to + động từ nguyên mẫu**. Nhiều khi dùng cái nào cũng được, nhưng có vài tình huống người bản ngữ chọn một trong hai."
+    },
+    {
+      "type": "table",
+      "title": "So sánh nhanh",
+      "headers": [
+        "",
+        "will",
+        "be going to"
+      ],
+      "rows": [
+        [
+          "Công thức",
+          "S + **will** + V",
+          "S + **am / is / are going to** + V"
+        ],
+        [
+          "Quyết định",
+          "ngay lúc nói",
+          "đã dự định từ trước"
+        ],
+        [
+          "Dự đoán",
+          "theo ý kiến, cảm giác (I think, I believe)",
+          "có bằng chứng ở hiện tại"
+        ],
+        [
+          "Lời hứa, đề nghị, từ chối",
+          "dùng **will**",
+          "không dùng"
+        ],
+        [
+          "Ví dụ",
+          "I’ll help you. I think it will rain.",
+          "I’m going to study abroad. Look at the clouds! It’s going to rain."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "1. Will: quyết định ngay lúc nói",
+      "body": "Bạn vừa quyết định, chưa chuẩn bị từ trước."
+    },
+    {
+      "type": "example",
+      "en": "It’s hot. I’ll open the window.",
+      "vi": "Nóng quá. Để tôi mở cửa sổ.",
+      "note": "quyết định tại chỗ"
+    },
+    {
+      "type": "example",
+      "en": "I’ll have the chicken, please.",
+      "vi": "Cho tôi món gà nhé.",
+      "note": "gọi món"
+    },
+    {
+      "type": "text",
+      "title": "2. Will: lời hứa, đề nghị, dự đoán theo ý kiến",
+      "body": "Dự đoán thường đi với **I think / I believe / probably / maybe / I hope**."
+    },
+    {
+      "type": "example",
+      "en": "I will call you tonight. I promise.",
+      "vi": "Tối nay tôi sẽ gọi cho bạn. Tôi hứa.",
+      "note": "lời hứa"
+    },
+    {
+      "type": "example",
+      "en": "Can I help you? – Yes, thanks. I’ll carry this bag.",
+      "vi": "Tôi giúp được không? – Vâng, cảm ơn. Tôi sẽ xách cái túi này.",
+      "note": "đề nghị"
+    },
+    {
+      "type": "example",
+      "en": "I think people will use more electric cars in the future.",
+      "vi": "Tôi nghĩ người ta sẽ dùng nhiều xe điện hơn trong tương lai.",
+      "note": "dự đoán theo ý kiến"
+    },
+    {
+      "type": "text",
+      "title": "3. Be going to: kế hoạch đã có và dự đoán có bằng chứng",
+      "body": "Dùng khi bạn **đã quyết định từ trước** hoặc **nhìn thấy dấu hiệu** ở hiện tại."
+    },
+    {
+      "type": "example",
+      "en": "I’m going to study abroad next year.",
+      "vi": "Năm sau tôi sẽ đi du học.",
+      "note": "đã dự định"
+    },
+    {
+      "type": "example",
+      "en": "We are going to move to a new apartment in June.",
+      "vi": "Tháng Sáu chúng tôi sẽ chuyển sang căn hộ mới."
+    },
+    {
+      "type": "example",
+      "en": "Look at those black clouds! It’s going to rain.",
+      "vi": "Nhìn mấy đám mây đen kìa! Trời sắp mưa.",
+      "note": "có bằng chứng"
+    },
+    {
+      "type": "text",
+      "title": "Phủ định và câu hỏi",
+      "body": "**Will**: phủ định **won’t** (will not) + V; câu hỏi **Will** + S + V? Trả lời: Yes, I will. / No, I won’t.\n**Be going to**: phủ định **am not / isn’t / aren’t going to** + V; câu hỏi **Am / Is / Are** + S + going to + V? Câu hỏi Wh-: What are you going to do?"
+    },
+    {
+      "type": "example",
+      "en": "She won’t be late.",
+      "vi": "Cô ấy sẽ không muộn đâu."
+    },
+    {
+      "type": "example",
+      "en": "Will you join us tomorrow?",
+      "vi": "Mai bạn tham gia với chúng tôi chứ?",
+      "note": "Yes, I will. / No, I won’t."
+    },
+    {
+      "type": "example",
+      "en": "What are you going to do this weekend?",
+      "vi": "Cuối tuần này bạn định làm gì?"
+    },
+    {
+      "type": "example",
+      "en": "He isn’t going to take the exam.",
+      "vi": "Anh ấy sẽ không dự thi."
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Hiện tại tiếp diễn cũng nói được tương lai",
+      "body": "Khi kế hoạch **đã sắp xếp chắc chắn** (có giờ, có người), người Anh dùng thì hiện tại tiếp diễn: “I’m meeting my teacher at 3 tomorrow.” (bài 14). Bài này tập trung vào will và be going to."
+    },
+    {
+      "type": "table",
+      "title": "Dấu hiệu nhận biết",
+      "headers": [
+        "Cụm thời gian / từ gợi ý",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "**tomorrow**, tonight, next week / month / year",
+          "ngày mai, tối nay, tuần … sau",
+          "I’ll see you tomorrow."
+        ],
+        [
+          "**soon**, later, in two days, in 2030",
+          "sắp, lát nữa, hai ngày nữa, vào năm 2030",
+          "The train will arrive soon."
+        ],
+        [
+          "**I think / I believe / I hope / probably / maybe**",
+          "ý kiến, dự đoán",
+          "I think she will pass the test."
+        ],
+        [
+          "**Look! / Watch out!** (dấu hiệu ngay trước mắt)",
+          "bằng chứng",
+          "Look! He’s going to fall."
+        ],
+        [
+          "**plan to, intend to, want to, decide to**",
+          "kế hoạch",
+          "I’m going to learn French."
+        ],
+        [
+          "**promise, offer, refuse**",
+          "lời hứa, đề nghị, từ chối",
+          "I won’t tell anyone."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Từ hay gặp khi thi",
+      "headers": [
+        "Từ / cụm",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "plan to / intend to",
+          "dự định",
+          "We plan to open a new branch."
+        ],
+        [
+          "expect",
+          "kỳ vọng, dự kiến",
+          "Sales are expected to rise."
+        ],
+        [
+          "forecast / prediction",
+          "dự báo",
+          "The forecast says it will be sunny."
+        ],
+        [
+          "upcoming / next",
+          "sắp tới",
+          "The upcoming conference will begin on Monday."
+        ],
+        [
+          "schedule / arrange",
+          "lên lịch, sắp xếp",
+          "We will schedule a meeting next week."
+        ],
+        [
+          "probably / definitely",
+          "có lẽ / chắc chắn",
+          "She will definitely accept the offer."
+        ],
+        [
+          "in the near future",
+          "trong tương lai gần",
+          "Prices will rise in the near future."
+        ],
+        [
+          "deadline",
+          "hạn chót",
+          "The report will be ready before the deadline."
+        ],
+        [
+          "be due (to)",
+          "dự kiến, đến hạn",
+          "The shipment is due to arrive on Friday."
+        ],
+        [
+          "by + mốc thời gian",
+          "trước, muộn nhất vào",
+          "We will finish by Friday."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Speaking Part 1**: What are you going to do this weekend? Part 3: Do you think cities will change in the future? Trả lời: “I think cities will become more crowded, so more people are going to use public transport.”\n**IELTS Writing Task 1** (dự báo): “The population will reach 12 million by 2030.”\n**TOEIC**: “The meeting will start at nine.” “I’ll send you the file right away.” “The shipment is going to arrive on Friday.”"
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "I will to call you.",
+          "I will call you.",
+          "Sau will là nguyên mẫu, không có to."
+        ],
+        [
+          "She will goes to Hue.",
+          "She will go to Hue.",
+          "Sau will không thêm -s."
+        ],
+        [
+          "I going to visit Hue.",
+          "I am going to visit Hue.",
+          "Thiếu am/is/are."
+        ],
+        [
+          "We are going to bought a car.",
+          "We are going to buy a car.",
+          "Sau going to là nguyên mẫu."
+        ],
+        [
+          "Will you to help me?",
+          "Will you help me?",
+          "Không có to sau will."
+        ],
+        [
+          "He will is late.",
+          "He will be late.",
+          "Sau will cần be."
+        ],
+        [
+          "I will not to go.",
+          "I will not go. / I won’t go.",
+          "Không có to."
+        ],
+        [
+          "Do you will come tomorrow?",
+          "Will you come tomorrow?",
+          "Will tự đảo, không dùng do."
+        ],
+        [
+          "Tomorrow I am go to school.",
+          "Tomorrow I will go (am going to go) to school.",
+          "Tương lai cần will hoặc going to."
+        ],
+        [
+          "I will call you when I will arrive.",
+          "I will call you when I arrive.",
+          "Sau when, vế chỉ thời gian dùng hiện tại, không dùng will."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Dạng",
+        "will",
+        "be going to"
+      ],
+      "rows": [
+        [
+          "Khẳng định",
+          "I **will** call. / I’ll call.",
+          "I **am going to** call."
+        ],
+        [
+          "Phủ định",
+          "I **won’t** call.",
+          "I **am not going to** call."
+        ],
+        [
+          "Câu hỏi",
+          "**Will** you call?",
+          "**Are** you going to call?"
+        ],
+        [
+          "Trả lời ngắn",
+          "Yes, I will. / No, I won’t.",
+          "Yes, I am. / No, I’m not."
+        ],
+        [
+          "Dùng khi",
+          "quyết định ngay, lời hứa, đề nghị, ý kiến",
+          "kế hoạch đã có, bằng chứng"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Ghi nhớ",
+      "body": "**Will + V** (không to, không -s). **Am/is/are going to + V**. Quyết định tại chỗ, lời hứa, ý kiến → **will**. Kế hoạch có sẵn, có dấu hiệu → **going to**."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Nhận biết (rất dễ)",
+      "instruction": "Chạm vào từ báo hiệu tương lai: will, won’t hoặc going (trong going to).",
+      "items": [
+        {
+          "sentence": "I will call you tomorrow.",
+          "answerIndex": 1,
+          "explanation": "Will + call: sẽ gọi."
+        },
+        {
+          "sentence": "She is going to visit Hue next month.",
+          "answerIndex": 2,
+          "explanation": "Is going to + visit: kế hoạch."
+        },
+        {
+          "sentence": "It will rain tonight.",
+          "answerIndex": 1,
+          "explanation": "Will + rain: dự đoán."
+        },
+        {
+          "sentence": "We are going to buy a new car.",
+          "answerIndex": 2,
+          "explanation": "Are going to + buy."
+        },
+        {
+          "sentence": "Will you help me with this report?",
+          "answerIndex": 0,
+          "explanation": "Will đứng đầu câu hỏi."
+        },
+        {
+          "sentence": "He won’t be late.",
+          "answerIndex": 1,
+          "explanation": "Won’t = will not."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Chọn đáp án đúng (dễ)",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "I ___ call you tomorrow.",
+          "options": [
+            "will",
+            "wills",
+            "will to"
+          ],
+          "answer": 0,
+          "explanation": "Will + V nguyên mẫu, không to."
+        },
+        {
+          "prompt": "She ___ visit Hue next month.",
+          "options": [
+            "is going to",
+            "going to",
+            "will going"
+          ],
+          "answer": 0,
+          "explanation": "She + is going to + V."
+        },
+        {
+          "prompt": "We ___ be late. (không)",
+          "options": [
+            "don’t",
+            "won’t",
+            "aren’t"
+          ],
+          "answer": 1,
+          "explanation": "Won’t + be."
+        },
+        {
+          "prompt": "___ you help me with this report tomorrow?",
+          "options": [
+            "Will",
+            "Are",
+            "Do"
+          ],
+          "answer": 0,
+          "explanation": "Will + S + V?"
+        },
+        {
+          "prompt": "He is going to ___ a new job.",
+          "options": [
+            "get",
+            "gets",
+            "got"
+          ],
+          "answer": 0,
+          "explanation": "Sau going to là nguyên mẫu."
+        },
+        {
+          "prompt": "I ___ going to study abroad next year.",
+          "options": [
+            "am",
+            "will",
+            "do"
+          ],
+          "answer": 0,
+          "explanation": "I + am going to."
+        },
+        {
+          "prompt": "They ___ to travel to Japan next spring.",
+          "options": [
+            "are going",
+            "will going",
+            "going"
+          ],
+          "answer": 0,
+          "explanation": "They + are going to."
+        },
+        {
+          "prompt": "Wait! I ___ help you with that bag. (quyết định lúc nói)",
+          "options": [
+            "will",
+            "wills",
+            "helps"
+          ],
+          "answer": 0,
+          "explanation": "Quyết định ngay lúc nói → will + V."
+        },
+        {
+          "prompt": "What ___ you going to do this weekend?",
+          "options": [
+            "are",
+            "will",
+            "do"
+          ],
+          "answer": 0,
+          "explanation": "What + are + you + going to?"
+        },
+        {
+          "prompt": "She ___ come to the party. (nói tắt của will not)",
+          "options": [
+            "won’t",
+            "doesn’t",
+            "isn’t"
+          ],
+          "answer": 0,
+          "explanation": "Won’t = will not."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền đoạn văn: kế hoạch cuối tuần của Lan và Nam",
+      "instruction": "Gõ cả cụm theo yêu cầu trong ngoặc (will hoặc be going to). Câu có ví dụ về lời hứa, quyết định lúc nói và dự báo.",
+      "items": [
+        {
+          "prompt": "This weekend, Lan ___ (visit) her grandparents. (be going to)",
+          "answers": [
+            "is going to visit"
+          ],
+          "explanation": "Kế hoạch có sẵn: is going to visit."
+        },
+        {
+          "prompt": "She ___ (take) the early bus. (be going to)",
+          "answers": [
+            "is going to take"
+          ],
+          "explanation": "Is going to take."
+        },
+        {
+          "prompt": "Nam ___ (not / join) her because he has an exam. (be going to)",
+          "answers": [
+            "isn’t going to join",
+            "is not going to join"
+          ],
+          "explanation": "Phủ định: isn’t going to join."
+        },
+        {
+          "prompt": "Lan: “I think we ___ (have) a great time.” (will)",
+          "answers": [
+            "will have",
+            "’ll have"
+          ],
+          "explanation": "Dự đoán theo ý kiến → will have."
+        },
+        {
+          "prompt": "Nam: “Don’t worry, I ___ (call) you tonight.” (will, lời hứa)",
+          "answers": [
+            "will call",
+            "’ll call"
+          ],
+          "explanation": "Lời hứa → will call."
+        },
+        {
+          "prompt": "“___ you going to bring your camera?” (một từ)",
+          "answers": [
+            "Are"
+          ],
+          "explanation": "Are you going to…?"
+        },
+        {
+          "prompt": "“Oh, I forgot the tickets! I ___ (go) back and get them.” (will, quyết định lúc nói)",
+          "answers": [
+            "will go",
+            "’ll go"
+          ],
+          "explanation": "Quyết định ngay → will go."
+        },
+        {
+          "prompt": "“Look! The sky is dark. It ___ (rain).” (be going to)",
+          "answers": [
+            "is going to rain",
+            "’s going to rain"
+          ],
+          "explanation": "Có bằng chứng → is going to rain."
+        },
+        {
+          "prompt": "“It ___ (not / rain) for long, I think.” (will)",
+          "answers": [
+            "won’t rain",
+            "will not rain"
+          ],
+          "explanation": "Won’t + rain."
+        },
+        {
+          "prompt": "Nam: “I ___ (send) you some photos later.” (will)",
+          "answers": [
+            "will send",
+            "’ll send"
+          ],
+          "explanation": "Will send."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô theo đúng thứ tự. Có will, be going to, phủ định và câu hỏi.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "weekend",
+            "this",
+            "do",
+            "to",
+            "going",
+            "you",
+            "are",
+            "What"
+          ],
+          "answer": "What are you going to do this weekend?",
+          "explanation": "What + are + you + going to + V?"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "afternoon",
+            "this",
+            "report",
+            "the",
+            "you",
+            "send",
+            "will",
+            "I"
+          ],
+          "answer": "I will send you the report this afternoon.",
+          "explanation": "will + send.",
+          "alsoAccept": [
+            "This afternoon I will send you the report."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "exam",
+            "an",
+            "has",
+            "she",
+            "because",
+            "us",
+            "join",
+            "to",
+            "going",
+            "isn’t",
+            "She"
+          ],
+          "answer": "She isn’t going to join us because she has an exam.",
+          "explanation": "isn’t going to + V.",
+          "alsoAccept": [
+            "Because she has an exam she isn’t going to join us."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "project",
+            "this",
+            "with",
+            "me",
+            "help",
+            "you",
+            "Will"
+          ],
+          "answer": "Will you help me with this project?",
+          "explanation": "Will + S + V?"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "out",
+            "go",
+            "won’t",
+            "we",
+            "so",
+            "rain",
+            "to",
+            "going",
+            "is",
+            "It"
+          ],
+          "answer": "It is going to rain, so we won’t go out.",
+          "explanation": "is going to rain; won’t go."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "tomorrow",
+            "o’clock",
+            "nine",
+            "at",
+            "start",
+            "will",
+            "meeting",
+            "The"
+          ],
+          "answer": "The meeting will start at nine o’clock tomorrow.",
+          "explanation": "will + start.",
+          "alsoAccept": [
+            "Tomorrow the meeting will start at nine o’clock."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Câu chỉ cần bỏ một từ thì chỉ cần chạm vào từ thừa.",
+      "items": [
+        {
+          "sentence": "I will to call you tomorrow.",
+          "wrongIndex": 2,
+          "correction": "bỏ to",
+          "explanation": "Sau will không dùng to.",
+          "remove": true
+        },
+        {
+          "sentence": "She will goes to Hue next week.",
+          "wrongIndex": 2,
+          "correction": "go",
+          "explanation": "Sau will là nguyên mẫu.",
+          "accepted": [
+            "go",
+            "She will go to Hue next week."
+          ]
+        },
+        {
+          "sentence": "I going to visit my aunt.",
+          "wrongIndex": 1,
+          "correction": "am going",
+          "explanation": "Thiếu am.",
+          "accepted": [
+            "am going",
+            "’m going",
+            "I’m going to visit my aunt.",
+            "I am going to visit my aunt."
+          ]
+        },
+        {
+          "sentence": "We are going to bought a new car.",
+          "wrongIndex": 4,
+          "correction": "buy",
+          "explanation": "Sau going to là nguyên mẫu.",
+          "accepted": [
+            "buy",
+            "We are going to buy a new car."
+          ]
+        },
+        {
+          "sentence": "He will comes to the meeting.",
+          "wrongIndex": 2,
+          "correction": "come",
+          "explanation": "Sau will là nguyên mẫu.",
+          "accepted": [
+            "come",
+            "He will come to the meeting."
+          ]
+        },
+        {
+          "sentence": "I will am a doctor in the future.",
+          "wrongIndex": 2,
+          "correction": "be",
+          "explanation": "Will + be.",
+          "accepted": [
+            "be",
+            "I will be a doctor in the future."
+          ]
+        },
+        {
+          "sentence": "Will you to help me?",
+          "wrongIndex": 2,
+          "correction": "bỏ to",
+          "explanation": "Không có to sau will.",
+          "remove": true
+        },
+        {
+          "sentence": "They is going to travel next month.",
+          "wrongIndex": 1,
+          "correction": "are",
+          "explanation": "They → are.",
+          "accepted": [
+            "are",
+            "They are going to travel next month."
+          ]
+        },
+        {
+          "sentence": "She is going to studied abroad.",
+          "wrongIndex": 4,
+          "correction": "study",
+          "explanation": "Sau going to: nguyên mẫu.",
+          "accepted": [
+            "study",
+            "She is going to study abroad."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch sang tiếng Anh (khó nhất)",
+      "instruction": "Dịch sang tiếng Anh. Kiểm tra: will / going to đúng? Không có to sau will? Có am / is / are trước going to?",
+      "items": [
+        {
+          "prompt": "Tôi nghĩ giá nhà sẽ tăng trong mười năm tới.",
+          "answers": [
+            "I think house prices will rise over the next ten years.",
+            "I think house prices will rise over the next 10 years",
+            "I think house prices will rise in the next ten years",
+            "I think house prices will rise in the next 10 years",
+            "I think house prices will increase over the next ten years",
+            "I think house prices will increase over the next 10 years",
+            "I think house prices will increase in the next ten years",
+            "I think house prices will increase in the next 10 years",
+            "I think house prices will go up over the next ten years",
+            "I think house prices will go up over the next 10 years",
+            "I think house prices will go up in the next ten years",
+            "I think house prices will go up in the next 10 years",
+            "I think property prices will rise over the next ten years",
+            "I think property prices will rise over the next 10 years",
+            "I think property prices will rise in the next ten years",
+            "I think property prices will rise in the next 10 years",
+            "I think property prices will increase over the next ten years",
+            "I think property prices will increase over the next 10 years",
+            "I think property prices will increase in the next ten years",
+            "I think property prices will increase in the next 10 years",
+            "I think property prices will go up over the next ten years",
+            "I think property prices will go up over the next 10 years",
+            "I think property prices will go up in the next ten years",
+            "I think property prices will go up in the next 10 years"
+          ],
+          "modelAnswer": "I think house prices will rise over the next ten years.",
+          "hint": "IELTS Part 3: prediction"
+        },
+        {
+          "prompt": "Chúng tôi sẽ gửi cho bạn bản hợp đồng trước thứ Sáu.",
+          "answers": [
+            "We will send you the contract before Friday.",
+            "We will send you the contract by Friday",
+            "We will send you a copy of the contract before Friday",
+            "We will send you a copy of the contract by Friday",
+            "We'll send you the contract before Friday",
+            "We'll send you the contract by Friday",
+            "We'll send you a copy of the contract before Friday",
+            "We'll send you a copy of the contract by Friday",
+            "We will send the contract to you before Friday",
+            "We will send the contract to you by Friday",
+            "We will send a copy of the contract to you before Friday",
+            "We will send a copy of the contract to you by Friday",
+            "We'll send the contract to you before Friday",
+            "We'll send the contract to you by Friday",
+            "We'll send a copy of the contract to you before Friday",
+            "We'll send a copy of the contract to you by Friday"
+          ],
+          "modelAnswer": "We will send you the contract before Friday.",
+          "hint": "TOEIC: will send"
+        },
+        {
+          "prompt": "Tuần sau tôi sẽ đi công tác Singapore, và tôi sẽ không dự cuộc họp ngày thứ Ba.",
+          "answers": [
+            "Next week I am going to travel to Singapore on business, and I won’t attend the Tuesday meeting.",
+            "Next week I am going to travel to Singapore on business, and I won't be at the Tuesday meeting",
+            "Next week I am going to travel to Singapore on business, and I won't go to the Tuesday meeting",
+            "Next week I am going to travel to Singapore on business, and I will not attend the Tuesday meeting",
+            "Next week I am going to travel to Singapore on business, and I will not be at the Tuesday meeting",
+            "Next week I am going to travel to Singapore on business, and I will not go to the Tuesday meeting",
+            "Next week I am going to travel to Singapore for work, and I won't attend the Tuesday meeting",
+            "Next week I am going to travel to Singapore for work, and I won't be at the Tuesday meeting",
+            "Next week I am going to travel to Singapore for work, and I won't go to the Tuesday meeting",
+            "Next week I am going to travel to Singapore for work, and I will not attend the Tuesday meeting",
+            "Next week I am going to travel to Singapore for work, and I will not be at the Tuesday meeting",
+            "Next week I am going to travel to Singapore for work, and I will not go to the Tuesday meeting",
+            "Next week I am going to go to Singapore on business, and I won't attend the Tuesday meeting",
+            "Next week I am going to go to Singapore on business, and I won't be at the Tuesday meeting",
+            "Next week I am going to go to Singapore on business, and I won't go to the Tuesday meeting",
+            "Next week I am going to go to Singapore on business, and I will not attend the Tuesday meeting",
+            "Next week I am going to go to Singapore on business, and I will not be at the Tuesday meeting",
+            "Next week I am going to go to Singapore on business, and I will not go to the Tuesday meeting",
+            "Next week I am going to go to Singapore for work, and I won't attend the Tuesday meeting",
+            "Next week I am going to go to Singapore for work, and I won't be at the Tuesday meeting",
+            "Next week I am going to go to Singapore for work, and I won't go to the Tuesday meeting",
+            "Next week I am going to go to Singapore for work, and I will not attend the Tuesday meeting",
+            "Next week I am going to go to Singapore for work, and I will not be at the Tuesday meeting",
+            "Next week I am going to go to Singapore for work, and I will not go to the Tuesday meeting",
+            "Next week I'm going to travel to Singapore on business, and I won't attend the Tuesday meeting",
+            "Next week I'm going to travel to Singapore on business, and I won't be at the Tuesday meeting",
+            "Next week I'm going to travel to Singapore on business, and I won't go to the Tuesday meeting",
+            "Next week I'm going to travel to Singapore on business, and I will not attend the Tuesday meeting",
+            "Next week I'm going to travel to Singapore on business, and I will not be at the Tuesday meeting",
+            "Next week I'm going to travel to Singapore on business, and I will not go to the Tuesday meeting",
+            "Next week I'm going to travel to Singapore for work, and I won't attend the Tuesday meeting",
+            "Next week I'm going to travel to Singapore for work, and I won't be at the Tuesday meeting",
+            "Next week I'm going to travel to Singapore for work, and I won't go to the Tuesday meeting",
+            "Next week I'm going to travel to Singapore for work, and I will not attend the Tuesday meeting",
+            "Next week I'm going to travel to Singapore for work, and I will not be at the Tuesday meeting",
+            "Next week I'm going to travel to Singapore for work, and I will not go to the Tuesday meeting",
+            "Next week I'm going to go to Singapore on business, and I won't attend the Tuesday meeting",
+            "Next week I'm going to go to Singapore on business, and I won't be at the Tuesday meeting",
+            "Next week I'm going to go to Singapore on business, and I won't go to the Tuesday meeting",
+            "Next week I'm going to go to Singapore on business, and I will not attend the Tuesday meeting",
+            "Next week I'm going to go to Singapore on business, and I will not be at the Tuesday meeting",
+            "Next week I'm going to go to Singapore on business, and I will not go to the Tuesday meeting",
+            "Next week I'm going to go to Singapore for work, and I won't attend the Tuesday meeting",
+            "Next week I'm going to go to Singapore for work, and I won't be at the Tuesday meeting",
+            "Next week I'm going to go to Singapore for work, and I won't go to the Tuesday meeting",
+            "Next week I'm going to go to Singapore for work, and I will not attend the Tuesday meeting",
+            "Next week I'm going to go to Singapore for work, and I will not be at the Tuesday meeting",
+            "Next week I'm going to go to Singapore for work, and I will not go to the Tuesday meeting",
+            "Next week I will travel to Singapore on business, and I won't attend the Tuesday meeting",
+            "Next week I will travel to Singapore on business, and I won't be at the Tuesday meeting",
+            "Next week I will travel to Singapore on business, and I won't go to the Tuesday meeting",
+            "Next week I will travel to Singapore on business, and I will not attend the Tuesday meeting",
+            "Next week I will travel to Singapore on business, and I will not be at the Tuesday meeting",
+            "Next week I will travel to Singapore on business, and I will not go to the Tuesday meeting",
+            "Next week I will travel to Singapore for work, and I won't attend the Tuesday meeting",
+            "Next week I will travel to Singapore for work, and I won't be at the Tuesday meeting",
+            "Next week I will travel to Singapore for work, and I won't go to the Tuesday meeting",
+            "Next week I will travel to Singapore for work, and I will not attend the Tuesday meeting",
+            "Next week I will travel to Singapore for work, and I will not be at the Tuesday meeting",
+            "Next week I will travel to Singapore for work, and I will not go to the Tuesday meeting",
+            "Next week I will go to Singapore on business, and I won't attend the Tuesday meeting",
+            "Next week I will go to Singapore on business, and I won't be at the Tuesday meeting",
+            "Next week I will go to Singapore on business, and I won't go to the Tuesday meeting",
+            "Next week I will go to Singapore on business, and I will not attend the Tuesday meeting",
+            "Next week I will go to Singapore on business, and I will not be at the Tuesday meeting",
+            "Next week I will go to Singapore on business, and I will not go to the Tuesday meeting",
+            "Next week I will go to Singapore for work, and I won't attend the Tuesday meeting",
+            "Next week I will go to Singapore for work, and I won't be at the Tuesday meeting",
+            "Next week I will go to Singapore for work, and I won't go to the Tuesday meeting",
+            "Next week I will go to Singapore for work, and I will not attend the Tuesday meeting",
+            "Next week I will go to Singapore for work, and I will not be at the Tuesday meeting",
+            "Next week I will go to Singapore for work, and I will not go to the Tuesday meeting",
+            "Next week I'll travel to Singapore on business, and I won't attend the Tuesday meeting",
+            "Next week I'll travel to Singapore on business, and I won't be at the Tuesday meeting",
+            "Next week I'll travel to Singapore on business, and I won't go to the Tuesday meeting",
+            "Next week I'll travel to Singapore on business, and I will not attend the Tuesday meeting",
+            "Next week I'll travel to Singapore on business, and I will not be at the Tuesday meeting",
+            "Next week I'll travel to Singapore on business, and I will not go to the Tuesday meeting",
+            "Next week I'll travel to Singapore for work, and I won't attend the Tuesday meeting",
+            "Next week I'll travel to Singapore for work, and I won't be at the Tuesday meeting",
+            "Next week I'll travel to Singapore for work, and I won't go to the Tuesday meeting",
+            "Next week I'll travel to Singapore for work, and I will not attend the Tuesday meeting",
+            "Next week I'll travel to Singapore for work, and I will not be at the Tuesday meeting",
+            "Next week I'll travel to Singapore for work, and I will not go to the Tuesday meeting",
+            "Next week I'll go to Singapore on business, and I won't attend the Tuesday meeting",
+            "Next week I'll go to Singapore on business, and I won't be at the Tuesday meeting",
+            "Next week I'll go to Singapore on business, and I won't go to the Tuesday meeting",
+            "Next week I'll go to Singapore on business, and I will not attend the Tuesday meeting",
+            "Next week I'll go to Singapore on business, and I will not be at the Tuesday meeting",
+            "Next week I'll go to Singapore on business, and I will not go to the Tuesday meeting",
+            "Next week I'll go to Singapore for work, and I won't attend the Tuesday meeting",
+            "Next week I'll go to Singapore for work, and I won't be at the Tuesday meeting",
+            "Next week I'll go to Singapore for work, and I won't go to the Tuesday meeting",
+            "Next week I'll go to Singapore for work, and I will not attend the Tuesday meeting",
+            "Next week I'll go to Singapore for work, and I will not be at the Tuesday meeting",
+            "Next week I'll go to Singapore for work, and I will not go to the Tuesday meeting"
+          ],
+          "modelAnswer": "Next week I am going to travel to Singapore on business, and I won’t attend the Tuesday meeting.",
+          "hint": "TOEIC: on business"
+        },
+        {
+          "prompt": "Bạn định làm gì sau khi tốt nghiệp? Tôi định học thạc sĩ ở nước ngoài.",
+          "answers": [
+            "What are you going to do after you graduate? I am going to study for a master’s degree abroad.",
+            "What are you going to do after you graduate? I am going to study for a master's degree overseas",
+            "What are you going to do after you graduate? I am going to study for a master's abroad",
+            "What are you going to do after you graduate? I am going to study for a master's overseas",
+            "What are you going to do after you graduate? I am going to do a master's degree abroad",
+            "What are you going to do after you graduate? I am going to do a master's degree overseas",
+            "What are you going to do after you graduate? I am going to do a master's abroad",
+            "What are you going to do after you graduate? I am going to do a master's overseas",
+            "What are you going to do after you graduate? I'm going to study for a master's degree abroad",
+            "What are you going to do after you graduate? I'm going to study for a master's degree overseas",
+            "What are you going to do after you graduate? I'm going to study for a master's abroad",
+            "What are you going to do after you graduate? I'm going to study for a master's overseas",
+            "What are you going to do after you graduate? I'm going to do a master's degree abroad",
+            "What are you going to do after you graduate? I'm going to do a master's degree overseas",
+            "What are you going to do after you graduate? I'm going to do a master's abroad",
+            "What are you going to do after you graduate? I'm going to do a master's overseas",
+            "What are you going to do after you graduate? I plan to study for a master's degree abroad",
+            "What are you going to do after you graduate? I plan to study for a master's degree overseas",
+            "What are you going to do after you graduate? I plan to study for a master's abroad",
+            "What are you going to do after you graduate? I plan to study for a master's overseas",
+            "What are you going to do after you graduate? I plan to do a master's degree abroad",
+            "What are you going to do after you graduate? I plan to do a master's degree overseas",
+            "What are you going to do after you graduate? I plan to do a master's abroad",
+            "What are you going to do after you graduate? I plan to do a master's overseas",
+            "What are you going to do after graduation? I am going to study for a master's degree abroad",
+            "What are you going to do after graduation? I am going to study for a master's degree overseas",
+            "What are you going to do after graduation? I am going to study for a master's abroad",
+            "What are you going to do after graduation? I am going to study for a master's overseas",
+            "What are you going to do after graduation? I am going to do a master's degree abroad",
+            "What are you going to do after graduation? I am going to do a master's degree overseas",
+            "What are you going to do after graduation? I am going to do a master's abroad",
+            "What are you going to do after graduation? I am going to do a master's overseas",
+            "What are you going to do after graduation? I'm going to study for a master's degree abroad",
+            "What are you going to do after graduation? I'm going to study for a master's degree overseas",
+            "What are you going to do after graduation? I'm going to study for a master's abroad",
+            "What are you going to do after graduation? I'm going to study for a master's overseas",
+            "What are you going to do after graduation? I'm going to do a master's degree abroad",
+            "What are you going to do after graduation? I'm going to do a master's degree overseas",
+            "What are you going to do after graduation? I'm going to do a master's abroad",
+            "What are you going to do after graduation? I'm going to do a master's overseas",
+            "What are you going to do after graduation? I plan to study for a master's degree abroad",
+            "What are you going to do after graduation? I plan to study for a master's degree overseas",
+            "What are you going to do after graduation? I plan to study for a master's abroad",
+            "What are you going to do after graduation? I plan to study for a master's overseas",
+            "What are you going to do after graduation? I plan to do a master's degree abroad",
+            "What are you going to do after graduation? I plan to do a master's degree overseas",
+            "What are you going to do after graduation? I plan to do a master's abroad",
+            "What are you going to do after graduation? I plan to do a master's overseas",
+            "What are you planning to do after you graduate? I am going to study for a master's degree abroad",
+            "What are you planning to do after you graduate? I am going to study for a master's degree overseas",
+            "What are you planning to do after you graduate? I am going to study for a master's abroad",
+            "What are you planning to do after you graduate? I am going to study for a master's overseas",
+            "What are you planning to do after you graduate? I am going to do a master's degree abroad",
+            "What are you planning to do after you graduate? I am going to do a master's degree overseas",
+            "What are you planning to do after you graduate? I am going to do a master's abroad",
+            "What are you planning to do after you graduate? I am going to do a master's overseas",
+            "What are you planning to do after you graduate? I'm going to study for a master's degree abroad",
+            "What are you planning to do after you graduate? I'm going to study for a master's degree overseas",
+            "What are you planning to do after you graduate? I'm going to study for a master's abroad",
+            "What are you planning to do after you graduate? I'm going to study for a master's overseas",
+            "What are you planning to do after you graduate? I'm going to do a master's degree abroad",
+            "What are you planning to do after you graduate? I'm going to do a master's degree overseas",
+            "What are you planning to do after you graduate? I'm going to do a master's abroad",
+            "What are you planning to do after you graduate? I'm going to do a master's overseas",
+            "What are you planning to do after you graduate? I plan to study for a master's degree abroad",
+            "What are you planning to do after you graduate? I plan to study for a master's degree overseas",
+            "What are you planning to do after you graduate? I plan to study for a master's abroad",
+            "What are you planning to do after you graduate? I plan to study for a master's overseas",
+            "What are you planning to do after you graduate? I plan to do a master's degree abroad",
+            "What are you planning to do after you graduate? I plan to do a master's degree overseas",
+            "What are you planning to do after you graduate? I plan to do a master's abroad",
+            "What are you planning to do after you graduate? I plan to do a master's overseas",
+            "What are you planning to do after graduation? I am going to study for a master's degree abroad",
+            "What are you planning to do after graduation? I am going to study for a master's degree overseas",
+            "What are you planning to do after graduation? I am going to study for a master's abroad",
+            "What are you planning to do after graduation? I am going to study for a master's overseas",
+            "What are you planning to do after graduation? I am going to do a master's degree abroad",
+            "What are you planning to do after graduation? I am going to do a master's degree overseas",
+            "What are you planning to do after graduation? I am going to do a master's abroad",
+            "What are you planning to do after graduation? I am going to do a master's overseas",
+            "What are you planning to do after graduation? I'm going to study for a master's degree abroad",
+            "What are you planning to do after graduation? I'm going to study for a master's degree overseas",
+            "What are you planning to do after graduation? I'm going to study for a master's abroad",
+            "What are you planning to do after graduation? I'm going to study for a master's overseas",
+            "What are you planning to do after graduation? I'm going to do a master's degree abroad",
+            "What are you planning to do after graduation? I'm going to do a master's degree overseas",
+            "What are you planning to do after graduation? I'm going to do a master's abroad",
+            "What are you planning to do after graduation? I'm going to do a master's overseas",
+            "What are you planning to do after graduation? I plan to study for a master's degree abroad",
+            "What are you planning to do after graduation? I plan to study for a master's degree overseas",
+            "What are you planning to do after graduation? I plan to study for a master's abroad",
+            "What are you planning to do after graduation? I plan to study for a master's overseas",
+            "What are you planning to do after graduation? I plan to do a master's degree abroad",
+            "What are you planning to do after graduation? I plan to do a master's degree overseas",
+            "What are you planning to do after graduation? I plan to do a master's abroad",
+            "What are you planning to do after graduation? I plan to do a master's overseas"
+          ],
+          "modelAnswer": "What are you going to do after you graduate? I am going to study for a master’s degree abroad.",
+          "hint": "IELTS Part 1: future plans"
+        },
+        {
+          "prompt": "Dự báo cho biết ngày mai trời sẽ nắng, nên chúng tôi sẽ tổ chức bữa tiệc ngoài trời.",
+          "answers": [
+            "The forecast says it will be sunny tomorrow, so we are going to hold the party outdoors.",
+            "The forecast says it will be sunny tomorrow, so we are going to hold the party outside",
+            "The forecast says it will be sunny tomorrow, so we are going to have the party outdoors",
+            "The forecast says it will be sunny tomorrow, so we are going to have the party outside",
+            "The forecast says it will be sunny tomorrow, so we will hold the party outdoors",
+            "The forecast says it will be sunny tomorrow, so we will hold the party outside",
+            "The forecast says it will be sunny tomorrow, so we will have the party outdoors",
+            "The forecast says it will be sunny tomorrow, so we will have the party outside",
+            "The forecast says it will be fine tomorrow, so we are going to hold the party outdoors",
+            "The forecast says it will be fine tomorrow, so we are going to hold the party outside",
+            "The forecast says it will be fine tomorrow, so we are going to have the party outdoors",
+            "The forecast says it will be fine tomorrow, so we are going to have the party outside",
+            "The forecast says it will be fine tomorrow, so we will hold the party outdoors",
+            "The forecast says it will be fine tomorrow, so we will hold the party outside",
+            "The forecast says it will be fine tomorrow, so we will have the party outdoors",
+            "The forecast says it will be fine tomorrow, so we will have the party outside",
+            "The forecast says it will be nice tomorrow, so we are going to hold the party outdoors",
+            "The forecast says it will be nice tomorrow, so we are going to hold the party outside",
+            "The forecast says it will be nice tomorrow, so we are going to have the party outdoors",
+            "The forecast says it will be nice tomorrow, so we are going to have the party outside",
+            "The forecast says it will be nice tomorrow, so we will hold the party outdoors",
+            "The forecast says it will be nice tomorrow, so we will hold the party outside",
+            "The forecast says it will be nice tomorrow, so we will have the party outdoors",
+            "The forecast says it will be nice tomorrow, so we will have the party outside",
+            "According to the forecast it will be sunny tomorrow, so we are going to hold the party outdoors",
+            "According to the forecast it will be sunny tomorrow, so we are going to hold the party outside",
+            "According to the forecast it will be sunny tomorrow, so we are going to have the party outdoors",
+            "According to the forecast it will be sunny tomorrow, so we are going to have the party outside",
+            "According to the forecast it will be sunny tomorrow, so we will hold the party outdoors",
+            "According to the forecast it will be sunny tomorrow, so we will hold the party outside",
+            "According to the forecast it will be sunny tomorrow, so we will have the party outdoors",
+            "According to the forecast it will be sunny tomorrow, so we will have the party outside",
+            "According to the forecast it will be fine tomorrow, so we are going to hold the party outdoors",
+            "According to the forecast it will be fine tomorrow, so we are going to hold the party outside",
+            "According to the forecast it will be fine tomorrow, so we are going to have the party outdoors",
+            "According to the forecast it will be fine tomorrow, so we are going to have the party outside",
+            "According to the forecast it will be fine tomorrow, so we will hold the party outdoors",
+            "According to the forecast it will be fine tomorrow, so we will hold the party outside",
+            "According to the forecast it will be fine tomorrow, so we will have the party outdoors",
+            "According to the forecast it will be fine tomorrow, so we will have the party outside",
+            "According to the forecast it will be nice tomorrow, so we are going to hold the party outdoors",
+            "According to the forecast it will be nice tomorrow, so we are going to hold the party outside",
+            "According to the forecast it will be nice tomorrow, so we are going to have the party outdoors",
+            "According to the forecast it will be nice tomorrow, so we are going to have the party outside",
+            "According to the forecast it will be nice tomorrow, so we will hold the party outdoors",
+            "According to the forecast it will be nice tomorrow, so we will hold the party outside",
+            "According to the forecast it will be nice tomorrow, so we will have the party outdoors",
+            "According to the forecast it will be nice tomorrow, so we will have the party outside",
+            "The weather forecast says it will be sunny tomorrow, so we are going to hold the party outdoors",
+            "The weather forecast says it will be sunny tomorrow, so we are going to hold the party outside",
+            "The weather forecast says it will be sunny tomorrow, so we are going to have the party outdoors",
+            "The weather forecast says it will be sunny tomorrow, so we are going to have the party outside",
+            "The weather forecast says it will be sunny tomorrow, so we will hold the party outdoors",
+            "The weather forecast says it will be sunny tomorrow, so we will hold the party outside",
+            "The weather forecast says it will be sunny tomorrow, so we will have the party outdoors",
+            "The weather forecast says it will be sunny tomorrow, so we will have the party outside",
+            "The weather forecast says it will be fine tomorrow, so we are going to hold the party outdoors",
+            "The weather forecast says it will be fine tomorrow, so we are going to hold the party outside",
+            "The weather forecast says it will be fine tomorrow, so we are going to have the party outdoors",
+            "The weather forecast says it will be fine tomorrow, so we are going to have the party outside",
+            "The weather forecast says it will be fine tomorrow, so we will hold the party outdoors",
+            "The weather forecast says it will be fine tomorrow, so we will hold the party outside",
+            "The weather forecast says it will be fine tomorrow, so we will have the party outdoors",
+            "The weather forecast says it will be fine tomorrow, so we will have the party outside",
+            "The weather forecast says it will be nice tomorrow, so we are going to hold the party outdoors",
+            "The weather forecast says it will be nice tomorrow, so we are going to hold the party outside",
+            "The weather forecast says it will be nice tomorrow, so we are going to have the party outdoors",
+            "The weather forecast says it will be nice tomorrow, so we are going to have the party outside",
+            "The weather forecast says it will be nice tomorrow, so we will hold the party outdoors",
+            "The weather forecast says it will be nice tomorrow, so we will hold the party outside",
+            "The weather forecast says it will be nice tomorrow, so we will have the party outdoors",
+            "The weather forecast says it will be nice tomorrow, so we will have the party outside"
+          ],
+          "modelAnswer": "The forecast says it will be sunny tomorrow, so we are going to hold the party outdoors.",
+          "hint": "forecast"
+        },
+        {
+          "prompt": "Công ty sẽ ra mắt sản phẩm mới vào tháng sau, và nhân viên sẽ không được nghỉ phép trong thời gian đó.",
+          "answers": [
+            "The company will launch a new product next month, and employees will not be allowed to take leave during that time.",
+            "The company will launch a new product next month, and employees will not be allowed to take leave during that period",
+            "The company will launch a new product next month, and employees will not be allowed to take time off during that time",
+            "The company will launch a new product next month, and employees will not be allowed to take time off during that period",
+            "The company will launch a new product next month, and employees will not be allowed to take holiday during that time",
+            "The company will launch a new product next month, and employees will not be allowed to take holiday during that period",
+            "The company will launch a new product next month, and employees will not be allowed to take vacation during that time",
+            "The company will launch a new product next month, and employees will not be allowed to take vacation during that period",
+            "The company will launch a new product next month, and employees won't be allowed to take leave during that time",
+            "The company will launch a new product next month, and employees won't be allowed to take leave during that period",
+            "The company will launch a new product next month, and employees won't be allowed to take time off during that time",
+            "The company will launch a new product next month, and employees won't be allowed to take time off during that period",
+            "The company will launch a new product next month, and employees won't be allowed to take holiday during that time",
+            "The company will launch a new product next month, and employees won't be allowed to take holiday during that period",
+            "The company will launch a new product next month, and employees won't be allowed to take vacation during that time",
+            "The company will launch a new product next month, and employees won't be allowed to take vacation during that period",
+            "The company will launch a new product next month, and staff will not be allowed to take leave during that time",
+            "The company will launch a new product next month, and staff will not be allowed to take leave during that period",
+            "The company will launch a new product next month, and staff will not be allowed to take time off during that time",
+            "The company will launch a new product next month, and staff will not be allowed to take time off during that period",
+            "The company will launch a new product next month, and staff will not be allowed to take holiday during that time",
+            "The company will launch a new product next month, and staff will not be allowed to take holiday during that period",
+            "The company will launch a new product next month, and staff will not be allowed to take vacation during that time",
+            "The company will launch a new product next month, and staff will not be allowed to take vacation during that period",
+            "The company will launch a new product next month, and staff won't be allowed to take leave during that time",
+            "The company will launch a new product next month, and staff won't be allowed to take leave during that period",
+            "The company will launch a new product next month, and staff won't be allowed to take time off during that time",
+            "The company will launch a new product next month, and staff won't be allowed to take time off during that period",
+            "The company will launch a new product next month, and staff won't be allowed to take holiday during that time",
+            "The company will launch a new product next month, and staff won't be allowed to take holiday during that period",
+            "The company will launch a new product next month, and staff won't be allowed to take vacation during that time",
+            "The company will launch a new product next month, and staff won't be allowed to take vacation during that period",
+            "The company is going to launch a new product next month, and employees will not be allowed to take leave during that time",
+            "The company is going to launch a new product next month, and employees will not be allowed to take leave during that period",
+            "The company is going to launch a new product next month, and employees will not be allowed to take time off during that time",
+            "The company is going to launch a new product next month, and employees will not be allowed to take time off during that period",
+            "The company is going to launch a new product next month, and employees will not be allowed to take holiday during that time",
+            "The company is going to launch a new product next month, and employees will not be allowed to take holiday during that period",
+            "The company is going to launch a new product next month, and employees will not be allowed to take vacation during that time",
+            "The company is going to launch a new product next month, and employees will not be allowed to take vacation during that period",
+            "The company is going to launch a new product next month, and employees won't be allowed to take leave during that time",
+            "The company is going to launch a new product next month, and employees won't be allowed to take leave during that period",
+            "The company is going to launch a new product next month, and employees won't be allowed to take time off during that time",
+            "The company is going to launch a new product next month, and employees won't be allowed to take time off during that period",
+            "The company is going to launch a new product next month, and employees won't be allowed to take holiday during that time",
+            "The company is going to launch a new product next month, and employees won't be allowed to take holiday during that period",
+            "The company is going to launch a new product next month, and employees won't be allowed to take vacation during that time",
+            "The company is going to launch a new product next month, and employees won't be allowed to take vacation during that period",
+            "The company is going to launch a new product next month, and staff will not be allowed to take leave during that time",
+            "The company is going to launch a new product next month, and staff will not be allowed to take leave during that period",
+            "The company is going to launch a new product next month, and staff will not be allowed to take time off during that time",
+            "The company is going to launch a new product next month, and staff will not be allowed to take time off during that period",
+            "The company is going to launch a new product next month, and staff will not be allowed to take holiday during that time",
+            "The company is going to launch a new product next month, and staff will not be allowed to take holiday during that period",
+            "The company is going to launch a new product next month, and staff will not be allowed to take vacation during that time",
+            "The company is going to launch a new product next month, and staff will not be allowed to take vacation during that period",
+            "The company is going to launch a new product next month, and staff won't be allowed to take leave during that time",
+            "The company is going to launch a new product next month, and staff won't be allowed to take leave during that period",
+            "The company is going to launch a new product next month, and staff won't be allowed to take time off during that time",
+            "The company is going to launch a new product next month, and staff won't be allowed to take time off during that period",
+            "The company is going to launch a new product next month, and staff won't be allowed to take holiday during that time",
+            "The company is going to launch a new product next month, and staff won't be allowed to take holiday during that period",
+            "The company is going to launch a new product next month, and staff won't be allowed to take vacation during that time",
+            "The company is going to launch a new product next month, and staff won't be allowed to take vacation during that period"
+          ],
+          "modelAnswer": "The company will launch a new product next month, and employees will not be allowed to take leave during that time.",
+          "hint": "TOEIC: will launch"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Viết câu trả lời của riêng bạn rồi so với câu mẫu. Tự kiểm tra: will + nguyên mẫu (không to, không -s)? am/is/are going to đủ chưa? Chọn will cho ý kiến/lời hứa, going to cho kế hoạch chưa?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 1: What are you going to do this weekend? Trả lời 3 câu, dùng be going to và một câu với will.",
+          "rubric": "Có am/is/are going to + V cho kế hoạch; will cho một ý kiến, lời hứa hoặc quyết định lúc nói; không có to sau will.",
+          "sample": "I’m going to visit my grandparents on Saturday. We are going to cook lunch together. I think the weather will be nice, so we will probably eat outside."
+        },
+        {
+          "prompt": "IELTS Speaking Part 3: Do you think people will work from home more in the future? Why? Viết 3 câu với will, dùng I think / probably.",
+          "rubric": "I think + will + V; có lý do với because/so; won’t cho phủ định; không dùng to sau will.",
+          "sample": "I think more people will work from home because it saves time. Companies will probably rent smaller offices. However, some people won’t like it because they will feel lonely."
+        },
+        {
+          "prompt": "TOEIC kiểu email: Viết 3 câu thông báo kế hoạch tuần sau cho đồng nghiệp: sẽ họp, sẽ gửi tài liệu, ai không tham dự được.",
+          "rubric": "Dùng will cho thông báo và lời hứa, be going to cho kế hoạch; có một câu phủ định (won’t / isn’t going to).",
+          "sample": "We will hold the team meeting on Tuesday at ten. I will send you the agenda tomorrow. Mr. Kim won’t attend because he is going to travel to Singapore."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: will hay going to",
+      "instruction": "Gõ từ còn thiếu.",
+      "items": [
+        {
+          "prompt": "I ___ call you later. (một từ)",
+          "answers": [
+            "will"
+          ],
+          "explanation": "Will + V."
+        },
+        {
+          "prompt": "She is ___ to visit Hue. (một từ)",
+          "answers": [
+            "going"
+          ],
+          "explanation": "Is going to."
+        },
+        {
+          "prompt": "It ___ be a nice day. (một từ)",
+          "answers": [
+            "will"
+          ],
+          "explanation": "Will + be."
+        },
+        {
+          "prompt": "We are going ___ buy a car. (một từ)",
+          "answers": [
+            "to"
+          ],
+          "explanation": "Going to + V."
+        },
+        {
+          "prompt": "___ you help me? (một từ)",
+          "answers": [
+            "Will"
+          ],
+          "explanation": "Will + S + V?"
+        },
+        {
+          "prompt": "They ___ going to study abroad. (một từ)",
+          "answers": [
+            "are"
+          ],
+          "explanation": "They → are going to."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: phủ định, câu hỏi, dự đoán",
+      "instruction": "Gõ cả cụm ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "He ___ (not / be) late. (will, gõ rút gọn)",
+          "answers": [
+            "won’t be"
+          ],
+          "explanation": "Won’t be."
+        },
+        {
+          "prompt": "I ___ (not / go) out tonight. (be going to)",
+          "answers": [
+            "am not going to go",
+            "’m not going to go"
+          ],
+          "explanation": "Am not going to go."
+        },
+        {
+          "prompt": "What ___ you going to do? (một từ)",
+          "answers": [
+            "are"
+          ],
+          "explanation": "What are you going to do?"
+        },
+        {
+          "prompt": "___ it rain tomorrow? (will, một từ)",
+          "answers": [
+            "Will"
+          ],
+          "explanation": "Will it rain?"
+        },
+        {
+          "prompt": "My sister ___ (have) a baby soon. (be going to)",
+          "answers": [
+            "is going to have"
+          ],
+          "explanation": "Is going to have."
+        },
+        {
+          "prompt": "I think she ___ (pass) the exam. (will)",
+          "answers": [
+            "will pass",
+            "’ll pass"
+          ],
+          "explanation": "Will pass."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: TOEIC và IELTS",
+      "instruction": "Gõ cả cụm ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "The meeting ___ (start) at 9 a.m. tomorrow. (will)",
+          "answers": [
+            "will start"
+          ],
+          "explanation": "Will start."
+        },
+        {
+          "prompt": "We ___ (launch) the new app next month. (be going to)",
+          "answers": [
+            "are going to launch"
+          ],
+          "explanation": "Are going to launch."
+        },
+        {
+          "prompt": "I ___ (send) you the invoice right away. (will)",
+          "answers": [
+            "will send",
+            "’ll send"
+          ],
+          "explanation": "Will send."
+        },
+        {
+          "prompt": "Prices ___ (rise) by 5% next year. (will)",
+          "answers": [
+            "will rise"
+          ],
+          "explanation": "Will rise."
+        },
+        {
+          "prompt": "The manager ___ (not / attend) the conference. (will)",
+          "answers": [
+            "won’t attend",
+            "will not attend"
+          ],
+          "explanation": "Won’t attend."
+        },
+        {
+          "prompt": "___ the shipment arrive on time? (will, một từ)",
+          "answers": [
+            "Will"
+          ],
+          "explanation": "Will the shipment arrive…?"
+        }
+      ]
+    }
+  ]
+}

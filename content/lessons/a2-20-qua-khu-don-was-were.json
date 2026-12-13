@@ -1,0 +1,1092 @@
+{
+  "id": "a2-20-qua-khu-don-was-were",
+  "slug": "qua-khu-don-was-were",
+  "title": "Bài 20: Quá khứ đơn với to be (was, were)",
+  "level": "A2",
+  "order": 20,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Was và were là quá khứ của am, is, are",
+      "body": "Ở bài 01 bạn đã học am / is / are cho hiện tại. Khi nói về **một thời điểm đã qua**, to be đổi thành **was** hoặc **were**. Tiếng Việt chỉ thêm “đã, hồi, lúc đó”, còn tiếng Anh phải đổi hẳn dạng động từ."
+    },
+    {
+      "type": "table",
+      "title": "Hiện tại và quá khứ của to be",
+      "headers": [
+        "Chủ ngữ",
+        "Hiện tại",
+        "Quá khứ",
+        "Ví dụ quá khứ"
+      ],
+      "rows": [
+        [
+          "**I**",
+          "am",
+          "**was**",
+          "I was tired last night."
+        ],
+        [
+          "**He, She, It**, danh từ số ít",
+          "is",
+          "**was**",
+          "The hotel was clean."
+        ],
+        [
+          "**You, We, They**, danh từ số nhiều",
+          "are",
+          "**were**",
+          "We were late for the bus."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Dùng was / were khi nào?",
+      "body": "Nói về trạng thái, vị trí, cảm xúc, tính chất **trong quá khứ** (không còn đúng bây giờ, hoặc đã kết thúc)."
+    },
+    {
+      "type": "text",
+      "title": "1. Ở đâu, thế nào vào một lúc đã qua",
+      "body": "Vị trí, tình trạng, cảm xúc."
+    },
+    {
+      "type": "example",
+      "en": "I was at home yesterday evening.",
+      "vi": "Tối qua tôi ở nhà."
+    },
+    {
+      "type": "example",
+      "en": "The weather was terrible, and the streets were empty.",
+      "vi": "Thời tiết tệ, và đường phố vắng.",
+      "note": "hai vế, mỗi vế có to be riêng"
+    },
+    {
+      "type": "text",
+      "title": "2. Nghề nghiệp, tuổi, nơi sinh trong quá khứ",
+      "body": "Hỏi về tiểu sử, hay gặp ở IELTS Speaking Part 1."
+    },
+    {
+      "type": "example",
+      "en": "I was born in Hue in 2003.",
+      "vi": "Tôi sinh ở Huế năm 2003.",
+      "note": "was born, không dùng am born"
+    },
+    {
+      "type": "example",
+      "en": "My grandfather was a farmer.",
+      "vi": "Ông tôi từng là nông dân."
+    },
+    {
+      "type": "example",
+      "en": "When I was ten, I was very shy.",
+      "vi": "Hồi mười tuổi tôi rất nhút nhát.",
+      "note": "when I was + tuổi/giai đoạn"
+    },
+    {
+      "type": "text",
+      "title": "3. There was / There were",
+      "body": "There was + danh từ số ít hoặc không đếm được; There were + danh từ số nhiều (bài 18, nay ở quá khứ)."
+    },
+    {
+      "type": "example",
+      "en": "There was a big storm last night.",
+      "vi": "Đêm qua có một cơn bão lớn."
+    },
+    {
+      "type": "example",
+      "en": "There were two meetings on Monday.",
+      "vi": "Thứ Hai có hai cuộc họp."
+    },
+    {
+      "type": "text",
+      "title": "Phủ định: wasn’t, weren’t",
+      "body": "Công thức: S + **was / were + not**. Rút gọn: **wasn’t** (was not), **weren’t** (were not)."
+    },
+    {
+      "type": "example",
+      "en": "She wasn’t at the party.",
+      "vi": "Cô ấy không ở bữa tiệc."
+    },
+    {
+      "type": "example",
+      "en": "The shops weren’t open on Sunday.",
+      "vi": "Các cửa hàng không mở cửa vào Chủ nhật."
+    },
+    {
+      "type": "text",
+      "title": "Câu hỏi: đảo was / were lên trước chủ ngữ",
+      "body": "Công thức: **Was / Were** + S + …? Trả lời: Yes, I was. / No, they weren’t.\nCâu hỏi Wh-: Wh- + was / were + S? (Where were you last night? How was your trip?)"
+    },
+    {
+      "type": "example",
+      "en": "Were you at the meeting?",
+      "vi": "Bạn có dự cuộc họp không?",
+      "note": "Yes, I was. / No, I wasn’t."
+    },
+    {
+      "type": "example",
+      "en": "Where were you born?",
+      "vi": "Bạn sinh ra ở đâu?"
+    },
+    {
+      "type": "example",
+      "en": "How was your weekend?",
+      "vi": "Cuối tuần của bạn thế nào?",
+      "note": "How was …? hỏi cảm nhận về điều đã xảy ra"
+    },
+    {
+      "type": "table",
+      "title": "Dấu hiệu nhận biết quá khứ",
+      "headers": [
+        "Cụm thời gian",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "**yesterday**, yesterday morning",
+          "hôm qua, sáng qua",
+          "I was busy yesterday."
+        ],
+        [
+          "**last** night / week / month / year",
+          "đêm / tuần / tháng / năm trước",
+          "We were in Da Lat last month."
+        ],
+        [
+          "**… ago** (two days ago, a week ago)",
+          "cách đây …",
+          "She was here ten minutes ago."
+        ],
+        [
+          "**in** + năm đã qua (in 2019)",
+          "vào năm …",
+          "He was a student in 2019."
+        ],
+        [
+          "**when I was** a child / young / ten",
+          "hồi tôi còn…",
+          "When I was a child, I was afraid of dogs."
+        ],
+        [
+          "**at** + giờ + **yesterday**",
+          "lúc … hôm qua",
+          "At 8 p.m. yesterday, I was at work."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Từ hay gặp khi thi",
+      "headers": [
+        "Từ / cụm",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "be born",
+          "sinh ra",
+          "I was born in a small town."
+        ],
+        [
+          "delayed / cancelled",
+          "bị hoãn / bị hủy",
+          "The flight was delayed for two hours."
+        ],
+        [
+          "absent / present",
+          "vắng mặt / có mặt",
+          "Mr. Tan was absent from the meeting."
+        ],
+        [
+          "satisfied / disappointed",
+          "hài lòng / thất vọng",
+          "The customers were satisfied."
+        ],
+        [
+          "crowded / empty",
+          "đông / vắng",
+          "The station was crowded at 6 p.m."
+        ],
+        [
+          "available / unavailable",
+          "có sẵn / không có",
+          "The room was not available on Friday."
+        ],
+        [
+          "on time / late",
+          "đúng giờ / muộn",
+          "The train was on time."
+        ],
+        [
+          "in a good mood",
+          "tâm trạng tốt",
+          "My boss was in a good mood."
+        ],
+        [
+          "childhood",
+          "tuổi thơ",
+          "My childhood was happy."
+        ],
+        [
+          "be responsible for",
+          "chịu trách nhiệm",
+          "She was responsible for the budget."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Speaking Part 1**: Where were you born? What was your favourite subject at school? Were you a shy child? Trả lời bằng was/were rồi thêm lý do với because.\n**IELTS Speaking Part 2**: kể về một chuyến đi hoặc một người trong quá khứ (“It was a sunny day, and the beach was crowded.”).\n**TOEIC Part 2 và 3**: “Was the delivery on time?”, “Were you at the conference?”, “The flight was cancelled because of the storm.”"
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "I am born in 2003.",
+          "I was born in 2003.",
+          "Sinh ra là việc đã xảy ra → was born."
+        ],
+        [
+          "Yesterday I am tired.",
+          "Yesterday I was tired.",
+          "yesterday → quá khứ, dùng was."
+        ],
+        [
+          "They was at home.",
+          "They were at home.",
+          "They/We/You đi với were."
+        ],
+        [
+          "He were late.",
+          "He was late.",
+          "He/She/It/I đi với was."
+        ],
+        [
+          "I was go to school.",
+          "I went to school.",
+          "Was/were không đi với động từ thường (dùng quá khứ của động từ đó)."
+        ],
+        [
+          "Did you were at home?",
+          "Were you at home?",
+          "To be tự đảo lên, không dùng did."
+        ],
+        [
+          "I didn’t was at home.",
+          "I wasn’t at home.",
+          "Phủ định của was/were là wasn’t/weren’t."
+        ],
+        [
+          "There was many people.",
+          "There were many people.",
+          "People số nhiều → were."
+        ],
+        [
+          "Was they happy?",
+          "Were they happy?",
+          "They → were."
+        ],
+        [
+          "I was very tired yesterday and I am sleep early.",
+          "… and I slept early.",
+          "Cùng thời điểm quá khứ, mọi động từ đều ở quá khứ."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Dạng",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Khẳng định",
+          "I / he / she / it + **was**; you / we / they + **were**",
+          "She was ill. They were ill."
+        ],
+        [
+          "Phủ định",
+          "S + **wasn’t / weren’t**",
+          "I wasn’t ready."
+        ],
+        [
+          "Câu hỏi Yes/No",
+          "**Was / Were** + S + …?",
+          "Was he late?"
+        ],
+        [
+          "Câu hỏi Wh-",
+          "Wh- + was / were + S?",
+          "Where were you?"
+        ],
+        [
+          "Có (ở quá khứ)",
+          "**There was / were** …",
+          "There were two exits."
+        ],
+        [
+          "Tiểu sử",
+          "**was / were born** in …",
+          "She was born in 1999."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Ghi nhớ",
+      "body": "I / he / she / it → **was**. You / we / they → **were**. Câu có yesterday, last…, ago, hồi còn nhỏ → dùng was / were. Không dùng did với was / were."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Nhận biết (rất dễ)",
+      "instruction": "Chạm vào was, were, wasn’t hoặc weren’t trong mỗi câu.",
+      "items": [
+        {
+          "sentence": "I was at home last night.",
+          "answerIndex": 1,
+          "explanation": "I → was."
+        },
+        {
+          "sentence": "They were late for the meeting.",
+          "answerIndex": 1,
+          "explanation": "They → were."
+        },
+        {
+          "sentence": "The hotel wasn’t expensive.",
+          "answerIndex": 2,
+          "explanation": "wasn’t = was not, phủ định của was."
+        },
+        {
+          "sentence": "Where were you yesterday?",
+          "answerIndex": 1,
+          "explanation": "You → were."
+        },
+        {
+          "sentence": "There was a big storm last week.",
+          "answerIndex": 1,
+          "explanation": "There was + danh từ số ít."
+        },
+        {
+          "sentence": "Was she a teacher ten years ago?",
+          "answerIndex": 0,
+          "explanation": "Câu hỏi: Was đứng đầu."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Chọn đáp án đúng (dễ)",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "I ___ very tired yesterday.",
+          "options": [
+            "am",
+            "was",
+            "were"
+          ],
+          "answer": 1,
+          "explanation": "Yesterday → quá khứ, I → was."
+        },
+        {
+          "prompt": "They ___ at the beach last Sunday.",
+          "options": [
+            "was",
+            "are",
+            "were"
+          ],
+          "answer": 2,
+          "explanation": "They → were."
+        },
+        {
+          "prompt": "My father ___ born in 1975.",
+          "options": [
+            "is",
+            "was",
+            "were"
+          ],
+          "answer": 1,
+          "explanation": "My father = he → was born."
+        },
+        {
+          "prompt": "___ you at the party last night?",
+          "options": [
+            "Was",
+            "Were",
+            "Did"
+          ],
+          "answer": 1,
+          "explanation": "You → Were; to be không dùng did."
+        },
+        {
+          "prompt": "The shops ___ open on Sunday. (không mở)",
+          "options": [
+            "wasn’t",
+            "weren’t",
+            "aren’t"
+          ],
+          "answer": 1,
+          "explanation": "The shops số nhiều, quá khứ phủ định → weren’t."
+        },
+        {
+          "prompt": "There ___ a lot of people at the concert.",
+          "options": [
+            "was",
+            "were",
+            "are"
+          ],
+          "answer": 1,
+          "explanation": "A lot of people số nhiều → were."
+        },
+        {
+          "prompt": "Where ___ you born?",
+          "options": [
+            "was",
+            "were",
+            "did"
+          ],
+          "answer": 1,
+          "explanation": "You → were born."
+        },
+        {
+          "prompt": "The film ___ boring, so we left early.",
+          "options": [
+            "was",
+            "were",
+            "is"
+          ],
+          "answer": 0,
+          "explanation": "The film số ít, quá khứ → was."
+        },
+        {
+          "prompt": "When I ___ ten, I was afraid of dogs.",
+          "options": [
+            "am",
+            "was",
+            "were"
+          ],
+          "answer": 1,
+          "explanation": "I → was."
+        },
+        {
+          "prompt": "How ___ your trip to Da Nang?",
+          "options": [
+            "was",
+            "were",
+            "did"
+          ],
+          "answer": 0,
+          "explanation": "Your trip số ít → was."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền đoạn văn: chuyến đi Đà Lạt của Hà",
+      "instruction": "Gõ was, were, wasn’t hoặc weren’t. Mỗi chỗ trống một đáp án.",
+      "items": [
+        {
+          "prompt": "Last month, Ha and her friends ___ in Da Lat for three days.",
+          "answers": [
+            "were"
+          ],
+          "explanation": "Ha and her friends = they → were."
+        },
+        {
+          "prompt": "The weather ___ cold in the evening.",
+          "answers": [
+            "was"
+          ],
+          "explanation": "The weather số ít → was."
+        },
+        {
+          "prompt": "The hotel ___ very big, but it was clean. (không lớn)",
+          "answers": [
+            "wasn’t",
+            "was not"
+          ],
+          "explanation": "Phủ định số ít: wasn’t."
+        },
+        {
+          "prompt": "There ___ a lovely garden behind the hotel.",
+          "answers": [
+            "was"
+          ],
+          "explanation": "A lovely garden số ít → was."
+        },
+        {
+          "prompt": "The streets ___ crowded because it was a holiday.",
+          "answers": [
+            "were"
+          ],
+          "explanation": "The streets số nhiều → were."
+        },
+        {
+          "prompt": "Ha ___ really happy to see the flowers.",
+          "answers": [
+            "was"
+          ],
+          "explanation": "Ha = she → was."
+        },
+        {
+          "prompt": "The restaurants ___ expensive, so they ate at the market. (không đắt)",
+          "answers": [
+            "weren’t",
+            "were not"
+          ],
+          "explanation": "Số nhiều phủ định → weren’t."
+        },
+        {
+          "prompt": "I ___ with them because I had to work. (không đi cùng)",
+          "answers": [
+            "wasn’t",
+            "was not"
+          ],
+          "explanation": "I phủ định → wasn’t."
+        },
+        {
+          "prompt": "Ha asked me, “___ you ever in Da Lat?”",
+          "answers": [
+            "Were"
+          ],
+          "explanation": "You → Were."
+        },
+        {
+          "prompt": "The trip ___ great, and everyone was tired but happy.",
+          "answers": [
+            "was"
+          ],
+          "explanation": "The trip → was."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô theo đúng thứ tự. Có phủ định, câu hỏi và there was / were.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "born",
+            "you",
+            "were",
+            "Where"
+          ],
+          "answer": "Where were you born?",
+          "explanation": "Wh- + were + S + born?"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "yesterday",
+            "time",
+            "on",
+            "wasn’t",
+            "flight",
+            "The"
+          ],
+          "answer": "The flight wasn’t on time yesterday.",
+          "explanation": "S + wasn’t + trạng từ.",
+          "alsoAccept": [
+            "Yesterday the flight wasn’t on time."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "arrived",
+            "you",
+            "when",
+            "clean",
+            "rooms",
+            "the",
+            "Were"
+          ],
+          "answer": "Were the rooms clean when you arrived?",
+          "explanation": "Were + S + tính từ + mệnh đề thời gian?",
+          "alsoAccept": [
+            "When you arrived, were the rooms clean?"
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "morning",
+            "Monday",
+            "on",
+            "meetings",
+            "two",
+            "were",
+            "There"
+          ],
+          "answer": "There were two meetings on Monday morning.",
+          "explanation": "There were + danh từ số nhiều.",
+          "alsoAccept": [
+            "On Monday morning there were two meetings."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "young",
+            "was",
+            "he",
+            "when",
+            "farmer",
+            "a",
+            "was",
+            "grandfather",
+            "My"
+          ],
+          "answer": "My grandfather was a farmer when he was young.",
+          "explanation": "Hai vế đều dùng was.",
+          "alsoAccept": [
+            "When he was young my grandfather was a farmer."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "Friday",
+            "last",
+            "interview",
+            "your",
+            "was",
+            "How"
+          ],
+          "answer": "How was your interview last Friday?",
+          "explanation": "How + was + S + thời gian?"
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Câu chỉ cần bỏ một từ thì chỉ cần chạm vào từ thừa.",
+      "items": [
+        {
+          "sentence": "I am born in 2003.",
+          "wrongIndex": 1,
+          "correction": "was",
+          "explanation": "Sinh ra là việc đã xảy ra: was born.",
+          "accepted": [
+            "was",
+            "I was born in 2003."
+          ]
+        },
+        {
+          "sentence": "Yesterday I am very tired.",
+          "wrongIndex": 2,
+          "correction": "was",
+          "explanation": "Yesterday → was.",
+          "accepted": [
+            "was",
+            "Yesterday I was very tired."
+          ]
+        },
+        {
+          "sentence": "They was at the cinema last night.",
+          "wrongIndex": 1,
+          "correction": "were",
+          "explanation": "They → were.",
+          "accepted": [
+            "were",
+            "They were at the cinema last night."
+          ]
+        },
+        {
+          "sentence": "She were my teacher five years ago.",
+          "wrongIndex": 1,
+          "correction": "was",
+          "explanation": "She → was.",
+          "accepted": [
+            "was",
+            "She was my teacher five years ago."
+          ]
+        },
+        {
+          "sentence": "Did you at home yesterday?",
+          "wrongIndex": 0,
+          "correction": "Were",
+          "explanation": "To be tự đảo; không dùng Did. Gõ Were (hoặc cả câu).",
+          "accepted": [
+            "Were",
+            "Were you at home yesterday?"
+          ]
+        },
+        {
+          "sentence": "I didn’t at the meeting.",
+          "wrongIndex": 1,
+          "correction": "wasn’t",
+          "explanation": "Phủ định của was là wasn’t.",
+          "accepted": [
+            "wasn’t",
+            "I wasn’t at the meeting."
+          ]
+        },
+        {
+          "sentence": "There was many people at the airport.",
+          "wrongIndex": 1,
+          "correction": "were",
+          "explanation": "Many people số nhiều → were.",
+          "accepted": [
+            "were",
+            "There were many people at the airport."
+          ]
+        },
+        {
+          "sentence": "Was they happy with the service?",
+          "wrongIndex": 0,
+          "correction": "Were",
+          "explanation": "They → Were.",
+          "accepted": [
+            "Were",
+            "Were they happy with the service?"
+          ]
+        },
+        {
+          "sentence": "The train were ten minutes late.",
+          "wrongIndex": 2,
+          "correction": "was",
+          "explanation": "The train số ít → was.",
+          "accepted": [
+            "was",
+            "The train was ten minutes late."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch sang tiếng Anh (khó nhất)",
+      "instruction": "Dịch sang tiếng Anh. Kiểm tra: was hay were theo chủ ngữ? Câu phủ định dùng wasn’t / weren’t chưa? Câu hỏi đã đảo to be chưa?",
+      "items": [
+        {
+          "prompt": "Chuyến bay của chúng tôi bị hoãn hai tiếng vì thời tiết xấu.",
+          "answers": [
+            "Our flight was delayed for two hours because of the bad weather.",
+            "Our flight was delayed for two hours because of bad weather",
+            "Our flight was delayed for 2 hours because of the bad weather",
+            "Our flight was delayed for 2 hours because of bad weather",
+            "Our flight was delayed by two hours because of the bad weather",
+            "Our flight was delayed by two hours because of bad weather",
+            "Our flight was delayed by 2 hours because of the bad weather",
+            "Our flight was delayed by 2 hours because of bad weather",
+            "Our flight was delayed for two hours because the weather was bad",
+            "Our flight was delayed for 2 hours because the weather was bad",
+            "Our flight was delayed by two hours because the weather was bad",
+            "Our flight was delayed by 2 hours because the weather was bad"
+          ],
+          "modelAnswer": "Our flight was delayed for two hours because of the bad weather.",
+          "hint": "TOEIC: was delayed"
+        },
+        {
+          "prompt": "Bạn sinh ra ở đâu? Tôi sinh ra ở Huế, và bố mẹ tôi cũng sinh ra ở đó.",
+          "answers": [
+            "Where were you born? I was born in Hue, and my parents were born there, too.",
+            "Where were you born? I was born in Hue, and my parents were born there, as well",
+            "Where were you born? I was born in Huế, and my parents were born there, too",
+            "Where were you born? I was born in Huế, and my parents were born there, as well",
+            "Where were you born? I was born in Hue, and my parents were also born there",
+            "Where were you born? I was born in Huế, and my parents were also born there"
+          ],
+          "modelAnswer": "Where were you born? I was born in Hue, and my parents were born there, too.",
+          "hint": "IELTS Part 1: Where were you born?"
+        },
+        {
+          "prompt": "Hồi nhỏ tôi rất nhút nhát, nhưng bạn thân của tôi thì rất hòa đồng.",
+          "answers": [
+            "When I was a child, I was very shy, but my best friend was very sociable.",
+            "When I was a child, I was very shy, but my best friend was very outgoing",
+            "When I was a child, I was very shy, but my best friend was very friendly",
+            "When I was little, I was very shy, but my best friend was very sociable",
+            "When I was little, I was very shy, but my best friend was very outgoing",
+            "When I was little, I was very shy, but my best friend was very friendly",
+            "When I was young, I was very shy, but my best friend was very sociable",
+            "When I was young, I was very shy, but my best friend was very outgoing",
+            "When I was young, I was very shy, but my best friend was very friendly",
+            "When I was a kid, I was very shy, but my best friend was very sociable",
+            "When I was a kid, I was very shy, but my best friend was very outgoing",
+            "When I was a kid, I was very shy, but my best friend was very friendly",
+            "As a child, I was very shy, but my best friend was very sociable",
+            "As a child, I was very shy, but my best friend was very outgoing",
+            "As a child, I was very shy, but my best friend was very friendly"
+          ],
+          "modelAnswer": "When I was a child, I was very shy, but my best friend was very sociable.",
+          "hint": "IELTS Part 1: Were you shy as a child?"
+        },
+        {
+          "prompt": "Khách sạn không sạch lắm và các phòng cũng không rộng.",
+          "answers": [
+            "The hotel wasn’t very clean, and the rooms weren’t big, either.",
+            "The hotel wasn't very clean, and the rooms weren't big,",
+            "The hotel wasn't very clean, and the rooms weren't large, either",
+            "The hotel wasn't very clean, and the rooms weren't large,",
+            "The hotel wasn't very clean, and the rooms weren't spacious, either",
+            "The hotel wasn't very clean, and the rooms weren't spacious,",
+            "The hotel wasn't very clean, and the rooms were not big, either",
+            "The hotel wasn't very clean, and the rooms were not big,",
+            "The hotel wasn't very clean, and the rooms were not large, either",
+            "The hotel wasn't very clean, and the rooms were not large,",
+            "The hotel wasn't very clean, and the rooms were not spacious, either",
+            "The hotel wasn't very clean, and the rooms were not spacious,",
+            "The hotel was not very clean, and the rooms weren't big, either",
+            "The hotel was not very clean, and the rooms weren't big,",
+            "The hotel was not very clean, and the rooms weren't large, either",
+            "The hotel was not very clean, and the rooms weren't large,",
+            "The hotel was not very clean, and the rooms weren't spacious, either",
+            "The hotel was not very clean, and the rooms weren't spacious,",
+            "The hotel was not very clean, and the rooms were not big, either",
+            "The hotel was not very clean, and the rooms were not big,",
+            "The hotel was not very clean, and the rooms were not large, either",
+            "The hotel was not very clean, and the rooms were not large,",
+            "The hotel was not very clean, and the rooms were not spacious, either",
+            "The hotel was not very clean, and the rooms were not spacious,"
+          ],
+          "modelAnswer": "The hotel wasn’t very clean, and the rooms weren’t big, either.",
+          "hint": "wasn’t / weren’t"
+        },
+        {
+          "prompt": "Hôm qua có một cuộc họp lúc 3 giờ, nhưng quản lý vắng mặt.",
+          "answers": [
+            "There was a meeting at 3 o’clock yesterday, but the manager was absent.",
+            "There was a meeting at 3 p.m. yesterday, but the manager was absent",
+            "There was a meeting at 3 pm yesterday, but the manager was absent",
+            "There was a meeting at three o'clock yesterday, but the manager was absent",
+            "There was a meeting at three p.m. yesterday, but the manager was absent",
+            "There was a meeting at three pm yesterday, but the manager was absent",
+            "Yesterday there was a meeting at 3 o'clock, but the manager was absent",
+            "Yesterday there was a meeting at 3 p.m., but the manager was absent",
+            "Yesterday there was a meeting at 3 pm, but the manager was absent",
+            "Yesterday there was a meeting at three o'clock, but the manager was absent",
+            "Yesterday there was a meeting at three p.m., but the manager was absent",
+            "Yesterday there was a meeting at three pm, but the manager was absent"
+          ],
+          "modelAnswer": "There was a meeting at 3 o’clock yesterday, but the manager was absent.",
+          "hint": "TOEIC: was absent"
+        },
+        {
+          "prompt": "Kỳ nghỉ của bạn thế nào? Thời tiết có đẹp không?",
+          "answers": [
+            "How was your holiday? Was the weather nice?",
+            "How was your holiday? Was the weather good",
+            "How was your holiday? Was the weather fine",
+            "How was your holiday? Was the weather beautiful",
+            "How was your vacation? Was the weather nice",
+            "How was your vacation? Was the weather good",
+            "How was your vacation? Was the weather fine",
+            "How was your vacation? Was the weather beautiful",
+            "How was your trip? Was the weather nice",
+            "How was your trip? Was the weather good",
+            "How was your trip? Was the weather fine",
+            "How was your trip? Was the weather beautiful"
+          ],
+          "modelAnswer": "How was your holiday? Was the weather nice?",
+          "hint": "IELTS Part 1: How was your last holiday?"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Viết câu trả lời của riêng bạn rồi so với câu mẫu. Tự kiểm tra: was cho I/he/she/it, were cho you/we/they; phủ định wasn’t/weren’t; không dùng did trước to be.",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 1: Where were you born? What was your hometown like when you were a child? Trả lời 3 câu với was/were.",
+          "rubric": "Dùng was born; mô tả quá khứ bằng was/were + tính từ; có một câu phủ định (wasn’t/weren’t) hoặc there was/were.",
+          "sample": "I was born in Hue. When I was a child, the city was quiet and the streets were clean. There weren’t many cars, so it was safe to ride a bike."
+        },
+        {
+          "prompt": "IELTS Speaking Part 1: Were you a good student at school? What was your favourite subject? Viết 3 câu.",
+          "rubric": "was/were đúng với chủ ngữ; có lý do với because; không dùng am/is cho quá khứ.",
+          "sample": "Yes, I was quite a good student. My favourite subject was English because the lessons were fun. I wasn’t good at maths, but my teacher was very patient."
+        },
+        {
+          "prompt": "TOEIC kiểu email: Viết 3 câu phản hồi về một sự kiện công ty hôm qua (địa điểm, người tham dự, thái độ), dùng was/were và có một câu phủ định.",
+          "rubric": "Có was/were, một câu not (wasn’t/weren’t), có there was/were hoặc tính từ đánh giá (successful, crowded, satisfied).",
+          "sample": "The training session yesterday was very useful. There were about thirty people in the room. The projector wasn’t working at first, but the staff were quick to fix it."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: was hay were",
+      "instruction": "Gõ was hoặc were.",
+      "items": [
+        {
+          "prompt": "I ___ tired yesterday.",
+          "answers": [
+            "was"
+          ],
+          "explanation": "I → was."
+        },
+        {
+          "prompt": "We ___ at home last night.",
+          "answers": [
+            "were"
+          ],
+          "explanation": "We → were."
+        },
+        {
+          "prompt": "She ___ ten years old in 2018.",
+          "answers": [
+            "was"
+          ],
+          "explanation": "She → was."
+        },
+        {
+          "prompt": "They ___ in London last year.",
+          "answers": [
+            "were"
+          ],
+          "explanation": "They → were."
+        },
+        {
+          "prompt": "The film ___ very long.",
+          "answers": [
+            "was"
+          ],
+          "explanation": "The film → was."
+        },
+        {
+          "prompt": "You ___ right.",
+          "answers": [
+            "were"
+          ],
+          "explanation": "You → were."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: phủ định và câu hỏi",
+      "instruction": "Gõ cả cụm ở chỗ trống (wasn’t, weren’t, Was, Were…).",
+      "items": [
+        {
+          "prompt": "He ___ at work yesterday. (không có mặt)",
+          "answers": [
+            "wasn’t",
+            "was not"
+          ],
+          "explanation": "He phủ định → wasn’t."
+        },
+        {
+          "prompt": "The roads ___ safe because of the snow. (không an toàn)",
+          "answers": [
+            "weren’t",
+            "were not"
+          ],
+          "explanation": "Số nhiều phủ định → weren’t."
+        },
+        {
+          "prompt": "___ you at home last night? (một từ)",
+          "answers": [
+            "Were"
+          ],
+          "explanation": "You → Were."
+        },
+        {
+          "prompt": "___ the manager in the office? (một từ)",
+          "answers": [
+            "Was"
+          ],
+          "explanation": "The manager → Was."
+        },
+        {
+          "prompt": "Where ___ your parents born? (một từ)",
+          "answers": [
+            "were"
+          ],
+          "explanation": "Your parents → were."
+        },
+        {
+          "prompt": "Was there a bank near here? – Yes, there ___.",
+          "answers": [
+            "was"
+          ],
+          "explanation": "Trả lời ngắn: Yes, there was."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: email, thông báo và IELTS",
+      "instruction": "Gõ was, were, wasn’t hoặc weren’t.",
+      "items": [
+        {
+          "prompt": "The shipment ___ delayed because of a strike.",
+          "answers": [
+            "was"
+          ],
+          "explanation": "The shipment số ít → was."
+        },
+        {
+          "prompt": "All the tickets ___ sold out by Friday.",
+          "answers": [
+            "were"
+          ],
+          "explanation": "All the tickets số nhiều → were."
+        },
+        {
+          "prompt": "The customers ___ satisfied with the new service. (không hài lòng)",
+          "answers": [
+            "weren’t",
+            "were not"
+          ],
+          "explanation": "Số nhiều phủ định → weren’t."
+        },
+        {
+          "prompt": "Mr. Kim ___ responsible for the budget last year.",
+          "answers": [
+            "was"
+          ],
+          "explanation": "Mr. Kim → was."
+        },
+        {
+          "prompt": "The report ___ ready when the manager arrived. (chưa sẵn sàng)",
+          "answers": [
+            "wasn’t",
+            "was not"
+          ],
+          "explanation": "The report phủ định → wasn’t."
+        },
+        {
+          "prompt": "IELTS Part 2: It ___ a sunny day, so the beach was crowded.",
+          "answers": [
+            "was"
+          ],
+          "explanation": "It → was."
+        }
+      ]
+    }
+  ]
+}
