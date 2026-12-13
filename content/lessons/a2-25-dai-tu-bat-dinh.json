@@ -1,0 +1,1292 @@
+{
+  "id": "a2-25-dai-tu-bat-dinh",
+  "slug": "dai-tu-bat-dinh",
+  "title": "Bài 25: Đại từ không xác định (something, anyone, nothing…)",
+  "level": "A2",
+  "order": 25,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Nói về “ai đó, cái gì đó, đâu đó” mà không nêu cụ thể",
+      "body": "Khi chưa biết hoặc không cần nói rõ **người nào, vật nào, nơi nào**, tiếng Anh dùng đại từ không xác định. Chúng được ghép từ hai phần: **some / any / no / every** + **-thing / -one / -body / -where**. Cách chọn phần đầu giống bài 08 (some, any), cộng thêm no và every."
+    },
+    {
+      "type": "table",
+      "title": "Bảng ghép từ",
+      "headers": [
+        "",
+        "-thing (vật)",
+        "-one / -body (người)",
+        "-where (nơi)"
+      ],
+      "rows": [
+        [
+          "**some-** (có, khẳng định, lời mời)",
+          "something",
+          "someone / somebody",
+          "somewhere"
+        ],
+        [
+          "**any-** (phủ định, câu hỏi, bất kỳ)",
+          "anything",
+          "anyone / anybody",
+          "anywhere"
+        ],
+        [
+          "**no-** (không có)",
+          "nothing",
+          "no one / nobody",
+          "nowhere"
+        ],
+        [
+          "**every-** (tất cả)",
+          "everything",
+          "everyone / everybody",
+          "everywhere"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "1. Some- : khẳng định, lời mời, lời nhờ",
+      "body": "Dùng trong câu khẳng định hoặc khi mời, nhờ (mong người nghe đồng ý)."
+    },
+    {
+      "type": "example",
+      "en": "I need something to drink.",
+      "vi": "Tôi cần cái gì đó để uống."
+    },
+    {
+      "type": "example",
+      "en": "Someone called you this morning.",
+      "vi": "Sáng nay có người gọi cho bạn."
+    },
+    {
+      "type": "example",
+      "en": "Would you like something to eat?",
+      "vi": "Bạn dùng chút gì nhé?",
+      "note": "lời mời → something"
+    },
+    {
+      "type": "example",
+      "en": "Let’s go somewhere quiet.",
+      "vi": "Mình đi đâu đó yên tĩnh đi."
+    },
+    {
+      "type": "text",
+      "title": "2. Any- : phủ định, câu hỏi, và nghĩa “bất kỳ”",
+      "body": "Dùng sau **not** và trong câu hỏi. Trong câu khẳng định, any- nghĩa là “bất kỳ”: You can ask anyone."
+    },
+    {
+      "type": "example",
+      "en": "I didn’t see anyone at the office.",
+      "vi": "Tôi không thấy ai ở văn phòng."
+    },
+    {
+      "type": "example",
+      "en": "Is there anything interesting on TV?",
+      "vi": "Trên tivi có gì hay không?"
+    },
+    {
+      "type": "example",
+      "en": "You can sit anywhere you like.",
+      "vi": "Bạn ngồi đâu cũng được.",
+      "note": "any- = bất kỳ"
+    },
+    {
+      "type": "text",
+      "title": "3. No- : không có (động từ ở dạng khẳng định)",
+      "body": "**Nothing, nobody, no one, nowhere** đã mang nghĩa phủ định, nên **động từ không có not**. Chọn một trong hai: không có not + no-, hoặc có not + any-."
+    },
+    {
+      "type": "example",
+      "en": "There is nothing in the fridge.",
+      "vi": "Trong tủ lạnh không có gì.",
+      "note": "= There isn’t anything in the fridge."
+    },
+    {
+      "type": "example",
+      "en": "Nobody knows the answer.",
+      "vi": "Không ai biết đáp án.",
+      "note": "= There isn’t anyone who knows the answer."
+    },
+    {
+      "type": "example",
+      "en": "I have nowhere to go.",
+      "vi": "Tôi không có nơi nào để đi."
+    },
+    {
+      "type": "text",
+      "title": "4. Every- : tất cả, và đi với động từ SỐ ÍT",
+      "body": "Dù nghĩa là “mọi người”, **everyone / everybody / everything** dùng với động từ **số ít** (is, has, knows)."
+    },
+    {
+      "type": "example",
+      "en": "Everyone in my class likes English.",
+      "vi": "Mọi người trong lớp tôi thích tiếng Anh."
+    },
+    {
+      "type": "example",
+      "en": "Everything is ready for the meeting.",
+      "vi": "Mọi thứ đã sẵn sàng cho cuộc họp."
+    },
+    {
+      "type": "text",
+      "title": "Tính từ đứng SAU đại từ",
+      "body": "Khác tiếng Việt “cái gì hay”, tiếng Anh đặt tính từ **sau** đại từ không xác định: something **interesting**, someone **kind**, nowhere **quiet**.\nCũng có thể thêm **else** (khác): anything else, someone else."
+    },
+    {
+      "type": "example",
+      "en": "Is there anything interesting in this magazine?",
+      "vi": "Trong tạp chí này có gì hay không?"
+    },
+    {
+      "type": "example",
+      "en": "Would you like anything else?",
+      "vi": "Bạn dùng gì nữa không?",
+      "note": "nhân viên hay hỏi"
+    },
+    {
+      "type": "table",
+      "title": "Dấu hiệu nhận biết",
+      "headers": [
+        "Bạn thấy…",
+        "Dùng",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Câu khẳng định, nói “có người / vật / nơi nào đó”",
+          "**some-**",
+          "Someone is knocking."
+        ],
+        [
+          "Mời, nhờ: **Would you like…? Can I have…?**",
+          "**some-**",
+          "Would you like something to drink?"
+        ],
+        [
+          "**not, never, hardly** + động từ",
+          "**any-**",
+          "I can’t find it anywhere."
+        ],
+        [
+          "Câu hỏi thường, **if**",
+          "**any-**",
+          "Is anyone here?"
+        ],
+        [
+          "Cả câu mang nghĩa “không có”, động từ khẳng định",
+          "**no-**",
+          "Nothing happened."
+        ],
+        [
+          "Nghĩa “tất cả, mọi”",
+          "**every-** + động từ số ít",
+          "Everybody is here."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Từ hay gặp khi thi",
+      "headers": [
+        "Từ / cụm",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Is there anything else …?",
+          "Còn gì khác không?",
+          "Is there anything else I can help you with?"
+        ],
+        [
+          "Please let me know if you need anything.",
+          "Cần gì cứ báo tôi",
+          "Dùng cuối email."
+        ],
+        [
+          "nothing to do / nowhere to go",
+          "không có gì làm / chỗ nào đi",
+          "There is nothing to do in my town."
+        ],
+        [
+          "everyone / everybody",
+          "mọi người",
+          "Everyone is invited to the party."
+        ],
+        [
+          "someone else / anyone else",
+          "người khác",
+          "I asked someone else to attend."
+        ],
+        [
+          "Nobody is available.",
+          "Không ai rảnh",
+          "Nobody is available at the moment."
+        ],
+        [
+          "everything you need",
+          "mọi thứ bạn cần",
+          "We provide everything you need."
+        ],
+        [
+          "anything but",
+          "bất cứ thứ gì trừ",
+          "The test was anything but easy."
+        ],
+        [
+          "something special / something new",
+          "điều gì đặc biệt / mới",
+          "I want to try something new."
+        ],
+        [
+          "somewhere / anywhere / nowhere",
+          "đâu đó / bất kỳ đâu / không đâu",
+          "There is nowhere to park."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Speaking Part 1**: Is there anything you would like to change about your hometown? There is nothing to do at night, so young people go somewhere else. Everyone in my family likes cooking.\n**TOEIC Part 2, 3, 7**: “Is there anything else I can help you with?” “Please let us know if you need anything.” “Nobody is available to answer your call.”"
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "I don’t know nothing.",
+          "I don’t know anything. / I know nothing.",
+          "Không dùng hai phủ định cùng lúc."
+        ],
+        [
+          "Everyone are happy.",
+          "Everyone is happy.",
+          "Every- dùng với động từ số ít."
+        ],
+        [
+          "I didn’t tell nobody.",
+          "I didn’t tell anybody.",
+          "Có not thì dùng any-."
+        ],
+        [
+          "I can’t find something in my bag.",
+          "I can’t find anything in my bag.",
+          "Sau not dùng any-."
+        ],
+        [
+          "Nobody don’t know.",
+          "Nobody knows.",
+          "Nobody đã phủ định; động từ khẳng định."
+        ],
+        [
+          "I want something to interesting.",
+          "I want something interesting.",
+          "Tính từ đứng ngay sau, không có to."
+        ],
+        [
+          "There isn’t nothing to eat.",
+          "There isn’t anything to eat. / There is nothing to eat.",
+          "Một phủ định là đủ."
+        ],
+        [
+          "Everyone have a book.",
+          "Everyone has a book.",
+          "Everyone → has (số ít)."
+        ],
+        [
+          "Everything are ready.",
+          "Everything is ready.",
+          "Everything số ít."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Loại",
+        "Dạng",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Khẳng định, mời",
+          "something, someone, somewhere",
+          "Someone is waiting."
+        ],
+        [
+          "Phủ định, câu hỏi",
+          "anything, anyone, anywhere",
+          "I didn’t see anyone."
+        ],
+        [
+          "Không có",
+          "nothing, no one, nowhere",
+          "Nothing is wrong."
+        ],
+        [
+          "Tất cả",
+          "everything, everyone, everywhere",
+          "Everyone is here."
+        ],
+        [
+          "Tính từ",
+          "đại từ + tính từ",
+          "something new"
+        ],
+        [
+          "Khác",
+          "đại từ + else",
+          "anything else"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Ghi nhớ",
+      "body": "**Some-** khẳng định và lời mời; **any-** phủ định và câu hỏi; **no-** (không thêm not); **every-** + động từ số ít. Tính từ đứng **sau** đại từ."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Nhận biết (rất dễ)",
+      "instruction": "Chạm vào ĐẠI TỪ KHÔNG XÁC ĐỊNH (something, anyone, nothing, everyone, somewhere…) trong mỗi câu.",
+      "items": [
+        {
+          "sentence": "I need something to drink.",
+          "answerIndex": 2,
+          "explanation": "Something: cái gì đó."
+        },
+        {
+          "sentence": "She didn’t tell anyone about the plan.",
+          "answerIndex": 3,
+          "explanation": "Anyone: ai (sau not)."
+        },
+        {
+          "sentence": "Everyone in my class likes English.",
+          "answerIndex": 0,
+          "explanation": "Everyone: mọi người."
+        },
+        {
+          "sentence": "There is nothing in the fridge.",
+          "answerIndex": 2,
+          "explanation": "Nothing: không có gì."
+        },
+        {
+          "sentence": "Is there anything interesting on TV?",
+          "answerIndex": 2,
+          "explanation": "Anything: câu hỏi thường."
+        },
+        {
+          "sentence": "Let’s go somewhere quiet.",
+          "answerIndex": 2,
+          "explanation": "Somewhere: đâu đó."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Chọn đáp án đúng (dễ)",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "I’m hungry. I want ___ to eat.",
+          "options": [
+            "something",
+            "nothing",
+            "nobody"
+          ],
+          "answer": 0,
+          "explanation": "Khẳng định, mong muốn → something."
+        },
+        {
+          "prompt": "I don’t have ___ to wear.",
+          "options": [
+            "anything",
+            "something",
+            "nothing"
+          ],
+          "answer": 0,
+          "explanation": "Sau don’t → anything."
+        },
+        {
+          "prompt": "___ is perfect. (Không ai)",
+          "options": [
+            "Nobody",
+            "Anybody",
+            "Somebody"
+          ],
+          "answer": 0,
+          "explanation": "Nghĩa “không ai” → Nobody."
+        },
+        {
+          "prompt": "Is there ___ in the box?",
+          "options": [
+            "anything",
+            "nothing",
+            "everything"
+          ],
+          "answer": 0,
+          "explanation": "Câu hỏi thường → anything."
+        },
+        {
+          "prompt": "Everyone ___ happy today.",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "answer": 0,
+          "explanation": "Everyone → động từ số ít: is."
+        },
+        {
+          "prompt": "She lives ___ near the station.",
+          "options": [
+            "somewhere",
+            "something",
+            "someone"
+          ],
+          "answer": 0,
+          "explanation": "Nơi chốn → somewhere."
+        },
+        {
+          "prompt": "I didn’t see ___ at the party. (không ai)",
+          "options": [
+            "anyone",
+            "no one",
+            "everyone"
+          ],
+          "answer": 0,
+          "explanation": "Sau didn’t → anyone."
+        },
+        {
+          "prompt": "The fridge is empty. There is ___ in it.",
+          "options": [
+            "nothing",
+            "anything",
+            "something"
+          ],
+          "answer": 0,
+          "explanation": "Không có gì → nothing."
+        },
+        {
+          "prompt": "Would you like ___ to drink?",
+          "options": [
+            "something",
+            "nobody",
+            "nowhere"
+          ],
+          "answer": 0,
+          "explanation": "Lời mời → something."
+        },
+        {
+          "prompt": "I’d like to try ___ new.",
+          "options": [
+            "something",
+            "nothing",
+            "nobody"
+          ],
+          "answer": 0,
+          "explanation": "Something new: một điều mới."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền đoạn văn: Minh chuyển nhà",
+      "instruction": "Gõ một đại từ ghép từ some / any / no / every + thing / one / body / where (một từ). Có chỗ chấp nhận hai đáp án.",
+      "items": [
+        {
+          "prompt": "I looked for my keys but I couldn’t find them ___. (ở bất cứ đâu)",
+          "answers": [
+            "anywhere"
+          ],
+          "explanation": "Sau couldn’t → anywhere."
+        },
+        {
+          "prompt": "Is there ___ in the building who can help? (ai)",
+          "answers": [
+            "anyone",
+            "anybody"
+          ],
+          "explanation": "Câu hỏi thường → anyone."
+        },
+        {
+          "prompt": "The flat is empty. There is ___ in the kitchen. (không có gì)",
+          "answers": [
+            "nothing"
+          ],
+          "explanation": "Không có gì → nothing."
+        },
+        {
+          "prompt": "___ in my family likes cooking. (mọi người)",
+          "answers": [
+            "Everyone",
+            "Everybody"
+          ],
+          "explanation": "Mọi người → Everyone."
+        },
+        {
+          "prompt": "I want to put the sofa ___ near the window. (một chỗ nào đó)",
+          "answers": [
+            "somewhere"
+          ],
+          "explanation": "Somewhere."
+        },
+        {
+          "prompt": "Mum said: “Don’t worry. ___ is ready.” (mọi thứ)",
+          "answers": [
+            "Everything"
+          ],
+          "explanation": "Mọi thứ → Everything."
+        },
+        {
+          "prompt": "I don’t know ___ in this area yet. (ai cả)",
+          "answers": [
+            "anyone",
+            "anybody"
+          ],
+          "explanation": "Sau don’t → anyone."
+        },
+        {
+          "prompt": "I didn’t buy ___ for the party. (gì cả)",
+          "answers": [
+            "anything"
+          ],
+          "explanation": "Sau didn’t → anything."
+        },
+        {
+          "prompt": "___ called while you were out. (có ai đó)",
+          "answers": [
+            "Someone",
+            "Somebody"
+          ],
+          "explanation": "Khẳng định → Someone."
+        },
+        {
+          "prompt": "There is ___ to worry about. (không có gì)",
+          "answers": [
+            "nothing"
+          ],
+          "explanation": "Không có gì → nothing."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô theo đúng thứ tự. Tính từ đứng sau đại từ; chú ý not và any-.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "with",
+            "you",
+            "help",
+            "can",
+            "I",
+            "anything",
+            "there",
+            "Is"
+          ],
+          "answer": "Is there anything I can help you with?",
+          "explanation": "Is there anything + mệnh đề rút gọn?"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "English",
+            "likes",
+            "class",
+            "my",
+            "in",
+            "Everyone"
+          ],
+          "answer": "Everyone in my class likes English.",
+          "explanation": "Everyone + động từ số ít."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "office",
+            "the",
+            "at",
+            "anyone",
+            "see",
+            "didn’t",
+            "I"
+          ],
+          "answer": "I didn’t see anyone at the office.",
+          "explanation": "didn’t + see + anyone."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "tonight",
+            "TV",
+            "on",
+            "interesting",
+            "nothing",
+            "is",
+            "There"
+          ],
+          "answer": "There is nothing interesting on TV tonight.",
+          "explanation": "nothing + tính từ.",
+          "alsoAccept": [
+            "Tonight there is nothing interesting on TV."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "drink",
+            "to",
+            "something",
+            "like",
+            "you",
+            "Would"
+          ],
+          "answer": "Would you like something to drink?",
+          "explanation": "Lời mời → something."
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "quiet",
+            "somewhere",
+            "live",
+            "to",
+            "wants",
+            "She"
+          ],
+          "answer": "She wants to live somewhere quiet.",
+          "explanation": "somewhere + tính từ."
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Câu chỉ cần bỏ một từ thì chỉ cần chạm vào từ thừa.",
+      "items": [
+        {
+          "sentence": "I don’t know nothing about it.",
+          "wrongIndex": 3,
+          "correction": "anything",
+          "explanation": "Không dùng hai phủ định.",
+          "accepted": [
+            "anything",
+            "I don’t know anything about it."
+          ]
+        },
+        {
+          "sentence": "Everyone are happy.",
+          "wrongIndex": 1,
+          "correction": "is",
+          "explanation": "Everyone → số ít.",
+          "accepted": [
+            "is",
+            "Everyone is happy."
+          ]
+        },
+        {
+          "sentence": "I didn’t tell nobody.",
+          "wrongIndex": 3,
+          "correction": "anybody",
+          "explanation": "Có didn’t → anybody / anyone.",
+          "accepted": [
+            "anybody",
+            "anyone",
+            "I didn’t tell anybody."
+          ]
+        },
+        {
+          "sentence": "I can’t find something in the bag.",
+          "wrongIndex": 3,
+          "correction": "anything",
+          "explanation": "Sau can’t → anything.",
+          "accepted": [
+            "anything",
+            "I can’t find anything in the bag."
+          ]
+        },
+        {
+          "sentence": "There isn’t nothing to eat.",
+          "wrongIndex": 2,
+          "correction": "anything",
+          "explanation": "Một phủ định là đủ.",
+          "accepted": [
+            "anything",
+            "There isn’t anything to eat."
+          ]
+        },
+        {
+          "sentence": "I saw anyone at the door.",
+          "wrongIndex": 2,
+          "correction": "someone",
+          "explanation": "Khẳng định → someone / somebody.",
+          "accepted": [
+            "someone",
+            "somebody",
+            "I saw someone at the door."
+          ]
+        },
+        {
+          "sentence": "He didn’t say nothing.",
+          "wrongIndex": 3,
+          "correction": "anything",
+          "explanation": "Không dùng hai phủ định.",
+          "accepted": [
+            "anything",
+            "He didn’t say anything."
+          ]
+        },
+        {
+          "sentence": "Everything are ready for the meeting.",
+          "wrongIndex": 1,
+          "correction": "is",
+          "explanation": "Everything → số ít.",
+          "accepted": [
+            "is",
+            "Everything is ready for the meeting."
+          ]
+        },
+        {
+          "sentence": "I have anything to tell you.",
+          "wrongIndex": 2,
+          "correction": "something",
+          "explanation": "Khẳng định → something.",
+          "accepted": [
+            "something",
+            "I have something to tell you."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch sang tiếng Anh (khó nhất)",
+      "instruction": "Dịch sang tiếng Anh. Kiểm tra: some- hay any- hay no-? Không có hai phủ định? Tính từ đứng sau đại từ? Every- đi với động từ số ít?",
+      "items": [
+        {
+          "prompt": "Hôm qua không ai báo vấn đề nào, và mọi thứ hoạt động bình thường.",
+          "answers": [
+            "Nobody reported any problems yesterday, and everything worked normally.",
+            "Nobody reported any problems yesterday, and everything worked well",
+            "Nobody reported any problems yesterday, and everything worked smoothly",
+            "Nobody reported any problems yesterday, and everything was working normally",
+            "Nobody reported any problems yesterday, and everything was working well",
+            "Nobody reported any problems yesterday, and everything was working smoothly",
+            "Nobody reported any problems yesterday, and everything ran normally",
+            "Nobody reported any problems yesterday, and everything ran well",
+            "Nobody reported any problems yesterday, and everything ran smoothly",
+            "Nobody reported any issues yesterday, and everything worked normally",
+            "Nobody reported any issues yesterday, and everything worked well",
+            "Nobody reported any issues yesterday, and everything worked smoothly",
+            "Nobody reported any issues yesterday, and everything was working normally",
+            "Nobody reported any issues yesterday, and everything was working well",
+            "Nobody reported any issues yesterday, and everything was working smoothly",
+            "Nobody reported any issues yesterday, and everything ran normally",
+            "Nobody reported any issues yesterday, and everything ran well",
+            "Nobody reported any issues yesterday, and everything ran smoothly",
+            "Nobody mentioned any problems yesterday, and everything worked normally",
+            "Nobody mentioned any problems yesterday, and everything worked well",
+            "Nobody mentioned any problems yesterday, and everything worked smoothly",
+            "Nobody mentioned any problems yesterday, and everything was working normally",
+            "Nobody mentioned any problems yesterday, and everything was working well",
+            "Nobody mentioned any problems yesterday, and everything was working smoothly",
+            "Nobody mentioned any problems yesterday, and everything ran normally",
+            "Nobody mentioned any problems yesterday, and everything ran well",
+            "Nobody mentioned any problems yesterday, and everything ran smoothly",
+            "Nobody mentioned any issues yesterday, and everything worked normally",
+            "Nobody mentioned any issues yesterday, and everything worked well",
+            "Nobody mentioned any issues yesterday, and everything worked smoothly",
+            "Nobody mentioned any issues yesterday, and everything was working normally",
+            "Nobody mentioned any issues yesterday, and everything was working well",
+            "Nobody mentioned any issues yesterday, and everything was working smoothly",
+            "Nobody mentioned any issues yesterday, and everything ran normally",
+            "Nobody mentioned any issues yesterday, and everything ran well",
+            "Nobody mentioned any issues yesterday, and everything ran smoothly",
+            "No one reported any problems yesterday, and everything worked normally",
+            "No one reported any problems yesterday, and everything worked well",
+            "No one reported any problems yesterday, and everything worked smoothly",
+            "No one reported any problems yesterday, and everything was working normally",
+            "No one reported any problems yesterday, and everything was working well",
+            "No one reported any problems yesterday, and everything was working smoothly",
+            "No one reported any problems yesterday, and everything ran normally",
+            "No one reported any problems yesterday, and everything ran well",
+            "No one reported any problems yesterday, and everything ran smoothly",
+            "No one reported any issues yesterday, and everything worked normally",
+            "No one reported any issues yesterday, and everything worked well",
+            "No one reported any issues yesterday, and everything worked smoothly",
+            "No one reported any issues yesterday, and everything was working normally",
+            "No one reported any issues yesterday, and everything was working well",
+            "No one reported any issues yesterday, and everything was working smoothly",
+            "No one reported any issues yesterday, and everything ran normally",
+            "No one reported any issues yesterday, and everything ran well",
+            "No one reported any issues yesterday, and everything ran smoothly",
+            "No one mentioned any problems yesterday, and everything worked normally",
+            "No one mentioned any problems yesterday, and everything worked well",
+            "No one mentioned any problems yesterday, and everything worked smoothly",
+            "No one mentioned any problems yesterday, and everything was working normally",
+            "No one mentioned any problems yesterday, and everything was working well",
+            "No one mentioned any problems yesterday, and everything was working smoothly",
+            "No one mentioned any problems yesterday, and everything ran normally",
+            "No one mentioned any problems yesterday, and everything ran well",
+            "No one mentioned any problems yesterday, and everything ran smoothly",
+            "No one mentioned any issues yesterday, and everything worked normally",
+            "No one mentioned any issues yesterday, and everything worked well",
+            "No one mentioned any issues yesterday, and everything worked smoothly",
+            "No one mentioned any issues yesterday, and everything was working normally",
+            "No one mentioned any issues yesterday, and everything was working well",
+            "No one mentioned any issues yesterday, and everything was working smoothly",
+            "No one mentioned any issues yesterday, and everything ran normally",
+            "No one mentioned any issues yesterday, and everything ran well",
+            "No one mentioned any issues yesterday, and everything ran smoothly",
+            "Yesterday, nobody reported any problems, and everything worked normally",
+            "Yesterday, nobody reported any problems, and everything worked well",
+            "Yesterday, nobody reported any problems, and everything worked smoothly",
+            "Yesterday, nobody reported any problems, and everything was working normally",
+            "Yesterday, nobody reported any problems, and everything was working well",
+            "Yesterday, nobody reported any problems, and everything was working smoothly",
+            "Yesterday, nobody reported any problems, and everything ran normally",
+            "Yesterday, nobody reported any problems, and everything ran well",
+            "Yesterday, nobody reported any problems, and everything ran smoothly",
+            "Yesterday, nobody reported any issues, and everything worked normally",
+            "Yesterday, nobody reported any issues, and everything worked well",
+            "Yesterday, nobody reported any issues, and everything worked smoothly",
+            "Yesterday, nobody reported any issues, and everything was working normally",
+            "Yesterday, nobody reported any issues, and everything was working well",
+            "Yesterday, nobody reported any issues, and everything was working smoothly",
+            "Yesterday, nobody reported any issues, and everything ran normally",
+            "Yesterday, nobody reported any issues, and everything ran well",
+            "Yesterday, nobody reported any issues, and everything ran smoothly",
+            "Yesterday, nobody mentioned any problems, and everything worked normally",
+            "Yesterday, nobody mentioned any problems, and everything worked well",
+            "Yesterday, nobody mentioned any problems, and everything worked smoothly",
+            "Yesterday, nobody mentioned any problems, and everything was working normally",
+            "Yesterday, nobody mentioned any problems, and everything was working well",
+            "Yesterday, nobody mentioned any problems, and everything was working smoothly",
+            "Yesterday, nobody mentioned any problems, and everything ran normally",
+            "Yesterday, nobody mentioned any problems, and everything ran well",
+            "Yesterday, nobody mentioned any problems, and everything ran smoothly",
+            "Yesterday, nobody mentioned any issues, and everything worked normally",
+            "Yesterday, nobody mentioned any issues, and everything worked well",
+            "Yesterday, nobody mentioned any issues, and everything worked smoothly",
+            "Yesterday, nobody mentioned any issues, and everything was working normally",
+            "Yesterday, nobody mentioned any issues, and everything was working well",
+            "Yesterday, nobody mentioned any issues, and everything was working smoothly",
+            "Yesterday, nobody mentioned any issues, and everything ran normally",
+            "Yesterday, nobody mentioned any issues, and everything ran well",
+            "Yesterday, nobody mentioned any issues, and everything ran smoothly",
+            "Yesterday, no one reported any problems, and everything worked normally",
+            "Yesterday, no one reported any problems, and everything worked well",
+            "Yesterday, no one reported any problems, and everything worked smoothly",
+            "Yesterday, no one reported any problems, and everything was working normally",
+            "Yesterday, no one reported any problems, and everything was working well",
+            "Yesterday, no one reported any problems, and everything was working smoothly",
+            "Yesterday, no one reported any problems, and everything ran normally",
+            "Yesterday, no one reported any problems, and everything ran well",
+            "Yesterday, no one reported any problems, and everything ran smoothly",
+            "Yesterday, no one reported any issues, and everything worked normally",
+            "Yesterday, no one reported any issues, and everything worked well",
+            "Yesterday, no one reported any issues, and everything worked smoothly",
+            "Yesterday, no one reported any issues, and everything was working normally",
+            "Yesterday, no one reported any issues, and everything was working well",
+            "Yesterday, no one reported any issues, and everything was working smoothly",
+            "Yesterday, no one reported any issues, and everything ran normally",
+            "Yesterday, no one reported any issues, and everything ran well",
+            "Yesterday, no one reported any issues, and everything ran smoothly",
+            "Yesterday, no one mentioned any problems, and everything worked normally",
+            "Yesterday, no one mentioned any problems, and everything worked well",
+            "Yesterday, no one mentioned any problems, and everything worked smoothly",
+            "Yesterday, no one mentioned any problems, and everything was working normally",
+            "Yesterday, no one mentioned any problems, and everything was working well",
+            "Yesterday, no one mentioned any problems, and everything was working smoothly",
+            "Yesterday, no one mentioned any problems, and everything ran normally",
+            "Yesterday, no one mentioned any problems, and everything ran well",
+            "Yesterday, no one mentioned any problems, and everything ran smoothly",
+            "Yesterday, no one mentioned any issues, and everything worked normally",
+            "Yesterday, no one mentioned any issues, and everything worked well",
+            "Yesterday, no one mentioned any issues, and everything worked smoothly",
+            "Yesterday, no one mentioned any issues, and everything was working normally",
+            "Yesterday, no one mentioned any issues, and everything was working well",
+            "Yesterday, no one mentioned any issues, and everything was working smoothly",
+            "Yesterday, no one mentioned any issues, and everything ran normally",
+            "Yesterday, no one mentioned any issues, and everything ran well",
+            "Yesterday, no one mentioned any issues, and everything ran smoothly"
+          ],
+          "modelAnswer": "Nobody reported any problems yesterday, and everything worked normally.",
+          "hint": "TOEIC: nobody / any / everything"
+        },
+        {
+          "prompt": "Còn điều gì khác tôi có thể giúp bạn không?",
+          "answers": [
+            "Is there anything else I can help you with?",
+            "Is there anything else I can do for you",
+            "Can I help you with anything else",
+            "Is there anything else you need",
+            "Is there anything else that I can help you with"
+          ],
+          "modelAnswer": "Is there anything else I can help you with?",
+          "hint": "TOEIC: anything else"
+        },
+        {
+          "prompt": "Hồi nhỏ ở quê tôi không có gì để làm, nên tôi đọc mọi thứ có thể đọc được.",
+          "answers": [
+            "When I was a child, there was nothing to do in the countryside, so I read everything I could.",
+            "When I was a child, there was nothing to do in the countryside, so I read everything I could find",
+            "When I was a child, there was nothing to do in the village, so I read everything I could",
+            "When I was a child, there was nothing to do in the village, so I read everything I could find",
+            "When I was a child, I had nothing to do in the countryside, so I read everything I could",
+            "When I was a child, I had nothing to do in the countryside, so I read everything I could find",
+            "When I was a child, I had nothing to do in the village, so I read everything I could",
+            "When I was a child, I had nothing to do in the village, so I read everything I could find",
+            "When I was a child, there wasn't anything to do in the countryside, so I read everything I could",
+            "When I was a child, there wasn't anything to do in the countryside, so I read everything I could find",
+            "When I was a child, there wasn't anything to do in the village, so I read everything I could",
+            "When I was a child, there wasn't anything to do in the village, so I read everything I could find",
+            "When I was young, there was nothing to do in the countryside, so I read everything I could",
+            "When I was young, there was nothing to do in the countryside, so I read everything I could find",
+            "When I was young, there was nothing to do in the village, so I read everything I could",
+            "When I was young, there was nothing to do in the village, so I read everything I could find",
+            "When I was young, I had nothing to do in the countryside, so I read everything I could",
+            "When I was young, I had nothing to do in the countryside, so I read everything I could find",
+            "When I was young, I had nothing to do in the village, so I read everything I could",
+            "When I was young, I had nothing to do in the village, so I read everything I could find",
+            "When I was young, there wasn't anything to do in the countryside, so I read everything I could",
+            "When I was young, there wasn't anything to do in the countryside, so I read everything I could find",
+            "When I was young, there wasn't anything to do in the village, so I read everything I could",
+            "When I was young, there wasn't anything to do in the village, so I read everything I could find",
+            "When I was little, there was nothing to do in the countryside, so I read everything I could",
+            "When I was little, there was nothing to do in the countryside, so I read everything I could find",
+            "When I was little, there was nothing to do in the village, so I read everything I could",
+            "When I was little, there was nothing to do in the village, so I read everything I could find",
+            "When I was little, I had nothing to do in the countryside, so I read everything I could",
+            "When I was little, I had nothing to do in the countryside, so I read everything I could find",
+            "When I was little, I had nothing to do in the village, so I read everything I could",
+            "When I was little, I had nothing to do in the village, so I read everything I could find",
+            "When I was little, there wasn't anything to do in the countryside, so I read everything I could",
+            "When I was little, there wasn't anything to do in the countryside, so I read everything I could find",
+            "When I was little, there wasn't anything to do in the village, so I read everything I could",
+            "When I was little, there wasn't anything to do in the village, so I read everything I could find"
+          ],
+          "modelAnswer": "When I was a child, there was nothing to do in the countryside, so I read everything I could.",
+          "hint": "IELTS Part 1: childhood"
+        },
+        {
+          "prompt": "Tôi muốn sống ở đâu đó yên tĩnh, nơi mọi người đều thân thiện.",
+          "answers": [
+            "I want to live somewhere quiet where everyone is friendly.",
+            "I want to live somewhere quiet where everyone is kind",
+            "I want to live somewhere quiet where everybody is friendly",
+            "I want to live somewhere quiet where everybody is kind",
+            "I would like to live somewhere quiet where everyone is friendly",
+            "I would like to live somewhere quiet where everyone is kind",
+            "I would like to live somewhere quiet where everybody is friendly",
+            "I would like to live somewhere quiet where everybody is kind",
+            "I'd like to live somewhere quiet where everyone is friendly",
+            "I'd like to live somewhere quiet where everyone is kind",
+            "I'd like to live somewhere quiet where everybody is friendly",
+            "I'd like to live somewhere quiet where everybody is kind"
+          ],
+          "modelAnswer": "I want to live somewhere quiet where everyone is friendly.",
+          "hint": "somewhere quiet"
+        },
+        {
+          "prompt": "Có ai đó để lại tin nhắn cho bạn, nhưng tôi không biết đó là ai.",
+          "answers": [
+            "Someone left a message for you, but I don’t know who it was.",
+            "Someone left a message for you, but I don't know who he was",
+            "Someone left a message for you, but I don't know who she was",
+            "Someone left a message for you, but I do not know who it was",
+            "Someone left a message for you, but I do not know who he was",
+            "Someone left a message for you, but I do not know who she was",
+            "Someone left you a message, but I don't know who it was",
+            "Someone left you a message, but I don't know who he was",
+            "Someone left you a message, but I don't know who she was",
+            "Someone left you a message, but I do not know who it was",
+            "Someone left you a message, but I do not know who he was",
+            "Someone left you a message, but I do not know who she was",
+            "Somebody left a message for you, but I don't know who it was",
+            "Somebody left a message for you, but I don't know who he was",
+            "Somebody left a message for you, but I don't know who she was",
+            "Somebody left a message for you, but I do not know who it was",
+            "Somebody left a message for you, but I do not know who he was",
+            "Somebody left a message for you, but I do not know who she was",
+            "Somebody left you a message, but I don't know who it was",
+            "Somebody left you a message, but I don't know who he was",
+            "Somebody left you a message, but I don't know who she was",
+            "Somebody left you a message, but I do not know who it was",
+            "Somebody left you a message, but I do not know who he was",
+            "Somebody left you a message, but I do not know who she was"
+          ],
+          "modelAnswer": "Someone left a message for you, but I don’t know who it was.",
+          "hint": "someone / who it was"
+        },
+        {
+          "prompt": "Tối nay trên tivi không có gì hay, nên chúng tôi sẽ đi đâu đó ăn tối.",
+          "answers": [
+            "There is nothing interesting on TV tonight, so we are going somewhere for dinner.",
+            "There is nothing interesting on TV tonight, so we are going somewhere to have dinner",
+            "There is nothing interesting on TV tonight, so we are going somewhere to eat",
+            "There is nothing interesting on TV tonight, so we will go somewhere for dinner",
+            "There is nothing interesting on TV tonight, so we will go somewhere to have dinner",
+            "There is nothing interesting on TV tonight, so we will go somewhere to eat",
+            "There is nothing interesting on TV tonight, so we are going to go somewhere for dinner",
+            "There is nothing interesting on TV tonight, so we are going to go somewhere to have dinner",
+            "There is nothing interesting on TV tonight, so we are going to go somewhere to eat",
+            "There is nothing interesting on the TV tonight, so we are going somewhere for dinner",
+            "There is nothing interesting on the TV tonight, so we are going somewhere to have dinner",
+            "There is nothing interesting on the TV tonight, so we are going somewhere to eat",
+            "There is nothing interesting on the TV tonight, so we will go somewhere for dinner",
+            "There is nothing interesting on the TV tonight, so we will go somewhere to have dinner",
+            "There is nothing interesting on the TV tonight, so we will go somewhere to eat",
+            "There is nothing interesting on the TV tonight, so we are going to go somewhere for dinner",
+            "There is nothing interesting on the TV tonight, so we are going to go somewhere to have dinner",
+            "There is nothing interesting on the TV tonight, so we are going to go somewhere to eat",
+            "There's nothing interesting on TV tonight, so we are going somewhere for dinner",
+            "There's nothing interesting on TV tonight, so we are going somewhere to have dinner",
+            "There's nothing interesting on TV tonight, so we are going somewhere to eat",
+            "There's nothing interesting on TV tonight, so we will go somewhere for dinner",
+            "There's nothing interesting on TV tonight, so we will go somewhere to have dinner",
+            "There's nothing interesting on TV tonight, so we will go somewhere to eat",
+            "There's nothing interesting on TV tonight, so we are going to go somewhere for dinner",
+            "There's nothing interesting on TV tonight, so we are going to go somewhere to have dinner",
+            "There's nothing interesting on TV tonight, so we are going to go somewhere to eat",
+            "There's nothing interesting on the TV tonight, so we are going somewhere for dinner",
+            "There's nothing interesting on the TV tonight, so we are going somewhere to have dinner",
+            "There's nothing interesting on the TV tonight, so we are going somewhere to eat",
+            "There's nothing interesting on the TV tonight, so we will go somewhere for dinner",
+            "There's nothing interesting on the TV tonight, so we will go somewhere to have dinner",
+            "There's nothing interesting on the TV tonight, so we will go somewhere to eat",
+            "There's nothing interesting on the TV tonight, so we are going to go somewhere for dinner",
+            "There's nothing interesting on the TV tonight, so we are going to go somewhere to have dinner",
+            "There's nothing interesting on the TV tonight, so we are going to go somewhere to eat",
+            "There isn't anything interesting on TV tonight, so we are going somewhere for dinner",
+            "There isn't anything interesting on TV tonight, so we are going somewhere to have dinner",
+            "There isn't anything interesting on TV tonight, so we are going somewhere to eat",
+            "There isn't anything interesting on TV tonight, so we will go somewhere for dinner",
+            "There isn't anything interesting on TV tonight, so we will go somewhere to have dinner",
+            "There isn't anything interesting on TV tonight, so we will go somewhere to eat",
+            "There isn't anything interesting on TV tonight, so we are going to go somewhere for dinner",
+            "There isn't anything interesting on TV tonight, so we are going to go somewhere to have dinner",
+            "There isn't anything interesting on TV tonight, so we are going to go somewhere to eat",
+            "There isn't anything interesting on the TV tonight, so we are going somewhere for dinner",
+            "There isn't anything interesting on the TV tonight, so we are going somewhere to have dinner",
+            "There isn't anything interesting on the TV tonight, so we are going somewhere to eat",
+            "There isn't anything interesting on the TV tonight, so we will go somewhere for dinner",
+            "There isn't anything interesting on the TV tonight, so we will go somewhere to have dinner",
+            "There isn't anything interesting on the TV tonight, so we will go somewhere to eat",
+            "There isn't anything interesting on the TV tonight, so we are going to go somewhere for dinner",
+            "There isn't anything interesting on the TV tonight, so we are going to go somewhere to have dinner",
+            "There isn't anything interesting on the TV tonight, so we are going to go somewhere to eat"
+          ],
+          "modelAnswer": "There is nothing interesting on TV tonight, so we are going somewhere for dinner.",
+          "hint": "nothing interesting / somewhere"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Viết câu trả lời của riêng bạn rồi so với câu mẫu. Tự kiểm tra: some-/any-/no-/every- đúng loại câu? Không có hai phủ định? Every- có động từ số ít? Tính từ sau đại từ?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 1: Is there anything you would like to change about your hometown? Trả lời 3 câu, dùng nothing hoặc anything, và everyone hoặc somewhere.",
+          "rubric": "Dùng đúng any-/no-; everyone + động từ số ít; một đại từ + tính từ (something new); không có hai phủ định.",
+          "sample": "There is nothing to do in my hometown at night, so young people go somewhere else. I would like to build something fun, like a cinema. Everyone would enjoy it."
+        },
+        {
+          "prompt": "IELTS Speaking Part 1: Who do you usually talk to when you have a problem? Viết 3 câu dùng someone / anyone / nobody.",
+          "rubric": "Có someone/anyone/no one dùng đúng; every- nếu có thì động từ số ít; không có hai phủ định.",
+          "sample": "When I have a problem, I usually talk to someone in my family. I don’t tell anyone at work because it is private. Nobody understands me better than my sister."
+        },
+        {
+          "prompt": "TOEIC kiểu email: Viết 3 câu gửi khách hàng: hỏi còn cần gì nữa không, nói mọi thứ đã sẵn sàng, và nói không ai trong đội đã phàn nàn.",
+          "rubric": "Dùng anything else; everything + is; nobody/no one + động từ khẳng định hoặc any- với not.",
+          "sample": "Is there anything else you need? Everything is ready for your visit. Nobody in our team complained about the schedule."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: some-, any-, no-, every-",
+      "instruction": "Gõ một từ.",
+      "items": [
+        {
+          "prompt": "I need ___ to drink. (cái gì đó)",
+          "answers": [
+            "something"
+          ],
+          "explanation": "Khẳng định → something."
+        },
+        {
+          "prompt": "She doesn’t know ___ here. (ai)",
+          "answers": [
+            "anyone",
+            "anybody"
+          ],
+          "explanation": "Sau doesn’t → anyone."
+        },
+        {
+          "prompt": "There is ___ in the box. It’s empty. (không có gì)",
+          "answers": [
+            "nothing"
+          ],
+          "explanation": "Nothing."
+        },
+        {
+          "prompt": "___ likes music. (mọi người)",
+          "answers": [
+            "Everyone",
+            "Everybody"
+          ],
+          "explanation": "Everyone + số ít."
+        },
+        {
+          "prompt": "Is there ___ in the room? (ai)",
+          "answers": [
+            "anyone",
+            "anybody"
+          ],
+          "explanation": "Câu hỏi thường → anyone."
+        },
+        {
+          "prompt": "Let’s go ___ new. (đâu đó mới)",
+          "answers": [
+            "somewhere"
+          ],
+          "explanation": "Somewhere."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: động từ và tính từ đi kèm",
+      "instruction": "Gõ cả cụm ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "Everyone ___ here. (be, hiện tại)",
+          "answers": [
+            "is"
+          ],
+          "explanation": "Everyone → is."
+        },
+        {
+          "prompt": "I want something ___. (tính từ: interesting)",
+          "answers": [
+            "interesting"
+          ],
+          "explanation": "Tính từ sau something."
+        },
+        {
+          "prompt": "I didn’t see ___ at the party. (không ai, một từ)",
+          "answers": [
+            "anyone",
+            "anybody"
+          ],
+          "explanation": "Sau didn’t → anyone."
+        },
+        {
+          "prompt": "Would you like anything ___? (else / other)",
+          "answers": [
+            "else"
+          ],
+          "explanation": "Anything else."
+        },
+        {
+          "prompt": "Nobody ___ the answer. (know, hiện tại)",
+          "answers": [
+            "knows"
+          ],
+          "explanation": "Nobody + số ít."
+        },
+        {
+          "prompt": "There isn’t ___ to eat. (gì cả, một từ)",
+          "answers": [
+            "anything"
+          ],
+          "explanation": "Isn’t + anything."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: email, thông báo và IELTS",
+      "instruction": "Gõ một từ ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "Please let me know if you need ___. (bất cứ điều gì)",
+          "answers": [
+            "anything"
+          ],
+          "explanation": "If + need → anything."
+        },
+        {
+          "prompt": "___ is available to take your call right now. (không ai)",
+          "answers": [
+            "Nobody",
+            "No one"
+          ],
+          "explanation": "Không ai → Nobody."
+        },
+        {
+          "prompt": "We provide ___ you need for the trip. (mọi thứ)",
+          "answers": [
+            "everything"
+          ],
+          "explanation": "Mọi thứ → everything."
+        },
+        {
+          "prompt": "Is there ___ else I can help you with? (một từ)",
+          "answers": [
+            "anything",
+            "something"
+          ],
+          "explanation": "Anything else."
+        },
+        {
+          "prompt": "IELTS Part 1: There is ___ to do in my town at night. (không có gì)",
+          "answers": [
+            "nothing"
+          ],
+          "explanation": "Nothing to do."
+        },
+        {
+          "prompt": "Could you ask ___ else to attend the meeting? (một người khác)",
+          "answers": [
+            "someone",
+            "somebody",
+            "anyone",
+            "anybody"
+          ],
+          "explanation": "Lời nhờ → someone else."
+        }
+      ]
+    }
+  ]
+}
