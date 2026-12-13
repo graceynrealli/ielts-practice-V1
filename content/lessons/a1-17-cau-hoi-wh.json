@@ -4,7 +4,7 @@
   "title": "Bài 17: Câu hỏi Wh-",
   "level": "A1",
   "order": 17,
-  "version": 1,
+  "version": 2,
   "sections": [
     {
       "type": "text",
@@ -719,80 +719,58 @@
     {
       "type": "fill",
       "difficulty": "medium",
-      "title": "Cấp 3 · Điền từ còn thiếu",
-      "instruction": "Điền từ để hỏi và trợ động từ (1 đến 3 từ) dựa vào câu trả lời.",
+      "title": "Cấp 3 · Điền từ để hỏi và trợ động từ",
+      "instruction": "Điền từ để hỏi và trợ động từ (1 đến 3 từ) dựa vào câu trả lời. Có câu mà từ để hỏi là chủ ngữ (không cần do/does) và có câu hỏi với danh từ đi kèm.",
       "items": [
         {
-          "prompt": "___ you live? – I live in Hue.",
-          "answers": [
-            "where do"
-          ],
-          "explanation": "Nơi chốn → Where. You + live → do."
+          "prompt": "___ the film start? – At 8:30.",
+          "answers": ["what time does", "when does"],
+          "explanation": "Hỏi giờ → What time + does + the film (it) + start."
         },
         {
-          "prompt": "___ she work? – In a hospital.",
-          "answers": [
-            "where does"
-          ],
-          "explanation": "She → does."
+          "prompt": "___ lives next door? – Mr. Nam lives next door.",
+          "answers": ["who"],
+          "explanation": "Who là chủ ngữ, không cần do/does: Who lives next door?"
         },
         {
-          "prompt": "___ your favourite food? – Phở.",
-          "answers": [
-            "what is",
-            "what’s"
-          ],
-          "explanation": "Không có động từ thường → What is (What’s cũng đúng)."
+          "prompt": "___ you do at weekends? – I usually visit my grandparents.",
+          "answers": ["what do"],
+          "explanation": "Hỏi hoạt động → What + do + you + do (động từ “làm”)."
         },
         {
-          "prompt": "___ the film start? – At 8 o’clock.",
-          "answers": [
-            "what time does",
-            "when does"
-          ],
-          "explanation": "Hỏi giờ → What time (When cũng được). The film = it → does."
+          "prompt": "___ your best friend? – She is Lan.",
+          "answers": ["who is", "who’s"],
+          "explanation": "Hỏi người, câu với to be → Who + is."
         },
         {
-          "prompt": "___ you? – I’m 25.",
-          "answers": [
-            "how old are"
-          ],
-          "explanation": "Hỏi tuổi: How old are you?"
+          "prompt": "___ brothers does he have? – Two.",
+          "answers": ["how many"],
+          "explanation": "brothers đếm được, số nhiều → How many."
         },
         {
-          "prompt": "___ you study English? – Because I want to work abroad.",
-          "answers": [
-            "why do"
-          ],
-          "explanation": "Because → Why. You + study → do."
+          "prompt": "___ money do you need? – About 50,000 dong.",
+          "answers": ["how much"],
+          "explanation": "money không đếm được → How much."
         },
         {
-          "prompt": "___ he go to school? – On foot.",
-          "answers": [
-            "how does"
-          ],
-          "explanation": "On foot (đi bộ) là cách thức → How. He → does."
+          "prompt": "___ do you get up so early? – Because I start work at six.",
+          "answers": ["why"],
+          "explanation": "Câu trả lời bắt đầu bằng Because → Why."
         },
         {
-          "prompt": "___ you drink coffee? – Twice a day.",
-          "answers": [
-            "how often do"
-          ],
-          "explanation": "Twice a day là tần suất → How often (Bài 10)."
+          "prompt": "___ bag is this? – It’s Hoa’s.",
+          "answers": ["whose"],
+          "explanation": "Hỏi sở hữu → Whose."
         },
         {
-          "prompt": "___ cousins do you have? – Five.",
-          "answers": [
-            "how many"
-          ],
-          "explanation": "Cousins đếm được → How many."
+          "prompt": "___ do you go to school? – By bike.",
+          "answers": ["how"],
+          "explanation": "Hỏi phương tiện, cách thức → How."
         },
         {
-          "prompt": "___ umbrella is this? – It’s my sister’s.",
-          "answers": [
-            "whose"
-          ],
-          "explanation": "My sister’s (của chị tôi) → Whose."
+          "prompt": "___ bus do you take, 32 or 34? – 32.",
+          "answers": ["which"],
+          "explanation": "Chọn trong vài lựa chọn có sẵn → Which."
         }
       ]
     },
@@ -800,79 +778,43 @@
       "type": "order",
       "difficulty": "medium",
       "title": "Cấp 4 · Sắp xếp thành câu hỏi",
-      "instruction": "Chạm vào các ô từ theo đúng thứ tự. Chạm vào ô ở dòng trên để bỏ ra.",
+      "instruction": "Chạm vào các ô từ theo đúng thứ tự. Câu hỏi dài hơn: nhớ “Hỏi – Trợ – Chủ – Động”, trừ khi Who/Which là chủ ngữ.",
       "items": [
         {
-          "prompt": "Ghép 5 ô thành câu hỏi:",
-          "words": [
-            "where",
-            "do",
-            "you",
-            "live",
-            "?"
-          ],
-          "answer": "Where do you live?",
-          "explanation": "Wh + do + chủ ngữ + động từ."
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["How many", "brothers and sisters", "do", "you", "have", "?"],
+          "answer": "How many brothers and sisters do you have?",
+          "explanation": "How many + danh từ + do + chủ ngữ + động từ nguyên mẫu?"
         },
         {
-          "prompt": "Ghép 5 ô thành câu hỏi:",
-          "words": [
-            "what",
-            "does",
-            "your father",
-            "do",
-            "?"
-          ],
-          "answer": "What does your father do?",
-          "explanation": "Does là trợ động từ, do ở cuối là động từ “làm”."
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["What time", "does", "your first class", "start", "on Monday", "?"],
+          "answer": "What time does your first class start on Monday?",
+          "explanation": "What time + does + chủ ngữ + động từ nguyên mẫu?"
         },
         {
-          "prompt": "Ghép 5 ô thành câu hỏi:",
-          "words": [
-            "what time",
-            "do",
-            "you",
-            "go to bed",
-            "?"
-          ],
-          "answer": "What time do you go to bed?",
-          "explanation": "What time đứng đầu như một từ để hỏi."
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["Why", "do", "you", "want", "to learn", "English", "?"],
+          "answer": "Why do you want to learn English?",
+          "explanation": "Why + do + chủ ngữ + động từ nguyên mẫu?"
         },
         {
-          "prompt": "Ghép 5 ô thành câu hỏi:",
-          "words": [
-            "why",
-            "is",
-            "she",
-            "sad",
-            "?"
-          ],
-          "answer": "Why is she sad?",
-          "explanation": "To be is đứng trước chủ ngữ she."
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["Who", "do", "you", "usually", "have dinner", "with", "?"],
+          "answer": "Who do you usually have dinner with?",
+          "explanation": "Who là tân ngữ nên vẫn cần do."
         },
         {
-          "prompt": "Ghép 6 ô thành câu hỏi:",
-          "words": [
-            "how many",
-            "languages",
-            "can",
-            "you",
-            "speak",
-            "?"
-          ],
-          "answer": "How many languages can you speak?",
-          "explanation": "How many + danh từ, rồi can + chủ ngữ + động từ."
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["Which bus", "goes", "to the airport", "?"],
+          "answer": "Which bus goes to the airport?",
+          "explanation": "Which bus là chủ ngữ nên không cần do/does; động từ có -s."
         },
         {
-          "prompt": "Ghép 4 ô thành câu hỏi:",
-          "words": [
-            "who",
-            "lives",
-            "next door",
-            "?"
-          ],
-          "answer": "Who lives next door?",
-          "explanation": "Who là chủ ngữ nên không có do/does."
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": ["Where", "did", "you", "go", "on your last holiday", "?"],
+          "answer": "Where did you go on your last holiday?",
+          "explanation": "Quá khứ: Wh- + did + chủ ngữ + động từ nguyên mẫu."
         }
       ]
     },
@@ -883,87 +825,60 @@
       "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Với câu cần đổi hoặc thêm nhiều chữ, hãy gõ cả câu đã sửa.",
       "items": [
         {
-          "sentence": "Where you live?",
-          "wrongIndex": 1,
-          "correction": "Where do you live?",
-          "accepted": [
-            "do you",
-            "Where do you live?"
-          ],
+          "sentence": "What time you get up on Sundays?",
+          "wrongIndex": 2,
+          "correction": "What time do you get up on Sundays?",
+          "accepted": ["What time do you get up on Sundays?"],
           "explanation": "Thiếu trợ động từ do."
         },
         {
-          "sentence": "What does she likes?",
-          "wrongIndex": 3,
-          "correction": "What does she like?",
-          "accepted": [
-            "like",
-            "like?",
-            "What does she like?"
-          ],
-          "explanation": "Sau does, động từ nguyên mẫu: like."
-        },
-        {
-          "sentence": "Where are you come from?",
+          "sentence": "Where does your parents live?",
           "wrongIndex": 1,
-          "correction": "Where do you come from?",
-          "accepted": [
-            "do",
-            "Where do you come from?",
-            "Where are you from?"
-          ],
-          "explanation": "Come là động từ thường → do. Hoặc bỏ come: Where are you from?"
+          "correction": "do",
+          "accepted": ["do", "Where do your parents live?"],
+          "explanation": "Your parents = they → do."
         },
         {
-          "sentence": "What is your father do?",
+          "sentence": "Who do lives in that house?",
           "wrongIndex": 1,
-          "correction": "What does your father do?",
-          "accepted": [
-            "does",
-            "What does your father do?"
-          ],
-          "explanation": "Động từ thường do → trợ động từ does, không dùng is."
+          "correction": "bỏ do",
+          "remove": true,
+          "explanation": "Who là chủ ngữ nên không cần do: Who lives in that house? Bỏ do."
         },
         {
-          "sentence": "Who does live in this flat?",
-          "wrongIndex": 1,
-          "correction": "Who lives in this flat?",
-          "accepted": [
-            "Who lives in this flat?",
-            "lives"
-          ],
-          "explanation": "Who là chủ ngữ → bỏ does, thêm -s: lives."
-        },
-        {
-          "sentence": "How many money do you have?",
-          "wrongIndex": 1,
-          "correction": "How much money do you have?",
-          "accepted": [
-            "much",
-            "How much money do you have?"
-          ],
-          "explanation": "Money không đếm được → How much."
-        },
-        {
-          "sentence": "Why you are tired?",
-          "wrongIndex": 1,
-          "correction": "Why are you tired?",
-          "accepted": [
-            "Why are you tired?",
-            "are you"
-          ],
-          "explanation": "Đảo are lên trước you."
-        },
-        {
-          "sentence": "How old do you have?",
+          "sentence": "How many sister do you have?",
           "wrongIndex": 2,
-          "correction": "How old are you?",
-          "accepted": [
-            "How old are you?",
-            "are",
-            "are you"
-          ],
-          "explanation": "Hỏi tuổi dùng to be: How old are you?"
+          "correction": "sisters",
+          "accepted": ["sisters", "How many sisters do you have?"],
+          "explanation": "How many + danh từ số nhiều."
+        },
+        {
+          "sentence": "Why you are late today?",
+          "wrongIndex": 1,
+          "correction": "Why are you late today?",
+          "accepted": ["Why are you late today?"],
+          "explanation": "Với to be, đảo are lên trước chủ ngữ: Why are you late?"
+        },
+        {
+          "sentence": "What does your brother does at weekends?",
+          "wrongIndex": 4,
+          "correction": "do",
+          "accepted": ["do", "What does your brother do at weekends?"],
+          "explanation": "Sau does, động từ nguyên mẫu: do."
+        },
+        {
+          "sentence": "How much students are in your class?",
+          "wrongIndex": 1,
+          "correction": "many",
+          "accepted": ["many", "How many students are in your class?"],
+          "explanation": "students đếm được → How many."
+        },
+        {
+          "sentence": "Where did you went last summer?",
+          "wrongIndex": 3,
+          "correction": "go",
+          "accepted": ["go", "Where did you go last summer?"],
+          "explanation": "Sau did, động từ nguyên mẫu: go."
         }
       ]
     },
@@ -971,79 +886,49 @@
       "type": "translate",
       "difficulty": "hard",
       "title": "Cấp 6 · Dịch sang tiếng Anh",
-      "instruction": "Dịch sang tiếng Anh rồi kiểm tra. Nếu khác câu mẫu, hãy tự so sánh: từ để hỏi đã ở đầu câu chưa, có do/does/be chưa, động từ đã về nguyên mẫu chưa?",
+      "instruction": "Dịch sang tiếng Anh rồi kiểm tra: từ để hỏi ở đầu câu chưa, trợ động từ đúng chưa, động từ đã về nguyên mẫu chưa?",
       "items": [
         {
-          "prompt": "Bạn sống ở đâu?",
-          "answers": [
-            "Where do you live?"
-          ],
-          "hint": "Where + do + you + live.",
-          "modelAnswer": "Where do you live?"
+          "prompt": "Bạn thường làm gì vào buổi tối?",
+          "answers": ["What do you usually do in the evening", "What do you usually do in the evenings", "What do you usually do at night", "What do you often do in the evening", "What do you often do in the evenings", "What do you often do at night", "What do you do in the evening", "What do you do in the evenings", "What do you do at night"],
+          "hint": "What + do + you + usually + do",
+          "modelAnswer": "What do you usually do in the evening?"
         },
         {
-          "prompt": "Bạn làm nghề gì?",
-          "answers": [
-            "What do you do?",
-            "What is your job?",
-            "What’s your job?",
-            "What do you do for a living?"
-          ],
-          "hint": "Câu IELTS hay hỏi nhất: What do you do?",
-          "modelAnswer": "What do you do?"
+          "prompt": "Ai sống cùng bạn trong căn hộ này?",
+          "answers": ["Who lives with you in this apartment", "Who lives with you in this flat", "Who lives in this apartment with you", "Who lives in this flat with you", "Who do you live with in this apartment", "Who do you live with in this flat"],
+          "hint": "Who là chủ ngữ",
+          "modelAnswer": "Who lives with you in this apartment?"
         },
         {
-          "prompt": "Tại sao bạn học tiếng Anh?",
-          "answers": [
-            "Why do you study English?",
-            "Why do you learn English?",
-            "Why are you learning English?",
-            "Why are you studying English?"
-          ],
-          "hint": "Why + do + you + study.",
-          "modelAnswer": "Why do you study English?"
+          "prompt": "Cửa hàng này mở cửa lúc mấy giờ?",
+          "answers": ["What time does this shop open", "What time does this store open", "When does this shop open", "When does this store open"],
+          "hint": "What time + does",
+          "modelAnswer": "What time does this shop open?"
         },
         {
-          "prompt": "Bạn thường dậy lúc mấy giờ?",
-          "answers": [
-            "What time do you usually get up?",
-            "When do you usually get up?",
-            "What time do you get up?",
-            "What time do you usually wake up?"
-          ],
-          "hint": "Usually đứng sau chủ ngữ, trước động từ (Bài 10).",
-          "modelAnswer": "What time do you usually get up?"
+          "prompt": "Bạn có bao nhiêu người bạn thân?",
+          "answers": ["How many close friends do you have", "How many best friends do you have", "How many good friends do you have"],
+          "hint": "How many + danh từ + do",
+          "modelAnswer": "How many close friends do you have?"
         },
         {
-          "prompt": "Mẹ bạn bao nhiêu tuổi?",
-          "answers": [
-            "How old is your mother?",
-            "How old is your mom?",
-            "How old is your mum?"
-          ],
-          "hint": "How old + is + your mother.",
-          "modelAnswer": "How old is your mother?"
+          "prompt": "Tại sao bạn muốn học tiếng Anh?",
+          "answers": ["Why do you want to learn English", "Why do you want to study English", "Why would you like to learn English", "Why would you like to study English"],
+          "hint": "Why + do + you",
+          "modelAnswer": "Why do you want to learn English?"
         },
         {
-          "prompt": "Ai nấu ăn trong gia đình bạn?",
-          "answers": [
-            "Who cooks in your family?",
-            "Who does the cooking in your family?",
-            "Who cooks for your family?"
-          ],
-          "hint": "Who là chủ ngữ → Who cooks, không có does.",
-          "modelAnswer": "Who cooks in your family?"
+          "prompt": "Ai dạy tiếng Anh cho bạn và bạn học ở đâu?",
+          "answers": ["Who teaches you English and where do you study English", "Who teaches you English and where do you study", "Who teaches you English and where do you learn English", "Who teaches you English and where do you learn", "Who teaches you English , where do you study English", "Who teaches you English , where do you study", "Who teaches you English , where do you learn English", "Who teaches you English , where do you learn", "Who teaches English to you and where do you study English", "Who teaches English to you and where do you study", "Who teaches English to you and where do you learn English", "Who teaches English to you and where do you learn", "Who teaches English to you , where do you study English", "Who teaches English to you , where do you study", "Who teaches English to you , where do you learn English", "Who teaches English to you , where do you learn"],
+          "hint": "Who + V(s), where + do + you",
+          "modelAnswer": "Who teaches you English, and where do you study?"
         },
         {
-          "prompt": "Bạn thích loại nhạc nào?",
-          "answers": [
-            "What kind of music do you like?",
-            "What type of music do you like?",
-            "What music do you like?",
-            "Which kind of music do you like?"
-          ],
-          "hint": "What kind of + danh từ + do you like.",
-          "modelAnswer": "What kind of music do you like?"
+          "prompt": "(IELTS) Bạn thích loại nhạc nào và bạn thường nghe nhạc khi nào?",
+          "answers": ["What kind of music do you like and when do you usually listen to music", "What kind of music do you like and when do you usually listen to it", "What kind of music do you like and when do you often listen to music", "What kind of music do you like and when do you often listen to it", "What kind of music do you like and when do you listen to music", "What kind of music do you like and when do you listen to it", "What kind of music do you like , when do you usually listen to music", "What kind of music do you like , when do you usually listen to it", "What kind of music do you like , when do you often listen to music", "What kind of music do you like , when do you often listen to it", "What kind of music do you like , when do you listen to music", "What kind of music do you like , when do you listen to it", "What type of music do you like and when do you usually listen to music", "What type of music do you like and when do you usually listen to it", "What type of music do you like and when do you often listen to music", "What type of music do you like and when do you often listen to it", "What type of music do you like and when do you listen to music", "What type of music do you like and when do you listen to it", "What type of music do you like , when do you usually listen to music", "What type of music do you like , when do you usually listen to it", "What type of music do you like , when do you often listen to music", "What type of music do you like , when do you often listen to it", "What type of music do you like , when do you listen to music", "What type of music do you like , when do you listen to it", "What sort of music do you like and when do you usually listen to music", "What sort of music do you like and when do you usually listen to it", "What sort of music do you like and when do you often listen to music", "What sort of music do you like and when do you often listen to it", "What sort of music do you like and when do you listen to music", "What sort of music do you like and when do you listen to it", "What sort of music do you like , when do you usually listen to music", "What sort of music do you like , when do you usually listen to it", "What sort of music do you like , when do you often listen to music", "What sort of music do you like , when do you often listen to it", "What sort of music do you like , when do you listen to music", "What sort of music do you like , when do you listen to it", "What music do you like and when do you usually listen to music", "What music do you like and when do you usually listen to it", "What music do you like and when do you often listen to music", "What music do you like and when do you often listen to it", "What music do you like and when do you listen to music", "What music do you like and when do you listen to it", "What music do you like , when do you usually listen to music", "What music do you like , when do you usually listen to it", "What music do you like , when do you often listen to music", "What music do you like , when do you often listen to it", "What music do you like , when do you listen to music", "What music do you like , when do you listen to it"],
+          "hint": "What kind of … do you …",
+          "modelAnswer": "What kind of music do you like, and when do you usually listen to music?"
         }
       ]
     },
@@ -1051,22 +936,22 @@
       "type": "open",
       "difficulty": "hard",
       "title": "Cấp 7 · Viết kiểu IELTS",
-      "instruction": "Tự viết rồi so với câu mẫu. Tự kiểm tra: từ để hỏi ở đầu câu chưa, có do/does/be chưa, động từ sau do/does ở dạng nguyên mẫu chưa?",
+      "instruction": "Tự viết rồi so với câu mẫu. Tự kiểm tra: từ để hỏi ở đầu câu chưa, có do/does/be chưa, động từ sau do/does ở dạng nguyên mẫu chưa? Trả lời bằng câu đầy đủ, không chỉ Yes/No.",
       "items": [
         {
-          "prompt": "Trả lời bằng câu đầy đủ: Where do you live?",
-          "rubric": "Trả lời bằng câu đầy đủ (I live in …) rồi thêm một ý; không trả lời Wh- bằng Yes/No.",
-          "sample": "I live in Da Nang. It’s a beautiful city by the sea."
+          "prompt": "Viết 3 câu hỏi Wh- khác nhau (một câu với Where, một câu với What time, một câu với Why) để phỏng vấn một người bạn về ngày thường của họ.",
+          "rubric": "Ba câu có từ để hỏi khác nhau ở đầu câu, có trợ động từ (do/does/is/are) đúng, động từ nguyên mẫu. Không đặt từ để hỏi ở cuối câu.",
+          "sample": "Where do you usually have lunch? What time do you finish work? Why do you get up so early?"
         },
         {
-          "prompt": "Trả lời bằng câu đầy đủ: What do you like to do in your free time?",
-          "rubric": "Trả lời bằng câu đầy đủ, nêu ít nhất một hoạt động; có thể thêm trạng từ tần suất (often, usually).",
-          "sample": "I like reading books and I often go jogging in the park."
+          "prompt": "IELTS Speaking Part 1: What do you do? Where do you work or study? Why did you choose it? Trả lời cả ba câu bằng câu đầy đủ.",
+          "rubric": "Mỗi câu trả lời là một câu đầy đủ (I am a… / I study… at… / I chose it because…), có lý do bắt đầu bằng because. Không trả lời Wh- bằng Yes/No.",
+          "sample": "I am a second-year student. I study business at a university in Hanoi. I chose it because I want to work for an international company."
         },
         {
-          "prompt": "Viết 2 câu hỏi Wh- để làm quen với một người bạn mới.",
-          "rubric": "Hai câu hỏi đều bắt đầu bằng từ để hỏi, có do/does hoặc am/is/are đúng chỗ; động từ sau do/does ở nguyên mẫu.",
-          "sample": "Where are you from? What do you do in your free time?"
+          "prompt": "Viết một đoạn hội thoại 2 lượt về tần suất: một câu hỏi bắt đầu bằng How often (hoặc How long), và một câu trả lời đầy đủ có trạng từ tần suất hoặc cụm thời gian.",
+          "rubric": "Câu hỏi How often + do/does + chủ ngữ + động từ nguyên mẫu. Câu trả lời đầy đủ, có trạng từ tần suất (usually, twice a week…) đúng vị trí.",
+          "sample": "A: How often do you visit your grandparents? B: I visit them twice a month, and I usually stay for the weekend."
         }
       ]
     }
