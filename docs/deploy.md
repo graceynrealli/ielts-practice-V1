@@ -290,4 +290,4 @@ DATABASE_URL="<chuỗi kết nối Neon>" node dist/cli/content.js update --dry-
 DATABASE_URL="<chuỗi kết nối Neon>" node dist/cli/content.js update             # chạy thật
 ```
 
-API tự nạp lại bài đã publish sau khoảng một phút, không cần deploy lại.
+API tự nạp lại bài đã publish sau khoảng 30 giây, không cần deploy lại.
