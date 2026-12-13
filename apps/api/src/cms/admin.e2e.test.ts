@@ -1,6 +1,6 @@
 import "reflect-metadata";
 import { join } from "node:path";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import type { INestApplication } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
 import { ALL_PERMISSIONS, difficultySplit } from "@ielts/shared";
@@ -14,6 +14,7 @@ import { CMS_STORE } from "./cms-store";
 import { MemoryCmsStore } from "./memory-cms-store";
 
 const lessonsDir = join(__dirname, "../../../../content/lessons");
+const LESSON_COUNT = readdirSync(lessonsDir).filter((f) => f.endsWith(".json")).length;
 const LESSON = "a1-05-so-huu";
 const SLUG = "so-huu";
 const fileContent = JSON.parse(readFileSync(join(lessonsDir, `${LESSON}.json`), "utf8")) as Record<string, unknown>;
@@ -73,12 +74,12 @@ describe("admin CMS api", () => {
   };
   const as = (token: string) => ({ Authorization: `Bearer ${token}` });
 
-  it("serves the 14 seeded lessons from the database unchanged", async () => {
+  it("serves every seeded lesson from the database unchanged", async () => {
     const res = await http().get(`/lessons/${SLUG}`);
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ ...fileContent, tracks: ["grammar", "cefr"] });
-    expect((await http().get("/roadmap?track=grammar")).body.levels.flatMap((l: { lessons: unknown[] }) => l.lessons)).toHaveLength(14);
-    expect((await cms.listLessons()).length).toBe(14);
+    expect((await http().get("/roadmap?track=grammar")).body.levels.flatMap((l: { lessons: unknown[] }) => l.lessons)).toHaveLength(LESSON_COUNT);
+    expect((await cms.listLessons()).length).toBe(LESSON_COUNT);
   });
 
   it("refuses without login (401) and without the permission (403)", async () => {
@@ -93,7 +94,7 @@ describe("admin CMS api", () => {
     const boss = await login("boss");
     const me = await http().get("/admin/me").set(as(boss));
     expect(me.body.permissions).toContain("user.manage");
-    expect((await http().get("/admin/lessons").set(as(boss))).body).toHaveLength(14);
+    expect((await http().get("/admin/lessons").set(as(boss))).body).toHaveLength(LESSON_COUNT);
   });
 
   it("keeps editors from publishing but lets reviewers publish", async () => {
