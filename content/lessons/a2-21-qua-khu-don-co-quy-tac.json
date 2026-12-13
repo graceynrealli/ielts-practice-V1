@@ -1,0 +1,1348 @@
+{
+  "id": "a2-21-qua-khu-don-co-quy-tac",
+  "slug": "qua-khu-don-co-quy-tac",
+  "title": "Bài 21: Quá khứ đơn với động từ có quy tắc (V-ed)",
+  "level": "A2",
+  "order": 21,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Việc đã xảy ra và đã xong: thêm -ed",
+      "body": "Bài 20 dạy to be ở quá khứ (was/were). Với các **động từ thường**, quá khứ đơn của động từ **có quy tắc** chỉ cần thêm **-ed** vào nguyên mẫu, và dạng đó **giống nhau cho mọi chủ ngữ**: I worked, she worked, they worked. Không có -s cho he/she như hiện tại."
+    },
+    {
+      "type": "example",
+      "en": "I worked in a bank last year.",
+      "vi": "Năm ngoái tôi làm việc ở một ngân hàng."
+    },
+    {
+      "type": "example",
+      "en": "She studied English at university.",
+      "vi": "Cô ấy học tiếng Anh ở đại học."
+    },
+    {
+      "type": "example",
+      "en": "They arrived at the hotel at noon.",
+      "vi": "Họ đến khách sạn lúc trưa."
+    },
+    {
+      "type": "text",
+      "title": "Các quy tắc thêm -ed",
+      "body": "Hầu hết động từ chỉ cần thêm **-ed**, nhưng có một số nhóm đổi chính tả."
+    },
+    {
+      "type": "table",
+      "title": "Cách thêm -ed",
+      "headers": [
+        "Quy tắc",
+        "Nguyên mẫu → Quá khứ",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Phần lớn động từ: thêm **-ed**",
+          "work → worked, watch → watched, visit → visited, play → played",
+          "I played football."
+        ],
+        [
+          "Tận cùng **-e**: thêm **-d**",
+          "live → lived, like → liked, arrive → arrived",
+          "We arrived late."
+        ],
+        [
+          "Phụ âm + **y**: đổi y thành **-ied**",
+          "study → studied, try → tried, carry → carried",
+          "She studied hard."
+        ],
+        [
+          "Nguyên âm + y: giữ y, thêm **-ed**",
+          "play → played, stay → stayed, enjoy → enjoyed",
+          "They stayed in Hue."
+        ],
+        [
+          "Một âm tiết, **phụ âm – nguyên âm – phụ âm**: gấp đôi phụ âm cuối",
+          "stop → stopped, plan → planned, drop → dropped",
+          "He stopped the car."
+        ],
+        [
+          "Hai âm tiết, trọng âm ở âm đầu: không gấp đôi",
+          "visit → visited, open → opened, listen → listened",
+          "She opened the door."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Cách đọc đuôi -ed: ba âm",
+      "body": "**/t/** sau âm vô thanh (p, k, f, s, sh, ch): worked /wɜːkt/, watched, stopped, washed.\n**/d/** sau âm hữu thanh và nguyên âm: played /pleɪd/, lived, cleaned, called.\n**/ɪd/** sau t và d: wanted /ˈwɒntɪd/, needed, decided, started.\nLỗi hay gặp là đọc mọi -ed thành /ɪd/. Chỉ khi động từ kết thúc bằng t hoặc d thì đuôi mới thêm một âm tiết."
+    },
+    {
+      "type": "text",
+      "title": "Dùng quá khứ đơn khi nào?",
+      "body": "1. Việc đã **xảy ra và kết thúc** ở một thời điểm xác định trong quá khứ.\n2. Một **chuỗi** việc xảy ra nối tiếp nhau (kể chuyện).\n3. Việc kéo dài một khoảng thời gian rồi chấm dứt (for + khoảng thời gian)."
+    },
+    {
+      "type": "example",
+      "en": "We visited my grandparents last weekend.",
+      "vi": "Cuối tuần trước chúng tôi thăm ông bà.",
+      "note": "xảy ra, đã xong"
+    },
+    {
+      "type": "example",
+      "en": "I woke up at six. Then I cleaned my room and called my mother.",
+      "vi": "Tôi dậy lúc sáu giờ. Rồi tôi dọn phòng và gọi cho mẹ.",
+      "note": "chuỗi việc: first, then, after that, finally"
+    },
+    {
+      "type": "example",
+      "en": "He lived in Da Nang for five years.",
+      "vi": "Anh ấy sống ở Đà Nẵng năm năm.",
+      "note": "đã chuyển đi, không còn sống ở đó"
+    },
+    {
+      "type": "table",
+      "title": "Dấu hiệu nhận biết",
+      "headers": [
+        "Cụm thời gian",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "**yesterday**, yesterday evening",
+          "hôm qua",
+          "I called him yesterday."
+        ],
+        [
+          "**last** week / month / year / night",
+          "… trước, vừa rồi",
+          "She visited Hue last month."
+        ],
+        [
+          "**… ago**",
+          "cách đây …",
+          "They moved here two years ago."
+        ],
+        [
+          "**in** + năm đã qua",
+          "vào năm …",
+          "He started work in 2018."
+        ],
+        [
+          "**for** + khoảng thời gian (đã xong)",
+          "trong …",
+          "I studied English for three years."
+        ],
+        [
+          "**first, then, after that, finally**",
+          "kể chuyện theo trình tự",
+          "First, we booked a hotel. Then we packed our bags."
+        ],
+        [
+          "**when I was** …",
+          "hồi tôi còn …",
+          "When I was a child, I lived in a village."
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Phủ định và câu hỏi: xem trước (học kỹ ở bài 22)",
+      "body": "Phủ định: **didn’t + động từ nguyên mẫu** (I didn’t work). Câu hỏi: **Did + S + động từ nguyên mẫu?** (Did you work?). Sau did/didn’t động từ **về nguyên mẫu**, không thêm -ed nữa."
+    },
+    {
+      "type": "example",
+      "en": "I didn’t watch TV last night.",
+      "vi": "Tối qua tôi không xem tivi.",
+      "note": "didn’t + watch, không phải watched"
+    },
+    {
+      "type": "example",
+      "en": "Did you call the customer?",
+      "vi": "Bạn đã gọi cho khách hàng chưa?",
+      "note": "Did + call, không phải called"
+    },
+    {
+      "type": "table",
+      "title": "Từ hay gặp khi thi (động từ có quy tắc)",
+      "headers": [
+        "Từ",
+        "Nghĩa",
+        "Ví dụ ở quá khứ"
+      ],
+      "rows": [
+        [
+          "arrive / depart",
+          "đến / khởi hành",
+          "The train arrived at 8 and departed at 8:15."
+        ],
+        [
+          "book / cancel",
+          "đặt / hủy",
+          "We booked a room and cancelled it later."
+        ],
+        [
+          "order / deliver",
+          "đặt hàng / giao hàng",
+          "They ordered ten chairs, and the store delivered them."
+        ],
+        [
+          "attend / join",
+          "tham dự / tham gia",
+          "He attended the conference in Singapore."
+        ],
+        [
+          "apply / request",
+          "ứng tuyển, nộp / yêu cầu",
+          "She applied for a job and requested more information."
+        ],
+        [
+          "increase / decrease",
+          "tăng / giảm",
+          "Sales increased in 2021 and decreased in 2022."
+        ],
+        [
+          "remain / reach",
+          "giữ nguyên / đạt tới",
+          "Prices remained stable and reached $50."
+        ],
+        [
+          "launch / promote",
+          "ra mắt / quảng bá",
+          "The company launched a new phone."
+        ],
+        [
+          "discuss / approve",
+          "thảo luận / phê duyệt",
+          "The manager approved the plan after we discussed it."
+        ],
+        [
+          "travel / visit",
+          "du lịch / thăm",
+          "We travelled to Hue and visited the old city."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Speaking Part 1 và 2**: What did you do last weekend? Describe a trip you took. Trả lời bằng chuỗi quá khứ đơn: “I travelled to Da Lat. We stayed in a small hotel and visited a flower garden.”\n**IELTS Writing Task 1** (biểu đồ theo năm đã qua): “Sales increased from 20 to 35 million between 2015 and 2020.”\n**TOEIC Part 5**: “The company ___ (launch) its new product last month.” → launched."
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "Yesterday I work at home.",
+          "Yesterday I worked at home.",
+          "yesterday → thêm -ed."
+        ],
+        [
+          "She studyed hard.",
+          "She studied hard.",
+          "Phụ âm + y → ied."
+        ],
+        [
+          "He stoped the car.",
+          "He stopped the car.",
+          "stop gấp đôi p."
+        ],
+        [
+          "I didn’t worked yesterday.",
+          "I didn’t work yesterday.",
+          "Sau didn’t là nguyên mẫu."
+        ],
+        [
+          "Did you called him?",
+          "Did you call him?",
+          "Sau did là nguyên mẫu."
+        ],
+        [
+          "He visits his aunt last Sunday.",
+          "He visited his aunt last Sunday.",
+          "last Sunday → quá khứ."
+        ],
+        [
+          "We were visited Hue.",
+          "We visited Hue.",
+          "Không dùng were với động từ thường."
+        ],
+        [
+          "She plays tennis yesterday.",
+          "She played tennis yesterday.",
+          "Dấu hiệu yesterday → played."
+        ],
+        [
+          "Đọc wanted thành một âm /wɒnt/",
+          "wanted /ˈwɒntɪd/",
+          "Sau t, d đuôi -ed đọc thêm một âm tiết /ɪd/."
+        ],
+        [
+          "I have visited Da Lat in 2019.",
+          "I visited Da Lat in 2019.",
+          "Có năm cụ thể → quá khứ đơn, không dùng have visited."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Dạng",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Khẳng định",
+          "S + V-ed",
+          "They worked late."
+        ],
+        [
+          "Phủ định",
+          "S + didn’t + V nguyên mẫu",
+          "They didn’t work late."
+        ],
+        [
+          "Câu hỏi",
+          "Did + S + V nguyên mẫu?",
+          "Did they work late?"
+        ],
+        [
+          "Chính tả",
+          "-ed / -d / -ied / gấp đôi phụ âm",
+          "worked, lived, studied, stopped"
+        ],
+        [
+          "Phát âm",
+          "/t/, /d/, /ɪd/",
+          "watched, played, wanted"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Ghi nhớ",
+      "body": "Quá khứ của động từ có quy tắc = **V-ed**, giống nhau cho mọi chủ ngữ. Có **did / didn’t** thì động từ **về nguyên mẫu**. Chú ý ba nhóm chính tả: -d, -ied, gấp đôi phụ âm."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Nhận biết (rất dễ)",
+      "instruction": "Chạm vào ĐỘNG TỪ Ở QUÁ KHỨ (V-ed) trong mỗi câu.",
+      "items": [
+        {
+          "sentence": "I worked in a bank last year.",
+          "answerIndex": 1,
+          "explanation": "Worked = quá khứ của work."
+        },
+        {
+          "sentence": "She studied English at university.",
+          "answerIndex": 1,
+          "explanation": "Studied = quá khứ của study."
+        },
+        {
+          "sentence": "We arrived at the hotel at noon.",
+          "answerIndex": 1,
+          "explanation": "Arrived = quá khứ của arrive."
+        },
+        {
+          "sentence": "He stopped the car near the station.",
+          "answerIndex": 1,
+          "explanation": "Stopped = quá khứ của stop."
+        },
+        {
+          "sentence": "They watched a film yesterday.",
+          "answerIndex": 1,
+          "explanation": "Watched = quá khứ của watch."
+        },
+        {
+          "sentence": "The manager ordered new chairs.",
+          "answerIndex": 2,
+          "explanation": "Ordered = quá khứ của order."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Chọn đáp án đúng (dễ)",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "She ___ English in Hue last year. (study)",
+          "options": [
+            "studyed",
+            "studied",
+            "studiied"
+          ],
+          "answer": 1,
+          "explanation": "Phụ âm + y → ied: studied."
+        },
+        {
+          "prompt": "We ___ to music last night. (listen)",
+          "options": [
+            "listened",
+            "listenned",
+            "listen"
+          ],
+          "answer": 0,
+          "explanation": "Listen: hai âm tiết, trọng âm âm đầu → listened."
+        },
+        {
+          "prompt": "He ___ the bus at the corner. (stop)",
+          "options": [
+            "stoped",
+            "stopped",
+            "stopt"
+          ],
+          "answer": 1,
+          "explanation": "Gấp đôi p: stopped."
+        },
+        {
+          "prompt": "They ___ in Hanoi in 2015. (live)",
+          "options": [
+            "lived",
+            "liveed",
+            "live"
+          ],
+          "answer": 0,
+          "explanation": "Tận cùng e → thêm d: lived."
+        },
+        {
+          "prompt": "Lan ___ me last night. (call)",
+          "options": [
+            "called",
+            "callied",
+            "calles"
+          ],
+          "answer": 0,
+          "explanation": "Call → called."
+        },
+        {
+          "prompt": "The train ___ at 6 p.m. yesterday. (arrive)",
+          "options": [
+            "arriveed",
+            "arrived",
+            "arrivd"
+          ],
+          "answer": 1,
+          "explanation": "Tận cùng e → thêm d: arrived."
+        },
+        {
+          "prompt": "He ___ a taxi to the airport. (book)",
+          "options": [
+            "booked",
+            "bookd",
+            "booken"
+          ],
+          "answer": 0,
+          "explanation": "Book → booked."
+        },
+        {
+          "prompt": "I ___ TV after dinner yesterday. (watch)",
+          "options": [
+            "watchd",
+            "watchied",
+            "watched"
+          ],
+          "answer": 2,
+          "explanation": "Watch → watched (đọc /t/)."
+        },
+        {
+          "prompt": "She ___ the window because it was hot. (open)",
+          "options": [
+            "opened",
+            "openned",
+            "opend"
+          ],
+          "answer": 0,
+          "explanation": "Open: hai âm tiết, không gấp đôi → opened."
+        },
+        {
+          "prompt": "Which word ends with the /ɪd/ sound?",
+          "options": [
+            "worked",
+            "wanted",
+            "played"
+          ],
+          "answer": 1,
+          "explanation": "Wanted: sau t đuôi -ed đọc /ɪd/."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền đoạn văn: cuối tuần của Mai",
+      "instruction": "Gõ dạng quá khứ đơn (V-ed) của động từ trong ngoặc. Chú ý chính tả.",
+      "items": [
+        {
+          "prompt": "On Saturday, Mai ___ (clean) her room.",
+          "answers": [
+            "cleaned"
+          ],
+          "explanation": "Clean → cleaned."
+        },
+        {
+          "prompt": "She ___ (study) English for two hours.",
+          "answers": [
+            "studied"
+          ],
+          "explanation": "Study → studied."
+        },
+        {
+          "prompt": "Then she ___ (call) her friend Lan.",
+          "answers": [
+            "called"
+          ],
+          "explanation": "Call → called."
+        },
+        {
+          "prompt": "They ___ (plan) a trip to Hoi An.",
+          "answers": [
+            "planned"
+          ],
+          "explanation": "Plan gấp đôi n: planned."
+        },
+        {
+          "prompt": "They ___ (decide) to go by bus.",
+          "answers": [
+            "decided"
+          ],
+          "explanation": "Decide → decided."
+        },
+        {
+          "prompt": "Mai ___ (carry) a heavy bag.",
+          "answers": [
+            "carried"
+          ],
+          "explanation": "Carry → carried."
+        },
+        {
+          "prompt": "They ___ (arrive) in the evening.",
+          "answers": [
+            "arrived"
+          ],
+          "explanation": "Arrive → arrived."
+        },
+        {
+          "prompt": "They ___ (stay) in a small hotel.",
+          "answers": [
+            "stayed"
+          ],
+          "explanation": "Stay (nguyên âm + y) → stayed."
+        },
+        {
+          "prompt": "The next day they ___ (visit) the old town.",
+          "answers": [
+            "visited"
+          ],
+          "explanation": "Visit → visited."
+        },
+        {
+          "prompt": "They ___ (enjoy) the food a lot.",
+          "answers": [
+            "enjoyed"
+          ],
+          "explanation": "Enjoy → enjoyed."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô theo đúng thứ tự. Có chuỗi việc và cụm thời gian.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "weekend",
+            "last",
+            "grandparents",
+            "my",
+            "visited",
+            "We"
+          ],
+          "answer": "We visited my grandparents last weekend.",
+          "explanation": "S + V-ed + O + thời gian.",
+          "alsoAccept": [
+            "Last weekend we visited my grandparents."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "2022",
+            "in",
+            "product",
+            "new",
+            "a",
+            "launched",
+            "company",
+            "The"
+          ],
+          "answer": "The company launched a new product in 2022.",
+          "explanation": "launched = quá khứ của launch.",
+          "alsoAccept": [
+            "In 2022 the company launched a new product."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "dishes",
+            "the",
+            "washed",
+            "and",
+            "kitchen",
+            "the",
+            "cleaned",
+            "he",
+            "lunch",
+            "After"
+          ],
+          "answer": "After lunch he cleaned the kitchen and washed the dishes.",
+          "explanation": "Hai động từ cùng ở quá khứ.",
+          "alsoAccept": [
+            "He cleaned the kitchen and washed the dishes after lunch.",
+            "After lunch he washed the dishes and cleaned the kitchen."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "midnight",
+            "at",
+            "hotel",
+            "the",
+            "at",
+            "arrived",
+            "They"
+          ],
+          "answer": "They arrived at the hotel at midnight.",
+          "explanation": "arrived at + nơi chốn.",
+          "alsoAccept": [
+            "At midnight they arrived at the hotel."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "schedule",
+            "the",
+            "about",
+            "asked",
+            "and",
+            "manager",
+            "the",
+            "called",
+            "I"
+          ],
+          "answer": "I called the manager and asked about the schedule.",
+          "explanation": "called … and asked …"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "evening",
+            "all",
+            "studied",
+            "she",
+            "because",
+            "TV",
+            "watch",
+            "didn’t",
+            "She"
+          ],
+          "answer": "She didn’t watch TV because she studied all evening.",
+          "explanation": "didn’t + watch; studied ở vế sau.",
+          "alsoAccept": [
+            "Because she studied all evening she didn’t watch TV."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Câu chỉ cần bỏ một từ thì chỉ cần chạm vào từ thừa.",
+      "items": [
+        {
+          "sentence": "She studyed English yesterday.",
+          "wrongIndex": 1,
+          "correction": "studied",
+          "explanation": "Phụ âm + y → ied.",
+          "accepted": [
+            "studied",
+            "She studied English yesterday."
+          ]
+        },
+        {
+          "sentence": "He stoped the car.",
+          "wrongIndex": 1,
+          "correction": "stopped",
+          "explanation": "Gấp đôi p.",
+          "accepted": [
+            "stopped",
+            "He stopped the car."
+          ]
+        },
+        {
+          "sentence": "We watch a film last night.",
+          "wrongIndex": 1,
+          "correction": "watched",
+          "explanation": "last night → quá khứ.",
+          "accepted": [
+            "watched",
+            "We watched a film last night."
+          ]
+        },
+        {
+          "sentence": "I didn’t worked yesterday.",
+          "wrongIndex": 2,
+          "correction": "work",
+          "explanation": "Sau didn’t là nguyên mẫu.",
+          "accepted": [
+            "work",
+            "I didn’t work yesterday."
+          ]
+        },
+        {
+          "sentence": "She playd tennis last Sunday.",
+          "wrongIndex": 1,
+          "correction": "played",
+          "explanation": "play + ed.",
+          "accepted": [
+            "played",
+            "She played tennis last Sunday."
+          ]
+        },
+        {
+          "sentence": "He visit his aunt last Sunday.",
+          "wrongIndex": 1,
+          "correction": "visited",
+          "explanation": "last Sunday → visited.",
+          "accepted": [
+            "visited",
+            "He visited his aunt last Sunday."
+          ]
+        },
+        {
+          "sentence": "They arrive late yesterday.",
+          "wrongIndex": 1,
+          "correction": "arrived",
+          "explanation": "yesterday → arrived.",
+          "accepted": [
+            "arrived",
+            "They arrived late yesterday."
+          ]
+        },
+        {
+          "sentence": "I stayd at home all day.",
+          "wrongIndex": 1,
+          "correction": "stayed",
+          "explanation": "Nguyên âm + y → giữ y: stayed.",
+          "accepted": [
+            "stayed",
+            "I stayed at home all day."
+          ]
+        },
+        {
+          "sentence": "He planed a trip to Hue.",
+          "wrongIndex": 1,
+          "correction": "planned",
+          "explanation": "Gấp đôi n: planned.",
+          "accepted": [
+            "planned",
+            "He planned a trip to Hue."
+          ]
+        },
+        {
+          "sentence": "She carryed a heavy bag.",
+          "wrongIndex": 1,
+          "correction": "carried",
+          "explanation": "Phụ âm + y → ied.",
+          "accepted": [
+            "carried",
+            "She carried a heavy bag."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch sang tiếng Anh (khó nhất)",
+      "instruction": "Dịch sang tiếng Anh bằng quá khứ đơn. Kiểm tra: V-ed đúng chính tả chưa? Có did/didn’t thì động từ đã về nguyên mẫu chưa?",
+      "items": [
+        {
+          "prompt": "Doanh số tăng từ 20 triệu lên 35 triệu đô la từ năm 2015 đến năm 2020.",
+          "answers": [
+            "Sales increased from $20 million to $35 million between 2015 and 2020.",
+            "Sales increased from $20 million to $35 million from 2015 to 2020",
+            "Sales increased from $20 million to $35 million over the period 2015 to 2020",
+            "Sales increased from $20 million to 35 million dollars between 2015 and 2020",
+            "Sales increased from $20 million to 35 million dollars from 2015 to 2020",
+            "Sales increased from $20 million to 35 million dollars over the period 2015 to 2020",
+            "Sales increased from 20 million dollars to $35 million between 2015 and 2020",
+            "Sales increased from 20 million dollars to $35 million from 2015 to 2020",
+            "Sales increased from 20 million dollars to $35 million over the period 2015 to 2020",
+            "Sales increased from 20 million dollars to 35 million dollars between 2015 and 2020",
+            "Sales increased from 20 million dollars to 35 million dollars from 2015 to 2020",
+            "Sales increased from 20 million dollars to 35 million dollars over the period 2015 to 2020",
+            "Sales rose from $20 million to $35 million between 2015 and 2020",
+            "Sales rose from $20 million to $35 million from 2015 to 2020",
+            "Sales rose from $20 million to $35 million over the period 2015 to 2020",
+            "Sales rose from $20 million to 35 million dollars between 2015 and 2020",
+            "Sales rose from $20 million to 35 million dollars from 2015 to 2020",
+            "Sales rose from $20 million to 35 million dollars over the period 2015 to 2020",
+            "Sales rose from 20 million dollars to $35 million between 2015 and 2020",
+            "Sales rose from 20 million dollars to $35 million from 2015 to 2020",
+            "Sales rose from 20 million dollars to $35 million over the period 2015 to 2020",
+            "Sales rose from 20 million dollars to 35 million dollars between 2015 and 2020",
+            "Sales rose from 20 million dollars to 35 million dollars from 2015 to 2020",
+            "Sales rose from 20 million dollars to 35 million dollars over the period 2015 to 2020",
+            "Sales grew from $20 million to $35 million between 2015 and 2020",
+            "Sales grew from $20 million to $35 million from 2015 to 2020",
+            "Sales grew from $20 million to $35 million over the period 2015 to 2020",
+            "Sales grew from $20 million to 35 million dollars between 2015 and 2020",
+            "Sales grew from $20 million to 35 million dollars from 2015 to 2020",
+            "Sales grew from $20 million to 35 million dollars over the period 2015 to 2020",
+            "Sales grew from 20 million dollars to $35 million between 2015 and 2020",
+            "Sales grew from 20 million dollars to $35 million from 2015 to 2020",
+            "Sales grew from 20 million dollars to $35 million over the period 2015 to 2020",
+            "Sales grew from 20 million dollars to 35 million dollars between 2015 and 2020",
+            "Sales grew from 20 million dollars to 35 million dollars from 2015 to 2020",
+            "Sales grew from 20 million dollars to 35 million dollars over the period 2015 to 2020",
+            "Sales climbed from $20 million to $35 million between 2015 and 2020",
+            "Sales climbed from $20 million to $35 million from 2015 to 2020",
+            "Sales climbed from $20 million to $35 million over the period 2015 to 2020",
+            "Sales climbed from $20 million to 35 million dollars between 2015 and 2020",
+            "Sales climbed from $20 million to 35 million dollars from 2015 to 2020",
+            "Sales climbed from $20 million to 35 million dollars over the period 2015 to 2020",
+            "Sales climbed from 20 million dollars to $35 million between 2015 and 2020",
+            "Sales climbed from 20 million dollars to $35 million from 2015 to 2020",
+            "Sales climbed from 20 million dollars to $35 million over the period 2015 to 2020",
+            "Sales climbed from 20 million dollars to 35 million dollars between 2015 and 2020",
+            "Sales climbed from 20 million dollars to 35 million dollars from 2015 to 2020",
+            "Sales climbed from 20 million dollars to 35 million dollars over the period 2015 to 2020",
+            "Sales figures increased from $20 million to $35 million between 2015 and 2020",
+            "Sales figures increased from $20 million to $35 million from 2015 to 2020",
+            "Sales figures increased from $20 million to $35 million over the period 2015 to 2020",
+            "Sales figures increased from $20 million to 35 million dollars between 2015 and 2020",
+            "Sales figures increased from $20 million to 35 million dollars from 2015 to 2020",
+            "Sales figures increased from $20 million to 35 million dollars over the period 2015 to 2020",
+            "Sales figures increased from 20 million dollars to $35 million between 2015 and 2020",
+            "Sales figures increased from 20 million dollars to $35 million from 2015 to 2020",
+            "Sales figures increased from 20 million dollars to $35 million over the period 2015 to 2020",
+            "Sales figures increased from 20 million dollars to 35 million dollars between 2015 and 2020",
+            "Sales figures increased from 20 million dollars to 35 million dollars from 2015 to 2020",
+            "Sales figures increased from 20 million dollars to 35 million dollars over the period 2015 to 2020",
+            "Sales figures rose from $20 million to $35 million between 2015 and 2020",
+            "Sales figures rose from $20 million to $35 million from 2015 to 2020",
+            "Sales figures rose from $20 million to $35 million over the period 2015 to 2020",
+            "Sales figures rose from $20 million to 35 million dollars between 2015 and 2020",
+            "Sales figures rose from $20 million to 35 million dollars from 2015 to 2020",
+            "Sales figures rose from $20 million to 35 million dollars over the period 2015 to 2020",
+            "Sales figures rose from 20 million dollars to $35 million between 2015 and 2020",
+            "Sales figures rose from 20 million dollars to $35 million from 2015 to 2020",
+            "Sales figures rose from 20 million dollars to $35 million over the period 2015 to 2020",
+            "Sales figures rose from 20 million dollars to 35 million dollars between 2015 and 2020",
+            "Sales figures rose from 20 million dollars to 35 million dollars from 2015 to 2020",
+            "Sales figures rose from 20 million dollars to 35 million dollars over the period 2015 to 2020",
+            "Sales figures grew from $20 million to $35 million between 2015 and 2020",
+            "Sales figures grew from $20 million to $35 million from 2015 to 2020",
+            "Sales figures grew from $20 million to $35 million over the period 2015 to 2020",
+            "Sales figures grew from $20 million to 35 million dollars between 2015 and 2020",
+            "Sales figures grew from $20 million to 35 million dollars from 2015 to 2020",
+            "Sales figures grew from $20 million to 35 million dollars over the period 2015 to 2020",
+            "Sales figures grew from 20 million dollars to $35 million between 2015 and 2020",
+            "Sales figures grew from 20 million dollars to $35 million from 2015 to 2020",
+            "Sales figures grew from 20 million dollars to $35 million over the period 2015 to 2020",
+            "Sales figures grew from 20 million dollars to 35 million dollars between 2015 and 2020",
+            "Sales figures grew from 20 million dollars to 35 million dollars from 2015 to 2020",
+            "Sales figures grew from 20 million dollars to 35 million dollars over the period 2015 to 2020",
+            "Sales figures climbed from $20 million to $35 million between 2015 and 2020",
+            "Sales figures climbed from $20 million to $35 million from 2015 to 2020",
+            "Sales figures climbed from $20 million to $35 million over the period 2015 to 2020",
+            "Sales figures climbed from $20 million to 35 million dollars between 2015 and 2020",
+            "Sales figures climbed from $20 million to 35 million dollars from 2015 to 2020",
+            "Sales figures climbed from $20 million to 35 million dollars over the period 2015 to 2020",
+            "Sales figures climbed from 20 million dollars to $35 million between 2015 and 2020",
+            "Sales figures climbed from 20 million dollars to $35 million from 2015 to 2020",
+            "Sales figures climbed from 20 million dollars to $35 million over the period 2015 to 2020",
+            "Sales figures climbed from 20 million dollars to 35 million dollars between 2015 and 2020",
+            "Sales figures climbed from 20 million dollars to 35 million dollars from 2015 to 2020",
+            "Sales figures climbed from 20 million dollars to 35 million dollars over the period 2015 to 2020"
+          ],
+          "modelAnswer": "Sales increased from $20 million to $35 million between 2015 and 2020.",
+          "hint": "IELTS Writing Task 1"
+        },
+        {
+          "prompt": "Tuần trước chúng tôi hủy cuộc họp và dời nó sang thứ Sáu.",
+          "answers": [
+            "Last week we cancelled the meeting and moved it to Friday.",
+            "Last week we cancelled the meeting and postponed it to Friday",
+            "Last week we cancelled the meeting and rescheduled it to Friday",
+            "Last week we cancelled the meeting and changed it to Friday",
+            "Last week we canceled the meeting and moved it to Friday",
+            "Last week we canceled the meeting and postponed it to Friday",
+            "Last week we canceled the meeting and rescheduled it to Friday",
+            "Last week we canceled the meeting and changed it to Friday",
+            "A week ago we cancelled the meeting and moved it to Friday",
+            "A week ago we cancelled the meeting and postponed it to Friday",
+            "A week ago we cancelled the meeting and rescheduled it to Friday",
+            "A week ago we cancelled the meeting and changed it to Friday",
+            "A week ago we canceled the meeting and moved it to Friday",
+            "A week ago we canceled the meeting and postponed it to Friday",
+            "A week ago we canceled the meeting and rescheduled it to Friday",
+            "A week ago we canceled the meeting and changed it to Friday",
+            "Last week we cancelled the meeting and postponed it till Friday",
+            "Last week we canceled the meeting and postponed it till Friday",
+            "A week ago we cancelled the meeting and postponed it till Friday",
+            "A week ago we canceled the meeting and postponed it till Friday"
+          ],
+          "modelAnswer": "Last week we cancelled the meeting and moved it to Friday.",
+          "hint": "TOEIC: cancelled, moved"
+        },
+        {
+          "prompt": "Hồi nhỏ tôi sống ở quê và giúp bố mẹ trồng rau.",
+          "answers": [
+            "When I was a child, I lived in the countryside and helped my parents grow vegetables.",
+            "When I was a child, I lived in the countryside and helped my parents plant vegetables",
+            "When I was a child, I lived in a village and helped my parents grow vegetables",
+            "When I was a child, I lived in a village and helped my parents plant vegetables",
+            "When I was a child, I lived in the country and helped my parents grow vegetables",
+            "When I was a child, I lived in the country and helped my parents plant vegetables",
+            "When I was young, I lived in the countryside and helped my parents grow vegetables",
+            "When I was young, I lived in the countryside and helped my parents plant vegetables",
+            "When I was young, I lived in a village and helped my parents grow vegetables",
+            "When I was young, I lived in a village and helped my parents plant vegetables",
+            "When I was young, I lived in the country and helped my parents grow vegetables",
+            "When I was young, I lived in the country and helped my parents plant vegetables",
+            "When I was little, I lived in the countryside and helped my parents grow vegetables",
+            "When I was little, I lived in the countryside and helped my parents plant vegetables",
+            "When I was little, I lived in a village and helped my parents grow vegetables",
+            "When I was little, I lived in a village and helped my parents plant vegetables",
+            "When I was little, I lived in the country and helped my parents grow vegetables",
+            "When I was little, I lived in the country and helped my parents plant vegetables"
+          ],
+          "modelAnswer": "When I was a child, I lived in the countryside and helped my parents grow vegetables.",
+          "hint": "IELTS Part 1: your childhood"
+        },
+        {
+          "prompt": "Chiều qua tôi gọi cho khách hàng, và họ đồng ý với đề xuất của chúng tôi.",
+          "answers": [
+            "Yesterday afternoon I called the customer, and they agreed with our proposal.",
+            "Yesterday afternoon I called the customer, and they agreed with our offer",
+            "Yesterday afternoon I called the customer, and they accepted our proposal",
+            "Yesterday afternoon I called the customer, and they accepted our offer",
+            "Yesterday afternoon I called the customer, and he agreed with our proposal",
+            "Yesterday afternoon I called the customer, and he agreed with our offer",
+            "Yesterday afternoon I called the customer, and he accepted our proposal",
+            "Yesterday afternoon I called the customer, and he accepted our offer",
+            "Yesterday afternoon I called the customer, and she agreed with our proposal",
+            "Yesterday afternoon I called the customer, and she agreed with our offer",
+            "Yesterday afternoon I called the customer, and she accepted our proposal",
+            "Yesterday afternoon I called the customer, and she accepted our offer",
+            "Yesterday afternoon I called the client, and they agreed with our proposal",
+            "Yesterday afternoon I called the client, and they agreed with our offer",
+            "Yesterday afternoon I called the client, and they accepted our proposal",
+            "Yesterday afternoon I called the client, and they accepted our offer",
+            "Yesterday afternoon I called the client, and he agreed with our proposal",
+            "Yesterday afternoon I called the client, and he agreed with our offer",
+            "Yesterday afternoon I called the client, and he accepted our proposal",
+            "Yesterday afternoon I called the client, and he accepted our offer",
+            "Yesterday afternoon I called the client, and she agreed with our proposal",
+            "Yesterday afternoon I called the client, and she agreed with our offer",
+            "Yesterday afternoon I called the client, and she accepted our proposal",
+            "Yesterday afternoon I called the client, and she accepted our offer",
+            "Yesterday afternoon I phoned the customer, and they agreed with our proposal",
+            "Yesterday afternoon I phoned the customer, and they agreed with our offer",
+            "Yesterday afternoon I phoned the customer, and they accepted our proposal",
+            "Yesterday afternoon I phoned the customer, and they accepted our offer",
+            "Yesterday afternoon I phoned the customer, and he agreed with our proposal",
+            "Yesterday afternoon I phoned the customer, and he agreed with our offer",
+            "Yesterday afternoon I phoned the customer, and he accepted our proposal",
+            "Yesterday afternoon I phoned the customer, and he accepted our offer",
+            "Yesterday afternoon I phoned the customer, and she agreed with our proposal",
+            "Yesterday afternoon I phoned the customer, and she agreed with our offer",
+            "Yesterday afternoon I phoned the customer, and she accepted our proposal",
+            "Yesterday afternoon I phoned the customer, and she accepted our offer",
+            "Yesterday afternoon I phoned the client, and they agreed with our proposal",
+            "Yesterday afternoon I phoned the client, and they agreed with our offer",
+            "Yesterday afternoon I phoned the client, and they accepted our proposal",
+            "Yesterday afternoon I phoned the client, and they accepted our offer",
+            "Yesterday afternoon I phoned the client, and he agreed with our proposal",
+            "Yesterday afternoon I phoned the client, and he agreed with our offer",
+            "Yesterday afternoon I phoned the client, and he accepted our proposal",
+            "Yesterday afternoon I phoned the client, and he accepted our offer",
+            "Yesterday afternoon I phoned the client, and she agreed with our proposal",
+            "Yesterday afternoon I phoned the client, and she agreed with our offer",
+            "Yesterday afternoon I phoned the client, and she accepted our proposal",
+            "Yesterday afternoon I phoned the client, and she accepted our offer",
+            "Yesterday I called the customer, and they agreed with our proposal",
+            "Yesterday I called the customer, and they agreed with our offer",
+            "Yesterday I called the customer, and they accepted our proposal",
+            "Yesterday I called the customer, and they accepted our offer",
+            "Yesterday I called the customer, and he agreed with our proposal",
+            "Yesterday I called the customer, and he agreed with our offer",
+            "Yesterday I called the customer, and he accepted our proposal",
+            "Yesterday I called the customer, and he accepted our offer",
+            "Yesterday I called the customer, and she agreed with our proposal",
+            "Yesterday I called the customer, and she agreed with our offer",
+            "Yesterday I called the customer, and she accepted our proposal",
+            "Yesterday I called the customer, and she accepted our offer",
+            "Yesterday I called the client, and they agreed with our proposal",
+            "Yesterday I called the client, and they agreed with our offer",
+            "Yesterday I called the client, and they accepted our proposal",
+            "Yesterday I called the client, and they accepted our offer",
+            "Yesterday I called the client, and he agreed with our proposal",
+            "Yesterday I called the client, and he agreed with our offer",
+            "Yesterday I called the client, and he accepted our proposal",
+            "Yesterday I called the client, and he accepted our offer",
+            "Yesterday I called the client, and she agreed with our proposal",
+            "Yesterday I called the client, and she agreed with our offer",
+            "Yesterday I called the client, and she accepted our proposal",
+            "Yesterday I called the client, and she accepted our offer",
+            "Yesterday I phoned the customer, and they agreed with our proposal",
+            "Yesterday I phoned the customer, and they agreed with our offer",
+            "Yesterday I phoned the customer, and they accepted our proposal",
+            "Yesterday I phoned the customer, and they accepted our offer",
+            "Yesterday I phoned the customer, and he agreed with our proposal",
+            "Yesterday I phoned the customer, and he agreed with our offer",
+            "Yesterday I phoned the customer, and he accepted our proposal",
+            "Yesterday I phoned the customer, and he accepted our offer",
+            "Yesterday I phoned the customer, and she agreed with our proposal",
+            "Yesterday I phoned the customer, and she agreed with our offer",
+            "Yesterday I phoned the customer, and she accepted our proposal",
+            "Yesterday I phoned the customer, and she accepted our offer",
+            "Yesterday I phoned the client, and they agreed with our proposal",
+            "Yesterday I phoned the client, and they agreed with our offer",
+            "Yesterday I phoned the client, and they accepted our proposal",
+            "Yesterday I phoned the client, and they accepted our offer",
+            "Yesterday I phoned the client, and he agreed with our proposal",
+            "Yesterday I phoned the client, and he agreed with our offer",
+            "Yesterday I phoned the client, and he accepted our proposal",
+            "Yesterday I phoned the client, and he accepted our offer",
+            "Yesterday I phoned the client, and she agreed with our proposal",
+            "Yesterday I phoned the client, and she agreed with our offer",
+            "Yesterday I phoned the client, and she accepted our proposal",
+            "Yesterday I phoned the client, and she accepted our offer"
+          ],
+          "modelAnswer": "Yesterday afternoon I called the customer, and they agreed with our proposal.",
+          "hint": "TOEIC: called, agreed"
+        },
+        {
+          "prompt": "Tôi đến sân bay lúc 6 giờ, làm thủ tục và đợi hai tiếng trước khi lên máy bay.",
+          "answers": [
+            "I arrived at the airport at 6 o’clock, checked in, and waited for two hours before boarding the plane.",
+            "I arrived at the airport at 6 o'clock, checked in, and waited for two hours before I boarded the plane",
+            "I arrived at the airport at 6 o'clock, checked in, and waited for 2 hours before boarding the plane",
+            "I arrived at the airport at 6 o'clock, checked in, and waited for 2 hours before I boarded the plane",
+            "I arrived at the airport at 6 a.m., checked in, and waited for two hours before boarding the plane",
+            "I arrived at the airport at 6 a.m., checked in, and waited for two hours before I boarded the plane",
+            "I arrived at the airport at 6 a.m., checked in, and waited for 2 hours before boarding the plane",
+            "I arrived at the airport at 6 a.m., checked in, and waited for 2 hours before I boarded the plane",
+            "I arrived at the airport at 6 am, checked in, and waited for two hours before boarding the plane",
+            "I arrived at the airport at 6 am, checked in, and waited for two hours before I boarded the plane",
+            "I arrived at the airport at 6 am, checked in, and waited for 2 hours before boarding the plane",
+            "I arrived at the airport at 6 am, checked in, and waited for 2 hours before I boarded the plane",
+            "I arrived at the airport at six o'clock, checked in, and waited for two hours before boarding the plane",
+            "I arrived at the airport at six o'clock, checked in, and waited for two hours before I boarded the plane",
+            "I arrived at the airport at six o'clock, checked in, and waited for 2 hours before boarding the plane",
+            "I arrived at the airport at six o'clock, checked in, and waited for 2 hours before I boarded the plane",
+            "I arrived at the airport at six a.m., checked in, and waited for two hours before boarding the plane",
+            "I arrived at the airport at six a.m., checked in, and waited for two hours before I boarded the plane",
+            "I arrived at the airport at six a.m., checked in, and waited for 2 hours before boarding the plane",
+            "I arrived at the airport at six a.m., checked in, and waited for 2 hours before I boarded the plane",
+            "I arrived at the airport at six am, checked in, and waited for two hours before boarding the plane",
+            "I arrived at the airport at six am, checked in, and waited for two hours before I boarded the plane",
+            "I arrived at the airport at six am, checked in, and waited for 2 hours before boarding the plane",
+            "I arrived at the airport at six am, checked in, and waited for 2 hours before I boarded the plane",
+            "I arrived at the airport at 6 o'clock, checked in, and waited for two hours before boarding",
+            "I arrived at the airport at 6 o'clock, checked in, and waited for 2 hours before boarding",
+            "I arrived at the airport at 6 a.m., checked in, and waited for two hours before boarding",
+            "I arrived at the airport at 6 a.m., checked in, and waited for 2 hours before boarding",
+            "I arrived at the airport at 6 am, checked in, and waited for two hours before boarding",
+            "I arrived at the airport at 6 am, checked in, and waited for 2 hours before boarding",
+            "I arrived at the airport at six o'clock, checked in, and waited for two hours before boarding",
+            "I arrived at the airport at six o'clock, checked in, and waited for 2 hours before boarding",
+            "I arrived at the airport at six a.m., checked in, and waited for two hours before boarding",
+            "I arrived at the airport at six a.m., checked in, and waited for 2 hours before boarding",
+            "I arrived at the airport at six am, checked in, and waited for two hours before boarding",
+            "I arrived at the airport at six am, checked in, and waited for 2 hours before boarding"
+          ],
+          "modelAnswer": "I arrived at the airport at 6 o’clock, checked in, and waited for two hours before boarding the plane.",
+          "hint": "TOEIC: arrived, checked in, boarded"
+        },
+        {
+          "prompt": "Cô ấy học tiếng Anh năm năm và làm việc cho một công ty du lịch.",
+          "answers": [
+            "She studied English for five years and worked for a travel company.",
+            "She studied English for five years and worked for a travel agency",
+            "She studied English for five years and worked for a tourism company",
+            "She studied English for five years and worked for a tourism agency",
+            "She studied English for five years and worked at a travel company",
+            "She studied English for five years and worked at a travel agency",
+            "She studied English for five years and worked at a tourism company",
+            "She studied English for five years and worked at a tourism agency",
+            "She studied English for five years and worked in a travel company",
+            "She studied English for five years and worked in a travel agency",
+            "She studied English for five years and worked in a tourism company",
+            "She studied English for five years and worked in a tourism agency",
+            "She studied English for 5 years and worked for a travel company",
+            "She studied English for 5 years and worked for a travel agency",
+            "She studied English for 5 years and worked for a tourism company",
+            "She studied English for 5 years and worked for a tourism agency",
+            "She studied English for 5 years and worked at a travel company",
+            "She studied English for 5 years and worked at a travel agency",
+            "She studied English for 5 years and worked at a tourism company",
+            "She studied English for 5 years and worked at a tourism agency",
+            "She studied English for 5 years and worked in a travel company",
+            "She studied English for 5 years and worked in a travel agency",
+            "She studied English for 5 years and worked in a tourism company",
+            "She studied English for 5 years and worked in a tourism agency",
+            "She learned English for five years and worked for a travel company",
+            "She learned English for five years and worked for a travel agency",
+            "She learned English for five years and worked for a tourism company",
+            "She learned English for five years and worked for a tourism agency",
+            "She learned English for five years and worked at a travel company",
+            "She learned English for five years and worked at a travel agency",
+            "She learned English for five years and worked at a tourism company",
+            "She learned English for five years and worked at a tourism agency",
+            "She learned English for five years and worked in a travel company",
+            "She learned English for five years and worked in a travel agency",
+            "She learned English for five years and worked in a tourism company",
+            "She learned English for five years and worked in a tourism agency",
+            "She learned English for 5 years and worked for a travel company",
+            "She learned English for 5 years and worked for a travel agency",
+            "She learned English for 5 years and worked for a tourism company",
+            "She learned English for 5 years and worked for a tourism agency",
+            "She learned English for 5 years and worked at a travel company",
+            "She learned English for 5 years and worked at a travel agency",
+            "She learned English for 5 years and worked at a tourism company",
+            "She learned English for 5 years and worked at a tourism agency",
+            "She learned English for 5 years and worked in a travel company",
+            "She learned English for 5 years and worked in a travel agency",
+            "She learned English for 5 years and worked in a tourism company",
+            "She learned English for 5 years and worked in a tourism agency",
+            "She learnt English for five years and worked for a travel company",
+            "She learnt English for five years and worked for a travel agency",
+            "She learnt English for five years and worked for a tourism company",
+            "She learnt English for five years and worked for a tourism agency",
+            "She learnt English for five years and worked at a travel company",
+            "She learnt English for five years and worked at a travel agency",
+            "She learnt English for five years and worked at a tourism company",
+            "She learnt English for five years and worked at a tourism agency",
+            "She learnt English for five years and worked in a travel company",
+            "She learnt English for five years and worked in a travel agency",
+            "She learnt English for five years and worked in a tourism company",
+            "She learnt English for five years and worked in a tourism agency",
+            "She learnt English for 5 years and worked for a travel company",
+            "She learnt English for 5 years and worked for a travel agency",
+            "She learnt English for 5 years and worked for a tourism company",
+            "She learnt English for 5 years and worked for a tourism agency",
+            "She learnt English for 5 years and worked at a travel company",
+            "She learnt English for 5 years and worked at a travel agency",
+            "She learnt English for 5 years and worked at a tourism company",
+            "She learnt English for 5 years and worked at a tourism agency",
+            "She learnt English for 5 years and worked in a travel company",
+            "She learnt English for 5 years and worked in a travel agency",
+            "She learnt English for 5 years and worked in a tourism company",
+            "She learnt English for 5 years and worked in a tourism agency"
+          ],
+          "modelAnswer": "She studied English for five years and worked for a travel company.",
+          "hint": "for + khoảng thời gian"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Viết câu trả lời của riêng bạn rồi so với câu mẫu. Tự kiểm tra: mọi động từ chỉ việc đã xảy ra đều ở quá khứ (V-ed, hoặc was/were)? Sau did / didn’t là nguyên mẫu?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 1: What did you do last weekend? Trả lời 3 đến 4 câu, dùng ít nhất ba động từ có quy tắc (V-ed).",
+          "rubric": "Mọi động từ ở quá khứ; có trình tự (first, then, after that); chính tả V-ed đúng (studied, stopped, visited).",
+          "sample": "Last weekend I visited my grandparents in the countryside. First, I helped my grandmother cook lunch. Then we walked along the river and talked for a long time. I enjoyed the weekend a lot."
+        },
+        {
+          "prompt": "IELTS Speaking Part 2 (mở đầu): Describe a trip you took. Viết 4 câu: đi đâu, với ai, làm gì, cảm nghĩ.",
+          "rubric": "Quá khứ đơn nhất quán; có chuỗi việc; có một câu phủ định didn’t + nguyên mẫu hoặc tính từ với was/were.",
+          "sample": "Last summer I travelled to Da Nang with my cousins. We stayed in a small hotel near the beach and visited the Marble Mountains. We didn’t spend much money, but we enjoyed every day."
+        },
+        {
+          "prompt": "TOEIC kiểu email: Viết 3 câu báo cáo công việc hôm qua: bạn đã hoàn thành gì, gọi ai, gửi gì.",
+          "rubric": "Dùng V-ed (finished, called, requested, delivered…), có ít nhất một didn’t + nguyên mẫu hoặc was/were; có cụm thời gian yesterday.",
+          "sample": "Yesterday I finished the sales report and called two customers. I requested more information about the order. I didn’t send the invoice because the manager didn’t approve it."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: viết dạng quá khứ",
+      "instruction": "Gõ dạng quá khứ đơn của động từ.",
+      "items": [
+        {
+          "prompt": "work → ___",
+          "answers": [
+            "worked"
+          ],
+          "explanation": "Thêm -ed."
+        },
+        {
+          "prompt": "live → ___",
+          "answers": [
+            "lived"
+          ],
+          "explanation": "Tận cùng e → thêm d."
+        },
+        {
+          "prompt": "study → ___",
+          "answers": [
+            "studied"
+          ],
+          "explanation": "Phụ âm + y → ied."
+        },
+        {
+          "prompt": "stop → ___",
+          "answers": [
+            "stopped"
+          ],
+          "explanation": "Gấp đôi p."
+        },
+        {
+          "prompt": "play → ___",
+          "answers": [
+            "played"
+          ],
+          "explanation": "Nguyên âm + y → giữ y."
+        },
+        {
+          "prompt": "start → ___",
+          "answers": [
+            "started"
+          ],
+          "explanation": "Thêm -ed (đọc /ɪd/)."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: chia động từ trong câu",
+      "instruction": "Gõ dạng quá khứ đơn của động từ trong ngoặc.",
+      "items": [
+        {
+          "prompt": "He ___ (call) me an hour ago.",
+          "answers": [
+            "called"
+          ],
+          "explanation": "ago → quá khứ."
+        },
+        {
+          "prompt": "We ___ (stay) at a cheap hotel in Hue.",
+          "answers": [
+            "stayed"
+          ],
+          "explanation": "Stay → stayed."
+        },
+        {
+          "prompt": "She ___ (try) a new dish at the market.",
+          "answers": [
+            "tried"
+          ],
+          "explanation": "Try → tried."
+        },
+        {
+          "prompt": "They ___ (stop) at a café for lunch.",
+          "answers": [
+            "stopped"
+          ],
+          "explanation": "Stop → stopped."
+        },
+        {
+          "prompt": "The store ___ (open) at nine yesterday.",
+          "answers": [
+            "opened"
+          ],
+          "explanation": "Open → opened."
+        },
+        {
+          "prompt": "I ___ (not / work) last Sunday. (gõ cả cụm)",
+          "answers": [
+            "didn’t work",
+            "did not work"
+          ],
+          "explanation": "Phủ định: didn’t + nguyên mẫu."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: TOEIC và IELTS Writing",
+      "instruction": "Gõ dạng quá khứ đơn của động từ trong ngoặc.",
+      "items": [
+        {
+          "prompt": "The company ___ (launch) a new product last month.",
+          "answers": [
+            "launched"
+          ],
+          "explanation": "Launch → launched."
+        },
+        {
+          "prompt": "Sales ___ (decrease) sharply in 2020.",
+          "answers": [
+            "decreased"
+          ],
+          "explanation": "Decrease → decreased."
+        },
+        {
+          "prompt": "Mr. Park ___ (attend) the conference in Singapore.",
+          "answers": [
+            "attended"
+          ],
+          "explanation": "Attend → attended."
+        },
+        {
+          "prompt": "The manager ___ (approve) our budget yesterday.",
+          "answers": [
+            "approved"
+          ],
+          "explanation": "Approve → approved."
+        },
+        {
+          "prompt": "We ___ (receive) your order on Monday.",
+          "answers": [
+            "received"
+          ],
+          "explanation": "Receive → received."
+        },
+        {
+          "prompt": "Prices ___ (remain) stable over the period.",
+          "answers": [
+            "remained"
+          ],
+          "explanation": "Remain → remained."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1419 @@
+{
+  "id": "a2-22-qua-khu-don-bat-quy-tac",
+  "slug": "qua-khu-don-bat-quy-tac",
+  "title": "Bài 22: Quá khứ đơn: động từ bất quy tắc, phủ định và câu hỏi",
+  "level": "A2",
+  "order": 22,
+  "version": 1,
+  "sections": [
+    {
+      "type": "text",
+      "title": "Động từ bất quy tắc: không thêm -ed, phải học thuộc",
+      "body": "Nhiều động từ rất thường dùng **không thêm -ed**: go không thành goed mà là **went**; see thành **saw**; buy thành **bought**. Đây gọi là động từ bất quy tắc. Chúng phải học thuộc, nhưng 40 từ dưới đây giúp bạn nói được nhiều tình huống thường gặp."
+    },
+    {
+      "type": "table",
+      "title": "40 động từ bất quy tắc hay gặp nhất",
+      "headers": [
+        "Nguyên mẫu",
+        "Quá khứ",
+        "Nghĩa",
+        "Nguyên mẫu",
+        "Quá khứ",
+        "Nghĩa"
+      ],
+      "rows": [
+        [
+          "go",
+          "**went**",
+          "đi",
+          "drink",
+          "**drank**",
+          "uống"
+        ],
+        [
+          "have",
+          "**had**",
+          "có, ăn",
+          "drive",
+          "**drove**",
+          "lái xe"
+        ],
+        [
+          "do",
+          "**did**",
+          "làm",
+          "fly",
+          "**flew**",
+          "bay"
+        ],
+        [
+          "see",
+          "**saw**",
+          "nhìn thấy",
+          "sit",
+          "**sat**",
+          "ngồi"
+        ],
+        [
+          "eat",
+          "**ate**",
+          "ăn",
+          "run",
+          "**ran**",
+          "chạy"
+        ],
+        [
+          "buy",
+          "**bought**",
+          "mua",
+          "sleep",
+          "**slept**",
+          "ngủ"
+        ],
+        [
+          "take",
+          "**took**",
+          "lấy, đi (xe)",
+          "bring",
+          "**brought**",
+          "mang đến"
+        ],
+        [
+          "make",
+          "**made**",
+          "làm ra",
+          "think",
+          "**thought**",
+          "nghĩ"
+        ],
+        [
+          "get",
+          "**got**",
+          "nhận, có được",
+          "know",
+          "**knew**",
+          "biết"
+        ],
+        [
+          "come",
+          "**came**",
+          "đến",
+          "pay",
+          "**paid**",
+          "trả tiền"
+        ],
+        [
+          "give",
+          "**gave**",
+          "cho, tặng",
+          "send",
+          "**sent**",
+          "gửi"
+        ],
+        [
+          "write",
+          "**wrote**",
+          "viết",
+          "tell",
+          "**told**",
+          "kể, bảo"
+        ],
+        [
+          "read",
+          "**read** (đọc /red/)",
+          "đọc",
+          "begin",
+          "**began**",
+          "bắt đầu"
+        ],
+        [
+          "meet",
+          "**met**",
+          "gặp",
+          "sell",
+          "**sold**",
+          "bán"
+        ],
+        [
+          "leave",
+          "**left**",
+          "rời đi",
+          "win",
+          "**won**",
+          "thắng"
+        ],
+        [
+          "speak",
+          "**spoke**",
+          "nói",
+          "lose",
+          "**lost**",
+          "mất, thua"
+        ],
+        [
+          "find",
+          "**found**",
+          "tìm thấy",
+          "say",
+          "**said**",
+          "nói"
+        ],
+        [
+          "teach",
+          "**taught**",
+          "dạy",
+          "keep",
+          "**kept**",
+          "giữ"
+        ],
+        [
+          "stand",
+          "**stood**",
+          "đứng",
+          "build",
+          "**built**",
+          "xây"
+        ],
+        [
+          "wear",
+          "**wore**",
+          "mặc",
+          "choose",
+          "**chose**",
+          "chọn"
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "en": "I went to Hue last summer.",
+      "vi": "Mùa hè năm ngoái tôi đi Huế."
+    },
+    {
+      "type": "example",
+      "en": "She bought a new phone yesterday.",
+      "vi": "Hôm qua cô ấy mua điện thoại mới."
+    },
+    {
+      "type": "example",
+      "en": "We ate noodles and saw the old city.",
+      "vi": "Chúng tôi ăn phở và xem phố cổ."
+    },
+    {
+      "type": "text",
+      "title": "Phủ định: didn’t + động từ NGUYÊN MẪU",
+      "body": "Công thức: S + **didn’t** + **V nguyên mẫu** (không thêm -ed, không đổi dạng bất quy tắc).\nVì **did** đã mang nghĩa quá khứ, động từ chính về nguyên mẫu. Quy tắc này dùng cho cả động từ có quy tắc lẫn bất quy tắc."
+    },
+    {
+      "type": "example",
+      "en": "I didn’t go to work yesterday.",
+      "vi": "Hôm qua tôi không đi làm.",
+      "note": "didn’t go, KHÔNG phải didn’t went"
+    },
+    {
+      "type": "example",
+      "en": "She didn’t buy anything.",
+      "vi": "Cô ấy không mua gì cả."
+    },
+    {
+      "type": "example",
+      "en": "They didn’t watch the match.",
+      "vi": "Họ không xem trận đấu."
+    },
+    {
+      "type": "text",
+      "title": "Câu hỏi: Did + S + V nguyên mẫu?",
+      "body": "Câu hỏi Yes/No: **Did** + S + V nguyên mẫu …? Trả lời ngắn: Yes, I **did**. / No, I **didn’t**.\nCâu hỏi Wh-: Wh- + **did** + S + V nguyên mẫu …? (What did you do? Where did she go? When did they arrive?)\nNgoại lệ: khi từ hỏi (**Who, What**) **là chủ ngữ** thì không dùng did, động từ ở quá khứ: **Who called you?** (Ai gọi bạn?)"
+    },
+    {
+      "type": "example",
+      "en": "Did you see the manager this morning?",
+      "vi": "Sáng nay bạn có gặp quản lý không?",
+      "note": "Yes, I did. / No, I didn’t."
+    },
+    {
+      "type": "example",
+      "en": "What did you do last weekend?",
+      "vi": "Cuối tuần trước bạn làm gì?"
+    },
+    {
+      "type": "example",
+      "en": "Where did she go after work?",
+      "vi": "Cô ấy đi đâu sau giờ làm?"
+    },
+    {
+      "type": "example",
+      "en": "Who sent this email?",
+      "vi": "Ai đã gửi email này?",
+      "note": "Who là chủ ngữ → không có did, sent ở quá khứ"
+    },
+    {
+      "type": "table",
+      "title": "Dấu hiệu nhận biết",
+      "headers": [
+        "Bạn thấy…",
+        "Dùng",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Cụm quá khứ: yesterday, last…, ago, in 2020",
+          "động từ quá khứ",
+          "I met him yesterday."
+        ],
+        [
+          "Câu phủ định ở quá khứ",
+          "**didn’t + V nguyên mẫu**",
+          "We didn’t eat out."
+        ],
+        [
+          "Câu hỏi Yes/No ở quá khứ",
+          "**Did + S + V nguyên mẫu?**",
+          "Did he call?"
+        ],
+        [
+          "Câu hỏi Wh- ở quá khứ",
+          "**Wh- + did + S + V?**",
+          "What time did you arrive?"
+        ],
+        [
+          "**Who / What** làm chủ ngữ",
+          "không có did, V ở quá khứ",
+          "Who won?"
+        ],
+        [
+          "Cần nói “ở đâu, thế nào” (to be)",
+          "**was / were** (bài 20)",
+          "Where were you?"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Từ hay gặp khi thi (cụm động từ ở quá khứ)",
+      "headers": [
+        "Cụm",
+        "Nghĩa",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "take a trip / go on holiday",
+          "đi du lịch",
+          "We took a trip to Sapa."
+        ],
+        [
+          "make a decision / make a mistake",
+          "ra quyết định / mắc lỗi",
+          "She made a mistake in the report."
+        ],
+        [
+          "give a presentation",
+          "thuyết trình",
+          "He gave a presentation to the board."
+        ],
+        [
+          "send an email / receive a reply",
+          "gửi / nhận thư",
+          "I sent an email and got a reply."
+        ],
+        [
+          "hold a meeting",
+          "tổ chức họp",
+          "We held a meeting on Monday."
+        ],
+        [
+          "meet a deadline",
+          "kịp hạn chót",
+          "The team met the deadline."
+        ],
+        [
+          "lose money / win a prize",
+          "mất tiền / thắng giải",
+          "The company lost a lot of money."
+        ],
+        [
+          "pay a bill",
+          "thanh toán hóa đơn",
+          "I paid the bill by card."
+        ],
+        [
+          "leave a job",
+          "nghỉ việc",
+          "Why did you leave your last job?"
+        ],
+        [
+          "spend time / spend money",
+          "dành thời gian / tiêu tiền",
+          "I spent two hours on the report."
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Dùng khi thi",
+      "body": "**IELTS Speaking Part 1**: What did you do yesterday? Did you go out last weekend? Trả lời bằng chuỗi quá khứ: “I went to the market, bought some vegetables, and cooked dinner.”\n**IELTS Speaking Part 2**: Describe a memorable event. Dùng went, saw, met, ate, took + trình tự.\n**TOEIC Part 3 và 4**: “Did you send the invoice?” – “Yes, I sent it this morning.” “What time did the meeting begin?”"
+    },
+    {
+      "type": "table",
+      "title": "Lỗi người Việt hay gặp",
+      "headers": [
+        "Sai",
+        "Đúng",
+        "Vì sao"
+      ],
+      "rows": [
+        [
+          "I goed to school.",
+          "I went to school.",
+          "go là bất quy tắc → went."
+        ],
+        [
+          "She buyed a bag.",
+          "She bought a bag.",
+          "buy → bought."
+        ],
+        [
+          "I didn’t went there.",
+          "I didn’t go there.",
+          "Sau didn’t là nguyên mẫu."
+        ],
+        [
+          "Did you saw him?",
+          "Did you see him?",
+          "Sau did là nguyên mẫu."
+        ],
+        [
+          "What you did yesterday?",
+          "What did you do yesterday?",
+          "Wh- + did + S + V."
+        ],
+        [
+          "Do you go there last year?",
+          "Did you go there last year?",
+          "last year → Did."
+        ],
+        [
+          "Where did you went?",
+          "Where did you go?",
+          "Sau did: go."
+        ],
+        [
+          "Who did call you?",
+          "Who called you?",
+          "Who là chủ ngữ → không dùng did."
+        ],
+        [
+          "Yes, I went. (Did you go?)",
+          "Yes, I did.",
+          "Trả lời ngắn dùng did."
+        ],
+        [
+          "I didn’t was at home.",
+          "I wasn’t at home.",
+          "To be: wasn’t/weren’t, không dùng didn’t."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Bảng tóm tắt",
+      "headers": [
+        "Dạng",
+        "Công thức",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "Khẳng định (bất quy tắc)",
+          "S + V2 (cột quá khứ)",
+          "I saw him."
+        ],
+        [
+          "Phủ định",
+          "S + didn’t + V nguyên mẫu",
+          "I didn’t see him."
+        ],
+        [
+          "Câu hỏi Yes/No",
+          "Did + S + V nguyên mẫu?",
+          "Did you see him?"
+        ],
+        [
+          "Trả lời ngắn",
+          "Yes, S did. / No, S didn’t.",
+          "Yes, I did."
+        ],
+        [
+          "Câu hỏi Wh-",
+          "Wh- + did + S + V?",
+          "Where did you see him?"
+        ],
+        [
+          "Who/What là chủ ngữ",
+          "Who + V2 …?",
+          "Who saw him?"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "kind": "tip",
+      "title": "Ghi nhớ",
+      "body": "Câu khẳng định dùng **dạng quá khứ**. Có **did / didn’t** thì động từ **về nguyên mẫu**. To be không dùng did: was / were / wasn’t / weren’t."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "tap",
+      "difficulty": "easy",
+      "title": "Cấp 1 · Nhận biết (rất dễ)",
+      "instruction": "Chạm vào ĐỘNG TỪ BẤT QUY TẮC Ở QUÁ KHỨ trong mỗi câu.",
+      "items": [
+        {
+          "sentence": "I went to Hue last summer.",
+          "answerIndex": 1,
+          "explanation": "Went = quá khứ của go."
+        },
+        {
+          "sentence": "She saw her teacher in the market.",
+          "answerIndex": 1,
+          "explanation": "Saw = quá khứ của see."
+        },
+        {
+          "sentence": "We bought some fruit yesterday.",
+          "answerIndex": 1,
+          "explanation": "Bought = quá khứ của buy."
+        },
+        {
+          "sentence": "He ate rice and fish for lunch.",
+          "answerIndex": 1,
+          "explanation": "Ate = quá khứ của eat."
+        },
+        {
+          "sentence": "They took a taxi to the airport.",
+          "answerIndex": 1,
+          "explanation": "Took = quá khứ của take."
+        },
+        {
+          "sentence": "My uncle wrote a book last year.",
+          "answerIndex": 2,
+          "explanation": "Wrote = quá khứ của write."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "difficulty": "easy",
+      "title": "Cấp 2 · Chọn đáp án đúng (dễ)",
+      "instruction": "Chọn một đáp án. Đọc giải thích sau mỗi câu.",
+      "items": [
+        {
+          "prompt": "I ___ to Hue last summer.",
+          "options": [
+            "go",
+            "went",
+            "goed"
+          ],
+          "answer": 1,
+          "explanation": "Go → went."
+        },
+        {
+          "prompt": "She ___ a new phone yesterday.",
+          "options": [
+            "bought",
+            "buyed",
+            "buy"
+          ],
+          "answer": 0,
+          "explanation": "Buy → bought."
+        },
+        {
+          "prompt": "Did you ___ the film?",
+          "options": [
+            "see",
+            "saw",
+            "seen"
+          ],
+          "answer": 0,
+          "explanation": "Sau did: nguyên mẫu see."
+        },
+        {
+          "prompt": "We didn’t ___ lunch at home.",
+          "options": [
+            "have",
+            "had",
+            "has"
+          ],
+          "answer": 0,
+          "explanation": "Sau didn’t: nguyên mẫu have."
+        },
+        {
+          "prompt": "What time ___ you get up yesterday?",
+          "options": [
+            "did",
+            "do",
+            "does"
+          ],
+          "answer": 0,
+          "explanation": "Quá khứ → did."
+        },
+        {
+          "prompt": "He ___ me an email yesterday.",
+          "options": [
+            "sent",
+            "sended",
+            "send"
+          ],
+          "answer": 0,
+          "explanation": "Send → sent."
+        },
+        {
+          "prompt": "___ she come to the party last night?",
+          "options": [
+            "Did",
+            "Does",
+            "Was"
+          ],
+          "answer": 0,
+          "explanation": "Quá khứ, động từ come → Did."
+        },
+        {
+          "prompt": "They ___ go to school yesterday. (không đi)",
+          "options": [
+            "didn’t",
+            "weren’t",
+            "don’t"
+          ],
+          "answer": 0,
+          "explanation": "Phủ định quá khứ: didn’t + go."
+        },
+        {
+          "prompt": "I ___ a good book last night. (đọc, quá khứ)",
+          "options": [
+            "read",
+            "readed",
+            "reads"
+          ],
+          "answer": 0,
+          "explanation": "Read (quá khứ) giữ nguyên chữ, đọc /red/."
+        },
+        {
+          "prompt": "Who ___ the window? (break)",
+          "options": [
+            "broke",
+            "did break",
+            "breaked"
+          ],
+          "answer": 0,
+          "explanation": "Who là chủ ngữ → broke, không dùng did."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Cấp 3 · Điền đoạn văn: chuyến công tác của anh Bình",
+      "instruction": "Gõ dạng đúng của động từ trong ngoặc ở quá khứ đơn. Có câu phủ định (didn’t + nguyên mẫu) và câu hỏi (gõ Did / did).",
+      "items": [
+        {
+          "prompt": "Mr. Binh ___ (fly) to Singapore on Monday.",
+          "answers": [
+            "flew"
+          ],
+          "explanation": "Fly → flew."
+        },
+        {
+          "prompt": "He ___ (take) a taxi to the hotel.",
+          "answers": [
+            "took"
+          ],
+          "explanation": "Take → took."
+        },
+        {
+          "prompt": "He ___ (meet) his clients at ten.",
+          "answers": [
+            "met"
+          ],
+          "explanation": "Meet → met."
+        },
+        {
+          "prompt": "They ___ (have) lunch together.",
+          "answers": [
+            "had"
+          ],
+          "explanation": "Have → had."
+        },
+        {
+          "prompt": "He ___ (not / eat) much because he was nervous. (gõ cả cụm)",
+          "answers": [
+            "didn’t eat",
+            "did not eat"
+          ],
+          "explanation": "Phủ định: didn’t + eat."
+        },
+        {
+          "prompt": "In the afternoon he ___ (give) a presentation.",
+          "answers": [
+            "gave"
+          ],
+          "explanation": "Give → gave."
+        },
+        {
+          "prompt": "Then he ___ (write) a short report.",
+          "answers": [
+            "wrote"
+          ],
+          "explanation": "Write → wrote."
+        },
+        {
+          "prompt": "He ___ (not / sleep) well that night. (gõ cả cụm)",
+          "answers": [
+            "didn’t sleep",
+            "did not sleep"
+          ],
+          "explanation": "Phủ định: didn’t + sleep."
+        },
+        {
+          "prompt": "___ he buy any souvenirs? (một từ)",
+          "answers": [
+            "Did"
+          ],
+          "explanation": "Câu hỏi quá khứ: Did."
+        },
+        {
+          "prompt": "What time ___ his flight leave? (một từ)",
+          "answers": [
+            "did"
+          ],
+          "explanation": "Wh- + did + S + V."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "difficulty": "medium",
+      "title": "Cấp 4 · Sắp xếp thành câu đúng",
+      "instruction": "Chạm vào các ô theo đúng thứ tự. Có phủ định, câu hỏi Yes/No và Wh-.",
+      "items": [
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "weekend",
+            "last",
+            "do",
+            "you",
+            "did",
+            "What"
+          ],
+          "answer": "What did you do last weekend?",
+          "explanation": "What + did + S + V nguyên mẫu?"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "ill",
+            "was",
+            "she",
+            "because",
+            "work",
+            "to",
+            "go",
+            "didn’t",
+            "She"
+          ],
+          "answer": "She didn’t go to work because she was ill.",
+          "explanation": "didn’t go; was ill (to be).",
+          "alsoAccept": [
+            "Because she was ill she didn’t go to work."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "morning",
+            "this",
+            "manager",
+            "the",
+            "see",
+            "you",
+            "Did"
+          ],
+          "answer": "Did you see the manager this morning?",
+          "explanation": "Did + S + see + O?"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "home",
+            "taxi",
+            "a",
+            "took",
+            "and",
+            "market",
+            "the",
+            "at",
+            "fruit",
+            "some",
+            "bought",
+            "We"
+          ],
+          "answer": "We bought some fruit at the market and took a taxi home.",
+          "explanation": "bought … and took …",
+          "alsoAccept": [
+            "At the market we bought some fruit and took a taxi home."
+          ]
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "cost",
+            "ticket",
+            "the",
+            "did",
+            "much",
+            "How"
+          ],
+          "answer": "How much did the ticket cost?",
+          "explanation": "How much + did + S + V?"
+        },
+        {
+          "prompt": "Sắp xếp các từ thành câu đúng.",
+          "words": [
+            "home",
+            "drove",
+            "and",
+            "six",
+            "at",
+            "office",
+            "the",
+            "left",
+            "He"
+          ],
+          "answer": "He left the office at six and drove home.",
+          "explanation": "left … and drove …"
+        }
+      ]
+    },
+    {
+      "type": "fix",
+      "difficulty": "medium",
+      "title": "Cấp 5 · Tìm và sửa lỗi sai",
+      "instruction": "Mỗi câu có MỘT lỗi. Chạm vào từ sai, rồi gõ cách sửa. Câu chỉ cần bỏ một từ thì chỉ cần chạm vào từ thừa.",
+      "items": [
+        {
+          "sentence": "I goed to school by bus.",
+          "wrongIndex": 1,
+          "correction": "went",
+          "explanation": "Go → went.",
+          "accepted": [
+            "went",
+            "I went to school by bus."
+          ]
+        },
+        {
+          "sentence": "She buyed a new bag.",
+          "wrongIndex": 1,
+          "correction": "bought",
+          "explanation": "Buy → bought.",
+          "accepted": [
+            "bought",
+            "She bought a new bag."
+          ]
+        },
+        {
+          "sentence": "Did you saw the film?",
+          "wrongIndex": 2,
+          "correction": "see",
+          "explanation": "Sau did: nguyên mẫu.",
+          "accepted": [
+            "see",
+            "Did you see the film?"
+          ]
+        },
+        {
+          "sentence": "He didn’t went to work.",
+          "wrongIndex": 2,
+          "correction": "go",
+          "explanation": "Sau didn’t: nguyên mẫu.",
+          "accepted": [
+            "go",
+            "He didn’t go to work."
+          ]
+        },
+        {
+          "sentence": "What did you did yesterday?",
+          "wrongIndex": 3,
+          "correction": "do",
+          "explanation": "Sau did: nguyên mẫu do.",
+          "accepted": [
+            "do",
+            "What did you do yesterday?"
+          ]
+        },
+        {
+          "sentence": "Do you eat dinner with your family last night?",
+          "wrongIndex": 0,
+          "correction": "Did",
+          "explanation": "last night → Did.",
+          "accepted": [
+            "Did",
+            "Did you eat dinner with your family last night?"
+          ]
+        },
+        {
+          "sentence": "She didn’t came late.",
+          "wrongIndex": 2,
+          "correction": "come",
+          "explanation": "Sau didn’t: come.",
+          "accepted": [
+            "come",
+            "She didn’t come late."
+          ]
+        },
+        {
+          "sentence": "They eated lunch at noon.",
+          "wrongIndex": 1,
+          "correction": "ate",
+          "explanation": "Eat → ate.",
+          "accepted": [
+            "ate",
+            "They ate lunch at noon."
+          ]
+        },
+        {
+          "sentence": "He teached English in Hue.",
+          "wrongIndex": 1,
+          "correction": "taught",
+          "explanation": "Teach → taught.",
+          "accepted": [
+            "taught",
+            "He taught English in Hue."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "translate",
+      "difficulty": "hard",
+      "title": "Cấp 6 · Dịch sang tiếng Anh (khó nhất)",
+      "instruction": "Dịch sang tiếng Anh. Kiểm tra: động từ bất quy tắc đúng dạng? Có did / didn’t thì động từ đã về nguyên mẫu chưa? Who/What làm chủ ngữ không dùng did.",
+      "items": [
+        {
+          "prompt": "Hôm qua tôi không đi làm vì tôi bị ốm, nên tôi ở nhà và ngủ cả ngày.",
+          "answers": [
+            "I didn’t go to work yesterday because I was ill, so I stayed at home and slept all day.",
+            "I didn't go to work yesterday because I was ill, so I stayed at home and slept the whole day",
+            "I didn't go to work yesterday because I was ill, so I stayed at home and slept all day long",
+            "I didn't go to work yesterday because I was ill, so I stayed home and slept all day",
+            "I didn't go to work yesterday because I was ill, so I stayed home and slept the whole day",
+            "I didn't go to work yesterday because I was ill, so I stayed home and slept all day long",
+            "I didn't go to work yesterday because I was ill, so I was at home and slept all day",
+            "I didn't go to work yesterday because I was ill, so I was at home and slept the whole day",
+            "I didn't go to work yesterday because I was ill, so I was at home and slept all day long",
+            "I didn't go to work yesterday because I was ill, so I was home and slept all day",
+            "I didn't go to work yesterday because I was ill, so I was home and slept the whole day",
+            "I didn't go to work yesterday because I was ill, so I was home and slept all day long",
+            "I didn't go to work yesterday because I was ill, and I stayed at home and slept all day",
+            "I didn't go to work yesterday because I was ill, and I stayed at home and slept the whole day",
+            "I didn't go to work yesterday because I was ill, and I stayed at home and slept all day long",
+            "I didn't go to work yesterday because I was ill, and I stayed home and slept all day",
+            "I didn't go to work yesterday because I was ill, and I stayed home and slept the whole day",
+            "I didn't go to work yesterday because I was ill, and I stayed home and slept all day long",
+            "I didn't go to work yesterday because I was ill, and I was at home and slept all day",
+            "I didn't go to work yesterday because I was ill, and I was at home and slept the whole day",
+            "I didn't go to work yesterday because I was ill, and I was at home and slept all day long",
+            "I didn't go to work yesterday because I was ill, and I was home and slept all day",
+            "I didn't go to work yesterday because I was ill, and I was home and slept the whole day",
+            "I didn't go to work yesterday because I was ill, and I was home and slept all day long",
+            "I didn't go to work yesterday because I was sick, so I stayed at home and slept all day",
+            "I didn't go to work yesterday because I was sick, so I stayed at home and slept the whole day",
+            "I didn't go to work yesterday because I was sick, so I stayed at home and slept all day long",
+            "I didn't go to work yesterday because I was sick, so I stayed home and slept all day",
+            "I didn't go to work yesterday because I was sick, so I stayed home and slept the whole day",
+            "I didn't go to work yesterday because I was sick, so I stayed home and slept all day long",
+            "I didn't go to work yesterday because I was sick, so I was at home and slept all day",
+            "I didn't go to work yesterday because I was sick, so I was at home and slept the whole day",
+            "I didn't go to work yesterday because I was sick, so I was at home and slept all day long",
+            "I didn't go to work yesterday because I was sick, so I was home and slept all day",
+            "I didn't go to work yesterday because I was sick, so I was home and slept the whole day",
+            "I didn't go to work yesterday because I was sick, so I was home and slept all day long",
+            "I didn't go to work yesterday because I was sick, and I stayed at home and slept all day",
+            "I didn't go to work yesterday because I was sick, and I stayed at home and slept the whole day",
+            "I didn't go to work yesterday because I was sick, and I stayed at home and slept all day long",
+            "I didn't go to work yesterday because I was sick, and I stayed home and slept all day",
+            "I didn't go to work yesterday because I was sick, and I stayed home and slept the whole day",
+            "I didn't go to work yesterday because I was sick, and I stayed home and slept all day long",
+            "I didn't go to work yesterday because I was sick, and I was at home and slept all day",
+            "I didn't go to work yesterday because I was sick, and I was at home and slept the whole day",
+            "I didn't go to work yesterday because I was sick, and I was at home and slept all day long",
+            "I didn't go to work yesterday because I was sick, and I was home and slept all day",
+            "I didn't go to work yesterday because I was sick, and I was home and slept the whole day",
+            "I didn't go to work yesterday because I was sick, and I was home and slept all day long",
+            "I did not go to work yesterday because I was ill, so I stayed at home and slept all day",
+            "I did not go to work yesterday because I was ill, so I stayed at home and slept the whole day",
+            "I did not go to work yesterday because I was ill, so I stayed at home and slept all day long",
+            "I did not go to work yesterday because I was ill, so I stayed home and slept all day",
+            "I did not go to work yesterday because I was ill, so I stayed home and slept the whole day",
+            "I did not go to work yesterday because I was ill, so I stayed home and slept all day long",
+            "I did not go to work yesterday because I was ill, so I was at home and slept all day",
+            "I did not go to work yesterday because I was ill, so I was at home and slept the whole day",
+            "I did not go to work yesterday because I was ill, so I was at home and slept all day long",
+            "I did not go to work yesterday because I was ill, so I was home and slept all day",
+            "I did not go to work yesterday because I was ill, so I was home and slept the whole day",
+            "I did not go to work yesterday because I was ill, so I was home and slept all day long",
+            "I did not go to work yesterday because I was ill, and I stayed at home and slept all day",
+            "I did not go to work yesterday because I was ill, and I stayed at home and slept the whole day",
+            "I did not go to work yesterday because I was ill, and I stayed at home and slept all day long",
+            "I did not go to work yesterday because I was ill, and I stayed home and slept all day",
+            "I did not go to work yesterday because I was ill, and I stayed home and slept the whole day",
+            "I did not go to work yesterday because I was ill, and I stayed home and slept all day long",
+            "I did not go to work yesterday because I was ill, and I was at home and slept all day",
+            "I did not go to work yesterday because I was ill, and I was at home and slept the whole day",
+            "I did not go to work yesterday because I was ill, and I was at home and slept all day long",
+            "I did not go to work yesterday because I was ill, and I was home and slept all day",
+            "I did not go to work yesterday because I was ill, and I was home and slept the whole day",
+            "I did not go to work yesterday because I was ill, and I was home and slept all day long",
+            "I did not go to work yesterday because I was sick, so I stayed at home and slept all day",
+            "I did not go to work yesterday because I was sick, so I stayed at home and slept the whole day",
+            "I did not go to work yesterday because I was sick, so I stayed at home and slept all day long",
+            "I did not go to work yesterday because I was sick, so I stayed home and slept all day",
+            "I did not go to work yesterday because I was sick, so I stayed home and slept the whole day",
+            "I did not go to work yesterday because I was sick, so I stayed home and slept all day long",
+            "I did not go to work yesterday because I was sick, so I was at home and slept all day",
+            "I did not go to work yesterday because I was sick, so I was at home and slept the whole day",
+            "I did not go to work yesterday because I was sick, so I was at home and slept all day long",
+            "I did not go to work yesterday because I was sick, so I was home and slept all day",
+            "I did not go to work yesterday because I was sick, so I was home and slept the whole day",
+            "I did not go to work yesterday because I was sick, so I was home and slept all day long",
+            "I did not go to work yesterday because I was sick, and I stayed at home and slept all day",
+            "I did not go to work yesterday because I was sick, and I stayed at home and slept the whole day",
+            "I did not go to work yesterday because I was sick, and I stayed at home and slept all day long",
+            "I did not go to work yesterday because I was sick, and I stayed home and slept all day",
+            "I did not go to work yesterday because I was sick, and I stayed home and slept the whole day",
+            "I did not go to work yesterday because I was sick, and I stayed home and slept all day long",
+            "I did not go to work yesterday because I was sick, and I was at home and slept all day",
+            "I did not go to work yesterday because I was sick, and I was at home and slept the whole day",
+            "I did not go to work yesterday because I was sick, and I was at home and slept all day long",
+            "I did not go to work yesterday because I was sick, and I was home and slept all day",
+            "I did not go to work yesterday because I was sick, and I was home and slept the whole day",
+            "I did not go to work yesterday because I was sick, and I was home and slept all day long"
+          ],
+          "modelAnswer": "I didn’t go to work yesterday because I was ill, so I stayed at home and slept all day.",
+          "hint": "didn’t go, slept"
+        },
+        {
+          "prompt": "Bạn đã làm gì vào mùa hè năm ngoái? Tôi đi Phú Quốc và ăn rất nhiều hải sản.",
+          "answers": [
+            "What did you do last summer? I went to Phu Quoc and ate a lot of seafood.",
+            "What did you do last summer? I went to Phu Quoc and ate lots of seafood",
+            "What did you do last summer? I went to Phú Quốc and ate a lot of seafood",
+            "What did you do last summer? I went to Phú Quốc and ate lots of seafood",
+            "What did you do in the summer holidays last year? I went to Phu Quoc and ate a lot of seafood",
+            "What did you do in the summer holidays last year? I went to Phu Quoc and ate lots of seafood",
+            "What did you do in the summer holidays last year? I went to Phú Quốc and ate a lot of seafood",
+            "What did you do in the summer holidays last year? I went to Phú Quốc and ate lots of seafood",
+            "What did you do during last year's summer holiday? I went to Phu Quoc and ate a lot of seafood",
+            "What did you do during last year's summer holiday? I went to Phu Quoc and ate lots of seafood",
+            "What did you do during last year's summer holiday? I went to Phú Quốc and ate a lot of seafood",
+            "What did you do during last year's summer holiday? I went to Phú Quốc and ate lots of seafood"
+          ],
+          "modelAnswer": "What did you do last summer? I went to Phu Quoc and ate a lot of seafood.",
+          "hint": "IELTS Part 1: What did you do …?"
+        },
+        {
+          "prompt": "Giám đốc đã gửi cho chúng tôi bản báo cáo, nhưng chúng tôi không nhận được tệp đính kèm.",
+          "answers": [
+            "The director sent us the report, but we didn’t receive the attachment.",
+            "The director sent us the report, but we didn't receive the attached file",
+            "The director sent us the report, but we didn't receive the file",
+            "The director sent us the report, but we didn't get the attachment",
+            "The director sent us the report, but we didn't get the attached file",
+            "The director sent us the report, but we didn't get the file",
+            "The director sent us the report, but we did not receive the attachment",
+            "The director sent us the report, but we did not receive the attached file",
+            "The director sent us the report, but we did not receive the file",
+            "The director sent us the report, but we did not get the attachment",
+            "The director sent us the report, but we did not get the attached file",
+            "The director sent us the report, but we did not get the file",
+            "The director sent the report to us, but we didn't receive the attachment",
+            "The director sent the report to us, but we didn't receive the attached file",
+            "The director sent the report to us, but we didn't receive the file",
+            "The director sent the report to us, but we didn't get the attachment",
+            "The director sent the report to us, but we didn't get the attached file",
+            "The director sent the report to us, but we didn't get the file",
+            "The director sent the report to us, but we did not receive the attachment",
+            "The director sent the report to us, but we did not receive the attached file",
+            "The director sent the report to us, but we did not receive the file",
+            "The director sent the report to us, but we did not get the attachment",
+            "The director sent the report to us, but we did not get the attached file",
+            "The director sent the report to us, but we did not get the file",
+            "The manager sent us the report, but we didn't receive the attachment",
+            "The manager sent us the report, but we didn't receive the attached file",
+            "The manager sent us the report, but we didn't receive the file",
+            "The manager sent us the report, but we didn't get the attachment",
+            "The manager sent us the report, but we didn't get the attached file",
+            "The manager sent us the report, but we didn't get the file",
+            "The manager sent us the report, but we did not receive the attachment",
+            "The manager sent us the report, but we did not receive the attached file",
+            "The manager sent us the report, but we did not receive the file",
+            "The manager sent us the report, but we did not get the attachment",
+            "The manager sent us the report, but we did not get the attached file",
+            "The manager sent us the report, but we did not get the file",
+            "The manager sent the report to us, but we didn't receive the attachment",
+            "The manager sent the report to us, but we didn't receive the attached file",
+            "The manager sent the report to us, but we didn't receive the file",
+            "The manager sent the report to us, but we didn't get the attachment",
+            "The manager sent the report to us, but we didn't get the attached file",
+            "The manager sent the report to us, but we didn't get the file",
+            "The manager sent the report to us, but we did not receive the attachment",
+            "The manager sent the report to us, but we did not receive the attached file",
+            "The manager sent the report to us, but we did not receive the file",
+            "The manager sent the report to us, but we did not get the attachment",
+            "The manager sent the report to us, but we did not get the attached file",
+            "The manager sent the report to us, but we did not get the file",
+            "The boss sent us the report, but we didn't receive the attachment",
+            "The boss sent us the report, but we didn't receive the attached file",
+            "The boss sent us the report, but we didn't receive the file",
+            "The boss sent us the report, but we didn't get the attachment",
+            "The boss sent us the report, but we didn't get the attached file",
+            "The boss sent us the report, but we didn't get the file",
+            "The boss sent us the report, but we did not receive the attachment",
+            "The boss sent us the report, but we did not receive the attached file",
+            "The boss sent us the report, but we did not receive the file",
+            "The boss sent us the report, but we did not get the attachment",
+            "The boss sent us the report, but we did not get the attached file",
+            "The boss sent us the report, but we did not get the file",
+            "The boss sent the report to us, but we didn't receive the attachment",
+            "The boss sent the report to us, but we didn't receive the attached file",
+            "The boss sent the report to us, but we didn't receive the file",
+            "The boss sent the report to us, but we didn't get the attachment",
+            "The boss sent the report to us, but we didn't get the attached file",
+            "The boss sent the report to us, but we didn't get the file",
+            "The boss sent the report to us, but we did not receive the attachment",
+            "The boss sent the report to us, but we did not receive the attached file",
+            "The boss sent the report to us, but we did not receive the file",
+            "The boss sent the report to us, but we did not get the attachment",
+            "The boss sent the report to us, but we did not get the attached file",
+            "The boss sent the report to us, but we did not get the file"
+          ],
+          "modelAnswer": "The director sent us the report, but we didn’t receive the attachment.",
+          "hint": "TOEIC: sent / didn’t receive"
+        },
+        {
+          "prompt": "Bạn đã gặp quản lý mới khi nào, và anh ấy nói gì với bạn?",
+          "answers": [
+            "When did you meet the new manager, and what did he say to you?",
+            "When did you meet the new manager, and what did he tell you",
+            "When did you meet the new manager, and what did he say"
+          ],
+          "modelAnswer": "When did you meet the new manager, and what did he say to you?",
+          "hint": "When did you meet …? what did he say …?"
+        },
+        {
+          "prompt": "Năm ngoái công ty bán được 5.000 sản phẩm, nhưng không đạt mục tiêu.",
+          "answers": [
+            "Last year the company sold 5,000 products, but it didn’t reach its target.",
+            "Last year, the company sold 5,000 products, but it didn't reach its goal",
+            "Last year, the company sold 5,000 products, but it didn't reach the target",
+            "Last year, the company sold 5,000 products, but it didn't reach the goal",
+            "Last year, the company sold 5,000 products, but it didn't meet its target",
+            "Last year, the company sold 5,000 products, but it didn't meet its goal",
+            "Last year, the company sold 5,000 products, but it didn't meet the target",
+            "Last year, the company sold 5,000 products, but it didn't meet the goal",
+            "Last year, the company sold 5,000 products, but it did not reach its target",
+            "Last year, the company sold 5,000 products, but it did not reach its goal",
+            "Last year, the company sold 5,000 products, but it did not reach the target",
+            "Last year, the company sold 5,000 products, but it did not reach the goal",
+            "Last year, the company sold 5,000 products, but it did not meet its target",
+            "Last year, the company sold 5,000 products, but it did not meet its goal",
+            "Last year, the company sold 5,000 products, but it did not meet the target",
+            "Last year, the company sold 5,000 products, but it did not meet the goal",
+            "Last year, the company sold 5000 products, but it didn't reach its target",
+            "Last year, the company sold 5000 products, but it didn't reach its goal",
+            "Last year, the company sold 5000 products, but it didn't reach the target",
+            "Last year, the company sold 5000 products, but it didn't reach the goal",
+            "Last year, the company sold 5000 products, but it didn't meet its target",
+            "Last year, the company sold 5000 products, but it didn't meet its goal",
+            "Last year, the company sold 5000 products, but it didn't meet the target",
+            "Last year, the company sold 5000 products, but it didn't meet the goal",
+            "Last year, the company sold 5000 products, but it did not reach its target",
+            "Last year, the company sold 5000 products, but it did not reach its goal",
+            "Last year, the company sold 5000 products, but it did not reach the target",
+            "Last year, the company sold 5000 products, but it did not reach the goal",
+            "Last year, the company sold 5000 products, but it did not meet its target",
+            "Last year, the company sold 5000 products, but it did not meet its goal",
+            "Last year, the company sold 5000 products, but it did not meet the target",
+            "Last year, the company sold 5000 products, but it did not meet the goal",
+            "Last year, the company sold five thousand products, but it didn't reach its target",
+            "Last year, the company sold five thousand products, but it didn't reach its goal",
+            "Last year, the company sold five thousand products, but it didn't reach the target",
+            "Last year, the company sold five thousand products, but it didn't reach the goal",
+            "Last year, the company sold five thousand products, but it didn't meet its target",
+            "Last year, the company sold five thousand products, but it didn't meet its goal",
+            "Last year, the company sold five thousand products, but it didn't meet the target",
+            "Last year, the company sold five thousand products, but it didn't meet the goal",
+            "Last year, the company sold five thousand products, but it did not reach its target",
+            "Last year, the company sold five thousand products, but it did not reach its goal",
+            "Last year, the company sold five thousand products, but it did not reach the target",
+            "Last year, the company sold five thousand products, but it did not reach the goal",
+            "Last year, the company sold five thousand products, but it did not meet its target",
+            "Last year, the company sold five thousand products, but it did not meet its goal",
+            "Last year, the company sold five thousand products, but it did not meet the target",
+            "Last year, the company sold five thousand products, but it did not meet the goal",
+            "The company sold 5,000 products last year, but it didn't reach its target",
+            "The company sold 5,000 products last year, but it didn't reach its goal",
+            "The company sold 5,000 products last year, but it didn't reach the target",
+            "The company sold 5,000 products last year, but it didn't reach the goal",
+            "The company sold 5,000 products last year, but it didn't meet its target",
+            "The company sold 5,000 products last year, but it didn't meet its goal",
+            "The company sold 5,000 products last year, but it didn't meet the target",
+            "The company sold 5,000 products last year, but it didn't meet the goal",
+            "The company sold 5,000 products last year, but it did not reach its target",
+            "The company sold 5,000 products last year, but it did not reach its goal",
+            "The company sold 5,000 products last year, but it did not reach the target",
+            "The company sold 5,000 products last year, but it did not reach the goal",
+            "The company sold 5,000 products last year, but it did not meet its target",
+            "The company sold 5,000 products last year, but it did not meet its goal",
+            "The company sold 5,000 products last year, but it did not meet the target",
+            "The company sold 5,000 products last year, but it did not meet the goal",
+            "The company sold 5000 products last year, but it didn't reach its target",
+            "The company sold 5000 products last year, but it didn't reach its goal",
+            "The company sold 5000 products last year, but it didn't reach the target",
+            "The company sold 5000 products last year, but it didn't reach the goal",
+            "The company sold 5000 products last year, but it didn't meet its target",
+            "The company sold 5000 products last year, but it didn't meet its goal",
+            "The company sold 5000 products last year, but it didn't meet the target",
+            "The company sold 5000 products last year, but it didn't meet the goal",
+            "The company sold 5000 products last year, but it did not reach its target",
+            "The company sold 5000 products last year, but it did not reach its goal",
+            "The company sold 5000 products last year, but it did not reach the target",
+            "The company sold 5000 products last year, but it did not reach the goal",
+            "The company sold 5000 products last year, but it did not meet its target",
+            "The company sold 5000 products last year, but it did not meet its goal",
+            "The company sold 5000 products last year, but it did not meet the target",
+            "The company sold 5000 products last year, but it did not meet the goal",
+            "The company sold five thousand products last year, but it didn't reach its target",
+            "The company sold five thousand products last year, but it didn't reach its goal",
+            "The company sold five thousand products last year, but it didn't reach the target",
+            "The company sold five thousand products last year, but it didn't reach the goal",
+            "The company sold five thousand products last year, but it didn't meet its target",
+            "The company sold five thousand products last year, but it didn't meet its goal",
+            "The company sold five thousand products last year, but it didn't meet the target",
+            "The company sold five thousand products last year, but it didn't meet the goal",
+            "The company sold five thousand products last year, but it did not reach its target",
+            "The company sold five thousand products last year, but it did not reach its goal",
+            "The company sold five thousand products last year, but it did not reach the target",
+            "The company sold five thousand products last year, but it did not reach the goal",
+            "The company sold five thousand products last year, but it did not meet its target",
+            "The company sold five thousand products last year, but it did not meet its goal",
+            "The company sold five thousand products last year, but it did not meet the target",
+            "The company sold five thousand products last year, but it did not meet the goal"
+          ],
+          "modelAnswer": "Last year the company sold 5,000 products, but it didn’t reach its target.",
+          "hint": "IELTS Writing Task 1: sold / didn’t reach"
+        },
+        {
+          "prompt": "Tôi thức dậy sớm, uống một tách cà phê, rồi lái xe đến văn phòng.",
+          "answers": [
+            "I woke up early, drank a cup of coffee, and drove to the office.",
+            "I woke up early, drank a cup of coffee, and then drove to the office",
+            "I woke up early, had a cup of coffee, and then drove to the office",
+            "I woke up early, had a cup of coffee, and drove to the office",
+            "I got up early, drank a cup of coffee, and then drove to the office",
+            "I got up early, drank a cup of coffee, and drove to the office",
+            "I got up early, had a cup of coffee, and then drove to the office",
+            "I got up early, had a cup of coffee, and drove to the office",
+            "I woke up early, drank a cup of coffee, and then went to the office by car",
+            "I woke up early, drank a cup of coffee, and went to the office by car",
+            "I woke up early, had a cup of coffee, and then went to the office by car",
+            "I woke up early, had a cup of coffee, and went to the office by car",
+            "I got up early, drank a cup of coffee, and then went to the office by car",
+            "I got up early, drank a cup of coffee, and went to the office by car",
+            "I got up early, had a cup of coffee, and then went to the office by car",
+            "I got up early, had a cup of coffee, and went to the office by car"
+          ],
+          "modelAnswer": "I woke up early, drank a cup of coffee, and drove to the office.",
+          "hint": "woke up / drank / drove"
+        }
+      ]
+    },
+    {
+      "type": "open",
+      "difficulty": "hard",
+      "title": "Cấp 7 · Viết kiểu IELTS",
+      "instruction": "Viết câu trả lời của riêng bạn rồi so với câu mẫu. Tự kiểm tra: động từ bất quy tắc đúng dạng chưa? didn’t / did + nguyên mẫu? Có chuỗi việc rõ ràng không?",
+      "items": [
+        {
+          "prompt": "IELTS Speaking Part 1: What did you do yesterday? Viết 4 câu, dùng ít nhất hai động từ bất quy tắc và một câu phủ định.",
+          "rubric": "Quá khứ nhất quán; có went/ate/saw/took…; có didn’t + nguyên mẫu; có trình tự (first, then).",
+          "sample": "Yesterday I got up at six and went to work by bus. At lunch I ate noodles with my colleagues. In the evening I didn’t cook because I was tired, so I bought some food on my way home."
+        },
+        {
+          "prompt": "IELTS Speaking Part 2 (mở đầu): Describe a memorable meal you had. Viết 4 câu: ở đâu, với ai, ăn gì, cảm nghĩ.",
+          "rubric": "Động từ quá khứ (had, ate, went, met); did + nguyên mẫu ở câu hỏi/phủ định; tính từ miêu tả với was/were.",
+          "sample": "Last month I had dinner at a small restaurant with my family. We ate grilled fish and drank fresh juice. My father paid the bill, and everyone was happy. I didn’t forget that evening."
+        },
+        {
+          "prompt": "TOEIC kiểu email: Viết 3 câu giải thích vì sao bạn không tham dự cuộc họp hôm qua, và hỏi đồng nghiệp điều gì đã diễn ra.",
+          "rubric": "Có didn’t + nguyên mẫu; có câu hỏi did; có động từ bất quy tắc (went, took, sent).",
+          "sample": "I didn’t attend the meeting yesterday because I went to the airport to pick up a client. Did you take notes? What did the manager say about the budget?"
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "easy",
+      "title": "Phần thêm · Gõ đáp án: dạng quá khứ bất quy tắc",
+      "instruction": "Gõ dạng quá khứ đơn của động từ.",
+      "items": [
+        {
+          "prompt": "go → ___",
+          "answers": [
+            "went"
+          ],
+          "explanation": "Go → went."
+        },
+        {
+          "prompt": "see → ___",
+          "answers": [
+            "saw"
+          ],
+          "explanation": "See → saw."
+        },
+        {
+          "prompt": "buy → ___",
+          "answers": [
+            "bought"
+          ],
+          "explanation": "Buy → bought."
+        },
+        {
+          "prompt": "eat → ___",
+          "answers": [
+            "ate"
+          ],
+          "explanation": "Eat → ate."
+        },
+        {
+          "prompt": "take → ___",
+          "answers": [
+            "took"
+          ],
+          "explanation": "Take → took."
+        },
+        {
+          "prompt": "write → ___",
+          "answers": [
+            "wrote"
+          ],
+          "explanation": "Write → wrote."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "medium",
+      "title": "Phần thêm · Gõ đáp án: phủ định và câu hỏi",
+      "instruction": "Gõ dạng đúng ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "I ___ (eat) rice for lunch yesterday.",
+          "answers": [
+            "ate"
+          ],
+          "explanation": "Eat → ate."
+        },
+        {
+          "prompt": "He ___ (not / go) to school last Friday. (gõ cả cụm)",
+          "answers": [
+            "didn’t go",
+            "did not go"
+          ],
+          "explanation": "didn’t + go."
+        },
+        {
+          "prompt": "___ you meet Lan yesterday? (một từ)",
+          "answers": [
+            "Did"
+          ],
+          "explanation": "Quá khứ → Did."
+        },
+        {
+          "prompt": "What time did you ___ (get up) this morning? (gõ cụm động từ)",
+          "answers": [
+            "get up"
+          ],
+          "explanation": "Sau did: nguyên mẫu get up."
+        },
+        {
+          "prompt": "She ___ (have) a cold last week.",
+          "answers": [
+            "had"
+          ],
+          "explanation": "Have → had."
+        },
+        {
+          "prompt": "We ___ (come) home late.",
+          "answers": [
+            "came"
+          ],
+          "explanation": "Come → came."
+        }
+      ]
+    },
+    {
+      "type": "fill",
+      "difficulty": "hard",
+      "title": "Phần thêm · Gõ đáp án: TOEIC và IELTS",
+      "instruction": "Gõ dạng đúng ở chỗ trống.",
+      "items": [
+        {
+          "prompt": "The manager ___ (give) a speech at the conference.",
+          "answers": [
+            "gave"
+          ],
+          "explanation": "Give → gave."
+        },
+        {
+          "prompt": "Our team ___ (win) the award last year.",
+          "answers": [
+            "won"
+          ],
+          "explanation": "Win → won."
+        },
+        {
+          "prompt": "The customer ___ (not / pay) the invoice. (gõ cả cụm)",
+          "answers": [
+            "didn’t pay",
+            "did not pay"
+          ],
+          "explanation": "didn’t + pay."
+        },
+        {
+          "prompt": "When ___ the shipment arrive? (một từ)",
+          "answers": [
+            "did"
+          ],
+          "explanation": "Wh- + did + S + V."
+        },
+        {
+          "prompt": "I ___ (send) you the file on Tuesday.",
+          "answers": [
+            "sent"
+          ],
+          "explanation": "Send → sent."
+        },
+        {
+          "prompt": "Why ___ you leave your last job? (một từ)",
+          "answers": [
+            "did"
+          ],
+          "explanation": "Why + did + S + V."
+        }
+      ]
+    }
+  ]
+}
