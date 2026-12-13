@@ -55,7 +55,7 @@ export const xpLineText = (line: XpLine): string | null => {
     case "earned":
       return `Nhận thêm ${line.xp} điểm XP`;
     case "already":
-      return "Bạn đã nhận XP của mức này rồi";
+      return "Bạn đã nhận XP của cấp này rồi";
     case "saving":
       return "Đang tính XP...";
     case "pending":

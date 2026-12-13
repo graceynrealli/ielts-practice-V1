@@ -27,7 +27,7 @@ export const LessonRow = ({ lesson, state, offset, score = null, entry, pointer 
   return (
     <li className="node-wrap" style={{ "--dx": `${offset}px` } as CSSProperties} data-state={state}>
       {pointer ? <span className="start" aria-hidden="true">BẮT ĐẦU</span> : null}
-      <Link className={`lnode ${state}`} href={`/lessons/${lesson.slug}`} aria-label={`${lesson.title}. ${nodeLabel(state, entry)}${highest ? `. Mức cao nhất: ${DIFFICULTY_LABEL[highest]}` : ""}`}>
+      <Link className={`lnode ${state}`} href={`/lessons/${lesson.slug}`} aria-label={`${lesson.title}. ${nodeLabel(state, entry)}${highest ? `. Cấp cao nhất: ${DIFFICULTY_LABEL[highest]}` : ""}`}>
         <Icon />
       </Link>
       <span className="lname" aria-hidden="true">{lesson.title}</span>
