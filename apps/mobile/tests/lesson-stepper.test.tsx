@@ -33,7 +33,7 @@ describe("lesson stepper", () => {
     expect(screen.queryByRole("header", { name: "Cách dùng" })).toBeNull();
     expect(screen.getByLabelText("← Quay lại").props.accessibilityState.disabled).toBe(true);
 
-    await fireEvent.press(screen.getByLabelText(/^Tiếp: Cách dùng/));
+    await fireEvent.press(screen.getByLabelText("Tiếp theo →"));
     expect(screen.getByRole("header", { name: "Cách dùng" })).toBeTruthy();
     expect(screen.queryByRole("header", { name: "Khái niệm" })).toBeNull();
 
@@ -44,7 +44,7 @@ describe("lesson stepper", () => {
   it("marks pills done, current and todo and jumps when a pill is tapped", async () => {
     await render(<LessonScreen />);
     await screen.findByRole("header", { name: "Khái niệm" });
-    await fireEvent.press(screen.getByLabelText(/^Tiếp: /));
+    await fireEvent.press(screen.getByLabelText("Tiếp theo →"));
     expect(screen.getByLabelText("Phần 1: Khái niệm, đã xem")).toBeTruthy();
     expect(screen.getByLabelText("Phần 2: Cách dùng, đang xem")).toBeTruthy();
     expect(screen.getByLabelText("Phần 3: Lỗi hay gặp, chưa xem")).toBeTruthy();
@@ -58,7 +58,7 @@ describe("lesson stepper", () => {
     expect(screen.queryByLabelText("Luyện tập")).toBeNull();
     await fireEvent.press(screen.getByLabelText("Phần 4: Bài tập, chưa xem"));
     expect(screen.getByText("Sẵn sàng làm bài tập?")).toBeTruthy();
-    expect(screen.queryByLabelText(/^Tiếp: /)).toBeNull();
+    expect(screen.queryByLabelText("Tiếp theo →")).toBeNull();
     await fireEvent.press(screen.getByLabelText("Luyện tập"));
     expect(mockPush).toHaveBeenCalledWith({ pathname: "/lessons/[slug]/practice", params: { slug: "x" } });
   });
@@ -74,6 +74,12 @@ describe("lesson stepper", () => {
     expect(mockReplace).toHaveBeenCalledWith("/");
   });
 
+  it("keeps the lesson title outside the scrolling content", async () => {
+    await render(<LessonScreen />);
+    const title = await screen.findByRole("header", { name: "Bài X" });
+    for (let node = title.parent; node; node = node.parent) expect(node.type).not.toBe("RCTScrollView");
+  });
+
   it("announces step changes on iOS", async () => {
     const original = Platform.OS;
     Platform.OS = "ios";
@@ -82,7 +88,7 @@ describe("lesson stepper", () => {
       await render(<LessonScreen />);
       await screen.findByRole("header", { name: "Khái niệm" });
       announce.mockClear();
-      await fireEvent.press(screen.getByLabelText(/^Tiếp: /));
+      await fireEvent.press(screen.getByLabelText("Tiếp theo →"));
       expect(announce).toHaveBeenCalledWith("Phần 2/4: Cách dùng");
     } finally {
       Platform.OS = original;

@@ -63,16 +63,18 @@ export default function LessonScreen() {
           headerTitleStyle: { fontSize: 18, color: game.ink, ...titleWeight },
         }}
       />
+      {lesson && (
+        <View style={styles.titleRow}>
+          <Mascot mood="happy" size={50} decorative />
+          <Text style={styles.title} accessibilityRole="header">{lesson.title}</Text>
+        </View>
+      )}
       <ScrollView ref={scroll} contentContainerStyle={styles.content}>
         {state.status === "loading" && <LoadingView label="Đang tải bài..." />}
         {state.status === "error" && <ErrorView message="Không tải được bài học." onRetry={retry} />}
         {state.status === "ready" && !lesson && <MessageView title="Không tìm thấy bài học." />}
         {lesson && (
           <>
-            <View style={styles.titleRow}>
-              <Mascot mood="happy" size={50} decorative />
-              <Text style={styles.title} accessibilityRole="header">{lesson.title}</Text>
-            </View>
             {view.count > 1 && (
               <>
                 <GameProgress
@@ -121,7 +123,15 @@ export default function LessonScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: game.bg },
   content: { padding: 16, paddingBottom: 24, gap: 14 },
-  titleRow: { flexDirection: "row", alignItems: "center", gap: 10 },
+  titleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderBottomWidth: 2,
+    borderBottomColor: game.line,
+  },
   title: { flex: 1, fontSize: 22, fontWeight: "900", color: game.ink, lineHeight: 28 },
   bar: { height: 14 },
   live: { fontSize: 14, fontWeight: "700", color: game.muted },
