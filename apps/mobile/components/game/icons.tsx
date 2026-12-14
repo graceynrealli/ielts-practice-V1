@@ -1,31 +1,59 @@
-import { StyleSheet, View, type ColorValue } from "react-native";
+import { View, type ViewStyle } from "react-native";
+import { game } from "../theme";
 
-/** Home glyph drawn with Views (roof triangle + body), tinted by `color`. */
-export function HomeIcon({ color, size = 26 }: { color: ColorValue; size?: number }) {
-  const k = size / 26;
+/** Both glyphs are laid out on a square of this many units and scaled to `size`. */
+const GRID = 48;
+const SKIN = "#ffd9a8";
+
+interface IconProps {
+  size: number;
+  /** Draw without colour (same brightness), for tabs that are not focused. */
+  gray?: boolean;
+}
+
+/** Grey with the brightness of a "#rrggbb" colour. Done by hand because iOS has no grayscale filter. */
+function toGray(hex: string): string {
+  const channel = (start: number) => parseInt(hex.slice(start, start + 2), 16);
+  const level = Math.round(0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5)).toString(16).padStart(2, "0");
+  return `#${level}${level}${level}`;
+}
+
+const keepColor = (hex: string) => hex;
+
+/** Absolutely positioned block in grid units. */
+function block(k: number, left: number, top: number, width: number, height: number, color: string): ViewStyle {
+  return { position: "absolute", left: left * k, top: top * k, width: width * k, height: height * k, backgroundColor: color };
+}
+
+/** House with a red roof, drawn with Views (no SVG dependency). */
+export function HomeIcon({ size, gray }: IconProps) {
+  const k = size / GRID;
+  const paint = gray ? toGray : keepColor;
+  const roof = (left: number, angle: string): ViewStyle => ({ ...block(k, left, 11.5, 33.5, 8, paint(game.red)), borderRadius: 4 * k, transform: [{ rotate: angle }] });
   return (
-    <View style={{ width: size, height: size, alignItems: "center" }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-      <View
-        style={{
-          width: 0, height: 0,
-          borderLeftWidth: 13 * k, borderRightWidth: 13 * k, borderBottomWidth: 11 * k,
-          borderLeftColor: "transparent", borderRightColor: "transparent", borderBottomColor: color,
-        }}
-      />
-      <View style={{ width: 18 * k, height: 12 * k, backgroundColor: color, borderBottomLeftRadius: 3 * k, borderBottomRightRadius: 3 * k }} />
+    <View style={{ width: size, height: size }}>
+      <View style={[block(k, 10, 21, 28, 22, paint(game.sun)), { borderRadius: 5 * k, borderBottomWidth: 5 * k, borderBottomColor: paint(game.sunDark) }]} />
+      <View style={[block(k, 19, 28, 10, 15, paint(game.brown)), { borderTopLeftRadius: 5 * k, borderTopRightRadius: 5 * k }]} />
+      <View style={roof(-2.25, "-41.8deg")} />
+      <View style={roof(16.75, "41.8deg")} />
     </View>
   );
 }
 
-/** Person glyph: round head and a rounded shoulder block. */
-export function UserIcon({ color, size = 26 }: { color: ColorValue; size?: number }) {
-  const k = size / 26;
+/** Smiling person in a mint shirt. */
+export function UserIcon({ size, gray }: IconProps) {
+  const k = size / GRID;
+  const paint = gray ? toGray : keepColor;
+  const eye = (left: number) => <View style={[block(k, left, 18, 4.5, 4.5, paint(game.ink)), { borderRadius: 2.25 * k }]} />;
   return (
-    <View style={[styles.col, { width: size, height: size }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-      <View style={{ width: 11 * k, height: 11 * k, borderRadius: 6 * k, backgroundColor: color }} />
-      <View style={{ width: 22 * k, height: 11 * k, marginTop: 3 * k, backgroundColor: color, borderTopLeftRadius: 11 * k, borderTopRightRadius: 11 * k, borderBottomLeftRadius: 2 * k, borderBottomRightRadius: 2 * k }} />
+    <View style={{ width: size, height: size }}>
+      <View style={[block(k, 7, 29, 34, 15, paint(game.mint)), { borderTopLeftRadius: 15 * k, borderTopRightRadius: 15 * k }]} />
+      <View style={[block(k, 11, 5, 26, 26, paint(SKIN)), { borderRadius: 13 * k, overflow: "hidden" }]}>
+        <View style={[block(k, 0, 0, 26, 9, paint(game.brown)), { borderBottomLeftRadius: 4 * k, borderBottomRightRadius: 10 * k }]} />
+      </View>
+      {eye(17.25)}
+      {eye(26.25)}
+      <View style={[block(k, 20, 24.5, 8, 4, paint(game.ink)), { borderBottomLeftRadius: 4 * k, borderBottomRightRadius: 4 * k }]} />
     </View>
   );
 }
-
-const styles = StyleSheet.create({ col: { alignItems: "center" } });
