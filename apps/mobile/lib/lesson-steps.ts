@@ -23,12 +23,14 @@ export type PillState = "done" | "current" | "todo";
 export const pillState = (position: number, current: number): PillState =>
   position < current ? "done" : position === current ? "current" : "todo";
 
+export const NEXT_STEP_LABEL = "Tiếp theo →";
+
 export interface StepperView {
   index: number;
   count: number;
   canBack: boolean;
   isLast: boolean;
-  /** "Tiếp: <title> →"; null on the last step. */
+  /** Text of the next button; null on the last step. */
   nextLabel: string | null;
   /** Share of the lesson reached, counting the current step: step 2 of 6 is 2/6. */
   fraction: number;
@@ -46,7 +48,7 @@ export const stepperView = (steps: readonly Step[], rawIndex: number): StepperVi
     count,
     canBack: index > 0,
     isLast: count === 0 || index === count - 1,
-    nextLabel: next ? `Tiếp: ${next.title} →` : null,
+    nextLabel: next ? NEXT_STEP_LABEL : null,
     fraction: count === 0 ? 0 : (index + 1) / count,
     progressLabel: current ? `Phần ${index + 1}/${count}: ${current.title}` : "",
   };

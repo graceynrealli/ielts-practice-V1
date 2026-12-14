@@ -10,7 +10,7 @@ interface Props {
   disabled?: boolean;
   tone?: ButtonTone;
   hint?: string;
-  /** Smaller text (15 instead of 17) for long labels such as "Tiếp: <tên phần> →". */
+  /** Smaller text (15 instead of 17) for buttons that share a row. */
   small?: boolean;
 }
 

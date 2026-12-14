@@ -34,11 +34,11 @@ describe("stepperView", () => {
   const steps = buildSteps(segments, true);
   it("first step: no back, next label names the next step", () => {
     const v = stepperView(steps, 0);
-    expect(v).toMatchObject({ index: 0, count: 4, canBack: false, isLast: false, nextLabel: "Tiếp: Phần 2 →", fraction: 0.25 });
+    expect(v).toMatchObject({ index: 0, count: 4, canBack: false, isLast: false, nextLabel: "Tiếp theo →", fraction: 0.25 });
     expect(v.progressLabel).toBe("Phần 1/4: Phần 1");
   });
   it("step before the last points to Bài tập", () => {
-    expect(stepperView(steps, 2).nextLabel).toBe("Tiếp: Bài tập →");
+    expect(stepperView(steps, 2).nextLabel).toBe("Tiếp theo →");
   });
   it("last step: no next label, full bar; out-of-range index is clamped", () => {
     const v = stepperView(steps, 99);
