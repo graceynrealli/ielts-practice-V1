@@ -47,7 +47,8 @@ describe("ResultView with a level (AC10, AC38)", () => {
     expect(html).toContain("+20");
     expect(html).toContain("Nhận thêm 20 điểm XP");
     expect(html).toContain("Sang bài tiếp theo");
-    expect(html).toContain('href="/lessons/bai-sau/practice/easy"');
+    expect(html).toContain('href="/lessons/bai-sau"');
+    expect(html).not.toContain("/lessons/bai-sau/practice");
     expect(html).toContain("Chọn cấp khác");
     expect(html).toContain('href="/lessons/so-huu/practice"');
     expect(html).toContain("Ôn lại cấp này");

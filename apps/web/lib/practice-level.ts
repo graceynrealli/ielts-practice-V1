@@ -1,5 +1,7 @@
 import { DIFFICULTIES, DIFFICULTY_LABEL, type Difficulty, type LevelStatus } from "@ielts/shared";
 
+/** A lesson opened like a new one: theory first, practice from its own button. */
+export const lessonHref = (slug: string): string => `/lessons/${slug}`;
 export const pickerHref = (slug: string): string => `/lessons/${slug}/practice`;
 export const levelHref = (slug: string, difficulty: Difficulty): string => `/lessons/${slug}/practice/${difficulty}`;
 
