@@ -278,6 +278,16 @@ DATABASE_URL="postgres://...@localhost:16380/..." pnpm --filter @ielts/api db:mi
 
 ## Phần 7. Cập nhật bài học đã có trong database **[Việc của bạn]**
 
+### Tự động trên Render (không cần làm tay)
+
+Từ khi `apps/api/docker-start.sh` có bước đồng bộ bài, mỗi lần Render deploy (mỗi lần merge vào `main`), API tự chạy trước khi khởi động:
+1. `content seed`: thêm bài có id mới (bài đã có thì bỏ qua).
+2. `content update`: publish file có `version` cao hơn bản trong DB. Bài đã sửa tay trong /admin được bỏ qua; không bao giờ dùng `--force`.
+
+Nếu một bước lỗi, log ghi `content ... failed (ignored)` và API vẫn khởi động bình thường. Muốn tắt: đặt biến `CONTENT_SYNC=off` trên Render. Muốn đè bài đã sửa tay vẫn phải chạy tay với `--force` như dưới đây.
+
+Chỉ chạy tay khi cần `--force`, hoặc khi dùng Fly.io (Fly không dùng `docker-start.sh`).
+
 Khi file trong `content/lessons` có `version` mới hơn bản đang chạy, lệnh `content update` publish nội dung file thành phiên bản mới. Bài bạn đã sửa tay trong /admin được bỏ qua (thêm `--force` để đè).
 
 Chạy trên máy bạn (cần Node 20 và pnpm), từ thư mục `apps/api` sau khi `git pull` bản main mới, với chuỗi kết nối Neon của bạn. Không gửi chuỗi này cho ai và không commit nó.
