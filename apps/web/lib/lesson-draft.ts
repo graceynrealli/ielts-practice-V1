@@ -34,6 +34,7 @@ export const blankSection = (type: SectionType): Section => {
     case "table": return { type, headers: ["", ""], rows: [["", ""]] };
     case "example": return { type, en: "", vi: "" };
     case "tip": return { type, kind: "tip", body: "" };
+    case "pronunciation": return { type, items: [{ word: "", ipa: "" }] };
   }
 };
 

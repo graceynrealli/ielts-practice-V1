@@ -1,6 +1,6 @@
 # FEAT-018: việc cần làm
 
-Chưa làm việc nào cho đến khi grace chốt [spec.md](spec.md) (Q1 đến Q6). Hợp đồng: [api-contract.yaml](api-contract.yaml) (bản nháp, chốt khi bắt đầu thực thi).
+Chưa làm việc nào cho đến khi grace chốt [spec.md](spec.md) (Q4 đến Q6; Q1 đến Q3 đã chốt). Hợp đồng: [api-contract.yaml](api-contract.yaml) (bản nháp, chốt khi bắt đầu thực thi).
 
 | Mã | Nơi làm | Nhánh | Việc | Phụ thuộc | AC |
 |---|---|---|---|---|---|
@@ -8,12 +8,12 @@ Chưa làm việc nào cho đến khi grace chốt [spec.md](spec.md) (Q1 đến
 | T018-1 | packages/shared (backend) | `feature/feat-018-t1-schema` | Khối `pronunciation`, trường `audio` cho `choice`/`tap`, tập ký tự IPA hợp lệ, test hồi quy mọi bài cũ | không | AC1, AC2 |
 | T018-2 | scripts (backend) | `feature/feat-018-t2-audio-script` | Script tạo mp3 từ danh sách từ (khóa API qua biến môi trường), `CREDITS.md`, test đối chiếu `audio` trong bài với file có thật | T018-0 | AC5, AC8, AC9 |
 | T018-3 | apps/web (frontend) | `feature/feat-018-t3-web-audio` | Hiện khối `pronunciation`, nút loa, phát âm có dự phòng Web Speech, tôn trọng cài đặt | T018-1 | AC3, AC6 |
-| T018-4 | apps/web (frontend) | `feature/feat-018-t4-ipa-chart` | Trang bảng IPA 44 âm | T018-2, T018-3 | AC4 |
+| T018-4 | apps/web (frontend) | `feature/feat-018-t4-ipa-chart` | Menu "Phát âm" trên trang chủ và trang bảng IPA (giọng Mỹ) | T018-2, T018-3 | AC4 |
 | T018-5 | content | `content/feat-018-t5-lessons-1` | 3 đến 4 bài đầu (âm khó với người Việt, âm cuối) | T018-1, T018-2 | AC7 |
 | T018-6 | apps/mobile (frontend) | `feature/feat-018-t6-mobile` | Mobile hiểu khối mới, phát bằng expo-audio, dự phòng expo-speech; phát hành trước khi bài dùng khối mới vào DB | T018-1 | AC3 |
 | T018-7 | apps/web admin (frontend) | `feature/feat-018-t7-admin-editor` | Mẫu soạn khối `pronunciation`, kiểm ký hiệu IPA khi lưu | T018-1 | AC1 |
 | T018-8 | content | `content/feat-018-t8-lessons-2` | 6 đến 10 bài còn lại, bài tập nghe | T018-5, T018-6 | AC7 |
-| T018-9 | backend | `feature/feat-018-t9-track` | Lộ trình `pronunciation` | FEAT-017 T017-1 | |
+| T018-9 | (bỏ) | không | Đã bỏ: không làm tab/lộ trình riêng, dùng menu trang chủ (T018-4) | | |
 | T018-10 | reviewer | kèm PR | Đối chiếu phiên âm với từ điển, nghe từng file, kiểm giấy phép | mọi PR nội dung | AC7, AC8 |
 
 ## Thứ tự

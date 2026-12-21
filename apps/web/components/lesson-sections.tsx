@@ -36,6 +36,26 @@ export const SectionView = ({ section }: { section: Section }) => {
           {section.note && <p className="note">{section.note}</p>}
         </div>
       );
+    case "pronunciation":
+      return (
+        <section className="block">
+          {section.title && <h2>{section.title}</h2>}
+          <div className="table-scroll">
+            <table>
+              <thead><tr><th>Từ</th><th>Phiên âm</th><th>Ghi chú</th></tr></thead>
+              <tbody>
+                {section.items.map((item, i) => (
+                  <tr key={i}>
+                    <td>{item.word}</td>
+                    <td lang="en-fonipa">/{item.ipa}/</td>
+                    <td>{item.note ?? ""}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      );
     case "tip":
       return (
         <aside className={`tip tip-${section.kind}`}>

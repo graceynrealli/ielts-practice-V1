@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { LevelPicker } from "../../../../components/practice/level-picker";
 import { fetchLesson } from "../../../../lib/api";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 /** Level picker (AC2): up to three cards, empty levels hidden. The old path keeps working: it lands here. */
 const PickerPage = async ({ params }: { params: Promise<{ slug: string }> }) => {

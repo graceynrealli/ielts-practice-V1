@@ -103,7 +103,15 @@ export const createActivityStore = (fetchActivity: () => Promise<Activity>) => {
   };
 };
 
-const store = createActivityStore(load);
+/** Navigating between pages must not refetch stats and attempts every time: reuse a result younger than this. */
+const ACTIVITY_FRESH_MS = 30_000;
+let lastLoadedAt = 0;
+
+const store = createActivityStore(async () => {
+  const activity = await load();
+  lastLoadedAt = Date.now();
+  return activity;
+});
 
 /** AC43: the chip changes at once after a pass, from `totalXp` in the save response. */
 export const reportTotalXp = (totalXp: number): void => {
@@ -126,7 +134,7 @@ export const useActivity = (refreshKey?: string): Activity => {
 
   useEffect(() => {
     if (refreshKey === undefined) store.ensureLoaded();
-    else void store.refresh();
+    else if (!store.getState().ready || Date.now() - lastLoadedAt > ACTIVITY_FRESH_MS) void store.refresh();
   }, [refreshKey]);
 
   return useSyncExternalStore(store.subscribe, store.getState, () => EMPTY);

@@ -10,8 +10,14 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * Lessons and the roadmap change rarely, so the server keeps the answer for a minute and shares it between
+ * visitors. The free API sleeps; this keeps pages fast and stops every page view from waking it.
+ */
+export const CONTENT_REVALIDATE_SECONDS = 60;
+
 const getJson = async (path: string): Promise<unknown> => {
-  const res = await fetch(`${API_URL}${path}`, { cache: "no-store" });
+  const res = await fetch(`${API_URL}${path}`, { next: { revalidate: CONTENT_REVALIDATE_SECONDS } });
   if (!res.ok) throw new ApiError(res.status, `API ${path} responded ${res.status}`);
   return res.json();
 };
