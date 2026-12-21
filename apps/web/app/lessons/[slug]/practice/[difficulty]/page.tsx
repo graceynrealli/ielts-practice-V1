@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { PracticeWithSave } from "../../../../../components/practice/practice-with-save";
 import { fetchLesson, fetchRoadmap } from "../../../../../lib/api";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const LevelPracticePage = async ({ params }: { params: Promise<{ slug: string; difficulty: string }> }) => {
   const { slug, difficulty: raw } = await params;
