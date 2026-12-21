@@ -27,6 +27,17 @@ Liên quan: [FEAT-014](../FEAT-014-practice-difficulty/spec.md) (XP), [FEAT-015]
 
 Yêu cầu chung: dùng `packages/shared` cho luật chơi (ghép cặp, chấm lượt đoán, sinh bảng, tính điểm) để web và mobile ra cùng kết quả; có âm thanh và pháo giấy của FEAT-015; chơi được bằng bàn phím trên web; có cờ bật/tắt tính năng.
 
+## 3.1 Yêu cầu animation và giao diện (grace, 2026-12-22)
+grace yêu cầu: **phải có animation và giao diện thật "trending"**. Bản mock hiện chỉ có hiệu ứng đổi màu, chưa đạt yêu cầu này; khi làm phải nâng lên mức dưới đây. Mock sẽ cần làm lại có chuyển động trước khi code (bước thiết kế, xem mục 8).
+| Game | Chuyển động cần có (đề xuất) |
+|---|---|
+| V1 Lật thẻ | Thẻ lật 3D (xoay trục, có độ nảy), cặp ghép đúng "bật" và phát sáng, cặp sai rung nhẹ rồi úp lại, kết thúc có pháo giấy |
+| V2 Đoán từ | Ô chữ lật lần lượt từng ô khi chấm màu, hàng sai rung ngang, đúng thì các ô nhảy theo sóng, bàn phím nhấn có phản hồi |
+| V3 Tìm từ | Đường nối kéo theo ngón tay, từ tìm được sáng lên và nhấp nháy, ô rơi nhẹ vào vị trí khi vào màn |
+| Chung | Chuyển màn mượt, đếm số tăng dần cho điểm/XP, combo và thanh tiến độ có đàn hồi, hiệu ứng ăn mừng và âm thanh của FEAT-015 |
+Nguyên tắc: (1) chỉ animate `transform` và `opacity` để giữ 60fps trên máy yếu; (2) web dùng CSS và thư viện hợp với stack hiện tại, mobile dùng Reanimated, **chọn thư viện ở bước thiết kế**; (3) tôn trọng `prefers-reduced-motion` (tắt chuyển động mạnh, giữ phản hồi đúng/sai bằng màu và chữ); (4) animation không được che hay làm chậm việc trả lời; (5) kiểm tra chạy mượt trên Android tầm trung (R02).
+"Trending" theo nghĩa: bố cục gọn, bo tròn lớn, màu bão hòa vừa phải có điểm nhấn, chữ lớn, nhiều khoảng trắng, cảm giác như game casual đang phổ biến (kiểu Wordle, Duolingo). **[Giả định]** vì đây là cảm nhận; grace xem mock mới và chốt phong cách ở bước thiết kế (Q-V6).
+
 ## 4. Dữ liệu đầu vào của game (phân tích hai câu hỏi của grace)
 
 ### 4.1 Có nên dùng tiến độ học của học viên làm đầu vào không?
@@ -121,6 +132,7 @@ Render miễn phí tự ngủ và không dành cho production; ghép trận cầ
 ## 8. Giai đoạn đề xuất
 | Giai đoạn | Nội dung | Điều kiện bắt đầu | Kết quả đo được |
 |---|---|---|---|
+| **G0** | Thiết kế: mock có chuyển động cho 3 game, chốt phong cách và thư viện animation (Q-V6) | grace duyệt hướng | grace xem mock và đồng ý |
 | **G1** | ADR nội dung từ vựng + loại `vocabulary` + CMS + 200 đến 300 từ mẫu (đã rà nghĩa) | grace duyệt ADR (Q-V1) | Từ vựng soạn, duyệt, xuất bản được ở `/admin`; app mobile cũ không hỏng |
 | **G2** | V1 lật thẻ (web), điểm cuối nhận kết quả, XP game có trần | G1 xong; XP lặp lại (FEAT-015 Q9) | Một ván lưu được, XP đúng, không cày được |
 | **G3** | V2 đoán từ và V3 tìm từ (web) | G2 xong | Mỗi game chơi hết một ván, kết quả đúng |
@@ -128,6 +140,7 @@ Render miễn phí tự ngủ và không dành cho production; ghép trận cầ
 
 ## 9. Điều cần grace quyết (có đề xuất)
 - **Q-V1. Bảng từ vựng riêng.** Đề xuất: **có**, một bảng `vocab_items` là nguồn duy nhất (mục 4.2). Có cho mình viết ADR không?
+- **Q-V6. Phong cách và animation.** Đề xuất: làm lại mock có chuyển động (lật thẻ 3D, ô chữ lật theo sóng, pháo giấy) trước khi code, rồi grace chọn phong cách. Đồng ý không?
 - **Q-V5. Tiến độ làm đầu vào.** Đề xuất: theo **cấp độ** của người học (mức 3, mục 4.1), có chọn tay cấp khác; ôn theo từng từ (mức 4) để sau. Đồng ý không?
 - **Q-V2. Thứ tự game.** Đề xuất V1 (lật thẻ) trước vì ít dữ liệu nhất, rồi V2, V3.
 - **Q-V3. XP và streak từ game.** Đề xuất trần 20 XP/ngày từ game; ván hoàn chỉnh tính streak. Phụ thuộc Q9 và Q11 của FEAT-015.
@@ -142,4 +155,5 @@ Render miễn phí tự ngủ và không dành cho production; ghép trận cầ
 - AC-V6. Ván bỏ giữa chừng không tính XP và streak.
 - AC-V7. Chơi được bằng bàn phím trên web, có thông báo cho trình đọc màn hình, có tắt âm.
 - AC-V8. Cờ bật/tắt: tắt thì không còn lối vào và API từ chối kết quả game.
+- AC-V10. Mỗi game có chuyển động theo mục 3.1; chạy mượt (không rớt khung rõ rệt) trên Android tầm trung; bật `prefers-reduced-motion` thì không còn chuyển động mạnh nhưng vẫn thấy rõ đúng/sai.
 - AC-V9. App mobile cũ vẫn chạy khi có từ vựng trong database.
