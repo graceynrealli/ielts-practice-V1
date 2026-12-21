@@ -24,3 +24,4 @@ export * from "./lesson-segments";
 export * from "./design-tokens";
 export * from "./sound";
 export * from "./vocab";
+export * from "./games";
