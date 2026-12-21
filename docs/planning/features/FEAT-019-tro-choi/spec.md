@@ -1,13 +1,13 @@
 # FEAT-019: Nghiên cứu thêm trò chơi (1 người, nhiều người, chơi với máy)
 
-Trạng thái: **đề xuất, chờ grace chốt**. Chỉ nghiên cứu và khuyến nghị, chưa sửa code sản phẩm. Yêu cầu của grace (2026-12-21): "nghiên cứu xem có nên thêm 1 số game vào dự án không (1 số game 1 người, nhiều người, chơi với máy...)".
+Trạng thái: **grace chọn làm cả 5 game đã mock (2026-12-21)**; còn chờ chốt thứ tự và một số điểm ở mục 10. Chỉ nghiên cứu và khuyến nghị, chưa sửa code sản phẩm. Yêu cầu của grace (2026-12-21): "nghiên cứu xem có nên thêm 1 số game vào dự án không (1 số game 1 người, nhiều người, chơi với máy...)".
 Liên quan: [FEAT-014](../FEAT-014-practice-difficulty/spec.md) (mức Dễ/Vừa/Khó, XP), [FEAT-015](../FEAT-015-duolingo-parity/spec.md) (XP lặp lại, mục tiêu ngày, streak, âm thanh).
 
 ## 1. Kết luận ngắn
-1. **Nên thêm, nhưng chỉ làm game 1 người trước.** Game phục vụ đúng mục tiêu của app (luyện nhiều, nhớ lâu, quay lại mỗi ngày) khi dùng lại câu hỏi ngữ pháp đã có. Không nên làm game chỉ để cho vui.
-2. **Thứ tự đề xuất:** (A) game 1 người "Thử thách 60 giây" -> (B) chơi với máy (đối thủ máy, tính bằng công thức, không cần server mới) -> (C) nhiều người **bất đồng bộ** (thách đấu bạn qua link) -> (D) nhiều người **thời gian thực**: **chưa làm**, chỉ xét lại khi có đủ người dùng.
-3. **Đừng làm ngay:** đối kháng thời gian thực, xếp hạng/league công khai, game từ vựng (app chưa có dữ liệu từ vựng có cấu trúc).
-4. Việc nhỏ nhất đáng làm ngay: **A**. Ước tính 4 đến 6 việc (xem mục 9), không cần bảng DB mới ở bản đầu. Mọi ước tính là **[Giả định]** của người soạn, chưa đo.
+1. **Nên thêm** (grace đã chọn làm cả 5 game đã mock). Game phục vụ đúng mục tiêu của app (luyện nhiều, nhớ lâu, quay lại mỗi ngày) khi dùng lại câu hỏi ngữ pháp đã có hoặc từ vựng có kiểm soát. Không làm game chỉ để cho vui.
+2. **Thứ tự đề xuất:** G1 "Thử thách 60 giây" -> G2 nội dung từ vựng (cần ADR) -> G3 ba game từ vựng (lật thẻ, đoán từ, tìm từ) -> G4 đấu với Bot Mầm -> G5 mobile -> G6 thách đấu bạn qua link (bất đồng bộ). Đối kháng thời gian thực: **chưa làm** (mục 6).
+3. **Đừng làm ngay:** đối kháng thời gian thực và xếp hạng/league công khai. Game từ vựng **làm được nhưng phải có dữ liệu từ vựng có cấu trúc trước** (mục 4.4, Q-G7).
+4. Việc nhỏ nhất đáng làm ngay: **G1** (không cần bảng DB mới). Việc lớn nhất cần quyết trước: **ADR nội dung từ vựng**. Mọi ước tính là **[Giả định]** của người soạn, chưa đo.
 
 ## 2. Hiện trạng (đã đọc repo)
 - Bài học là **ngữ pháp** (40 bài A1 đến C2 trong `content/lessons`). Loại câu: `choice`, `fill`, `order`, `tap`, `fix` (chấm tự động), `translate`, `open` (`docs/content-schema.md`). **Không có kho từ vựng có cấu trúc** (chỉ có `table` là văn bản hiển thị). Vì vậy game ghép cặp từ hay xáo chữ cần loại nội dung mới.
@@ -35,7 +35,19 @@ Liên quan: [FEAT-014](../FEAT-014-practice-difficulty/spec.md) (mức Dễ/Vừ
 | A1 | **Thử thách 60 giây** | 60 giây, câu ngắn chọn đáp án (`choice`, `tap`, `fill` ngắn) lấy từ các bài người học đã mở; đúng liền nhau tăng combo, sai không trừ mạng (không có tim, quyết định Q5) | Câu hỏi sẵn, đếm ngược, âm thanh, pháo giấy | Màn chơi, hàm chọn câu, nhận kết quả | **Làm đầu tiên** |
 | A2 | **Ghép câu nhanh** | Xếp từ thành câu đúng trong thời gian ngắn (`order`) | Câu `order` sẵn | Màn chơi | Sau A1 |
 | A3 | **Săn lỗi sai** | Chạm vào từ sai trong câu (`fix`), vòng nhanh | Câu `fix` sẵn | Màn chơi | Sau A1 |
-| A4 | Ghép cặp từ / xáo chữ | Nối từ với nghĩa, sắp xếp chữ cái | Không có | **Kho từ vựng có cấu trúc** (loại nội dung mới, thuộc FEAT-011 IELTS) | **Hoãn**, cần quyết định nội dung riêng |
+| A4 | Game từ vựng (lật thẻ, đoán từ, tìm từ) | Xem mục 4.4 | Không có | **Kho từ vựng có cấu trúc** (loại nội dung mới) | **Đã chọn**, làm sau khi có dữ liệu từ vựng (G2) |
+
+### 4.4 Game từ vựng đã mock (grace chọn 2026-12-21)
+Bản mock tương tác: https://claude.ai/artifact/DU9ay4y8EqBPf5MoCj1bCY (5 màn: Thử thách 60 giây, Đấu với Bot Mầm, Lật thẻ ghép cặp, Đoán từ, Tìm từ trong bảng chữ). Từ trong mock chỉ là mẫu, chưa phải dữ liệu thật.
+| Mã | Game | Cách chơi | Dữ liệu cần |
+|---|---|---|---|
+| V1 | **Lật thẻ ghép cặp** | 12 thẻ (6 từ Anh + 6 nghĩa Việt), lật hai thẻ để ghép, đếm lượt | Cặp `từ - nghĩa` |
+| V2 | **Đoán từ (kiểu Wordle)** | Đoán từ 5 chữ trong 6 lượt, gợi ý bằng nghĩa tiếng Việt, bàn phím đổi màu | Từ 5 chữ cái kèm nghĩa, và **danh sách từ hợp lệ** để kiểm tra lượt đoán (mock chưa kiểm tra) |
+| V3 | **Tìm từ trong bảng chữ** | Bảng 7x7, chạm chữ đầu và chữ cuối của từ ẩn (ngang, dọc, chéo; xuôi hoặc ngược) | 4 đến 6 từ ngắn kèm nghĩa; bảng tạo bằng hàm thuần, kiểm tra không có từ ẩn ngoài ý muốn |
+
+**Dữ liệu từ vựng (điều kiện chung của V1 đến V3).** Cần loại nội dung mới `vocabulary` (ví dụ `{ word, meaningVi, partOfSpeech, level, example, topic }`), nằm cùng hệ CMS và quy trình duyệt của bài học (ADR 0003). Tránh hai nguồn sự thật: mỗi bài ngữ pháp có thể khai báo danh sách từ của bài, hoặc từ vựng đứng riêng theo chủ đề và cấp CEFR. **Đây là quyết định kiến trúc lớn, cần ADR (skill `write-adr`) và grace duyệt trước khi làm**, vì đổi `lessonSchema` hoặc thêm bảng, và app mobile cũ gặp loại nội dung lạ (rủi ro đã gặp ở đề xuất IPA, FEAT-018).
+Điểm lưu ý nội dung: nghĩa tiếng Việt phải đúng và có người rà (R01); chọn từ tần suất cao, hợp trình độ thấp; từ 5 chữ cho V2 cần tối thiểu vài chục từ để không lặp nhanh. Số lượng ban đầu **[Giả định]**: 150 đến 200 từ A1 đến A2.
+**Cách tính XP.** Dùng chung trần XP game theo ngày (mục 5.2). V1 và V3 cho XP theo số cặp/từ tìm được, V2 theo thắng/thua; mỗi ván tối đa vài XP **[Giả định]**.
 
 ### 4.2 Chơi với máy
 - "Máy" là **đối thủ giả lập có nhãn rõ là máy** (ví dụ "Bot Mầm"), không giả làm người thật. Phù hợp quyết định trước đó của app: không dùng người dùng giả để lấp chỗ vì đánh lừa người học (`diem-xp-streak.md`, Q14).
@@ -104,13 +116,16 @@ Vấn đề: XP hiện chỉ cộng một lần, nên game chơi lại sẽ **0 
 | Bản quyền, âm thanh | Thấp | Dùng lại 9 âm đã tạo; không thêm nội dung bên ngoài |
 
 ## 8. Giai đoạn đề xuất
+Grace chọn làm cả 5 game đã mock. Thứ tự đề xuất đi theo mức phụ thuộc dữ liệu:
 | Giai đoạn | Nội dung | Điều kiện bắt đầu | Kết quả đo được |
 |---|---|---|---|
-| **G1** | A1 "Thử thách 60 giây" (web), XP game có trần, hợp đồng API, âm và pháo giấy | grace chốt Q-G1, Q-G2 và XP lặp lại (FEAT-015 Q9) | Một ván hoàn chỉnh lưu được, XP đúng, không cày được |
-| **G2** | Mobile cho A1; thêm A2 (ghép câu), A3 (săn lỗi) | G1 xong, mobile đã kiểm thiết bị | Cùng kết quả web và mobile (hàm thuần dùng chung) |
-| **G3** | B "Đấu với Bot Mầm" | G1 xong | Bot cùng hạt giống ra cùng kết quả trên web và mobile |
-| **G4** | C thách đấu bạn qua link (cần riêng tư, tên hiển thị, `challenges`) | G3 xong, có người dùng thật phản hồi G1 đến G3 | Hai người chơi cùng bộ câu ở hai thời điểm và so được kết quả |
-| **G5** | D thời gian thực, E bảng xếp hạng | Có API trả phí, đủ người dùng, điều khoản riêng tư | **Chưa lên kế hoạch** |
+| **G1** | A1 "Thử thách 60 giây" (web), XP game có trần, hợp đồng API, âm và pháo giấy | Chốt Q-G2, Q-G3 và XP lặp lại (FEAT-015 Q9) | Một ván hoàn chỉnh lưu được, XP đúng, không cày được |
+| **G2** | **Nội dung từ vựng**: ADR + loại nội dung `vocabulary` + CMS + 150 đến 200 từ mẫu | grace duyệt ADR (Q-G7) | Từ vựng soạn, duyệt, xuất bản được ở `/admin`, app mới đọc được, app cũ không hỏng |
+| **G3** | V1 lật thẻ, V2 đoán từ, V3 tìm từ (web) | G1 và G2 xong | Mỗi game chơi hết một ván, XP đúng trần |
+| **G4** | B "Đấu với Bot Mầm" (dùng được cả bộ câu ngữ pháp lẫn từ vựng) | G1 xong | Bot cùng hạt giống ra cùng kết quả trên web và mobile |
+| **G5** | Mobile cho mọi game đã làm | Mobile đã kiểm thiết bị (R02) | Cùng kết quả web và mobile (hàm thuần dùng chung) |
+| **G6** | C thách đấu bạn qua link (riêng tư, tên hiển thị, `challenges`) | G4 xong, có người dùng thật phản hồi | Hai người chơi cùng bộ câu ở hai thời điểm và so được kết quả |
+| **Chưa lên kế hoạch** | D thời gian thực, E bảng xếp hạng | API trả phí, đủ người dùng, điều khoản riêng tư | |
 
 ## 9. Việc ước tính cho G1 (nháp, tech-lead chia lại khi grace chốt)
 1. Hợp đồng API: `mode: "game"`, trần XP game theo ngày, giới hạn thời gian hợp lệ (backend/tech-lead).
@@ -121,12 +136,14 @@ Vấn đề: XP hiện chỉ cộng một lần, nên game chơi lại sẽ **0 
 6. Cập nhật tài liệu `docs/requirements` (UC, SRS, mô hình dữ liệu, test plan).
 
 ## 10. Điều cần grace quyết (có đề xuất)
-- **Q-G1. Có làm game không?** Đề xuất: **Có**, theo giai đoạn G1 đến G4; G5 để sau. Phương án khác: không làm, dồn sức vào nội dung IELTS (FEAT-011) và mobile.
+- **Q-G1. Có làm game không?** **Đã chốt (2026-12-21): có, làm cả 5 game đã mock** (Thử thách 60 giây, Đấu với Bot Mầm, Lật thẻ, Đoán từ, Tìm từ). Phương án khác: không làm, dồn sức vào nội dung IELTS (FEAT-011) và mobile.
 - **Q-G2. Thứ tự.** Đề xuất: game 1 người (A) trước, rồi chơi với máy (B), rồi thách đấu bạn (C). Nếu grace muốn "nhiều người" sớm hơn, C là cách duy nhất khả thi trên hạ tầng hiện nay.
 - **Q-G3. XP từ game.** Đề xuất: dùng XP lặp lại của FEAT-015, trần 20 XP/ngày từ game, thắng máy/bạn không cộng thêm. Phụ thuộc Q9.
-- **Q-G4. Nguồn câu hỏi.** Đề xuất: lấy câu từ bài đã mở, dùng loại `choice`, `tap`, `fix`, `order`; cho phép admin đánh dấu câu "dùng trong game" khi cần. Game từ vựng (A4) hoãn tới khi có loại nội dung từ vựng.
+- **Q-G4. Nguồn câu hỏi.** Đề xuất: lấy câu từ bài đã mở, dùng loại `choice`, `tap`, `fix`, `order`; cho phép admin đánh dấu câu "dùng trong game" khi cần. Game từ vựng (V1 đến V3) dùng loại nội dung từ vựng mới (Q-G7).
 - **Q-G5. Streak.** Một ván game (đúng từ 5 câu) có tính vào streak không? Đề xuất: có, cùng quyết định với Q11.
 - **Q-G6. Thời gian thực.** Đề xuất: không làm trong năm nay; xét lại khi có API trả phí và đủ người dùng.
+
+- **Q-G7. Nội dung từ vựng.** Đề xuất: viết ADR cho loại nội dung `vocabulary` (từ đứng riêng theo chủ đề và cấp, bài ngữ pháp tham chiếu), 150 đến 200 từ đầu do `content` soạn, grace rà nghĩa. Đây là điều kiện để làm V1 đến V3.
 
 ## 11. Tiêu chí chấp nhận cho G1 (khi làm)
 - AC-G1. Một ván 60 giây kết thúc đúng giờ, kể cả khi tab bị ẩn; kết quả không đổi khi tải lại trang.
