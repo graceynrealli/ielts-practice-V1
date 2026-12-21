@@ -23,3 +23,4 @@ export * from "./client";
 export * from "./lesson-segments";
 export * from "./design-tokens";
 export * from "./sound";
+export * from "./vocab";

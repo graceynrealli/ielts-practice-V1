@@ -12,6 +12,7 @@
     "postinstall": "prisma generate",
     "admin:hash": "node dist/cli/admin.js hash",
     "content:seed": "node dist/cli/content.js seed",
+    "vocab:seed": "node dist/cli/vocab.js seed",
     "content:update": "node dist/cli/content.js update",
     "content:migrate-difficulty": "node dist/cli/content.js migrate-difficulty",
     "content:export": "node dist/cli/content.js export"

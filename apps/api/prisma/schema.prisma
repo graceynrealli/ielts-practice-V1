@@ -187,3 +187,27 @@ model AuditLog {
   @@index([createdAt])
   @@map("audit_logs")
 }
+
+/// Vocabulary for the word games (FEAT-019, ADR 0004). Only `published` rows reach learners.
+model VocabItem {
+  id         String   @id @default(uuid())
+  word       String   @unique
+  pos        String
+  meaningVi  String   @map("meaning_vi")
+  /// CEFR level A1..C2.
+  level      String
+  topicKey   String   @map("topic_key")
+  exampleEn  String   @map("example_en")
+  wordLength Int      @map("word_length")
+  /// draft | in_review | published
+  status     String   @default("draft")
+  source     String   @default("self-written")
+  reviewedBy String?  @map("reviewed_by")
+  rowVersion Int      @default(1) @map("row_version")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([status, level, wordLength])
+  @@index([topicKey])
+  @@map("vocab_items")
+}

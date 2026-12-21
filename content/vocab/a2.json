@@ -1,0 +1,607 @@
+{
+  "level": "A2",
+  "words": [
+    {
+      "word": "ticket",
+      "pos": "n",
+      "meaningVi": "vé",
+      "topic": "travel",
+      "exampleEn": "I buy a train ticket."
+    },
+    {
+      "word": "airport",
+      "pos": "n",
+      "meaningVi": "sân bay",
+      "topic": "travel",
+      "exampleEn": "The airport is far from here."
+    },
+    {
+      "word": "hotel",
+      "pos": "n",
+      "meaningVi": "khách sạn",
+      "topic": "travel",
+      "exampleEn": "We stay in a hotel."
+    },
+    {
+      "word": "passport",
+      "pos": "n",
+      "meaningVi": "hộ chiếu",
+      "topic": "travel",
+      "exampleEn": "Do not forget your passport."
+    },
+    {
+      "word": "luggage",
+      "pos": "n",
+      "meaningVi": "hành lý",
+      "topic": "travel",
+      "exampleEn": "My luggage is heavy."
+    },
+    {
+      "word": "island",
+      "pos": "n",
+      "meaningVi": "hòn đảo",
+      "topic": "travel",
+      "exampleEn": "We visit an island."
+    },
+    {
+      "word": "bridge",
+      "pos": "n",
+      "meaningVi": "cây cầu",
+      "topic": "travel",
+      "exampleEn": "The bridge is long."
+    },
+    {
+      "word": "street",
+      "pos": "n",
+      "meaningVi": "con đường, phố",
+      "topic": "travel",
+      "exampleEn": "The street is busy."
+    },
+    {
+      "word": "market",
+      "pos": "n",
+      "meaningVi": "chợ",
+      "topic": "travel",
+      "exampleEn": "We shop at the market."
+    },
+    {
+      "word": "museum",
+      "pos": "n",
+      "meaningVi": "bảo tàng",
+      "topic": "travel",
+      "exampleEn": "The museum opens at nine."
+    },
+    {
+      "word": "station",
+      "pos": "n",
+      "meaningVi": "nhà ga, trạm",
+      "topic": "travel",
+      "exampleEn": "The station is near my house."
+    },
+    {
+      "word": "tourist",
+      "pos": "n",
+      "meaningVi": "khách du lịch",
+      "topic": "travel",
+      "exampleEn": "The tourist takes photos."
+    },
+    {
+      "word": "journey",
+      "pos": "n",
+      "meaningVi": "chuyến đi",
+      "topic": "travel",
+      "exampleEn": "The journey takes two days."
+    },
+    {
+      "word": "travel",
+      "pos": "v",
+      "meaningVi": "đi du lịch",
+      "topic": "travel",
+      "exampleEn": "I love to travel."
+    },
+    {
+      "word": "arrive",
+      "pos": "v",
+      "meaningVi": "đến nơi",
+      "topic": "travel",
+      "exampleEn": "We arrive at noon."
+    },
+    {
+      "word": "leave",
+      "pos": "v",
+      "meaningVi": "rời đi",
+      "topic": "travel",
+      "exampleEn": "The bus leaves at six."
+    },
+    {
+      "word": "shirt",
+      "pos": "n",
+      "meaningVi": "áo sơ mi",
+      "topic": "clothes",
+      "exampleEn": "He wears a white shirt."
+    },
+    {
+      "word": "dress",
+      "pos": "n",
+      "meaningVi": "cái váy liền",
+      "topic": "clothes",
+      "exampleEn": "She wears a red dress."
+    },
+    {
+      "word": "shoes",
+      "pos": "n",
+      "meaningVi": "đôi giày",
+      "topic": "clothes",
+      "exampleEn": "I need new shoes."
+    },
+    {
+      "word": "socks",
+      "pos": "n",
+      "meaningVi": "đôi tất",
+      "topic": "clothes",
+      "exampleEn": "My socks are wet."
+    },
+    {
+      "word": "pants",
+      "pos": "n",
+      "meaningVi": "quần dài",
+      "topic": "clothes",
+      "exampleEn": "These pants are too long."
+    },
+    {
+      "word": "jacket",
+      "pos": "n",
+      "meaningVi": "áo khoác",
+      "topic": "clothes",
+      "exampleEn": "Take your jacket."
+    },
+    {
+      "word": "scarf",
+      "pos": "n",
+      "meaningVi": "khăn quàng",
+      "topic": "clothes",
+      "exampleEn": "She wears a warm scarf."
+    },
+    {
+      "word": "gloves",
+      "pos": "n",
+      "meaningVi": "đôi găng tay",
+      "topic": "clothes",
+      "exampleEn": "Wear gloves in winter."
+    },
+    {
+      "word": "shorts",
+      "pos": "n",
+      "meaningVi": "quần short",
+      "topic": "clothes",
+      "exampleEn": "I wear shorts in summer."
+    },
+    {
+      "word": "boots",
+      "pos": "n",
+      "meaningVi": "đôi ủng",
+      "topic": "clothes",
+      "exampleEn": "The boots are muddy."
+    },
+    {
+      "word": "jeans",
+      "pos": "n",
+      "meaningVi": "quần jean",
+      "topic": "clothes",
+      "exampleEn": "He likes blue jeans."
+    },
+    {
+      "word": "skirt",
+      "pos": "n",
+      "meaningVi": "chân váy",
+      "topic": "clothes",
+      "exampleEn": "The skirt is short."
+    },
+    {
+      "word": "doctor",
+      "pos": "n",
+      "meaningVi": "bác sĩ",
+      "topic": "jobs",
+      "exampleEn": "The doctor helps sick people."
+    },
+    {
+      "word": "nurse",
+      "pos": "n",
+      "meaningVi": "y tá",
+      "topic": "jobs",
+      "exampleEn": "The nurse is very kind."
+    },
+    {
+      "word": "driver",
+      "pos": "n",
+      "meaningVi": "tài xế",
+      "topic": "jobs",
+      "exampleEn": "The driver waits outside."
+    },
+    {
+      "word": "farmer",
+      "pos": "n",
+      "meaningVi": "nông dân",
+      "topic": "jobs",
+      "exampleEn": "The farmer grows rice."
+    },
+    {
+      "word": "pilot",
+      "pos": "n",
+      "meaningVi": "phi công",
+      "topic": "jobs",
+      "exampleEn": "The pilot flies the plane."
+    },
+    {
+      "word": "singer",
+      "pos": "n",
+      "meaningVi": "ca sĩ",
+      "topic": "jobs",
+      "exampleEn": "She is a famous singer."
+    },
+    {
+      "word": "artist",
+      "pos": "n",
+      "meaningVi": "nghệ sĩ, họa sĩ",
+      "topic": "jobs",
+      "exampleEn": "The artist paints a picture."
+    },
+    {
+      "word": "police",
+      "pos": "n",
+      "meaningVi": "cảnh sát",
+      "topic": "jobs",
+      "exampleEn": "Call the police."
+    },
+    {
+      "word": "waiter",
+      "pos": "n",
+      "meaningVi": "nhân viên phục vụ nam",
+      "topic": "jobs",
+      "exampleEn": "The waiter brings the menu."
+    },
+    {
+      "word": "baker",
+      "pos": "n",
+      "meaningVi": "thợ làm bánh",
+      "topic": "jobs",
+      "exampleEn": "The baker makes fresh bread."
+    },
+    {
+      "word": "actor",
+      "pos": "n",
+      "meaningVi": "nam diễn viên",
+      "topic": "jobs",
+      "exampleEn": "He is a good actor."
+    },
+    {
+      "word": "today",
+      "pos": "adv",
+      "meaningVi": "hôm nay",
+      "topic": "time",
+      "exampleEn": "Today is Monday."
+    },
+    {
+      "word": "night",
+      "pos": "n",
+      "meaningVi": "ban đêm",
+      "topic": "time",
+      "exampleEn": "I read at night."
+    },
+    {
+      "word": "week",
+      "pos": "n",
+      "meaningVi": "tuần",
+      "topic": "time",
+      "exampleEn": "There are seven days in a week."
+    },
+    {
+      "word": "month",
+      "pos": "n",
+      "meaningVi": "tháng",
+      "topic": "time",
+      "exampleEn": "This month is cold."
+    },
+    {
+      "word": "year",
+      "pos": "n",
+      "meaningVi": "năm",
+      "topic": "time",
+      "exampleEn": "Last year I moved here."
+    },
+    {
+      "word": "early",
+      "pos": "adv",
+      "meaningVi": "sớm",
+      "topic": "time",
+      "exampleEn": "I get up early."
+    },
+    {
+      "word": "later",
+      "pos": "adv",
+      "meaningVi": "sau đó, lát nữa",
+      "topic": "time",
+      "exampleEn": "See you later."
+    },
+    {
+      "word": "never",
+      "pos": "adv",
+      "meaningVi": "không bao giờ",
+      "topic": "time",
+      "exampleEn": "I never eat meat."
+    },
+    {
+      "word": "often",
+      "pos": "adv",
+      "meaningVi": "thường xuyên",
+      "topic": "time",
+      "exampleEn": "We often play football."
+    },
+    {
+      "word": "always",
+      "pos": "adv",
+      "meaningVi": "luôn luôn",
+      "topic": "time",
+      "exampleEn": "She always smiles."
+    },
+    {
+      "word": "sometimes",
+      "pos": "adv",
+      "meaningVi": "thỉnh thoảng",
+      "topic": "time",
+      "exampleEn": "Sometimes I walk to work."
+    },
+    {
+      "word": "holiday",
+      "pos": "n",
+      "meaningVi": "kỳ nghỉ",
+      "topic": "time",
+      "exampleEn": "We go on holiday in July."
+    },
+    {
+      "word": "birthday",
+      "pos": "n",
+      "meaningVi": "sinh nhật",
+      "topic": "time",
+      "exampleEn": "Today is my birthday."
+    },
+    {
+      "word": "season",
+      "pos": "n",
+      "meaningVi": "mùa",
+      "topic": "time",
+      "exampleEn": "Summer is my favorite season."
+    },
+    {
+      "word": "weather",
+      "pos": "n",
+      "meaningVi": "thời tiết",
+      "topic": "time",
+      "exampleEn": "The weather is nice today."
+    },
+    {
+      "word": "dream",
+      "pos": "n",
+      "meaningVi": "giấc mơ, ước mơ",
+      "topic": "feelings",
+      "exampleEn": "I have a big dream."
+    },
+    {
+      "word": "party",
+      "pos": "n",
+      "meaningVi": "bữa tiệc",
+      "topic": "feelings",
+      "exampleEn": "We have a party tonight."
+    },
+    {
+      "word": "story",
+      "pos": "n",
+      "meaningVi": "câu chuyện",
+      "topic": "feelings",
+      "exampleEn": "She tells a funny story."
+    },
+    {
+      "word": "picture",
+      "pos": "n",
+      "meaningVi": "bức tranh, bức ảnh",
+      "topic": "feelings",
+      "exampleEn": "This is a nice picture."
+    },
+    {
+      "word": "music",
+      "pos": "n",
+      "meaningVi": "âm nhạc",
+      "topic": "feelings",
+      "exampleEn": "I listen to music."
+    },
+    {
+      "word": "movie",
+      "pos": "n",
+      "meaningVi": "bộ phim",
+      "topic": "feelings",
+      "exampleEn": "Let's watch a movie."
+    },
+    {
+      "word": "price",
+      "pos": "n",
+      "meaningVi": "giá cả",
+      "topic": "feelings",
+      "exampleEn": "The price is low."
+    },
+    {
+      "word": "money",
+      "pos": "n",
+      "meaningVi": "tiền",
+      "topic": "feelings",
+      "exampleEn": "I need some money."
+    },
+    {
+      "word": "health",
+      "pos": "n",
+      "meaningVi": "sức khỏe",
+      "topic": "feelings",
+      "exampleEn": "Health is important."
+    },
+    {
+      "word": "peace",
+      "pos": "n",
+      "meaningVi": "hòa bình, bình yên",
+      "topic": "feelings",
+      "exampleEn": "They want peace."
+    },
+    {
+      "word": "borrow",
+      "pos": "v",
+      "meaningVi": "mượn",
+      "topic": "actions",
+      "exampleEn": "Can I borrow your pen?"
+    },
+    {
+      "word": "invite",
+      "pos": "v",
+      "meaningVi": "mời",
+      "topic": "actions",
+      "exampleEn": "I invite her to dinner."
+    },
+    {
+      "word": "forget",
+      "pos": "v",
+      "meaningVi": "quên",
+      "topic": "actions",
+      "exampleEn": "Do not forget your keys."
+    },
+    {
+      "word": "remember",
+      "pos": "v",
+      "meaningVi": "nhớ",
+      "topic": "actions",
+      "exampleEn": "I remember her name."
+    },
+    {
+      "word": "decide",
+      "pos": "v",
+      "meaningVi": "quyết định",
+      "topic": "actions",
+      "exampleEn": "We decide to stay home."
+    },
+    {
+      "word": "repair",
+      "pos": "v",
+      "meaningVi": "sửa chữa",
+      "topic": "actions",
+      "exampleEn": "He repairs the bike."
+    },
+    {
+      "word": "enjoy",
+      "pos": "v",
+      "meaningVi": "tận hưởng, thích",
+      "topic": "actions",
+      "exampleEn": "I enjoy cooking."
+    },
+    {
+      "word": "improve",
+      "pos": "v",
+      "meaningVi": "cải thiện",
+      "topic": "actions",
+      "exampleEn": "I want to improve my English."
+    },
+    {
+      "word": "prepare",
+      "pos": "v",
+      "meaningVi": "chuẩn bị",
+      "topic": "actions",
+      "exampleEn": "She prepares breakfast."
+    },
+    {
+      "word": "choose",
+      "pos": "v",
+      "meaningVi": "chọn",
+      "topic": "actions",
+      "exampleEn": "Choose a color."
+    },
+    {
+      "word": "agree",
+      "pos": "v",
+      "meaningVi": "đồng ý",
+      "topic": "actions",
+      "exampleEn": "I agree with you."
+    },
+    {
+      "word": "carry",
+      "pos": "v",
+      "meaningVi": "mang, xách",
+      "topic": "actions",
+      "exampleEn": "He carries a heavy bag."
+    },
+    {
+      "word": "visit",
+      "pos": "v",
+      "meaningVi": "thăm",
+      "topic": "actions",
+      "exampleEn": "We visit our grandparents."
+    },
+    {
+      "word": "wait",
+      "pos": "v",
+      "meaningVi": "chờ đợi",
+      "topic": "actions",
+      "exampleEn": "Please wait here."
+    },
+    {
+      "word": "shout",
+      "pos": "v",
+      "meaningVi": "hét lên",
+      "topic": "actions",
+      "exampleEn": "Do not shout in class."
+    },
+    {
+      "word": "brave",
+      "pos": "adj",
+      "meaningVi": "dũng cảm",
+      "topic": "feelings",
+      "exampleEn": "The brave boy helps her."
+    },
+    {
+      "word": "proud",
+      "pos": "adj",
+      "meaningVi": "tự hào",
+      "topic": "feelings",
+      "exampleEn": "I am proud of you."
+    },
+    {
+      "word": "lucky",
+      "pos": "adj",
+      "meaningVi": "may mắn",
+      "topic": "feelings",
+      "exampleEn": "You are lucky."
+    },
+    {
+      "word": "empty",
+      "pos": "adj",
+      "meaningVi": "trống rỗng",
+      "topic": "feelings",
+      "exampleEn": "The box is empty."
+    },
+    {
+      "word": "heavy",
+      "pos": "adj",
+      "meaningVi": "nặng",
+      "topic": "feelings",
+      "exampleEn": "The bag is heavy."
+    },
+    {
+      "word": "fresh",
+      "pos": "adj",
+      "meaningVi": "tươi",
+      "topic": "feelings",
+      "exampleEn": "The fish is fresh."
+    },
+    {
+      "word": "careful",
+      "pos": "adj",
+      "meaningVi": "cẩn thận",
+      "topic": "feelings",
+      "exampleEn": "Be careful on the road."
+    }
+  ]
+}
