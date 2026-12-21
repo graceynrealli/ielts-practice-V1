@@ -102,7 +102,7 @@ Con số là ước tính cho việc của agent cộng thời gian grace nghe v
 
 ## 11. Câu hỏi mở (đề xuất mặc định)
 - Q1. Giọng chuẩn: Anh (RP) hay Mỹ? Mặc định: Anh, kèm chú thích khác biệt giọng Mỹ.
-- Q2. Nguồn âm thanh: mục 6. Mặc định: B làm chính, A dự phòng, C cho 44 từ ví dụ nếu grace muốn.
+- Q2. Nguồn âm thanh: **grace đã chọn (2026-12-21): TTS tạo sẵn làm chính, Web Speech làm dự phòng**; bản thu người thật có thể thay file cùng tên sau.
 - Q3. Có thêm tab "Phát âm" thứ tư hay xếp vào lộ trình hiện có? Mặc định: tab riêng sau FEAT-017.
 - Q4. Có cần bài tập nghe ngay giai đoạn 1? Mặc định: có, chỉ cho cặp tối thiểu.
 - Q5. Nút loa có theo công tắc âm thanh không? Mặc định: không, nút loa là hành động chủ động.
