@@ -87,6 +87,18 @@ Ghi chú: số 04 đến 19 đã đặt tên theo bộ bài gốc; 01 đến 03,
 | C2 | 0 | 5 | 2 |
 | **Cộng** | **14** | **46** | **15** |
 
+## Đã soạn từ file ChatGPT (số thực tế theo thứ tự soạn)
+
+Số bài tiếp nối từ bài đã có cuối cùng, nên một số số trong danh sách trên đã đổi chủ đề. Bảng này là nguồn đúng.
+
+| Số | Cấp | Bài | Mã |
+|---|---|---|---|
+| 38 | B2 | Mệnh đề quan hệ rút gọn (thay chỗ "Hiện tại hoàn thành tiếp diễn" đã đặt trước) | `b2-38-menh-de-quan-he-rut-gon` |
+| 39 | C1 | Đảo ngữ với trạng từ phủ định (thay phần đảo ngữ của số 48) | `c1-39-dao-ngu-trang-tu-phu-dinh` |
+| 40 | C2 | Thức giả định và đảo ngữ điều kiện (thay số 51 và phần điều kiện đảo ngữ) | `c2-40-thuc-gia-dinh-dao-ngu-dieu-kien` |
+
+Các chủ đề trong danh sách chưa có trong bảng này vẫn còn thiếu; số sẽ lấy tiếp sau bài đã có cuối cùng khi soạn.
+
 ## Điều cần grace chốt
 
 1. Danh sách và thứ tự ở trên có ổn không (thêm, bớt, đổi cấp).
