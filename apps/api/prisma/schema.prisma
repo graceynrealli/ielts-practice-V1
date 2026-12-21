@@ -211,3 +211,36 @@ model VocabItem {
   @@index([topicKey])
   @@map("vocab_items")
 }
+
+/// One played ván of a word game (FEAT-019). `wordIds` keeps the order the words were dealt in.
+model GameRound {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  game        String
+  wordIds     Json      @map("word_ids")
+  seed        Int
+  /// started | completed
+  status      String    @default("started")
+  wordsDone   Int       @default(0) @map("words_done")
+  moves       Int?
+  durationMs  Int?      @map("duration_ms")
+  xpAwarded   Int       @default(0) @map("xp_awarded")
+  xpEarned    Int       @default(0) @map("xp_earned")
+  reason      String?
+  createdAt   DateTime  @default(now()) @map("created_at")
+  completedAt DateTime? @map("completed_at")
+
+  @@index([userId, completedAt])
+  @@map("game_rounds")
+}
+
+/// Words a learner played recently, so the next ván deals different ones.
+model GameWordSeen {
+  userId String   @map("user_id")
+  wordId String   @map("word_id")
+  seenAt DateTime @default(now()) @map("seen_at")
+
+  @@id([userId, wordId])
+  @@index([userId, seenAt])
+  @@map("game_word_seen")
+}
