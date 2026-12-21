@@ -3,7 +3,9 @@ import { LessonViewer } from "../../../components/lesson-viewer";
 import { fetchLesson } from "../../../lib/api";
 import { LEVEL_LABELS } from "../../../lib/tracks";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
+/** No pages are built ahead (the API is not reachable at build time); each lesson is built on first visit, then reused for a minute. */
+export const generateStaticParams = (): { slug: string }[] => [];
 
 const LessonPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
   const lesson = await fetchLesson((await params).slug);
