@@ -1,6 +1,6 @@
 # FEAT-018: Phát âm và bảng IPA
 
-Trạng thái: đề xuất (nghiên cứu), chờ grace chốt. Chưa sửa code. Áp dụng cho **web và mobile**. Liên quan: [FEAT-015](../FEAT-015-duolingo-parity/spec.md) (âm thanh, mục "Tự phát âm từ"), [FEAT-017](../FEAT-017-admin-phan-trang-bang-cap-lo-trinh/spec.md) (bảng lộ trình), [FEAT-013](../FEAT-013-cms-bai-hoc/spec.md) (CMS), ADR 0001 và 0003.
+Trạng thái: đề xuất đã merge; grace đã chốt Q1 (giọng Mỹ), Q2 (TTS tạo sẵn) và Q3 (menu nhỏ trên trang chủ, không làm tab riêng) ngày 2026-12-22. Chưa bắt đầu thực thi. Chưa sửa code. Áp dụng cho **web và mobile**. Liên quan: [FEAT-015](../FEAT-015-duolingo-parity/spec.md) (âm thanh, mục "Tự phát âm từ"), [FEAT-017](../FEAT-017-admin-phan-trang-bang-cap-lo-trinh/spec.md) (bảng lộ trình), [FEAT-013](../FEAT-013-cms-bai-hoc/spec.md) (CMS), ADR 0001 và 0003.
 
 ## 1. Vì sao
 Người Việt trình độ thấp thường đọc tiếng Anh theo mặt chữ, bỏ âm cuối (`asked`, `books`), nhầm các cặp như /ɪ/ và /iː/, và thiếu các âm tiếng Việt không có (/θ/, /ð/, /ʃ/, /ʒ/, /tʃ/, /dʒ/). Từ điển nào cũng ghi IPA nên không đọc được IPA là không tự học tiếp được. IELTS Speaking chấm phát âm (Pronunciation) là một trong bốn tiêu chí. App hiện chỉ có vài mục "Phát âm" nằm lẻ trong bài ngữ pháp (vd `a2-19`, `a1-06`) và chưa có nút nghe nào, dù ADR 0001 và FEAT-009 AC15 đã dự kiến nút loa.
@@ -14,7 +14,7 @@ Người Việt trình độ thấp thường đọc tiếng Anh theo mặt ch�
 
 ## 3. Phạm vi đề xuất
 ### Trong phạm vi (giai đoạn 1 và 2)
-1. **Bảng IPA tiếng Anh** (44 âm theo bảng của British Council: 20 nguyên âm gồm đơn, đôi; 24 phụ âm). Chạm một ô để nghe một từ ví dụ chứa âm đó và xem từ ví dụ có phiên âm. Mỗi âm có chú thích tiếng Việt (giống âm nào trong tiếng Việt, khác chỗ nào, mẹo đặt lưỡi, môi).
+1. **Bảng IPA tiếng Anh giọng Mỹ** (khoảng 39 đến 41 âm theo quy ước từ điển Mỹ: nguyên âm đơn, nguyên âm đôi, nguyên âm có /r/ như /ɝ ɚ/, và 24 phụ âm; danh sách cuối cùng chốt ở T018-1; số 44 ở các mục dưới là của bảng giọng Anh, đọc là "toàn bộ âm của bảng"). Chạm một ô để nghe một từ ví dụ chứa âm đó và xem từ ví dụ có phiên âm. Mỗi âm có chú thích tiếng Việt (giống âm nào trong tiếng Việt, khác chỗ nào, mẹo đặt lưỡi, môi).
 2. **Phiên âm trong bài học**: từ khóa trong bài ngữ pháp và IELTS hiện kèm `/phiên âm/` và nút loa.
 3. **Bài phát âm riêng** (khoảng 10 đến 14 bài, A1 đến B1): nhóm âm khó với người Việt, âm cuối (-s, -ed, phụ âm cuối), trọng âm từ, cặp âm tối thiểu (minimal pairs).
 4. **Bài tập nghe**: nghe một từ chọn đúng từ (cặp tối thiểu), nghe chọn phiên âm đúng, đọc phiên âm chọn từ. Dùng lại loại `choice` và `tap` có sẵn, thêm trường âm thanh tùy chọn.
@@ -22,11 +22,11 @@ Người Việt trình độ thấp thường đọc tiếng Anh theo mặt ch�
 
 ### Ngoài phạm vi (ghi lại để khỏi bàn lại)
 - Ghi âm người học và chấm phát âm bằng AI (cần speech-to-text, chi phí, riêng tư): đề xuất làm thành FEAT riêng sau khi giai đoạn 2 chạy ổn.
-- Nhiều giọng (Anh, Mỹ, Úc) chọn được; giai đoạn 1 chỉ một giọng Anh.
+- Nhiều giọng (Anh, Mỹ, Úc) chọn được; giai đoạn 1 chỉ một giọng Mỹ.
 - Nối âm, ngữ điệu câu dài (để giai đoạn 3 nếu có nhu cầu).
 
 ## 4. Nội dung
-- **Giọng chuẩn: tiếng Anh Anh (RP)**. Lý do: bảng của British Council dùng RP và bài nghe IELTS chủ yếu giọng Anh, Úc. Chỗ khác với giọng Mỹ ghi thành "Giọng Mỹ" trong ô chú thích (vd /ɒ/ và /ɑː/, /r/ cuối từ). Đây là câu hỏi Q1.
+- **Giọng chuẩn: tiếng Anh Mỹ (grace chốt 2026-12-22)**. Bảng ký hiệu theo quy ước từ điển Mỹ (vd /ɑː/ thay /ɒ/, /ɝ ɚ/, có /r/ cuối từ). Chỗ khác với giọng Anh ghi thành chú thích "Giọng Anh" khi cần, vì bài nghe IELTS chủ yếu giọng Anh và Úc. Giọng TTS phải là giọng Mỹ (en-US).
 - **Phiên âm từ**: soạn tay cho khoảng 400 từ khóa của các bài (người soạn đối chiếu với từ điển công khai) và có script kiểm: ký hiệu chỉ được dùng trong danh sách 44 âm cộng dấu trọng âm `ˈ ˌ` và `ː`. Không chép hàng loạt từ điển có bản quyền. Nếu cần nguồn dữ liệu lớn: CMU Pronouncing Dictionary (giọng Mỹ, giấy phép dạng BSD, cần chuyển ARPAbet sang IPA) hoặc Wiktionary (CC BY-SA, buộc ghi nguồn và chia sẻ tương tự); cả hai phải kiểm lại giấy phép tại thời điểm dùng.
 - **Cách giải thích cho người mới**: dùng cách so sánh với âm tiếng Việt ("/ʃ/ gần như 'sh' khi bảo người khác im lặng", "/θ/ đặt đầu lưỡi giữa hai hàm răng, không có trong tiếng Việt"). Không dùng cách "phiên âm bồi" bằng chữ Việt làm đáp án chính, chỉ dùng làm mẹo phụ.
 - Tên tiếng Việt cho thuật ngữ: nguyên âm, phụ âm, nguyên âm đôi, trọng âm, âm cuối. Thêm vào `docs/requirements/glossary.md` khi làm.
@@ -39,7 +39,7 @@ Người Việt trình độ thấp thường đọc tiếng Anh theo mặt ch�
 | Hiện bảng âm và từ có phiên âm trong bài | Khối mới `sections` loại `pronunciation`: `title?`, `items[]` gồm `symbol?`, `word`, `ipa`, `audio?`, `note?` (tiếng Việt) | Một khối thay cho bảng tay; admin soạn bằng mẫu riêng |
 | Phiên âm nằm giữa đoạn văn | Quy ước đánh dấu nội tuyến trong `body`, vd `/θɪŋk/` được vẽ phông IPA và có loa, hoặc giữ nguyên chữ thường | Cần một đoạn thử với `inline-text.tsx`; nếu rủi ro thì bỏ, chỉ dùng khối `pronunciation` |
 | Nghe rồi chọn | Trường tùy chọn `audio` (mã âm thanh) trên mục của `choice` và `tap`. Chấm điểm không đổi | Không thêm loại bài tập mới ở giai đoạn 1; nếu sau này cần "nghe và gõ" thì thêm `listen` |
-| Lộ trình | Thêm lộ trình `pronunciation` ("Phát âm"), tab thứ tư | Phụ thuộc FEAT-017 (lộ trình thành bảng). Nếu FEAT-017 chưa xong, phương án tạm: bài thuộc `grammar` và `cefr` |
+| Chỗ vào | Không thêm tab hay lộ trình. Một menu nhỏ "Phát âm" trên trang chủ dẫn tới bảng IPA và các bài phát âm | Bài phát âm dùng lộ trình hiện có (`grammar` và `cefr`), nên không phụ thuộc FEAT-017 |
 | Nơi chứa file âm thanh | `apps/web/public/audio/ipa/<mã>.mp3` và bản sao trong `apps/mobile/assets` (cùng cách như `sounds`). `audio` trong bài chỉ là mã, ví dụ `ipa/think` | Không lưu âm thanh trong cột JSON bài. Giai đoạn 3 mới cho admin tải lên (như FEAT-015, tối đa 100 KB/file) |
 | Cặp âm tối thiểu | Là nội dung, không thêm bảng DB | Cặp nằm trong `choice`; có tệp `docs/` hoặc script liệt kê để soạn không trùng |
 
@@ -59,7 +59,7 @@ Thay đổi API: không thêm endpoint. Chỉ mở rộng schema JSON của bài
 
 ## 7. Giao diện
 Web (Next.js):
-- Trang `/phat-am` (hoặc tab "Phát âm" trong lộ trình): bảng 44 ô nhóm theo nguyên âm đơn, nguyên âm đôi, phụ âm; chạm ô mở thẻ ở dưới: ký hiệu lớn, từ ví dụ, phiên âm, nút nghe, mẹo tiếng Việt.
+- Menu nhỏ "Phát âm" trên trang chủ mở trang `/phat-am`: bảng 44 ô nhóm theo nguyên âm đơn, nguyên âm đôi, phụ âm; chạm ô mở thẻ ở dưới: ký hiệu lớn, từ ví dụ, phiên âm, nút nghe, mẹo tiếng Việt.
 - Trong bài: khối `pronunciation` hiện bảng từ + phiên âm + loa; nút loa nhỏ cạnh câu ví dụ.
 - Bài tập nghe: nút loa lớn, nghe lại không giới hạn, bấm chọn.
 - Tôn trọng cài đặt âm thanh hiện có; tắt âm thì vẫn hiện nút loa nhưng nút nghe là hành động chủ động nên vẫn phát (đề xuất, Q5).
@@ -98,12 +98,12 @@ Con số là ước tính cho việc của agent cộng thời gian grace nghe v
 - **R4** Phông không vẽ được vài ký tự IPA. Giảm: thử phông có sẵn (Noto Sans) trên máy thật trước khi làm hàng loạt.
 - **R5** Người học nhầm IPA với cách đọc tiếng Việt. Giảm: luôn ghép chữ thường, nghe, ví dụ và mẹo; bài đầu giải thích ký hiệu ngắn gọn.
 - **R6** Dung lượng: 600 file x khoảng 10 KB ~ 6 MB cho mỗi nơi (web và mobile). Chấp nhận được; nếu lớn hơn thì tải theo bài.
-- **R7** Phụ thuộc FEAT-017 cho lộ trình thứ tư; có phương án tạm ở mục 5.
+- **R7** Menu trên trang chủ phải hợp với bố cục trang chủ hiện tại; cần mock ngắn trước khi làm (T018-4).
 
 ## 11. Câu hỏi mở (đề xuất mặc định)
-- Q1. Giọng chuẩn: Anh (RP) hay Mỹ? Mặc định: Anh, kèm chú thích khác biệt giọng Mỹ.
+- Q1. Giọng chuẩn: **Mỹ (grace đã chốt)**.
 - Q2. Nguồn âm thanh: **grace đã chọn (2026-12-21): TTS tạo sẵn làm chính, Web Speech làm dự phòng**; bản thu người thật có thể thay file cùng tên sau.
-- Q3. Có thêm tab "Phát âm" thứ tư hay xếp vào lộ trình hiện có? Mặc định: tab riêng sau FEAT-017.
+- Q3. Chỗ vào: **menu nhỏ trên trang chủ (grace đã chốt)**, không có tab riêng.
 - Q4. Có cần bài tập nghe ngay giai đoạn 1? Mặc định: có, chỉ cho cặp tối thiểu.
 - Q5. Nút loa có theo công tắc âm thanh không? Mặc định: không, nút loa là hành động chủ động.
 - Q6. Có thêm thuật ngữ IPA vào lộ trình IELTS Speaking (FEAT-011) không? Mặc định: để sau.
