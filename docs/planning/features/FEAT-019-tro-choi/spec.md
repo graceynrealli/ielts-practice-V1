@@ -1,4 +1,4 @@
-# FEAT-018: Nghiên cứu thêm trò chơi (1 người, nhiều người, chơi với máy)
+# FEAT-019: Nghiên cứu thêm trò chơi (1 người, nhiều người, chơi với máy)
 
 Trạng thái: **đề xuất, chờ grace chốt**. Chỉ nghiên cứu và khuyến nghị, chưa sửa code sản phẩm. Yêu cầu của grace (2026-12-21): "nghiên cứu xem có nên thêm 1 số game vào dự án không (1 số game 1 người, nhiều người, chơi với máy...)".
 Liên quan: [FEAT-014](../FEAT-014-practice-difficulty/spec.md) (mức Dễ/Vừa/Khó, XP), [FEAT-015](../FEAT-015-duolingo-parity/spec.md) (XP lặp lại, mục tiêu ngày, streak, âm thanh).
