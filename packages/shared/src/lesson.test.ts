@@ -211,3 +211,33 @@ describe("lessonContentIssues", () => {
     ]);
   });
 });
+
+describe("pronunciation content", () => {
+  const base = {
+    id: "a1-99-x", slug: "x", title: "t", level: "A1", order: 99, version: 1,
+    exercises: [{ type: "choice", difficulty: "easy", title: "t", instruction: "i",
+      items: [{ prompt: "p", options: ["a", "b"], answer: 0, explanation: "e" }] }],
+  };
+  const withSection = (section: unknown) => lessonSchema.safeParse({ ...base, sections: [section] });
+
+  it("accepts a pronunciation section with an audio id", () => {
+    const r = withSection({ type: "pronunciation", items: [{ symbol: "θ", word: "think", ipa: "θɪŋk", audio: "ipa/think", note: "Lưỡi giữa răng" }] });
+    expect(r.success).toBe(true);
+  });
+
+  it("rejects characters outside the IPA set and bad audio ids", () => {
+    expect(withSection({ type: "pronunciation", items: [{ word: "think", ipa: "θɪŋk!" }] }).success).toBe(false);
+    expect(withSection({ type: "pronunciation", items: [{ word: "think", ipa: "θɪŋk", audio: "../x" }] }).success).toBe(false);
+    expect(withSection({ type: "pronunciation", items: [] }).success).toBe(false);
+  });
+
+  it("accepts optional audio on choice and tap items without changing them", () => {
+    const r = lessonSchema.safeParse({ ...base, sections: [{ type: "text", body: "x" }], exercises: [
+      { type: "choice", difficulty: "easy", title: "t", instruction: "i",
+        items: [{ prompt: "p", options: ["ship", "sheep"], answer: 1, audio: "ipa/sheep", explanation: "e" }] },
+      { type: "tap", difficulty: "medium", title: "t", instruction: "i",
+        items: [{ sentence: "I like it", answerIndex: 1, audio: "ipa/like", explanation: "e" }] },
+    ] });
+    expect(r.success).toBe(true);
+  });
+});

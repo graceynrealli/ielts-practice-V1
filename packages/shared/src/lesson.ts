@@ -32,11 +32,39 @@ const tipSection = z.object({
   body: z.string().min(1),
 });
 
+/**
+ * Characters allowed in a transcription (American English, dictionary convention): plain letters for the
+ * sounds written like their letter, the IPA letters below, stress marks, length mark, syllable dot,
+ * and spaces between words. Written without the surrounding slashes.
+ */
+export const IPA_PATTERN = /^[a-z\u0251\u00E6\u025B\u0259\u025A\u025D\u026A\u0254\u028A\u028C\u0283\u0292\u03B8\u00F0\u014B\u0261\u0279\u027E\u0294\u02C8\u02CC\u02D0.() ]+$/;
+
+/** Id of an audio file, such as `ipa/think`; the file is `/audio/<id>.mp3`. */
+export const audioIdSchema = z.string().regex(/^ipa\/[a-z0-9]+(-[a-z0-9]+)*$/, "audio must look like ipa/word");
+
+const pronunciationEntry = z.object({
+  /** The sound this word shows, such as `θ`; omitted for a plain word list. */
+  symbol: z.string().regex(IPA_PATTERN).optional(),
+  word: z.string().min(1),
+  ipa: z.string().regex(IPA_PATTERN, "ipa has a character outside the allowed set"),
+  audio: audioIdSchema.optional(),
+  /** Vietnamese hint, such as how the sound compares with a Vietnamese one. */
+  note: z.string().min(1).optional(),
+});
+export type PronunciationEntry = z.infer<typeof pronunciationEntry>;
+
+const pronunciationSection = z.object({
+  type: z.literal("pronunciation"),
+  title: z.string().min(1).optional(),
+  items: z.array(pronunciationEntry).min(1),
+});
+
 export const sectionSchema = z.discriminatedUnion("type", [
   textSection,
   tableSection,
   exampleSection,
   tipSection,
+  pronunciationSection,
 ]);
 export type Section = z.infer<typeof sectionSchema>;
 
@@ -47,6 +75,8 @@ export const choiceItemSchema = z
     prompt: z.string().min(1),
     options: z.array(z.string().min(1)).min(2),
     answer: z.number().int().nonnegative(),
+    /** Optional sound the learner listens to before answering. Does not change grading. */
+    audio: audioIdSchema.optional(),
     explanation,
   })
   .refine((i) => i.answer < i.options.length, { message: "answer must index into options" });
@@ -106,6 +136,8 @@ export const tapItemSchema = z
   .object({
     sentence: z.string().min(1),
     answerIndex: z.number().int().nonnegative(),
+    /** Optional sound the learner listens to before answering. Does not change grading. */
+    audio: audioIdSchema.optional(),
     explanation,
   })
   .refine((i) => pointsAtWord(i.sentence, i.answerIndex), {
