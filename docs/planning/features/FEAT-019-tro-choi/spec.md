@@ -6,7 +6,7 @@ Bản mock tương tác: https://claude.ai/artifact/DU9ay4y8EqBPf5MoCj1bCY (từ
 Liên quan: [FEAT-014](../FEAT-014-practice-difficulty/spec.md) (XP), [FEAT-015](../FEAT-015-duolingo-parity/spec.md) (XP lặp lại, mục tiêu ngày, streak, âm thanh), [FEAT-018](../FEAT-018-phat-am-ipa/spec.md) (loại nội dung mới có cùng rủi ro với app mobile cũ).
 
 ## 1. Kết luận ngắn
-1. **Làm 3 game từ vựng một người**: lật thẻ ghép cặp, đoán từ kiểu Wordle, tìm từ trong bảng chữ.
+1. **Làm 3 game từ vựng một người**: lật thẻ ghép cặp, ghép chữ, tìm từ trong bảng chữ.
 2. **Điều kiện bắt buộc: dữ liệu từ vựng có cấu trúc.** App chưa có. Cần loại nội dung `vocabulary` trong CMS, **cần ADR và grace duyệt trước** (Q-V1).
 3. **Chưa làm**: nhiều người thời gian thực, bảng xếp hạng, game ngữ pháp, đối thủ máy. Đối thủ máy có thể xét lại cho game từ vựng sau, không nằm trong FEAT này.
 4. Mọi ước tính là **[Giả định]** của người soạn, chưa đo.
@@ -22,7 +22,7 @@ Liên quan: [FEAT-014](../FEAT-014-practice-difficulty/spec.md) (XP), [FEAT-015]
 | Mã | Game | Cách chơi | Dữ liệu cần |
 |---|---|---|---|
 | V1 | **Lật thẻ ghép cặp** | 12 thẻ (6 từ Anh và 6 nghĩa Việt), lật hai thẻ để ghép, đếm lượt | Cặp `từ - nghĩa` |
-| V2 | **Đoán từ (kiểu Wordle)** | Đoán từ 5 chữ trong 6 lượt, gợi ý bằng nghĩa tiếng Việt, bàn phím đổi màu | Từ 5 chữ cái kèm nghĩa, và **danh sách từ hợp lệ** để kiểm tra lượt đoán (mock chưa kiểm tra) |
+| V2 | **Ghép chữ** (thay Đoán từ kiểu Wordle theo ý grace 2026-12-22) | Hiện nghĩa tiếng Việt, lộ sẵn khoảng 40% chữ, người chơi chạm các chữ cái trong khay (có thêm 2 chữ nhiễu) để điền ô còn thiếu; 3 từ một ván | Từ 4 đến 8 chữ cái kèm nghĩa; không cần danh sách từ hợp lệ |
 | V3 | **Tìm từ trong bảng chữ** | Bảng 7x7, chạm chữ đầu và chữ cuối của từ ẩn (ngang, dọc, chéo, xuôi hoặc ngược) | 4 đến 6 từ ngắn kèm nghĩa; bảng tạo bằng hàm thuần và kiểm tra không có từ ẩn ngoài ý muốn |
 
 Yêu cầu chung: dùng `packages/shared` cho luật chơi (ghép cặp, chấm lượt đoán, sinh bảng, tính điểm) để web và mobile ra cùng kết quả; có âm thanh và pháo giấy của FEAT-015; chơi được bằng bàn phím trên web; có cờ bật/tắt tính năng.
@@ -32,7 +32,7 @@ grace yêu cầu: **phải có animation và giao diện thật "trending"**. B�
 | Game | Chuyển động cần có (đề xuất) |
 |---|---|
 | V1 Lật thẻ | Thẻ lật 3D (xoay trục, có độ nảy), cặp ghép đúng "bật" và phát sáng, cặp sai rung nhẹ rồi úp lại, kết thúc có pháo giấy |
-| V2 Đoán từ | Ô chữ lật lần lượt từng ô khi chấm màu, hàng sai rung ngang, đúng thì các ô nhảy theo sóng, bàn phím nhấn có phản hồi |
+| V2 Ghép chữ | Chữ vào ô nảy nhẹ, từ sai thì cả hàng rung ngang rồi trả chữ về khay, từ đúng thì các ô nhảy theo sóng |
 | V3 Tìm từ | Đường nối kéo theo ngón tay, từ tìm được sáng lên và nhấp nháy, ô rơi nhẹ vào vị trí khi vào màn |
 | Chung | Chuyển màn mượt, đếm số tăng dần cho điểm/XP, combo và thanh tiến độ có đàn hồi, hiệu ứng ăn mừng và âm thanh của FEAT-015 |
 Nguyên tắc: (1) chỉ animate `transform` và `opacity` để giữ 60fps trên máy yếu; (2) web dùng CSS và thư viện hợp với stack hiện tại, mobile dùng Reanimated, **chọn thư viện ở bước thiết kế**; (3) tôn trọng `prefers-reduced-motion` (tắt chuyển động mạnh, giữ phản hồi đúng/sai bằng màu và chữ); (4) animation không được che hay làm chậm việc trả lời; (5) kiểm tra chạy mượt trên Android tầm trung (R02).
@@ -149,7 +149,7 @@ Render miễn phí tự ngủ và không dành cho production; ghép trận cầ
 ## 10. Tiêu chí chấp nhận (khi làm)
 - AC-V1. Từ vựng soạn, duyệt, xuất bản ở `/admin` như bài học; bản nháp không hiện cho học viên.
 - AC-V2. V1: ghép đúng hai thẻ thì giữ mở, sai thì úp lại; hết cặp thì kết thúc và hiện số lượt.
-- AC-V3. V2: chấm màu đúng khi chữ lặp (ví dụ đáp án HOUSE, đoán SEEDS); bản đầu chấp nhận mọi chuỗi 5 chữ cái (không kiểm tra từ điển); 6 lượt tối đa.
+- AC-V3. V2 Ghép chữ: lộ ít nhất 1 chữ và không lộ hết; ô trống điền đúng chữ thì báo đúng, sai thì trả chữ về khay và cho thử lại; server kiểm đáp án, client không nhận từ gốc.
 - AC-V4. V3: nhận diện đúng từ ẩn chọn theo cả hai chiều (xuôi, ngược); bảng không chứa từ ẩn ngoài ý muốn; chữ cuối không cùng hàng, cột, đường chéo thì báo rõ.
 - AC-V5. XP do server tính, không vượt trần ngày (giờ Việt Nam), gửi lại cùng `clientAttemptId` không cộng trùng.
 - AC-V6. Ván bỏ giữa chừng không tính XP và streak.
@@ -157,3 +157,12 @@ Render miễn phí tự ngủ và không dành cho production; ghép trận cầ
 - AC-V8. Cờ bật/tắt: tắt thì không còn lối vào và API từ chối kết quả game.
 - AC-V10. Mỗi game có chuyển động theo mục 3.1; chạy mượt (không rớt khung rõ rệt) trên Android tầm trung; bật `prefers-reduced-motion` thì không còn chuyển động mạnh nhưng vẫn thấy rõ đúng/sai.
 - AC-V9. App mobile cũ vẫn chạy khi có từ vựng trong database.
+
+## 11. Phần thưởng và chơi tiếp (grace duyệt 2026-12-22)
+
+- Hoàn thành một ván được XP nhỏ: Lật thẻ theo số lượt (1 đến 6 XP), Ghép chữ và Tìm từ 1 XP mỗi từ. **[Giả định]**, chỉnh ở `/admin/xp` sau này.
+- **Trần 20 XP mỗi ngày từ game** theo ngày địa phương của người chơi; hết trần vẫn chơi tiếp được, chỉ không thêm XP. Ván bỏ dở hoặc quá nhanh (dưới 1 giây mỗi từ) không có XP.
+- "Ván mới" luôn chia từ **khác**: server nhớ 30 từ gần nhất của mỗi người và tránh chúng; hết từ mới thì lấy từ lâu chưa gặp nhất. Chơi lại đúng bộ từ cũ chỉ dành cho thử thách qua liên kết sau này.
+- Bảng `game_rounds` ghi từng ván (người chơi, game, từ đã chia, kết quả, XP); `game_word_seen` ghi từ đã gặp.
+- Đã làm: bảng từ vựng và 210 từ (#101), logic chung (#103), API ván chơi (#105), giao diện web 3 game (#108).
+- Chưa làm: cộng XP game vào tổng XP và mục tiêu ngày, quản lý từ vựng ở /admin, mobile.
