@@ -27,15 +27,65 @@ Liên quan: [FEAT-014](../FEAT-014-practice-difficulty/spec.md) (XP), [FEAT-015]
 
 Yêu cầu chung: dùng `packages/shared` cho luật chơi (ghép cặp, chấm lượt đoán, sinh bảng, tính điểm) để web và mobile ra cùng kết quả; có âm thanh và pháo giấy của FEAT-015; chơi được bằng bàn phím trên web; có cờ bật/tắt tính năng.
 
-## 4. Dữ liệu từ vựng (quyết định chính)
-**Loại nội dung mới `vocabulary`**, ví dụ `{ word, meaningVi, partOfSpeech, level, topic, example? }`, cùng hệ CMS và quy trình duyệt của bài học (ADR 0003). Hai hướng, **cần ADR để chọn**:
-| Hướng | Nội dung | Ưu | Nhược |
-|---|---|---|---|
-| **A (đề xuất)** | Từ vựng đứng riêng theo chủ đề và cấp CEFR, bài ngữ pháp có thể tham chiếu | Dùng được cho mọi game, tách khỏi bài; dễ mở rộng sang IELTS (FEAT-011) | Thêm bảng và màn admin mới |
-| B | Mỗi bài ngữ pháp khai báo danh sách từ của bài | Ít thay đổi, từ gắn ngữ cảnh bài | Từ bị rải rác, khó lọc theo chủ đề; V2 cần đủ từ 5 chữ |
+## 4. Dữ liệu đầu vào của game (phân tích hai câu hỏi của grace)
 
-**Nguồn từ.** (1) Mình soạn bản nháp 150 đến 200 từ A1 đến A2, ưu tiên từ đã xuất hiện trong 40 bài hiện có (**[Giả định]** đủ cho V1 đến V3 lúc đầu; V2 cần tối thiểu vài chục từ 5 chữ để không lặp nhanh). (2) **grace rà nghĩa tiếng Việt trước khi xuất bản**: sai nghĩa là lỗi nặng nhất (R01). (3) Không chép danh sách có bản quyền (ví dụ Oxford 3000); nếu grace có danh sách riêng thì dùng được (R18). (4) Chỉ chọn từ tần suất cao, hợp trình độ thấp.
-**Rủi ro app mobile cũ:** gặp loại nội dung lạ có thể hỏng (đã nêu ở FEAT-018). Phải làm hỗ trợ mobile hoặc giữ đường API riêng cho từ vựng, **không** nhét vào `lessonSchema` cũ.
+### 4.1 Có nên dùng tiến độ học của học viên làm đầu vào không?
+Tiến độ đã có sẵn trong DB: `progress` (bài đang làm hoặc hoàn thành), `level_progress` (mức Dễ/Vừa/Khó đã đạt), `attempts` (lịch sử). Từ đó suy ra được "trình độ hiện tại" của người học (cấp CEFR cao nhất trong các bài đã mở) mà không cần bảng mới.
+| Cách chọn từ | Ưu | Nhược |
+|---|---|---|
+| 1. Không dùng tiến độ: bốc ngẫu nhiên cả kho | Đơn giản nhất | Người mới gặp từ C1 sẽ nản; hợp với người trình độ thấp là **kém** |
+| 2. Chỉ từ của các bài đã học (từ gắn với bài) | Đúng nghĩa "ôn cái đã học" | Người mới chỉ có vài từ nên game lặp ngay (V2 cần nhiều từ 5 chữ); bắt buộc soạn mapping từ-bài cho cả kho |
+| 3. Theo **cấp độ** của người học (từ có cấp CEFR nhỏ hơn hoặc bằng trình độ hiện tại) | Đủ từ ngay; chỉ cần cột `level`, không cần mapping; người mới vẫn chơi được | Không biết người học đã gặp từ cụ thể nào |
+| 4. Theo lịch sử từng từ (từ hay sai được ưu tiên, kiểu ôn ngắt quãng) | Hiệu quả học cao nhất | Thêm bảng `vocab_progress`, thuật toán, nhiều dữ liệu cá nhân; chưa cần ở bản đầu |
+
+**Khuyến nghị: dùng tiến độ ở mức 3 ngay từ đầu, mức 4 để sau.**
+- Trình độ hiện tại = cấp cao nhất của bài người học đã mở, mặc định **A1** nếu chưa mở bài nào. Kho cho ván game = từ published có cấp nhỏ hơn hoặc bằng trình độ đó. Gợi ý trộn **[Giả định]**: khoảng 70% từ ở cấp hiện tại, 30% từ cấp dưới (ôn lại).
+- **Không khoá cứng:** người học có thể chọn "chủ đề" hoặc "cấp khác" ở màn chọn game, để người giỏi chơi từ khó hơn và người chưa mở bài vẫn chơi được. Mặc định mới theo tiến độ.
+- Thiếu từ (kho cấp hiện tại ít hơn số cần): tự mở rộng lên một cấp, báo nhẹ nhàng trên màn hình.
+- **Server chọn từ của ván**, không gửi cả kho xuống client (giữ được chống gian lận cho V2 và V3, mục 5.2).
+- Nếu sau này muốn mức 4: thêm `vocab_progress(user_id, vocab_id, correct, wrong, last_seen)`, cập nhật khi nộp kết quả ván; chưa làm trong FEAT này. Đã tính trước khóa `vocab_id` ổn định để khỏi phải đổi.
+- Riêng tư: chỉ dùng dữ liệu học đã lưu; không thêm dữ liệu cá nhân mới ở mức 3.
+
+### 4.2 Có nên có bảng vocab lưu toàn bộ từ vựng làm nguồn không?
+**Có, nên có một bảng từ vựng riêng là nguồn sự thật duy nhất.** Lý do: (1) bài học chỉ chứa từ ở dạng văn bản (`table`, `example`), tự rút từ đó ra sẽ sai nghĩa và không lọc được; (2) cả 3 game và các tính năng sau (IPA/âm thanh FEAT-018, ôn ngắt quãng, từ vựng IELTS FEAT-011) dùng chung một kho; (3) kiểm soát chất lượng ở một chỗ; (4) lọc nhanh theo cấp, chủ đề, độ dài từ bằng SQL (V2 cần đúng 5 chữ, V3 cần từ ngắn).
+
+**Phác thảo bảng (chỉ để ADR bàn, chưa chốt):**
+| Bảng | Cột chính | Ghi chú |
+|---|---|---|
+| `vocab_items` | `id` (uuid, ổn định), `word` (chữ thường), `pos` (loại từ), `meaning_vi`, `level` (A1 đến C2, liên kết `levels` của FEAT-017), `topic_key`, `example_en`, `example_vi?`, `word_length` (tính sẵn, chỉ chữ a-z), `status` (`draft`/`in_review`/`published`), `row_version`, thời gian | Một dòng là một cặp từ và nghĩa. Từ nhiều nghĩa là nhiều dòng; một ván không bao giờ có hai dòng cùng `word` |
+| `vocab_topics` | `key`, `name`, `sort_order` | Chủ đề: gia đình, đồ ăn, du lịch... |
+| `lesson_vocab` (tuỳ chọn) | `lesson_id`, `vocab_id` | Nối từ với bài để hiển thị "từ của bài này" hoặc ưu tiên từ của bài vừa học; **không bắt buộc cho game** |
+| `vocab_progress` (để sau) | xem mục 4.1 mức 4 | |
+Cờ và quy tắc cho từng game (kiểm tra khi lưu): V2 chỉ chọn từ có `word_length = 5` và chỉ gồm chữ cái; V3 chọn từ 3 đến 7 chữ cái; V1 chấp nhận cụm từ nhưng nghĩa phải đủ ngắn để vừa thẻ (**[Giả định]** tối đa khoảng 14 ký tự).
+
+**Đường đi của dữ liệu:** giống bài học (ADR 0003): file gốc `content/vocab/*.json` làm dữ liệu gốc, tự nhập vào DB khi trống (như `content:seed`), soạn tiếp và duyệt ở `/admin` (thêm tab Từ vựng, quyền riêng như `lessons.*`), xuất ra JSON để sao lưu. Trạng thái duyệt giống bài học; **chỉ từ `published` vào game**.
+
+**Số lượng tối thiểu để game không nhàm** **[Giả định]**: 200 đến 300 từ A1 đến A2 lúc đầu, trong đó **ít nhất khoảng 40 từ 5 chữ cái** (V2 lặp lại quá nhanh nếu ít hơn), ít nhất 12 từ mỗi cấp và mỗi chủ đề để chọn được ván 6 cặp. Mình soạn bản nháp từ các từ đã có trong 40 bài hiện tại; **grace rà nghĩa tiếng Việt** trước khi xuất bản.
+
+**Danh sách từ hợp lệ cho V2 (Đoán từ):** bảng của mình chỉ vài trăm từ, nếu chỉ chấp nhận từ trong bảng thì người chơi đoán đúng nghĩa tiếng Anh nhưng bị báo "không hợp lệ" rất bực. Đề xuất bản đầu **không kiểm tra từ điển**: chấp nhận mọi chuỗi 5 chữ cái, chỉ chấm màu. Nếu sau này cần, thêm danh sách từ hợp lệ có giấy phép mở (cần kiểm tra giấy phép).
+
+**Chi phí:** migration, vài điểm cuối API, tab admin, seed và test; ước tính **[Giả định]** 5 đến 8 việc nhỏ, gói trong G1. Không có chi phí hạ tầng mới.
+
+**Rủi ro app mobile cũ:** từ vựng là dữ liệu và điểm cuối riêng, **không** đổi `lessonSchema`, nên mobile cũ không hỏng (khác với đề xuất thêm `section` mới ở FEAT-018).
+
+**Phương án đã cân nhắc và loại:** (B) khai báo từ ngay trong từng bài ngữ pháp: từ rải rác, không lọc được theo cấp hay độ dài, dễ trùng; chỉ giữ ý tưởng đó dưới dạng bảng nối `lesson_vocab` tuỳ chọn.
+
+### 4.3 Nguồn dữ liệu từ vựng: nên lấy từ đâu (đã tra ngày 2026-12-21)
+Mình tra các nguồn công khai. **Chưa kiểm tra giấy phép bằng luật sư**; trước khi nhập số lượng lớn cần grace quyết định theo bảng dưới.
+| Nguồn | Có gì | Giấy phép / vấn đề | Đánh giá |
+|---|---|---|---|
+| Oxford 3000/5000 (Oxford Learner's Dictionaries) | Từ gắn cấp CEFR A1 đến C1, rất hợp trình độ | Có bản quyền, không phải dữ liệu mở (người dùng trên Stack Exchange cũng nêu như vậy) | **Không chép** |
+| English Profile wordlists | Từ theo CEFR | Có điều khoản riêng, không phải dữ liệu mở | Không chép; chỉ xem để đối chiếu cấp |
+| Sách từ vựng mở của Books4Languages (A1 đến B2) | Giáo trình từ vựng theo cấp, giấy phép Creative Commons | Cần xem giấy phép từng sách (có loại hạn chế dùng thương mại hoặc phải chia sẻ tương tự) | Dùng được làm tham khảo chủ đề và từ gợi ý sau khi đọc kỹ giấy phép |
+| Danh sách C1, C2 của Đại học Macedonia (PDF miễn phí) | Từ C1 và C2 | Chưa rõ giấy phép dùng lại | Chỉ tham khảo, để sau (C1/C2 chưa cần ở bản đầu) |
+| Từ điển Anh-Việt mở (kho `skypediacode/english-vietnamese-dictionary`, dựa trên MinhQND và Wiktionary) | Khoảng 106 nghìn mục từ, 177 nghìn nghĩa tiếng Việt, IPA, câu ví dụ, dạng SQLite | **CC BY-SA 4.0**: phải ghi công và **chia sẻ bản phái sinh theo cùng giấy phép**; dữ liệu gộp từ nhiều nguồn tự động nên nghĩa có thể không hợp người học | **Dùng để tra cứu và đối chiếu, không nhập nguyên khối**; nếu chép nghĩa vào bảng của app thì bảng đó có nguy cơ phải công khai theo CC BY-SA, cần grace quyết |
+| Tự soạn (mình soạn nháp, grace rà) | Đúng cấp, đúng nghĩa dùng trong bài, ngắn gọn cho thẻ game | Không vướng giấy phép của người khác | **Nguồn chính được đề xuất** |
+
+**Hướng giải quyết đề xuất.**
+1. Từ chọn bằng **danh sách do mình soạn** từ chính các bài hiện có (cấp theo bài) và tần suất thông dụng, không chép danh sách có bản quyền.
+2. **Nghĩa tiếng Việt do mình viết ngắn gọn** (1 đến 3 từ, hợp thẻ game), dùng từ điển mở và các bài học để đối chiếu; grace rà từng nghĩa.
+3. Nếu sau này muốn nạp số lượng lớn từ một nguồn CC BY-SA, **phải có ADR riêng** nói rõ nghĩa vụ ghi công và chia sẻ lại, và tách thành bảng riêng để không lẫn với nội dung do app soạn.
+4. Ghi nguồn (`source`) và người rà (`reviewed_by`) cho từng dòng để truy vết sau này.
 
 ## 5. Thiết kế
 ### 5.1 XP và streak
@@ -62,7 +112,7 @@ Render miễn phí tự ngủ và không dành cho production; ghép trận cầ
 | Rủi ro | Mức | Giảm |
 |---|---|---|
 | Nghĩa tiếng Việt sai | Cao | grace rà trước khi xuất bản, trạng thái duyệt như bài học |
-| Thiếu từ nên game lặp nhanh | Vừa | Bắt đầu 150 đến 200 từ, mở rộng theo chủ đề; V1 và V3 chọn ngẫu nhiên từ kho |
+| Thiếu từ nên game lặp nhanh | Vừa | Bắt đầu 200 đến 300 từ, mở rộng theo chủ đề; V1 và V3 chọn ngẫu nhiên từ kho |
 | Game thành cày XP | Vừa | Trần 20 XP/ngày từ game |
 | Mobile cũ hỏng vì loại nội dung mới | Vừa | Đường API riêng, hỗ trợ mobile trước khi bật cờ |
 | Mobile chưa kiểm thiết bị (R02) | Vừa | Làm web trước |
@@ -71,13 +121,14 @@ Render miễn phí tự ngủ và không dành cho production; ghép trận cầ
 ## 8. Giai đoạn đề xuất
 | Giai đoạn | Nội dung | Điều kiện bắt đầu | Kết quả đo được |
 |---|---|---|---|
-| **G1** | ADR nội dung từ vựng + loại `vocabulary` + CMS + 150 đến 200 từ mẫu (đã rà nghĩa) | grace duyệt ADR (Q-V1) | Từ vựng soạn, duyệt, xuất bản được ở `/admin`; app mobile cũ không hỏng |
+| **G1** | ADR nội dung từ vựng + loại `vocabulary` + CMS + 200 đến 300 từ mẫu (đã rà nghĩa) | grace duyệt ADR (Q-V1) | Từ vựng soạn, duyệt, xuất bản được ở `/admin`; app mobile cũ không hỏng |
 | **G2** | V1 lật thẻ (web), điểm cuối nhận kết quả, XP game có trần | G1 xong; XP lặp lại (FEAT-015 Q9) | Một ván lưu được, XP đúng, không cày được |
 | **G3** | V2 đoán từ và V3 tìm từ (web) | G2 xong | Mỗi game chơi hết một ván, kết quả đúng |
 | **G4** | Mobile cho cả ba game | Mobile đã kiểm thiết bị (R02) | Cùng kết quả web và mobile (hàm thuần dùng chung) |
 
 ## 9. Điều cần grace quyết (có đề xuất)
-- **Q-V1. Dữ liệu từ vựng.** Đề xuất: viết ADR, chọn hướng A (từ vựng đứng riêng theo chủ đề và cấp), mình soạn 150 đến 200 từ A1 đến A2 để grace rà nghĩa. Có cho viết ADR không?
+- **Q-V1. Bảng từ vựng riêng.** Đề xuất: **có**, một bảng `vocab_items` là nguồn duy nhất (mục 4.2). Có cho mình viết ADR không?
+- **Q-V5. Tiến độ làm đầu vào.** Đề xuất: theo **cấp độ** của người học (mức 3, mục 4.1), có chọn tay cấp khác; ôn theo từng từ (mức 4) để sau. Đồng ý không?
 - **Q-V2. Thứ tự game.** Đề xuất V1 (lật thẻ) trước vì ít dữ liệu nhất, rồi V2, V3.
 - **Q-V3. XP và streak từ game.** Đề xuất trần 20 XP/ngày từ game; ván hoàn chỉnh tính streak. Phụ thuộc Q9 và Q11 của FEAT-015.
 - **Q-V4. Danh sách từ.** grace có danh sách từ riêng muốn dùng không, hay mình soạn từ các bài hiện có?
@@ -85,7 +136,7 @@ Render miễn phí tự ngủ và không dành cho production; ghép trận cầ
 ## 10. Tiêu chí chấp nhận (khi làm)
 - AC-V1. Từ vựng soạn, duyệt, xuất bản ở `/admin` như bài học; bản nháp không hiện cho học viên.
 - AC-V2. V1: ghép đúng hai thẻ thì giữ mở, sai thì úp lại; hết cặp thì kết thúc và hiện số lượt.
-- AC-V3. V2: chấm màu đúng khi chữ lặp (ví dụ đáp án HOUSE, đoán SEEDS); từ ngoài danh sách bị báo không hợp lệ và không mất lượt; 6 lượt tối đa.
+- AC-V3. V2: chấm màu đúng khi chữ lặp (ví dụ đáp án HOUSE, đoán SEEDS); bản đầu chấp nhận mọi chuỗi 5 chữ cái (không kiểm tra từ điển); 6 lượt tối đa.
 - AC-V4. V3: nhận diện đúng từ ẩn chọn theo cả hai chiều (xuôi, ngược); bảng không chứa từ ẩn ngoài ý muốn; chữ cuối không cùng hàng, cột, đường chéo thì báo rõ.
 - AC-V5. XP do server tính, không vượt trần ngày (giờ Việt Nam), gửi lại cùng `clientAttemptId` không cộng trùng.
 - AC-V6. Ván bỏ giữa chừng không tính XP và streak.
