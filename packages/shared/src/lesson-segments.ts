@@ -15,6 +15,8 @@ const sectionWeight = (s: Section): number => {
       return s.rows.reduce((sum, row) => sum + row.reduce((n, c) => n + c.length, 0), 0);
     case "example":
       return s.en.length + s.vi.length + (s.note?.length ?? 0);
+    case "pronunciation":
+      return s.items.reduce((sum, e) => sum + e.word.length + e.ipa.length + (e.note?.length ?? 0), 0);
   }
 };
 
