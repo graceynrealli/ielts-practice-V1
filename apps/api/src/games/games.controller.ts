@@ -1,5 +1,5 @@
 import { Body, Controller, Param, Post, Req, UseGuards } from "@nestjs/common";
-import type { RoundCreated, RoundResult } from "@ielts/shared";
+import type { RoundCheckResult, RoundCreated, RoundResult } from "@ielts/shared";
 import { JwtAuthGuard, type AuthedRequest } from "../auth/jwt-auth.guard";
 import { GamesService } from "./games.service";
 
@@ -17,6 +17,12 @@ export class GamesController {
   @Post("rounds")
   start(@Req() request: AuthedRequest, @Body() body: unknown): Promise<RoundCreated> {
     return this.games.start(requireUserId(request), body);
+  }
+
+  /** Ghép chữ only: tells whether the letters placed for one word are right. */
+  @Post("rounds/:id/check")
+  check(@Req() request: AuthedRequest, @Param("id") id: string, @Body() body: unknown): Promise<RoundCheckResult> {
+    return this.games.check(requireUserId(request), id, body);
   }
 
   /** Ends a ván. The server re-checks the answers and decides the XP; sending it twice changes nothing. */

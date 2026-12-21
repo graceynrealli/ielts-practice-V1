@@ -20,6 +20,14 @@ export const roundCompleteSchema = z.object({
 });
 export type RoundComplete = z.infer<typeof roundCompleteSchema>;
 
+/** Ghép chữ: ask whether the letters placed into the empty slots of one word are right. */
+export const roundCheckSchema = z.object({
+  index: z.number().int().min(0).max(9),
+  letters: z.array(z.string().length(1)).max(12),
+});
+export type RoundCheck = z.infer<typeof roundCheckSchema>;
+export type RoundCheckResult = { correct: boolean };
+
 export type WordSearchRound = { size: number; cells: string[][]; words: string[] };
 
 export type RoundCreated =

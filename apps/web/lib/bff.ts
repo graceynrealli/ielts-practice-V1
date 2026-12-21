@@ -279,6 +279,13 @@ export const meProxyPath = (segments: readonly string[], search: string): string
   return `/me/${segments.map(encodeURIComponent).join("/")}${search}`;
 };
 
+/** Path under /api/games/... to the API path, with the same dot-segment rule as `meProxyPath`. */
+export const gamesProxyPath = (segments: readonly string[], search: string): string | null => {
+  if (segments.length === 0) return null;
+  for (const s of segments) if (s === "" || s === "." || s === ".." || s.includes("/") || s.includes("\\")) return null;
+  return `/games/${segments.map(encodeURIComponent).join("/")}${search}`;
+};
+
 /** Path under /api/admin/... to the API path, with the same dot-segment rule as `meProxyPath`. */
 export const adminProxyPath = (segments: readonly string[], search: string): string | null => {
   if (segments.length === 0) return null;

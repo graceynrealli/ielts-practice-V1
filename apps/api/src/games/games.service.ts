@@ -2,8 +2,8 @@ import { BadRequestException, ConflictException, Inject, Injectable, NotFoundExc
 import { randomUUID } from "node:crypto";
 import {
   DEFAULT_GAME_XP, applyDailyCap, buildGhepChu, buildMemoryDeck, buildWordSearch, createRng, gameXpFor, isGhepChuSolved,
-  learnerLevelFrom, pickWords, rememberRecent, roundCompleteSchema, roundStartSchema,
-  type GameKind, type GameWord, type GhepChuPuzzle, type RoundCreated, type RoundResult,
+  learnerLevelFrom, pickWords, rememberRecent, roundCheckSchema, roundCompleteSchema, roundStartSchema,
+  type GameKind, type GameWord, type GhepChuPuzzle, type RoundCheckResult, type RoundCreated, type RoundResult,
 } from "@ielts/shared";
 import { LessonsService } from "../lessons/lessons.service";
 import { STORE, type Store } from "../store/store";
@@ -52,6 +52,19 @@ export class GamesService {
     await this.games.createRound({ id: roundId, userId, game, wordIds: words.map((w) => w.id), seed });
     await this.games.markSeen(userId, rememberRecent([], words.map((w) => w.id), RECENT_LIMIT), new Date());
     return this.payload(roundId, game, words, seed);
+  }
+
+  /** Ghép chữ feedback: is this word right? Free to retry; only the final `complete` counts for XP. */
+  async check(userId: string, roundId: string, body: unknown): Promise<RoundCheckResult> {
+    const parsed = roundCheckSchema.safeParse(body);
+    if (!parsed.success) throw new BadRequestException("Invalid check");
+    const round = await this.games.getRound(userId, roundId);
+    if (!round || round.game !== "ghepchu") throw new NotFoundException();
+    const words = await this.games.getWordsByIds(round.wordIds);
+    const word = words[parsed.data.index];
+    const puzzle = puzzlesFor(words, round.seed)[parsed.data.index];
+    if (!word || !puzzle) throw new NotFoundException();
+    return { correct: isGhepChuSolved(puzzle, word.word, parsed.data.letters) };
   }
 
   async complete(userId: string, roundId: string, body: unknown): Promise<RoundResult> {
