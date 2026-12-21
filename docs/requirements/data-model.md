@@ -77,7 +77,7 @@ Một dòng (`id = 1`): `easy_xp`, `medium_xp`, `hard_xp`, `row_version`, `updat
 1. Một dòng `level_progress` cho mỗi (người, bài, mức); XP chỉ trao khi dòng chuyển sang `passed` lần đầu.
 2. `highest_difficulty` và `level_progress.status = passed` không bao giờ hạ.
 3. `attempts` không bao giờ bị sửa sau khi tạo (chỉ thêm).
-4. Xóa `users` xóa dây chuyền `progress`, `attempts`, `level_progress`, `refresh_tokens`, `user_roles`, `password_credentials`. **[Giả định]** Chưa có chức năng "xóa tài khoản" cho người dùng; cần trước khi lên store (BRD ngoài phạm vi).
+4. Xóa `users` xóa dây chuyền `progress`, `attempts`, `level_progress`, `refresh_tokens`, `user_roles`, `password_credentials`. Chưa có nút "xóa tài khoản" trong app; hiện xóa theo yêu cầu qua email (trang `/privacy`) bằng thao tác thủ công trên DB. Cần chức năng tự phục vụ trước khi lên store.
 5. Bài xuất bản: tối đa một `lesson_versions.status = published` cho mỗi bài; bản cũ thành `superseded`.
 6. `content` luôn qua zod + `lessonContentIssues` trước khi lưu.
 
@@ -87,7 +87,7 @@ Một dòng (`id = 1`): `easy_xp`, `medium_xp`, `hard_xp`, `row_version`, `updat
 | Web: cookie httpOnly `path=/api` | token | access và refresh token (do BFF đặt, JavaScript không đọc) |
 | Web: cookie `ielts_s` `path=/` | đánh dấu | cho middleware biết đã đăng nhập, không chứa bí mật |
 | Web: localStorage | tiến độ khách, XP khách (`GuestLevel`), hàng đợi kết quả chờ gửi, cài đặt âm thanh/chuyển động | xem `packages/shared` (`merge.ts`, `sound.ts`, `xp.ts`) |
-| Mobile | cùng loại dữ liệu bằng lưu trữ riêng của Expo | **[Giả định]** token dùng kho an toàn của Expo; cần kiểm trong `apps/mobile/lib` |
+| Mobile | cùng loại dữ liệu bằng lưu trữ riêng của Expo | token lưu bằng `expo-secure-store` (`apps/mobile/lib/token-store.ts`); dữ liệu khác qua `lib/storage.ts` |
 
 ## 5. Cấu trúc nội dung bài (jsonb)
 Xem `docs/content-schema.md`. Tóm tắt:

@@ -217,7 +217,7 @@ Bảng truy vết yêu cầu -> tính năng -> kiểm thử ở [test-plan.md](t
 2. Nhật ký kiểm toán chưa ghi chi tiết thay đổi (FR-65).
 3. `user.manage` và `role.manage` hiện gần như tương đương quyền quản trị.
 4. Cache nội dung có thể lệch vài chục giây khi chạy nhiều instance API.
-5. Chưa có chức năng xóa tài khoản cho người dùng (cần trước khi lên store).
+5. Chưa có chức năng tự xóa tài khoản trong app; hiện xóa theo yêu cầu qua email (cần trước khi lên store).
 6. Mobile chưa kiểm trên thiết bị, chưa có cổng đăng nhập, âm thanh, Cài đặt.
 7. `/privacy` còn thiếu email liên hệ.
 8. Chưa có e2e trình duyệt trong CI.
