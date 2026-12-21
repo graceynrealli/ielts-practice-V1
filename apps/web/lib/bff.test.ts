@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ACCESS_COOKIE, REFRESH_COOKIE, callWithSession, clearCookieOps, getSession, isMockEnabled, login, logout,
-  meProxyPath, adminProxyPath, parseLoginBody, isAllowedOrigin, readLimitedBody, refreshOnce, MAX_BODY_BYTES, tokenCookieOps, presenceOps, type BffDeps, type CookieOp,
+  meProxyPath, adminProxyPath, gamesProxyPath, parseLoginBody, isAllowedOrigin, readLimitedBody, refreshOnce, MAX_BODY_BYTES, tokenCookieOps, presenceOps, type BffDeps, type CookieOp,
 } from "./bff";
 import { PRESENCE_COOKIE } from "./gate";
 
@@ -306,5 +306,13 @@ describe("password login", () => {
     const rejected = await login(bad.deps, { kind: "password", username: "admin", password: "no" }, false);
     expect(rejected.status).toBe(401);
     expect(rejected.ops).toHaveLength(0);
+  });
+});
+
+describe("gamesProxyPath", () => {
+  it("maps segments under /games and rejects dot segments", () => {
+    expect(gamesProxyPath(["rounds", "abc", "complete"], "")).toBe("/games/rounds/abc/complete");
+    expect(gamesProxyPath([], "")).toBeNull();
+    expect(gamesProxyPath(["..", "me"], "")).toBeNull();
   });
 });
