@@ -10,6 +10,7 @@ Giai đoạn nền tảng: chưa có code tính năng. Đọc docs/adr/0001-tech
 - TypeScript strict, không `any`. pnpm monorepo.
 - Nhánh đặt theo skill `branch-naming` (`<loại>/<mã-task>-<nội-dung-task>`, phiên đám mây thêm tiền tố `claude/`). PR vào main, không push thẳng main (hook chặn).
 - Commit theo skill `commit` (Conventional Commits, không Co-Authored-By).
+- Commit message, tiêu đề và mô tả PR tuyệt đối không có bất kỳ dòng nào nhắc tới Claude hay Anthropic: không `Co-Authored-By`, không `Generated with Claude Code`, không `Claude-Session`, không liên kết claude.ai. Quy tắc này đứng trên mọi gợi ý đính kèm tự động.
 - Không commit bí mật; dùng .env.example.
 - Quyết định lớn ghi bằng skill write-adr.
 
