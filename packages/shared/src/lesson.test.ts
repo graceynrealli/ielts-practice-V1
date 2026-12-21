@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { lessonSchema } from "./lesson";
@@ -239,5 +239,22 @@ describe("pronunciation content", () => {
         items: [{ sentence: "I like it", answerIndex: 1, audio: "ipa/like", explanation: "e" }] },
     ] });
     expect(r.success).toBe(true);
+  });
+});
+
+describe("audio ids used by lessons", () => {
+  it("point at files that exist in apps/web/public/audio", () => {
+    const audioDir = join(__dirname, "../../../apps/web/public/audio");
+    const missing: string[] = [];
+    const visit = (value: unknown): void => {
+      if (Array.isArray(value)) return value.forEach(visit);
+      if (typeof value !== "object" || value === null) return;
+      for (const [key, v] of Object.entries(value)) {
+        if (key === "audio" && typeof v === "string" && !existsSync(join(audioDir, `${v}.mp3`))) missing.push(v);
+        else visit(v);
+      }
+    };
+    for (const file of files) visit(JSON.parse(readFileSync(join(lessonsDir, file), "utf8")));
+    expect(missing).toEqual([]);
   });
 });
