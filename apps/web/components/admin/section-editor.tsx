@@ -62,6 +62,8 @@ const SectionBody = ({ section, onChange }: { section: Section; onChange: (s: Se
           <Field name="note" label="Ghi chú (tùy chọn)" value={section.note ?? ""} onChange={(v) => onChange(optional(section, "note", v))} />
         </>
       );
+    case "pronunciation":
+      return <p className="muted">Khối phát âm chưa có mẫu soạn trong trang này; sửa bằng JSON.</p>;
     case "tip":
       return (
         <>

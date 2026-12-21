@@ -67,6 +67,18 @@ export function SectionView({ section }: { section: Section }) {
           {section.note ? <InlineText text={section.note} style={styles.note} /> : null}
         </View>
       );
+    case "pronunciation":
+      return (
+        <View style={styles.block}>
+          {section.title ? <Text style={styles.heading} accessibilityRole="header">{section.title}</Text> : null}
+          {section.items.map((item, i) => (
+            <View key={i} style={styles.example}>
+              <Text style={styles.en}>{item.word}  /{item.ipa}/</Text>
+              {item.note ? <InlineText text={item.note} style={styles.note} /> : null}
+            </View>
+          ))}
+        </View>
+      );
     case "tip": {
       const warning = section.kind === "warning";
       const label = warning ? "Lưu ý" : "Mẹo";
