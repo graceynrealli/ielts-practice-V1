@@ -1,0 +1,30 @@
+# FEAT-018: chỉ thay đổi schema JSON của bài. Không thêm endpoint. Bản nháp.
+openapi: 3.0.3
+info: { title: IELTS app - FEAT-018 lesson schema delta, version: 0.0.1-draft }
+paths: {}
+components:
+  schemas:
+    PronunciationSection:
+      description: Khối mới trong Lesson.sections (thêm vào oneOf cùng text, table, example, tip).
+      type: object
+      required: [type, items]
+      properties:
+        type: { type: string, enum: [pronunciation] }
+        title: { type: string, minLength: 1 }
+        items:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [word, ipa]
+            properties:
+              symbol: { type: string, description: "Một ký hiệu trong 44 âm, vd θ" }
+              word: { type: string, minLength: 1 }
+              ipa: { type: string, description: "Phiên âm không kèm dấu gạch chéo; chỉ ký tự trong tập IPA cho phép, ˈ ˌ ː" }
+              audio: { type: string, pattern: '^ipa/[a-z0-9-]+$', description: "Mã file, trỏ tới /audio/<mã>.mp3" }
+              note: { type: string, description: "Mẹo tiếng Việt" }
+    AudioField:
+      description: Trường tùy chọn thêm vào mục (item) của bài tập choice và tap. Chấm điểm không đổi.
+      type: object
+      properties:
+        audio: { type: string, pattern: '^ipa/[a-z0-9-]+$' }
