@@ -26,6 +26,8 @@ COPY packages/shared packages/shared
 COPY apps/api apps/api
 # The API loads lessons at runtime from <repo root>/content/lessons (see apps/api/src/config.ts).
 COPY content/lessons content/lessons
+# Word game vocabulary, seeded into the database by docker-start.sh.
+COPY content/vocab content/vocab
 
 RUN pnpm --filter @ielts/shared build && pnpm --filter @ielts/api build
 
