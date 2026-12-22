@@ -27,6 +27,14 @@
 /* ghép chữ */
 .gm-meaning { padding: 12px; font-size: 1.3rem; font-weight: 900; text-align: center; background: #fff; border: 3px solid var(--gm-ink); border-radius: 16px; }
 .gm-slots, .gm-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+/* The word stays on one line even on a 360px screen: slots shrink instead of wrapping. */
+.gm-slots { flex-wrap: nowrap; gap: 6px; }
+.gm-slots .gm-slot { flex: 1 1 0; width: 0; min-width: 0; max-width: 48px; }
+.gm-status { min-height: 1.5em; font-weight: 900; text-align: center; }
+.gm-skip { min-height: 44px; font: inherit; color: var(--gm-ink); text-decoration: underline; background: none; border: 0; cursor: pointer; }
+.gm-skip[disabled] { opacity: .4; cursor: default; }
+.gm-bar.gm-progress > span { width: 100%; animation: none; transition: transform .3s; }
+.gm-missed { display: grid; gap: 4px; padding: 0; list-style: none; }
 .gm-slot, .gm-tile { width: 48px; height: 56px; padding: 0; font: inherit; font-size: 1.5rem; font-weight: 900; text-transform: uppercase; color: var(--gm-ink); background: #fff; border: 3px solid var(--gm-ink); border-radius: 12px; }
 .gm-slot[data-fixed="true"] { background: var(--gm-yellow); }
 .gm-slot[data-empty="true"] { background: transparent; border-style: dashed; }
@@ -36,7 +44,8 @@
 .gm-slots[data-state="wrong"] { animation: gm-shake .4s; }
 .gm-slots[data-state="right"] .gm-slot { background: var(--gm-mint); animation: gm-wave .5s both; }
 .gm-slots[data-state="right"] .gm-slot:nth-child(2) { animation-delay: .06s; } .gm-slots[data-state="right"] .gm-slot:nth-child(3) { animation-delay: .12s; }
-.gm-slots[data-state="right"] .gm-slot:nth-child(4) { animation-delay: .18s; } .gm-slots[data-state="right"] .gm-slot:nth-child(5) { animation-delay: .24s; }
+.gm-slots[data-state="right"] .gm-slot:nth-child(4) { animation-delay: .18s; } .gm-slots[data-state="right"] .gm-slot:nth-child(5) { animation-delay: .24s; } .gm-slots[data-state="right"] .gm-slot:nth-child(6) { animation-delay: .3s; }
+.gm-slots[data-state="right"] .gm-slot:nth-child(7) { animation-delay: .36s; } .gm-slots[data-state="right"] .gm-slot:nth-child(8) { animation-delay: .42s; }
 
 /* tìm từ */
 .gm-ws { display: grid; gap: 3px; touch-action: none; user-select: none; }

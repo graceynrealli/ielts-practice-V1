@@ -22,7 +22,7 @@ Liên quan: [FEAT-014](../FEAT-014-practice-difficulty/spec.md) (XP), [FEAT-015]
 | Mã | Game | Cách chơi | Dữ liệu cần |
 |---|---|---|---|
 | V1 | **Lật thẻ ghép cặp** | 12 thẻ (6 từ Anh và 6 nghĩa Việt), lật hai thẻ để ghép, đếm lượt | Cặp `từ - nghĩa` |
-| V2 | **Ghép chữ** (thay Đoán từ kiểu Wordle theo ý grace 2026-12-22) | Hiện nghĩa tiếng Việt, lộ sẵn khoảng 40% chữ, người chơi chạm các chữ cái trong khay (có thêm 2 chữ nhiễu) để điền ô còn thiếu; 3 từ một ván | Từ 4 đến 8 chữ cái kèm nghĩa; không cần danh sách từ hợp lệ |
+| V2 | **Ghép chữ** (thay Đoán từ kiểu Wordle theo ý grace 2026-12-22) | Hiện nghĩa tiếng Việt, lộ sẵn khoảng 40% chữ, người chơi chạm các chữ cái trong khay (có thêm 2 chữ nhiễu) để điền ô còn thiếu; 10 từ một ván | Từ 4 đến 8 chữ cái kèm nghĩa; không cần danh sách từ hợp lệ |
 | V3 | **Tìm từ trong bảng chữ** | Bảng 7x7, chạm chữ đầu và chữ cuối của từ ẩn (ngang, dọc, chéo, xuôi hoặc ngược) | 4 đến 6 từ ngắn kèm nghĩa; bảng tạo bằng hàm thuần và kiểm tra không có từ ẩn ngoài ý muốn |
 
 Yêu cầu chung: dùng `packages/shared` cho luật chơi (ghép cặp, chấm lượt đoán, sinh bảng, tính điểm) để web và mobile ra cùng kết quả; có âm thanh và pháo giấy của FEAT-015; chơi được bằng bàn phím trên web; có cờ bật/tắt tính năng.
@@ -161,7 +161,8 @@ Render miễn phí tự ngủ và không dành cho production; ghép trận cầ
 ## 11. Phần thưởng và chơi tiếp (grace duyệt 2026-12-22)
 
 - Hoàn thành một ván được XP nhỏ: Lật thẻ theo số lượt (1 đến 6 XP), Ghép chữ và Tìm từ 1 XP mỗi từ. **[Giả định]**, chỉnh ở `/admin/xp` sau này.
-- **Trần 20 XP mỗi ngày từ game** theo ngày địa phương của người chơi; hết trần vẫn chơi tiếp được, chỉ không thêm XP. Ván bỏ dở hoặc quá nhanh (dưới 1 giây mỗi từ) không có XP.
+- **Ghép chữ: 10 từ một ván** (góp ý người dùng 2026-12-22, trước đó 3 từ; khoảng 4 đến 5 phút **[Giả định]**). Kẹt một từ thì "Bỏ qua": từ đó không có XP, các từ giải đúng vẫn được 1 XP mỗi từ (server chấm lại). Đáp án các từ chưa giải chỉ hiện ở màn kết quả, sau khi ván đã đóng. Tải lại trang thì chơi tiếp ván đang dở trong cùng tab (tối đa 50 phút).
+- **Trần 20 XP mỗi ngày từ game** theo ngày địa phương của người chơi; hết trần vẫn chơi tiếp được, chỉ không thêm XP. Ván bỏ dở (chưa đi hết các từ) hoặc quá nhanh (dưới 1 giây mỗi từ giải được) không có XP.
 - "Ván mới" luôn chia từ **khác**: server nhớ 30 từ gần nhất của mỗi người và tránh chúng; hết từ mới thì lấy từ lâu chưa gặp nhất. Chơi lại đúng bộ từ cũ chỉ dành cho thử thách qua liên kết sau này.
 - Bảng `game_rounds` ghi từng ván (người chơi, game, từ đã chia, kết quả, XP); `game_word_seen` ghi từ đã gặp.
 - Đã làm: bảng từ vựng và 210 từ (#101), logic chung (#103), API ván chơi (#105), giao diện web 3 game (#108).

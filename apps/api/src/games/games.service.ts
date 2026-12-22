@@ -9,7 +9,8 @@ import { LessonsService } from "../lessons/lessons.service";
 import { STORE, type Store } from "../store/store";
 import { GAMES_STORE, type GamesStore, type RoundRow } from "./games-store";
 
-const WORD_COUNT: Record<GameKind, number> = { memory: 6, ghepchu: 3, wordsearch: 5 };
+/** Ghép chữ cannot go past 10: the answer and check schemas stop there. */
+const WORD_COUNT: Record<GameKind, number> = { memory: 6, ghepchu: 10, wordsearch: 5 };
 const LENGTH: Record<GameKind, { min: number; max: number }> = { memory: { min: 3, max: 12 }, ghepchu: { min: 4, max: 8 }, wordsearch: { min: 3, max: 7 } };
 const GRID_SIZE = 8;
 const RECENT_LIMIT = 30;
@@ -26,6 +27,16 @@ export const localDayStart = (now: Date, tzOffsetMinutes: number): Date => {
 const puzzlesFor = (words: readonly GameWord[], seed: number): GhepChuPuzzle[] => {
   const rng = createRng(seed + 1);
   return words.map((w) => buildGhepChu(w, rng));
+};
+
+/** Ghép chữ words whose submitted letters do not solve the stored puzzle. */
+const unsolvedWords = (words: readonly GameWord[], seed: number, answers: readonly string[][] = []): GameWord[] => {
+  const puzzles = puzzlesFor(words, seed);
+  return words.filter((w, i) => {
+    const puzzle = puzzles[i];
+    const filled = answers[i];
+    return puzzle === undefined || filled === undefined || !isGhepChuSolved(puzzle, w.word, filled);
+  });
 };
 
 @Injectable()
@@ -79,9 +90,11 @@ export class GamesService {
     const wordsDone = this.countDone(round, words, input);
     const total = words.length;
     const completed = wordsDone === total;
-    const tooFast = input.durationMs < total * MIN_MS_PER_WORD;
-    const earned = completed && !tooFast ? gameXpFor(round.game, { completed, wordsDone, moves: input.moves }) : 0;
-    const reason = !completed ? "incomplete" : tooFast ? "too_fast" : null;
+    // Ghép chữ lets the learner skip a stuck word, so each solved word pays; the other games are all or nothing.
+    const counts = round.game === "ghepchu" ? wordsDone > 0 : completed;
+    const tooFast = input.durationMs < wordsDone * MIN_MS_PER_WORD;
+    const earned = counts && !tooFast ? gameXpFor(round.game, { completed: counts, wordsDone, moves: input.moves }) : 0;
+    const reason = !counts ? "incomplete" : tooFast ? "too_fast" : null;
     const result = await this.games.completeRound(
       userId, roundId,
       { wordsDone, moves: input.moves ?? null, durationMs: input.durationMs, xpEarned: earned, reason, completedAt: now },
@@ -93,6 +106,8 @@ export class GamesService {
       roundId, completed: saved.wordsDone === total, wordsDone: saved.wordsDone, wordsTotal: total,
       xpEarned: saved.xpEarned, xpAwarded: saved.xpAwarded, dailyXpToday: result.xpToday, dailyCap: DEFAULT_GAME_XP.dailyCap,
       ...(saved.reason === "too_fast" || saved.reason === "incomplete" ? { reason: saved.reason } : {}),
+      // Safe to reveal now: the round is closed, so these words can no longer pay in it.
+      ...(round.game === "ghepchu" ? { missed: unsolvedWords(words, round.seed, input.answers).map(({ word, meaningVi }) => ({ word, meaningVi })) } : {}),
     };
   }
 
@@ -111,12 +126,7 @@ export class GamesService {
       const found = new Set(input.foundWords ?? []);
       return words.filter((w) => found.has(w.word)).length;
     }
-    const puzzles = puzzlesFor(words, round.seed);
-    return words.filter((w, i) => {
-      const puzzle = puzzles[i];
-      const filled = input.answers?.[i];
-      return puzzle !== undefined && filled !== undefined && isGhepChuSolved(puzzle, w.word, filled);
-    }).length;
+    return words.length - unsolvedWords(words, round.seed, input.answers).length;
   }
 }
 

@@ -79,7 +79,7 @@ describe("games API", () => {
   });
   it("ghép chữ: right letters pay 1 XP per word, wrong letters pay nothing", async () => {
     const round = (await start("ghepchu")).body as Extract<RoundCreated, { game: "ghepchu" }>;
-    expect(round.puzzles).toHaveLength(3);
+    expect(round.puzzles).toHaveLength(10);
     const wrong = await complete(round.roundId, { answers: round.puzzles.map((p) => p.slots.filter((s) => s === null).map(() => "z")) });
     expect(wrong.body).toMatchObject({ completed: false, xpAwarded: 0 });
   });
@@ -90,7 +90,35 @@ describe("games API", () => {
       return [...word].filter((_, i) => p.slots[i] === null);
     });
     const done = await complete(round.roundId, { answers });
-    expect(done.body).toMatchObject({ completed: true, wordsDone: 3, xpEarned: 3, xpAwarded: 3 });
+    expect(done.body).toMatchObject({ completed: true, wordsDone: 10, xpEarned: 10, xpAwarded: 10 });
+    expect((done.body as { missed?: unknown }).missed).toEqual([]);
+  });
+  const solve = (round: Extract<RoundCreated, { game: "ghepchu" }>, solved: number) =>
+    round.puzzles.map((p, i) => (i < solved ? [...p.meaningVi.replace("nghĩa ", "")].filter((_, j) => p.slots[j] === null) : []));
+
+  it("ghép chữ: skipped words still pay for the solved ones and are revealed after the ván ends", async () => {
+    const round = (await start("ghepchu")).body as Extract<RoundCreated, { game: "ghepchu" }>;
+    const done = await complete(round.roundId, { answers: solve(round, 7) });
+    expect(done.body).toMatchObject({ completed: false, wordsDone: 7, wordsTotal: 10, xpAwarded: 7 });
+    expect(done.body).not.toHaveProperty("reason");
+    const missed = (done.body as { missed: { word: string; meaningVi: string }[] }).missed;
+    expect(missed.map((m) => m.meaningVi)).toEqual(round.puzzles.slice(7).map((p) => p.meaningVi));
+    expect(missed.every((m) => m.meaningVi === `nghĩa ${m.word}`)).toBe(true);
+  });
+  it("ghép chữ: revealed words cannot be sent back for more XP", async () => {
+    const round = (await start("ghepchu")).body as Extract<RoundCreated, { game: "ghepchu" }>;
+    await complete(round.roundId, { answers: solve(round, 0) });
+    const again = await complete(round.roundId, { answers: solve(round, 10) });
+    expect(again.body).toMatchObject({ wordsDone: 0, xpAwarded: 0, reason: "incomplete" });
+  });
+  it("ghép chữ: the minimum time counts solved words, not skipped ones", async () => {
+    const round = (await start("ghepchu")).body as Extract<RoundCreated, { game: "ghepchu" }>;
+    const done = await complete(round.roundId, { answers: solve(round, 2), durationMs: 5000 });
+    expect(done.body).toMatchObject({ wordsDone: 2, xpAwarded: 2 });
+  });
+  it("other games reveal nothing", async () => {
+    const round = (await start("wordsearch")).body as Extract<RoundCreated, { game: "wordsearch" }>;
+    expect((await complete(round.roundId, { foundWords: [] })).body).not.toHaveProperty("missed");
   });
   it("ghép chữ check: tells right from wrong letters and is limited to the owner and the game", async () => {
     const round = (await start("ghepchu")).body as Extract<RoundCreated, { game: "ghepchu" }>;

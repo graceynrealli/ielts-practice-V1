@@ -48,4 +48,6 @@ export type RoundResult = {
   dailyCap: number;
   /** Set when the result was not counted, e.g. "too_fast". */
   reason?: "too_fast" | "incomplete";
+  /** Ghép chữ: the words not solved, revealed only once the ván is closed. */
+  missed?: { word: string; meaningVi: string }[];
 };
