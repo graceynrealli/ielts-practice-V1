@@ -61,11 +61,14 @@ pnpm --filter @ielts/api vocab:seed --publish
 trap 'trap - EXIT INT TERM; kill 0 2>/dev/null || true' EXIT INT TERM
 
 PORT="$API_PORT" pnpm --filter @ielts/api start &
+api_pid=$!
 pnpm --filter @ielts/web dev --port "$WEB_PORT" &
+web_pid=$!
 
 if [[ -z "${NO_OPEN:-}" ]] && command -v xdg-open >/dev/null; then
   (curl -s --retry "$WAIT_SECONDS" --retry-delay 1 --retry-all-errors -o /dev/null "$WEB_URL_LOCAL" \
     && xdg-open "$WEB_URL_LOCAL" >/dev/null 2>&1) &
 fi
 
-wait -n
+# Only the servers: the browser opener also runs in the background and exits early.
+wait -n "$api_pid" "$web_pid"
