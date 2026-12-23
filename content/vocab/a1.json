@@ -104,7 +104,7 @@
       "pos": "n",
       "meaningVi": "quả nho",
       "topic": "food",
-      "exampleEn": "These grapes are sweet."
+      "exampleEn": "This grape is sweet."
     },
     {
       "word": "pizza",
@@ -349,7 +349,7 @@
       "pos": "n",
       "meaningVi": "con rắn",
       "topic": "animals",
-      "exampleEn": "I am afraid of snakes."
+      "exampleEn": "I am afraid of that snake."
     },
     {
       "word": "sheep",
@@ -461,7 +461,7 @@
       "pos": "n",
       "meaningVi": "bàn tay",
       "topic": "body",
-      "exampleEn": "Wash your hands."
+      "exampleEn": "Give me your hand."
     },
     {
       "word": "foot",
@@ -720,7 +720,7 @@
       "pos": "v",
       "meaningVi": "nấu ăn",
       "topic": "daily",
-      "exampleEn": "My mother cooks dinner."
+      "exampleEn": "My mother can cook well."
     },
     {
       "word": "swim",
@@ -769,7 +769,7 @@
       "pos": "v",
       "meaningVi": "lái xe",
       "topic": "daily",
-      "exampleEn": "He drives to work."
+      "exampleEn": "I can drive a car."
     },
     {
       "word": "paint",
@@ -868,6 +868,1294 @@
       "meaningVi": "hài hước",
       "topic": "feelings",
       "exampleEn": "He is very funny."
+    },
+    {
+      "word": "parent",
+      "pos": "n",
+      "meaningVi": "bố hoặc mẹ",
+      "topic": "family",
+      "exampleEn": "A parent must be patient."
+    },
+    {
+      "word": "son",
+      "pos": "n",
+      "meaningVi": "con trai",
+      "topic": "family",
+      "exampleEn": "Their son is five."
+    },
+    {
+      "word": "daughter",
+      "pos": "n",
+      "meaningVi": "con gái",
+      "topic": "family",
+      "exampleEn": "Her daughter likes music."
+    },
+    {
+      "word": "grandma",
+      "pos": "n",
+      "meaningVi": "bà",
+      "topic": "family",
+      "exampleEn": "My grandma tells stories."
+    },
+    {
+      "word": "grandpa",
+      "pos": "n",
+      "meaningVi": "ông",
+      "topic": "family",
+      "exampleEn": "My grandpa reads the paper."
+    },
+    {
+      "word": "husband",
+      "pos": "n",
+      "meaningVi": "chồng",
+      "topic": "family",
+      "exampleEn": "Her husband is a doctor."
+    },
+    {
+      "word": "wife",
+      "pos": "n",
+      "meaningVi": "vợ",
+      "topic": "family",
+      "exampleEn": "His wife works here."
+    },
+    {
+      "word": "cousin",
+      "pos": "n",
+      "meaningVi": "anh chị em họ",
+      "topic": "family",
+      "exampleEn": "My cousin lives near us."
+    },
+    {
+      "word": "twin",
+      "pos": "n",
+      "meaningVi": "anh chị em sinh đôi",
+      "topic": "family",
+      "exampleEn": "I have a twin sister."
+    },
+    {
+      "word": "boy",
+      "pos": "n",
+      "meaningVi": "cậu bé",
+      "topic": "family",
+      "exampleEn": "The boy is running."
+    },
+    {
+      "word": "girl",
+      "pos": "n",
+      "meaningVi": "cô bé",
+      "topic": "family",
+      "exampleEn": "The girl has a red bag."
+    },
+    {
+      "word": "egg",
+      "pos": "n",
+      "meaningVi": "quả trứng",
+      "topic": "food",
+      "exampleEn": "I eat an egg for breakfast."
+    },
+    {
+      "word": "banana",
+      "pos": "n",
+      "meaningVi": "quả chuối",
+      "topic": "food",
+      "exampleEn": "This banana is yellow."
+    },
+    {
+      "word": "tea",
+      "pos": "n",
+      "meaningVi": "trà",
+      "topic": "food",
+      "exampleEn": "Would you like some tea?"
+    },
+    {
+      "word": "coffee",
+      "pos": "n",
+      "meaningVi": "cà phê",
+      "topic": "food",
+      "exampleEn": "He drinks coffee every morning."
+    },
+    {
+      "word": "noodle",
+      "pos": "n",
+      "meaningVi": "sợi mì",
+      "topic": "food",
+      "exampleEn": "There is a long noodle in my bowl."
+    },
+    {
+      "word": "carrot",
+      "pos": "n",
+      "meaningVi": "cà rốt",
+      "topic": "food",
+      "exampleEn": "The rabbit eats a carrot."
+    },
+    {
+      "word": "potato",
+      "pos": "n",
+      "meaningVi": "khoai tây",
+      "topic": "food",
+      "exampleEn": "I want a fried potato."
+    },
+    {
+      "word": "tomato",
+      "pos": "n",
+      "meaningVi": "cà chua",
+      "topic": "food",
+      "exampleEn": "This tomato is very red."
+    },
+    {
+      "word": "butter",
+      "pos": "n",
+      "meaningVi": "bơ (làm từ sữa)",
+      "topic": "food",
+      "exampleEn": "Put some butter on the bread."
+    },
+    {
+      "word": "cheese",
+      "pos": "n",
+      "meaningVi": "phô mai",
+      "topic": "food",
+      "exampleEn": "I like cheese on pizza."
+    },
+    {
+      "word": "chicken",
+      "pos": "n",
+      "meaningVi": "thịt gà",
+      "topic": "food",
+      "exampleEn": "We have chicken for dinner."
+    },
+    {
+      "word": "pork",
+      "pos": "n",
+      "meaningVi": "thịt lợn",
+      "topic": "food",
+      "exampleEn": "My family often eats pork."
+    },
+    {
+      "word": "beef",
+      "pos": "n",
+      "meaningVi": "thịt bò",
+      "topic": "food",
+      "exampleEn": "This beef soup is hot."
+    },
+    {
+      "word": "salt",
+      "pos": "n",
+      "meaningVi": "muối",
+      "topic": "food",
+      "exampleEn": "Do not add more salt."
+    },
+    {
+      "word": "pepper",
+      "pos": "n",
+      "meaningVi": "hạt tiêu",
+      "topic": "food",
+      "exampleEn": "I put pepper in the soup."
+    },
+    {
+      "word": "corn",
+      "pos": "n",
+      "meaningVi": "bắp ngô",
+      "topic": "food",
+      "exampleEn": "The corn is sweet."
+    },
+    {
+      "word": "bean",
+      "pos": "n",
+      "meaningVi": "hạt đậu",
+      "topic": "food",
+      "exampleEn": "I found a green bean."
+    },
+    {
+      "word": "kitchen",
+      "pos": "n",
+      "meaningVi": "phòng bếp",
+      "topic": "home",
+      "exampleEn": "Mum is in the kitchen."
+    },
+    {
+      "word": "bedroom",
+      "pos": "n",
+      "meaningVi": "phòng ngủ",
+      "topic": "home",
+      "exampleEn": "My bedroom is small."
+    },
+    {
+      "word": "bathroom",
+      "pos": "n",
+      "meaningVi": "phòng tắm",
+      "topic": "home",
+      "exampleEn": "The bathroom is upstairs."
+    },
+    {
+      "word": "garden",
+      "pos": "n",
+      "meaningVi": "khu vườn",
+      "topic": "home",
+      "exampleEn": "We grow flowers in the garden."
+    },
+    {
+      "word": "window",
+      "pos": "n",
+      "meaningVi": "cửa sổ",
+      "topic": "home",
+      "exampleEn": "Please open the window."
+    },
+    {
+      "word": "bed",
+      "pos": "n",
+      "meaningVi": "cái giường",
+      "topic": "home",
+      "exampleEn": "The cat is on my bed."
+    },
+    {
+      "word": "mirror",
+      "pos": "n",
+      "meaningVi": "cái gương",
+      "topic": "home",
+      "exampleEn": "Look in the mirror."
+    },
+    {
+      "word": "fridge",
+      "pos": "n",
+      "meaningVi": "tủ lạnh",
+      "topic": "home",
+      "exampleEn": "The milk is in the fridge."
+    },
+    {
+      "word": "stair",
+      "pos": "n",
+      "meaningVi": "bậc thang",
+      "topic": "home",
+      "exampleEn": "Sit on the bottom stair."
+    },
+    {
+      "word": "key",
+      "pos": "n",
+      "meaningVi": "chìa khóa",
+      "topic": "home",
+      "exampleEn": "I cannot find my key."
+    },
+    {
+      "word": "cup",
+      "pos": "n",
+      "meaningVi": "cái tách",
+      "topic": "home",
+      "exampleEn": "This cup is full."
+    },
+    {
+      "word": "plate",
+      "pos": "n",
+      "meaningVi": "cái đĩa",
+      "topic": "home",
+      "exampleEn": "Put the cake on a plate."
+    },
+    {
+      "word": "bowl",
+      "pos": "n",
+      "meaningVi": "cái bát",
+      "topic": "home",
+      "exampleEn": "She has a bowl of rice."
+    },
+    {
+      "word": "spoon",
+      "pos": "n",
+      "meaningVi": "cái thìa",
+      "topic": "home",
+      "exampleEn": "I need a spoon."
+    },
+    {
+      "word": "fork",
+      "pos": "n",
+      "meaningVi": "cái nĩa",
+      "topic": "home",
+      "exampleEn": "Use your fork, please."
+    },
+    {
+      "word": "knife",
+      "pos": "n",
+      "meaningVi": "con dao",
+      "topic": "home",
+      "exampleEn": "Be careful with that knife."
+    },
+    {
+      "word": "pillow",
+      "pos": "n",
+      "meaningVi": "cái gối",
+      "topic": "home",
+      "exampleEn": "My pillow is soft."
+    },
+    {
+      "word": "blanket",
+      "pos": "n",
+      "meaningVi": "cái chăn",
+      "topic": "home",
+      "exampleEn": "The blanket is warm."
+    },
+    {
+      "word": "cat",
+      "pos": "n",
+      "meaningVi": "con mèo",
+      "topic": "animals",
+      "exampleEn": "The cat is sleeping."
+    },
+    {
+      "word": "dog",
+      "pos": "n",
+      "meaningVi": "con chó",
+      "topic": "animals",
+      "exampleEn": "My dog can run fast."
+    },
+    {
+      "word": "cow",
+      "pos": "n",
+      "meaningVi": "con bò",
+      "topic": "animals",
+      "exampleEn": "The cow eats grass."
+    },
+    {
+      "word": "pig",
+      "pos": "n",
+      "meaningVi": "con lợn",
+      "topic": "animals",
+      "exampleEn": "The pig is very big."
+    },
+    {
+      "word": "goat",
+      "pos": "n",
+      "meaningVi": "con dê",
+      "topic": "animals",
+      "exampleEn": "A goat is on the hill."
+    },
+    {
+      "word": "monkey",
+      "pos": "n",
+      "meaningVi": "con khỉ",
+      "topic": "animals",
+      "exampleEn": "The monkey likes fruit."
+    },
+    {
+      "word": "elephant",
+      "pos": "n",
+      "meaningVi": "con voi",
+      "topic": "animals",
+      "exampleEn": "The elephant has big ears."
+    },
+    {
+      "word": "rabbit",
+      "pos": "n",
+      "meaningVi": "con thỏ",
+      "topic": "animals",
+      "exampleEn": "The rabbit is white."
+    },
+    {
+      "word": "frog",
+      "pos": "n",
+      "meaningVi": "con ếch",
+      "topic": "animals",
+      "exampleEn": "A frog jumps into the water."
+    },
+    {
+      "word": "turtle",
+      "pos": "n",
+      "meaningVi": "con rùa",
+      "topic": "animals",
+      "exampleEn": "The turtle walks slowly."
+    },
+    {
+      "word": "bee",
+      "pos": "n",
+      "meaningVi": "con ong",
+      "topic": "animals",
+      "exampleEn": "A bee is on the flower."
+    },
+    {
+      "word": "ant",
+      "pos": "n",
+      "meaningVi": "con kiến",
+      "topic": "animals",
+      "exampleEn": "An ant is very small."
+    },
+    {
+      "word": "red",
+      "pos": "adj",
+      "meaningVi": "màu đỏ",
+      "topic": "colors",
+      "exampleEn": "My bag is red."
+    },
+    {
+      "word": "yellow",
+      "pos": "adj",
+      "meaningVi": "màu vàng",
+      "topic": "colors",
+      "exampleEn": "The sun looks yellow."
+    },
+    {
+      "word": "purple",
+      "pos": "adj",
+      "meaningVi": "màu tím",
+      "topic": "colors",
+      "exampleEn": "She wears a purple hat."
+    },
+    {
+      "word": "orange",
+      "pos": "adj",
+      "meaningVi": "màu cam",
+      "topic": "colors",
+      "exampleEn": "His shirt is orange."
+    },
+    {
+      "word": "gray",
+      "pos": "adj",
+      "meaningVi": "màu xám",
+      "topic": "colors",
+      "exampleEn": "The sky is gray today."
+    },
+    {
+      "word": "gold",
+      "pos": "adj",
+      "meaningVi": "màu vàng kim",
+      "topic": "colors",
+      "exampleEn": "She has a gold ring."
+    },
+    {
+      "word": "silver",
+      "pos": "adj",
+      "meaningVi": "màu bạc",
+      "topic": "colors",
+      "exampleEn": "He drives a silver car."
+    },
+    {
+      "word": "color",
+      "pos": "n",
+      "meaningVi": "màu sắc",
+      "topic": "colors",
+      "exampleEn": "What color is your bike?"
+    },
+    {
+      "word": "dark",
+      "pos": "adj",
+      "meaningVi": "tối, sẫm màu",
+      "topic": "colors",
+      "exampleEn": "The room is dark."
+    },
+    {
+      "word": "bright",
+      "pos": "adj",
+      "meaningVi": "sáng, tươi",
+      "topic": "colors",
+      "exampleEn": "I like bright clothes."
+    },
+    {
+      "word": "eye",
+      "pos": "n",
+      "meaningVi": "con mắt",
+      "topic": "body",
+      "exampleEn": "Close one eye."
+    },
+    {
+      "word": "ear",
+      "pos": "n",
+      "meaningVi": "cái tai",
+      "topic": "body",
+      "exampleEn": "The noise hurts my ear."
+    },
+    {
+      "word": "arm",
+      "pos": "n",
+      "meaningVi": "cánh tay",
+      "topic": "body",
+      "exampleEn": "My arm is strong."
+    },
+    {
+      "word": "leg",
+      "pos": "n",
+      "meaningVi": "cái chân (từ hông xuống)",
+      "topic": "body",
+      "exampleEn": "He broke his leg."
+    },
+    {
+      "word": "finger",
+      "pos": "n",
+      "meaningVi": "ngón tay",
+      "topic": "body",
+      "exampleEn": "I cut my finger."
+    },
+    {
+      "word": "neck",
+      "pos": "n",
+      "meaningVi": "cái cổ",
+      "topic": "body",
+      "exampleEn": "The giraffe has a long neck."
+    },
+    {
+      "word": "back",
+      "pos": "n",
+      "meaningVi": "cái lưng",
+      "topic": "body",
+      "exampleEn": "My back hurts."
+    },
+    {
+      "word": "shoulder",
+      "pos": "n",
+      "meaningVi": "vai",
+      "topic": "body",
+      "exampleEn": "The bird sits on my shoulder."
+    },
+    {
+      "word": "stomach",
+      "pos": "n",
+      "meaningVi": "dạ dày, bụng",
+      "topic": "body",
+      "exampleEn": "My stomach is empty."
+    },
+    {
+      "word": "tooth",
+      "pos": "n",
+      "meaningVi": "một cái răng",
+      "topic": "body",
+      "exampleEn": "This tooth hurts."
+    },
+    {
+      "word": "sun",
+      "pos": "n",
+      "meaningVi": "mặt trời",
+      "topic": "nature",
+      "exampleEn": "The sun is hot."
+    },
+    {
+      "word": "sky",
+      "pos": "n",
+      "meaningVi": "bầu trời",
+      "topic": "nature",
+      "exampleEn": "The sky is blue."
+    },
+    {
+      "word": "tree",
+      "pos": "n",
+      "meaningVi": "cái cây",
+      "topic": "nature",
+      "exampleEn": "A tall tree is in the yard."
+    },
+    {
+      "word": "mountain",
+      "pos": "n",
+      "meaningVi": "ngọn núi",
+      "topic": "nature",
+      "exampleEn": "That mountain is very high."
+    },
+    {
+      "word": "lake",
+      "pos": "n",
+      "meaningVi": "cái hồ",
+      "topic": "nature",
+      "exampleEn": "We swim in the lake."
+    },
+    {
+      "word": "sea",
+      "pos": "n",
+      "meaningVi": "biển",
+      "topic": "nature",
+      "exampleEn": "The sea is calm today."
+    },
+    {
+      "word": "wind",
+      "pos": "n",
+      "meaningVi": "gió",
+      "topic": "nature",
+      "exampleEn": "The wind is strong."
+    },
+    {
+      "word": "leaf",
+      "pos": "n",
+      "meaningVi": "chiếc lá",
+      "topic": "nature",
+      "exampleEn": "A leaf falls down."
+    },
+    {
+      "word": "sand",
+      "pos": "n",
+      "meaningVi": "cát",
+      "topic": "nature",
+      "exampleEn": "The children play in the sand."
+    },
+    {
+      "word": "rock",
+      "pos": "n",
+      "meaningVi": "tảng đá",
+      "topic": "nature",
+      "exampleEn": "Sit on this rock."
+    },
+    {
+      "word": "fire",
+      "pos": "n",
+      "meaningVi": "lửa",
+      "topic": "nature",
+      "exampleEn": "The fire is warm."
+    },
+    {
+      "word": "school",
+      "pos": "n",
+      "meaningVi": "trường học",
+      "topic": "school",
+      "exampleEn": "I walk to school."
+    },
+    {
+      "word": "desk",
+      "pos": "n",
+      "meaningVi": "bàn học",
+      "topic": "school",
+      "exampleEn": "My book is on the desk."
+    },
+    {
+      "word": "bag",
+      "pos": "n",
+      "meaningVi": "cái cặp, túi",
+      "topic": "school",
+      "exampleEn": "Her bag is heavy."
+    },
+    {
+      "word": "ruler",
+      "pos": "n",
+      "meaningVi": "thước kẻ",
+      "topic": "school",
+      "exampleEn": "Can I borrow your ruler?"
+    },
+    {
+      "word": "eraser",
+      "pos": "n",
+      "meaningVi": "cục tẩy",
+      "topic": "school",
+      "exampleEn": "I need an eraser."
+    },
+    {
+      "word": "board",
+      "pos": "n",
+      "meaningVi": "cái bảng",
+      "topic": "school",
+      "exampleEn": "Look at the board."
+    },
+    {
+      "word": "crayon",
+      "pos": "n",
+      "meaningVi": "bút sáp màu",
+      "topic": "school",
+      "exampleEn": "The child has a red crayon."
+    },
+    {
+      "word": "library",
+      "pos": "n",
+      "meaningVi": "thư viện",
+      "topic": "school",
+      "exampleEn": "We read in the library."
+    },
+    {
+      "word": "homework",
+      "pos": "n",
+      "meaningVi": "bài tập về nhà",
+      "topic": "school",
+      "exampleEn": "I do my homework at night."
+    },
+    {
+      "word": "question",
+      "pos": "n",
+      "meaningVi": "câu hỏi",
+      "topic": "school",
+      "exampleEn": "May I ask a question?"
+    },
+    {
+      "word": "answer",
+      "pos": "n",
+      "meaningVi": "câu trả lời",
+      "topic": "school",
+      "exampleEn": "Your answer is correct."
+    },
+    {
+      "word": "word",
+      "pos": "n",
+      "meaningVi": "từ (ngữ)",
+      "topic": "school",
+      "exampleEn": "This word is new to me."
+    },
+    {
+      "word": "eat",
+      "pos": "v",
+      "meaningVi": "ăn",
+      "topic": "daily",
+      "exampleEn": "We eat at noon."
+    },
+    {
+      "word": "run",
+      "pos": "v",
+      "meaningVi": "chạy",
+      "topic": "daily",
+      "exampleEn": "I run every morning."
+    },
+    {
+      "word": "sit",
+      "pos": "v",
+      "meaningVi": "ngồi",
+      "topic": "daily",
+      "exampleEn": "Please sit here."
+    },
+    {
+      "word": "stand",
+      "pos": "v",
+      "meaningVi": "đứng",
+      "topic": "daily",
+      "exampleEn": "Please stand up."
+    },
+    {
+      "word": "read",
+      "pos": "v",
+      "meaningVi": "đọc",
+      "topic": "daily",
+      "exampleEn": "I read before bed."
+    },
+    {
+      "word": "write",
+      "pos": "v",
+      "meaningVi": "viết",
+      "topic": "daily",
+      "exampleEn": "Write your name here."
+    },
+    {
+      "word": "wash",
+      "pos": "v",
+      "meaningVi": "rửa, giặt",
+      "topic": "daily",
+      "exampleEn": "Wash your hands."
+    },
+    {
+      "word": "cry",
+      "pos": "v",
+      "meaningVi": "khóc",
+      "topic": "daily",
+      "exampleEn": "Babies often cry at night."
+    },
+    {
+      "word": "open",
+      "pos": "v",
+      "meaningVi": "mở",
+      "topic": "daily",
+      "exampleEn": "Open your book."
+    },
+    {
+      "word": "close",
+      "pos": "v",
+      "meaningVi": "đóng",
+      "topic": "daily",
+      "exampleEn": "Close the door, please."
+    },
+    {
+      "word": "buy",
+      "pos": "v",
+      "meaningVi": "mua",
+      "topic": "daily",
+      "exampleEn": "I want to buy a pen."
+    },
+    {
+      "word": "give",
+      "pos": "v",
+      "meaningVi": "cho, đưa",
+      "topic": "daily",
+      "exampleEn": "Please give me the cup."
+    },
+    {
+      "word": "play",
+      "pos": "v",
+      "meaningVi": "chơi",
+      "topic": "daily",
+      "exampleEn": "The children play in the park."
+    },
+    {
+      "word": "work",
+      "pos": "v",
+      "meaningVi": "làm việc",
+      "topic": "daily",
+      "exampleEn": "They work in a shop."
+    },
+    {
+      "word": "study",
+      "pos": "v",
+      "meaningVi": "học, nghiên cứu",
+      "topic": "daily",
+      "exampleEn": "I study English every day."
+    },
+    {
+      "word": "help",
+      "pos": "v",
+      "meaningVi": "giúp đỡ",
+      "topic": "daily",
+      "exampleEn": "Can you help me?"
+    },
+    {
+      "word": "look",
+      "pos": "v",
+      "meaningVi": "nhìn",
+      "topic": "daily",
+      "exampleEn": "Look at the picture."
+    },
+    {
+      "word": "come",
+      "pos": "v",
+      "meaningVi": "đến",
+      "topic": "daily",
+      "exampleEn": "Come to my house."
+    },
+    {
+      "word": "sad",
+      "pos": "adj",
+      "meaningVi": "buồn",
+      "topic": "feelings",
+      "exampleEn": "She feels sad today."
+    },
+    {
+      "word": "good",
+      "pos": "adj",
+      "meaningVi": "tốt",
+      "topic": "feelings",
+      "exampleEn": "This is a good idea."
+    },
+    {
+      "word": "bad",
+      "pos": "adj",
+      "meaningVi": "xấu, tệ",
+      "topic": "feelings",
+      "exampleEn": "The weather is bad."
+    },
+    {
+      "word": "big",
+      "pos": "adj",
+      "meaningVi": "to, lớn",
+      "topic": "feelings",
+      "exampleEn": "That house is big."
+    },
+    {
+      "word": "hot",
+      "pos": "adj",
+      "meaningVi": "nóng",
+      "topic": "feelings",
+      "exampleEn": "The soup is hot."
+    },
+    {
+      "word": "cold",
+      "pos": "adj",
+      "meaningVi": "lạnh",
+      "topic": "feelings",
+      "exampleEn": "My hands are cold."
+    },
+    {
+      "word": "new",
+      "pos": "adj",
+      "meaningVi": "mới",
+      "topic": "feelings",
+      "exampleEn": "I have a new phone."
+    },
+    {
+      "word": "old",
+      "pos": "adj",
+      "meaningVi": "cũ, già",
+      "topic": "feelings",
+      "exampleEn": "This chair is old."
+    },
+    {
+      "word": "nice",
+      "pos": "adj",
+      "meaningVi": "dễ chịu, tử tế",
+      "topic": "feelings",
+      "exampleEn": "Your friend is nice."
+    },
+    {
+      "word": "kind",
+      "pos": "adj",
+      "meaningVi": "tốt bụng",
+      "topic": "feelings",
+      "exampleEn": "The nurse is very kind."
+    },
+    {
+      "word": "clever",
+      "pos": "adj",
+      "meaningVi": "thông minh",
+      "topic": "feelings",
+      "exampleEn": "He is a clever boy."
+    },
+    {
+      "word": "strong",
+      "pos": "adj",
+      "meaningVi": "khỏe mạnh",
+      "topic": "feelings",
+      "exampleEn": "My dad is strong."
+    },
+    {
+      "word": "day",
+      "pos": "n",
+      "meaningVi": "ngày",
+      "topic": "time",
+      "exampleEn": "Have a nice day."
+    },
+    {
+      "word": "morning",
+      "pos": "n",
+      "meaningVi": "buổi sáng",
+      "topic": "time",
+      "exampleEn": "I run in the morning."
+    },
+    {
+      "word": "afternoon",
+      "pos": "n",
+      "meaningVi": "buổi chiều",
+      "topic": "time",
+      "exampleEn": "See you this afternoon."
+    },
+    {
+      "word": "evening",
+      "pos": "n",
+      "meaningVi": "buổi tối",
+      "topic": "time",
+      "exampleEn": "We watch TV in the evening."
+    },
+    {
+      "word": "now",
+      "pos": "adv",
+      "meaningVi": "bây giờ",
+      "topic": "time",
+      "exampleEn": "I am busy now."
+    },
+    {
+      "word": "soon",
+      "pos": "adv",
+      "meaningVi": "sớm, chẳng bao lâu",
+      "topic": "time",
+      "exampleEn": "Dinner will be ready soon."
+    },
+    {
+      "word": "monday",
+      "pos": "n",
+      "meaningVi": "thứ Hai",
+      "topic": "time",
+      "exampleEn": "Today is Monday."
+    },
+    {
+      "word": "sunday",
+      "pos": "n",
+      "meaningVi": "Chủ nhật",
+      "topic": "time",
+      "exampleEn": "We rest on Sunday."
+    },
+    {
+      "word": "summer",
+      "pos": "n",
+      "meaningVi": "mùa hè",
+      "topic": "time",
+      "exampleEn": "I swim in summer."
+    },
+    {
+      "word": "winter",
+      "pos": "n",
+      "meaningVi": "mùa đông",
+      "topic": "time",
+      "exampleEn": "It is cold in winter."
+    },
+    {
+      "word": "hour",
+      "pos": "n",
+      "meaningVi": "giờ (60 phút)",
+      "topic": "time",
+      "exampleEn": "Wait for an hour."
+    },
+    {
+      "word": "minute",
+      "pos": "n",
+      "meaningVi": "phút",
+      "topic": "time",
+      "exampleEn": "I need one minute."
+    },
+    {
+      "word": "hat",
+      "pos": "n",
+      "meaningVi": "cái mũ",
+      "topic": "clothes",
+      "exampleEn": "He wears a hat."
+    },
+    {
+      "word": "cap",
+      "pos": "n",
+      "meaningVi": "mũ lưỡi trai",
+      "topic": "clothes",
+      "exampleEn": "My cap is blue."
+    },
+    {
+      "word": "coat",
+      "pos": "n",
+      "meaningVi": "áo khoác dài",
+      "topic": "clothes",
+      "exampleEn": "Put on your coat."
+    },
+    {
+      "word": "sweater",
+      "pos": "n",
+      "meaningVi": "áo len",
+      "topic": "clothes",
+      "exampleEn": "This sweater is warm."
+    },
+    {
+      "word": "sandal",
+      "pos": "n",
+      "meaningVi": "dép quai hậu",
+      "topic": "clothes",
+      "exampleEn": "I lost one sandal."
+    },
+    {
+      "word": "belt",
+      "pos": "n",
+      "meaningVi": "thắt lưng",
+      "topic": "clothes",
+      "exampleEn": "This belt is too long."
+    },
+    {
+      "word": "tie",
+      "pos": "n",
+      "meaningVi": "cà vạt",
+      "topic": "clothes",
+      "exampleEn": "Dad wears a tie."
+    },
+    {
+      "word": "sock",
+      "pos": "n",
+      "meaningVi": "chiếc tất",
+      "topic": "clothes",
+      "exampleEn": "There is a hole in my sock."
+    },
+    {
+      "word": "shoe",
+      "pos": "n",
+      "meaningVi": "chiếc giày",
+      "topic": "clothes",
+      "exampleEn": "Where is my other shoe?"
+    },
+    {
+      "word": "dentist",
+      "pos": "n",
+      "meaningVi": "nha sĩ",
+      "topic": "jobs",
+      "exampleEn": "The dentist checks my teeth."
+    },
+    {
+      "word": "worker",
+      "pos": "n",
+      "meaningVi": "công nhân",
+      "topic": "jobs",
+      "exampleEn": "Each worker has a helmet."
+    },
+    {
+      "word": "writer",
+      "pos": "n",
+      "meaningVi": "nhà văn",
+      "topic": "jobs",
+      "exampleEn": "The writer has a new book."
+    },
+    {
+      "word": "dancer",
+      "pos": "n",
+      "meaningVi": "vũ công",
+      "topic": "jobs",
+      "exampleEn": "The dancer is very good."
+    },
+    {
+      "word": "cleaner",
+      "pos": "n",
+      "meaningVi": "người dọn dẹp",
+      "topic": "jobs",
+      "exampleEn": "The cleaner comes on Friday."
+    },
+    {
+      "word": "soldier",
+      "pos": "n",
+      "meaningVi": "người lính",
+      "topic": "jobs",
+      "exampleEn": "The soldier is brave."
+    },
+    {
+      "word": "seller",
+      "pos": "n",
+      "meaningVi": "người bán hàng",
+      "topic": "jobs",
+      "exampleEn": "The seller is friendly."
+    },
+    {
+      "word": "bus",
+      "pos": "n",
+      "meaningVi": "xe buýt",
+      "topic": "travel",
+      "exampleEn": "I go to school by bus."
+    },
+    {
+      "word": "car",
+      "pos": "n",
+      "meaningVi": "ô tô",
+      "topic": "travel",
+      "exampleEn": "Our car is new."
+    },
+    {
+      "word": "bike",
+      "pos": "n",
+      "meaningVi": "xe đạp",
+      "topic": "travel",
+      "exampleEn": "She rides a bike."
+    },
+    {
+      "word": "train",
+      "pos": "n",
+      "meaningVi": "tàu hỏa",
+      "topic": "travel",
+      "exampleEn": "The train is fast."
+    },
+    {
+      "word": "plane",
+      "pos": "n",
+      "meaningVi": "máy bay",
+      "topic": "travel",
+      "exampleEn": "The plane is in the sky."
+    },
+    {
+      "word": "boat",
+      "pos": "n",
+      "meaningVi": "chiếc thuyền",
+      "topic": "travel",
+      "exampleEn": "We sit in a small boat."
+    },
+    {
+      "word": "road",
+      "pos": "n",
+      "meaningVi": "con đường",
+      "topic": "travel",
+      "exampleEn": "This road is long."
+    },
+    {
+      "word": "map",
+      "pos": "n",
+      "meaningVi": "bản đồ",
+      "topic": "travel",
+      "exampleEn": "Look at the map."
+    },
+    {
+      "word": "park",
+      "pos": "n",
+      "meaningVi": "công viên",
+      "topic": "travel",
+      "exampleEn": "We meet at the park."
+    },
+    {
+      "word": "shop",
+      "pos": "n",
+      "meaningVi": "cửa hàng",
+      "topic": "travel",
+      "exampleEn": "The shop is closed."
+    },
+    {
+      "word": "make",
+      "pos": "v",
+      "meaningVi": "làm ra, chế tạo",
+      "topic": "actions",
+      "exampleEn": "I can make a cake."
+    },
+    {
+      "word": "take",
+      "pos": "v",
+      "meaningVi": "lấy, cầm đi",
+      "topic": "actions",
+      "exampleEn": "Take your umbrella."
+    },
+    {
+      "word": "want",
+      "pos": "v",
+      "meaningVi": "muốn",
+      "topic": "actions",
+      "exampleEn": "I want some water."
+    },
+    {
+      "word": "like",
+      "pos": "v",
+      "meaningVi": "thích",
+      "topic": "actions",
+      "exampleEn": "I like this song."
+    },
+    {
+      "word": "love",
+      "pos": "v",
+      "meaningVi": "yêu",
+      "topic": "actions",
+      "exampleEn": "We love our parents."
+    },
+    {
+      "word": "find",
+      "pos": "v",
+      "meaningVi": "tìm thấy",
+      "topic": "actions",
+      "exampleEn": "I cannot find my pen."
+    },
+    {
+      "word": "ask",
+      "pos": "v",
+      "meaningVi": "hỏi",
+      "topic": "actions",
+      "exampleEn": "You can ask the teacher."
+    },
+    {
+      "word": "tell",
+      "pos": "v",
+      "meaningVi": "kể, bảo",
+      "topic": "actions",
+      "exampleEn": "Please tell me your name."
+    },
+    {
+      "word": "call",
+      "pos": "v",
+      "meaningVi": "gọi (điện)",
+      "topic": "actions",
+      "exampleEn": "I will call you tonight."
+    },
+    {
+      "word": "stop",
+      "pos": "v",
+      "meaningVi": "dừng lại",
+      "topic": "actions",
+      "exampleEn": "Cars must stop here."
+    },
+    {
+      "word": "start",
+      "pos": "v",
+      "meaningVi": "bắt đầu",
+      "topic": "actions",
+      "exampleEn": "Classes start at eight."
+    },
+    {
+      "word": "push",
+      "pos": "v",
+      "meaningVi": "đẩy",
+      "topic": "actions",
+      "exampleEn": "Push the door."
+    },
+    {
+      "word": "pull",
+      "pos": "v",
+      "meaningVi": "kéo",
+      "topic": "actions",
+      "exampleEn": "Pull the rope."
+    },
+    {
+      "word": "throw",
+      "pos": "v",
+      "meaningVi": "ném",
+      "topic": "actions",
+      "exampleEn": "Throw the ball to me."
+    },
+    {
+      "word": "catch",
+      "pos": "v",
+      "meaningVi": "bắt, chụp lấy",
+      "topic": "actions",
+      "exampleEn": "Can you catch the ball?"
     }
   ]
 }
