@@ -24,16 +24,18 @@ interface Props {
   size?: number;
   /** Question screens hide the mascot from screen readers; the result screen keeps its label. */
   decorative?: boolean;
+  /** No bobbing, for places that draw many at once. */
+  still?: boolean;
 }
 
 /**
  * "Mầm", our own round sprout: a yellow body with two green leaves. Drawn with plain Views on a 100x100 grid
  * (no image or SVG dependency), so it scales with `size` and works offline.
  */
-export function Mascot({ mood, size = 78, decorative = false }: Props) {
+export function Mascot({ mood, size = 78, decorative = false, still = false }: Props) {
   const reduce = useReduceMotion();
   const lift = useRef(new Animated.Value(0)).current;
-  const bobs = mood === "happy" || mood === "cheer";
+  const bobs = !still && (mood === "happy" || mood === "cheer");
   useEffect(() => {
     lift.setValue(0);
     if (reduce || !bobs) return;

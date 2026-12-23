@@ -3,6 +3,7 @@ import { z } from "zod";
 import { roleInputSchema, saveContentSchema, type Permission } from "@ielts/shared";
 import { parseBody } from "../auth/parse";
 import { JwtAuthGuard, type AuthedRequest } from "../auth/jwt-auth.guard";
+import { GameConfigService } from "../games/game-config.service";
 import { XpConfigService } from "../xp/xp-config.service";
 import { CmsService } from "./cms.service";
 import { AnySignedInUser, PermissionGuard, RequirePermission } from "./permission.guard";
@@ -21,6 +22,7 @@ export class AdminController {
   constructor(
     private readonly cms: CmsService,
     private readonly xp: XpConfigService,
+    private readonly games: GameConfigService,
   ) {}
 
   @Get("me")
@@ -128,6 +130,18 @@ export class AdminController {
   @RequirePermission("xp.manage")
   saveXpConfig(@Req() request: AuthedRequest, @Body() body: unknown) {
     return this.xp.update(body, actor(request));
+  }
+
+  @Get("game-config/memory")
+  @RequirePermission("game.manage")
+  memoryConfig() {
+    return this.games.memoryConfig();
+  }
+
+  @Put("game-config/memory")
+  @RequirePermission("game.manage")
+  saveMemoryConfig(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.games.saveMemoryConfig(body, actor(request));
   }
 
   @Get("audit")

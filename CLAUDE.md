@@ -37,10 +37,14 @@ pm, tech-lead (chỉ lập kế hoạch), frontend, backend, content, reviewer. 
 ## Quy tắc chung
 - Không sửa `api-contract.yaml` đã chốt khi đang thực thi.
 - Chỉ sửa trong phạm vi việc được giao; cần đổi phần khác thì báo.
-- Việc không nói rõ làm ở web hay mobile thì hỏi, không đoán.
+- Việc không nói rõ làm ở web hay mobile thì hỏi, không đoán (riêng game: xem mục "Game").
 - Không đọc, in hay commit `.env` và bí mật.
 - Không `git reset --hard`, force-push, hoặc xóa nhánh của người khác khi chưa được đồng ý.
 - Trước khi sửa, xem `git status` (có thể có phiên khác đang làm).
+
+## Game
+- Game nào cũng phải có trên cả web và app (mobile), trừ trường hợp đặc biệt do grace chỉ định.
+- Game nào cũng là phiên bản học tập của một game đã có trên thị trường. Khi phân tích, thiết kế game, lấy game gốc đó làm căn cứ.
 
 ## Skills
 new-lesson, write-adr, pre-pr-check, cộng superpowers (brainstorming, writing-plans, test-driven-development, verification-before-completion).

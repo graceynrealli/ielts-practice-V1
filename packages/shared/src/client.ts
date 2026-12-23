@@ -19,6 +19,7 @@ import {
   type Roadmap,
   type Stats,
 } from "./api";
+import { memoryRoundSchema, roundResultSchema, type MemoryRound, type RoundComplete, type RoundResult } from "./games/classic-api";
 import { lessonSchema, type Lesson } from "./lesson";
 import { xpValuesSchema, type XpValues } from "./xp";
 import type { Track } from "./index";
@@ -170,6 +171,12 @@ export const createApiClient = (options: ApiClientOptions) => {
 
     /** Public (no sign-in): XP per difficulty for "tối đa +X XP" and guest XP (AC45). */
     getXpConfig: (): Promise<XpValues> => getJson("/xp-config", xpValuesSchema),
+
+    startMemoryRound: (): Promise<MemoryRound> =>
+      getJson("/games/rounds", memoryRoundSchema, { method: "POST", body: { game: "memory" }, auth: true }),
+
+    completeRound: (roundId: string, result: RoundComplete): Promise<RoundResult> =>
+      getJson(`/games/rounds/${encodeURIComponent(roundId)}/complete`, roundResultSchema, { method: "POST", body: result, auth: true }),
 
     getAttempts: (params: { lessonId?: string; limit?: number } = {}): Promise<AttemptSummary[]> =>
       getJson(`/me/attempts${query(params)}`, z.array(attemptSummarySchema), { auth: true }),

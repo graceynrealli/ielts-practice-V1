@@ -1,43 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { buildGhepChu, buildMemoryDeck, buildWordSearch, createRng, type GameWord } from "@ielts/shared";
+import { buildGhepChu, buildWordSearch, createRng, type GameWord } from "@ielts/shared";
 import { clearBoard, filledLetters, initialBoard, isBoardFull, placeTile, removeFromSlot } from "./ghepchu-state";
-import { initialMemory, isMemoryDone, memoryReducer } from "./memory-state";
 import { cellsBetween, wordAt } from "./wordsearch-state";
 
 const words: GameWord[] = ["house", "water", "money"].map((word, i) => ({ id: `w${i}`, word, meaningVi: `nghĩa ${word}`, level: "A1" }));
-
-describe("memory reducer", () => {
-  const deck = buildMemoryDeck(words, createRng(1));
-  const find = (wordId: string, side: "word" | "meaning") => deck.find((c) => c.wordId === wordId && c.side === side)!.cardId;
-  it("matches a pair, counts one move, keeps nothing open", () => {
-    let s = initialMemory(deck);
-    s = memoryReducer(s, { type: "flip", cardId: find("w0", "word") });
-    expect(s.open).toHaveLength(1);
-    s = memoryReducer(s, { type: "flip", cardId: find("w0", "meaning") });
-    expect(s).toMatchObject({ open: [], matched: ["w0"], moves: 1, locked: false });
-  });
-  it("locks on a miss until hide, and ignores flips meanwhile", () => {
-    let s = initialMemory(deck);
-    s = memoryReducer(s, { type: "flip", cardId: find("w0", "word") });
-    s = memoryReducer(s, { type: "flip", cardId: find("w1", "meaning") });
-    expect(s.locked).toBe(true);
-    expect(memoryReducer(s, { type: "flip", cardId: find("w2", "word") })).toBe(s);
-    s = memoryReducer(s, { type: "hide" });
-    expect(s).toMatchObject({ open: [], locked: false, moves: 1 });
-  });
-  it("ignores flipping the same card twice and is done when all pairs match", () => {
-    let s = initialMemory(deck);
-    s = memoryReducer(s, { type: "flip", cardId: find("w0", "word") });
-    expect(memoryReducer(s, { type: "flip", cardId: find("w0", "word") })).toBe(s);
-    let done = initialMemory(deck);
-    for (const w of ["w0", "w1", "w2"]) {
-      done = memoryReducer(done, { type: "flip", cardId: find(w, "word") });
-      done = memoryReducer(done, { type: "flip", cardId: find(w, "meaning") });
-    }
-    expect(isMemoryDone(done)).toBe(true);
-    expect(done.moves).toBe(3);
-  });
-});
 
 describe("ghép chữ board", () => {
   const puzzle = buildGhepChu(words[0]!, createRng(3));

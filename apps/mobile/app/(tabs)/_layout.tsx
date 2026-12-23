@@ -49,6 +49,14 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
+        name="games"
+        options={{
+          title: "Game",
+          tabBarAccessibilityLabel: "Game",
+          tabBarIcon: ({ focused }) => <TabIcon name="cards" focused={focused} />,
+        }}
+      />
+      <Tabs.Screen
         name="me"
         options={{
           title: "Của tôi",

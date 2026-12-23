@@ -20,6 +20,7 @@ import { HealthController } from "./health.controller";
 import { LessonsController } from "./lessons/lessons.controller";
 import { LessonsService } from "./lessons/lessons.service";
 import { MeController } from "./me/me.controller";
+import { GameConfigService } from "./games/game-config.service";
 import { XpConfigService } from "./xp/xp-config.service";
 import { XpController } from "./xp/xp.controller";
 import { PrismaStore } from "./store/prisma-store";
@@ -42,6 +43,7 @@ import { STORE } from "./store/store";
     LessonsService,
     CmsService,
     XpConfigService,
+    GameConfigService,
     GamesService,
     JwtAuthGuard,
     PermissionGuard,

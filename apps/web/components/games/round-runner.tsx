@@ -1,6 +1,6 @@
 "use client";
 
-import type { GameKind, RoundCreated, RoundResult } from "@ielts/shared";
+import { isPermanentSendError, roundDurationMs, type GameKind, type RoundCreated, type RoundResult } from "@ielts/shared";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Confetti } from "../practice/confetti";
 import { startErrorText, startRound, completeRound } from "../../lib/games/client";
@@ -9,10 +9,13 @@ import "./games.css";
 export type RoundApi = {
   round: RoundCreated;
   /** Tell the server the ván is over; the game passes what it measured. */
-  finish: (result: Record<string, unknown>) => Promise<void>;
+  finish: (result: Record<string, unknown>, renderResult?: ResultRenderer) => Promise<void>;
 };
 
-type Phase = { kind: "loading" } | { kind: "error"; text: string } | { kind: "playing"; round: RoundCreated; key: number } | { kind: "result"; result: RoundResult };
+/** A game that draws its own result screen. */
+export type ResultRenderer = (result: RoundResult, onAgain: () => void) => ReactNode;
+
+type Phase = { kind: "loading" } | { kind: "error"; text: string; retry?: () => void; label?: string } | { kind: "playing"; round: RoundCreated; key: number } | { kind: "result"; result: RoundResult; renderResult?: ResultRenderer | undefined };
 
 /** Loads a ván, lets the game render it, then shows the result with "Ván mới" (new words each time). */
 export const RoundRunner = ({ game, title, render }: { game: GameKind; title: string; render: (api: RoundApi) => ReactNode }) => {
@@ -36,14 +39,22 @@ export const RoundRunner = ({ game, title, render }: { game: GameKind; title: st
     void load();
   }, [load]);
 
-  const finish = useCallback(async (result: Record<string, unknown>): Promise<void> => {
+  const finish = useCallback(async (result: Record<string, unknown>, renderResult?: ResultRenderer): Promise<void> => {
     if (phase.kind !== "playing") return;
-    try {
-      const done = await completeRound(phase.round.roundId, { ...result, durationMs: Date.now() - startedAt.current });
-      setPhase({ kind: "result", result: done });
-    } catch {
-      setPhase({ kind: "error", text: "Không gửi được kết quả. Kiểm tra mạng rồi thử lại." });
-    }
+    const { roundId } = phase.round;
+    const body = { ...result, durationMs: roundDurationMs(startedAt.current, Date.now()) };
+    // Sending twice is safe (the API counts a ván once), so a failed send is retried as is.
+    const send = async (): Promise<void> => {
+      try {
+        const done = await completeRound(roundId, body);
+        setPhase({ kind: "result", result: done, renderResult });
+      } catch (error) {
+        setPhase(isPermanentSendError(error)
+          ? { kind: "error", text: "Ván này không gửi được nên không tính XP.", label: "Chơi ván mới" }
+          : { kind: "error", text: "Không gửi được kết quả. Kiểm tra mạng rồi thử lại.", retry: () => void send() });
+      }
+    };
+    await send();
   }, [phase]);
 
   return (
@@ -56,11 +67,13 @@ export const RoundRunner = ({ game, title, render }: { game: GameKind; title: st
       {phase.kind === "error" && (
         <div className="gm-actions">
           <p>{phase.text}</p>
-          <button type="button" className="gm-btn" onClick={() => void load()}>Thử lại</button>
+          <button type="button" className="gm-btn" onClick={phase.retry ?? (() => void load())}>{phase.label ?? "Thử lại"}</button>
         </div>
       )}
       {phase.kind === "playing" && <div key={phase.key}>{render({ round: phase.round, finish })}</div>}
-      {phase.kind === "result" && <ResultView result={phase.result} onAgain={() => void load()} />}
+      {phase.kind === "result" && (phase.renderResult
+        ? phase.renderResult(phase.result, () => void load())
+        : <ResultView result={phase.result} onAgain={() => void load()} />)}
     </section>
   );
 };

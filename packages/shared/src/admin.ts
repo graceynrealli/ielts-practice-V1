@@ -10,6 +10,7 @@ export const permissionSchema = z.enum([
   "role.manage",
   "audit.read",
   "xp.manage",
+  "game.manage",
 ]);
 export type Permission = z.infer<typeof permissionSchema>;
 export const ALL_PERMISSIONS: readonly Permission[] = permissionSchema.options;

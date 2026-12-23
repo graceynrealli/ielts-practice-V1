@@ -1,7 +1,7 @@
 import { Injectable, OnModuleDestroy } from "@nestjs/common";
 import { Prisma, PrismaClient } from "@prisma/client";
 import { permissionSchema, versionStatusSchema, type Permission, type XpValues } from "@ielts/shared";
-import type { AdminUserRow, AuditInput, AuditRow, CmsStore, LessonRow, RoleRow, VersionPatch, VersionRow, XpConfigRow } from "./cms-store";
+import type { AdminUserRow, AuditInput, AuditRow, CmsStore, GameConfigRow, LessonRow, RoleRow, VersionPatch, VersionRow, XpConfigRow } from "./cms-store";
 
 type LessonDb = { id: string; slug: string; level: string; order: number; tracks: string[]; publishedNumber: number | null; archivedAt: Date | null };
 type VersionDb = { lessonId: string; number: number; status: string; content: Prisma.JsonValue; rowVersion: number; authorId: string | null; updatedAt: Date; publishedAt: Date | null };
@@ -148,6 +148,18 @@ export class PrismaCmsStore implements CmsStore, OnModuleDestroy {
 
   async appendAudit(entry: AuditInput): Promise<void> {
     await this.db.auditLog.create({ data: auditData(entry) });
+  }
+
+  async getGameConfig(game: string): Promise<GameConfigRow | null> {
+    return this.db.gameConfig.findUnique({ where: { game } });
+  }
+  async saveGameConfig(game: string, style: string, actorId: string, audit: AuditInput): Promise<GameConfigRow> {
+    return this.db.$transaction(async (tx) => {
+      const data = { style, updatedBy: actorId, updatedAt: new Date() };
+      const row = await tx.gameConfig.upsert({ where: { game }, create: { game, ...data }, update: data });
+      await tx.auditLog.create({ data: auditData(audit) });
+      return row;
+    });
   }
 
   async getXpConfig(): Promise<XpConfigRow> {

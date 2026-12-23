@@ -23,13 +23,13 @@ export function MessageView({ title, body }: { title: string; body?: string }) {
   );
 }
 
-export function ErrorView({ message, onRetry }: { message: string; onRetry: () => void }) {
+export function ErrorView({ message, onRetry, retryLabel = "Thử lại" }: { message: string; onRetry: () => void; retryLabel?: string }) {
   return (
     <View style={styles.box} accessibilityRole="alert">
       <Mascot mood="worry" size={72} decorative />
       <Text style={styles.title}>{message}</Text>
       <View style={styles.retry}>
-        <GameButton label="Thử lại" onPress={onRetry} />
+        <GameButton label={retryLabel} onPress={onRetry} />
       </View>
     </View>
   );

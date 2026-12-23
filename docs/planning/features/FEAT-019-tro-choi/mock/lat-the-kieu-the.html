@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kiểu thẻ Lật thẻ</title>
+<meta name="claude:search" content="So sánh bốn kiểu bàn chơi cho game lật thẻ học từ vựng: lá bài, hạt tròn, tổ ong và bài rải trên bàn. Chọn một kiểu rồi chạm thẻ để lật thử.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: style picker on top, one 16-card board filling the screen. */
+:root { color-scheme: light; --bg:#eef6ef; --card:#fff; --line:#d6e3d9; --ink:#1e2b25; --muted:#4f6158; --mint:#22b573; --mint-d:#128a54; --mint-soft:#dff6e9; --sun:#ffc21a; --sun-d:#d99a00; --sun-soft:#fff3cc; --sky-d:#1c72c4; --sky-soft:#e1f0ff; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--ink); font-family:Nunito,system-ui,sans-serif; font-weight:800; }
+main { max-width:420px; margin:0 auto; padding:max(12px, env(safe-area-inset-top)) 16px 20px; display:flex; flex-direction:column; gap:12px; }
+nav { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+button { font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+nav button { min-height:48px; font-size:14px; background:var(--card); border:2px solid var(--line); border-bottom-width:5px; border-radius:14px; }
+nav button[aria-pressed="true"] { background:var(--sun); border-color:var(--sun-d); }
+p { font-size:14px; color:var(--muted); min-height:40px; }
+
+.board { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; }
+.c { position:relative; aspect-ratio:3/4; background:none; border:0; perspective:700px; min-width:0; }
+.in { position:absolute; inset:0; transform-style:preserve-3d; transition:transform .4s cubic-bezier(.3,1.3,.6,1); }
+.c.up .in { transform:rotateY(180deg); }
+.f { position:absolute; inset:0; display:grid; place-items:center; padding:4px; text-align:center; line-height:1.15; font-size:14px; overflow-wrap:anywhere; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:12px; }
+.front { transform:rotateY(180deg); background:#fff; border:3px solid var(--sky-d); }
+.front.vi { border-color:var(--sun-d); background:var(--sun-soft); }
+.front.en { background:var(--sky-soft); font-weight:900; }
+.back svg { width:64%; }
+
+/* A: real playing cards */
+.a .back { background:#fff; box-shadow:0 3px 0 #b9c8bf, 0 6px 12px rgba(30,43,37,.16); }
+.a .back::before { content:""; position:absolute; inset:5px; border-radius:8px; background:radial-gradient(circle, rgba(255,255,255,.35) 2px, transparent 2.5px) 0 0/11px 11px, var(--mint-d); }
+.a .back svg { position:relative; width:56%; padding:4px; background:#fff; border-radius:50%; }
+
+/* B: round seeds */
+.b .c { aspect-ratio:1; }
+.b { row-gap:14px; padding:14px 0; }
+.b .f { border-radius:50%; }
+.b .back { background:radial-gradient(circle at 35% 28%, #7be3b0, var(--mint) 55%, var(--mint-d)); box-shadow:0 5px 0 var(--mint-d), 0 8px 12px rgba(18,138,84,.25); }
+.b .back svg { width:58%; }
+.b .front { font-size:13px; }
+
+/* C: honeycomb */
+.cc { display:flex; flex-direction:column; padding:8px 0; }
+.cc .row { display:flex; gap:4px; }
+.cc .row + .row { margin-top:calc(-5.6% + 4px); }
+.cc .row:nth-child(even) { padding-left:11.2%; }
+.cc .row:nth-child(odd) { padding-right:11.2%; }
+.cc .c { flex:1; aspect-ratio:.866; }
+.cc .f { border:0; border-radius:0; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); }
+.cc .back { background:linear-gradient(160deg,#ffd75e,var(--sun) 50%,var(--sun-d)); }
+.cc .front.en { background:var(--sky-soft); }
+.cc .front.vi { background:#fff; }
+
+/* D: cards dealt on a table */
+.d { padding:18px 14px; gap:12px 8px; border-radius:28px; background:radial-gradient(circle at 50% 30%, #2f9d6a, #156844); box-shadow:inset 0 0 0 8px #a9713f, inset 0 0 0 11px #7d4f28; padding:24px 20px; }
+.d .c:nth-child(3n) { rotate:-4deg; }
+.d .c:nth-child(3n+1) { rotate:3deg; }
+.d .c:nth-child(5n) { rotate:5deg; }
+.d .f { box-shadow:0 5px 9px rgba(0,0,0,.35); }
+.d .back { background:var(--sun-soft); border:4px solid #fff; }
+.d .back::before { content:""; position:absolute; inset:4px; border:2px dashed var(--sun-d); border-radius:6px; }
+@media (prefers-reduced-motion: reduce) { .in { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <nav id="tabs"></nav>
+  <p id="note"></p>
+  <div id="board"></div>
+</main>
+<script>
+const STYLES = [
+  ["a", "Lá bài", "Lá bài viền trắng, lưng chấm bi, có mặt Mầm. Gọn và quen mắt."],
+  ["b", "Hạt tròn", "Hạt mầm tròn, bóng. Trẻ trung nhất, nhưng chỗ cho chữ hẹp hơn."],
+  ["cc", "Tổ ong", "Ô lục giác xếp so le. Khác hẳn kiểu lưới."],
+  ["d", "Bàn bài", "Bài rải hơi nghiêng trên bàn gỗ. Giống game bài thật nhất."],
+];
+const WORDS = [["house","ngôi nhà"],["water","nước"],["sister","chị gái, em gái"],["apple","quả táo"],["bread","bánh mì"],["airport","sân bay"],["passport","hộ chiếu"],["ticket","vé"]];
+const CARDS = [3,9,0,14,7,12,1,10,15,4,13,2,11,6,8,5].map((i) => ({ side: i % 2 ? "vi" : "en", text: WORDS[i >> 1][i % 2] }));
+const FACE = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 24c-2-10-10-15-18-14 1 9 8 15 18 14z" fill="#35c47b"/><path d="M50 24c2-12 12-17 22-14-2 10-10 16-22 14z" fill="#128a54"/><ellipse cx="50" cy="58" rx="36" ry="33" fill="#ffc21a"/><circle cx="38" cy="53" r="5" fill="#3a2500"/><circle cx="62" cy="53" r="5" fill="#3a2500"/><path d="M40 67q10 11 20 0" stroke="#5a3a00" stroke-width="5" stroke-linecap="round" fill="none"/></svg>';
+const LEAF = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V20" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M20 21C18 12 11 9 4 10c1 8 8 13 16 11zM20 21c2-11 9-15 17-13-1 9-8 15-17 13z" fill="#fff"/></svg>';
+const board = document.getElementById("board"), tabs = document.getElementById("tabs");
+const make = (card, i, style) => {
+  const b = document.createElement("button");
+  b.className = "c" + (i === 1 || i === 6 ? " up" : "");
+  b.setAttribute("aria-label", "Thẻ " + (i + 1));
+  b.innerHTML = `<span class="in"><span class="f back">${style === "a" || style === "d" ? FACE : LEAF}</span><span class="f front ${card.side}">${card.text}</span></span>`;
+  b.onclick = () => b.classList.toggle("up");
+  return b;
+};
+const show = (style) => {
+  board.className = style === "cc" ? "cc" : "board " + style;
+  board.innerHTML = "";
+  if (style === "cc") for (let r = 0; r < 4; r++) {
+    const row = document.createElement("div"); row.className = "row";
+    CARDS.slice(r * 4, r * 4 + 4).forEach((c, i) => row.appendChild(make(c, r * 4 + i, style)));
+    board.appendChild(row);
+  } else CARDS.forEach((c, i) => board.appendChild(make(c, i, style)));
+  document.getElementById("note").textContent = STYLES.find((s) => s[0] === style)[2];
+  [...tabs.children].forEach((t) => t.setAttribute("aria-pressed", t.dataset.s === style));
+};
+STYLES.forEach(([s, name]) => { const t = document.createElement("button"); t.textContent = name; t.dataset.s = s; t.onclick = () => show(s); tabs.appendChild(t); });
+show("a");
+</script>
+</body>
+</html>
