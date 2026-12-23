@@ -16,11 +16,18 @@ export default function GamesScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.title} accessibilityRole="header">Game từ vựng</Text>
         {user ? (
-          <GameCard style={styles.card}>
-            <Text style={styles.name}>🃏 Lật thẻ</Text>
-            <Text style={styles.body}>Lật từng đôi thẻ, ghép từ tiếng Anh với nghĩa tiếng Việt trong 120 giây.</Text>
-            <GameButton label="Chơi Lật thẻ" onPress={() => router.push("/games/memory")} />
-          </GameCard>
+          <>
+            <GameCard style={styles.card}>
+              <Text style={styles.name}>🃏 Lật thẻ</Text>
+              <Text style={styles.body}>Lật từng đôi thẻ, ghép từ tiếng Anh với nghĩa tiếng Việt trong 120 giây.</Text>
+              <GameButton label="Chơi Lật thẻ" onPress={() => router.push("/games/memory")} />
+            </GameCard>
+            <GameCard style={styles.card}>
+              <Text style={styles.name}>🔎 Tìm từ</Text>
+              <Text style={styles.body}>Đọc nghĩa tiếng Việt, khoanh từ tiếng Anh trong bảng chữ.</Text>
+              <GameButton label="Chơi Tìm từ" onPress={() => router.push("/games/tim-tu")} />
+            </GameCard>
+          </>
         ) : (
           <>
             <Text style={styles.body}>Đăng nhập để chơi và nhận XP.</Text>

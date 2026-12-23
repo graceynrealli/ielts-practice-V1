@@ -1,31 +1,48 @@
 import { useEffect, useRef, useState } from "react";
 import { Animated, StyleSheet, View, type GestureResponderEvent } from "react-native";
-import { snapSelection } from "@ielts/shared";
+import { snapSelection, type WordSearchRound } from "@ielts/shared";
 
-import type { BoardCell, SearchRound } from "../../lib/word-search";
+import type { BoardCell } from "../../lib/word-search";
 import { useReduceMotion } from "../../lib/use-reduce-motion";
 import { Text } from "../text";
 import { game } from "../theme";
+import { mock } from "./word-search-ui";
 
-export const FOUND_COLORS = ["#7be0ae", "#8cc8ff", "#ffd65c", "#ffa79f", "#cdb4ff", "#ffbd7a", "#8fe3e8", "#f7aede"];
+const BORDER = 2;
 const PADDING = 6;
+/** From the board's outer edge, where locationX/Y start, to the first cell. */
+const INSET = BORDER + PADDING;
 const SCREEN_MARGIN = 16;
-const MAX_BOARD = 460;
+const MAX_COLUMN = 460;
+const MIN_BOARD = 320;
+const BOARD_HEIGHT_SHARE = 0.52;
 /** A finger must travel this share of a cell before a touch counts as a drag, so a shaky tap stays a tap. */
 const DRAG_THRESHOLD = 0.5;
+const BLINK_MS = 700;
+const BLINKS = 4;
+const HOP_MS = 450;
+const HOP_STEP_MS = 45;
 
-export const boardMetrics = (screenWidth: number, size: number): { width: number; padding: number; cell: number } => {
-  const width = Math.min(screenWidth - SCREEN_MARGIN * 2, MAX_BOARD);
-  return { width, padding: PADDING, cell: (width - PADDING * 2) / size };
+export const boardMetrics = (screenWidth: number, screenHeight: number, size: number): { width: number; padding: number; cell: number } => {
+  const column = Math.min(screenWidth, MAX_COLUMN) - SCREEN_MARGIN * 2;
+  const width = Math.max(Math.min(column, screenHeight * BOARD_HEIGHT_SHARE), Math.min(column, MIN_BOARD));
+  return { width, padding: INSET, cell: (width - INSET * 2) / size };
 };
 
 export type FoundLine = { from: BoardCell; to: BoardCell };
 
+const cellsOf = ({ from, to }: FoundLine): BoardCell[] => {
+  const steps = Math.max(Math.abs(to[0] - from[0]), Math.abs(to[1] - from[1]));
+  return Array.from({ length: steps + 1 }, (_, i): BoardCell => [from[0] + Math.sign(to[0] - from[0]) * i, from[1] + Math.sign(to[1] - from[1]) * i]);
+};
+
 interface Props {
-  round: SearchRound;
+  round: WordSearchRound;
   screenWidth: number;
+  screenHeight: number;
   found: readonly FoundLine[];
-  hint: BoardCell | null;
+  /** `turn` restarts the blinking when the same cell is hinted again. */
+  hint: { cell: BoardCell; turn: number } | null;
   /** Every change of the line being picked, so the screen can show the letters. */
   onSelecting: (cells: BoardCell[]) => void;
   onSelect: (cells: BoardCell[]) => void;
@@ -54,30 +71,51 @@ function Capsule({ from, to, color, cell }: FoundLine & { color: string; cell: n
   );
 }
 
+/** A gold ring whose fill blinks a few times; with reduced motion the fill just stays. */
 function HintRing({ at, cell }: { at: BoardCell; cell: number }) {
   const reduce = useReduceMotion();
-  const pulse = useRef(new Animated.Value(1)).current;
+  const fill = useRef(new Animated.Value(0)).current;
   useEffect(() => {
+    fill.setValue(reduce ? 1 : 0);
     if (reduce) return;
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(pulse, { toValue: 0.2, duration: 350, useNativeDriver: true }),
-        Animated.timing(pulse, { toValue: 1, duration: 350, useNativeDriver: true }),
-      ]),
-    );
+    const half = (toValue: number) => Animated.timing(fill, { toValue, duration: BLINK_MS / 2, useNativeDriver: true });
+    const loop = Animated.loop(Animated.sequence([half(1), half(0)]), { iterations: BLINKS });
     loop.start();
     return () => loop.stop();
-  }, [reduce, pulse]);
+  }, [reduce, fill]);
   return (
-    <Animated.View
-      style={{ position: "absolute", left: at[1] * cell, top: at[0] * cell, width: cell, height: cell, borderRadius: cell / 2, backgroundColor: game.sun, opacity: pulse }}
-    />
+    <View style={{ position: "absolute", left: at[1] * cell, top: at[0] * cell, width: cell, height: cell }}>
+      <Animated.View style={[StyleSheet.absoluteFill, { borderRadius: cell / 2, backgroundColor: game.sun, opacity: fill }]} />
+      <View style={[StyleSheet.absoluteFill, { borderRadius: cell / 2, borderWidth: 3, borderColor: game.sunDark }]} />
+    </View>
+  );
+}
+
+/** A letter; it jumps once, after `hopDelay`, when its word is found. */
+function Letter({ text, size, color, hopDelay }: { text: string; size: number; color: string; hopDelay: number | null }) {
+  const reduce = useReduceMotion();
+  const scale = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    if (reduce || hopDelay === null) return;
+    const half = (toValue: number) => Animated.timing(scale, { toValue, duration: HOP_MS / 2, useNativeDriver: true });
+    const hop = Animated.sequence([Animated.delay(hopDelay), half(1.35), half(1)]);
+    hop.start();
+    return () => {
+      hop.stop();
+      scale.setValue(1);
+    };
+  }, [reduce, hopDelay, scale]);
+  return (
+    <Animated.View style={{ transform: [{ scale }] }}>
+      <Text allowFontScaling={false} style={[styles.letter, { fontSize: size, color }]}>{text.toUpperCase()}</Text>
+    </Animated.View>
   );
 }
 
 /** Drag across the letters, or touch the first and then the last one. */
-export function WordSearchBoard({ round, screenWidth, found, hint, onSelecting, onSelect, onDragging }: Props) {
-  const { width, padding, cell } = boardMetrics(screenWidth, round.size);
+export function WordSearchBoard({ round, screenWidth, screenHeight, found, hint, onSelecting, onSelect, onDragging }: Props) {
+  const { width, padding, cell } = boardMetrics(screenWidth, screenHeight, round.size);
+  const fontSize = Math.max(17, Math.min(24, screenWidth * 0.054));
   const [line, setLine] = useState<BoardCell[]>([]);
   const drag = useRef<{ from: BoardCell; down: BoardCell; x: number; y: number; moved: boolean } | null>(null);
   const anchor = useRef<BoardCell | null>(null);
@@ -145,10 +183,15 @@ export function WordSearchBoard({ round, screenWidth, found, hint, onSelecting, 
     onSelect(cells);
   };
 
+  const filled = new Set([...found.flatMap(cellsOf), ...line].map(String));
+  // Only the word found last jumps, letter after letter.
+  const last = found.at(-1);
+  const hops = new Map((last ? cellsOf(last) : []).map((at, i) => [String(at), i * HOP_STEP_MS]));
+
   return (
     <View
       testID="word-search-board"
-      style={[styles.board, { width, height: width, padding: padding - BORDER }]}
+      style={[styles.board, { width, height: width }]}
       onStartShouldSetResponder={() => true}
       onMoveShouldSetResponder={() => true}
       onResponderTerminationRequest={() => false}
@@ -160,10 +203,10 @@ export function WordSearchBoard({ round, screenWidth, found, hint, onSelecting, 
       {/* Nothing inside takes the touch, so locationX/Y stay relative to the board. */}
       <View pointerEvents="none" style={{ width: cell * round.size, height: cell * round.size }}>
         {found.map((f, i) => (
-          <Capsule key={i} from={f.from} to={f.to} color={FOUND_COLORS[i % FOUND_COLORS.length]!} cell={cell} />
+          <Capsule key={i} from={f.from} to={f.to} color={mock.found[i % mock.found.length]!} cell={cell} />
         ))}
         {line.length > 0 && <Capsule from={line[0]!} to={line.at(-1)!} color={game.sun} cell={cell} />}
-        {hint && <HintRing at={hint} cell={cell} />}
+        {hint && <HintRing key={hint.turn} at={hint.cell} cell={cell} />}
         {round.cells.map((row, r) => (
           <View key={r} style={styles.row}>
             {row.map((letter, c) => (
@@ -177,7 +220,7 @@ export function WordSearchBoard({ round, screenWidth, found, hint, onSelecting, 
                 onAccessibilityAction={() => activate([r, c])}
                 style={[styles.cell, { width: cell, height: cell }]}
               >
-                <Text allowFontScaling={false} style={[styles.letter, { fontSize: cell * 0.55 }]}>{letter.toUpperCase()}</Text>
+                <Letter text={letter} size={fontSize} color={filled.has(String([r, c])) ? mock.on : game.ink} hopDelay={hops.get(String([r, c])) ?? null} />
               </View>
             ))}
           </View>
@@ -187,11 +230,9 @@ export function WordSearchBoard({ round, screenWidth, found, hint, onSelecting, 
   );
 }
 
-const BORDER = 2;
-
 const styles = StyleSheet.create({
-  board: { alignSelf: "center", backgroundColor: game.card, borderWidth: BORDER, borderColor: game.line, borderRadius: 22 },
+  board: { alignSelf: "center", padding: PADDING, backgroundColor: game.card, borderWidth: BORDER, borderColor: game.line, borderRadius: 22, boxShadow: `0px 5px 0px ${game.line}` },
   row: { flexDirection: "row" },
   cell: { alignItems: "center", justifyContent: "center" },
-  letter: { fontWeight: "900", color: game.ink },
+  letter: { fontWeight: "900" },
 });
