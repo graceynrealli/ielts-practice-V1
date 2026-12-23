@@ -1,0 +1,25 @@
+/** Every number of the Ghép chữ rules (FEAT-022 spec section 4). */
+export const GHEPCHU_RULES = {
+  hintStart: 5,
+  hintCap: 10,
+  hintPerWord: 2,
+  revealAfterWrong: 2,
+  streakEvery: 3,
+  streakBonus: 1,
+  finishBonus: 1,
+  perfectBonus: 2,
+  reviewBonus: 2,
+  reviewMinWords: 3,
+  giftBonus: 3,
+  giftMinGapMs: 6 * 60 * 60 * 1000,
+  sizes: [10, 15, 20],
+  minWords: 4,
+  minLength: 3,
+  maxLength: 10,
+  revealRatio: 0.2,
+  msPerWord: 1000,
+  /** Shares of the round's words needed for stars and for the finishing bonus. */
+  threeStarCleanShare: 0.9,
+  twoStarCleanShare: 0.6,
+  solvedShare: 0.5,
+} as const;
