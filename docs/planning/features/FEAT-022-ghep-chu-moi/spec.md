@@ -41,7 +41,7 @@ Bản đồ chủ đề → chọn số từ (10, 15, 20; mặc định 10) → 
 - Chủ đề ít từ hơn số đã chọn thì ván ngắn lại; dưới 4 từ thì báo chưa đủ từ.
 - Bỏ ván giữa chừng: gợi ý đã dùng vẫn mất, thưởng chuỗi đã nhận vẫn giữ, không XP.
 - Nộp ván nhanh hơn 1 giây mỗi từ: không XP, không thưởng cuối ván.
-- Quà ngày: ngày địa phương khác lần nhận trước **và** cách lần trước ít nhất 6 giờ.
+- Quà ngày: ngày địa phương sau ngày đã nhận lần trước **và** cách lần trước ít nhất 6 giờ. Server lưu ngày đã nhận, nên đổi múi giờ không nhận thêm được.
 - Kho đầy: phần thưởng vượt 10 bị bỏ, giao diện báo "Kho gợi ý đã đầy".
 - Hết gợi ý: nút đổi thành "Hết gợi ý", bấm mở bảng cách lấy thêm. Vẫn chơi tiếp được.
 

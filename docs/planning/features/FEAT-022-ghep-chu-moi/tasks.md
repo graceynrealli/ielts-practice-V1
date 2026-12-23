@@ -51,7 +51,7 @@ C01-C03 (nội dung) và G01 làm ngay, song song. Rồi G02 → G03 → G04 →
 - `ghepChuStars(outcomes: readonly Outcome[]): 0 | 1 | 2 | 3`
 - `roundBonus(input: { outcomes: readonly Outcome[]; isReview: boolean; tooFast: boolean }): number`
 - `addHints(balance: number, amount: number): { balance: number; added: number }`
-- `giftAvailable(lastGiftAt: Date | null, now: Date, tzOffsetMinutes: number): boolean`
+- `giftDay(at: Date, tzOffsetMinutes: number): number`, `giftAvailable(lastGift: { at: Date; day: number } | null, now: Date, tzOffsetMinutes: number): boolean`
 
 - [ ] Test trước: `maxHintsFor(1)=0, (2)=1, (5)=2`; `hintTarget` bỏ qua ô đã đúng, trả ô sai đầu tiên; 10 từ với 9 clean là 3 sao, 6 là 2, 5 revealed + 5 helped là 1, 6 revealed là 0; `roundBonus`: 10 clean = 3, ván ôn 3 từ đều không revealed = 2, ván ôn 2 từ = 0, `tooFast` = 0; `addHints(9, 3)` là `{10, 1}`; quà: chưa nhận → true, nhận 23:00 hỏi 01:00 → false, hỏi 08:00 hôm sau → true, cùng ngày cách 12 giờ → false.
 - [ ] Cài, chạy `pnpm --filter @ielts/shared test`, commit.
@@ -66,7 +66,7 @@ C01-C03 (nội dung) và G01 làm ngay, song song. Rồi G02 → G03 → G04 →
 ## G03: DB và store
 **Files:** `apps/api/prisma/schema.prisma`, migration số trống kế tiếp (`NNNN_ghepchu_progress`), tạo `apps/api/src/games/ghepchu/{store,memory-store,prisma-store,store.spec}.ts`, sửa `app.module.ts`.
 - Cột `game_rounds.state Json?` (`{ words: WordState[]; order: number[]; topic: string | null; reviewOf: string | null; streakPaid: number }`).
-- Bảng `game_hint_wallets(user_id PK, balance Int default 5, last_gift_at?)`, `game_topic_stars(user_id, topic_key, stars)` khóa (user, topic), `game_words_learned(user_id, word_id)` khóa (user, word). FK cascade theo `users` như `game_rounds`.
+- Bảng `game_hint_wallets(user_id PK, balance Int default 5, last_gift_at?, last_gift_day Int?)`, `game_topic_stars(user_id, topic_key, stars)` khóa (user, topic), `game_words_learned(user_id, word_id)` khóa (user, word). FK cascade theo `users` như `game_rounds`.
 **Produces:** `GHEPCHU_STORE`, `GhepChuStore = { wallet(userId); progress(userId); mutateRound<T>(userId, roundId, fn: (ctx: { round, state, balance }) => { state, balance, result: T }): Promise<T | null>; claimGift(userId, now, tzOffset); saveOutcome(userId, { topic, stars, learnedIds }) }`.
 - `mutateRound` là **một transaction** khóa dòng user (như `completeRound` hiện nay) để hai yêu cầu song song không tiêu hai lần.
 - [ ] Test store trong bộ nhớ: ví mới = 5; sao chỉ tăng; ván người khác trả `null`; hai `mutateRound` đồng thời trừ đúng 2 từ số dư. Chạy migration trên Postgres cục bộ, commit.
