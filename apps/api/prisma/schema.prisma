@@ -244,3 +244,13 @@ model GameWordSeen {
   @@index([userId, seenAt])
   @@map("game_word_seen")
 }
+
+/// Admin settings of a game, one row per game (FEAT-019: the Lật thẻ board style).
+model GameConfig {
+  game      String   @id
+  style     String
+  updatedBy String?  @map("updated_by")
+  updatedAt DateTime @default(now()) @map("updated_at")
+
+  @@map("game_config")
+}

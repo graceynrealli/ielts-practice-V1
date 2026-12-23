@@ -1,18 +1,20 @@
 import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { randomUUID } from "node:crypto";
 import {
-  DEFAULT_GAME_XP, applyDailyCap, buildGhepChu, buildMemoryDeck, buildWordSearch, createRng, gameXpFor, isGhepChuSolved,
-  learnerLevelFrom, pickWords, rememberRecent, roundCheckSchema, roundCompleteSchema, roundStartSchema,
-  type GameKind, type GameWord, type GhepChuPuzzle, type RoundCheckResult, type RoundCreated, type RoundResult,
+  DEFAULT_GAME_XP, DEFAULT_MEMORY_STYLE, MEMORY_WORD_COUNT, applyDailyCap, buildGhepChu, buildMemoryBoards, buildWordSearch, createRng, gameXpFor, isGhepChuSolved,
+  learnerLevelFrom, memoryStage, memoryWordsShown, pickWords, rememberRecent, roundCheckSchema, roundCompleteSchema, roundStartSchema,
+  type GameKind, type GameWord, type MemoryStyle, type GhepChuPuzzle, type RoundCheckResult, type RoundCreated, type RoundResult,
 } from "@ielts/shared";
 import { LessonsService } from "../lessons/lessons.service";
 import { STORE, type Store } from "../store/store";
+import { GameConfigService } from "./game-config.service";
 import { GAMES_STORE, type GamesStore, type RoundRow } from "./games-store";
 
-const WORD_COUNT: Record<GameKind, number> = { memory: 6, ghepchu: 3, wordsearch: 5 };
-const LENGTH: Record<GameKind, { min: number; max: number }> = { memory: { min: 3, max: 12 }, ghepchu: { min: 4, max: 8 }, wordsearch: { min: 3, max: 7 } };
+const WORD_COUNT: Record<GameKind, number> = { memory: MEMORY_WORD_COUNT, ghepchu: 3, wordsearch: 5 };
+const LENGTH: Record<GameKind, { min: number; max: number }> = { memory: { min: 3, max: 9 }, ghepchu: { min: 4, max: 8 }, wordsearch: { min: 3, max: 7 } };
 const GRID_SIZE = 8;
-const RECENT_LIMIT = 30;
+/** Two Lật thẻ ván, so the next one does not repeat the last. */
+const RECENT_LIMIT = 2 * MEMORY_WORD_COUNT;
 /** Fewer milliseconds per word than this is not a human playing. */
 const MIN_MS_PER_WORD = 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -28,12 +30,16 @@ const puzzlesFor = (words: readonly GameWord[], seed: number): GhepChuPuzzle[] =
   return words.map((w) => buildGhepChu(w, rng));
 };
 
+/** Lật thẻ counts once the first board is cleared; the others need every word. */
+const isCompleted = (game: string, wordsDone: number, total: number): boolean => (game === "memory" ? wordsDone >= memoryStage(0).pairs : wordsDone === total);
+
 @Injectable()
 export class GamesService {
   constructor(
     @Inject(GAMES_STORE) private readonly games: GamesStore,
     @Inject(STORE) private readonly store: Store,
     private readonly lessons: LessonsService,
+    private readonly config: GameConfigService,
   ) {}
 
   async start(userId: string, body: unknown): Promise<RoundCreated> {
@@ -47,11 +53,15 @@ export class GamesService {
     }));
     const seed = Math.floor(Math.random() * 0x7fffffff);
     const words = pickWords({ pool, recentIds, learnerLevel, count: WORD_COUNT[game], rng: createRng(seed), minLength: LENGTH[game].min, maxLength: LENGTH[game].max });
-    if (words.length < WORD_COUNT[game]) throw new ConflictException("Not enough words for this game yet");
+    // Lật thẻ plays with fewer boards when words run short; the others need their exact count.
+    const needed = game === "memory" ? memoryStage(0).pairs : WORD_COUNT[game];
+    if (words.length < needed) throw new ConflictException("Not enough words for this game yet");
+    const dealt = game === "memory" ? words.slice(0, buildMemoryBoards(words, createRng(seed + 1)).flat().length / 2) : words;
     const roundId = randomUUID();
-    await this.games.createRound({ id: roundId, userId, game, wordIds: words.map((w) => w.id), seed });
-    await this.games.markSeen(userId, rememberRecent([], words.map((w) => w.id), RECENT_LIMIT), new Date());
-    return this.payload(roundId, game, words, seed);
+    await this.games.createRound({ id: roundId, userId, game, wordIds: dealt.map((w) => w.id), seed });
+    // Lật thẻ deals more boards than most learners reach, so it records words when the ván ends.
+    if (game !== "memory") await this.markSeen(userId, dealt.map((w) => w.id));
+    return this.payload(roundId, game, dealt, seed, game === "memory" ? await this.config.memoryStyle() : DEFAULT_MEMORY_STYLE);
   }
 
   /** Ghép chữ feedback: is this word right? Free to retry; only the final `complete` counts for XP. */
@@ -78,9 +88,10 @@ export class GamesService {
     const words = await this.games.getWordsByIds(round.wordIds);
     const wordsDone = this.countDone(round, words, input);
     const total = words.length;
-    const completed = wordsDone === total;
-    const tooFast = input.durationMs < total * MIN_MS_PER_WORD;
-    const earned = completed && !tooFast ? gameXpFor(round.game, { completed, wordsDone, moves: input.moves }) : 0;
+    const completed = isCompleted(round.game, wordsDone, total);
+    // Lật thẻ ends on a clock, so only the pairs really matched need to be plausible.
+    const tooFast = input.durationMs < (round.game === "memory" ? wordsDone : total) * MIN_MS_PER_WORD;
+    const earned = completed && !tooFast ? gameXpFor(round.game, { completed, wordsDone }) : 0;
     const reason = !completed ? "incomplete" : tooFast ? "too_fast" : null;
     const result = await this.games.completeRound(
       userId, roundId,
@@ -89,15 +100,20 @@ export class GamesService {
     );
     if (!result) throw new NotFoundException();
     const saved = result.round;
+    if (round.game === "memory") await this.markSeen(userId, round.wordIds.slice(0, memoryWordsShown(saved.wordsDone, round.wordIds.length)));
     return {
-      roundId, completed: saved.wordsDone === total, wordsDone: saved.wordsDone, wordsTotal: total,
+      roundId, completed: isCompleted(round.game, saved.wordsDone, total), wordsDone: saved.wordsDone, wordsTotal: total,
       xpEarned: saved.xpEarned, xpAwarded: saved.xpAwarded, dailyXpToday: result.xpToday, dailyCap: DEFAULT_GAME_XP.dailyCap,
       ...(saved.reason === "too_fast" || saved.reason === "incomplete" ? { reason: saved.reason } : {}),
     };
   }
 
-  private payload(roundId: string, game: GameKind, words: GameWord[], seed: number): RoundCreated {
-    if (game === "memory") return { roundId, game, cards: buildMemoryDeck(words, createRng(seed + 1)) };
+  private async markSeen(userId: string, wordIds: readonly string[]): Promise<void> {
+    await this.games.markSeen(userId, rememberRecent([], wordIds, RECENT_LIMIT), new Date());
+  }
+
+  private payload(roundId: string, game: GameKind, words: GameWord[], seed: number, style: MemoryStyle): RoundCreated {
+    if (game === "memory") return { roundId, game, style, boards: buildMemoryBoards(words, createRng(seed + 1)) };
     if (game === "ghepchu") return { roundId, game, puzzles: puzzlesFor(words, seed) };
     const grid = buildWordSearch(words.map((w) => w.word), GRID_SIZE, createRng(seed + 1));
     if (!grid) throw new ConflictException("Could not build the grid, try again");
@@ -105,8 +121,12 @@ export class GamesService {
   }
 
   /** How many words the learner really got, checked against the stored round (never the client's own count). */
-  private countDone(round: RoundRow, words: readonly GameWord[], input: { answers?: string[][] | undefined; foundWords?: string[] | undefined; moves?: number | undefined }): number {
-    if (round.game === "memory") return input.moves !== undefined && input.moves >= words.length ? words.length : 0;
+  private countDone(round: RoundRow, words: readonly GameWord[], input: { answers?: string[][] | undefined; foundWords?: string[] | undefined; pairs?: number | undefined; moves?: number | undefined }): number {
+    if (round.game === "memory") {
+      const pairs = Math.min(input.pairs ?? 0, words.length);
+      // Every pair takes at least one move.
+      return (input.moves ?? 0) >= pairs ? pairs : 0;
+    }
     if (round.game === "wordsearch") {
       const found = new Set(input.foundWords ?? []);
       return words.filter((w) => found.has(w.word)).length;

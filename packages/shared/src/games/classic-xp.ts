@@ -7,6 +7,6 @@ export const DEFAULT_GAME_XP: GameXpConfig = { dailyCap: DEFAULT_GAME_DAILY_CAP,
 /** XP for a completed ván before the daily cap. Abandoned ván earn nothing. */
 export const gameXpFor = (game: "memory" | "ghepchu" | "wordsearch", input: { completed: boolean; wordsDone: number; moves?: number }, config: GameXpConfig = DEFAULT_GAME_XP): number => {
   if (!input.completed) return 0;
-  if (game === "memory") return memoryXp(input.wordsDone, input.moves, config.memoryMax);
+  if (game === "memory") return memoryXp(input.wordsDone, config.memoryMax);
   return input.wordsDone * config.perWord;
 };

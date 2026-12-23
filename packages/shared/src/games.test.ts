@@ -100,9 +100,9 @@ describe("xp", () => {
     expect(gameXpFor("ghepchu", { completed: true, wordsDone: 3 })).toBe(3);
     expect(gameXpFor("wordsearch", { completed: true, wordsDone: 5 })).toBe(5);
   });
-  it("memory pays more for fewer moves, at least 1", () => {
-    expect(gameXpFor("memory", { completed: true, wordsDone: 6, moves: 8 })).toBeGreaterThan(gameXpFor("memory", { completed: true, wordsDone: 6, moves: 30 }));
-    expect(gameXpFor("memory", { completed: true, wordsDone: 6, moves: 200 })).toBe(1);
+  it("memory pays 1 XP per 3 pairs, at least 1, at most 6", () => {
+    const xp = (wordsDone: number) => gameXpFor("memory", { completed: true, wordsDone });
+    expect([0, 2, 9, 34].map(xp)).toEqual([0, 1, 3, 6]);
   });
   it("caps at 20 XP per day", () => {
     expect(applyDailyCap(5, 18)).toBe(2);

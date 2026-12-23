@@ -13,17 +13,6 @@
 .gm-card strong { font-size: 1.15rem; }
 .gm-emoji { font-size: 2rem; }
 
-/* memory */
-.gm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.gm-flip { position: relative; aspect-ratio: 1 / 1.1; padding: 0; background: none; border: 0; perspective: 600px; cursor: pointer; }
-.gm-flip-in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .35s; }
-.gm-flip[data-up="true"] .gm-flip-in { transform: rotateY(180deg); }
-.gm-face { font-family: inherit; position: absolute; inset: 0; display: grid; place-items: center; padding: 4px; font-weight: 900; font-size: .95rem; text-align: center; border: 3px solid var(--gm-ink); border-radius: 14px; backface-visibility: hidden; box-shadow: 3px 3px 0 var(--gm-ink); }
-.gm-back { color: #fff; font-size: 1.6rem; background: var(--gm-purple); }
-.gm-front { background: #fff; transform: rotateY(180deg); }
-.gm-flip[data-matched="true"] .gm-front { background: var(--gm-mint); animation: gm-pop .45s; }
-.gm-flip[data-miss="true"] .gm-front { background: var(--gm-pink); animation: gm-shake .4s; }
-
 /* ghép chữ */
 .gm-meaning { padding: 12px; font-size: 1.3rem; font-weight: 900; text-align: center; background: #fff; border: 3px solid var(--gm-ink); border-radius: 16px; }
 .gm-slots, .gm-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }

@@ -3,6 +3,7 @@
 import { motionEnabled } from "@ielts/shared";
 import { useEffect, useState } from "react";
 import { updateSettings, useSettings } from "../lib/settings";
+import { readVibration, vibrate, writeVibration } from "../lib/haptics";
 import { playSound, preloadSounds } from "../lib/sound";
 
 const Switch = ({ on, label, onToggle }: { on: boolean; label: string; onToggle: () => void }) => (
@@ -16,10 +17,13 @@ export const SettingsView = () => {
   const settings = useSettings();
   const [systemReduced, setSystemReduced] = useState(false);
   const [tested, setTested] = useState(false);
+  // Null on devices that cannot vibrate, where the row is not shown.
+  const [vibration, setVibration] = useState<boolean | null>(null);
 
   useEffect(() => {
     setSystemReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     preloadSounds(["correct"]);
+    if ("vibrate" in navigator) setVibration(readVibration(window.localStorage));
   }, []);
 
   const animated = motionEnabled(settings, systemReduced);
@@ -73,6 +77,23 @@ export const SettingsView = () => {
             Nghe thử
           </button>
         </div>
+        {vibration !== null && (
+          <div className="settings-row">
+            <div className="settings-text">
+              <span className="settings-title">Rung</span>
+              <span className="sub">Rung nhẹ khi ghép đúng hoặc sai trong game Lật thẻ.</span>
+            </div>
+            <Switch
+              on={vibration}
+              label="Rung"
+              onToggle={() => {
+                writeVibration(window.localStorage, !vibration);
+                vibrate("match", navigator, !vibration);
+                setVibration(!vibration);
+              }}
+            />
+          </div>
+        )}
         <div className="settings-row">
           <div className="settings-text">
             <span className="settings-title">Hiệu ứng chuyển động</span>

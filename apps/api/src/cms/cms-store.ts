@@ -39,7 +39,12 @@ export type XpConfigRow = XpValues & { rowVersion: number; updatedBy: string | n
 export type VersionPatch = Partial<Pick<VersionRow, "status" | "content" | "publishedAt">>;
 
 /** Persistence for lessons, versions, roles and the audit log; business rules live in CmsService. */
+export type GameConfigRow = { game: string; style: string; updatedBy: string | null; updatedAt: Date };
+
 export type CmsStore = {
+  /** Null until an admin saves a setting for the game. */
+  getGameConfig(game: string): Promise<GameConfigRow | null>;
+  saveGameConfig(game: string, style: string, actorId: string, audit: AuditInput): Promise<GameConfigRow>;
   listLessons(): Promise<LessonRow[]>;
   getLesson(id: string): Promise<LessonRow | null>;
   /** Fails if id or slug already exist. */

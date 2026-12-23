@@ -6,7 +6,7 @@ import type { INestApplication } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
 import type { GameWord, RoundCreated } from "@ielts/shared";
 import request from "supertest";
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppModule } from "../app.module";
 import { GOOGLE_VERIFIER } from "../auth/google-verifier";
 import { CMS_STORE } from "../cms/cms-store";
@@ -62,20 +62,65 @@ describe("games API", () => {
   it("rejects an unknown game", async () => {
     expect((await start("poker")).status).toBe(400);
   });
-  it("deals a memory deck with 6 pairs and pays by moves", async () => {
-    const res = await start("memory");
-    expect(res.status).toBe(201);
-    const round = res.body as Extract<RoundCreated, { game: "memory" }>;
-    expect(round.cards).toHaveLength(12);
-    const done = await complete(round.roundId, { moves: 10 });
-    expect(done.body).toMatchObject({ completed: true, wordsDone: 6, wordsTotal: 6 });
-    expect((done.body as { xpAwarded: number }).xpAwarded).toBeGreaterThan(0);
+  const manyWords: GameWord[] = Array.from({ length: 150 }, (_, i) => ({ id: `m${i}`, word: `w${"abcdefghij"[Math.floor(i / 100)]}${"abcdefghij"[Math.floor(i / 10) % 10]}${"abcdefghij"[i % 10]}`, meaningVi: `nghĩa ${i}`, level: "A1" }));
+  type Memory = Extract<RoundCreated, { game: "memory" }>;
+  const rebuild = async (words: GameWord[]): Promise<void> => { await app.close(); await build(words); };
+  const startMemory = async (): Promise<Memory> => (await start("memory")).body as Memory;
+
+  it("deals memory boards of 4, 6 and 8 pairs and pays 1 XP per 3 pairs", async () => {
+    await rebuild(manyWords);
+    const round = await startMemory();
+    expect(round.boards.map((b) => b.length / 2)).toEqual([4, 6, 8, 8, 8]);
+    const done = await complete(round.roundId, { pairs: 12, moves: 20 });
+    expect(done.body).toMatchObject({ completed: true, wordsDone: 12, wordsTotal: 34, xpEarned: 4, xpAwarded: 4 });
+  });
+  it("memory: fewer than one board earns nothing", async () => {
+    const done = await complete((await startMemory()).roundId, { pairs: 3, moves: 9 });
+    expect(done.body).toMatchObject({ completed: false, xpAwarded: 0, reason: "incomplete" });
+  });
+  it("memory: never counts more pairs than were dealt, nor more than the moves", async () => {
+    const short = await startMemory();
+    expect(short.boards.map((b) => b.length / 2)).toEqual([4, 6]);
+    expect((await complete(short.roundId, { pairs: 40, moves: 40 })).body).toMatchObject({ wordsDone: 10, wordsTotal: 10 });
+    expect((await complete((await startMemory()).roundId, { pairs: 8, moves: 2 })).body).toMatchObject({ wordsDone: 0, xpAwarded: 0 });
+  });
+  it("memory: a time too short for the pairs gives no XP", async () => {
+    const done = await complete((await startMemory()).roundId, { pairs: 8, moves: 8, durationMs: 3000 });
+    expect(done.body).toMatchObject({ xpAwarded: 0, reason: "too_fast" });
+  });
+  it("memory: uses the board style the admin saved, and only with the permission", async () => {
+    await rebuild(manyWords);
+    expect((await startMemory()).style).toBe("cards");
+    const put = (body: unknown, headers: { Authorization: string }) => http().put("/admin/game-config/memory").set(headers).send(body as object);
+    expect((await put({ style: "hive" }, auth)).status).toBe(403);
+    const users = app.get<MemoryCmsStore>(CMS_STORE);
+    const me = JSON.parse(Buffer.from(auth.Authorization.split(".")[1]!, "base64url").toString()) as { sub: string };
+    const role = await users.findRoleByKey("admin");
+    await users.setUserRoles(me.sub, [role!.id]);
+    expect((await put({ style: "cube" }, auth)).status).toBe(400);
+    expect((await put({ style: "hive" }, auth)).body).toMatchObject({ style: "hive", updatedBy: me.sub });
+    expect((await http().get("/admin/game-config/memory").set(auth)).body).toMatchObject({ style: "hive" });
+    expect((await startMemory()).style).toBe("hive");
+    expect((await users.listAudit(5))[0]).toMatchObject({ action: "game.config.update", detail: { old: { style: "cards" }, new: { style: "hive" } } });
   });
   it("a new ván deals different words while fresh words exist", async () => {
-    const a = (await start("memory")).body as Extract<RoundCreated, { game: "memory" }>;
-    const b = (await start("memory")).body as Extract<RoundCreated, { game: "memory" }>;
-    const ids = (r: typeof a) => new Set(r.cards.map((c) => c.wordId));
-    expect([...ids(a)].some((id) => ids(b).has(id))).toBe(false);
+    await rebuild(manyWords);
+    const ids = (r: Memory) => r.boards.flat().map((c) => c.wordId);
+    const first = await startMemory();
+    await complete(first.roundId, { pairs: 34, moves: 34 });
+    const b = new Set(ids(await startMemory()));
+    expect(ids(first).some((id) => b.has(id))).toBe(false);
+  });
+  it("memory: only words on boards the learner reached count as seen", async () => {
+    await rebuild(manyWords);
+    const markSeen = vi.spyOn(store, "markSeen");
+    const round = await startMemory();
+    expect(markSeen).not.toHaveBeenCalled();
+    // 5 pairs: board 1 cleared, board 2 reached.
+    await complete(round.roundId, { pairs: 5, moves: 7 });
+    const reached = new Set(round.boards.slice(0, 2).flat().map((c) => c.wordId));
+    expect(new Set(markSeen.mock.calls[0]![1])).toEqual(reached);
+    expect(reached.size).toBe(10);
   });
   it("ghép chữ: right letters pay 1 XP per word, wrong letters pay nothing", async () => {
     const round = (await start("ghepchu")).body as Extract<RoundCreated, { game: "ghepchu" }>;
@@ -134,7 +179,7 @@ describe("games API", () => {
     const round = (await start("memory")).body as { roundId: string };
     const other = await http().post("/auth/google").send({ idToken: "y" });
     const token = (other.body as { accessToken: string }).accessToken;
-    const res = await http().post(`/games/rounds/${round.roundId}/complete`).set({ Authorization: `Bearer ${token}` }).send({ durationMs: 60000, moves: 8 });
+    const res = await http().post(`/games/rounds/${round.roundId}/complete`).set({ Authorization: `Bearer ${token}` }).send({ durationMs: 60000, pairs: 4, moves: 8 });
     expect(res.status).toBe(404);
   });
   it("409 when there are not enough published words", async () => {

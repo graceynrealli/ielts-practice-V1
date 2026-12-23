@@ -341,3 +341,16 @@ describe("api client", () => {
     await expect(api.getMe()).rejects.toThrow(/non-JSON/);
   });
 });
+
+describe("memory round", () => {
+  const round = { roundId: "r1", game: "memory", style: "hive", boards: [[{ cardId: "w:word", wordId: "w", side: "word", text: "house" }]] };
+  const result = { roundId: "r1", completed: true, wordsDone: 4, wordsTotal: 34, xpEarned: 1, xpAwarded: 1, dailyXpToday: 1, dailyCap: 20 };
+
+  it("starts and completes a Lật thẻ ván with the signed-in user", async () => {
+    const { api, calls } = setup([json(round, 201), json(result, 201)]);
+    expect(await api.startMemoryRound()).toEqual(round);
+    expect(await api.completeRound("r1", { pairs: 4, moves: 6, durationMs: 9000, tzOffsetMinutes: 420 })).toEqual(result);
+    expect(calls.map((c) => c.url)).toEqual(["http://api.test/games/rounds", "http://api.test/games/rounds/r1/complete"]);
+    expect(calls[0]?.init?.body).toBe(JSON.stringify({ game: "memory" }));
+  });
+});

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { DEFAULT_XP_CONFIG, type Permission, type XpValues } from "@ielts/shared";
-import type { AdminUserRow, AuditInput, AuditRow, CmsStore, LessonRow, RoleRow, VersionPatch, VersionRow, XpConfigRow } from "./cms-store";
+import type { AdminUserRow, AuditInput, AuditRow, CmsStore, GameConfigRow, LessonRow, RoleRow, VersionPatch, VersionRow, XpConfigRow } from "./cms-store";
 import type { MemoryStore } from "../store/memory-store";
 
 /** In-memory CmsStore for tests. `users` lets listUsers see the accounts of a MemoryStore. */
@@ -121,6 +121,19 @@ export class MemoryCmsStore implements CmsStore {
 
   async appendAudit(entry: AuditInput): Promise<void> {
     this.audit.unshift({ id: randomUUID(), createdAt: new Date(), ...entry, detail: entry.detail ?? null });
+  }
+
+  private readonly gameConfigs = new Map<string, GameConfigRow>();
+
+  async getGameConfig(game: string): Promise<GameConfigRow | null> {
+    const row = this.gameConfigs.get(game);
+    return row ? { ...row } : null;
+  }
+  async saveGameConfig(game: string, style: string, actorId: string, audit: AuditInput): Promise<GameConfigRow> {
+    const row = { game, style, updatedBy: actorId, updatedAt: new Date() };
+    this.gameConfigs.set(game, row);
+    await this.appendAudit(audit);
+    return { ...row };
   }
 
   /** Shares the row with the MemoryStore it was built with, so the learner side sees admin changes. */
