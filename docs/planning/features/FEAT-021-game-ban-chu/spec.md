@@ -74,7 +74,7 @@ Người học chủ yếu trình độ thấp, nên chữ phải to, rõ và l�
 - **AC20.** *(Bỏ, Q20: không còn đếm số lần trượt, không còn 3 chấm.)*
 - **AC21.** Sau mỗi phát, theo thứ tự: nổ và rơi; bóng đá mới nếu trượt; nạp 4 hàng nếu bảng trống; nạp thêm cho tới khi bảng có ít nhất 4 hàng; kiểm tra chạm vạch; vỡ đá; chọn đạn. Hàng do trần trôi (AC53) cũng qua các bước từ "nạp thêm" trở đi.
 - **AC22.** Bảng quá 9 hàng (chạm vạch): giữ 8 hàng trên, bỏ phần dưới, bóng mất chỗ bám cũng bỏ, và **mất 1 tim**. Không trừ giờ. Nếu lúc đó là phát trượt thì dòng "nghĩa là từ" vẫn giữ.
-- **AC23.** Nếu không còn từ nào bắn tới được thì mọi bóng đá vỡ (không cộng điểm), bóng mất chỗ bám bị bỏ, nạp lại cho đủ 4 hàng, báo "đá vỡ".
+- **AC23.** Nếu không còn từ nào bắn tới được thì mọi bóng đá vỡ (không cộng điểm), bóng mất chỗ bám bị bỏ, nạp lại cho đủ 4 hàng. Không báo bằng chữ, người chơi tự thấy (Q24).
 
 ### 5.5 Điểm, chuỗi, bóng nổ, thời gian
 - **AC24.** Điểm một phát đúng = (10 x số bóng nổ + 20 x số bóng rơi) x hệ số; hệ số = min(5, 1 + floor(chuỗi/2)), chuỗi tính cả phát này. Trượt thì chuỗi về 0, không trừ điểm. Hiện "x<chuỗi>" khi chuỗi từ 2.

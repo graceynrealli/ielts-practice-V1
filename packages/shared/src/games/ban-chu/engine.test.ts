@@ -126,7 +126,6 @@ describe("whole ván runs with random angles", () => {
         s = tick(s, 1_000);
       }
     }
-    console.log(`BLOCKED ${blocked.length}/${blocked.length + reached.length}`);
     expect(blocked.length).toBeLessThan(reached.length / 20);
   });
 });

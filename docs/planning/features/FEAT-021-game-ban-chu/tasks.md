@@ -8,7 +8,7 @@ grace đã chốt thêm (spec mục 9):
 - **Q16:** có lệnh tự cập nhật nghĩa trong DB khi API khởi động, chỉ cho từ tự soạn chưa ai duyệt (T09).
 - **Q17:** từ của ván bỏ dở **không** tính là "đã gặp". Server chỉ ghi "đã gặp" khi nộp kết quả.
 
-**Cập nhật 2026-12-23 (spec Q18-Q26):** đổi luật chơi. Trạng thái: **R01, T01-T06 đã xong theo luật mới, chưa commit.** T11 đã có bản thử (worktree `ielts-practice-spike`, chỉ để tham khảo giao diện), còn thiếu ADR. Các việc khác chưa làm. Admin đặt thời lượng ván: chưa có việc, cần lập kế hoạch riêng.
+**Cập nhật 2026-12-23 (spec Q18-Q26):** đổi luật chơi. Trạng thái: **R01, T01-T06 đã xong theo luật mới** (làm trước R02 nên T01 không còn chờ R02). T11 đã có bản thử (worktree `ielts-practice-spike`, chỉ để tham khảo giao diện), còn thiếu ADR. Các việc khác chưa làm. Admin đặt thời lượng ván: chưa có việc, cần lập kế hoạch riêng.
 
 ## 1. Module game (AC49, AC52)
 
