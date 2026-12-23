@@ -1,9 +1,9 @@
 import { StyleSheet, View } from "react-native";
-import { HomeIcon, UserIcon } from "./icons";
+import { CardsIcon, HomeIcon, UserIcon } from "./icons";
 
 export const TAB_ICON_BOX = { width: 40, height: 26 } as const;
 const GLYPH_SIZE = 24;
-const GLYPHS = { home: HomeIcon, user: UserIcon } as const;
+const GLYPHS = { home: HomeIcon, user: UserIcon, cards: CardsIcon } as const;
 
 /** Bottom-tab icon: in colour when its tab is focused, grey otherwise. */
 export function TabIcon({ name, focused }: { name: keyof typeof GLYPHS; focused: boolean }) {

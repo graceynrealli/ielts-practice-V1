@@ -57,3 +57,15 @@ export function UserIcon({ size, gray }: IconProps) {
     </View>
   );
 }
+
+/** Two playing cards, the front one with a sprout-green back. */
+export function CardsIcon({ size, gray }: IconProps) {
+  const k = size / GRID;
+  const paint = gray ? toGray : keepColor;
+  return (
+    <View style={{ width: size, height: size }}>
+      <View style={[block(k, 8, 7, 22, 30, paint(game.sun)), { borderRadius: 5 * k, borderBottomWidth: 4 * k, borderBottomColor: paint(game.sunDark), transform: [{ rotate: "-12deg" }] }]} />
+      <View style={[block(k, 19, 11, 22, 30, paint(game.mint)), { borderRadius: 5 * k, borderBottomWidth: 4 * k, borderBottomColor: paint(game.mintDark), transform: [{ rotate: "10deg" }] }]} />
+    </View>
+  );
+}
