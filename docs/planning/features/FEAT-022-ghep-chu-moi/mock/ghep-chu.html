@@ -146,7 +146,7 @@ const flower = (i, kind) => kind==="clean"
 function puzzle(id){
   const L=[...DATA[id][0].toLowerCase()];
   const idx=L.map((c,i)=>/[a-z]/.test(c)?i:-1).filter(i=>i>=0);
-  const open=new Set(shuffle(idx).slice(0,Math.min(idx.length-1,Math.max(1,Math.round(idx.length*.35)))));
+  const open=new Set(shuffle(idx).slice(0,Math.min(idx.length-1,Math.max(1,Math.round(idx.length*.2)))));
   const slots=L.map((c,i)=>open.has(i)||!/[a-z]/.test(c)?{fixed:c}:{tile:null});
   const need=L.filter((c,i)=>slots[i].fixed===undefined);
   const extra=shuffle([..."abcdefghijklmnopqrstuvwxyz"].filter(c=>!L.includes(c))).slice(0,2);

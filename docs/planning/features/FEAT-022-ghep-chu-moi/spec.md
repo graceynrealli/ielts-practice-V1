@@ -37,7 +37,7 @@ Bản đồ chủ đề → chọn số từ (10, 15, 20; mặc định 10) → 
 - **Sao**: đúng ngay ≥ 90% số từ: 3; ≥ 60%: 2; tự ghép được ≥ 50%: 1; còn lại 0. Mỗi chủ đề giữ số sao cao nhất.
 - **Ván ôn** gồm các từ không đúng ngay của ván trước; không cộng thưởng xong ván, không cộng thưởng 3 sao, không đổi sao chủ đề.
 - **Đã học** = đã từng tự ghép được. Ván mới ưu tiên từ chưa gặp gần đây (`pickWords`).
-- Từ dài 3 đến 10 chữ; lộ sẵn khoảng 35%; khay có thêm 2 chữ nhiễu.
+- Từ dài 3 đến 10 chữ; lộ sẵn khoảng 20% (ít nhất 1 chữ); khay có thêm 2 chữ nhiễu.
 - Chủ đề ít từ hơn số đã chọn thì ván ngắn lại; dưới 4 từ thì báo chưa đủ từ.
 - Bỏ ván giữa chừng: gợi ý đã dùng vẫn mất, thưởng chuỗi đã nhận vẫn giữ, không XP.
 - Nộp ván nhanh hơn 1 giây mỗi từ: không XP, không thưởng cuối ván.

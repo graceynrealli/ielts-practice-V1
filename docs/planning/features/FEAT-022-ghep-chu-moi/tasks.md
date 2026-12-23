@@ -42,7 +42,7 @@ C01-C03 (nội dung) và G01 làm ngay, song song. Rồi G02 → G03 → G04 →
 ## G01: luật thuần
 **Files:** tạo `packages/shared/src/games/ghepchu/{config,rules}.ts`, `rules.test.ts`; sửa `ghepchu/index.ts`.
 **Produces:**
-- `GHEPCHU_RULES = { hintStart: 5, hintCap: 10, hintPerWord: 2, revealAfterWrong: 2, streakEvery: 3, streakBonus: 1, finishBonus: 1, perfectBonus: 2, reviewBonus: 2, reviewMinWords: 3, giftBonus: 3, giftMinGapMs: 21_600_000, sizes: [10, 15, 20], minWords: 4, minLength: 3, maxLength: 10, revealRatio: 0.35, msPerWord: 1000 } as const`
+- `GHEPCHU_RULES = { hintStart: 5, hintCap: 10, hintPerWord: 2, revealAfterWrong: 2, streakEvery: 3, streakBonus: 1, finishBonus: 1, perfectBonus: 2, reviewBonus: 2, reviewMinWords: 3, giftBonus: 3, giftMinGapMs: 21_600_000, sizes: [10, 15, 20], minWords: 4, minLength: 3, maxLength: 10, revealRatio: 0.2, msPerWord: 1000 } as const`
 - `type WordState = { wrong: number; hints: { position: number; letter: string }[]; solved: boolean; revealed: boolean }`
 - `type Outcome = "clean" | "helped" | "revealed"`; `outcomeOf(s: WordState): Outcome | null`
 - `maxHintsFor(blanks: number): number`
@@ -56,12 +56,12 @@ C01-C03 (nội dung) và G01 làm ngay, song song. Rồi G02 → G03 → G04 →
 - [ ] Test trước: `maxHintsFor(1)=0, (2)=1, (5)=2`; `hintTarget` bỏ qua ô đã đúng, trả ô sai đầu tiên; 10 từ với 9 clean là 3 sao, 6 là 2, 5 revealed + 5 helped là 1, 6 revealed là 0; `roundBonus`: 10 clean = 3, ván ôn 3 từ đều không revealed = 2, ván ôn 2 từ = 0, `tooFast` = 0; `addHints(9, 3)` là `{10, 1}`; quà: chưa nhận → true, nhận 23:00 hỏi 01:00 → false, hỏi 08:00 hôm sau → true, cùng ngày cách 12 giờ → false.
 - [ ] Cài, chạy `pnpm --filter @ielts/shared test`, commit.
 
-`buildGhepChu` cũ: chỉ đổi tỉ lệ lộ 0.4 thành `revealRatio` ở G02 (đổi ở đây làm ván đang chơi bị dựng lại khác).
+`buildGhepChu` cũ: đã dùng `revealRatio` (grace giảm tỉ lệ lộ xuống 20%). Ván dở lúc deploy sẽ bị dựng lại khác.
 
 ## G02: hợp đồng zod
 **Files:** tạo `ghepchu/api.ts`, `api.test.ts`; sửa `classic-api.ts`, `ghepchu/puzzle.ts`, `core/` (chuyển `VOCAB_TOPIC_LABELS` từ `wordsearch/topics.ts` sang `core/topics.ts`, giữ tên export), `games-seed.test.ts`.
 **Produces:** các schema và type đúng tên trong api-contract: `ghepChuProgressSchema`, `ghepChuCheckSchema`, `ghepChuHintSchema`, `ghepChuRevealSchema`, `GhepChuRound`, `GhepChuSummary`; `GhepChuPuzzle` thêm `word, pos, topic, exampleEn, maxHints`; `roundStartSchema` thêm `size`, `reviewOf`; `GameWord` thêm `pos?`; `RoundResult.ghepchu?`.
-- [ ] Test: `size: 12` bị từ chối; `index: 19` qua, `20` không; `filled` nhận `null`; puzzle lộ khoảng 35% và luôn còn ô trống. Cài, chạy test và `pnpm typecheck`, commit.
+- [ ] Test: `size: 12` bị từ chối; `index: 19` qua, `20` không; `filled` nhận `null`; puzzle lộ khoảng 20% và luôn còn ô trống. Cài, chạy test và `pnpm typecheck`, commit.
 
 ## G03: DB và store
 **Files:** `apps/api/prisma/schema.prisma`, migration số trống kế tiếp (`NNNN_ghepchu_progress`), tạo `apps/api/src/games/ghepchu/{store,memory-store,prisma-store,store.spec}.ts`, sửa `app.module.ts`.
