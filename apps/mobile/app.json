@@ -2,7 +2,7 @@
   "expo": {
     "name": "IELTS Practice",
     "slug": "ielts-practice",
-    "version": "0.0.0",
+    "version": "1.0.0",
     "scheme": "ielts",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -14,6 +14,14 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "com.graceynrealli.ieltspractice",
+      "supportsTablet": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     }
   }
 }

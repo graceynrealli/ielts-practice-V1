@@ -17,48 +17,23 @@ Dành cho người có tài khoản Apple Developer. Không cần máy Mac: EAS 
 - [ ] Tài khoản Expo miễn phí (<https://expo.dev/signup>).
 - [ ] iPhone cài app **TestFlight**.
 - [ ] Địa chỉ API production (dạng `https://....onrender.com`, xem [deploy.md](deploy.md)). Mở `<địa chỉ>/health` thấy trả lời là được.
-- [ ] Chọn **bundle identifier**, ví dụ `com.tencuaban.ielts`. Gần như không đổi được sau khi đã nộp.
-- [ ] Ảnh icon **1024x1024 PNG, không trong suốt**. Repo **chưa có icon**; thiếu nó thì Apple có thể từ chối bản nộp. Đặt tại `apps/mobile/assets/icon.png`.
+- [ ] Xem lại **bundle identifier** `com.graceynrealli.ieltspractice` (mục 2). Muốn đổi thì đổi trước lần nộp đầu, sau đó gần như không đổi được.
 
-## 2. Sửa cấu hình trong repo (làm qua một PR)
-
-### 2.1 `apps/mobile/app.json`
-Thêm vào trong `expo` (giữ các mục đang có), và đổi `version` từ `0.0.0` thành `1.0.0`:
-
-```json
-"version": "1.0.0",
-"icon": "./assets/icon.png",
-"ios": {
-  "bundleIdentifier": "com.tencuaban.ielts",
-  "config": { "usesNonExemptEncryption": false }
-}
-```
+## 2. Cấu hình trong repo (đã có sẵn)
+| Mục | Giá trị |
+|---|---|
+| `app.json`: `version` | `1.0.0` |
+| `app.json`: `ios.bundleIdentifier` | `com.graceynrealli.ieltspractice` |
+| `app.json`: `icon` | `assets/icon.png` (1024x1024, không trong suốt, nhân vật Mầm) |
+| `app.json`: `ios.supportsTablet` | `false` (app chỉ làm cho điện thoại) |
+| `eas.json` | profile `production` (tự tăng số build) và `submit.production` |
 
 `usesNonExemptEncryption: false` khai rằng app chỉ dùng mã hoá thông thường (HTTPS), nhờ đó TestFlight không hỏi "Missing Compliance" mỗi lần. Nếu sau này thêm thư viện mã hoá riêng thì phải xem lại.
-
-### 2.2 `apps/mobile/eas.json`
-Thêm profile `production` vào `build`, và thêm mục `submit`:
-
-```json
-{
-  "build": {
-    "production": {
-      "environment": "production",
-      "autoIncrement": true
-    }
-  },
-  "submit": {
-    "production": {}
-  }
-}
-```
-
-`autoIncrement` tự tăng số build mỗi lần, vì Apple không nhận hai bản trùng số.
 
 ## 3. Đăng nhập Google trên iOS
 Không có bước này thì người thử cài được app nhưng **không đăng nhập được**, nên không chơi game được.
 
-1. Vào Google Cloud Console, tạo OAuth client loại **iOS** với đúng bundle identifier ở mục 2.1 (xem [setup-google-oauth.md](setup-google-oauth.md) mục 4).
+1. Vào Google Cloud Console, tạo OAuth client loại **iOS** với đúng bundle identifier ở mục 2 (xem [setup-google-oauth.md](setup-google-oauth.md) mục 4).
 2. Thêm client id đó vào biến `GOOGLE_CLIENT_ID` của API trên Render (nhiều giá trị cách nhau dấu phẩy) rồi triển khai lại API.
 3. Nếu màn hình đồng ý của Google đang ở chế độ **Testing**, thêm email từng người thử vào danh sách test users.
 
@@ -131,7 +106,7 @@ Chạy lại lệnh ở mục 5. Số build tự tăng. Đổi `version` trong `
 | Build lỗi ở bước cài thư viện | Chạy `eas` trong `apps/mobile`, không ở gốc; `pnpm-lock.yaml` đã commit và khớp |
 | "No suitable application records" hoặc lỗi bundle id | Bundle id trong `app.json` trùng với app trên App Store Connect |
 | Nộp bị từ chối vì icon | Icon 1024x1024, PNG, không có kênh trong suốt |
-| "Missing Compliance" | Thiếu `usesNonExemptEncryption` (mục 2.1) |
+| "Missing Compliance" | Thiếu `usesNonExemptEncryption` (mục 2) |
 | App mở được nhưng không tải dữ liệu | `EXPO_PUBLIC_API_URL` của môi trường production; phải là `https`. API Render gói miễn phí ngủ nên lần gọi đầu chậm |
 | Nút Google báo chưa cấu hình | Thiếu `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` lúc build; khai xong phải build lại |
 | Đăng nhập Google xong API trả lỗi | `GOOGLE_CLIENT_ID` của API chưa có client id iOS |
