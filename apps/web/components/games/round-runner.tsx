@@ -1,6 +1,6 @@
 "use client";
 
-import { isPermanentSendError, type GameKind, type RoundCreated, type RoundResult } from "@ielts/shared";
+import { isPermanentSendError, roundDurationMs, type GameKind, type RoundCreated, type RoundResult } from "@ielts/shared";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Confetti } from "../practice/confetti";
 import { startErrorText, startRound, completeRound } from "../../lib/games/client";
@@ -42,7 +42,7 @@ export const RoundRunner = ({ game, title, render }: { game: GameKind; title: st
   const finish = useCallback(async (result: Record<string, unknown>, renderResult?: ResultRenderer): Promise<void> => {
     if (phase.kind !== "playing") return;
     const { roundId } = phase.round;
-    const body = { ...result, durationMs: Date.now() - startedAt.current };
+    const body = { ...result, durationMs: roundDurationMs(startedAt.current, Date.now()) };
     // Sending twice is safe (the API counts a ván once), so a failed send is retried as is.
     const send = async (): Promise<void> => {
       try {

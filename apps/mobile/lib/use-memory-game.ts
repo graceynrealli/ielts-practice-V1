@@ -38,12 +38,14 @@ export function useMemoryGame(boards: MemoryCard[][]) {
     return () => clearInterval(timer);
   }, [started, paused, apply]);
 
+  // Before "Bắt đầu" there is nothing to pause.
   useEffect(() => {
+    if (!started) return;
     const sub = AppState.addEventListener("change", (status) => {
       if (status !== "active") setPaused(true);
     });
     return () => sub.remove();
-  }, []);
+  }, [started]);
 
   return {
     state,

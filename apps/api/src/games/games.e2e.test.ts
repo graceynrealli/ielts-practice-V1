@@ -111,6 +111,14 @@ describe("games API", () => {
     const b = new Set(ids(await startMemory()));
     expect(ids(first).some((id) => b.has(id))).toBe(false);
   });
+  it("memory: a web build from before boards can still play and earn XP", async () => {
+    await rebuild(manyWords);
+    const round = (await start("memory")).body as Memory & { cards: Memory["boards"][number] };
+    expect(round.cards).toEqual(round.boards[0]);
+    // That build reports only its moves, and only once every card is matched.
+    const done = await complete(round.roundId, { moves: 9 });
+    expect(done.body).toMatchObject({ completed: true, wordsDone: 4, xpAwarded: 1 });
+  });
   it("memory: only words on boards the learner reached count as seen", async () => {
     await rebuild(manyWords);
     const markSeen = vi.spyOn(store, "markSeen");

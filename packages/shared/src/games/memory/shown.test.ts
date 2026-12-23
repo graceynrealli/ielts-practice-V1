@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isPermanentSendError } from "../classic-api";
+import { isPermanentSendError, roundCompleteSchema, roundDurationMs } from "../classic-api";
 import { memoryWordsShown } from "./rules";
 
 describe("memoryWordsShown", () => {
@@ -23,5 +23,16 @@ describe("isPermanentSendError", () => {
     for (const status of [200, 401, 408, 429, 500, 502, 503]) expect(isPermanentSendError({ status })).toBe(false);
     expect(isPermanentSendError(new TypeError("Network request failed"))).toBe(false);
     expect(isPermanentSendError(undefined)).toBe(false);
+  });
+});
+
+describe("roundDurationMs", () => {
+  it("is the time since the start", () => {
+    expect(roundDurationMs(1000, 61_000)).toBe(60_000);
+  });
+  it("stays inside what the API accepts after a very long pause", () => {
+    const durationMs = roundDurationMs(0, 3 * 60 * 60 * 1000);
+    expect(roundCompleteSchema.safeParse({ durationMs }).success).toBe(true);
+    expect(roundDurationMs(5000, 0)).toBe(0);
   });
 });

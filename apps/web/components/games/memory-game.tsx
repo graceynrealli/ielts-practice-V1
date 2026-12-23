@@ -65,13 +65,15 @@ export const MemoryGame = ({ round, finish }: RoundApi) => {
     return () => window.clearInterval(timer);
   }, [started, paused, apply]);
 
+  // Before "Bắt đầu" there is nothing to pause.
   useEffect(() => {
+    if (!started) return;
     const onHide = (): void => {
       if (document.hidden) setPaused(true);
     };
     document.addEventListener("visibilitychange", onHide);
     return () => document.removeEventListener("visibilitychange", onHide);
-  }, []);
+  }, [started]);
 
   const over = state.phase === "over";
   useEffect(() => {

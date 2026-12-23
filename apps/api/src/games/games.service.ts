@@ -113,7 +113,10 @@ export class GamesService {
   }
 
   private payload(roundId: string, game: GameKind, words: GameWord[], seed: number, style: MemoryStyle): RoundCreated {
-    if (game === "memory") return { roundId, game, style, boards: buildMemoryBoards(words, createRng(seed + 1)) };
+    if (game === "memory") {
+      const boards = buildMemoryBoards(words, createRng(seed + 1));
+      return { roundId, game, style, boards, cards: boards[0] ?? [] };
+    }
     if (game === "ghepchu") return { roundId, game, puzzles: puzzlesFor(words, seed) };
     const grid = buildWordSearch(words.map((w) => w.word), GRID_SIZE, createRng(seed + 1));
     if (!grid) throw new ConflictException("Could not build the grid, try again");
@@ -123,7 +126,10 @@ export class GamesService {
   /** How many words the learner really got, checked against the stored round (never the client's own count). */
   private countDone(round: RoundRow, words: readonly GameWord[], input: { answers?: string[][] | undefined; foundWords?: string[] | undefined; pairs?: number | undefined; moves?: number | undefined }): number {
     if (round.game === "memory") {
-      const pairs = Math.min(input.pairs ?? 0, words.length);
+      // A web build from before boards sends no `pairs`; it reports only once its board is cleared.
+      const first = memoryStage(0).pairs;
+      const reported = input.pairs ?? ((input.moves ?? 0) >= first ? first : 0);
+      const pairs = Math.min(reported, words.length);
       // Every pair takes at least one move.
       return (input.moves ?? 0) >= pairs ? pairs : 0;
     }

@@ -50,6 +50,10 @@ components:
         roundId: { type: string }
         game: { const: memory }
         style: { $ref: "#/components/schemas/MemoryStyle" }
+        cards:
+          type: array
+          deprecated: true
+          description: Same as boards[0], only for web builds from before boards. Such a build sends no pairs on complete; the server then counts the first board (needs moves >= 4).
         boards:
           type: array
           description: One entry per board, each a shuffled list of cards (4, 6, then 8 pairs).
@@ -66,6 +70,7 @@ components:
     MemoryRoundComplete:
       type: object
       required: [pairs, moves, durationMs]
+      description: pairs may be missing only from a web build from before boards.
       properties:
         pairs: { type: integer, minimum: 0, maximum: 40 }
         moves: { type: integer, minimum: 0, maximum: 500 }

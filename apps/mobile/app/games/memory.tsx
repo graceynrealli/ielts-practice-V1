@@ -1,4 +1,4 @@
-import { isPermanentSendError, type MemoryGameState, type MemoryRound, type RoundResult } from "@ielts/shared";
+import { isPermanentSendError, roundDurationMs, type MemoryGameState, type MemoryRound, type RoundResult } from "@ielts/shared";
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { StyleSheet } from "react-native";
@@ -38,7 +38,7 @@ export default function MemoryScreen() {
   const roundId = phase.kind === "playing" ? phase.round.roundId : null;
   const finish = useCallback((end: MemoryGameState): void => {
     if (!roundId) return;
-    const body = { pairs: end.matched.length, moves: end.moves, durationMs: Date.now() - startedAt.current, tzOffsetMinutes: -new Date().getTimezoneOffset() };
+    const body = { pairs: end.matched.length, moves: end.moves, durationMs: roundDurationMs(startedAt.current, Date.now()), tzOffsetMinutes: -new Date().getTimezoneOffset() };
     // Sending twice is safe (the API counts a ván once), so a failed send is retried as is.
     const send = async (): Promise<void> => {
       try {
