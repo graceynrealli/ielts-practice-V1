@@ -1,5 +1,6 @@
 import { z } from "zod";
-import type { GhepChuPuzzle, MemoryCard } from "./games";
+import type { GhepChuPuzzle } from "./ghepchu";
+import type { MemoryCard } from "./memory";
 
 export const gameKindSchema = z.enum(["memory", "ghepchu", "wordsearch"]);
 export type GameKind = z.infer<typeof gameKindSchema>;
