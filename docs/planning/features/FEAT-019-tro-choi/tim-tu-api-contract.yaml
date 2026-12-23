@@ -1,0 +1,68 @@
+openapi: 3.0.3
+info: { title: Tìm từ, version: "1.0" }
+paths:
+  /games/topics:
+    get:
+      summary: Chủ đề có từ đã xuất bản (cần đăng nhập)
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [topics]
+                properties:
+                  topics:
+                    type: array
+                    items:
+                      type: object
+                      required: [key, count]
+                      properties: { key: { type: string }, count: { type: integer } }
+  /games/rounds:
+    post:
+      summary: Chia ván. level và topic chỉ dùng cho wordsearch
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [game]
+              properties:
+                game: { type: string, enum: [memory, ghepchu, wordsearch] }
+                level: { type: string, enum: [easy, mid, hard], default: easy }
+                topic: { type: string, pattern: "^[a-z]+$", description: bỏ trống là trộn tất cả }
+      responses:
+        "201":
+          description: Với wordsearch, grid như dưới
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  roundId: { type: string }
+                  game: { type: string, enum: [wordsearch] }
+                  grid: { $ref: "#/components/schemas/WordSearchRound" }
+        "409": { description: Chưa đủ 3 từ }
+components:
+  schemas:
+    WordSearchRound:
+      type: object
+      required: [level, size, cells, words, entries]
+      properties:
+        level: { type: string, enum: [easy, mid, hard] }
+        size: { type: integer }
+        cells: { type: array, items: { type: array, items: { type: string } } }
+        words: { type: array, items: { type: string }, description: giữ nguyên cho client cũ }
+        entries:
+          type: array
+          description: cùng thứ tự với words
+          items:
+            type: object
+            required: [word, meaningVi, exampleEn, row, col]
+            properties:
+              word: { type: string }
+              meaningVi: { type: string }
+              exampleEn: { type: string }
+              row: { type: integer }
+              col: { type: integer }
+# POST /games/rounds/{id}/complete không đổi: gửi foundWords, durationMs, tzOffsetMinutes.
