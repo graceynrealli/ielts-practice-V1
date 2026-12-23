@@ -1,0 +1,159 @@
+openapi: 3.0.3
+info: { title: Ghép chữ bản mới (FEAT-022), version: "1.0" }
+# Mọi đường cần đăng nhập (401). Ván của người khác hoặc game khác: 404. Sai body: 400.
+# Dùng lại GET /games/topics của Tìm từ bản mới.
+paths:
+  /games/ghepchu/progress:
+    get:
+      parameters: [{ name: tzOffsetMinutes, in: query, schema: { type: integer, default: 420 } }]
+      responses:
+        "200": { content: { application/json: { schema: { $ref: "#/components/schemas/Progress" } } } }
+  /games/ghepchu/gift:
+    post:
+      requestBody: { content: { application/json: { schema: { type: object, properties: { tzOffsetMinutes: { type: integer, default: 420 } } } } } }
+      responses:
+        "200": { content: { application/json: { schema: { type: object, required: [hints, added], properties: { hints: { type: integer }, added: { type: integer } } } } } }
+        "409": { description: Hôm nay đã nhận }
+  /games/rounds:
+    post:
+      summary: Chia ván. Với ghepchu nhận thêm size và reviewOf
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [game]
+              properties:
+                game: { type: string, enum: [memory, ghepchu, wordsearch] }
+                topic: { type: string, pattern: "^[a-z]+$", description: bỏ trống là trộn tất cả }
+                size: { type: integer, enum: [10, 15, 20], default: 10 }
+                reviewOf: { type: string, description: roundId đã hoàn thành; bỏ qua topic và size }
+      responses:
+        "201": { content: { application/json: { schema: { $ref: "#/components/schemas/GhepChuRound" } } } }
+        "404": { description: reviewOf không phải ván ghepchu đã xong của mình }
+        "409": { description: Chưa đủ 4 từ, hoặc không có từ cần ôn }
+  /games/rounds/{id}/check:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [index, letters, attempt]
+              properties:
+                index: { type: integer, minimum: 0, maximum: 19 }
+                letters: { type: array, maxItems: 10, items: { type: string }, description: chữ ở mọi ô không lộ sẵn, theo thứ tự ô }
+                attempt: { type: integer, minimum: 1, description: lần ghép thứ mấy của từ này; gửi lại cùng số thì không tính thêm }
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [correct, wrongCount, canReveal, streak, hints, added]
+                properties:
+                  correct: { type: boolean }
+                  wrongCount: { type: integer }
+                  canReveal: { type: boolean }
+                  streak: { type: integer }
+                  hints: { type: integer }
+                  added: { type: integer }
+        "409": { description: Từ đã xong hoặc ván đã nộp }
+  /games/rounds/{id}/hint:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [index, filled, use]
+              properties:
+                index: { type: integer, minimum: 0, maximum: 19 }
+                filled: { type: array, maxItems: 10, items: { type: string, nullable: true }, description: trạng thái mọi ô không lộ sẵn }
+                use: { type: integer, minimum: 1, maximum: 2, description: lần gợi ý thứ mấy của từ này; gửi lại cùng số thì trả kết quả cũ, không trừ }
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [position, letter, hints, used, max]
+                properties:
+                  position: { type: integer, description: chỉ số ô trong từ }
+                  letter: { type: string }
+                  hints: { type: integer }
+                  used: { type: integer }
+                  max: { type: integer }
+        "409": { description: "code: NO_HINTS | WORD_LIMIT | WORD_DONE" }
+  /games/rounds/{id}/reveal:
+    post:
+      requestBody: { content: { application/json: { schema: { type: object, required: [index], properties: { index: { type: integer } } } } } }
+      responses:
+        "200": { description: Đã đánh dấu; client đã có từ trong ván }
+        "409": { description: Chưa sai đủ 2 lần hoặc từ đã xong }
+  /games/rounds/{id}/complete:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, required: [durationMs], properties: { durationMs: { type: integer }, tzOffsetMinutes: { type: integer, default: 420 } } }
+      responses:
+        "200":
+          description: RoundResult cũ, thêm trường ghepchu. Kết quả tính từ trạng thái ván trên server
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ghepchu: { $ref: "#/components/schemas/GhepChuSummary" }
+components:
+  schemas:
+    Progress:
+      type: object
+      required: [hints, hintCap, giftAvailable, topics]
+      properties:
+        hints: { type: integer }
+        hintCap: { type: integer }
+        giftAvailable: { type: boolean }
+        topics:
+          type: array
+          items:
+            type: object
+            required: [key, total, learned, stars]
+            properties: { key: { type: string }, total: { type: integer }, learned: { type: integer }, stars: { type: integer } }
+    GhepChuRound:
+      type: object
+      required: [roundId, game, puzzles, hints]
+      properties:
+        roundId: { type: string }
+        game: { type: string, enum: [ghepchu] }
+        hints: { type: integer }
+        puzzles:
+          type: array
+          items:
+            type: object
+            required: [wordId, word, meaningVi, pos, topic, exampleEn, length, slots, tiles, maxHints]
+            properties:
+              wordId: { type: string }
+              word: { type: string }
+              meaningVi: { type: string }
+              pos: { type: string }
+              topic: { type: string }
+              exampleEn: { type: string }
+              length: { type: integer }
+              slots: { type: array, items: { type: string, nullable: true } }
+              tiles: { type: array, items: { type: string } }
+              maxHints: { type: integer }
+    GhepChuSummary:
+      type: object
+      required: [stars, hints, added, words]
+      properties:
+        stars: { type: integer }
+        hints: { type: integer }
+        added: { type: integer }
+        words:
+          type: array
+          items:
+            type: object
+            required: [wordId, outcome]
+            properties: { wordId: { type: string }, outcome: { type: string, enum: [clean, helped, revealed] } }
