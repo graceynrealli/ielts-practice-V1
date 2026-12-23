@@ -1,0 +1,73 @@
+openapi: 3.1.0
+info: { title: Lat the (FEAT-019 update), version: 1.0.0 }
+# Only what changes for game "memory". The /games/rounds paths and their auth are unchanged.
+paths:
+  /admin/game-config/memory:
+    get:
+      summary: Current board style. Needs permission game.manage.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/MemoryGameConfig" } } } }
+        "401": { description: Not signed in }
+        "403": { description: Missing game.manage }
+    put:
+      summary: Choose the board style for new ván. A change is written to the audit log.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [style]
+              properties:
+                style: { $ref: "#/components/schemas/MemoryStyle" }
+      responses:
+        "200": { description: Saved, content: { application/json: { schema: { $ref: "#/components/schemas/MemoryGameConfig" } } } }
+        "400": { description: Unknown style or extra field }
+        "401": { description: Not signed in }
+        "403": { description: Missing game.manage }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }
+  schemas:
+    MemoryStyle:
+      type: string
+      enum: [cards, seeds, hive, table]
+      default: cards
+    MemoryGameConfig:
+      type: object
+      required: [style, updatedBy, updatedAt]
+      properties:
+        style: { $ref: "#/components/schemas/MemoryStyle" }
+        updatedBy: { type: [string, "null"] }
+        updatedAt: { type: [string, "null"], format: date-time }
+    MemoryRoundCreated:
+      type: object
+      required: [roundId, game, style, boards]
+      properties:
+        roundId: { type: string }
+        game: { const: memory }
+        style: { $ref: "#/components/schemas/MemoryStyle" }
+        boards:
+          type: array
+          description: One entry per board, each a shuffled list of cards (4, 6, then 8 pairs).
+          items:
+            type: array
+            items:
+              type: object
+              required: [cardId, wordId, side, text]
+              properties:
+                cardId: { type: string }
+                wordId: { type: string }
+                side: { enum: [word, meaning] }
+                text: { type: string }
+    MemoryRoundComplete:
+      type: object
+      required: [pairs, moves, durationMs]
+      properties:
+        pairs: { type: integer, minimum: 0, maximum: 40 }
+        moves: { type: integer, minimum: 0, maximum: 500 }
+        durationMs: { type: integer }
+        tzOffsetMinutes: { type: integer }
