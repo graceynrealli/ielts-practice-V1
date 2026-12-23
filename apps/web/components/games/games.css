@@ -7,11 +7,6 @@
 .gm-btn { min-height: 52px; padding: 0 20px; font: inherit; font-weight: 900; color: var(--gm-ink); background: var(--gm-yellow); border: 3px solid var(--gm-ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--gm-ink); cursor: pointer; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; transition: transform .08s, box-shadow .08s; }
 .gm-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--gm-ink); }
 .gm-btn-alt { background: #fff; }
-.gm-hub { display: grid; gap: 14px; }
-.gm-card { display: grid; gap: 4px; padding: 16px; color: var(--gm-ink); text-decoration: none; background: #fff; border: 3px solid var(--gm-ink); border-radius: 20px; box-shadow: 5px 5px 0 var(--gm-ink); transition: transform .12s; }
-.gm-card:hover { transform: translate(-2px, -2px) rotate(-.6deg); }
-.gm-card strong { font-size: 1.15rem; }
-.gm-emoji { font-size: 2rem; }
 
 /* ghép chữ */
 .gm-meaning { padding: 12px; font-size: 1.3rem; font-weight: 900; text-align: center; background: #fff; border: 3px solid var(--gm-ink); border-radius: 16px; }
