@@ -33,7 +33,7 @@ describe("Tìm từ responses", () => {
   });
 
   it("rejects a round without entries", () => {
-    const { entries: _entries, ...old } = grid;
+    const old = { level: grid.level, size: grid.size, cells: grid.cells, words: grid.words };
     expect(wordSearchRoundCreatedSchema.safeParse({ roundId: "r1", game: "wordsearch", grid: old }).success).toBe(false);
   });
 
