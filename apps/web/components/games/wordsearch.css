@@ -1,0 +1,71 @@
+/* Tìm từ: values copied from docs/planning/features/FEAT-019-tro-choi/mock/tim-tu.html. The background covers the whole window, the content is the mock's 460px column. */
+.ws { --bg: #eef6ef; --card: #fff; --ink: #1e2b25; --muted: #4f6158; --line: #d6e3d9; --mint: #22b573; --mint-d: #128a54; --sun: #ffc21a; --sun-d: #d99a00; --sun-s: #fff3cc; --sky: #3aa0ff; --on: #0f2a1e; --c0: #7be0ae; --c1: #8cc8ff; --c2: #ffd65c; --c3: #ffa79f; --c4: #cdb4ff; --c5: #ffbd7a; --c6: #8fe3e8; --c7: #f7aede; position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; gap: 12px; padding: 16px max(16px, 50% - 214px); overflow-y: auto; overscroll-behavior: contain; font-size: 16px; font-weight: 600; line-height: normal; color: var(--ink); background: var(--bg); color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  .ws { --bg: #101914; --card: #1a2720; --ink: #eaf5ee; --muted: #a5bbae; --line: #31463a; --sun-s: #3d3210; color-scheme: dark; }
+}
+.ws > * { flex: none; }
+.ws p, .ws h1, .ws h2 { margin: 0; }
+.ws h1 { font-size: 30px; font-weight: 900; line-height: normal; text-wrap: balance; }
+.ws h2 { font-size: 16px; font-weight: 900; line-height: normal; }
+.ws button { min-height: 48px; padding: 8px 14px; font: inherit; font-weight: 800; color: inherit; background: var(--card); border: 2px solid var(--line); border-radius: 16px; box-shadow: 0 4px 0 var(--line); cursor: pointer; }
+.ws button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
+.ws button:focus-visible, .ws a:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.ws button.ws-primary { width: 100%; min-height: 56px; font-size: 18px; color: var(--on); background: var(--mint); border-color: var(--mint); box-shadow: 0 5px 0 var(--mint-d); }
+.ws button.ws-primary:active { box-shadow: 0 2px 0 var(--mint-d); }
+.ws .pr-mascot { flex: none; animation: none; }
+.ws-sub { color: var(--muted); }
+.ws-hero { display: flex; align-items: center; gap: 14px; }
+.ws-hero > div { flex: 1; min-width: 0; }
+.ws-close { display: grid; flex: none; align-self: flex-start; place-items: center; width: 48px; height: 48px; font-size: 20px; font-weight: 800; color: var(--ink); text-decoration: none; background: var(--card); border: 2px solid var(--line); border-radius: 16px; box-shadow: 0 4px 0 var(--line); }
+.ws-notice { padding: 10px 14px; background: var(--sun-s); border: 2px solid var(--sun-d); border-radius: 14px; }
+.ws-levels { display: flex; flex-direction: column; gap: 10px; }
+.ws-topics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ws button.ws-opt { display: flex; flex-direction: column; padding: 10px 14px; text-align: left; }
+.ws-opt small { font-size: 13px; font-weight: 600; color: var(--muted); }
+.ws button.ws-opt[aria-pressed="true"] { background: var(--sun-s); border-color: var(--sun-d); box-shadow: 0 4px 0 var(--sun-d); }
+.ws-sticky { position: sticky; bottom: -16px; display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding: 8px 0 12px; background: var(--bg); }
+.ws-top { display: flex; align-items: center; gap: 10px; }
+.ws button.ws-icon { flex: none; width: 48px; padding: 0; font-size: 20px; }
+.ws-bar { flex: 1; height: 16px; overflow: hidden; background: var(--line); border-radius: 9px; }
+.ws-bar i { display: block; height: 100%; background: var(--mint); transform-origin: left; transition: transform .4s; }
+.ws-num { min-width: 34px; font-size: 14px; font-weight: 900; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ws-strip { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; text-align: center; line-height: 1.25; }
+.ws-strip b { font-size: 20px; font-weight: 900; }
+.ws-strip small { display: block; font-size: 13px; color: var(--muted); }
+.ws-strip .ws-live { font-size: 28px; font-weight: 900; letter-spacing: 4px; text-transform: uppercase; }
+.ws-board { position: relative; width: 100%; max-width: min(100%, 52vh); min-width: min(100%, 320px); aspect-ratio: 1; margin: 0 auto; padding: 6px; background: var(--card); border: 2px solid var(--line); border-radius: 22px; box-shadow: 0 5px 0 var(--line); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.ws-field { position: relative; width: 100%; height: 100%; }
+.ws-field > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ws-grid { position: absolute; inset: 0; display: grid; grid-template: repeat(var(--n), minmax(0, 1fr)) / minmax(0, 1fr); }
+.ws-row { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); min-height: 0; }
+.ws button.ws-cell { position: relative; z-index: 1; min-width: 0; min-height: 0; padding: 0; font-size: clamp(17px, 5.4vw, 24px); font-weight: 900; text-transform: uppercase; background: none; border: 0; border-radius: 50%; box-shadow: none; -webkit-tap-highlight-color: transparent; }
+.ws button.ws-cell:active { transform: none; box-shadow: none; }
+.ws button.ws-cell[data-on="true"], .ws button.ws-cell[data-done="true"] { color: var(--on); }
+.ws button.ws-cell.ws-hint { outline: 3px solid var(--sun-d); outline-offset: -3px; animation: ws-blink .7s 4; }
+.ws button.ws-cell.ws-hop { animation: ws-hop .45s both; }
+.ws button.ws-cell:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px; }
+.ws-clues { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ws-clues li { min-width: 0; }
+.ws-clues button.ws-clue { width: 100%; height: 100%; min-height: 56px; padding: 6px 10px; line-height: 1.2; text-align: left; overflow-wrap: anywhere; border-radius: 14px; }
+.ws-vi { display: block; font-size: 15px; }
+.ws-en { display: block; font-size: 14px; letter-spacing: 1px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ws-clues button.ws-clue.ws-got { color: var(--on); background: var(--c); border-color: var(--c); box-shadow: none; }
+.ws-got .ws-en { font-size: 16px; font-weight: 900; letter-spacing: 0; color: var(--on); }
+.ws-tools { display: flex; gap: 8px; }
+.ws .ws-tools button { flex: 1; font-size: 15px; }
+.ws-end { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.ws-stars { font-size: 44px; letter-spacing: 6px; color: var(--sun); }
+.ws-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ws-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; }
+.ws-list small { display: block; color: var(--muted); }
+.ws-center { align-items: center; justify-content: center; text-align: center; }
+
+@keyframes ws-blink { 50% { color: #3a2500; background: var(--sun); } }
+@keyframes ws-hop { 50% { transform: scale(1.35); } }
+/* The in-app choice wins over the device setting; the hinted letter then stays lit instead of blinking. */
+html[data-motion="off"] .ws * { animation: none !important; transition: none !important; }
+html[data-motion="off"] .ws button.ws-cell.ws-hint { color: #3a2500; background: var(--sun); }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"]) .ws * { animation: none !important; transition: none !important; }
+  html:not([data-motion="on"]) .ws button.ws-cell.ws-hint { color: #3a2500; background: var(--sun); }
+}

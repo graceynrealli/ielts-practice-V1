@@ -3,7 +3,7 @@
 import { isPermanentSendError, roundDurationMs, type GameKind, type RoundCreated, type RoundResult } from "@ielts/shared";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Confetti } from "../practice/confetti";
-import { startErrorText, startRound, completeRound } from "../../lib/games/client";
+import { GameApiError, startErrorText, startRound, completeRound, type RoundOptions } from "../../lib/games/client";
 import "./games.css";
 
 export type RoundApi = {
@@ -17,8 +17,22 @@ export type ResultRenderer = (result: RoundResult, onAgain: () => void) => React
 
 type Phase = { kind: "loading" } | { kind: "error"; text: string; retry?: () => void; label?: string } | { kind: "playing"; round: RoundCreated; key: number } | { kind: "result"; result: RoundResult; renderResult?: ResultRenderer | undefined };
 
+export type RunnerStatus = { kind: "loading" } | { kind: "error"; text: string; label: string; onAction: () => void };
+
+type RoundRunnerProps = {
+  game: GameKind;
+  title: string;
+  render: (api: RoundApi) => ReactNode;
+  /** Sent when dealing; keep the object stable, a new one deals a new ván. */
+  options?: RoundOptions;
+  /** A game with its own full screen draws loading and errors too; the shared frame is then left out. */
+  renderStatus?: (status: RunnerStatus) => ReactNode;
+  /** The API has too few words for these options (409). */
+  onNoWords?: () => void;
+};
+
 /** Loads a ván, lets the game render it, then shows the result with "Ván mới" (new words each time). */
-export const RoundRunner = ({ game, title, render }: { game: GameKind; title: string; render: (api: RoundApi) => ReactNode }) => {
+export const RoundRunner = ({ game, title, render, options, renderStatus, onNoWords }: RoundRunnerProps) => {
   const [phase, setPhase] = useState<Phase>({ kind: "loading" });
   const startedAt = useRef(0);
   const counter = useRef(0);
@@ -26,14 +40,15 @@ export const RoundRunner = ({ game, title, render }: { game: GameKind; title: st
   const load = useCallback(async () => {
     setPhase({ kind: "loading" });
     try {
-      const round = await startRound(game);
+      const round = await startRound(game, options);
       startedAt.current = Date.now();
       counter.current += 1;
       setPhase({ kind: "playing", round, key: counter.current });
     } catch (error) {
+      if (onNoWords && error instanceof GameApiError && error.status === 409) return onNoWords();
       setPhase({ kind: "error", text: startErrorText(error) });
     }
-  }, [game]);
+  }, [game, options, onNoWords]);
 
   useEffect(() => {
     void load();
@@ -57,23 +72,31 @@ export const RoundRunner = ({ game, title, render }: { game: GameKind; title: st
     await send();
   }, [phase]);
 
+  const playing = phase.kind === "playing" && <div key={phase.key}>{render({ round: phase.round, finish })}</div>;
+  const result = phase.kind === "result" && (phase.renderResult
+    ? phase.renderResult(phase.result, () => void load())
+    : <ResultView result={phase.result} onAgain={() => void load()} />);
+  const status: RunnerStatus | null = phase.kind === "loading" ? { kind: "loading" }
+    : phase.kind === "error" ? { kind: "error", text: phase.text, label: phase.label ?? "Thử lại", onAction: phase.retry ?? (() => void load()) }
+    : null;
+
+  if (renderStatus) return <>{status && renderStatus(status)}{playing}{result}</>;
+
   return (
     <section className="gm" aria-live="polite">
       <div className="gm-top">
         <h1>{title}</h1>
         <a className="gm-chip" href="/games">Đóng</a>
       </div>
-      {phase.kind === "loading" && <p>Đang chia từ…</p>}
-      {phase.kind === "error" && (
+      {status?.kind === "loading" && <p>Đang chia từ…</p>}
+      {status?.kind === "error" && (
         <div className="gm-actions">
-          <p>{phase.text}</p>
-          <button type="button" className="gm-btn" onClick={phase.retry ?? (() => void load())}>{phase.label ?? "Thử lại"}</button>
+          <p>{status.text}</p>
+          <button type="button" className="gm-btn" onClick={status.onAction}>{status.label}</button>
         </div>
       )}
-      {phase.kind === "playing" && <div key={phase.key}>{render({ round: phase.round, finish })}</div>}
-      {phase.kind === "result" && (phase.renderResult
-        ? phase.renderResult(phase.result, () => void load())
-        : <ResultView result={phase.result} onAgain={() => void load()} />)}
+      {playing}
+      {result}
     </section>
   );
 };

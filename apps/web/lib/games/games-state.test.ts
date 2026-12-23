@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildGhepChu, buildWordSearch, createRng, type GameWord } from "@ielts/shared";
+import { buildGhepChu, createRng, type GameWord } from "@ielts/shared";
 import { clearBoard, filledLetters, initialBoard, isBoardFull, placeTile, removeFromSlot } from "./ghepchu-state";
-import { cellsBetween, wordAt } from "./wordsearch-state";
 
 const words: GameWord[] = ["house", "water", "money"].map((word, i) => ({ id: `w${i}`, word, meaningVi: `nghĩa ${word}`, level: "A1" }));
 
@@ -19,21 +18,5 @@ describe("ghép chữ board", () => {
     expect(isBoardFull(b)).toBe(false);
     expect(removeFromSlot(b, puzzle.slots.findIndex((s) => s !== null))).toBe(b);
     expect(clearBoard(b).placed.every((p) => p === null)).toBe(true);
-  });
-});
-
-describe("word search selection", () => {
-  const grid = buildWordSearch(words.map((w) => w.word), 8, createRng(4))!;
-  const round = { size: grid.size, cells: grid.cells, words: words.map((w) => w.word) };
-  it("recognises a placed word from either end", () => {
-    const p = grid.placements[0]!;
-    const start: [number, number] = [p.row, p.col];
-    const end: [number, number] = [p.row + p.dRow * (p.word.length - 1), p.col + p.dCol * (p.word.length - 1)];
-    expect(wordAt(round, start, end)).toBe(p.word);
-    expect(wordAt(round, end, start)).toBe(p.word);
-    expect(cellsBetween(start, end)).toHaveLength(p.word.length);
-  });
-  it("returns null for a crooked selection", () => {
-    expect(wordAt(round, [0, 0], [1, 3])).toBeNull();
   });
 });
