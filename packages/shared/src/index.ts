@@ -25,4 +25,3 @@ export * from "./design-tokens";
 export * from "./sound";
 export * from "./vocab";
 export * from "./games";
-export * from "./games-api";

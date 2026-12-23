@@ -4,6 +4,8 @@ App nằm ở `apps/mobile` (Expo SDK 58, Expo Router). Lý do chọn và giới
 
 **Phạm vi MVP: KHÔNG phát hành lên App Store hay Google Play.** Chỉ chạy thử trên simulator/emulator, Expo Go, và bản build thử nghiệm phát cho người thử (xem phần 7).
 
+Đưa app lên TestFlight (cần tài khoản Apple Developer): xem [testflight.md](testflight.md).
+
 ## 1. Cài công cụ
 - Node 22 (Node 22 là bản `docs/setup-local.md` yêu cầu).
 - pnpm 10 (repo ghi `packageManager: pnpm@10.28.0`; dùng `corepack enable` hoặc cài pnpm theo trang chủ).

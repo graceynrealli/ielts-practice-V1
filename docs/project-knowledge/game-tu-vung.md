@@ -11,7 +11,7 @@ Spec đầy đủ: `docs/planning/features/FEAT-019-tro-choi/spec.md`. ADR: `doc
 - Phần thưởng và chơi tiếp (grace duyệt 2026-12-22): XP nhỏ cho ván hoàn thành (Lật thẻ theo số lượt 1-6, Ghép chữ và Tìm từ 1 mỗi từ), trần 20 XP mỗi ngày từ game, hết trần vẫn chơi. Ván mới luôn ra từ khác (nhớ 30 từ gần nhất mỗi người; hết từ mới thì lấy từ lâu chưa gặp). Ván bỏ dở hoặc quá nhanh (dưới 1 giây mỗi từ) không có XP.
 
 ## Đã làm (đều merge vào main)
-ADR 0004 (#100), bảng từ vựng và 210 từ A1-A2 (#101), logic chung `packages/shared/src/games.ts` (#103), API `/games/rounds`, `/check`, `/complete` với `game_rounds` và `game_word_seen` (#105), giao diện web `/games` (#108), cập nhật spec (#109), tự nạp từ vựng khi API khởi động (#110). Migration 0007, 0008 chạy qua `db:migrate`.
+ADR 0004 (#100), bảng từ vựng và 210 từ A1-A2 (#101), logic chung (#103, nay ở `packages/shared/src/games/`), API `/games/rounds`, `/check`, `/complete` với `game_rounds` và `game_word_seen` (#105), giao diện web `/games` (#108), cập nhật spec (#109), tự nạp từ vựng khi API khởi động (#110). Migration 0007, 0008 chạy qua `db:migrate`.
 
 ## Chưa làm
 - XP game chưa cộng vào `totalXp` của `/me/stats` và mục tiêu ngày; chưa có XP lặp lại (FEAT-015 Q9) làm nền; giá trị XP game chưa chỉnh được ở `/admin/xp`.

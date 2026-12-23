@@ -1,0 +1,203 @@
+openapi: 3.0.3
+info:
+  title: FEAT-021 Game Bắn chữ
+  version: 1.0.0
+  description: |
+    API của game Bắn chữ. Tất cả là đường dẫn MỚI, nằm trong module riêng `apps/api/src/games/ban-chu/` (AC49).
+
+    ĐÃ CÓ, KHÔNG ĐỔI (hợp đồng ván cũ giữ nguyên, app và web cũ không bị ảnh hưởng):
+      - POST /games/rounds               apps/api/src/games/games.controller.ts:17-20
+      - POST /games/rounds/{id}/check    apps/api/src/games/games.controller.ts:23-26
+      - POST /games/rounds/{id}/complete apps/api/src/games/games.controller.ts:29-32
+      - Schema request cũ                packages/shared/src/games-api.ts:4-28 (`banchu` KHÔNG được thêm vào `gameKindSchema`,
+        nên POST /games/rounds với `banchu` vẫn trả 400 và không lách được cờ tắt)
+    Thay đổi nội bộ duy nhất với đường cũ: `check` và `complete` cũ trả 404 cho ván có game = `banchu`.
+
+    Web không gọi thẳng API mà qua proxy ĐÃ CÓ `/api/games/*` (apps/web/app/api/games/[...path]/route.ts, gamesProxyPath
+    ở apps/web/lib/bff.ts:283). Proxy không cần sửa; nó đòi phiên đăng nhập và có thể trả thêm 403 (sai Origin),
+    404 (đường dẫn xấu), 413, 503.
+
+    Không cần migration: dùng lại bảng `game_rounds` (cột `game` kiểu String, `word_ids` kiểu Json,
+    apps/api/prisma/schema.prisma:216-235) và `game_word_seen` (schema.prisma:238-246).
+
+servers:
+  - url: /
+security:
+  - bearer: []
+tags:
+  - name: ban-chu
+
+paths:
+  /games/ban-chu/config:
+    get:
+      tags: [ban-chu]
+      operationId: getBanChuConfig
+      summary: "[MỚI] Game đang bật hay tắt (AC51)"
+      description: |
+        Công khai (không cần token), giống /xp-config, để khách trên mobile vẫn thấy lối vào và lời mời đăng nhập.
+        `enabled` = true chỉ khi biến môi trường của API `BAN_CHU_ENABLED` đúng bằng "true". Thiếu biến thì tắt.
+        Client gọi lỗi (mạng, 404 do API cũ) thì coi như tắt và ẩn lối vào.
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BanChuConfig" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /games/ban-chu/rounds:
+    post:
+      tags: [ban-chu]
+      operationId: startBanChuRound
+      summary: "[MỚI] Chia một lô từ cho ván (AC3-AC6)"
+      description: |
+        Người đã đăng nhập. Không có body (body gửi lên bị bỏ qua). Thời lượng ván do client giữ (mặc định 120 giây, spec Q22); server không nhận và không kiểm.
+        Server chọn tối đa 80 từ `published`, chỉ a-z, dài 3-8, theo cấp người học (không vượt quá một cấp trên),
+        tránh 30 từ gặp gần đây khi còn đủ từ khác; không có hai từ cùng `word` hoặc chung một phần nghĩa (tách bằng dấu phẩy).
+        Ghi một dòng `game_rounds` (game = `banchu`); KHÔNG ghi "đã gặp" ở bước này (AC33).
+      responses:
+        "201":
+          description: Đã chia lô
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BanChuRound" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404":
+          description: Game đang tắt
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409":
+          description: Dưới 50 từ đủ điều kiện ("chưa đủ từ")
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /games/ban-chu/rounds/{roundId}/complete:
+    post:
+      tags: [ban-chu]
+      operationId: completeBanChuRound
+      summary: "[MỚI] Nộp kết quả ván đã kết thúc (AC30-AC33)"
+      description: |
+        Người đã đăng nhập, chỉ ván của chính mình. Client gọi khi ván KẾT THÚC (hết giờ hoặc hết tim, spec AC32); thoát giữa ván thì không gọi.
+        Vẫn nhận kết quả khi cờ đã tắt sau lúc chia ván.
+
+        Server tính:
+          hợp lệ   = số id khác nhau trong correctWordIds có nằm trong lô của ván
+          giây     = floor((bây giờ - createdAt của ván) / 1000)
+          wordsCounted = min(hợp lệ, giây)
+          xpEarned = min(wordsCounted * 1, 8)
+          xpAwarded = max(0, min(xpEarned, 20 - XP game đã nhận trong ngày địa phương))
+        Trần 20 tính chung mọi game, trong một transaction có khoá theo người dùng
+        (apps/api/src/games/prisma-games-store.ts:53-68).
+        Chỉ ở lần nộp đầu: ghi "đã gặp" cho các id trong seenWordIds có thuộc lô, giữ thứ tự gửi lên.
+        Nộp lại trả đúng kết quả đã lưu, không cộng thêm. Id lạ bị bỏ qua, không trả lỗi.
+        Điểm (score) không gửi lên.
+      parameters:
+        - in: path
+          name: roundId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BanChuComplete" }
+      responses:
+        "201":
+          description: Đã ghi nhận (lần đầu hoặc nộp lại)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BanChuResult" }
+        "400":
+          description: Body sai kiểu hoặc quá giới hạn
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404":
+          description: Không có ván, ván của người khác, hoặc ván của game khác
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  responses:
+    Unauthorized:
+      description: Thiếu hoặc hết hạn access token (JwtAuthGuard)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    TooManyRequests:
+      description: Vượt giới hạn chung 120 lượt/phút (apps/api/src/app.module.ts:30)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    Error:
+      type: object
+      properties:
+        statusCode: { type: integer }
+        message: { type: string }
+    BanChuConfig:
+      type: object
+      required: [enabled]
+      properties:
+        enabled: { type: boolean }
+    BanChuWord:
+      type: object
+      required: [id, word, meaningVi]
+      properties:
+        id: { type: string }
+        word: { type: string, pattern: "^[a-z]{3,8}$" }
+        meaningVi: { type: string }
+    BanChuRound:
+      type: object
+      required: [roundId, game, words]
+      properties:
+        roundId: { type: string, format: uuid }
+        game: { type: string, enum: [banchu] }
+        words:
+          type: array
+          minItems: 50
+          maxItems: 80
+          items: { $ref: "#/components/schemas/BanChuWord" }
+    BanChuComplete:
+      type: object
+      required: [correctWordIds, seenWordIds]
+      properties:
+        correctWordIds:
+          type: array
+          maxItems: 80
+          description: Id các từ đã bắn đúng (khác nhau).
+          items: { type: string, maxLength: 64 }
+        seenWordIds:
+          type: array
+          maxItems: 80
+          description: Id các từ đã lên nòng hoặc nằm ở ô kế tiếp, theo thứ tự xuất hiện lần đầu.
+          items: { type: string, maxLength: 64 }
+        tzOffsetMinutes:
+          type: integer
+          minimum: -720
+          maximum: 840
+          default: 420
+    BanChuResult:
+      type: object
+      required: [roundId, wordsCounted, xpEarned, xpAwarded, xpMaxPerRound, dailyXpToday, dailyCap]
+      properties:
+        roundId: { type: string }
+        wordsCounted: { type: integer, minimum: 0 }
+        xpEarned: { type: integer, minimum: 0, maximum: 8, description: XP của ván trước trần ngày. }
+        xpAwarded: { type: integer, minimum: 0, maximum: 8, description: XP thực cộng. }
+        xpMaxPerRound: { type: integer, example: 8 }
+        dailyXpToday: { type: integer, minimum: 0 }
+        dailyCap: { type: integer, example: 20 }
+        reason:
+          type: string
+          enum: [too_fast]
+          description: Có khi số từ bị cắt vì vượt 1 từ mỗi giây.
