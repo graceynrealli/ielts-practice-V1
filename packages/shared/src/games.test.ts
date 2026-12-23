@@ -67,6 +67,10 @@ describe("ghép chữ", () => {
     expect(hidden).toBeLessThan(word.word.length);
     expect(puzzle.tiles).toHaveLength(hidden + 2);
   });
+  it("shows about 20% of the letters, never fewer than one", () => {
+    const shown = ["cat", "house", "computer", "chocolates"].map((text) => buildGhepChu({ ...word, word: text }, createRng(5)).slots.filter((s) => s !== null).length);
+    expect(shown).toEqual([1, 1, 2, 2]);
+  });
   it("is solved only with the right letters in order", () => {
     const puzzle = buildGhepChu(word, createRng(5));
     const missing = [...word.word].filter((_, i) => puzzle.slots[i] === null);
