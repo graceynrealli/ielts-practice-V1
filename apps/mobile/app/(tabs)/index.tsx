@@ -1,10 +1,12 @@
 import { useCallback, useMemo, useState } from "react";
+import { useRouter } from "expo-router";
 import { ScrollView, StyleSheet, useWindowDimensions } from "react-native";
 import { Text } from "../../components/text";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { levelProgress, nextLesson, type ProgressEntry, type Roadmap, type Track } from "@ielts/shared";
 import { ContinueButton } from "../../components/continue-button";
 import { LevelSection } from "../../components/level-section";
+import { GameButton } from "../../components/practice/game-button";
 import { ErrorView, LoadingView, MessageView } from "../../components/state-view";
 import { game } from "../../components/theme";
 import { TrackTabs } from "../../components/track-tabs";
@@ -51,11 +53,14 @@ export default function RoadmapScreen() {
   const entries = progress.status === "ready" ? progress.data : null;
   const byId = useMemo(() => (entries ? progressById(entries) : null), [entries]);
   const { width } = useWindowDimensions();
+  const router = useRouter();
 
   return (
     <SafeAreaView style={styles.safe} edges={["left", "right"]}>
       <TrackTabs value={track} onChange={setTrack} />
       <ScrollView contentContainerStyle={styles.content}>
+        {/* Temporary way in for testing; the Game tab replaces it. */}
+        <GameButton label="Chơi Tìm từ (thử)" tone="sun" onPress={() => router.push("/games/tim-tu")} />
         {state.status === "loading" && <LoadingView label="Đang tải lộ trình..." />}
         {state.status === "error" && <ErrorView message="Không tải được lộ trình." onRetry={retry} />}
         {state.status === "ready" &&

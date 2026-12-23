@@ -1,5 +1,6 @@
 import { shuffle, type GameWord, type Rng } from "../core";
 import { ALPHABET } from "../core/alphabet";
+import { GHEPCHU_RULES } from "./config";
 
 export type GhepChuPuzzle = {
   wordId: string;
@@ -11,10 +12,10 @@ export type GhepChuPuzzle = {
   tiles: string[];
 };
 
-/** Reveals about 40% of the letters (at least 1, never all) and adds 2 distractor tiles. */
+/** Reveals about 20% of the letters (at least 1, never all) and adds 2 distractor tiles. */
 export const buildGhepChu = (word: GameWord, rng: Rng, distractors = 2): GhepChuPuzzle => {
   const letters = [...word.word];
-  const reveal = Math.min(letters.length - 1, Math.max(1, Math.round(letters.length * 0.4)));
+  const reveal = Math.min(letters.length - 1, Math.max(1, Math.round(letters.length * GHEPCHU_RULES.revealRatio)));
   const revealed = new Set(shuffle(letters.map((_, i) => i), rng).slice(0, reveal));
   const slots = letters.map((ch, i) => (revealed.has(i) ? ch : null));
   const missing = letters.filter((_, i) => !revealed.has(i));

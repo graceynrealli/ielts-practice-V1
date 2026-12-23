@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghép chữ bản mới</title>
+<meta name="claude:search" content="Bản chơi thử game ghép chữ học từ vựng tiếng Anh cho người Việt. Chọn chủ đề trên bản đồ, ghép chữ theo nghĩa tiếng Việt, mỗi từ đúng nở một bông hoa, có kho gợi ý kiếm thêm bằng cách chơi tốt. Phong cách khu vườn hoạt hình với mascot Mầm.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* layout: phone-shaped stage; HUD on the scene, garden scene grows to fill, control deck pinned at bottom */
+:root{color-scheme:light;--sky1:#8fd3ff;--sky2:#dff4ff;--hill1:#8ddb7c;--hill2:#5cbf63;--soil:#8a5a34;--deck:#fff8e6;--card:#fff;--ink:#1e2b25;--muted:#5b6b62;--line:#e3d6b4;--mint:#22b573;--mint-d:#128a54;--sun:#ffc21a;--sun-d:#d99a00;--sun-s:#fff1c2;--sky-b:#3aa0ff;--sky-d:#1c72c4;--red:#ff5a4e;--font:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--sky1:#0d1b3d;--sky2:#2b3f6b;--hill1:#2f6b45;--hill2:#214f35;--soil:#4a2f1c;--deck:#1b2620;--card:#26352c;--ink:#eef7f1;--muted:#a9bdb1;--line:#3d5246;--sun-s:#4a3c10}}
+:root[data-theme="dark"]{color-scheme:dark;--sky1:#0d1b3d;--sky2:#2b3f6b;--hill1:#2f6b45;--hill2:#214f35;--soil:#4a2f1c;--deck:#1b2620;--card:#26352c;--ink:#eef7f1;--muted:#a9bdb1;--line:#3d5246;--sun-s:#4a3c10}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--hill2);color:var(--ink);font-family:var(--font);font-weight:800;display:flex;justify-content:center;align-items:center}
+#app{width:100%;max-width:440px;height:100%;max-height:900px;position:relative;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(var(--sky1),var(--sky2) 60%,var(--hill1))}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:var(--card);border-radius:16px;box-shadow:0 4px 0 var(--line);min-height:48px;padding:8px 14px}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+button:disabled{cursor:default}
+button:focus-visible{outline:3px solid var(--sky-b);outline-offset:3px}
+.go{background:var(--mint);box-shadow:0 5px 0 var(--mint-d);color:#062b19;font-size:19px;min-height:56px;width:100%}
+.go:active:not(:disabled){box-shadow:0 2px 0 var(--mint-d)}
+.hud{display:flex;align-items:center;gap:8px;padding:12px;position:relative;z-index:2}
+.pill{background:var(--card);border-radius:99px;padding:6px 12px;min-height:40px;display:flex;align-items:center;gap:6px;box-shadow:0 3px 0 rgba(0,0,0,.18);font-variant-numeric:tabular-nums;white-space:nowrap}
+button.pill{min-height:40px}
+.x{width:40px;padding:0;justify-content:center}
+.grow{flex:1}
+.bar{flex:1;height:18px;border-radius:9px;background:rgba(0,0,0,.2);overflow:hidden;border:3px solid var(--card)}
+.bar i{display:block;height:100%;background:var(--sun);transform-origin:left;transition:transform .5s}
+/* map */
+.scroll{flex:1;overflow-y:auto;padding:0 16px 24px}
+.title{text-align:center;padding:4px 0 12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.title h1{font-size:40px;font-weight:900;line-height:1;color:#fff;-webkit-text-stroke:6px #1c5c3a;paint-order:stroke fill}
+.gift{width:100%;background:var(--sun);color:#3a2500;box-shadow:0 5px 0 var(--sun-d);margin-bottom:8px;animation:wob 2s ease infinite}
+.path{display:flex;flex-direction:column;align-items:center}
+.node{background:none;box-shadow:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:4px;width:150px}
+.node:active:not(:disabled){box-shadow:none}
+.disc{width:82px;height:74px;border-radius:50%;background:var(--mint);box-shadow:0 8px 0 var(--mint-d);display:grid;place-items:center;font-size:36px;border:4px solid #fff}
+.node:nth-child(3n+1) .disc{background:var(--sun);box-shadow:0 8px 0 var(--sun-d)}
+.node:nth-child(3n+2) .disc{background:var(--sky-b);box-shadow:0 8px 0 var(--sky-d)}
+.node span.name{margin-top:8px;background:var(--card);border-radius:99px;padding:2px 12px;font-size:14px}
+.node small{font-size:13px;color:#fff;text-shadow:0 1px 3px #000a}
+.stars{color:var(--sun);letter-spacing:2px;text-shadow:0 1px 2px #0008}
+/* scene */
+.scene{flex:1;min-height:200px;position:relative;overflow:hidden}
+.orb{position:absolute;right:40px;top:40px;width:54px;height:54px;border-radius:50%;background:#ffe27a;box-shadow:0 0 36px #ffe27a}
+.cloud{position:absolute;top:30px;left:-90px;width:80px;height:26px;border-radius:20px;background:#fff;opacity:.55;animation:drift 34s linear infinite}
+.hill{position:absolute;left:-20%;right:-20%;bottom:-70px;height:170px;border-radius:50%;background:var(--hill1)}
+.speak{position:absolute;left:12px;right:12px;bottom:max(88px,24%);display:flex;align-items:flex-end;gap:8px}
+.speak svg{flex:none;animation:bob 2s ease-in-out infinite}
+.bubble{flex:1;background:var(--card);border-radius:22px 22px 22px 4px;padding:12px 16px;box-shadow:0 5px 0 rgba(0,0,0,.15);margin-bottom:26px}
+.bubble b{display:block;font-size:30px;font-weight:900;line-height:1.2}
+.bubble small{color:var(--muted);font-size:13px}
+.bubble p{font-size:15px;color:var(--muted);margin-top:4px}
+.garden{position:absolute;left:8px;right:8px;bottom:10px;display:flex;gap:2px;align-items:flex-end;height:64px;background:linear-gradient(transparent 76%,var(--soil) 76%);border-radius:10px}
+.plot{flex:1;min-width:0;display:flex;justify-content:center;align-items:flex-end;padding-bottom:12px}
+.plot svg{width:100%;max-width:34px;height:auto}
+.plot.new svg{animation:sprout .7s cubic-bezier(.3,1.6,.5,1) both;transform-origin:bottom}
+.plot .seed{width:8px;height:8px;border-radius:50%;background:#0005}
+.plot.now .seed{background:var(--sun);box-shadow:0 0 0 4px #ffc21a66;animation:wob 1.2s infinite}
+/* deck */
+.deck{background:var(--deck);border-radius:28px 28px 0 0;padding:14px 12px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;box-shadow:0 -4px 0 rgba(0,0,0,.15)}
+.slots,.tray{display:flex;justify-content:center;gap:6px}
+.slot{flex:1 1 0;max-width:52px;min-width:0;min-height:58px;padding:0;font-size:28px;text-transform:uppercase;border-radius:12px;box-shadow:inset 0 4px 0 var(--line);background:var(--card)}
+.slot.next{outline:3px solid var(--sky-b)}
+.slot.full{box-shadow:0 4px 0 var(--line)}
+.slot.fixed{background:var(--sun-s);box-shadow:0 4px 0 var(--sun-d)}
+.slot.ok{background:var(--mint);box-shadow:0 4px 0 var(--mint-d);color:#062b19;animation:hop .5s both}
+.slot.bad{background:var(--red);color:#fff;box-shadow:0 4px 0 #a82a21}
+.shake{animation:shake .4s}
+.tray{flex-wrap:wrap;gap:10px;min-height:64px}
+.tile{width:54px;height:60px;padding:0;font-size:28px;text-transform:uppercase;background:var(--sky-b);box-shadow:0 6px 0 var(--sky-d);color:#04233f}
+.tile:active:not(:disabled){box-shadow:0 2px 0 var(--sky-d)}
+.tile:disabled{opacity:.18}
+.tools{display:flex;gap:8px}.tools button{flex:1;font-size:14px;padding:6px}
+.tools small{display:block;font-size:11px;color:var(--muted)}
+.hint{background:var(--sun-s)}.hint.empty{background:var(--sun);color:#3a2500;box-shadow:0 4px 0 var(--sun-d)}
+.msg{text-align:center;font-size:15px;min-height:20px}
+.ans{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ans b{font-size:28px;font-weight:900}
+.ans p{font-size:15px;color:var(--muted)}
+/* overlays */
+.veil{position:absolute;inset:0;background:#0009;display:flex;align-items:flex-end;z-index:9}
+.sheet{width:100%;max-height:92%;overflow-y:auto;background:var(--deck);border-radius:28px 28px 0 0;padding:20px 16px;display:flex;flex-direction:column;gap:10px;animation:up .25s both}
+.sheet h2{font-size:22px;font-weight:900}
+.way{display:flex;justify-content:space-between;gap:12px;background:var(--card);border-radius:14px;padding:10px 14px;font-size:15px}
+.way b{white-space:nowrap}
+.note{font-size:14px;color:var(--muted);font-weight:600}
+.toast{position:absolute;top:66px;left:50%;translate:-50% 0;background:var(--sun);color:#3a2500;border-radius:99px;padding:8px 18px;white-space:nowrap;z-index:8;animation:toast 2.2s both;pointer-events:none}
+.bit{position:absolute;width:10px;height:14px;border-radius:3px;z-index:7;pointer-events:none}
+.end{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:8px}
+.big{font-size:56px;color:var(--sun);text-shadow:0 4px 0 var(--sun-d);letter-spacing:8px}
+.card{background:var(--card);border-radius:18px;padding:12px 16px;width:100%}
+.list{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;text-align:left;width:100%}
+.list li{background:var(--card);border-radius:14px;padding:6px 6px 6px 14px;display:flex;justify-content:space-between;align-items:center}
+.list li.miss{outline:3px solid var(--red)}
+.list small{display:block;color:var(--muted);font-weight:600}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes wob{50%{transform:scale(1.03)}}
+@keyframes hop{50%{transform:translateY(-12px)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes up{from{transform:translateY(40px);opacity:.3}}
+@keyframes sprout{from{transform:scale(0)}}
+@keyframes drift{to{left:110%}}
+@keyframes toast{0%{opacity:0;transform:translateY(10px)}12%,80%{opacity:1;transform:none}100%{opacity:0}}
+@media(max-height:700px){.bubble b{font-size:24px}.speak svg{width:64px;height:64px}.deck{gap:8px}.slot{min-height:50px}.tile{height:50px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.toast{opacity:1}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const DATA = [["mother", "n", "mẹ", "family", "My mother cooks every day.", "A1"], ["father", "n", "bố", "family", "My father drives a car.", "A1"], ["sister", "n", "chị gái, em gái", "family", "My sister is ten years old.", "A1"], ["brother", "n", "anh trai, em trai", "family", "I have one brother.", "A1"], ["uncle", "n", "chú, bác, cậu", "family", "My uncle lives in Hue.", "A1"], ["aunt", "n", "cô, dì", "family", "My aunt is a nurse.", "A1"], ["child", "n", "đứa trẻ", "family", "The child is happy.", "A1"], ["baby", "n", "em bé", "family", "The baby is sleeping.", "A1"], ["friend", "n", "bạn bè", "family", "He is my best friend.", "A1"], ["family", "n", "gia đình", "family", "I love my family.", "A1"], ["apple", "n", "quả táo", "food", "I eat an apple every day.", "A1"], ["bread", "n", "bánh mì", "food", "We have bread for breakfast.", "A1"], ["juice", "n", "nước ép", "food", "She drinks orange juice.", "A1"], ["lemon", "n", "quả chanh vàng", "food", "Add some lemon to the tea.", "A1"], ["grape", "n", "quả nho", "food", "These grapes are sweet.", "A1"], ["pizza", "n", "bánh pizza", "food", "We eat pizza on Friday.", "A1"], ["candy", "n", "kẹo", "food", "The children like candy.", "A1"], ["sugar", "n", "đường", "food", "I put sugar in my coffee.", "A1"], ["salad", "n", "món rau trộn", "food", "She makes a fresh salad.", "A1"], ["water", "n", "nước", "food", "Drink more water.", "A1"], ["milk", "n", "sữa", "food", "I drink milk in the morning.", "A1"], ["rice", "n", "cơm, gạo", "food", "We eat rice every day.", "A1"], ["fish", "n", "con cá, thịt cá", "food", "He likes fish and rice.", "A1"], ["meat", "n", "thịt", "food", "They do not eat meat.", "A1"], ["cake", "n", "bánh ngọt", "food", "This cake is delicious.", "A1"], ["soup", "n", "món súp, canh", "food", "The soup is hot.", "A1"], ["fruit", "n", "trái cây", "food", "I buy fruit at the market.", "A1"], ["lunch", "n", "bữa trưa", "food", "We have lunch at noon.", "A1"], ["snack", "n", "đồ ăn vặt", "food", "I eat a snack after school.", "A1"], ["honey", "n", "mật ong", "food", "Honey is sweet.", "A1"], ["onion", "n", "củ hành", "food", "She cuts the onion.", "A1"], ["mango", "n", "quả xoài", "food", "I love mango.", "A1"], ["peach", "n", "quả đào", "food", "The peach is soft.", "A1"], ["melon", "n", "quả dưa", "food", "We eat melon in summer.", "A1"], ["house", "n", "ngôi nhà", "home", "My house is small.", "A1"], ["chair", "n", "cái ghế", "home", "Sit on the chair.", "A1"], ["table", "n", "cái bàn", "home", "The book is on the table.", "A1"], ["door", "n", "cửa ra vào", "home", "Please close the door.", "A1"], ["room", "n", "căn phòng", "home", "My room is clean.", "A1"], ["floor", "n", "sàn nhà", "home", "The floor is wet.", "A1"], ["clock", "n", "đồng hồ treo tường", "home", "The clock is on the wall.", "A1"], ["phone", "n", "điện thoại", "home", "My phone is new.", "A1"], ["lamp", "n", "cái đèn", "home", "Turn on the lamp.", "A1"], ["sofa", "n", "ghế sô-pha", "home", "The cat sleeps on the sofa.", "A1"], ["wall", "n", "bức tường", "home", "There is a picture on the wall.", "A1"], ["roof", "n", "mái nhà", "home", "The roof is red.", "A1"], ["mouse", "n", "con chuột", "animals", "The mouse is under the table.", "A1"], ["horse", "n", "con ngựa", "animals", "The horse runs fast.", "A1"], ["tiger", "n", "con hổ", "animals", "The tiger is big.", "A1"], ["snake", "n", "con rắn", "animals", "I am afraid of snakes.", "A1"], ["sheep", "n", "con cừu", "animals", "The sheep eat grass.", "A1"], ["zebra", "n", "con ngựa vằn", "animals", "A zebra has black and white lines.", "A1"], ["bird", "n", "con chim", "animals", "A bird is in the tree.", "A1"], ["duck", "n", "con vịt", "animals", "The duck swims in the lake.", "A1"], ["lion", "n", "con sư tử", "animals", "The lion is strong.", "A1"], ["bear", "n", "con gấu", "animals", "The bear likes honey.", "A1"], ["puppy", "n", "chó con", "animals", "The puppy is cute.", "A1"], ["panda", "n", "gấu trúc", "animals", "The panda eats bamboo.", "A1"], ["green", "adj", "màu xanh lá", "colors", "The grass is green.", "A1"], ["black", "adj", "màu đen", "colors", "I have a black cat.", "A1"], ["white", "adj", "màu trắng", "colors", "The wall is white.", "A1"], ["brown", "adj", "màu nâu", "colors", "She has brown eyes.", "A1"], ["blue", "adj", "màu xanh dương", "colors", "The sky is blue.", "A1"], ["pink", "adj", "màu hồng", "colors", "She likes pink flowers.", "A1"], ["head", "n", "cái đầu", "body", "My head hurts.", "A1"], ["hand", "n", "bàn tay", "body", "Wash your hands.", "A1"], ["foot", "n", "bàn chân", "body", "My left foot hurts.", "A1"], ["nose", "n", "cái mũi", "body", "He has a big nose.", "A1"], ["mouth", "n", "cái miệng", "body", "Open your mouth.", "A1"], ["face", "n", "khuôn mặt", "body", "Wash your face.", "A1"], ["hair", "n", "tóc", "body", "She has long hair.", "A1"], ["teeth", "n", "răng (số nhiều)", "body", "Brush your teeth.", "A1"], ["heart", "n", "trái tim", "body", "I love you with all my heart.", "A1"], ["knee", "n", "đầu gối", "body", "My knee hurts.", "A1"], ["beach", "n", "bãi biển", "nature", "We walk on the beach.", "A1"], ["river", "n", "con sông", "nature", "The river is long.", "A1"], ["cloud", "n", "đám mây", "nature", "There is a big cloud.", "A1"], ["plant", "n", "cây trồng", "nature", "Water the plant every day.", "A1"], ["grass", "n", "cỏ", "nature", "The grass is green.", "A1"], ["flower", "n", "bông hoa", "nature", "She gives me a flower.", "A1"], ["moon", "n", "mặt trăng", "nature", "The moon is bright tonight.", "A1"], ["star", "n", "ngôi sao", "nature", "I see a star.", "A1"], ["rain", "n", "cơn mưa", "nature", "I like the rain.", "A1"], ["snow", "n", "tuyết", "nature", "Snow is white.", "A1"], ["ocean", "n", "đại dương", "nature", "The ocean is deep.", "A1"], ["stone", "n", "hòn đá", "nature", "He throws a stone.", "A1"], ["storm", "n", "cơn bão", "nature", "A storm is coming.", "A1"], ["pencil", "n", "bút chì", "school", "I need a pencil.", "A1"], ["paper", "n", "tờ giấy", "school", "Write on the paper.", "A1"], ["book", "n", "quyển sách", "school", "This book is interesting.", "A1"], ["class", "n", "lớp học", "school", "Our class starts at eight.", "A1"], ["teacher", "n", "giáo viên", "school", "My teacher is kind.", "A1"], ["student", "n", "học sinh", "school", "She is a good student.", "A1"], ["lesson", "n", "bài học", "school", "Today's lesson is easy.", "A1"], ["test", "n", "bài kiểm tra", "school", "We have a test on Monday.", "A1"], ["sleep", "v", "ngủ", "daily", "I sleep at ten.", "A1"], ["drink", "v", "uống", "daily", "Drink some water.", "A1"], ["dance", "v", "nhảy múa", "daily", "They dance at the party.", "A1"], ["smile", "v", "mỉm cười", "daily", "She likes to smile.", "A1"], ["laugh", "v", "cười thành tiếng", "daily", "We laugh together.", "A1"], ["walk", "v", "đi bộ", "daily", "I walk to school.", "A1"], ["jump", "v", "nhảy", "daily", "The dog can jump.", "A1"], ["cook", "v", "nấu ăn", "daily", "My mother cooks dinner.", "A1"], ["swim", "v", "bơi", "daily", "I swim in the sea.", "A1"], ["sing", "v", "hát", "daily", "She can sing well.", "A1"], ["speak", "v", "nói", "daily", "Do you speak English?", "A1"], ["listen", "v", "lắng nghe", "daily", "Listen to the teacher.", "A1"], ["watch", "v", "xem", "daily", "We watch TV at night.", "A1"], ["clean", "v", "lau dọn", "daily", "I clean my room.", "A1"], ["drive", "v", "lái xe", "daily", "He drives to work.", "A1"], ["paint", "v", "vẽ, sơn", "daily", "She likes to paint.", "A1"], ["climb", "v", "leo trèo", "daily", "They climb the mountain.", "A1"], ["happy", "adj", "vui vẻ", "feelings", "I am happy today.", "A1"], ["angry", "adj", "tức giận", "feelings", "He is angry with me.", "A1"], ["tired", "adj", "mệt mỏi", "feelings", "I am tired after work.", "A1"], ["hungry", "adj", "đói", "feelings", "Are you hungry?", "A1"], ["sleepy", "adj", "buồn ngủ", "feelings", "The baby is sleepy.", "A1"], ["small", "adj", "nhỏ", "feelings", "The house is small.", "A1"], ["large", "adj", "to, rộng", "feelings", "They have a large garden.", "A1"], ["tall", "adj", "cao", "feelings", "My brother is tall.", "A1"], ["young", "adj", "trẻ", "feelings", "She is young.", "A1"], ["sweet", "adj", "ngọt", "feelings", "The cake is sweet.", "A1"], ["quiet", "adj", "yên tĩnh", "feelings", "The room is quiet.", "A1"], ["funny", "adj", "hài hước", "feelings", "He is very funny.", "A1"], ["ticket", "n", "vé", "travel", "I buy a train ticket.", "A2"], ["airport", "n", "sân bay", "travel", "The airport is far from here.", "A2"], ["hotel", "n", "khách sạn", "travel", "We stay in a hotel.", "A2"], ["passport", "n", "hộ chiếu", "travel", "Do not forget your passport.", "A2"], ["luggage", "n", "hành lý", "travel", "My luggage is heavy.", "A2"], ["island", "n", "hòn đảo", "travel", "We visit an island.", "A2"], ["bridge", "n", "cây cầu", "travel", "The bridge is long.", "A2"], ["street", "n", "con đường, phố", "travel", "The street is busy.", "A2"], ["market", "n", "chợ", "travel", "We shop at the market.", "A2"], ["museum", "n", "bảo tàng", "travel", "The museum opens at nine.", "A2"], ["station", "n", "nhà ga, trạm", "travel", "The station is near my house.", "A2"], ["tourist", "n", "khách du lịch", "travel", "The tourist takes photos.", "A2"], ["journey", "n", "chuyến đi", "travel", "The journey takes two days.", "A2"], ["travel", "v", "đi du lịch", "travel", "I love to travel.", "A2"], ["arrive", "v", "đến nơi", "travel", "We arrive at noon.", "A2"], ["leave", "v", "rời đi", "travel", "The bus leaves at six.", "A2"], ["shirt", "n", "áo sơ mi", "clothes", "He wears a white shirt.", "A2"], ["dress", "n", "cái váy liền", "clothes", "She wears a red dress.", "A2"], ["shoes", "n", "đôi giày", "clothes", "I need new shoes.", "A2"], ["socks", "n", "đôi tất", "clothes", "My socks are wet.", "A2"], ["pants", "n", "quần dài", "clothes", "These pants are too long.", "A2"], ["jacket", "n", "áo khoác", "clothes", "Take your jacket.", "A2"], ["scarf", "n", "khăn quàng", "clothes", "She wears a warm scarf.", "A2"], ["gloves", "n", "đôi găng tay", "clothes", "Wear gloves in winter.", "A2"], ["shorts", "n", "quần short", "clothes", "I wear shorts in summer.", "A2"], ["boots", "n", "đôi ủng", "clothes", "The boots are muddy.", "A2"], ["jeans", "n", "quần jean", "clothes", "He likes blue jeans.", "A2"], ["skirt", "n", "chân váy", "clothes", "The skirt is short.", "A2"], ["doctor", "n", "bác sĩ", "jobs", "The doctor helps sick people.", "A2"], ["nurse", "n", "y tá", "jobs", "The nurse is very kind.", "A2"], ["driver", "n", "tài xế", "jobs", "The driver waits outside.", "A2"], ["farmer", "n", "nông dân", "jobs", "The farmer grows rice.", "A2"], ["pilot", "n", "phi công", "jobs", "The pilot flies the plane.", "A2"], ["singer", "n", "ca sĩ", "jobs", "She is a famous singer.", "A2"], ["artist", "n", "nghệ sĩ, họa sĩ", "jobs", "The artist paints a picture.", "A2"], ["police", "n", "cảnh sát", "jobs", "Call the police.", "A2"], ["waiter", "n", "nhân viên phục vụ nam", "jobs", "The waiter brings the menu.", "A2"], ["baker", "n", "thợ làm bánh", "jobs", "The baker makes fresh bread.", "A2"], ["actor", "n", "nam diễn viên", "jobs", "He is a good actor.", "A2"], ["today", "adv", "hôm nay", "time", "Today is Monday.", "A2"], ["night", "n", "ban đêm", "time", "I read at night.", "A2"], ["week", "n", "tuần", "time", "There are seven days in a week.", "A2"], ["month", "n", "tháng", "time", "This month is cold.", "A2"], ["year", "n", "năm", "time", "Last year I moved here.", "A2"], ["early", "adv", "sớm", "time", "I get up early.", "A2"], ["later", "adv", "sau đó, lát nữa", "time", "See you later.", "A2"], ["never", "adv", "không bao giờ", "time", "I never eat meat.", "A2"], ["often", "adv", "thường xuyên", "time", "We often play football.", "A2"], ["always", "adv", "luôn luôn", "time", "She always smiles.", "A2"], ["sometimes", "adv", "thỉnh thoảng", "time", "Sometimes I walk to work.", "A2"], ["holiday", "n", "kỳ nghỉ", "time", "We go on holiday in July.", "A2"], ["birthday", "n", "sinh nhật", "time", "Today is my birthday.", "A2"], ["season", "n", "mùa", "time", "Summer is my favorite season.", "A2"], ["weather", "n", "thời tiết", "time", "The weather is nice today.", "A2"], ["dream", "n", "giấc mơ, ước mơ", "feelings", "I have a big dream.", "A2"], ["party", "n", "bữa tiệc", "feelings", "We have a party tonight.", "A2"], ["story", "n", "câu chuyện", "feelings", "She tells a funny story.", "A2"], ["picture", "n", "bức tranh, bức ảnh", "feelings", "This is a nice picture.", "A2"], ["music", "n", "âm nhạc", "feelings", "I listen to music.", "A2"], ["movie", "n", "bộ phim", "feelings", "Let's watch a movie.", "A2"], ["price", "n", "giá cả", "feelings", "The price is low.", "A2"], ["money", "n", "tiền", "feelings", "I need some money.", "A2"], ["health", "n", "sức khỏe", "feelings", "Health is important.", "A2"], ["peace", "n", "hòa bình, bình yên", "feelings", "They want peace.", "A2"], ["borrow", "v", "mượn", "actions", "Can I borrow your pen?", "A2"], ["invite", "v", "mời", "actions", "I invite her to dinner.", "A2"], ["forget", "v", "quên", "actions", "Do not forget your keys.", "A2"], ["remember", "v", "nhớ", "actions", "I remember her name.", "A2"], ["decide", "v", "quyết định", "actions", "We decide to stay home.", "A2"], ["repair", "v", "sửa chữa", "actions", "He repairs the bike.", "A2"], ["enjoy", "v", "tận hưởng, thích", "actions", "I enjoy cooking.", "A2"], ["improve", "v", "cải thiện", "actions", "I want to improve my English.", "A2"], ["prepare", "v", "chuẩn bị", "actions", "She prepares breakfast.", "A2"], ["choose", "v", "chọn", "actions", "Choose a color.", "A2"], ["agree", "v", "đồng ý", "actions", "I agree with you.", "A2"], ["carry", "v", "mang, xách", "actions", "He carries a heavy bag.", "A2"], ["visit", "v", "thăm", "actions", "We visit our grandparents.", "A2"], ["wait", "v", "chờ đợi", "actions", "Please wait here.", "A2"], ["shout", "v", "hét lên", "actions", "Do not shout in class.", "A2"], ["brave", "adj", "dũng cảm", "feelings", "The brave boy helps her.", "A2"], ["proud", "adj", "tự hào", "feelings", "I am proud of you.", "A2"], ["lucky", "adj", "may mắn", "feelings", "You are lucky.", "A2"], ["empty", "adj", "trống rỗng", "feelings", "The box is empty.", "A2"], ["heavy", "adj", "nặng", "feelings", "The bag is heavy.", "A2"], ["fresh", "adj", "tươi", "feelings", "The fish is fresh.", "A2"], ["careful", "adj", "cẩn thận", "feelings", "Be careful on the road.", "A2"]]; // [word, pos, meaningVi, topic, exampleEn, level]
+const TOPIC = {family:["Gia đình","👪"],food:["Đồ ăn","🍎"],home:["Nhà cửa","🏠"],animals:["Con vật","🐱"],colors:["Màu sắc","🎨"],body:["Cơ thể","✋"],nature:["Thiên nhiên","🌳"],school:["Trường học","🎒"],daily:["Hằng ngày","⏰"],feelings:["Cảm xúc","😊"],travel:["Du lịch","✈️"],clothes:["Quần áo","👕"],jobs:["Nghề nghiệp","🧑‍⚕️"],time:["Thời gian","📅"],actions:["Hành động","🏃"],all:["Vườn tổng hợp","🌈"]};
+const POS = {n:"danh từ",v:"động từ",adj:"tính từ",adv:"trạng từ"};
+// Hint economy: every number the rules use lives here.
+const RULE = { start:5, bagMax:10, perWord:2, round:10, streakEvery:3, streakGift:1, finishGift:1, perfectGift:2, dailyGift:3, reviewGift:2, reviewMin:3 };
+const KEY = "ghepchu-mock-v2";
+const app = document.getElementById("app");
+const today = () => new Date().toDateString();
+let save = { hints:RULE.start, xp:0, stars:{}, learned:[], gift:"", mute:false };
+try { Object.assign(save, JSON.parse(localStorage.getItem(KEY)||"{}")); } catch(e){}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch(e){} };
+let S = { screen:"map" }, toastText="", ac=null;
+
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pool = t => DATA.map((_,i)=>i).filter(i=>t==="all"||DATA[i][3]===t);
+const toast = t => { toastText = toastText ? toastText+" · "+t : t; };
+function addHints(n, why){ const got=Math.min(n, RULE.bagMax-save.hints); if(got>0){ save.hints+=got; toast(`+${got} 💡 ${why}`); } return Math.max(0,got); }
+function tone(freqs, type="sine"){
+  if(save.mute) return;
+  try { ac = ac || new AudioContext(); freqs.forEach((f,i)=>{ const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+i*.09; o.type=type; o.frequency.value=f; g.gain.setValueAtTime(.09,t); g.gain.exponentialRampToValueAtTime(.001,t+.18); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+.2); }); } catch(e){}
+}
+const speak = w => { try { speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(w); u.lang="en-US"; u.rate=.85; speechSynthesis.speak(u); } catch(e){} };
+
+const mascot = (mood, size=92) => {
+  const mouth = {happy:'<path d="M40 66q10 11 20 0" stroke="#5a3a00" stroke-width="4" fill="none" stroke-linecap="round"/>',cheer:'<path d="M38 64q12 18 24 0z" fill="#7a2a1d"/>',sad:'<path d="M41 72q9-9 18 0" stroke="#5a3a00" stroke-width="4" fill="none" stroke-linecap="round"/>'}[mood];
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 24c-2-10-10-15-18-14 1 9 8 15 18 14z" fill="#35c47b"/><path d="M50 24c2-12 12-17 22-14-2 10-10 16-22 14z" fill="#22b573"/><ellipse cx="50" cy="60" rx="38" ry="34" fill="#d99a00"/><ellipse cx="50" cy="57" rx="38" ry="34" fill="#ffc21a"/><ellipse cx="38" cy="52" rx="7" ry="8.5" fill="#fff"/><ellipse cx="62" cy="52" rx="7" ry="8.5" fill="#fff"/><circle cx="39" cy="53" r="4" fill="#3a2500"/><circle cx="61" cy="53" r="4" fill="#3a2500"/><circle cx="26" cy="66" r="5" fill="#ff8f80"/><circle cx="74" cy="66" r="5" fill="#ff8f80"/>${mouth}</svg>`;
+};
+const PETALS = ["#ff6f9c","#ffc21a","#a77bff","#ff8a3d","#5ec8ff"];
+const flower = (i, kind) => kind==="clean"
+  ? `<svg viewBox="0 0 40 60"><path d="M20 60V26" stroke="#1f7a3f" stroke-width="4"/><path d="M20 48q-14-2-15-12 13-1 15 12" fill="#2f9e52"/>${[0,72,144,216,288].map(a=>`<ellipse cx="20" cy="9" rx="7" ry="10" fill="${PETALS[i%5]}" transform="rotate(${a} 20 20)"/>`).join("")}<circle cx="20" cy="20" r="6" fill="#fff3a8"/></svg>`
+  : `<svg viewBox="0 0 40 60"><path d="M20 60V36" stroke="#1f7a3f" stroke-width="4"/><path d="M20 40q-15 0-16-13 15-1 16 13M20 38q2-15 16-14 0 13-16 14" fill="${kind==="help"?"#4fc46f":"#a9a06a"}"/></svg>`;
+
+function puzzle(id){
+  const L=[...DATA[id][0].toLowerCase()];
+  const idx=L.map((c,i)=>/[a-z]/.test(c)?i:-1).filter(i=>i>=0);
+  const open=new Set(shuffle(idx).slice(0,Math.min(idx.length-1,Math.max(1,Math.round(idx.length*.2)))));
+  const slots=L.map((c,i)=>open.has(i)||!/[a-z]/.test(c)?{fixed:c}:{tile:null});
+  const need=L.filter((c,i)=>slots[i].fixed===undefined);
+  const extra=shuffle([..."abcdefghijklmnopqrstuvwxyz"].filter(c=>!L.includes(c))).slice(0,2);
+  return { id, slots, tiles:shuffle([...need,...extra]), state:"play", wrong:0, used:0, max:Math.min(RULE.perWord, need.length-1), example:false };
+}
+function start(topic, ids){
+  const learned=new Set(save.learned), all=shuffle(pool(topic));
+  const queue = ids || [...all.filter(i=>!learned.has(i)),...all.filter(i=>learned.has(i))].slice(0,RULE.round);
+  S={ screen:"play", topic, queue, review:!!ids, at:0, results:[], combo:0, p:puzzle(queue[0]) };
+}
+const letter=(p,i)=>p.slots[i].fixed ?? (p.slots[i].tile===null?"":p.tiles[p.slots[i].tile]);
+const target=()=>DATA[S.p.id][0].toLowerCase();
+
+function finishWord(state){
+  const p=S.p; p.state=state;
+  const kind = state==="shown" ? "miss" : (p.wrong||p.used) ? "help" : "clean";
+  S.results.push({id:p.id, kind});
+  S.combo = kind==="clean" ? S.combo+1 : 0;
+  if(state==="ok"){
+    save.xp++; if(!save.learned.includes(p.id)) save.learned.push(p.id);
+    tone([523,659,784]); speak(target());
+    if(S.combo && S.combo%RULE.streakEvery===0) addHints(RULE.streakGift, `chuỗi ${S.combo}`);
+  }
+  persist();
+}
+function check(){
+  const p=S.p; if(p.slots.some(s=>s.fixed===undefined&&s.tile===null)) return;
+  if(p.slots.map((_,i)=>letter(p,i)).join("")===target()) finishWord("ok");
+  else { p.state="bad"; p.wrong++; S.combo=0; tone([180,140],"square"); }
+}
+function place(t){
+  const p=S.p; if(p.state!=="play"||p.slots.some(s=>s.tile===t)) return false;
+  const s=p.slots.find(s=>s.fixed===undefined&&s.tile===null); if(!s) return false;
+  s.tile=t; tone([440]); check(); return true;
+}
+// Keeps the letters that are already right and returns the wrong ones to the tray.
+function retry(){ const p=S.p, w=target(); p.slots.forEach((s,i)=>{ if(s.fixed===undefined&&letter(p,i)!==w[i]) s.tile=null; }); p.state="play"; }
+function useHint(){
+  const p=S.p;
+  if(!save.hints){ S.modal="hints"; return; }
+  if(p.used>=p.max||p.state!=="play") return;
+  const w=target(), i=p.slots.findIndex((s,i)=>s.fixed===undefined&&letter(p,i)!==w[i]); if(i<0) return;
+  const taken=new Set(p.slots.map(s=>s.tile));
+  let t=p.tiles.findIndex((c,k)=>c===w[i]&&!taken.has(k));
+  if(t<0){ const from=p.slots.findIndex((s,k)=>s.tile!=null&&p.tiles[s.tile]===w[i]&&letter(p,k)!==w[k]); if(from<0) return; t=p.slots[from].tile; p.slots[from].tile=null; }
+  p.slots[i]={fixed:w[i],tile:t}; p.used++; save.hints--; persist(); tone([880,1175]); check();
+}
+function next(){
+  S.at++;
+  if(S.at<S.queue.length){ S.p=puzzle(S.queue[S.at]); return; }
+  const n=S.results.length, clean=S.results.filter(r=>r.kind==="clean").length, solved=S.results.filter(r=>r.kind!=="miss").length;
+  S.stars = clean>=n*.9?3 : clean>=n*.6?2 : solved>=n*.5?1 : 0;
+  const before=save.hints;
+  if(S.review){ if(n>=RULE.reviewMin&&solved===n) addHints(RULE.reviewGift,"ôn xong"); }
+  else {
+    save.stars[S.topic]=Math.max(save.stars[S.topic]||0,S.stars);
+    if(solved>=n*.5) addHints(RULE.finishGift,"xong ván");
+    if(S.stars===3) addHints(RULE.perfectGift,"3 sao");
+  }
+  S.won=save.hints-before; S.screen="end"; persist(); tone([523,659,784,1047]);
+}
+
+function map(){
+  const nodes=Object.keys(TOPIC).filter(k=>pool(k).length).map((k,i)=>{
+    const ids=pool(k), done=ids.filter(x=>save.learned.includes(x)).length, st=save.stars[k]||0;
+    return `<button class="node" style="transform:translateX(${Math.round(Math.sin(i*1.1)*90)}px)" data-a="topic" data-v="${k}"><span class="disc">${TOPIC[k][1]}</span><span class="name">${TOPIC[k][0]}</span><span class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</span><small>${done}/${ids.length} từ</small></button>`;
+  }).join("");
+  return `<div class="hud"><button class="pill" data-a="hints" aria-label="Kho gợi ý">💡 ${save.hints} ＋</button><span class="grow"></span><span class="pill">⭐ ${save.xp} XP</span><button class="pill x" data-a="mute" aria-label="Bật tắt âm thanh">${save.mute?"🔇":"🔊"}</button></div>
+  <div class="scroll"><div class="title">${mascot("happy",90)}<h1>Ghép chữ</h1></div>
+  ${save.gift!==today()?`<button class="gift" data-a="gift">🎁 Quà hôm nay: +${RULE.dailyGift} 💡</button>`:""}
+  <div class="path">${nodes}</div></div>`;
+}
+function play(){
+  const p=S.p,[word,pos,vi,topic,ex]=DATA[p.id], n=S.queue.length, over=p.state==="ok"||p.state==="shown";
+  const plots=S.queue.map((_,i)=>{ const r=S.results[i]; return `<div class="plot ${i===S.at?(r?"new":"now"):""}">${r?flower(i,r.kind):'<span class="seed"></span>'}</div>`; }).join("");
+  const nextIdx=p.state==="play"?p.slots.findIndex(s=>s.fixed===undefined&&s.tile===null):-1;
+  const slots=p.slots.map((s,i)=>{
+    const c=p.state==="shown"?word[i]:letter(p,i);
+    const cls=p.state==="ok"?"ok":s.fixed!==undefined?"fixed":p.state==="bad"&&c!==word[i].toLowerCase()?"bad":c?"full":"";
+    return `<button class="slot ${cls} ${i===nextIdx?"next":""}" style="animation-delay:${i*60}ms" data-a="unplace" data-v="${i}" aria-label="${c?"Chữ "+c:"Ô trống "+(i+1)}">${c}</button>`;
+  }).join("");
+  const left=p.max-p.used;
+  const hintBtn = !save.hints ? `<button class="hint empty" data-a="hints">💡 Hết gợi ý<small>Xem cách lấy thêm</small></button>`
+    : `<button class="hint" data-a="hint" ${left<=0?"disabled":""}>💡 Mở 1 chữ<small>${left>0?`Từ này còn ${left} lần`:"Hết lượt cho từ này"}</small></button>`;
+  let deck;
+  if(over) deck=`<div class="ans"><div><b>${word}</b><p>${ex}</p></div><button data-a="say" aria-label="Nghe lại">🔊</button></div><button class="go" data-a="next">${S.at+1<n?"Trồng cây tiếp theo":"Xem khu vườn"}</button>`;
+  else if(p.state==="bad") deck=`<div class="msg">Chưa đúng. Ô đỏ đang sai chữ.</div><button class="go" data-a="retry">Giữ chữ đúng, thử lại</button>${p.wrong>=2?'<button data-a="show">Xem đáp án (không mất gì)</button>':""}`;
+  else deck=`<div class="tools"><button data-a="say">🔊 Nghe<small>Miễn phí</small></button><button data-a="example">📖 Câu ví dụ<small>Miễn phí</small></button>${hintBtn}</div><div class="tray">${p.tiles.map((c,t)=>`<button class="tile" data-a="place" data-v="${t}" ${p.slots.some(s=>s.tile===t)?"disabled":""}>${c}</button>`).join("")}</div>`;
+  return `<div class="hud"><button class="pill x" data-a="map" aria-label="Thoát ván">✕</button><div class="bar"><i style="transform:scaleX(${S.results.length/n})"></i></div><span class="pill">🔥 ${S.combo}</span><button class="pill" data-a="hints" aria-label="Kho gợi ý">💡 ${save.hints}</button></div>
+  <div class="scene"><div class="orb"></div><div class="cloud"></div><div class="hill"></div>
+  <div class="speak">${mascot(p.state==="ok"?"cheer":p.state==="play"?"happy":"sad")}<div class="bubble" aria-live="polite"><small>${TOPIC[topic][0]} · ${POS[pos]||pos} · ${word.length} chữ cái</small><b>${vi}</b>${p.example&&!over?`<p>${ex.replace(new RegExp(word,"ig"),"_____")}</p>`:""}</div></div>
+  <div class="garden">${plots}</div></div>
+  <div class="deck"><div class="slots ${p.state==="bad"?"shake":""}">${slots}</div>${deck}</div>`;
+}
+function end(){
+  const n=S.results.length, solved=S.results.filter(r=>r.kind!=="miss").length;
+  const redo=S.results.filter(r=>r.kind!=="clean");
+  const rows=[...redo,...S.results.filter(r=>r.kind==="clean")].map(r=>{const d=DATA[r.id];return `<li class="${r.kind==="miss"?"miss":""}"><span>${d[0]}<small>${d[2]}${r.kind==="clean"?"":" · nên ôn"}</small></span><button data-a="sayword" data-v="${r.id}" aria-label="Nghe ${d[0]}">🔊</button></li>`;}).join("");
+  return `<div class="scroll"><div class="end">${mascot(S.stars>1?"cheer":"happy",120)}<div class="big" aria-label="${S.stars} sao">${"★".repeat(S.stars)}${"☆".repeat(3-S.stars)}</div>
+  <div class="card">Ghép được ${solved}/${n} từ · +${solved} XP<br>Quà ván này: +${S.won} 💡 (đang có ${save.hints})</div>
+  ${redo.length?`<button class="go" data-a="review">Ôn ${redo.length} từ${redo.length>=RULE.reviewMin?` để nhận +${RULE.reviewGift} 💡`:""}</button>`:""}
+  <button class="go" data-a="again">Ván mới</button><button data-a="map" style="width:100%">Về bản đồ</button><ul class="list">${rows}</ul></div></div>`;
+}
+function hintSheet(){
+  const gift=save.gift!==today();
+  const way=(t,v)=>`<div class="way"><span>${t}</span><b>${v}</b></div>`;
+  return `<div class="veil"><div class="sheet" role="dialog" aria-label="Kho gợi ý"><h2>💡 Bạn có ${save.hints}/${RULE.bagMax} gợi ý</h2>
+  <p class="note">Mỗi gợi ý mở 1 chữ. Mỗi từ dùng tối đa ${RULE.perWord} lần và bạn luôn tự ghép ít nhất 1 chữ.</p><h2>Lấy thêm</h2>
+  ${way(`Đúng ngay ${RULE.streakEvery} từ liên tiếp`,`+${RULE.streakGift}`)}${way("Xong ván, tự ghép được một nửa",`+${RULE.finishGift}`)}${way("Đạt 3 sao",`+${RULE.perfectGift}`)}${way(`Ôn đúng từ ${RULE.reviewMin} từ cần ôn`,`+${RULE.reviewGift}`)}${way("Quà mỗi ngày",`+${RULE.dailyGift}`)}
+  <p class="note">Hết gợi ý vẫn chơi tiếp được: nghe và câu ví dụ luôn miễn phí, sai 2 lần thì xem được đáp án.</p>
+  ${gift?`<button class="go" data-a="gift">Nhận quà hôm nay +${RULE.dailyGift} 💡</button>`:""}<button data-a="close">Đóng</button></div></div>`;
+}
+function render(){
+  const scroll=app.querySelector(".scroll")?.scrollTop||0;
+  app.innerHTML=({map,play,end})[S.screen]() + (S.modal?hintSheet():"") + (toastText?`<div class="toast" role="status">${toastText}</div>`:"");
+  const el=app.querySelector(".scroll"); if(el) el.scrollTop=scroll;
+  toastText="";
+}
+const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+function burst(){
+  if(calm()) return;
+  for(let i=0;i<28;i++){ const b=document.createElement("span"); b.className="bit"; b.style.cssText=`left:50%;top:55%;background:${PETALS[i%5]}`; app.append(b);
+    if(!b.animate){ b.remove(); continue; }
+    b.animate([{transform:"translate(0,0)",opacity:1},{transform:`translate(${(Math.random()-.5)*360}px,${-Math.random()*320+80}px) rotate(${Math.random()*600}deg)`,opacity:0}],{duration:900,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=()=>b.remove(); }
+}
+// Flies the tapped tile into the slot it landed in.
+function fly(from, t){
+  const i=S.p.slots.findIndex(s=>s.tile===t), to=app.querySelector(`.slot[data-v="${i}"]`);
+  if(calm()||!to?.animate||S.p.state!=="play") return;
+  const r=to.getBoundingClientRect();
+  to.animate([{transform:`translate(${from.left-r.left}px,${from.top-r.top}px)`},{transform:"none"}],{duration:180,easing:"ease-out"});
+}
+function act(a,v,b){
+  const p=S.p, was=p?.state; let flown=null;
+  if(a==="topic"){ start(v); }
+  else if(a==="again") start(S.topic);
+  else if(a==="review") start(S.topic, S.results.filter(r=>r.kind!=="clean").map(r=>r.id));
+  else if(a==="map"){ S={screen:"map"}; }
+  else if(a==="hints") S.modal="hints";
+  else if(a==="close") delete S.modal;
+  else if(a==="gift"){ if(save.gift!==today()){ save.gift=today(); addHints(RULE.dailyGift,"quà hôm nay")||toast("Kho gợi ý đã đầy"); persist(); tone([659,988]); } }
+  else if(a==="mute"){ save.mute=!save.mute; persist(); }
+  else if(a==="place"){ const r=b?.getBoundingClientRect(); if(place(+v)&&r) flown=[r,+v]; }
+  else if(a==="unplace"){ const s=p.slots[+v]; if(p.state==="play"&&s.fixed===undefined) s.tile=null; }
+  else if(a==="retry") retry();
+  else if(a==="hint") useHint();
+  else if(a==="example") p.example=true;
+  else if(a==="show") finishWord("shown");
+  else if(a==="next") next();
+  else if(a==="say") return speak(DATA[p.id][0]);
+  else if(a==="sayword") return speak(DATA[+v][0]);
+  render();
+  if(flown) fly(...flown);
+  if((a==="place"||a==="hint")&&was==="play"&&S.p?.state==="ok") burst();
+}
+app.addEventListener("click",e=>{ const b=e.target.closest("button[data-a]"); if(b) act(b.dataset.a,b.dataset.v,b); });
+addEventListener("keydown",e=>{
+  if(S.screen!=="play"||S.modal||S.p.state!=="play"||e.ctrlKey||e.metaKey||e.altKey) return;
+  const p=S.p;
+  if(e.key==="Backspace"){ const s=[...p.slots].reverse().find(s=>s.fixed===undefined&&s.tile!==null); if(s){ s.tile=null; render(); } return; }
+  const t=p.tiles.findIndex((c,k)=>c===e.key.toLowerCase()&&!p.slots.some(s=>s.tile===k)); if(t>=0) act("place",t);
+});
+function boot(d){ if(d&&d.screen) S=d; render(); }
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+</script>
+</body>
+</html>
