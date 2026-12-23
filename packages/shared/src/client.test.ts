@@ -353,4 +353,43 @@ describe("memory round", () => {
     expect(calls.map((c) => c.url)).toEqual(["http://api.test/games/rounds", "http://api.test/games/rounds/r1/complete"]);
     expect(calls[0]?.init?.body).toBe(JSON.stringify({ game: "memory" }));
   });
+
+  const searchRound = {
+    roundId: "r1",
+    game: "wordsearch",
+    grid: {
+      level: "mid", size: 9, cells: [["c", "a", "t"]], words: ["cat"],
+      entries: [{ word: "cat", meaningVi: "con mèo", exampleEn: "A cat.", row: 0, col: 0 }],
+    },
+  };
+
+  it("startWordSearchRound posts the level and topic with the token", async () => {
+    const { api, calls, auth } = setup([json(searchRound, 201)]);
+    expect(await api.startWordSearchRound({ level: "mid", topic: "animals" })).toEqual(searchRound);
+    expect(calls[0]?.url).toBe("http://api.test/games/rounds");
+    expect(calls[0]?.init?.method).toBe("POST");
+    expect(calls[0]?.init?.body).toBe(JSON.stringify({ game: "wordsearch", level: "mid", topic: "animals" }));
+    expect(auth(0)).toBe("Bearer a1");
+  });
+
+  it("startWordSearchRound leaves out what was not chosen (null topic mixes all)", async () => {
+    const { api, calls } = setup([json(searchRound, 201), json(searchRound, 201)]);
+    await api.startWordSearchRound();
+    await api.startWordSearchRound({ level: "easy", topic: null });
+    expect(calls[0]?.init?.body).toBe(JSON.stringify({ game: "wordsearch" }));
+    expect(calls[1]?.init?.body).toBe(JSON.stringify({ game: "wordsearch", level: "easy" }));
+  });
+
+  it("startWordSearchRound keeps the 409 status of a topic with too few words", async () => {
+    const { api } = setup([new Response("", { status: 409 })]);
+    await expect(api.startWordSearchRound({ topic: "nothing" })).rejects.toMatchObject({ status: 409 });
+  });
+
+  it("getGameTopics returns the topic list and needs a login", async () => {
+    const { api, calls, auth } = setup([json({ topics: [{ key: "food", count: 12 }] })]);
+    expect(await api.getGameTopics()).toEqual([{ key: "food", count: 12 }]);
+    expect(calls[0]?.url).toBe("http://api.test/games/topics");
+    expect(auth(0)).toBe("Bearer a1");
+    await expect(setup([], null).api.getGameTopics()).rejects.toMatchObject({ status: 401 });
+  });
 });

@@ -22,16 +22,6 @@
 .gm-slots[data-state="right"] .gm-slot:nth-child(2) { animation-delay: .06s; } .gm-slots[data-state="right"] .gm-slot:nth-child(3) { animation-delay: .12s; }
 .gm-slots[data-state="right"] .gm-slot:nth-child(4) { animation-delay: .18s; } .gm-slots[data-state="right"] .gm-slot:nth-child(5) { animation-delay: .24s; }
 
-/* tìm từ */
-.gm-ws { display: grid; gap: 3px; touch-action: none; user-select: none; }
-.gm-ws-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; }
-.gm-ws-cell { aspect-ratio: 1; display: grid; place-items: center; font-weight: 900; text-transform: uppercase; background: #fff; border: 2px solid var(--gm-ink); border-radius: 8px; cursor: pointer; }
-.gm-ws-cell[data-on="true"] { background: var(--gm-yellow); }
-.gm-ws-cell[data-found="true"] { color: #fff; background: var(--gm-purple); animation: gm-pop .4s; }
-.gm-words { display: flex; flex-wrap: wrap; gap: 8px; }
-.gm-word { padding: 4px 12px; font-weight: 900; background: #fff; border: 3px solid var(--gm-ink); border-radius: 999px; }
-.gm-word[data-found="true"] { text-decoration: line-through; background: var(--gm-mint); }
-
 /* result */
 .gm-result { display: grid; gap: 12px; justify-items: center; text-align: center; animation: gm-rise .4s both; }
 .gm-xp { font-size: 2.4rem; font-weight: 900; color: var(--gm-purple); animation: gm-pop .6s both; }

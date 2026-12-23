@@ -1,131 +1,205 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import * as Speech from "expo-speech";
-import { createRng, WORD_SEARCH_LEVELS } from "@ielts/shared";
+import { ApiError, buildWordSearch, createRng, WORD_SEARCH_LEVELS, type WordSearchRoundCreated } from "@ielts/shared";
 
+import WordSearchRoute from "../app/games/tim-tu";
 import { boardMetrics } from "../components/games/word-search-board";
-import { WordSearchScreen } from "../components/games/word-search";
-import { dealRound, findWord, WORDS, type SearchRound } from "../lib/word-search";
+import { findWord, type BoardCell } from "../lib/word-search";
 
 jest.mock("expo-speech", () => ({ speak: jest.fn(), stop: jest.fn() }));
+jest.mock("expo-router", () => ({ useRouter: () => ({ back: jest.fn(), replace: jest.fn(), canGoBack: () => true }) }));
 
-/** The cells of a dealt word, found by walking the 8 directions from its first letter. */
-const pathOf = (round: SearchRound, index: number): [number, number][] => {
-  const { word, row, col } = round.words[index]!;
-  for (const dRow of [-1, 0, 1]) {
-    for (const dCol of [-1, 0, 1]) {
-      const cells = [...word].map((_, i): [number, number] => [row + dRow * i, col + dCol * i]);
-      if (cells.every(([r, c], i) => round.cells[r]?.[c] === word[i])) return cells;
-    }
-  }
-  throw new Error(`${word} is not on the board`);
+const mockApi = { getGameTopics: jest.fn(), startWordSearchRound: jest.fn(), completeRound: jest.fn() };
+jest.mock("../lib/api", () => ({
+  api: {
+    getGameTopics: (...args: unknown[]) => mockApi.getGameTopics(...args),
+    startWordSearchRound: (...args: unknown[]) => mockApi.startWordSearchRound(...args),
+    completeRound: (...args: unknown[]) => mockApi.completeRound(...args),
+  },
+}));
+
+let mockUser: { id: string } | null = { id: "u1" };
+jest.mock("../lib/session", () => ({
+  useSession: () => ({ ready: true, user: mockUser, error: null, busy: false, googleConfigured: false, mockEnabled: false, saveStatus: "idle", pending: 0 }),
+}));
+
+const WORDS = ["house", "water", "money", "apple", "tiger"];
+const layout = buildWordSearch(WORDS, 8, createRng(7), WORD_SEARCH_LEVELS.easy.directions)!;
+const round: WordSearchRoundCreated = {
+  roundId: "r1",
+  game: "wordsearch",
+  grid: {
+    level: "easy",
+    size: 8,
+    cells: layout.cells,
+    words: WORDS,
+    entries: WORDS.map((word) => {
+      const { row, col } = layout.placements.find((p) => p.word === word)!;
+      return { word, meaningVi: `nghĩa ${word}`, exampleEn: `I see the ${word}.`, row, col };
+    }),
+  },
+};
+const result = { roundId: "r1", completed: true, wordsDone: 5, wordsTotal: 5, xpEarned: 5, xpAwarded: 5, dailyXpToday: 5, dailyCap: 20 };
+
+const pathOf = (word: string): BoardCell[] => {
+  const p = layout.placements.find((x) => x.word === word)!;
+  return [...word].map((_, i): BoardCell => [p.row + p.dRow * i, p.col + p.dCol * i]);
+};
+const at = ([row, col]: BoardCell) => {
+  const { padding, cell } = boardMetrics(750, 1334, 8);
+  return { nativeEvent: { locationX: padding + (col + 0.5) * cell, locationY: padding + (row + 0.5) * cell } };
+};
+const touch = async (from: BoardCell, to: BoardCell): Promise<void> => {
+  const board = screen.getByTestId("word-search-board");
+  await fireEvent(board, "responderGrant", at(from));
+  await fireEvent(board, "responderMove", at(to));
+  await fireEvent(board, "responderRelease", at(to));
+};
+const drag = (word: string) => touch(pathOf(word)[0]!, pathOf(word).at(-1)!);
+const wait = (ms: number) => act(async () => { jest.advanceTimersByTime(ms); });
+const press = (label: string) => fireEvent.press(screen.getByLabelText(label));
+const start = async (): Promise<void> => {
+  await render(<WordSearchRoute />);
+  await wait(0);
+  await press("Bắt đầu chơi");
+  await wait(0);
+};
+const findAll = async (): Promise<void> => {
+  await wait(20000);
+  for (const word of WORDS) await drag(word);
+  await wait(1500);
 };
 
-describe("dealRound", () => {
-  it.each(["easy", "mid", "hard"] as const)("%s deals the level's board and word count, every word on the board", (level) => {
-    const round = dealRound(level, null, createRng(5))!;
-    expect(round.cells).toHaveLength(WORD_SEARCH_LEVELS[level].size);
-    expect(round.words).toHaveLength(WORD_SEARCH_LEVELS[level].count);
-    round.words.forEach((_, i) => expect(pathOf(round, i)).toHaveLength(round.words[i]!.word.length));
-  });
-  it("keeps to the chosen topic", () => {
-    expect(dealRound("easy", "travel", createRng(2))!.words.every((w) => w.topic === "travel")).toBe(true);
-  });
-  it("once every word was seen, takes the ones seen longest ago", () => {
-    const body = WORDS.filter((w) => w.topic === "body").map((w) => w.word);
-    const oldestFirst = [...body].reverse();
-    for (let seed = 1; seed <= 20; seed += 1) {
-      const dealt = dealRound("easy", "body", createRng(seed), oldestFirst)!.words.map((w) => w.word);
-      expect(dealt.sort()).toEqual(oldestFirst.slice(0, 5).sort());
-    }
-  });
-  it("returns null for a topic with too few words", () => {
-    expect(dealRound("easy", "nothing", createRng(2))).toBeNull();
-  });
+beforeEach(() => {
+  jest.useFakeTimers();
+  mockUser = { id: "u1" };
+  mockApi.getGameTopics.mockReset().mockResolvedValue([{ key: "food", count: 12 }, { key: "home", count: 8 }]);
+  mockApi.startWordSearchRound.mockReset().mockResolvedValue(round);
+  mockApi.completeRound.mockReset().mockResolvedValue(result);
 });
+afterEach(() => jest.useRealTimers());
 
 describe("findWord", () => {
-  const round = dealRound("easy", null, createRng(9))!;
-  const path = pathOf(round, 0);
-  it("accepts a word picked from either end", () => {
-    expect(findWord(round, [], path)?.word).toBe(round.words[0]!.word);
-    expect(findWord(round, [], [...path].reverse())?.word).toBe(round.words[0]!.word);
-  });
-  it("does not count a word twice", () => {
-    expect(findWord(round, [round.words[0]!.word], path)).toBeNull();
+  const path = pathOf("house");
+  it("accepts a word picked from either end, once", () => {
+    expect(findWord(round.grid, [], path)?.word).toBe("house");
+    expect(findWord(round.grid, [], [...path].reverse())?.word).toBe("house");
+    expect(findWord(round.grid, ["house"], path)).toBeNull();
   });
 });
 
-describe("WordSearchScreen", () => {
-  const round = dealRound("easy", null, createRng(7))!;
-  const at = ([row, col]: [number, number]) => {
-    const { padding, cell } = boardMetrics(750, round.size);
-    return { nativeEvent: { locationX: padding + (col + 0.5) * cell, locationY: padding + (row + 0.5) * cell } };
-  };
-  const drag = async (from: [number, number], to: [number, number]): Promise<void> => {
-    const board = screen.getByTestId("word-search-board");
-    await fireEvent(board, "responderGrant", at(from));
-    await fireEvent(board, "responderMove", at(to));
-    await fireEvent(board, "responderRelease", at(to));
-  };
-  const start = async (): Promise<void> => {
-    await render(<WordSearchScreen seed={7} onExit={jest.fn()} />);
-    await fireEvent.press(screen.getByLabelText("Bắt đầu chơi"));
-  };
+describe("Tìm từ", () => {
+  it("asks a signed out learner to sign in and calls nothing", async () => {
+    mockUser = null;
+    await render(<WordSearchRoute />);
+    expect(screen.getByText("Đăng nhập để chơi và nhận XP.")).toBeTruthy();
+    expect(screen.queryByLabelText("Bắt đầu chơi")).toBeNull();
+    expect(mockApi.getGameTopics).not.toHaveBeenCalled();
+  });
 
-  it("finds a word by dragging across it and reads it out", async () => {
-    await start();
-    const path = pathOf(round, 0);
-    await drag(path[0]!, path.at(-1)!);
-    expect(screen.getByText(`1/${round.words.length}`)).toBeTruthy();
-    expect(Speech.speak).toHaveBeenCalledWith(round.words[0]!.word, expect.anything());
+  it("starts a ván with the chosen level and topic, showing the topics from the API", async () => {
+    await render(<WordSearchRoute />);
+    await wait(0);
+    expect(screen.getByLabelText("Trộn tất cả, 20 từ")).toBeTruthy();
+    await press("Vừa · 6 từ, Đọc nghĩa, biết chữ đầu. Có thêm đường chéo.");
+    await press("Đồ ăn, 12 từ");
+    await press("Bắt đầu chơi");
+    await wait(0);
+    expect(mockApi.startWordSearchRound).toHaveBeenCalledWith({ level: "mid", topic: "food" });
   });
-  it("also finds a word by tapping its two ends", async () => {
+
+  it("finds a word by tapping its two ends and reads it out", async () => {
     await start();
-    const path = pathOf(round, 0);
-    await drag(path[0]!, path[0]!);
-    await drag(path.at(-1)!, path.at(-1)!);
-    expect(screen.getByText(`1/${round.words.length}`)).toBeTruthy();
+    const path = pathOf("house");
+    await touch(path[0]!, path[0]!);
+    await touch(path.at(-1)!, path.at(-1)!);
+    expect(screen.getByText("1/5")).toBeTruthy();
+    expect(screen.getByText("I see the house.")).toBeTruthy();
+    expect(Speech.speak).toHaveBeenCalledWith("house", expect.anything());
   });
+
   it("treats a shaky tap that slides just over the edge of a cell as a tap", async () => {
     await start();
-    const path = pathOf(round, 0);
-    const { cell } = boardMetrics(750, round.size);
-    const shaky = async ([row, col]: [number, number]): Promise<void> => {
+    const { cell } = boardMetrics(750, 1334, 8);
+    for (const end of [pathOf("house")[0]!, pathOf("house").at(-1)!]) {
       const board = screen.getByTestId("word-search-board");
-      const touch = at([row, col]).nativeEvent;
-      const edge = { nativeEvent: { ...touch, locationX: touch.locationX + cell * 0.45 } };
-      const over = { nativeEvent: { ...touch, locationX: touch.locationX + cell * 0.55 } };
-      await fireEvent(board, "responderGrant", edge);
+      const point = at(end).nativeEvent;
+      const over = { nativeEvent: { ...point, locationX: point.locationX + cell * 0.55 } };
+      await fireEvent(board, "responderGrant", { nativeEvent: { ...point, locationX: point.locationX + cell * 0.45 } });
       await fireEvent(board, "responderMove", over);
       await fireEvent(board, "responderRelease", over);
-    };
-    await shaky(path[0]!);
-    await shaky(path.at(-1)!);
-    expect(screen.getByText(`1/${round.words.length}`)).toBeTruthy();
+    }
+    expect(screen.getByText("1/5")).toBeTruthy();
   });
-  it("lets a screen reader on either platform pick the two ends", async () => {
+
+  it("lets a screen reader pick the two ends and hear each clue", async () => {
     await start();
-    const path = pathOf(round, 0);
+    expect(screen.getByLabelText("Nghĩa: nghĩa house, từ house")).toBeTruthy();
+    const path = pathOf("house");
     for (const [row, col] of [path[0]!, path.at(-1)!]) {
-      const letter = screen.getByLabelText(`Chữ ${round.cells[row]![col]}, hàng ${row + 1}, cột ${col + 1}`, { includeHiddenElements: true });
+      const letter = screen.getByLabelText(`Chữ ${layout.cells[row]![col]}, hàng ${row + 1}, cột ${col + 1}`, { includeHiddenElements: true });
       await fireEvent(letter, "accessibilityAction", { nativeEvent: { actionName: "activate" } });
     }
-    expect(screen.getByText(`1/${round.words.length}`)).toBeTruthy();
+    expect(screen.getByText("1/5")).toBeTruthy();
   });
-  it("reads out the word to look for on easy", async () => {
+
+  it("sends the found words once when all are found and shows the result", async () => {
     await start();
-    const { word, meaningVi } = round.words[0]!;
-    expect(screen.getByLabelText(`Nghĩa: ${meaningVi}, từ ${word}`)).toBeTruthy();
+    await findAll();
+    await wait(5000);
+    expect(mockApi.completeRound).toHaveBeenCalledTimes(1);
+    expect(mockApi.completeRound).toHaveBeenCalledWith("r1", { foundWords: WORDS, durationMs: 20000, tzOffsetMinutes: -new Date().getTimezoneOffset() });
+    expect(screen.getByText("Tìm đủ 5 từ")).toBeTruthy();
+    expect(screen.getByText("+5 XP (5/20 hôm nay)")).toBeTruthy();
+    expect(screen.getByLabelText("3 sao")).toBeTruthy();
+    expect(screen.getByText("Dễ · 0:20 · không cần gợi ý")).toBeTruthy();
+    expect(screen.getByLabelText("Nghe house")).toBeTruthy();
   });
-  it("shows the result once every word is found", async () => {
-    jest.useFakeTimers();
+
+  it("takes a star off after a hint", async () => {
     await start();
-    for (let i = 0; i < round.words.length; i += 1) {
-      const path = pathOf(round, i);
-      await drag(path[0]!, path.at(-1)!);
-    }
-    await act(async () => { jest.advanceTimersByTime(1500); });
-    expect(screen.getByText(`Tìm đủ ${round.words.length} từ`)).toBeTruthy();
-    jest.useRealTimers();
+    await press("💡 Gợi ý một từ");
+    expect(screen.getByText("Tìm chữ “H” đang nhấp nháy")).toBeTruthy();
+    await findAll();
+    expect(screen.getByLabelText("2 sao")).toBeTruthy();
+  });
+
+  it("retries a failed send with the same round and result", async () => {
+    mockApi.completeRound.mockRejectedValueOnce(new TypeError("offline"));
+    await start();
+    await findAll();
+    expect(screen.getByText("Không gửi được kết quả. Kiểm tra mạng rồi thử lại.")).toBeTruthy();
+    await press("Thử lại");
+    await wait(0);
+    expect(mockApi.completeRound).toHaveBeenCalledTimes(2);
+    expect(mockApi.completeRound.mock.calls[1]).toEqual(mockApi.completeRound.mock.calls[0]);
+    expect(mockApi.startWordSearchRound).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("Tìm đủ 5 từ")).toBeTruthy();
+  });
+
+  it("offers a new ván when the server refuses the result", async () => {
+    mockApi.completeRound.mockRejectedValueOnce(new ApiError(404, "gone"));
+    await start();
+    await findAll();
+    await press("Chơi ván mới");
+    await wait(0);
+    expect(mockApi.startWordSearchRound).toHaveBeenCalledTimes(2);
+  });
+
+  it("says the topic has too few words on a 409 and goes back to choosing", async () => {
+    mockApi.startWordSearchRound.mockRejectedValueOnce(new ApiError(409, "few"));
+    await start();
+    expect(screen.getByText("Chủ đề này chưa đủ từ để chơi.")).toBeTruthy();
+    await press("Chọn chủ đề khác");
+    expect(screen.getByLabelText("Bắt đầu chơi")).toBeTruthy();
+  });
+
+  it("can load the topics again after a failure", async () => {
+    mockApi.getGameTopics.mockRejectedValueOnce(new TypeError("offline"));
+    await render(<WordSearchRoute />);
+    await wait(0);
+    await press("Thử lại");
+    await wait(0);
+    expect(screen.getByLabelText("Bắt đầu chơi")).toBeTruthy();
   });
 });

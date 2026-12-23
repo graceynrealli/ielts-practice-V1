@@ -162,6 +162,76 @@ describe("games API", () => {
     const done = await complete(round.roundId, { foundWords: [...round.grid.words, "fake"] });
     expect(done.body).toMatchObject({ completed: true, wordsDone: 5, xpEarned: 5, xpAwarded: 5 });
   });
+  type Search = Extract<RoundCreated, { game: "wordsearch" }>;
+  /** 40 words, none inside another, 3 to 7 letters. */
+  const SEARCH_WORDS = [
+    "cat", "dog", "sun", "pig", "bus", "map", "egg", "hat", "cup", "bed",
+    "fish", "milk", "frog", "lamp", "desk", "king", "bird", "duck", "leaf", "wolf",
+    "house", "water", "money", "apple", "bread", "chair", "tiger", "snake", "sheep", "zebra",
+    "banana", "orange", "window", "garden", "pencil", "rabbit", "monkey", "school", "flower", "doctor",
+  ];
+  const searchPool: GameWord[] = SEARCH_WORDS.map((word, i) => ({ id: `s${i}`, word, meaningVi: `nghĩa ${word}`, level: "A1", topic: "daily", exampleEn: `The ${word}.` }));
+  const travel: GameWord[] = ["hotel", "ticket", "airport", "luggage"].map((word, i) => ({ id: `t${i}`, word, meaningVi: `nghĩa ${word}`, level: "A2", topic: "travel", exampleEn: `The ${word}.` }));
+  const search = (body: Record<string, unknown>) => http().post("/games/rounds").set(auth).send({ game: "wordsearch", ...body });
+
+  it.each([
+    ["easy", 8, 5],
+    ["mid", 9, 6],
+    ["hard", 10, 8],
+  ])("tìm từ %s: a %i board with %i words, each with its meaning and first cell", async (level, size, count) => {
+    await rebuild(searchPool);
+    const res = await search({ level });
+    expect(res.status).toBe(201);
+    const { grid, roundId } = res.body as Search;
+    expect(grid).toMatchObject({ level, size });
+    expect(grid.cells).toHaveLength(size);
+    expect(grid.cells.every((line) => line.length === size)).toBe(true);
+    expect(grid.words).toHaveLength(count);
+    expect(grid.entries.map((e) => e.word)).toEqual(grid.words);
+    for (const entry of grid.entries) {
+      expect(entry).toMatchObject({ meaningVi: `nghĩa ${entry.word}`, exampleEn: `The ${entry.word}.` });
+      expect(grid.cells[entry.row]?.[entry.col]).toBe(entry.word[0]);
+    }
+    const done = await complete(roundId, { foundWords: grid.words });
+    expect(done.body).toMatchObject({ completed: true, wordsDone: count, xpAwarded: count });
+  });
+  it("tìm từ: a body from an old client plays the easy level with plain string words", async () => {
+    await rebuild(searchPool);
+    const { grid } = (await search({})).body as Search;
+    expect(grid).toMatchObject({ level: "easy", size: 8 });
+    expect(grid.words).toHaveLength(5);
+    expect(grid.words.every((w) => typeof w === "string")).toBe(true);
+  });
+  it("tìm từ: a topic with only A2 words still deals to an A1 learner, with fewer words", async () => {
+    await rebuild([...searchPool, ...travel]);
+    const res = await search({ level: "mid", topic: "travel" });
+    expect(res.status).toBe(201);
+    const { grid, roundId } = res.body as Search;
+    expect([...grid.words].sort()).toEqual(["airport", "hotel", "luggage", "ticket"]);
+    expect((await complete(roundId, { foundWords: grid.words })).body).toMatchObject({ completed: true, wordsTotal: 4, xpAwarded: 4 });
+  });
+  it("tìm từ: an unknown topic, or one with under 3 usable words, is a 409", async () => {
+    await rebuild([...searchPool, ...travel.slice(0, 2)]);
+    expect((await search({ topic: "space" })).status).toBe(409);
+    expect((await search({ topic: "travel" })).status).toBe(409);
+  });
+  it("tìm từ: rejects an unknown level or a malformed topic", async () => {
+    expect((await search({ level: "expert" })).status).toBe(400);
+    expect((await search({ topic: "a b" })).status).toBe(400);
+  });
+  it("tìm từ: a repeated found word counts once", async () => {
+    await rebuild(searchPool);
+    const { grid, roundId } = (await search({})).body as Search;
+    const done = await complete(roundId, { foundWords: Array.from({ length: 5 }, () => grid.words[0]!) });
+    expect(done.body).toMatchObject({ completed: false, wordsDone: 1, xpAwarded: 0 });
+  });
+  it("topics: counts the published words of each topic, and needs a login", async () => {
+    await rebuild([...travel, ...searchPool]);
+    expect((await http().get("/games/topics")).status).toBe(401);
+    const res = await http().get("/games/topics").set(auth);
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ topics: [{ key: "daily", count: 40 }, { key: "travel", count: 4 }] });
+  });
   it("is idempotent: completing twice does not pay twice", async () => {
     const round = (await start("wordsearch")).body as Extract<RoundCreated, { game: "wordsearch" }>;
     const first = await complete(round.roundId, { foundWords: round.grid.words });

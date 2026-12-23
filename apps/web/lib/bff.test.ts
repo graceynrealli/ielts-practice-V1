@@ -314,5 +314,6 @@ describe("gamesProxyPath", () => {
     expect(gamesProxyPath(["rounds", "abc", "complete"], "")).toBe("/games/rounds/abc/complete");
     expect(gamesProxyPath([], "")).toBeNull();
     expect(gamesProxyPath(["..", "me"], "")).toBeNull();
+    expect(gamesProxyPath(["topics"], "")).toBe("/games/topics");
   });
 });

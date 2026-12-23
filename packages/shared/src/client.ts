@@ -19,7 +19,18 @@ import {
   type Roadmap,
   type Stats,
 } from "./api";
-import { memoryRoundSchema, roundResultSchema, type MemoryRound, type RoundComplete, type RoundResult } from "./games/classic-api";
+import {
+  memoryRoundSchema,
+  roundResultSchema,
+  topicsResultSchema,
+  wordSearchRoundCreatedSchema,
+  type GameTopic,
+  type MemoryRound,
+  type RoundComplete,
+  type RoundResult,
+  type WordSearchRoundCreated,
+} from "./games/classic-api";
+import type { WordSearchLevel } from "./games/wordsearch/levels";
 import { lessonSchema, type Lesson } from "./lesson";
 import { xpValuesSchema, type XpValues } from "./xp";
 import type { Track } from "./index";
@@ -174,6 +185,16 @@ export const createApiClient = (options: ApiClientOptions) => {
 
     startMemoryRound: (): Promise<MemoryRound> =>
       getJson("/games/rounds", memoryRoundSchema, { method: "POST", body: { game: "memory" }, auth: true }),
+
+    /** Leave `level` out for easy, and `topic` out (or null) to mix every topic. 409: not enough words. */
+    startWordSearchRound: (options: { level?: WordSearchLevel; topic?: string | null } = {}): Promise<WordSearchRoundCreated> =>
+      getJson("/games/rounds", wordSearchRoundCreatedSchema, {
+        method: "POST",
+        body: { game: "wordsearch", level: options.level, topic: options.topic ?? undefined },
+        auth: true,
+      }),
+
+    getGameTopics: async (): Promise<GameTopic[]> => (await getJson("/games/topics", topicsResultSchema, { auth: true })).topics,
 
     completeRound: (roundId: string, result: RoundComplete): Promise<RoundResult> =>
       getJson(`/games/rounds/${encodeURIComponent(roundId)}/complete`, roundResultSchema, { method: "POST", body: result, auth: true }),
