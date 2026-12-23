@@ -2,7 +2,8 @@ import type { VocabLevel } from "../../vocab";
 import { VOCAB_LEVELS } from "../../vocab";
 import { shuffle, type Rng } from "./rng";
 
-export type GameWord = { id: string; word: string; meaningVi: string; level: VocabLevel };
+/** `topic` and `exampleEn` are filled by the stores; the offline games and tests may leave them out. */
+export type GameWord = { id: string; word: string; meaningVi: string; level: VocabLevel; topic?: string; exampleEn?: string };
 
 export type PickWordsInput = {
   pool: readonly GameWord[];

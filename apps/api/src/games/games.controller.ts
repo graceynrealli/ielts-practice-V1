@@ -1,5 +1,5 @@
-import { Body, Controller, Param, Post, Req, UseGuards } from "@nestjs/common";
-import type { RoundCheckResult, RoundCreated, RoundResult } from "@ielts/shared";
+import { Body, Controller, Get, Param, Post, Req, UseGuards } from "@nestjs/common";
+import type { RoundCheckResult, RoundCreated, RoundResult, TopicsResult } from "@ielts/shared";
 import { JwtAuthGuard, type AuthedRequest } from "../auth/jwt-auth.guard";
 import { GamesService } from "./games.service";
 
@@ -12,6 +12,12 @@ const requireUserId = (request: AuthedRequest): string => {
 @UseGuards(JwtAuthGuard)
 export class GamesController {
   constructor(private readonly games: GamesService) {}
+
+  /** Vocabulary topics the learner can pick for Tìm từ. */
+  @Get("topics")
+  topics(): Promise<TopicsResult> {
+    return this.games.topics();
+  }
 
   /** Deals a new ván: the server picks the words (different from the learner's recent ones). */
   @Post("rounds")

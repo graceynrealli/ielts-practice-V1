@@ -4,7 +4,7 @@ import { readSelection } from "@ielts/shared";
 export type Cell = [number, number];
 
 /** The word a straight selection spells, if it is one of the round's words (also read backwards). */
-export const wordAt = (grid: WordSearchRound, start: Cell, end: Cell): string | null => {
+export const wordAt = (grid: Pick<WordSearchRound, "size" | "cells" | "words">, start: Cell, end: Cell): string | null => {
   const text = readSelection({ size: grid.size, cells: grid.cells, placements: [] }, start, end);
   if (text === null) return null;
   const reversed = [...text].reverse().join("");

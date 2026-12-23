@@ -6,8 +6,10 @@ import type { GamesStore, RoundCompletion, RoundRow } from "./games-store";
 
 const idsSchema = z.array(z.string());
 
-const toWord = (r: { id: string; word: string; meaningVi: string; level: string }): GameWord => ({
-  id: r.id, word: r.word, meaningVi: r.meaningVi, level: vocabLevelSchema.parse(r.level),
+const WORD_SELECT = { id: true, word: true, meaningVi: true, level: true, topicKey: true, exampleEn: true } as const;
+
+const toWord = (r: { id: string; word: string; meaningVi: string; level: string; topicKey: string; exampleEn: string }): GameWord => ({
+  id: r.id, word: r.word, meaningVi: r.meaningVi, level: vocabLevelSchema.parse(r.level), topic: r.topicKey, exampleEn: r.exampleEn,
 });
 
 @Injectable()
@@ -19,11 +21,11 @@ export class PrismaGamesStore implements GamesStore, OnModuleDestroy {
   }
 
   async listPublishedWords(): Promise<GameWord[]> {
-    return (await this.db.vocabItem.findMany({ where: { status: "published" }, select: { id: true, word: true, meaningVi: true, level: true } })).map(toWord);
+    return (await this.db.vocabItem.findMany({ where: { status: "published" }, select: WORD_SELECT })).map(toWord);
   }
 
   async getWordsByIds(ids: readonly string[]): Promise<GameWord[]> {
-    const rows = await this.db.vocabItem.findMany({ where: { id: { in: [...ids] } }, select: { id: true, word: true, meaningVi: true, level: true } });
+    const rows = await this.db.vocabItem.findMany({ where: { id: { in: [...ids] } }, select: WORD_SELECT });
     return ids.flatMap((id) => rows.filter((r) => r.id === id)).map(toWord);
   }
 

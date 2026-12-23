@@ -2,11 +2,18 @@ import { z } from "zod";
 import type { GhepChuPuzzle } from "./ghepchu";
 import type { MemoryCard } from "./memory";
 import { DEFAULT_MEMORY_STYLE, memoryStyleSchema, type MemoryStyle } from "./memory/style";
+import { wordSearchLevelSchema } from "./wordsearch/levels";
 
 export const gameKindSchema = z.enum(["memory", "ghepchu", "wordsearch"]);
 export type GameKind = z.infer<typeof gameKindSchema>;
 
-export const roundStartSchema = z.object({ game: gameKindSchema });
+export const roundStartSchema = z.object({
+  game: gameKindSchema,
+  /** Tìm từ only; the server plays "easy" when left out. */
+  level: wordSearchLevelSchema.optional(),
+  /** Tìm từ only: a topic key from GET /games/topics; left out mixes every topic. */
+  topic: z.string().regex(/^[a-z]+$/).optional(),
+});
 export type RoundStart = z.infer<typeof roundStartSchema>;
 
 /** Longest ván the API accepts. */
@@ -47,13 +54,41 @@ export const roundCheckSchema = z.object({
 export type RoundCheck = z.infer<typeof roundCheckSchema>;
 export type RoundCheckResult = { correct: boolean };
 
-export type WordSearchRound = { size: number; cells: string[][]; words: string[] };
+export const wordSearchEntrySchema = z.object({
+  word: z.string(),
+  meaningVi: z.string(),
+  exampleEn: z.string(),
+  /** Cell of the first letter, used by the hint. */
+  row: z.number().int(),
+  col: z.number().int(),
+});
+export type WordSearchEntry = z.infer<typeof wordSearchEntrySchema>;
+
+export const wordSearchRoundSchema = z.object({
+  level: wordSearchLevelSchema,
+  size: z.number().int(),
+  cells: z.array(z.array(z.string())),
+  /** Kept as plain strings for clients from before `entries`. */
+  words: z.array(z.string()),
+  /** Same order as `words`. */
+  entries: z.array(wordSearchEntrySchema),
+});
+export type WordSearchRound = z.infer<typeof wordSearchRoundSchema>;
+
+export const wordSearchRoundCreatedSchema = z.object({ roundId: z.string(), game: z.literal("wordsearch"), grid: wordSearchRoundSchema });
+export type WordSearchRoundCreated = z.infer<typeof wordSearchRoundCreatedSchema>;
+
+export const gameTopicSchema = z.object({ key: z.string(), count: z.number().int() });
+export type GameTopic = z.infer<typeof gameTopicSchema>;
+/** GET /games/topics. */
+export const topicsResultSchema = z.object({ topics: z.array(gameTopicSchema) });
+export type TopicsResult = z.infer<typeof topicsResultSchema>;
 
 export type RoundCreated =
   /** `cards` repeats the first board for web builds from before boards; remove it once none are open. */
   | { roundId: string; game: "memory"; style: MemoryStyle; boards: MemoryCard[][]; cards?: MemoryCard[] }
   | { roundId: string; game: "ghepchu"; puzzles: GhepChuPuzzle[] }
-  | { roundId: string; game: "wordsearch"; grid: WordSearchRound };
+  | WordSearchRoundCreated;
 
 export type RoundResult = {
   roundId: string;
