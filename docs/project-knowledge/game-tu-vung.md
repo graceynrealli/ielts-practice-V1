@@ -18,7 +18,7 @@ ADR 0004 (#100), bảng từ vựng và 210 từ A1-A2 (#101), logic chung (#103
 - Tab quản lý Từ vựng ở `/admin` (quyền riêng), xuất ra JSON; `lesson_vocab`, `vocab_progress` hoãn.
 - Mobile (Reanimated). Giao diện chưa chạy với API và DB thật hay trên điện thoại thật (chỉ chụp Playwright với API giả).
 - Chưa rà nghĩa tiếng Việt của 210 từ; chúng đã được xuất bản tự động. Cần ≥ khoảng 40 từ năm chữ (hiện có 112).
-- Game kiểu arcade (từ rơi, bong bóng) và bài nghiên cứu engine do thread khác phụ trách.
+- Game kiểu arcade (từ rơi, bong bóng): nghiên cứu engine ở `docs/research/game-arcade-engine.md` (khuyến nghị: chưa cần engine, lõi TS chung + DOM/Reanimated; chờ grace chốt).
 
 ## Tham khảo
 - Parroto (`parroto.app/vi/games`) là trang grace gửi để tham khảo. Đáng học: Nối Từ (chạm từ với nghĩa, có đồng hồ), Bắn Bong Bóng, Ong Chính Tả (cần audio, liên quan FEAT-018). Không bắt chước: đấu 1v1 thời gian thực, bảng xếp hạng hiện tên người dùng, game chạy hoặc đánh quái cần engine.
