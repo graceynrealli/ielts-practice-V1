@@ -4,3 +4,4 @@
 - [0003 Nội dung bài học trong PostgreSQL, CMS có phân quyền](0003-lesson-content-in-database.md) - Accepted
 - [0004 Bảng từ vựng riêng làm nguồn dữ liệu game, chọn từ theo cấp độ](0004-vocabulary-data-for-games.md) - Accepted
 - [0005 Vẽ game trên mobile bằng Reanimated và Skia](0005-mobile-game-rendering.md) - Proposed
+- [0006 Đấu online thời gian thực bằng Socket.IO](0006-realtime-multiplayer.md) - Accepted

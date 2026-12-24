@@ -1,5 +1,5 @@
 import { GHEPCHU_RULES, type GameWord } from "@ielts/shared";
-import type { GamesStore, HintWallet, NewRound, RoundCompletion, RoundContext, RoundMutation, RoundRow } from "./games-store";
+import type { GamesStore, HintWallet, NewRound, RoundCompletion, RoundContext, RoundMutation, RoundRow, FinishedRound } from "./games-store";
 
 /** In-memory store for tests. */
 export class MemoryGamesStore implements GamesStore {
@@ -29,6 +29,28 @@ export class MemoryGamesStore implements GamesStore {
     const map = this.seen.get(userId) ?? new Map<string, Date>();
     wordIds.forEach((id, index) => map.set(id, new Date(at.getTime() + index)));
     this.seen.set(userId, map);
+  }
+
+  async recordFinished(row: FinishedRound, since: Date, award: (xpToday: number) => number): Promise<{ xpAwarded: number; xpToday: number }> {
+    const before = this.rounds.get(row.id);
+    if (before) return { xpAwarded: before.xpAwarded, xpToday: this.xpSince(row.userId, since) };
+    const xpAwarded = award(this.xpSince(row.userId, since));
+    this.rounds.set(row.id, { id: row.id, userId: row.userId, game: row.game, wordIds: row.wordIds, seed: 0, status: "completed", wordsDone: row.wordsDone, xpEarned: row.xpEarned, xpAwarded, reason: row.reason, createdAt: row.completedAt, completedAt: row.completedAt });
+    return { xpAwarded, xpToday: this.xpSince(row.userId, since) };
+  }
+
+  async markLearned(userId: string, wordIds: readonly string[]): Promise<void> {
+    this.learned.set(userId, new Set([...(this.learned.get(userId) ?? []), ...wordIds]));
+  }
+
+  /** For tests: all the XP a learner has. */
+  async xpToday(userId: string): Promise<number> {
+    return this.xpSince(userId, new Date(0));
+  }
+
+  /** For tests: XP the learner already won in another game. */
+  giveXp(userId: string, xp: number, at: Date): void {
+    this.rounds.set(`given-${userId}`, { id: `given-${userId}`, userId, game: "memory", wordIds: [], seed: 0, status: "completed", wordsDone: 0, xpEarned: xp, xpAwarded: xp, reason: null, createdAt: at, completedAt: at });
   }
 
   async createRound(row: NewRound): Promise<void> {

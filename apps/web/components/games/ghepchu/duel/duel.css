@@ -1,0 +1,91 @@
+/* Đấu Ghép chữ, on top of ghepchu.css. */
+.gc h1.gcd-heading { font-size: 24px; font-weight: 900; }
+.gc .gcd-card { display: flex; flex: none; flex-direction: column; gap: 10px; padding: 14px; background: var(--deck); border-radius: 22px; box-shadow: 0 5px 0 rgba(0, 0, 0, .12); }
+.gcd-card h2, .gcd-card label { font-size: 17px; font-weight: 900; }
+.gc .gcd-center { align-items: center; text-align: center; }
+.gc .gcd-small { display: block; font-size: 13px; color: var(--muted); }
+/* Three rows and a peek of the fourth, so that the buttons below stay on screen with many topics. */
+.gcd-topics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-height: 196px; padding-bottom: 4px; overflow-y: auto; }
+.gcd-row { display: flex; gap: 10px; }
+.gcd-row .gcd-chip { flex: 1; }
+.gc .gcd-chip[aria-pressed="true"] { color: #3a2500; background: var(--sun); box-shadow: 0 4px 0 var(--sun-d); }
+.gcd-row input { flex: 1; width: 100%; min-width: 0; min-height: 48px; padding: 0 12px; font: inherit; font-size: 18px; text-transform: uppercase; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 14px; }
+.gcd-row input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.gc .gcd-join { flex: none; min-width: 72px; color: #04233f; background: var(--blue); box-shadow: 0 4px 0 var(--blue-d); }
+.gc button:disabled.gc-primary, .gc button:disabled.gcd-join { opacity: .55; }
+.gcd-code { font-size: 40px; font-weight: 900; letter-spacing: 6px; user-select: all; }
+.gcd-link { font-size: 14px; overflow-wrap: anywhere; user-select: all; }
+.gcd-player { display: flex; align-items: center; gap: 10px; }
+.gcd-avatar { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; font-weight: 900; color: #141a52; background: #8cc8ff; border: 3px solid #fff; border-radius: 50%; }
+.gcd-avatar[data-me="true"] { background: #ffd65c; }
+.gcd-ready { font-size: 14px; color: var(--muted); }
+.gcd-ready[data-on="true"] { color: #0d6b41; }
+.gc .gcd-count { gap: 24px; }
+.gcd-versus { display: flex; align-items: center; gap: 28px; }
+.gcd-versus .gcd-avatar { width: 76px; height: 76px; font-size: 24px; }
+.gcd-versus b { padding: 2px 12px; font-size: 30px; background: var(--sun); border-radius: 12px; }
+.gcd-number { font-size: clamp(96px, 30vw, 160px); font-weight: 900; line-height: 1; color: #0f3d27; font-variant-numeric: tabular-nums; }
+.gc a.gcd-back { display: flex; align-items: center; justify-content: center; min-height: 48px; color: var(--ink); }
+.gc a.gcd-entry { display: flex; flex: none; align-items: center; justify-content: center; border-radius: 16px; text-decoration: none; color: #04233f; background: var(--blue); box-shadow: 0 5px 0 var(--blue-d); }
+
+/* Playing, reveal and result. */
+.gcd-time[data-hurry="true"] i { background: var(--red); }
+.gcd-time i { transition: transform .2s linear; }
+.gc .gcd-seconds { justify-content: center; min-width: 66px; }
+.gcd-scores { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 8px 6px; font-size: 13px; }
+.gcd-side { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; }
+.gcd-other { justify-content: flex-end; text-align: right; }
+.gcd-side > span:not(.gcd-avatar) { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.gcd-side small { display: block; min-height: 16px; font-size: 11px; }
+.gcd-side b { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.gcd-side .gcd-avatar { width: 34px; height: 34px; font-size: 13px; border-width: 2px; }
+.gcd-round { flex: none; padding: 4px 8px; white-space: nowrap; background: var(--card); border-radius: 99px; }
+.gcd-lost { position: relative; z-index: 1; flex: none; padding: 8px 12px; text-align: center; background: var(--sun-s); border: 2px solid var(--sun-d); border-radius: 14px; }
+.gcd-lost b, .gcd-lost span { display: block; }
+.gcd-lost b { font-size: 15px; }
+.gcd-lost span { font-size: 13px; }
+.gcd-verdict { font-size: 22px; font-weight: 900; }
+.gcd-verdict[data-correct="true"] { color: #0d6b41; }
+.gcd-verdict[data-correct="false"] { color: #a82a21; }
+.gcd-answers { display: flex; flex-direction: column; gap: 6px; }
+.gcd-answers li { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 14px; background: var(--card); border: 2px solid var(--red); border-radius: 14px; }
+.gcd-answers li[data-correct="true"] { border-color: var(--mint); }
+.gcd-who { width: 76px; flex: none; }
+.gcd-built { flex: 1; min-width: 0; font-size: 18px; overflow-wrap: anywhere; }
+.gcd-mark { flex: none; text-align: right; }
+.gcd-mark small { display: block; font-size: 12px; color: var(--muted); }
+.gc .gcd-result { justify-content: flex-start; padding-top: 16px; }
+.gc h1.gcd-outcome { font-size: 34px; font-weight: 900; color: #fff; -webkit-text-stroke: 6px #1c5c3a; paint-order: stroke fill; }
+.gcd-final { display: flex; justify-content: space-around; gap: 12px; }
+.gcd-final b { font-size: 34px; font-weight: 900; }
+.gcd-tick { display: inline-block; margin-right: 12px; color: #a82a21; font-weight: 800; }
+.gcd-tick[data-on="true"] { color: #0d6b41; }
+.gc button.gcd-quiet { font-size: 14px; }
+.gc button.gcd-danger { color: #fff; background: #c8382d; box-shadow: 0 5px 0 #8a241c; }
+.gcd-reasons { display: flex; flex-direction: column; gap: 10px; }
+.gcd-check { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.gcd-check input { flex: none; width: 26px; height: 26px; }
+.gcd-actions { display: flex; flex-direction: column; gap: 10px; }
+/* Narrow phones: the number in the nickname matters more than the avatar showing part of it. */
+@media (max-width: 359px) {
+  .gcd-side .gcd-avatar { display: none; }
+}
+/* Short phones: the clock is running, so every letter has to be on screen without scrolling. */
+@media (max-height: 640px) {
+  .gcd-play .gc-hud { padding-top: 8px; }
+  .gcd-play .gcd-scores { padding: 4px 8px; }
+  .gcd-play .gc-board { gap: 6px; padding: 8px 6px 12px; }
+  .gc.gcd-play .gc-slot { min-height: 40px; }
+  .gc.gcd-play .gc-tile { width: 42px; height: 44px; font-size: 22px; }
+  .gcd-play .gc-tray { gap: 6px; }
+  .gcd-play .pr-mascot { display: none; }
+  .gcd-play .gc-bubble { padding: 4px 14px; }
+  .gcd-play .gc-bubble b { font-size: 18px; }
+  .gcd-play .gc-deck { gap: 6px; padding-top: 8px; padding-bottom: 10px; }
+  .gcd-play .gcd-actions { flex-direction: row; }
+  .gcd-play .gcd-actions > * { flex: 1; min-width: 0; }
+  .gc.gcd-play .gcd-actions .gc-primary { min-height: 52px; font-size: 15px; }
+  .gc.gcd-play .gc-answer button { min-height: 40px; }
+  .gcd-play .gcd-once { display: none; }
+  .gcd-play .gcd-lost span { display: none; }
+}

@@ -301,3 +301,37 @@ DATABASE_URL="<chuỗi kết nối Neon>" node dist/cli/content.js update       
 ```
 
 API tự nạp lại bài đã publish sau khoảng 30 giây, không cần deploy lại.
+
+## Phần 8. Đấu Ghép chữ online (FEAT-024) **[Việc của bạn]**
+
+Tính năng **tắt sẵn**. Bật khi web và app đều đã lên bản có đấu online.
+
+### Biến môi trường
+
+| Nơi | Biến | Giá trị | Ghi chú |
+| --- | --- | --- | --- |
+| Render (API) | `DUEL_ENABLED` | `true` để bật | Đặt `false` hoặc xóa để tắt ngay; chơi một mình không bị ảnh hưởng. |
+| Render (API) | `WEB_ORIGIN` | Địa chỉ web production | Đã có sẵn. Kết nối thời gian thực từ trang web khác địa chỉ này bị từ chối, nên **bản preview của Vercel không đấu được**. |
+| Vercel (web) | `NEXT_PUBLIC_REALTIME_URL` | Để trống | Chỉ điền khi máy chủ thời gian thực khác `NEXT_PUBLIC_API_URL`. |
+| EAS (app) | `EXPO_PUBLIC_WEB_URL` | Địa chỉ web production | Để tạo link mời. Để trống thì lời mời chỉ có mã phòng. |
+
+Migration `0011_duel` tự chạy khi API khởi động.
+
+### Lưu ý khi chạy
+- Chỉ chạy **một instance** API: vé kết nối, giới hạn tần suất và danh sách kết nối đang nằm trong bộ nhớ.
+- Khi deploy, Render chạy bản mới song song bản cũ. Người đang đấu được chuyển sang bản mới trong vài giây và chơi tiếp; ai không vào lại được trong 30 giây thì trận bị hủy, không ai thua. Chưa thử trên Render thật, nên vẫn tránh deploy giờ đông.
+- API Render Free ngủ khi rảnh: người mở phòng đầu tiên phải chờ, trừ khi có việc ping `/health` đều đặn.
+
+### Xem báo cáo
+Neon -> **SQL Editor**:
+```sql
+select created_at, reporter_id, reported_id, match_id, reason from duel_reports order by created_at desc;
+```
+
+### Khi người dùng yêu cầu xóa tài khoản
+Biệt danh, chặn và báo cáo tự xóa cùng tài khoản. **Phòng và lịch sử trận thì không**, hãy xóa trước khi xóa tài khoản (thay `<USER_ID>` bằng `id` trong bảng `users`):
+```sql
+delete from duel_rooms where player_a = '<USER_ID>' or player_b = '<USER_ID>';
+delete from duel_matches where player_a = '<USER_ID>' or player_b = '<USER_ID>';
+```
+Phòng mà người đó đã rời vẫn có thể còn dữ liệu của họ trong cột `state`; tìm bằng `select id from duel_rooms where state::text like '%<USER_ID>%';` rồi xóa các dòng đó.

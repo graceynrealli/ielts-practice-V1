@@ -3,9 +3,11 @@
 import { GHEPCHU_RULES, VOCAB_TOPIC_LABELS, type GhepChuProgress } from "@ielts/shared";
 import { useCallback, useEffect, useState } from "react";
 import { GameApiError, claimGhepChuGift, getGhepChuProgress, type RoundOptions } from "../../../lib/games/client";
+import { DUEL_PATH, getDuelEnabled } from "../../../lib/games/duel-client";
 import { playSound } from "../../../lib/sound";
 import { Mascot } from "../../practice/mascot";
 import { HintSheet } from "./hint-sheet";
+import "./duel/duel.css";
 
 const TOPIC_ICONS: Record<string, string> = {
   family: "👪", food: "🍎", home: "🏠", animals: "🐱", colors: "🎨", body: "✋", nature: "🌳", school: "🎒",
@@ -23,6 +25,12 @@ export const MapScreen = ({ notice, onStart }: MapScreenProps) => {
   const [size, setSize] = useState<Size>(GHEPCHU_RULES.sizes[0]);
   const [sheet, setSheet] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [duelOn, setDuelOn] = useState(false);
+
+  useEffect(() => {
+    // No entry while it cannot be asked: the duel page itself retries.
+    void getDuelEnabled().then(setDuelOn, () => undefined);
+  }, []);
 
   const load = useCallback(() => {
     setFailed(null);
@@ -62,6 +70,7 @@ export const MapScreen = ({ notice, onStart }: MapScreenProps) => {
           <h1>Ghép chữ</h1>
           <p>Đọc nghĩa, ghép từ, trồng cả khu vườn.</p>
         </div>
+        {duelOn && <a className="gc-primary gcd-entry" href={DUEL_PATH}>⚔️ Đấu 2 người</a>}
         {notice && <p className="gc-notice" role="alert">{notice}</p>}
         {toast && <p className="gc-notice" role="status">{toast}</p>}
         {failed && (

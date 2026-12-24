@@ -29,3 +29,10 @@ frontend / backend / content / reviewer trong `.claude/agents`. Quy trình: brai
 
 ## Cổng đăng nhập web (FEAT-015)
 Chưa đăng nhập chỉ mở được `/welcome` và `/privacy`; mọi trang khác chuyển về `/welcome`. Token vẫn nằm trong cookie httpOnly `path=/api`, nên Next middleware không đọc được. Thêm cookie đánh dấu `ielts_s` (httpOnly, `path=/`, không chứa bí mật) do BFF đặt/xóa cùng cookie token; middleware chỉ kiểm cookie này. Cổng là UX, không phải bảo mật: API vẫn kiểm token ở mọi lệnh gọi dữ liệu. `SessionGuard` ở client kiểm phiên một lần mỗi lần tải trang và chuyển về `/welcome` khi API trả 401. Phiên cũ chưa có cookie đánh dấu được khôi phục ở `/welcome` (gọi `/api/session`).
+
+## Đấu Ghép chữ online (FEAT-024, ADR 0006)
+- Luật là hàm thuần trong `packages/shared/src/games/ghepchu/duel/`: `applyDuel(room, action, now)` đổi trạng thái, `viewFor(room, seat, now)` lọc dữ liệu cho từng người. Web và app dùng chung `createDuelSession` để kết nối.
+- HTTP `/games/duel/*` (tạo và vào phòng, vé, báo cáo). Socket.IO namespace `/duel`: client gửi hành động, server gửi `duel:state` (toàn bộ trạng thái đã lọc, có số phiên bản).
+- Server giữ toàn quyền: chọn từ, chấm, tính giờ, cộng XP. Đáp án không rời server khi từ còn mở.
+- Trạng thái phòng nằm trong PostgreSQL (`duel_rooms.state`), khóa hàng khi đổi. Vé, giới hạn tần suất, kết nối và đồng hồ nằm trong bộ nhớ, nên chỉ chạy một instance API; khởi động lại thì dựng lại đồng hồ từ database.
+

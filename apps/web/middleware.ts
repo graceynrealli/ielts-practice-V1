@@ -2,11 +2,12 @@ import { NextResponse, type NextRequest } from "next/server";
 import { PRESENCE_COOKIE, gateRedirect } from "./lib/gate";
 
 export const middleware = (req: NextRequest) => {
-  const target = gateRedirect(req.nextUrl.pathname, req.cookies.has(PRESENCE_COOKIE));
+  const target = gateRedirect(req.nextUrl.pathname, req.cookies.has(PRESENCE_COOKIE), req.nextUrl.search);
   if (!target) return NextResponse.next();
   const url = req.nextUrl.clone();
-  url.pathname = target;
-  url.search = "";
+  const [pathname = target, query] = target.split("?");
+  url.pathname = pathname;
+  url.search = query ? `?${query}` : "";
   return NextResponse.redirect(url);
 };
 

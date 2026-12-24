@@ -20,8 +20,23 @@ const PrivacyPage = () => (
     </ul>
     <p>Nếu bạn không đăng nhập, tiến độ chỉ nằm trên máy của bạn và không gửi đi đâu.</p>
 
+    <h2>Khi bạn đấu Ghép chữ với bạn bè</h2>
+    <p>Bạn phải đăng nhập mới đấu được. Chúng tôi lưu thêm:</p>
+    <ul>
+      <li>Biệt danh do ứng dụng tạo cho bạn (ví dụ “Mầm 4821”).</li>
+      <li>Phòng và kết quả trận: ai chơi với ai, chữ bạn đã ghép, đúng hay sai, thời gian và người thắng.</li>
+      <li>Danh sách người bạn chặn, và báo cáo bạn gửi hoặc người khác gửi về bạn.</li>
+    </ul>
+    <p>Người cùng đấu với bạn thấy:</p>
+    <ul>
+      <li>Biệt danh và điểm của bạn.</li>
+      <li>Bạn có đang kết nối, đã sẵn sàng, đã nộp bài hay chưa, và còn mấy lượt gợi ý.</li>
+      <li>Sau khi mỗi từ kết thúc: chữ bạn đã ghép, đúng hay sai và bạn mất bao lâu.</li>
+    </ul>
+    <p>Họ không thấy tên hay email Google của bạn.</p>
+
     <h2>Chúng tôi dùng để làm gì</h2>
-    <p>Chỉ để lưu và đồng bộ tiến độ học của bạn giữa các thiết bị.</p>
+    <p>Để lưu và đồng bộ tiến độ học của bạn giữa các thiết bị, để tổ chức trận đấu, và để xử lý báo cáo vi phạm.</p>
 
     <h2>Chúng tôi không làm gì</h2>
     <p>Chúng tôi không bán dữ liệu của bạn và không chia sẻ cho bên quảng cáo.</p>

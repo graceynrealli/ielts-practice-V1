@@ -1,11 +1,11 @@
 import { Injectable, OnModuleDestroy } from "@nestjs/common";
 import { Prisma, PrismaClient } from "@prisma/client";
-import { BAN_CHU_GAME, GHEPCHU_RULES, gameKindSchema, vocabLevelSchema, type GameWord } from "@ielts/shared";
+import { BAN_CHU_GAME, GHEPCHU_DUEL_GAME, GHEPCHU_RULES, gameKindSchema, vocabLevelSchema, type GameWord } from "@ielts/shared";
 import { z } from "zod";
-import type { GamesStore, HintWallet, NewRound, RoundCompletion, RoundContext, RoundMutation, RoundRow } from "./games-store";
+import type { FinishedRound, GamesStore, HintWallet, NewRound, RoundCompletion, RoundContext, RoundMutation, RoundRow } from "./games-store";
 
 const idsSchema = z.array(z.string());
-const storedGameSchema = z.union([gameKindSchema, z.literal(BAN_CHU_GAME)]);
+const storedGameSchema = z.union([gameKindSchema, z.literal(BAN_CHU_GAME), z.literal(GHEPCHU_DUEL_GAME)]);
 
 const WORD_SELECT = { id: true, word: true, meaningVi: true, level: true, topicKey: true, exampleEn: true, pos: true } as const;
 
@@ -68,6 +68,23 @@ export class PrismaGamesStore implements GamesStore, OnModuleDestroy {
       });
       return { round: this.toRow(saved), xpToday: await todayOf() };
     });
+  }
+
+  async recordFinished({ completedAt, ...row }: FinishedRound, since: Date, award: (xpToday: number) => number): Promise<{ xpAwarded: number; xpToday: number }> {
+    return this.db.$transaction(async (tx) => {
+      // The same lock as the other games, so the daily cap holds across all of them.
+      await tx.$queryRaw`SELECT id FROM users WHERE id = ${row.userId} FOR UPDATE`;
+      const todayOf = async (): Promise<number> => (await tx.gameRound.aggregate({ where: { userId: row.userId, completedAt: { gte: since } }, _sum: { xpAwarded: true } }))._sum.xpAwarded ?? 0;
+      const before = await tx.gameRound.findUnique({ where: { id: row.id } });
+      if (before) return { xpAwarded: before.xpAwarded, xpToday: await todayOf() };
+      const xpAwarded = award(await todayOf());
+      await tx.gameRound.create({ data: { ...row, seed: 0, status: "completed", xpAwarded, completedAt } });
+      return { xpAwarded, xpToday: await todayOf() };
+    });
+  }
+
+  async markLearned(userId: string, wordIds: readonly string[]): Promise<void> {
+    await this.db.gameWordLearned.createMany({ data: wordIds.map((wordId) => ({ userId, wordId })), skipDuplicates: true });
   }
 
   async hintWallet(userId: string): Promise<HintWallet> {

@@ -2,10 +2,10 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { SESSION_EXPIRED_EVENT, WELCOME_PATH, isPublicPath } from "../lib/gate";
+import { SESSION_EXPIRED_EVENT, isPublicPath, welcomeHref } from "../lib/gate";
 import { fetchSession } from "../lib/session";
 
-const toWelcome = () => window.location.replace(WELCOME_PATH);
+const toWelcome = () => window.location.replace(welcomeHref(window.location.pathname, window.location.search));
 
 /**
  * Second half of the login gate (T015-1). The middleware only sees that a marker cookie exists;
