@@ -163,6 +163,15 @@ describe("hints", () => {
     hint(s);
     expect(hint(s)).toEqual({ ok: false, code: "NO_HINTS" });
   });
+
+  it("charges a hint that has nothing safe to open, so it cannot be used to check an answer", () => {
+    const s = new Story().started();
+    const probe = () => s.do({ type: "hint", seat: 0, actionId: "p", matchId: "m1", roundIndex: 0, filled: answerOf(s.puzzle()) });
+    expect(probe()).toEqual({ ok: false, code: "WORD_LIMIT" });
+    expect(probe()).toEqual({ ok: false, code: "WORD_LIMIT" });
+    expect(s.room.match!.hintsLeft).toEqual([1, 2]);
+    expect(s.room.match!.rounds[0]!.hints[0]).toEqual([]);
+  });
 });
 
 /** Plays every word; `rightA` / `rightB` say who gets each one, `msB` delays B. */
@@ -266,6 +275,18 @@ describe("leaving and disconnecting", () => {
     s.do({ type: "leave", seat: 1 });
     expect(closedRounds(s.room.match!)).toBe(1);
   });
+
+  it("waits until both are overdue: the one back within their own time plays on and wins", () => {
+    const s = new Story().started();
+    s.submit(0, true);
+    s.do({ type: "disconnect", seat: 0 });
+    s.do({ type: "disconnect", seat: 1 }, 15_000);
+    s.do({ type: "tick" }, RULES.graceMs - 15_000);
+    expect(s.room.match?.status).toBe("in_progress");
+    s.do({ type: "connect", seat: 1 }, 3_000);
+    s.do({ type: "tick" });
+    expect(s.room.match).toMatchObject({ endReason: "disconnect_timeout", winnerSeat: 1 });
+  });
 });
 
 describe("clock and version", () => {
@@ -298,5 +319,25 @@ describe("after a server restart", () => {
     s.submit(0, true);
     s.do({ type: "recover" }, RULES.roundMs + RULES.graceMs + 1);
     expect(s.room.match).toMatchObject({ status: "cancelled", winnerSeat: null, forfeitedSeat: null });
+  });
+
+  it("cancels, with no loser, when only one player finds the way back", () => {
+    const s = new Story().started();
+    s.submit(0, true);
+    s.do({ type: "recover" });
+    s.do({ type: "connect", seat: 0 });
+    s.do({ type: "tick" }, RULES.graceMs);
+    expect(s.room.match).toMatchObject({ status: "cancelled", winnerSeat: null, forfeitedSeat: null });
+  });
+
+  it("still counts a drop of the player's own after they came back from a restart", () => {
+    const s = new Story().started();
+    s.submit(0, true);
+    s.do({ type: "recover" });
+    s.do({ type: "connect", seat: 0 });
+    s.do({ type: "connect", seat: 1 });
+    s.do({ type: "disconnect", seat: 1 });
+    s.do({ type: "tick" }, RULES.graceMs);
+    expect(s.room.match).toMatchObject({ endReason: "disconnect_timeout", winnerSeat: 0 });
   });
 });

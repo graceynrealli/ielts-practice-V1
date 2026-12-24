@@ -31,7 +31,8 @@ Hai người đã đăng nhập, ở web hoặc app, cùng ghép một bộ từ
 | Chọn từ | Server chọn theo chủ đề, cấp của người có cấp thấp hơn, tránh từ gần đây của cả hai nếu đủ từ |
 | Mất kết nối | Giữ chỗ 30 giây, trận vẫn chạy. Quá hạn thì người còn lại thắng |
 | Rời trận | Bấm thoát là thua ngay |
-| Hủy trận | Chưa ai nộp từ nào mà có người rời; cả hai rớt quá hạn; server khởi động lại mà không khôi phục được. Không ai thắng, không XP |
+| Hủy trận | Chưa ai nộp từ nào mà có người rời; cả hai rớt quá hạn; server khởi động lại mà không khôi phục được hoặc có người không vào lại được trong 30 giây. Không ai thắng, không XP |
+| Gợi ý | Đã đặt đúng hết hoặc chỉ sai một ô mà xin gợi ý: không mở ô nào nhưng vẫn mất một lượt |
 | XP | 1 XP mỗi từ đúng, cả người thua, chung trần 20 XP game mỗi ngày. Người bỏ trận và trận bị hủy không có XP |
 | Phòng | Hết hạn sau 10 phút chờ; chủ phòng thoát thì người kia thành chủ; đấu lại cần cả hai đồng ý |
 | Thiết bị | Một người một phòng; kết nối mới thay kết nối cũ |

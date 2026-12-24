@@ -80,8 +80,8 @@ const remove = (room: DuelRoom, seat: Seat, now: number, why: "left" | "disconne
   if (isRunning(match)) {
     const stayed = otherSeat(seat);
     const played = match.rounds.some((round) => round.submissions.some((s) => s !== null));
-    const bothAway = why === "disconnect_timeout" && room.players[stayed]?.connected !== true;
-    if (!played || bothAway) endMatch(room, match, now, "cancelled", null);
+    const nobodysFault = why === "disconnect_timeout" && (room.players[stayed]?.connected !== true || room.players[seat]?.droppedByServer === true);
+    if (!played || nobodysFault) endMatch(room, match, now, "cancelled", null);
     else {
       // The word the one who stayed had already answered still counts for them.
       if (match.status === "in_progress" && match.rounds[match.roundIndex]!.submissions[stayed]) match.phase = "reveal";
@@ -113,8 +113,12 @@ const reveal = (match: DuelMatch, now: number): void => {
 const graceEnds = (room: DuelRoom, seat: Seat): number | null => {
   const player = room.players[seat];
   if (!player || player.connected || player.disconnectedAt === null) return null;
-  if (!room.match && !room.players[otherSeat(seat)]) return null;
-  return player.disconnectedAt + RULES.graceMs;
+  const other = room.players[otherSeat(seat)];
+  if (!room.match && !other) return null;
+  const own = player.disconnectedAt + RULES.graceMs;
+  // With both away from a running match, it is only given up once both are overdue.
+  if (isRunning(room.match) && other && !other.connected && other.disconnectedAt !== null) return Math.max(own, other.disconnectedAt + RULES.graceMs);
+  return own;
 };
 
 /** Does whatever time alone has made due. */
@@ -147,6 +151,7 @@ const recover = (room: DuelRoom, now: number): DuelAck => {
   if (isRunning(match) && now - match.phaseEndsAt > RULES.graceMs) endMatch(room, match, now, "cancelled", null);
   for (const player of room.players) {
     if (!player) continue;
+    if (player.connected) player.droppedByServer = true;
     player.connected = false;
     player.disconnectedAt = now;
   }
@@ -218,6 +223,7 @@ const submit = (room: DuelRoom, action: Extract<DuelAction, { type: "submit" }>,
 
 const hint = (room: DuelRoom, action: Extract<DuelAction, { type: "hint" }>, now: number): DuelAck => {
   if (sentBefore(room, action, "hint")) return OK;
+  if (room.match?.matchId === action.matchId && room.match.rounds[action.roundIndex]?.wastedHints?.[action.seat].includes(action.actionId)) return fail("WORD_LIMIT");
   const match = openTurn(room, action, now);
   if ("ok" in match) return match;
   const round = match.rounds[match.roundIndex]!;
@@ -228,7 +234,12 @@ const hint = (room: DuelRoom, action: Extract<DuelAction, { type: "hint" }>, now
   if (opened.length >= puzzle.maxHints) return fail("WORD_LIMIT");
   const placed = blanksOf(puzzle).map((position, i) => opened.find((h) => h.position === position)?.letter ?? action.filled[i] ?? null);
   const target = hintTarget(puzzle.word, puzzle.slots, placed);
-  if (!target) return fail("WORD_LIMIT");
+  if (!target) {
+    // Refusing for free would tell the player, at no cost, that at most one of their letters is wrong.
+    (round.wastedHints ??= [[], []])[action.seat].push(action.actionId);
+    match.hintsLeft[action.seat] -= 1;
+    return fail("WORD_LIMIT");
+  }
   opened.push({ actionId: action.actionId, ...target });
   match.hintsLeft[action.seat] -= 1;
   return OK;
@@ -255,6 +266,7 @@ const act = (room: DuelRoom, action: Exclude<DuelAction, { type: "tick" | "recov
     case "connect":
       player.connected = true;
       player.disconnectedAt = null;
+      delete player.droppedByServer;
       return OK;
     case "disconnect":
       if (player.connected) { player.connected = false; player.disconnectedAt = now; }

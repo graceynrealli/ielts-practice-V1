@@ -10,10 +10,18 @@ export type DuelRoomStatus = "waiting" | "ready" | "in_match" | "closed" | "expi
 export type DuelMatchStatus = "countdown" | "in_progress" | "completed" | "cancelled";
 export type DuelEndReason = "finished" | "left" | "disconnect_timeout" | "cancelled";
 
-export type DuelPlayer = { userId: string; nickname: string; ready: boolean; rematch: boolean; connected: boolean; disconnectedAt: number | null };
+export type DuelPlayer = {
+  userId: string; nickname: string; ready: boolean; rematch: boolean; connected: boolean; disconnectedAt: number | null;
+  /** Gone because the server restarted, and not yet back: missing the grace period then costs nothing. */
+  droppedByServer?: boolean;
+};
 export type DuelSubmission = { actionId: string; letters: string[]; correct: boolean; ms: number };
 export type DuelHint = { actionId: string; position: number; letter: string };
-export type DuelRound = { submissions: [DuelSubmission | null, DuelSubmission | null]; hints: [DuelHint[], DuelHint[]] };
+export type DuelRound = {
+  submissions: [DuelSubmission | null, DuelSubmission | null]; hints: [DuelHint[], DuelHint[]];
+  /** Hint requests that were charged but could open nothing, by actionId. */
+  wastedHints?: [string[], string[]];
+};
 
 export type DuelMatch = {
   matchId: string;
