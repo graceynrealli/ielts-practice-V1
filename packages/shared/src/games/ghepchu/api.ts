@@ -40,6 +40,21 @@ export type GhepChuTopic = z.infer<typeof ghepChuTopicSchema>;
 export const ghepChuProgressSchema = z.object({ hints: count, hintCap: count, giftAvailable: z.boolean(), topics: z.array(ghepChuTopicSchema) });
 export type GhepChuProgress = z.infer<typeof ghepChuProgressSchema>;
 
+export const ghepChuPuzzleSchema = z.object({
+  wordId: z.string(),
+  word: z.string(),
+  meaningVi: z.string(),
+  pos: z.string(),
+  topic: z.string(),
+  exampleEn: z.string(),
+  length: count,
+  slots: z.array(z.string().nullable()),
+  tiles: z.array(z.string()),
+  maxHints: count,
+});
+export const ghepChuRoundSchema = z.object({ roundId: z.string(), game: z.literal("ghepchu"), hints: count, puzzles: z.array(ghepChuPuzzleSchema).min(1) });
+export type GhepChuRound = z.infer<typeof ghepChuRoundSchema>;
+
 export const ghepChuSummarySchema = z.object({
   stars: count,
   hints: count,
