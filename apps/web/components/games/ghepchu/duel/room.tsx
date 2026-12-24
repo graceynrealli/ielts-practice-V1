@@ -3,6 +3,7 @@
 import { GHEPCHU_DUEL_RULES, VOCAB_TOPIC_LABELS, type DuelSession, type DuelSessionReply, type DuelView } from "@ielts/shared";
 import { useEffect, useState } from "react";
 import { avatarText, duelAckText, duelStage, invitePath, roomSeats } from "../../../../lib/games/duel-client";
+import { waitingView } from "../../../../lib/games/duel-match";
 import { Countdown } from "./countdown";
 import { MatchScreen } from "./match-screen";
 import { DuelNotice } from "./notice";
@@ -122,6 +123,8 @@ const WaitingRoom = ({ view, session, online, onLeave }: WaitingProps) => {
 export const Room = ({ roomId, onExit, onTakeOver }: { roomId: string; onExit: () => void; onTakeOver: () => void }) => {
   const { state, session } = useDuelSession(roomId);
   const stage = duelStage(state);
+  /** The match whose result the player has closed, to wait in the room for someone else. */
+  const [dismissed, setDismissed] = useState<string | null>(null);
 
   useEffect(() => {
     if (stage === "left") onExit();
@@ -135,12 +138,16 @@ export const Room = ({ roomId, onExit, onTakeOver }: { roomId: string; onExit: (
   if (stage === "gone") return <DuelNotice mood="worry" text="Bạn không còn trong phòng này. Thường là do mất kết nối quá lâu." onBack={onExit} />;
   if (stage === "replaced") return <DuelNotice mood="worry" text="Bạn đang mở phòng này ở một tab hoặc thiết bị khác." action={{ label: "Chơi ở đây", run: onTakeOver }} />;
   if (stage === "off") return <DuelNotice mood="worry" text="Chế độ đấu đôi vừa tạm đóng. Bạn quay lại sau nhé." />;
-  if (stage === "closed") return <DuelNotice mood="worry" text="Phòng đã đóng vì quá lâu chưa bắt đầu." onBack={onExit} />;
+  if (stage === "closed") return <DuelNotice mood="worry" text="Phòng đã đóng vì để quá lâu." onBack={onExit} />;
   if (stage === "offline") return <DuelNotice mood="worry" text="Chưa kết nối được. Đang thử lại…" onBack={onExit} />;
   const { view } = state;
   if (!view || !session || stage === "connecting" || stage === "left") return <DuelNotice text="Đang vào phòng…" />;
   const online = state.status === "online";
   if (stage === "countdown") return <Countdown view={view} clockOffset={state.clockOffset} online={online} />;
-  if (stage === "match") return <MatchScreen view={view} session={session} clockOffset={state.clockOffset} online={online} onLeave={() => void leave()} />;
-  return <WaitingRoom view={view} session={session} online={online} onLeave={() => void leave()} />;
+  const matchId = view.match?.matchId;
+  const back = stage === "match" && dismissed === matchId;
+  if (stage === "match" && !back) {
+    return <MatchScreen view={view} session={session} clockOffset={state.clockOffset} online={online} onLeave={() => void leave()} onWaitingRoom={() => setDismissed(matchId ?? null)} />;
+  }
+  return <WaitingRoom view={back ? waitingView(view) : view} session={session} online={online} onLeave={() => void leave()} />;
 };

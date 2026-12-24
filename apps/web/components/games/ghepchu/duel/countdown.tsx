@@ -1,18 +1,12 @@
 "use client";
 
 import { secondsLeft, type DuelView } from "@ielts/shared";
-import { useEffect, useState } from "react";
 import { avatarText, roomSeats } from "../../../../lib/games/duel-client";
-
-const TICK_MS = 200;
+import { useNow } from "./use-now";
 
 /** The seconds before the first word, counted on the server's clock. */
 export const Countdown = ({ view, clockOffset, online }: { view: DuelView; clockOffset: number; online: boolean }) => {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), TICK_MS);
-    return () => clearInterval(timer);
-  }, []);
+  const now = useNow();
 
   const { other } = roomSeats(view);
   const left = view.match ? secondsLeft(view.match.deadlineAt, clockOffset, now) : 0;

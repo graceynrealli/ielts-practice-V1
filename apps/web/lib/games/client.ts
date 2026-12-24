@@ -18,7 +18,8 @@ export const gameCall = async <T>(path: string, init: RequestInit = {}): Promise
     const body = (await res.json().catch(() => null)) as { code?: unknown } | null;
     throw new GameApiError(res.status, `games/${path} responded ${res.status}`, typeof body?.code === "string" ? body.code : undefined);
   }
-  return (await res.json()) as T;
+  // 204 No Content has nothing to read.
+  return (res.status === 204 ? undefined : await res.json()) as T;
 };
 
 export const gamePost = <T>(path: string, body: unknown): Promise<T> => gameCall(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });

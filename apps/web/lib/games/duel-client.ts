@@ -1,6 +1,6 @@
 import {
   DUEL_CODE_ALPHABET, DUEL_CODE_LENGTH, duelConfigSchema, duelRoomRefSchema, duelTicketSchema,
-  type DuelCreateRoom, type DuelRoomRef, type DuelSessionReply, type DuelSessionState, type DuelSocket, type DuelView,
+  type DuelCreateRoom, type DuelReportInput, type DuelRoomRef, type DuelSessionReply, type DuelSessionState, type DuelSocket, type DuelView,
 } from "@ielts/shared";
 import { io } from "socket.io-client";
 import { DUEL_PATH } from "../gate";
@@ -70,6 +70,7 @@ export const getDuelEnabled = async (): Promise<boolean> => {
 };
 export const createRoom = async (input: DuelCreateRoom): Promise<DuelRoomRef> => duelRoomRefSchema.parse(await gamePost("duel/rooms", input));
 export const joinRoom = async (code: string): Promise<DuelRoomRef> => duelRoomRefSchema.parse(await gamePost("duel/rooms/join", { code }));
+export const reportOpponent = (input: DuelReportInput): Promise<void> => gamePost<void>("duel/reports", input);
 export const getTicket = async (): Promise<string> => duelTicketSchema.parse(await gamePost("duel/ticket", {})).ticket;
 
 const HTTP_TEXT: Record<string, string> = {
@@ -91,13 +92,22 @@ export const duelErrorText = (error: unknown): string => {
   return "Chưa kết nối được. Bạn kiểm tra mạng rồi thử lại.";
 };
 
+const ACK_TEXT: Partial<Record<string, string>> = {
+  OFFLINE: "Chưa gửi được. Bạn kiểm tra mạng rồi bấm lại nhé.",
+  NOT_READY: "Chưa bắt đầu được. Bạn kia cần đang kết nối và bấm Sẵn sàng.",
+  RATE_LIMITED: "Bạn bấm nhanh quá. Chờ vài giây rồi thử lại.",
+  TOO_LATE: "Hết giờ từ này rồi.",
+  NO_HINTS: "Bạn đã hết gợi ý của trận này.",
+  WORD_LIMIT: "Từ này không mở thêm được. Phần còn lại bạn tự ghép nhé.",
+  ALREADY_SUBMITTED: "Bạn đã nộp từ này rồi.",
+  INCOMPLETE: "Bạn điền đủ các ô rồi mới nộp được.",
+  WRONG_ROUND: "Trận đã sang từ khác.",
+};
+
 /** What to tell the player when the server refused an action; null when it went through. */
 export const duelAckText = (reply: DuelSessionReply): string | null => {
   if (reply.ok) return null;
-  if (reply.code === "OFFLINE") return "Chưa gửi được. Bạn kiểm tra mạng rồi bấm lại nhé.";
-  if (reply.code === "NOT_READY") return "Chưa bắt đầu được. Bạn kia cần đang kết nối và bấm Sẵn sàng.";
-  if (reply.code === "RATE_LIMITED") return "Bạn bấm nhanh quá. Chờ vài giây rồi thử lại.";
-  return "Chưa làm được. Bạn thử lại nhé.";
+  return ACK_TEXT[reply.code] ?? "Chưa làm được. Bạn thử lại nhé.";
 };
 
 export type DuelStage = "connecting" | "offline" | "gone" | "replaced" | "left" | "off" | "closed" | "waiting" | "countdown" | "match";

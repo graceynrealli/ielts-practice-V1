@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { GameApiError } from "./client";
 import {
   DUEL_PATH, avatarText, createRoom, duelAckText, duelErrorText, duelStage, getDuelEnabled, getTicket, invitePath, isAlreadyInRoom, joinRoom,
-  lastRoom, normalizeCode, realtimeUrl, rememberRoom, roomSeats,
+  lastRoom, normalizeCode, realtimeUrl, rememberRoom, reportOpponent, roomSeats,
 } from "./duel-client";
 import { createMemoryStorage } from "../memory-storage";
 
@@ -95,6 +95,12 @@ describe("HTTP calls through the BFF", () => {
     await joinRoom("K7M2QX");
     expect(vi.mocked(fetch).mock.calls[0]?.[0]).toBe("/api/games/duel/rooms/join");
   });
+  it("sends a report, which is answered with no content", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(null, { status: 204 })));
+    await expect(reportOpponent({ matchId: "m", block: true })).resolves.toBeUndefined();
+    expect(vi.mocked(fetch).mock.calls[0]?.[0]).toBe("/api/games/duel/reports");
+    expect(vi.mocked(fetch).mock.calls[0]?.[1]?.body).toBe(JSON.stringify({ matchId: "m", block: true }));
+  });
   it("returns the ticket string", async () => {
     answer({ ticket: "t1", expiresAt: "2026-01-01T00:00:00.000Z" }, 201);
     await expect(getTicket()).resolves.toBe("t1");
@@ -115,6 +121,8 @@ describe("messages", () => {
     expect(duelAckText({ ok: false, code: "OFFLINE" })).toContain("mạng");
     expect(duelAckText({ ok: false, code: "NOT_READY" })).toContain("Sẵn sàng");
     expect(duelAckText({ ok: false, code: "INVALID" })).not.toBeNull();
+    const play = (["TOO_LATE", "NO_HINTS", "WORD_LIMIT", "ALREADY_SUBMITTED", "INCOMPLETE", "INVALID"] as const).map((code) => duelAckText({ ok: false, code }));
+    expect(new Set(play).size).toBe(play.length);
   });
 });
 

@@ -1,24 +1,33 @@
 "use client";
 
 import type { DuelSession, DuelView } from "@ielts/shared";
+import { useState } from "react";
+import { LeaveSheet } from "./leave-sheet";
+import { DuelNotice } from "./notice";
+import { Play } from "./play";
+import { Result } from "./result";
 
-export type MatchScreenProps = { view: DuelView; session: DuelSession; clockOffset: number; online: boolean; onLeave: () => void };
+export type MatchScreenProps = {
+  view: DuelView;
+  session: DuelSession;
+  clockOffset: number;
+  online: boolean;
+  onLeave: () => void;
+  /** Back to the waiting room of this room, once the opponent has walked out. */
+  onWaitingRoom: () => void;
+};
 
-/** Placeholder for the playing, reveal and result screens (FEAT-024 T6), which get everything they need through these props. */
-export const MatchScreen = ({ view, online, onLeave }: MatchScreenProps) => {
-  const status = view.match?.status;
-  const over = status === "completed" || status === "cancelled";
-  const leave = () => {
-    if (over || window.confirm("Rời trận lúc này có thể bị tính thua. Bạn chắc chứ?")) onLeave();
-  };
-
+/** A match after its countdown: word by word, then the result. */
+export const MatchScreen = ({ view, session, clockOffset, online, onLeave, onWaitingRoom }: MatchScreenProps) => {
+  const [leaving, setLeaving] = useState(false);
+  const match = view.match;
+  if (!match) return null;
+  if (match.result) return <Result key={match.matchId} view={view} session={session} online={online} onLeave={onLeave} onWaitingRoom={onWaitingRoom} />;
+  if (!match.puzzle) return <DuelNotice text="Đang mở từ…" />;
   return (
-    <div className="gc">
-      <div className="gc-column gc-center" role="status">
-        {!online && <p className="gc-notice" role="alert">Mất kết nối. Đang nối lại…</p>}
-        <p>{over ? "Trận đã kết thúc." : "Trận đã bắt đầu."} Màn chơi đang được làm.</p>
-        <button type="button" onClick={leave}>Rời phòng</button>
-      </div>
-    </div>
+    <>
+      <Play key={`${match.matchId}:${match.roundIndex}`} view={view} session={session} clockOffset={clockOffset} online={online} onExit={() => setLeaving(true)} />
+      {leaving && <LeaveSheet onStay={() => setLeaving(false)} onLeave={onLeave} />}
+    </>
   );
 };
