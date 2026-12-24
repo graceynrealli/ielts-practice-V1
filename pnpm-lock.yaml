@@ -225,11 +225,11 @@ importers:
         specifier: ^19.0.0
         version: 19.3.0(@types/react@19.3.3)
       jsdom:
-        specifier: ^31.3.0
-        version: 31.3.0(@noble/hashes@1.8.2)
+        specifier: ^26.1.0
+        version: 26.1.0
       vitest:
         specifier: ^2.1.9
-        version: 2.1.9(@types/node@22.20.8)(jsdom@31.3.0(@noble/hashes@1.8.2))(lightningcss@1.33.0)(terser@5.51.4)
+        version: 2.1.9(@types/node@22.20.8)(jsdom@26.1.0)(lightningcss@1.33.0)(terser@5.51.4)
 
   packages/shared:
     dependencies:
@@ -6836,6 +6836,7 @@ snapshots:
   '@exodus/bytes@1.16.0(@noble/hashes@1.8.2)':
     optionalDependencies:
       '@noble/hashes': 1.8.2
+    optional: true
 
   '@expo-google-fonts/nunito@0.4.2': {}
 
@@ -9036,13 +9037,15 @@ snapshots:
 
   baseline-browser-mapping@2.11.43: {}
 
-  bcp-47-match@3.0.0: {}
+  bcp-47-match@3.0.0:
+    optional: true
 
   bcp-47@3.0.1:
     dependencies:
       is-alphabetical: 2.0.1
       is-alphanumerical: 2.0.1
       is-decimal: 2.0.1
+    optional: true
 
   big-integer@1.6.52: {}
 
@@ -9183,7 +9186,8 @@ snapshots:
 
   char-regex@1.0.2: {}
 
-  character-entities@2.0.2: {}
+  character-entities@2.0.2:
+    optional: true
 
   check-error@2.1.3: {}
 
@@ -9341,6 +9345,7 @@ snapshots:
       whatwg-url: 17.3.2(@noble/hashes@1.8.2)
     transitivePeerDependencies:
       - '@noble/hashes'
+    optional: true
 
   debug@2.6.9:
     dependencies:
@@ -9468,7 +9473,8 @@ snapshots:
 
   entities@6.0.1: {}
 
-  entities@9.0.0: {}
+  entities@9.0.0:
+    optional: true
 
   environment@1.1.0: {}
 
@@ -10184,6 +10190,7 @@ snapshots:
       '@exodus/bytes': 1.16.0(@noble/hashes@1.8.2)
     transitivePeerDependencies:
       - '@noble/hashes'
+    optional: true
 
   html-escaper@2.0.2: {}
 
@@ -10252,12 +10259,14 @@ snapshots:
 
   ipaddr.js@1.9.1: {}
 
-  is-alphabetical@2.0.1: {}
+  is-alphabetical@2.0.1:
+    optional: true
 
   is-alphanumerical@2.0.1:
     dependencies:
       is-alphabetical: 2.0.1
       is-decimal: 2.0.1
+    optional: true
 
   is-arrayish@0.2.1: {}
 
@@ -10265,7 +10274,8 @@ snapshots:
     dependencies:
       hasown: 2.0.4
 
-  is-decimal@2.0.1: {}
+  is-decimal@2.0.1:
+    optional: true
 
   is-docker@2.2.1: {}
 
@@ -10847,6 +10857,7 @@ snapshots:
       xml-name-validator: 5.0.0
     transitivePeerDependencies:
       - '@noble/hashes'
+    optional: true
 
   jsesc@3.1.0: {}
 
@@ -11647,6 +11658,7 @@ snapshots:
   parse5-parser-stream@8.1.1:
     dependencies:
       parse5: 8.1.1
+    optional: true
 
   parse5@7.3.0:
     dependencies:
@@ -11655,6 +11667,7 @@ snapshots:
   parse5@8.1.1:
     dependencies:
       entities: 9.0.0
+    optional: true
 
   parseurl@1.3.3: {}
 
@@ -12481,7 +12494,8 @@ snapshots:
 
   tldts-core@6.1.86: {}
 
-  tldts-core@7.6.10: {}
+  tldts-core@7.6.10:
+    optional: true
 
   tldts@6.1.86:
     dependencies:
@@ -12490,6 +12504,7 @@ snapshots:
   tldts@7.6.10:
     dependencies:
       tldts-core: 7.6.10
+    optional: true
 
   tmpl@1.0.5: {}
 
@@ -12514,6 +12529,7 @@ snapshots:
   tough-cookie@6.1.1:
     dependencies:
       tldts: 7.6.10
+    optional: true
 
   tr46@0.0.3: {}
 
@@ -12524,6 +12540,7 @@ snapshots:
   tr46@7.0.0:
     dependencies:
       punycode: 2.3.1
+    optional: true
 
   ts-api-utils@2.5.0(typescript@5.9.3):
     dependencies:
@@ -12572,7 +12589,8 @@ snapshots:
 
   undici-types@6.21.0: {}
 
-  undici@8.14.1: {}
+  undici@8.14.1:
+    optional: true
 
   unicode-canonical-property-names-ecmascript@2.0.1: {}
 
@@ -12701,6 +12719,42 @@ snapshots:
       lightningcss: 1.33.0
       terser: 5.51.4
 
+  vitest@2.1.9(@types/node@22.20.8)(jsdom@26.1.0)(lightningcss@1.33.0)(terser@5.51.4):
+    dependencies:
+      '@vitest/expect': 2.1.9
+      '@vitest/mocker': 2.1.9(vite@5.4.21(@types/node@22.20.8)(lightningcss@1.33.0)(terser@5.51.4))
+      '@vitest/pretty-format': 2.1.9
+      '@vitest/runner': 2.1.9
+      '@vitest/snapshot': 2.1.9
+      '@vitest/spy': 2.1.9
+      '@vitest/utils': 2.1.9
+      chai: 5.3.3
+      debug: 4.4.3
+      expect-type: 1.4.0
+      magic-string: 0.30.21
+      pathe: 1.1.2
+      std-env: 3.10.0
+      tinybench: 2.9.0
+      tinyexec: 0.3.2
+      tinypool: 1.1.1
+      tinyrainbow: 1.2.0
+      vite: 5.4.21(@types/node@22.20.8)(lightningcss@1.33.0)(terser@5.51.4)
+      vite-node: 2.1.9(@types/node@22.20.8)(lightningcss@1.33.0)(terser@5.51.4)
+      why-is-node-running: 2.3.0
+    optionalDependencies:
+      '@types/node': 22.20.8
+      jsdom: 26.1.0
+    transitivePeerDependencies:
+      - less
+      - lightningcss
+      - msw
+      - sass
+      - sass-embedded
+      - stylus
+      - sugarss
+      - supports-color
+      - terser
+
   vitest@2.1.9(@types/node@22.20.8)(jsdom@31.3.0(@noble/hashes@1.8.2))(lightningcss@1.33.0)(terser@5.51.4):
     dependencies:
       '@vitest/expect': 2.1.9
@@ -12746,6 +12800,7 @@ snapshots:
   w3c-xmlserializer@6.0.0:
     dependencies:
       xml-name-validator: 5.0.0
+    optional: true
 
   walker@1.0.8:
     dependencies:
@@ -12761,7 +12816,8 @@ snapshots:
 
   webidl-conversions@7.0.0: {}
 
-  webidl-conversions@8.0.1: {}
+  webidl-conversions@8.0.1:
+    optional: true
 
   webpack-virtual-modules@0.6.2: {}
 
@@ -12773,7 +12829,8 @@ snapshots:
 
   whatwg-mimetype@4.0.0: {}
 
-  whatwg-mimetype@5.0.0: {}
+  whatwg-mimetype@5.0.0:
+    optional: true
 
   whatwg-url-minimum@0.2.0: {}
 
@@ -12789,6 +12846,7 @@ snapshots:
       webidl-conversions: 8.0.1
     transitivePeerDependencies:
       - '@noble/hashes'
+    optional: true
 
   whatwg-url@5.0.0:
     dependencies:

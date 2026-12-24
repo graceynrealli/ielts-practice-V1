@@ -73,6 +73,8 @@ const open = async (initialCode = "") => { render(createElement(DuelPage, { init
 const inRoom = async (state: Partial<DuelView> = {}) => { await open(); await tap("Tạo phòng"); await push(view(state)); };
 
 beforeEach(() => {
+  // jsdom has no matchMedia, which the confetti asks about reduced motion.
+  vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} }));
   calls = [];
   sockets.length = 0;
   routes = {
