@@ -43,8 +43,18 @@ describe("invite link through the sign-in (FEAT-024)", () => {
     expect(returnPath(`?next=${encodeURIComponent(invite)}`)).toBe(invite);
     expect(gateRedirect("/welcome", true, `?next=${encodeURIComponent(invite)}`)).toBe(invite);
   });
+  it("keeps a valid code whatever else the link carries", () => {
+    expect(welcomeHref("/games/ghepchu/duel", "?code=k7m2qx")).toBe(welcome);
+    expect(gateRedirect("/games/ghepchu/duel", false, "?fbclid=IwAR0-x&code=K7M2QX")).toBe(welcome);
+    expect(returnPath(`?next=${encodeURIComponent(`${invite}&x=https://evil.example`)}`)).toBe(invite);
+  });
+  it("drops a code that is not one, but still comes back to the duel", () => {
+    const lobby = `/welcome?next=${encodeURIComponent("/games/ghepchu/duel")}`;
+    expect(welcomeHref("/games/ghepchu/duel", "?code=%2F%2Fevil.example")).toBe(lobby);
+    expect(welcomeHref("/games/ghepchu/duel", "?fbclid=1")).toBe(lobby);
+  });
   it("never follows any other address", () => {
-    for (const next of ["https://evil.example", "//evil.example", "/admin", "/games/ghepchu/duel?code=K7M2QX&x=1", "/games/ghepchu/duel/../../../admin"]) {
+    for (const next of ["https://evil.example", "//evil.example", "/admin", "/games/ghepchu/duelx?code=K7M2QX", "/games/ghepchu/duel/../../../admin"]) {
       expect(returnPath(`?next=${encodeURIComponent(next)}`)).toBe("/roadmap");
     }
     expect(returnPath("")).toBe("/roadmap");

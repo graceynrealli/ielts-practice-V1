@@ -2,7 +2,7 @@
 
 import { secondsLeft, type DuelView } from "@ielts/shared";
 import { useEffect, useState } from "react";
-import { roomSeats } from "../../../../lib/games/duel-client";
+import { avatarText, roomSeats } from "../../../../lib/games/duel-client";
 
 const TICK_MS = 200;
 
@@ -24,9 +24,9 @@ export const Countdown = ({ view, clockOffset, online }: { view: DuelView; clock
         <div className="gcd-versus" role="img" aria-label={`Bạn đấu với ${other?.nickname ?? "bạn chơi"}`}>
           <span className="gcd-avatar" data-me="true">B</span>
           <b>VS</b>
-          <span className="gcd-avatar" data-me="false">{other?.nickname.charAt(0) ?? "?"}</span>
+          <span className="gcd-avatar" data-me="false">{other ? avatarText(other.nickname) : "?"}</span>
         </div>
-        <span className="gcd-number" aria-live="assertive">{left > 0 ? left : "Đi!"}</span>
+        <span className="gcd-number" aria-live="assertive">{left > 0 ? left : online ? "Đi!" : "…"}</span>
         <h1 className="gcd-heading">Chuẩn bị nhé!</h1>
       </div>
     </div>

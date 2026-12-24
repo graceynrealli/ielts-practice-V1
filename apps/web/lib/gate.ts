@@ -26,19 +26,29 @@ export const isPublicPath = (pathname: string): boolean =>
 /** The duel page. An invite link to it carries the room code, which must survive the sign-in (FEAT-024). */
 export const DUEL_PATH = "/games/ghepchu/duel";
 
-/** The only addresses the sign-in may send someone back to: a strict list, so it cannot redirect anywhere else. */
-const RETURNABLE = new RegExp(`^${DUEL_PATH}(\\?code=[A-Z2-9]{6})?$`);
+const ROOM_CODE = /^[A-Z2-9]{6}$/;
+
+/**
+ * The only address the sign-in may send someone back to: the duel page, rebuilt from its room code alone, so it cannot
+ * redirect anywhere else. Extra parameters (Messenger adds fbclid) are dropped. Null for any other address.
+ */
+const returnableDuel = (address: string): string | null => {
+  const [pathname, ...query] = address.split("?");
+  if (pathname !== DUEL_PATH) return null;
+  const code = new URLSearchParams(query.join("?")).get("code")?.toUpperCase() ?? "";
+  return ROOM_CODE.test(code) ? `${DUEL_PATH}?code=${code}` : DUEL_PATH;
+};
 
 /** Where to go once signed in, from the /welcome query string. */
 export const returnPath = (search: string): string => {
   const next = new URLSearchParams(search).get("next");
-  return next && RETURNABLE.test(next) ? next : HOME_PATH;
+  return (next && returnableDuel(next)) || HOME_PATH;
 };
 
 /** The /welcome address for a visitor who has to sign in before seeing this page. */
 export const welcomeHref = (pathname: string, search: string): string => {
-  const from = `${pathname}${search}`;
-  return RETURNABLE.test(from) ? `${WELCOME_PATH}?next=${encodeURIComponent(from)}` : WELCOME_PATH;
+  const next = returnableDuel(`${pathname}${search}`);
+  return next ? `${WELCOME_PATH}?next=${encodeURIComponent(next)}` : WELCOME_PATH;
 };
 
 /** Where to send the visitor, or null to let the request through. */

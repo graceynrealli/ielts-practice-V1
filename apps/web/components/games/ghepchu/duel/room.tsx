@@ -2,13 +2,14 @@
 
 import { GHEPCHU_DUEL_RULES, VOCAB_TOPIC_LABELS, type DuelSession, type DuelSessionReply, type DuelView } from "@ielts/shared";
 import { useEffect, useState } from "react";
-import { duelAckText, duelStage, invitePath, roomSeats } from "../../../../lib/games/duel-client";
+import { avatarText, duelAckText, duelStage, invitePath, roomSeats } from "../../../../lib/games/duel-client";
 import { Countdown } from "./countdown";
 import { MatchScreen } from "./match-screen";
 import { DuelNotice } from "./notice";
 import { useDuelSession } from "./use-duel-session";
 
 const ROOM_MINUTES = GHEPCHU_DUEL_RULES.roomTtlMs / 60_000;
+const COPIED_MS = 2_500;
 
 type Player = DuelView["players"][number];
 
@@ -21,7 +22,7 @@ const PlayerRow = ({ player, isMe }: { player: Player; isMe: boolean }) => {
   const name = isMe ? "Bạn" : player.nickname;
   return (
     <li className="gcd-player">
-      <span className="gcd-avatar" data-me={isMe} aria-hidden="true">{name.charAt(0)}</span>
+      <span className="gcd-avatar" data-me={isMe} aria-hidden="true">{isMe ? name.charAt(0) : avatarText(name)}</span>
       <span className="gc-grow">
         {name}
         <small className="gcd-small">{[player.owner ? "Chủ phòng" : "Khách", isMe ? player.nickname : null].filter(Boolean).join(" · ")}</small>
@@ -35,6 +36,12 @@ const InviteCard = ({ code }: { code: string }) => {
   const [copied, setCopied] = useState(false);
   /** The link, shown to copy by hand when the browser has no clipboard. */
   const [link, setLink] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), COPIED_MS);
+    return () => clearTimeout(timer);
+  }, [copied]);
 
   const copy = async (): Promise<void> => {
     const url = `${window.location.origin}${invitePath(code)}`;
@@ -51,7 +58,7 @@ const InviteCard = ({ code }: { code: string }) => {
       <span className="gcd-small">Mã phòng</span>
       <strong className="gcd-code">{code}</strong>
       <button type="button" onClick={() => void copy()}>{copied ? "Đã sao chép link mời" : "Sao chép link mời"}</button>
-      {link && <p className="gcd-link">Nhấn giữ để sao chép: {link}</p>}
+      {link && <p className="gcd-link">Chọn cả đường link này rồi sao chép: {link}</p>}
       <span className="gcd-small">Phòng tự đóng sau {ROOM_MINUTES} phút không bắt đầu</span>
     </section>
   );
@@ -112,7 +119,7 @@ const WaitingRoom = ({ view, session, online, onLeave }: WaitingProps) => {
 };
 
 /** Everything inside one room: the screen follows what the server says. */
-export const Room = ({ roomId, onExit }: { roomId: string; onExit: () => void }) => {
+export const Room = ({ roomId, onExit, onTakeOver }: { roomId: string; onExit: () => void; onTakeOver: () => void }) => {
   const { state, session } = useDuelSession(roomId);
   const stage = duelStage(state);
 
@@ -125,8 +132,9 @@ export const Room = ({ roomId, onExit }: { roomId: string; onExit: () => void })
     if (!session || !(await session.leave()).ok) onExit();
   };
 
-  if (stage === "gone") return <DuelNotice mood="worry" text="Bạn không còn trong phòng này." onBack={onExit} />;
-  if (stage === "replaced") return <DuelNotice mood="worry" text="Bạn đã mở trận này ở nơi khác. Hãy chơi tiếp trên thiết bị đó." />;
+  if (stage === "gone") return <DuelNotice mood="worry" text="Bạn không còn trong phòng này. Thường là do mất kết nối quá lâu." onBack={onExit} />;
+  if (stage === "replaced") return <DuelNotice mood="worry" text="Bạn đang mở phòng này ở một tab hoặc thiết bị khác." action={{ label: "Chơi ở đây", run: onTakeOver }} />;
+  if (stage === "off") return <DuelNotice mood="worry" text="Chế độ đấu đôi vừa tạm đóng. Bạn quay lại sau nhé." />;
   if (stage === "closed") return <DuelNotice mood="worry" text="Phòng đã đóng vì quá lâu chưa bắt đầu." onBack={onExit} />;
   if (stage === "offline") return <DuelNotice mood="worry" text="Chưa kết nối được. Đang thử lại…" onBack={onExit} />;
   const { view } = state;

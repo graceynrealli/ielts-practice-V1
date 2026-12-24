@@ -28,7 +28,8 @@ export const MapScreen = ({ notice, onStart }: MapScreenProps) => {
   const [duelOn, setDuelOn] = useState(false);
 
   useEffect(() => {
-    void getDuelEnabled().then(setDuelOn);
+    // No entry while it cannot be asked: the duel page itself retries.
+    void getDuelEnabled().then(setDuelOn, () => undefined);
   }, []);
 
   const load = useCallback(() => {

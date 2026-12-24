@@ -2,8 +2,10 @@ import type { DuelSessionState, DuelView } from "@ielts/shared";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GameApiError } from "./client";
 import {
-  DUEL_PATH, createRoom, duelAckText, duelErrorText, duelStage, getDuelEnabled, getTicket, invitePath, joinRoom, normalizeCode, realtimeUrl, roomSeats,
+  DUEL_PATH, avatarText, createRoom, duelAckText, duelErrorText, duelStage, getDuelEnabled, getTicket, invitePath, isAlreadyInRoom, joinRoom,
+  lastRoom, normalizeCode, realtimeUrl, rememberRoom, roomSeats,
 } from "./duel-client";
+import { createMemoryStorage } from "../memory-storage";
 
 const answer = (body: unknown, status = 200): void => {
   vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(body), { status })));
@@ -24,6 +26,43 @@ describe("room codes and links", () => {
   });
 });
 
+describe("a pasted invite link", () => {
+  it("gives only its code", () => {
+    expect(normalizeCode("https://app.example/games/ghepchu/duel?code=K7M2QX")).toBe("K7M2QX");
+    expect(normalizeCode("Vào đi: https://app.example/games/ghepchu/duel?fbclid=abc&code=k7m2qx&x=1 nhé")).toBe("K7M2QX");
+  });
+  it("gives nothing when the link has no code", () => {
+    expect(normalizeCode("https://app.example/games/ghepchu/duel")).toBe("");
+  });
+});
+
+describe("the last room of this device", () => {
+  it("is remembered as a whole code only", () => {
+    const storage = createMemoryStorage();
+    expect(lastRoom(storage)).toBeNull();
+    rememberRoom("K7M2QX", storage);
+    expect(lastRoom(storage)).toBe("K7M2QX");
+    storage.setItem("ielts-duel-room", "junk");
+    expect(lastRoom(storage)).toBeNull();
+  });
+  it("does without storage that refuses", () => {
+    const broken = { getItem: () => { throw new Error("no"); }, setItem: () => { throw new Error("no"); }, removeItem: () => undefined };
+    expect(() => rememberRoom("K7M2QX", broken)).not.toThrow();
+    expect(lastRoom(broken)).toBeNull();
+  });
+  it("is offered when the API says a match is still running", () => {
+    expect(isAlreadyInRoom(new GameApiError(409, "x", "ALREADY_IN_ROOM"))).toBe(true);
+    expect(isAlreadyInRoom(new GameApiError(409, "x", "ROOM_FULL"))).toBe(false);
+  });
+});
+
+describe("avatarText", () => {
+  it("tells opponents apart although every nickname starts alike", () => {
+    expect(avatarText("Mầm 4821")).toBe("21");
+    expect(avatarText("Bạn")).toBe("B");
+  });
+});
+
 describe("realtimeUrl", () => {
   it("prefers the realtime URL, then the API URL, then localhost", () => {
     expect(realtimeUrl("https://rt.example/", "https://api.example")).toBe("https://rt.example");
@@ -33,12 +72,20 @@ describe("realtimeUrl", () => {
 });
 
 describe("HTTP calls through the BFF", () => {
-  it("reads whether the duel is on, and treats any failure as off", async () => {
+  it("reads whether the duel is on", async () => {
     answer({ enabled: true });
     await expect(getDuelEnabled()).resolves.toBe(true);
     expect(vi.mocked(fetch).mock.calls[0]?.[0]).toBe("/api/games/duel/config");
+    answer({ enabled: false });
+    await expect(getDuelEnabled()).resolves.toBe(false);
     answer({ message: "Not found" }, 404);
     await expect(getDuelEnabled()).resolves.toBe(false);
+  });
+  it("does not take a failure for a switched-off duel", async () => {
+    answer({ message: "Bad gateway" }, 502);
+    await expect(getDuelEnabled()).rejects.toThrow();
+    vi.stubGlobal("fetch", vi.fn(async () => Promise.reject(new TypeError("network"))));
+    await expect(getDuelEnabled()).rejects.toThrow();
   });
   it("creates and joins a room", async () => {
     answer({ roomId: "r", code: "K7M2QX" }, 201);
@@ -90,6 +137,8 @@ describe("duelStage", () => {
     expect(duelStage(state("gone", view()))).toBe("gone");
     expect(duelStage(state("replaced", view()))).toBe("replaced");
     expect(duelStage(state("left", view()))).toBe("left");
+    expect(duelStage(state("closed", null))).toBe("off");
+    expect(duelStage(state("closed", view()))).toBe("off");
   });
   it("follows the room and the match", () => {
     expect(duelStage(state("online", view()))).toBe("waiting");

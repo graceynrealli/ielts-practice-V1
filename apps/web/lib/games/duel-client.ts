@@ -4,6 +4,7 @@ import {
 } from "@ielts/shared";
 import { io } from "socket.io-client";
 import { DUEL_PATH } from "../gate";
+import type { StorageLike } from "../local-store";
 import { GameApiError, gameCall, gamePost } from "./client";
 
 /** Web side of the Ghép chữ duel (FEAT-024): HTTP through the BFF, the socket, and what the screens say. */
@@ -12,7 +13,38 @@ export { DUEL_PATH };
 
 const NOT_IN_ALPHABET = new RegExp(`[^${DUEL_CODE_ALPHABET}]`, "g");
 
-export const normalizeCode = (input: string): string => input.toUpperCase().replace(NOT_IN_ALPHABET, "").slice(0, DUEL_CODE_LENGTH);
+const CODE_IN_LINK = /[?&]code=([^&#\s]*)/i;
+
+/** The code from what was typed or pasted: a code, or a whole invite link (or the message carrying it). */
+export const normalizeCode = (input: string): string => {
+  const linked = CODE_IN_LINK.exec(input)?.[1];
+  // A link without a code would otherwise turn into the letters of its address.
+  const typed = linked ?? (input.includes("://") ? "" : input);
+  return typed.toUpperCase().replace(NOT_IN_ALPHABET, "").slice(0, DUEL_CODE_LENGTH);
+};
+
+const LAST_ROOM_KEY = "ielts-duel-room";
+
+/** Where this device was last seated, to offer the way back to a match that is still running. */
+export const rememberRoom = (code: string, storage: StorageLike = window.localStorage): void => {
+  try {
+    storage.setItem(LAST_ROOM_KEY, code);
+  } catch {
+    // Private mode or a full disk: the player can still type the code.
+  }
+};
+
+export const lastRoom = (storage: StorageLike = window.localStorage): string | null => {
+  try {
+    const code = storage.getItem(LAST_ROOM_KEY);
+    return code && normalizeCode(code) === code && code.length === DUEL_CODE_LENGTH ? code : null;
+  } catch {
+    return null;
+  }
+};
+
+/** Every nickname is "Mầm 1234", so the first letter says nothing: show the end of the number. */
+export const avatarText = (nickname: string): string => /\d{2}$/.exec(nickname)?.[0] ?? nickname.charAt(0);
 
 /** The page of one room. Opening it joins the room, so it is both the invite link and what survives a reload. */
 export const invitePath = (code: string | null): string =>
@@ -27,12 +59,13 @@ export const realtimeUrl = (
 export const openDuelSocket = (auth: { ticket: string; roomId: string }): DuelSocket =>
   io(`${realtimeUrl()}/duel`, { auth, transports: ["websocket"], reconnection: false });
 
-/** False on any failure: without a clear yes there is no way into the duel. */
+/** False when the API says so (or does not know the duel yet). Throws when it cannot be asked: the caller tries again. */
 export const getDuelEnabled = async (): Promise<boolean> => {
   try {
     return duelConfigSchema.parse(await gameCall("duel/config")).enabled;
-  } catch {
-    return false;
+  } catch (error) {
+    if (error instanceof GameApiError && error.status === 404) return false;
+    throw error;
   }
 };
 export const createRoom = async (input: DuelCreateRoom): Promise<DuelRoomRef> => duelRoomRefSchema.parse(await gamePost("duel/rooms", input));
@@ -43,8 +76,10 @@ const HTTP_TEXT: Record<string, string> = {
   ROOM_NOT_FOUND: "Không tìm thấy phòng. Bạn kiểm tra lại mã, hoặc nhờ bạn mình tạo phòng mới.",
   ROOM_FULL: "Phòng này đã đủ 2 người.",
   NOT_ENOUGH_WORDS: "Chủ đề này chưa đủ từ. Bạn chọn chủ đề khác nhé.",
-  ALREADY_IN_ROOM: "Bạn đang ở một trận chưa xong. Nhập lại mã phòng đó để chơi tiếp, hoặc đợi trận kết thúc.",
+  ALREADY_IN_ROOM: "Bạn đang ở một trận chưa xong. Quay lại phòng đó để chơi tiếp, hoặc đợi trận kết thúc.",
 };
+
+export const isAlreadyInRoom = (error: unknown): boolean => error instanceof GameApiError && error.code === "ALREADY_IN_ROOM";
 
 export const duelErrorText = (error: unknown): string => {
   if (error instanceof GameApiError) {
@@ -65,11 +100,12 @@ export const duelAckText = (reply: DuelSessionReply): string | null => {
   return "Chưa làm được. Bạn thử lại nhé.";
 };
 
-export type DuelStage = "connecting" | "offline" | "gone" | "replaced" | "left" | "closed" | "waiting" | "countdown" | "match";
+export type DuelStage = "connecting" | "offline" | "gone" | "replaced" | "left" | "off" | "closed" | "waiting" | "countdown" | "match";
 
 /** Which screen to show. A dropped connection keeps the last screen, which then says it is reconnecting. */
 export const duelStage = ({ status, view }: DuelSessionState): DuelStage => {
   if (status === "gone" || status === "replaced" || status === "left") return status;
+  if (status === "closed") return "off";
   if (!view) return status === "offline" ? "offline" : "connecting";
   if (view.roomStatus === "closed" || view.roomStatus === "expired") return "closed";
   if (!view.match) return "waiting";

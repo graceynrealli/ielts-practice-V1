@@ -3,7 +3,7 @@
 import { DUEL_CODE_LENGTH, GHEPCHU_DUEL_RULES, GHEPCHU_RULES, VOCAB_TOPIC_LABELS, type DuelRoomRef } from "@ielts/shared";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { getGhepChuProgress } from "../../../../lib/games/client";
-import { createRoom, duelErrorText, joinRoom, normalizeCode } from "../../../../lib/games/duel-client";
+import { createRoom, duelErrorText, isAlreadyInRoom, joinRoom, lastRoom, normalizeCode } from "../../../../lib/games/duel-client";
 
 type Size = (typeof GHEPCHU_DUEL_RULES.sizes)[number];
 
@@ -15,6 +15,8 @@ export const Lobby = ({ invitedCode, onRoom }: { invitedCode: string; onRoom: (r
   const [code, setCode] = useState(invitedCode);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  /** The room of the unfinished match, when this device knows it. */
+  const [unfinished, setUnfinished] = useState<string | null>(null);
   const autoJoined = useRef(false);
 
   useEffect(() => {
@@ -27,10 +29,12 @@ export const Lobby = ({ invitedCode, onRoom }: { invitedCode: string; onRoom: (r
     async (request: () => Promise<DuelRoomRef>) => {
       setBusy(true);
       setError(null);
+      setUnfinished(null);
       try {
         onRoom(await request());
       } catch (failure) {
         setError(duelErrorText(failure));
+        if (isAlreadyInRoom(failure)) setUnfinished(lastRoom());
         setBusy(false);
       }
     },
@@ -61,6 +65,9 @@ export const Lobby = ({ invitedCode, onRoom }: { invitedCode: string; onRoom: (r
           <p>2 người, cùng từ, cùng lúc</p>
         </div>
         {error && <p className="gc-notice" role="alert">{error}</p>}
+        {unfinished && (
+          <button type="button" className="gc-primary" disabled={busy} onClick={() => void open(() => joinRoom(unfinished))}>Quay lại phòng {unfinished}</button>
+        )}
         <section className="gcd-card">
           <h2>Chủ đề</h2>
           <div className="gcd-topics" role="group" aria-label="Chủ đề">
@@ -86,7 +93,7 @@ export const Lobby = ({ invitedCode, onRoom }: { invitedCode: string; onRoom: (r
             <button type="submit" className="gcd-join" disabled={busy}>Vào</button>
           </div>
         </form>
-        <p className="gcd-small gcd-center">{busy ? "Đang vào phòng…" : "Cần đăng nhập để đấu"}</p>
+        {busy && <p className="gcd-small gcd-center" role="status">Đang vào phòng…</p>}
       </div>
     </div>
   );
