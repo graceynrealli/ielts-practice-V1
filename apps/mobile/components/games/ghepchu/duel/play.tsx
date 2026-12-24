@@ -29,7 +29,8 @@ export function Play({ view, session, clockOffset, offline, onLeave }: Props) {
   const board = boardFor(puzzle, openedHints, typed);
   const turnKey = `${match.matchId}:${match.roundIndex}`;
   const submitted = yourResult !== null;
-  const free = !submitted && !busy;
+  const timeUp = left === 0;
+  const free = !submitted && !busy && !timeUp;
   const hintsLeft = me?.hintsLeft ?? 0;
   const wordOpenedOut = openedHints.length >= puzzle.maxHints;
   const openedOut = useRef(wordOpenedOut);
@@ -81,7 +82,7 @@ export function Play({ view, session, clockOffset, offline, onLeave }: Props) {
       </ScrollView>
 
       <View style={boardStyles.deck}>
-        {error && <Text style={styles.msg} accessibilityRole="alert">{error}</Text>}
+        {error && !yourResult && <Text style={styles.msg} accessibilityRole="alert">{error}</Text>}
         {yourResult ? (
           <>
             <Text style={styles.verdict} accessibilityRole="alert">{yourResult.correct ? "Đúng rồi!" : "Chưa đúng"}</Text>
@@ -96,12 +97,12 @@ export function Play({ view, session, clockOffset, offline, onLeave }: Props) {
                   label={hintsLeft > 0 ? "Mở 1 chữ" : "Hết gợi ý"}
                   note={wordOpenedOut ? "Phần còn lại tự ghép" : `Còn ${hintsLeft} gợi ý`}
                   tone="sun"
-                  disabled={offline || busy || hintsLeft < 1 || wordOpenedOut}
+                  disabled={offline || busy || timeUp || hintsLeft < 1 || wordOpenedOut}
                   onPress={() => void send(() => session.hint(filledSlots(board)), hintRefusal)}
                 />
               </View>
               <View style={styles.flex}>
-                <Button label="Nộp" note="Chỉ 1 lần" tone="mint" disabled={offline || busy || !isFull(board)} onPress={() => void send(() => session.submit(filled(board)))} />
+                <Button label="Nộp" note="Chỉ 1 lần" tone="mint" disabled={offline || busy || timeUp || !isFull(board)} onPress={() => void send(() => session.submit(filled(board)))} />
               </View>
             </View>
           </>

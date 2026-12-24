@@ -9,7 +9,7 @@ function Waiting({ name, endsAt, clockOffset }: { name: string; endsAt: string; 
   const left = useSecondsLeft(endsAt, clockOffset);
   return (
     <Text style={duelStyles.alert} accessibilityRole="alert">
-      {`${name} mất mạng. Giữ chỗ thêm ${left} giây. Nếu bạn ấy không quay lại, bạn thắng (chưa ai nộp từ nào thì trận bị hủy).`}
+      {`${name} mất mạng. Giữ chỗ thêm ${left} giây. Nếu bạn ấy không quay lại, bạn thắng. Trận bị hủy nếu chưa ai nộp từ nào hoặc do máy chủ gặp lỗi.`}
     </Text>
   );
 }

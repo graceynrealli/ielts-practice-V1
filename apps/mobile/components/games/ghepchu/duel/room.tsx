@@ -46,7 +46,7 @@ export function Room({ roomId, onExit }: { roomId: string; onExit: (keepSeat?: b
       void leave();
       return;
     }
-    const warning = running === "countdown" ? "Trận chưa bắt đầu sẽ bị hủy." : "Thoát bây giờ là bạn thua trận này.";
+    const warning = running === "countdown" ? "Trận chưa bắt đầu sẽ bị hủy." : "Thoát bây giờ là bạn thua ngay và không được XP. Nếu chưa ai nộp từ nào thì trận bị hủy, không ai thua.";
     Alert.alert("Thoát trận?", warning, [
       { text: "Ở lại", style: "cancel" },
       { text: "Thoát", style: "destructive", onPress: () => void leave() },

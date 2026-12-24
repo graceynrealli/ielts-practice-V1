@@ -443,6 +443,25 @@ describe("duel match", () => {
     expect(screen.getByLabelText("Chọn chữ a")).toBeTruthy();
   });
 
+  it("locks the word once time is up", async () => {
+    await playing();
+    await spell("at");
+    await push(duel({ deadlineAt: inSeconds(0) }));
+    expect(screen.getByText("Hết giờ!")).toBeTruthy();
+    expect(disabled("Nộp")).toBe(true);
+    expect(disabled("Mở 1 chữ")).toBe(true);
+  });
+
+  it("drops the send error once the server shows the answer arrived", async () => {
+    await playing();
+    await spell("at");
+    socket().reply = Promise.reject(new Error("ack timeout"));
+    await press("Nộp");
+    expect(screen.getByText(/chưa gửi được/)).toBeTruthy();
+    await push(duel({ yourResult: { correct: true, letters: ["a", "t"] } }));
+    expect(screen.queryByText(/chưa gửi được/)).toBeNull();
+  });
+
   it("asks before leaving, from the button and from the hardware back key", async () => {
     const alert = jest.spyOn(Alert, "alert").mockImplementation(() => undefined);
     await playing();
@@ -450,7 +469,7 @@ describe("duel match", () => {
     await press("Thoát trận");
     await hardwareBack();
     expect(alert).toHaveBeenCalledTimes(2);
-    expect(alert).toHaveBeenLastCalledWith("Thoát trận?", "Thoát bây giờ là bạn thua trận này.", expect.any(Array));
+    expect(alert).toHaveBeenLastCalledWith("Thoát trận?", "Thoát bây giờ là bạn thua ngay và không được XP. Nếu chưa ai nộp từ nào thì trận bị hủy, không ai thua.", expect.any(Array));
     expect(socket().sent).toEqual([]);
     await act(async () => { alert.mock.calls[1]![2]![1]!.onPress!(); });
     expect(lastSent()).toEqual(["duel:leave", {}]);
