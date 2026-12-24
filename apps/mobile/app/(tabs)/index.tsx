@@ -4,6 +4,7 @@ import { Text } from "../../components/text";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { levelProgress, nextLesson, type ProgressEntry, type Roadmap, type Track } from "@ielts/shared";
 import { ContinueButton } from "../../components/continue-button";
+import { PronunciationEntry } from "../../components/ipa/entry-card";
 import { LevelSection } from "../../components/level-section";
 import { ErrorView, LoadingView, MessageView } from "../../components/state-view";
 import { game } from "../../components/theme";
@@ -56,6 +57,7 @@ export default function RoadmapScreen() {
     <SafeAreaView style={styles.safe} edges={["left", "right"]}>
       <TrackTabs value={track} onChange={setTrack} />
       <ScrollView contentContainerStyle={styles.content}>
+        <PronunciationEntry />
         {state.status === "loading" && <LoadingView label="Đang tải lộ trình..." />}
         {state.status === "error" && <ErrorView message="Không tải được lộ trình." onRetry={retry} />}
         {state.status === "ready" &&

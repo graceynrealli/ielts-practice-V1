@@ -28,6 +28,8 @@ WORDS = os.path.join(ROOT, "content/ipa/words.txt")
 OUT = os.path.join(ROOT, "apps/web/public/audio/ipa")
 # the app bundles its own copy, the same way generate-sounds.py does
 APP_OUT = os.path.join(ROOT, "apps/mobile/assets/audio/ipa")
+# Metro only bundles files named in a require(), so the app needs them listed
+APP_TABLE = os.path.join(ROOT, "apps/mobile/lib/ipa-audio.ts")
 SPEAKER = 0
 # cut leading and trailing silence, then even out the loudness
 FILTERS = (
@@ -53,6 +55,15 @@ def encode(wav: str, target: str) -> None:
     print("wrote", target)
 
 
+def write_app_table() -> None:
+    names = sorted(f[: -len(".mp3")] for f in os.listdir(APP_OUT) if f.endswith(".mp3"))
+    rows = "".join(f'  "ipa/{n}": require("../assets/audio/ipa/{n}.mp3"),\n' for n in names)
+    with open(APP_TABLE, "w", encoding="utf-8") as f:
+        f.write("// Written by scripts/generate-ipa-audio.py. Do not edit by hand.\n")
+        f.write("/* eslint-disable @typescript-eslint/no-require-imports -- Metro needs a literal require per file */\n")
+        f.write("export const IPA_AUDIO: Readonly<Record<string, number>> = {\n" + rows + "};\n")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="/tmp/piper/m.onnx")
@@ -73,6 +84,7 @@ def main() -> None:
                 voice.synthesize_wav(text, w, syn_config=config)
             encode(wav, target)
     shutil.copytree(OUT, APP_OUT, dirs_exist_ok=True)
+    write_app_table()
 
 
 if __name__ == "__main__":

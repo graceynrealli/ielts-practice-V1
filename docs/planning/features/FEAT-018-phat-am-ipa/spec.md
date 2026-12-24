@@ -155,10 +155,10 @@ Dữ liệu 41 âm là hằng số có kiểu trong `packages/shared/src/ipa`, k
 | Thứ | Nguồn duy nhất | Web | App |
 |---|---|---|---|
 | 41 âm: chữ, ví dụ, khẩu hình, nhịp | `packages/shared/src/ipa` | import `@ielts/shared` | import `@ielts/shared` |
-| Hình miệng (đường vẽ SVG) | `mouthShapes()` trong shared | `<svg><path>` | `react-native-svg` (thêm khi làm T018-4m) |
-| Nhịp hình theo tiếng | `progressAt()`, `totalMs()` | `requestAnimationFrame` + `Audio` | `requestAnimationFrame` + `expo-audio` (thêm khi làm T018-4m) |
+| Hình miệng (đường vẽ SVG) | `mouthShapes()` trong shared | `<svg><path>` | Skia (`@shopify/react-native-skia` đã có sẵn) |
+| Nhịp hình theo tiếng | `progressAt()`, `totalMs()` | `requestAnimationFrame` + `Audio` | `requestAnimationFrame` + `expo-audio` |
 | File tiếng | `scripts/generate-ipa-audio.py` | `apps/web/public/audio/ipa` | `apps/mobile/assets/audio/ipa` (bản sao, có test bắt giống hệt) |
 
-Màu và bố cục do mỗi bên tự quyết. App cần bảng `require()` cho từng file (Metro không nạp đường dẫn động); tạo bảng đó trong T018-4m.
+Màu và bố cục do mỗi bên tự quyết. App cần bảng `require()` cho từng file (Metro không nạp đường dẫn động): `apps/mobile/lib/ipa-audio.ts`, do script tạo tiếng viết ra. `expo-audio` là thư viện native, nên cần bản build app mới.
 
 Hoãn khỏi đợt web đầu (2026-12-24): liên kết video hướng dẫn giọng Mỹ (mục 12, khung chi tiết); người hiểu ngữ âm duyệt khẩu hình và nội dung (AC13); thử phát tiếng trên iPhone thật.
