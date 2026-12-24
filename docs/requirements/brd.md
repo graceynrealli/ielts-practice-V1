@@ -67,7 +67,7 @@ Repo đã có 14 bài HTML tương tác cũ (tiến độ lưu `localStorage`, k
 | Rủi ro | Mức | Giảm thiểu |
 |---|---|---|
 | Đáp án hoặc ví dụ sai trong bài | Trung bình | Quy trình soạn, duyệt, xuất bản tách quyền; test schema và quy tắc nội dung; reviewer kiểm từng câu |
-| API gói miễn phí ngủ khi không có truy cập, lần đầu chậm | Trung bình | Lịch `keepalive` gọi `/health/db`; cân nhắc gói trả phí khi có người dùng thật |
+| API gói miễn phí ngủ khi không có truy cập, lần đầu chậm | Trung bình | Lịch `keepalive` gọi `/health`; cân nhắc gói trả phí khi có người dùng thật |
 | Mobile chưa chạy thử trên máy thật | Trung bình | Kiểm tay trước khi nói là xong (test-plan mục 6) |
 | Cấu hình OAuth Google, secret do grace làm | Trung bình | Hướng dẫn `docs/setup-google-oauth.md`, `docs/deploy.md` |
 | Chưa có số đo người dùng | Thấp | Đo từ bảng `progress`, `attempts` trước; analytics là quyết định (ADR) riêng |

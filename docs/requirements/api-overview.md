@@ -13,7 +13,7 @@ Phiên bản 1.0, 2026-12-21. REST JSON, NestJS. Nguồn: các controller trong 
 | Phương thức, đường dẫn | Quyền | Mô tả |
 |---|---|---|
 | GET `/health` | công khai | trạng thái sống |
-| GET `/health/db` | công khai | kiểm kết nối DB (dùng cho keepalive) |
+| GET `/health/db` | công khai | kiểm kết nối DB (kiểm tay; keepalive gọi `/health`) |
 
 ## 3. Đăng nhập
 | Phương thức, đường dẫn | Thân yêu cầu | Trả về | Ghi chú |
