@@ -278,6 +278,69 @@ model GameTopicStars {
   @@map("game_topic_stars")
 }
 
+/// A duel room and its running match (FEAT-024). `state` is the whole DuelRoom; the other columns are for finding it.
+/// A code is unique among open rooms only (partial index in the migration).
+model DuelRoom {
+  id        String   @id @default(uuid())
+  code      String
+  status    String
+  playerA   String?  @map("player_a")
+  playerB   String?  @map("player_b")
+  state     Json
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([playerA])
+  @@index([playerB])
+  @@map("duel_rooms")
+}
+
+/// A finished or cancelled duel.
+model DuelMatch {
+  matchId    String   @id @map("match_id")
+  roomId     String   @map("room_id")
+  playerA    String   @map("player_a")
+  playerB    String   @map("player_b")
+  winnerSeat Int?     @map("winner_seat")
+  endReason  String   @map("end_reason")
+  words      Json
+  startedAt  DateTime @map("started_at")
+  endedAt    DateTime @map("ended_at")
+
+  @@index([playerA])
+  @@index([playerB])
+  @@map("duel_matches")
+}
+
+/// The name other players see instead of the account name.
+model DuelProfile {
+  userId   String @id @map("user_id")
+  nickname String
+
+  @@map("duel_profiles")
+}
+
+model DuelBlock {
+  blockerId String   @map("blocker_id")
+  blockedId String   @map("blocked_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@id([blockerId, blockedId])
+  @@index([blockedId])
+  @@map("duel_blocks")
+}
+
+model DuelReport {
+  id         String   @id @default(uuid())
+  reporterId String   @map("reporter_id")
+  reportedId String   @map("reported_id")
+  matchId    String   @map("match_id")
+  reason     String?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("duel_reports")
+}
+
 /// Words a learner has built by themselves at least once.
 model GameWordLearned {
   userId String @map("user_id")

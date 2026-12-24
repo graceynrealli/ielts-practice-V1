@@ -4,7 +4,7 @@ info:
   version: 0.1.0
   description: >
     HTTP cho phòng và vé; Socket.IO (namespace /duel) cho trận. Web gọi HTTP qua /api/games/... như hiện nay.
-    Mọi endpoint yêu cầu Bearer token. DUEL_ENABLED=false thì mọi endpoint ở đây trả 404.
+    Mọi endpoint yêu cầu Bearer token. DUEL_ENABLED=false thì /games/duel/config trả enabled=false, mọi endpoint khác ở đây trả 404.
 security: [{ bearer: [] }]
 paths:
   /games/duel/config:
