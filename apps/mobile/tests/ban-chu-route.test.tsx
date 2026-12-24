@@ -1,0 +1,72 @@
+import { act, fireEvent, render, screen } from "@testing-library/react-native";
+import BanChuRoute from "../app/games/ban-chu";
+import { BanChuEntry } from "../components/games/ban-chu/entry-card";
+
+const mockApi = { startBanChuRound: jest.fn(), completeBanChuRound: jest.fn(), getBanChuConfig: jest.fn() };
+let mockUser: object | null = { name: "Hoa" };
+jest.mock("../lib/api", () => ({ api: new Proxy({}, { get: (_t, key: string) => mockApi[key as keyof typeof mockApi] }) }));
+jest.mock("../lib/session", () => ({ useSession: () => ({ ready: true, user: mockUser }) }));
+jest.mock("../components/account-section", () => ({ AccountSection: () => { const { Text: T } = jest.requireActual("react-native"); return <T>Đăng nhập Google</T>; } }));
+jest.mock("expo-router", () => ({ useRouter: () => ({ canGoBack: () => true, back: jest.fn(), replace: jest.fn(), push: jest.fn() }), Stack: { Screen: () => null } }));
+// The court has its own tests; here a press ends the ván.
+jest.mock("../components/games/ban-chu/game", () => ({
+  BanChuGame: ({ onEnd }: { onEnd: (end: object) => void }) => {
+    const { Pressable: P, Text: T } = jest.requireActual("react-native");
+    return <P onPress={() => onEnd({ phase: "over", lives: 0, score: 0, hits: 0, shots: 0, bestCombo: 0, missed: [], correctWordIds: [], seenWordIds: [] })}><T>Kết thúc ván</T></P>;
+  },
+}));
+
+const round = (id: string) => ({ roundId: id, game: "banchu", words: [] });
+const saved = (xp: number) => ({ roundId: "r", wordsCounted: xp, xpEarned: xp, xpAwarded: xp, xpMaxPerRound: 8, dailyXpToday: xp, dailyCap: 20 });
+const press = (text: string) => act(async () => { await fireEvent.press(screen.getByText(text)); });
+const playOnce = async () => {
+  await press("Kết thúc ván");
+};
+
+beforeEach(() => {
+  mockUser = { name: "Hoa" };
+  Object.values(mockApi).forEach((f) => f.mockReset());
+});
+
+it("hands the ván in and shows the XP", async () => {
+  mockApi.startBanChuRound.mockResolvedValue(round("a"));
+  mockApi.completeBanChuRound.mockResolvedValue(saved(3));
+  await render(<BanChuRoute />);
+  await press("Bắt đầu");
+  await playOnce();
+  expect(screen.getByText("+3 XP (3/20 hôm nay)")).toBeTruthy();
+});
+
+it("ignores a late answer for the ván before", async () => {
+  let answerFirst: (value: object) => void = () => undefined;
+  mockApi.startBanChuRound.mockResolvedValueOnce(round("a")).mockResolvedValueOnce(round("b"));
+  mockApi.completeBanChuRound.mockImplementationOnce(() => new Promise((resolve) => { answerFirst = resolve; })).mockResolvedValueOnce(saved(2));
+  await render(<BanChuRoute />);
+  await press("Bắt đầu");
+  await playOnce();
+  await press("Chơi lại");
+  await playOnce();
+  await act(async () => { answerFirst(saved(7)); });
+  expect(screen.getByText("+2 XP (2/20 hôm nay)")).toBeTruthy();
+});
+
+it("offers signing in when the session ended during the ván", async () => {
+  mockApi.startBanChuRound.mockResolvedValue(round("a"));
+  mockApi.completeBanChuRound.mockImplementation(async () => { mockUser = null; throw Object.assign(new Error("x"), { status: 401 }); });
+  await render(<BanChuRoute />);
+  await press("Bắt đầu");
+  await playOnce();
+  expect(screen.getByText("Đăng nhập Google")).toBeTruthy();
+});
+
+it("shows the entry only while the game is on", async () => {
+  mockApi.getBanChuConfig.mockResolvedValueOnce({ enabled: false });
+  const off = await render(<BanChuEntry />);
+  await act(async () => undefined);
+  expect(screen.queryByText("Chơi Bắn chữ")).toBeNull();
+  await off.unmount();
+  mockApi.getBanChuConfig.mockResolvedValueOnce({ enabled: true });
+  await render(<BanChuEntry />);
+  await act(async () => undefined);
+  expect(screen.getByText("Chơi Bắn chữ")).toBeTruthy();
+});
