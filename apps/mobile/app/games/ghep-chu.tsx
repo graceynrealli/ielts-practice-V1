@@ -15,7 +15,7 @@ import { ErrorView, LoadingView } from "../../components/state-view";
 import { Text } from "../../components/text";
 import { game } from "../../components/theme";
 import { api } from "../../lib/api";
-import { duelApi } from "../../lib/duel-api";
+import { useDuelEnabled } from "../../lib/use-duel-enabled";
 import { useSession } from "../../lib/session";
 
 type Choice = { size?: number; topic?: string; reviewOf?: string };
@@ -38,7 +38,6 @@ export default function GhepChuRoute() {
   const [size, setSize] = useState<Size>(GHEPCHU_RULES.sizes[0]);
   const [notice, setNotice] = useState<string | null>(null);
   const [sheet, setSheet] = useState(false);
-  const [duelOn, setDuelOn] = useState(false);
   /** The size and topic picked on the map, for "Ván mới". */
   const picked = useRef<Choice>({});
   const exit = useCallback(() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/games")), [router]);
@@ -64,20 +63,13 @@ export default function GhepChuRoute() {
   const kind = useRef(phase.kind);
   kind.current = phase.kind;
   const userId = user?.id ?? null;
+  // The way into the online duel stays hidden unless the API says it is switched on.
+  const duelOn = useDuelEnabled(userId).availability.kind === "on";
   useEffect(() => {
     if (userId === null || (openedFor.current === userId && kind.current !== "playing")) return;
     openedFor.current = userId;
     void openMap();
   }, [userId, openMap]);
-
-  // The way into the online duel stays hidden unless the API says it is switched on.
-  useEffect(() => {
-    setDuelOn(false);
-    if (userId === null) return;
-    let alive = true;
-    duelApi.enabled().then((enabled) => { if (alive) setDuelOn(enabled); }, () => undefined);
-    return () => { alive = false; };
-  }, [userId]);
 
   const start = async (choice: Choice): Promise<void> => {
     const mine = ++deal.current;

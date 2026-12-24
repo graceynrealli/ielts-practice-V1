@@ -9,7 +9,7 @@ import { Avatar, duelStyles } from "./parts";
 const TICK_MS = 200;
 
 /** Seconds to the start, by the server's clock: a phone's own clock is often off. */
-export function Countdown({ view, deadlineAt, clockOffset }: { view: DuelView; deadlineAt: string; clockOffset: number }) {
+export function Countdown({ view, deadlineAt, clockOffset, offline }: { view: DuelView; deadlineAt: string; clockOffset: number; offline: boolean }) {
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), TICK_MS);
@@ -28,8 +28,9 @@ export function Countdown({ view, deadlineAt, clockOffset }: { view: DuelView; d
           </View>
         ))}
       </View>
-      <Text style={styles.number} allowFontScaling={false} accessibilityLiveRegion="assertive">{left}</Text>
-      <Text style={styles.title} accessibilityRole="header">Chuẩn bị nhé!</Text>
+      {/* Offline the start cannot be heard: a number stuck at the end would look broken. */}
+      {!offline && <Text style={styles.number} allowFontScaling={false} accessibilityLiveRegion="assertive">{left}</Text>}
+      <Text style={styles.title} accessibilityRole="header">{offline ? "Đang kết nối lại..." : "Chuẩn bị nhé!"}</Text>
     </View>
   );
 }

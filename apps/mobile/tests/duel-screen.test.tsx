@@ -1,3 +1,4 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import { AppState, Share } from "react-native";
 import { ApiError, type DuelView } from "@ielts/shared";
@@ -55,7 +56,8 @@ const push = async (state: DuelView) => { await act(async () => socket().fire("d
 const open = async () => { await render(<DuelRoute />); await wait(); };
 const enterRoom = async (state: Partial<DuelView> = {}) => { await open(); await press("Tạo phòng"); await push(view(state)); };
 
-beforeEach(() => {
+beforeEach(async () => {
+  await AsyncStorage.clear();
   mockUser = { id: "u1" };
   mockSockets.length = 0;
   for (const mock of Object.values(mockDuelApi)) mock.mockReset();
@@ -161,7 +163,7 @@ describe("duel waiting room", () => {
 
   it.each([
     ["duel:replaced", undefined, "Phòng này vừa được mở trên thiết bị khác."],
-    ["connect_error", new Error("NOT_IN_ROOM"), "Bạn không còn ở trong phòng này."],
+    ["connect_error", new Error("NOT_IN_ROOM"), "Bạn không còn ở trong phòng này. Thường là do mất mạng quá lâu."],
   ])("ends on %s", async (event, payload, text) => {
     await enterRoom();
     await act(async () => socket().fire(event, payload));
@@ -193,6 +195,90 @@ describe("duel waiting room", () => {
   });
 });
 
+describe("duel when things go wrong", () => {
+  afterEach(() => jest.useRealTimers());
+
+  it("retries by itself and on demand when the API cannot be reached", async () => {
+    jest.useFakeTimers();
+    mockDuelApi.enabled.mockRejectedValue(new TypeError("offline"));
+    await open();
+    expect(screen.getByText(/Kiểm tra mạng/)).toBeTruthy();
+    expect(screen.queryByText("Đấu online đang tạm tắt.")).toBeNull();
+    await press("Thử lại");
+    expect(mockDuelApi.enabled).toHaveBeenCalledTimes(2);
+    mockDuelApi.enabled.mockResolvedValue(true);
+    await act(async () => { await jest.advanceTimersByTimeAsync(30_000); });
+    expect(screen.getByLabelText("Tạo phòng")).toBeTruthy();
+  });
+
+  it("takes a 404 as switched off, with nothing to retry", async () => {
+    mockDuelApi.enabled.mockRejectedValue(new ApiError(404, "x"));
+    await open();
+    expect(screen.getByText("Đấu online đang tạm tắt.")).toBeTruthy();
+    expect(screen.queryByLabelText("Thử lại")).toBeNull();
+  });
+
+  it("leads back to the room of an unfinished match", async () => {
+    await enterRoom({ players: [player(0), player(1)] });
+    // The app is closed mid-match and opened again.
+    await screen.unmount();
+    mockDuelApi.createRoom.mockRejectedValue(new ApiError(409, "x", "ALREADY_IN_ROOM"));
+    await open();
+    await press("Tạo phòng");
+    expect(screen.getByText(/Bạn đang ở trong một trận chưa xong/)).toBeTruthy();
+    await press("Quay lại phòng K7M2QX");
+    expect(socket().options.auth).toEqual({ ticket: "t1", roomId: "r1" });
+  });
+
+  it("forgets the room once it has been left", async () => {
+    await enterRoom();
+    await press("Rời phòng");
+    expect(screen.queryByLabelText("Quay lại phòng K7M2QX")).toBeNull();
+  });
+
+  it("does not offer another account's room", async () => {
+    await enterRoom();
+    await screen.unmount();
+    mockUser = { id: "u2" };
+    await open();
+    expect(screen.queryByLabelText("Quay lại phòng K7M2QX")).toBeNull();
+  });
+
+  it.each([
+    "https://ielts.example/games/ghepchu/duel?code=K7M2QX",
+    "Đấu Ghép chữ với mình nhé! Mã phòng: K7M2QX",
+  ])("takes the code out of a pasted invite (%s)", async (pasted) => {
+    await open();
+    await fireEvent.changeText(screen.getByLabelText("Mã phòng"), pasted);
+    expect(screen.getByLabelText("Mã phòng").props.value).toBe("K7M2QX");
+  });
+
+  it("offers to play here after another device took over", async () => {
+    await enterRoom();
+    await act(async () => socket().fire("duel:replaced"));
+    const before = mockSockets.length;
+    await press("Chơi ở đây");
+    expect(mockSockets.length).toBe(before + 1);
+    await push(view());
+    expect(screen.getByText("K7M2QX")).toBeTruthy();
+  });
+
+  it("says so when the duel is switched off under a room", async () => {
+    mockDuelApi.ticket.mockRejectedValue(new ApiError(404, "x"));
+    await open();
+    await press("Tạo phòng");
+    expect(screen.getByText("Đấu online đang tạm tắt.")).toBeTruthy();
+  });
+
+  it("does not leave the countdown frozen while reconnecting", async () => {
+    await enterRoom({ players: [player(0), player(1)] });
+    await push(view({ roomStatus: "in_match", players: [player(0), player(1)], match: match("countdown", new Date(Date.now() + 3_000).toISOString()) }));
+    await act(async () => socket().fire("disconnect"));
+    expect(screen.getByText("Đang kết nối lại...")).toBeTruthy();
+    expect(screen.queryByText("3")).toBeNull();
+  });
+});
+
 describe("entry from the Ghép chữ map", () => {
   const openMap = async () => { await render(<GhepChuRoute />); await wait(); };
 
@@ -200,6 +286,16 @@ describe("entry from the Ghép chữ map", () => {
     await openMap();
     await press("Đấu với bạn");
     expect(mockRouter.push).toHaveBeenCalledWith("/games/ghep-chu-duel");
+  });
+
+  it("appears once the API can be reached again", async () => {
+    jest.useFakeTimers();
+    mockDuelApi.enabled.mockRejectedValueOnce(new TypeError("offline"));
+    await openMap();
+    expect(screen.queryByLabelText("Đấu với bạn")).toBeNull();
+    await act(async () => { await jest.advanceTimersByTimeAsync(30_000); });
+    expect(screen.getByLabelText("Đấu với bạn")).toBeTruthy();
+    jest.useRealTimers();
   });
 
   it.each([[false], [new TypeError("offline")]])("stays hidden otherwise (%p)", async (answer) => {

@@ -1,4 +1,5 @@
 import { useRouter } from "expo-router";
+import { type DuelRoomRef } from "@ielts/shared";
 import { useCallback, useEffect, useState } from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -12,32 +13,40 @@ import { CloseButton } from "../../components/games/word-search-screens";
 import { ErrorView, LoadingView } from "../../components/state-view";
 import { Text } from "../../components/text";
 import { game } from "../../components/theme";
-import { duelApi } from "../../lib/duel-api";
+import { forgetRoom, recallRoom, rememberRoom } from "../../lib/duel-room-memory";
+import { useDuelEnabled } from "../../lib/use-duel-enabled";
 import { useSession } from "../../lib/session";
-
-type Gate = { kind: "loading" } | { kind: "open" } | { kind: "closed"; text: string; retry: boolean };
 
 export default function GhepChuDuelRoute() {
   const router = useRouter();
   const { ready, user } = useSession();
   const userId = user?.id ?? null;
-  const [gate, setGate] = useState<Gate>({ kind: "loading" });
-  const [attempt, setAttempt] = useState(0);
+  const { availability, retry } = useDuelEnabled(userId);
   /** The room belongs to the account that entered it. */
   const [room, setRoom] = useState<{ roomId: string; userId: string } | null>(null);
+  const [saved, setSaved] = useState<DuelRoomRef | null>(null);
   const exit = useCallback(() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/games")), [router]);
-  const toLobby = useCallback(() => setRoom(null), []);
+  const toLobby = useCallback((keepSeat?: boolean) => {
+    if (!keepSeat) {
+      forgetRoom();
+      setSaved(null);
+    }
+    setRoom(null);
+  }, []);
 
   useEffect(() => {
+    setSaved(null);
     if (userId === null) return;
     let alive = true;
-    setGate({ kind: "loading" });
-    duelApi.enabled().then(
-      (enabled) => { if (alive) setGate(enabled ? { kind: "open" } : { kind: "closed", text: DUEL_OFF_MESSAGE, retry: false }); },
-      (error: unknown) => { if (alive) setGate({ kind: "closed", text: httpMessage(error), retry: true }); },
-    );
+    void recallRoom(userId).then((found) => { if (alive) setSaved(found); });
     return () => { alive = false; };
-  }, [userId, attempt]);
+  }, [userId]);
+
+  const enter = (ref: DuelRoomRef, owner: string): void => {
+    rememberRoom(owner, ref);
+    setSaved(ref);
+    setRoom({ roomId: ref.roomId, userId: owner });
+  };
 
   const body = () => {
     if (!ready) return <LoadingView />;
@@ -51,14 +60,13 @@ export default function GhepChuDuelRoute() {
       );
     }
     if (room && room.userId === userId) return <Room key={room.roomId} roomId={room.roomId} onExit={toLobby} />;
-    if (gate.kind === "open") return <Lobby onExit={exit} onRoom={({ roomId }) => setRoom({ roomId, userId })} />;
+    if (availability.kind === "on") return <Lobby saved={saved} onExit={exit} onRoom={(ref) => enter(ref, userId)} />;
     return (
       <ScrollView contentContainerStyle={duelStyles.content}>
         <CloseButton onPress={exit} />
-        {gate.kind === "loading" && <LoadingView />}
-        {gate.kind === "closed" && (gate.retry
-          ? <ErrorView message={gate.text} onRetry={() => setAttempt((n) => n + 1)} />
-          : <Text style={duelStyles.alert} accessibilityRole="alert">{gate.text}</Text>)}
+        {availability.kind === "loading" && <LoadingView />}
+        {availability.kind === "off" && <Text style={duelStyles.alert} accessibilityRole="alert">{DUEL_OFF_MESSAGE}</Text>}
+        {availability.kind === "unreachable" && <ErrorView message={httpMessage(availability.error)} onRetry={retry} />}
       </ScrollView>
     );
   };

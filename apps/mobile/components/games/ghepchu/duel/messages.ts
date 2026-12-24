@@ -1,6 +1,7 @@
 import { DUEL_CODE_LENGTH, type DuelSessionReply } from "@ielts/shared";
 
 export const DUEL_OFF_MESSAGE = "Đấu online đang tạm tắt.";
+export const NOT_IN_ROOM_MESSAGE = "Bạn không còn ở trong phòng này. Thường là do mất mạng quá lâu.";
 export const BAD_CODE_MESSAGE = `Mã phòng gồm ${DUEL_CODE_LENGTH} ký tự, không có chữ I, O và số 0, 1.`;
 const NETWORK_MESSAGE = "Không làm được. Kiểm tra mạng rồi thử lại.";
 
@@ -8,7 +9,7 @@ const HTTP_CODES: Record<string, string> = {
   ROOM_NOT_FOUND: "Không tìm thấy phòng. Kiểm tra lại mã, hoặc phòng đã hết hạn.",
   ROOM_FULL: "Phòng đã đủ 2 người.",
   NOT_ENOUGH_WORDS: "Chủ đề này chưa đủ từ. Bạn chọn chủ đề khác nhé.",
-  ALREADY_IN_ROOM: "Bạn đang ở trong một trận khác. Nhập mã của phòng đó để quay lại, hoặc đợi trận kết thúc.",
+  ALREADY_IN_ROOM: "Bạn đang ở trong một trận chưa xong. Bấm “Quay lại phòng” hoặc nhập mã phòng đó để chơi tiếp.",
 };
 
 const HTTP_STATUSES: Record<number, string> = {
@@ -27,7 +28,7 @@ const ACK_CODES: Record<string, string> = {
   OFFLINE: "Mất kết nối nên chưa gửi được. Bạn thử lại nhé.",
   NOT_READY: "Chưa bắt đầu được: cần đủ 2 người đang kết nối và bạn kia đã sẵn sàng.",
   NOT_OWNER: "Chỉ chủ phòng mới bắt đầu được.",
-  NOT_IN_ROOM: "Bạn không còn ở trong phòng này.",
+  NOT_IN_ROOM: NOT_IN_ROOM_MESSAGE,
   ROOM_CLOSED: "Phòng đã đóng.",
   RATE_LIMITED: "Bạn bấm nhanh quá. Đợi vài giây rồi thử lại.",
 };

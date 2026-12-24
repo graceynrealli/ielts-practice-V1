@@ -1,4 +1,4 @@
-import { DUEL_CODE_LENGTH, GHEPCHU_DUEL_RULES, GHEPCHU_RULES, duelJoinSchema, type DuelRoomRef, type GhepChuProgress } from "@ielts/shared";
+import { GHEPCHU_DUEL_RULES, GHEPCHU_RULES, duelJoinSchema, type DuelRoomRef, type GhepChuProgress } from "@ielts/shared";
 import { useEffect, useRef, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 
@@ -8,11 +8,12 @@ import { Text, TextInput } from "../../../text";
 import { game } from "../../../theme";
 import { CloseButton } from "../../word-search-screens";
 import { Button } from "../ui";
+import { extractCode } from "./invite";
 import { BAD_CODE_MESSAGE, httpMessage } from "./messages";
 import { duelStyles, topicName } from "./parts";
 
-/** Create a room or enter a friend's code. */
-export function Lobby({ onRoom, onExit }: { onRoom: (room: DuelRoomRef) => void; onExit: () => void }) {
+/** Create a room, enter a friend's code, or go back to the room this device is still in. */
+export function Lobby({ saved, onRoom, onExit }: { saved: DuelRoomRef | null; onRoom: (room: DuelRoomRef) => void; onExit: () => void }) {
   const [topics, setTopics] = useState<GhepChuProgress["topics"]>([]);
   const [topic, setTopic] = useState<string | null>(null);
   const [size, setSize] = useState<(typeof GHEPCHU_DUEL_RULES.sizes)[number]>(GHEPCHU_DUEL_RULES.sizes[0]);
@@ -67,6 +68,7 @@ export function Lobby({ onRoom, onExit }: { onRoom: (room: DuelRoomRef) => void;
         <Text style={duelStyles.note}>2 người, cùng từ, cùng lúc</Text>
       </View>
       {error && <Text style={duelStyles.alert} accessibilityRole="alert">{error}</Text>}
+      {saved && <Button label={`Quay lại phòng ${saved.code}`} tone="sun" onPress={() => onRoom(saved)} />}
       <View style={duelStyles.card}>
         <Text style={duelStyles.heading}>Chủ đề</Text>
         <View style={styles.topics}>
@@ -98,7 +100,7 @@ export function Lobby({ onRoom, onExit }: { onRoom: (room: DuelRoomRef) => void;
             autoCorrect={false}
             returnKeyType="go"
             value={code}
-            onChangeText={(text) => setCode(text.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, DUEL_CODE_LENGTH))}
+            onChangeText={(text) => setCode(extractCode(text))}
             onSubmitEditing={join}
           />
           <View style={styles.go}>
