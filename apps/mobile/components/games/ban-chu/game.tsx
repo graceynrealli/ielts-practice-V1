@@ -68,7 +68,7 @@ export function BanChuGame({ words, onEnd, onExit }: { words: readonly BanChuWor
   const current = useRef<BanChuState | null>(null);
   const rng = useRef(createRng(Date.now() % 0x7fffffff));
   const touch = useRef<Point | null>(null);
-  const finger = useRef<string | null>(null);
+  const finger = useRef<number | string | null>(null);
   const landedWhilePaused = useRef(false);
   const ended = useRef(false);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
