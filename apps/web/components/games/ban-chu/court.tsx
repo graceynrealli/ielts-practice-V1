@@ -1,10 +1,10 @@
 "use client";
 
 import {
-  BAN_CHU, BAN_CHU_COLORS, BAN_CHU_ROCK, aimDots, aimFromPoint, aimKey, banChuInDanger, boardOffset, bubbleFontSize, cellCenter, courtScale, traceShot,
+  BAN_CHU, BAN_CHU_COLORS, BAN_CHU_ROCK, aimDots, aimFromPoint, aimKey, banChuInDanger, boardOffset, bubbleFontSize, cellCenter, courtScale, squeezeToBubble, traceShot,
   type BanChuBubble, type Point,
 } from "@ielts/shared";
-import { memo, useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import type { BanChuView } from "./use-ban-chu";
 
 const { court, bubble: size } = BAN_CHU;
@@ -17,10 +17,16 @@ const Bubble = memo(({ bubble, x, y, scale, ring }: { bubble: BanChuBubble; x: n
   const look = bubble.word ? BAN_CHU_COLORS[bubble.color] : undefined;
   const { bg, edge, fg } = look ?? BAN_CHU_ROCK;
   const word = bubble.word?.word ?? "";
+  const fontSize = bubbleFontSize(word, scale);
+  const label = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const element = label.current;
+    if (element) element.style.transform = `scaleX(${squeezeToBubble(element.offsetWidth, size.textWidth)})`;
+  }, [word, fontSize]);
   return (
-    <span className="bc-bubble" data-ring={ring} style={{ ...place({ x, y }), background: bg, borderColor: edge, color: fg, fontSize: bubbleFontSize(word, scale) }}>
+    <span className="bc-bubble" data-ring={ring} style={{ ...place({ x, y }), background: bg, borderColor: edge, color: fg, fontSize }}>
       {look && <i aria-hidden="true">{look.symbol}</i>}
-      {word}
+      <span ref={label} className="bc-word">{word}</span>
     </span>
   );
 });
@@ -60,12 +66,16 @@ export const Court = ({ view, onFire, onSwap, onPause }: CourtProps) => {
   useEffect(() => {
     if (!playing) return;
     const onKey = (event: KeyboardEvent): void => {
+      // Browser shortcuts stay with the browser.
+      if (event.ctrlKey || event.altKey || event.metaKey) return;
       const onButton = event.target instanceof HTMLButtonElement || event.target instanceof HTMLAnchorElement;
       // A focused button keeps its own Space and Enter.
       if (onButton && (event.key === " " || event.key === "Enter")) return;
       const command = aimKey(event.key, event.shiftKey, angle ?? STRAIGHT_UP);
       if (!command) return;
       event.preventDefault();
+      // A held key fires and swaps once.
+      if (event.repeat && command.type !== "aim") return;
       if (command.type === "aim") setAngle(command.angle);
       else if (command.type === "fire") onFire(angle ?? STRAIGHT_UP);
       else if (command.type === "swap") onSwap();
@@ -87,7 +97,7 @@ export const Court = ({ view, onFire, onSwap, onPause }: CourtProps) => {
           data-shake={heartLost}
           style={{ width: court.width, height: HEIGHT, transform: `scale(${scale})` }}
           onPointerDown={(e) => {
-            if (!playing) return;
+            if (!playing || e.button !== 0) return;
             e.currentTarget.setPointerCapture(e.pointerId);
             held.current = true;
             aimAt(e);
@@ -127,7 +137,8 @@ export const Court = ({ view, onFire, onSwap, onPause }: CourtProps) => {
             style={place({ x: court.launcher.x + size.colStep * 1.9, y: court.launcher.y })}
             disabled={!state.next || !!state.flight || !playing}
             aria-label={state.next ? `Đổi đạn, đạn kế tiếp: ${state.next.meaningVi}` : "Không còn đạn để đổi"}
-            onPointerDown={(e) => e.stopPropagation()}
+            // Not taking focus keeps Space firing after a click on this button.
+            onPointerDown={(e) => { e.stopPropagation(); e.preventDefault(); }}
             onClick={onSwap}
           >
             <small>Đổi</small>

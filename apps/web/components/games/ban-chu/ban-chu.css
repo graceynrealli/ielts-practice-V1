@@ -22,6 +22,7 @@
 .bc-board { position: absolute; inset: 0; }
 .bc-board[data-intro="true"] { animation: bc-intro .6s ease-out; }
 .bc-bubble { position: absolute; box-sizing: border-box; display: grid; place-content: center; justify-items: center; width: 62px; height: 62px; margin: -31px 0 0 -31px; line-height: 1.1; border: 3px solid; border-radius: 50%; }
+.bc-word { display: inline-block; white-space: nowrap; }
 .bc-bubble i { font-size: 10px; font-style: normal; opacity: .7; }
 .bc-bubble[data-ring="true"] { z-index: 1; box-shadow: 0 0 0 4px var(--card), 0 0 0 8px var(--ink); }
 .bc-ghost { pointer-events: none; }

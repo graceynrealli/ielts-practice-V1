@@ -36,14 +36,18 @@ export const useBanChu = (words: readonly BanChuWord[]) => {
   const flown = useRef(0);
   const fxId = useRef(0);
   const timers = useRef<number[]>([]);
+  const ringTimer = useRef<number>(undefined);
+  const heartTimer = useRef<number>(undefined);
 
   const update = useCallback((next: BanChuView): void => {
     current.current = next;
     setView(next);
   }, []);
 
-  const later = useCallback((ms: number, change: (v: BanChuView) => BanChuView): void => {
-    timers.current.push(window.setTimeout(() => update(change(current.current)), ms));
+  const later = useCallback((ms: number, change: (v: BanChuView) => BanChuView): number => {
+    const timer = window.setTimeout(() => update(change(current.current)), ms);
+    timers.current.push(timer);
+    return timer;
   }, [update]);
 
   const react = useCallback((before: BanChuView, state: BanChuState, events: BanChuEvent[]): BanChuView => {
@@ -62,11 +66,14 @@ export const useBanChu = (words: readonly BanChuWord[]) => {
         next.missed = true;
         next.answerId = event.answerBubbleId;
         playSound("wrong");
-        later(BAN_CHU.miss.hintMs, (v) => ({ ...v, answerId: null }));
+        // An earlier miss must not take this ring away.
+        window.clearTimeout(ringTimer.current);
+        ringTimer.current = later(BAN_CHU.miss.hintMs, (v) => ({ ...v, answerId: null }));
       }
       if (event.type === "deadline" && state.lives) {
         next.heartLost = true;
-        later(BAN_CHU.effects.heartLostMs, (v) => ({ ...v, heartLost: false }));
+        window.clearTimeout(heartTimer.current);
+        heartTimer.current = later(BAN_CHU.effects.heartLostMs, (v) => ({ ...v, heartLost: false }));
       }
     }
     const line = banChuMessage(events);
@@ -125,10 +132,14 @@ export const useBanChu = (words: readonly BanChuWord[]) => {
   }, [update]);
 
   const fire = useCallback((angle: number): void => {
-    if (!current.current.ready) return;
+    const before = current.current;
+    if (!before.ready) return;
+    const state = startShot(before.state, angle);
+    // Refused (a shot is in the air): the distance it has flown must be kept.
+    if (state === before.state) return;
     flown.current = 0;
-    change((s) => startShot(s, angle));
-  }, [change]);
+    update({ ...before, state });
+  }, [update]);
   const swap = useCallback(() => change(swapAmmo), [change]);
   const pause = useCallback(() => change(pauseGame), [change]);
   const resume = useCallback(() => change(resumeGame), [change]);

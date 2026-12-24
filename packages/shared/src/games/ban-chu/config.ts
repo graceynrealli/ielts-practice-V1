@@ -3,7 +3,7 @@ export const BAN_CHU_GAME = "banchu";
 
 export const BAN_CHU = {
   court: { width: 390, top: 96, bottom: 800, launcher: { x: 195, y: 736 }, deadlineY: 611, cancelBelowY: 780, maxCssWidth: 430 },
-  bubble: { radius: 31, colStep: 64, rowStep: 56, stagger: 32, origin: { x: 35, y: 127 }, longRowCols: 6, shortRowCols: 5 },
+  bubble: { radius: 31, textWidth: 56, colStep: 64, rowStep: 56, stagger: 32, origin: { x: 35, y: 127 }, longRowCols: 6, shortRowCols: 5 },
   distance: { hit: 52, cluster: 70, bomb: 140 },
   aim: { minDeg: 12, maxDeg: 168, scanStepDeg: 1.5, maxBounces: 40, dotStart: 20, dotSpacing: 28, dotCount: 20 },
   rows: { start: 5, min: 4, max: 9, keptAfterDeadline: 8, descendEveryMs: 9_000 },

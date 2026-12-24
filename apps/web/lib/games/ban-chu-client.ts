@@ -14,6 +14,8 @@ export const startBanChu = async (): Promise<BanChuRound> => banChuRoundSchema.p
 export const completeBanChu = (roundId: string, correctWordIds: string[], seenWordIds: string[]): Promise<BanChuResult> =>
   call(`rounds/${roundId}/complete`, {
     method: "POST",
+    // The result still arrives when the learner leaves the page while it is being sent.
+    keepalive: true,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ correctWordIds, seenWordIds, tzOffsetMinutes: -new Date().getTimezoneOffset() }),
   });

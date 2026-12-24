@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createRng } from "../core";
 import { BAN_CHU } from "./config";
 import { createBanChuGame, startShot } from "./engine";
-import { aimKey, flightPoint, stepBanChu } from "./play";
+import { aimKey, flightPoint, squeezeToBubble, stepBanChu } from "./play";
 import { banChuXpText } from "./text";
 
 const words = Array.from({ length: 80 }, (_, i) => ({ id: `w${i}`, word: `w${"abcdefghij"[Math.floor(i / 10)]}${"abcdefghij"[i % 10]}`, meaningVi: `nghĩa ${i}` }));
@@ -51,5 +51,12 @@ describe("banChuXpText", () => {
     expect(banChuXpText(base)).toBe("+5 XP (9/20 hôm nay)");
     expect(banChuXpText({ ...base, xpAwarded: 0 })).toBe("+0 XP. Hôm nay bạn đã đạt trần XP từ game.");
     expect(banChuXpText({ ...base, reason: "too_fast" })).toBe("+5 XP (9/20 hôm nay). Một số từ bắn quá nhanh nên chưa được tính.");
+  });
+});
+
+describe("squeezeToBubble", () => {
+  it("narrows only words that are too wide", () => {
+    expect(squeezeToBubble(40, 56)).toBe(1);
+    expect(squeezeToBubble(70, 56)).toBe(0.8);
   });
 });

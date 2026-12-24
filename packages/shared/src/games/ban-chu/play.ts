@@ -37,3 +37,6 @@ export const aimKey = (key: string, shift: boolean, angleDeg: number): AimComman
   if (key === "Escape") return { type: "pause" };
   return null;
 };
+
+/** How much to narrow a word that is wider than its bubble, so letters keep their 11 px height (AC34). */
+export const squeezeToBubble = (textWidth: number, maxWidth: number): number => (textWidth > maxWidth ? maxWidth / textWidth : 1);
