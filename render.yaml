@@ -31,3 +31,6 @@ services:
       # Address of the web app, without a trailing slash.
       - key: WEB_ORIGIN
         sync: false
+      # "true" turns the online Ghép chữ duel on (FEAT-024); off otherwise. See docs/deploy.md, part 8.
+      - key: DUEL_ENABLED
+        sync: false

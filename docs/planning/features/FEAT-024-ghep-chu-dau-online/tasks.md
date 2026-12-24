@@ -85,6 +85,6 @@ Không sang đợt 3 khi một bên của đợt 2 chưa xong. Không bật tín
 - [ ] Như T6; thử trên iPhone qua Expo Go. Android ghi rõ nếu chưa thử.
 
 ## T9: kiểm chéo và tài liệu
-- [ ] Một người web, một người app: trận đủ, rớt mạng, thoát, deploy giữa trận (AC8, AC10); ghi kết quả thật.
-- [ ] `/privacy` (AC13), `docs/deploy.md` (biến mới, tránh deploy giờ đông), `docs/architecture.md`, `.env.example`.
+- [x] Một người web, một người app: trận đủ, rớt mạng, thoát, deploy giữa trận (AC8, AC10); ghi kết quả thật ([kiem-cheo.md](kiem-cheo.md); phía app chạy trong Jest, chưa trên điện thoại).
+- [x] `/privacy` (AC13), `docs/deploy.md` (biến mới, tránh deploy giờ đông), `docs/architecture.md`, `.env.example`.
 - [ ] Bật `DUEL_ENABLED` trên Render do grace quyết.
