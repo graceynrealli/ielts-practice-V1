@@ -98,6 +98,9 @@ const http = () => request(app.getHttpServer());
 const login = async (who: string): Promise<Auth> => ({ Authorization: `Bearer ${((await http().post("/auth/google").send({ idToken: who })).body as { accessToken: string }).accessToken}` });
 const ticketOf = async (auth: Auth): Promise<string> => ((await http().post("/games/duel/ticket").set(auth)).body as { ticket: string }).ticket;
 
+const userIdOf = ({ auth }: { auth: Auth }): string =>
+  (JSON.parse(Buffer.from(auth.Authorization.split(".")[1]!, "base64url").toString()) as { sub: string }).sub;
+
 const until = async <T>(read: () => T | undefined | false): Promise<T> => {
   for (let i = 0; i < 200; i += 1) {
     const value = read();
@@ -181,6 +184,7 @@ describe("duel socket", () => {
     const { a, b } = await started();
     expect(last(a).match!.puzzle).toEqual(last(b).match!.puzzle);
     expect(last(a).match!.total).toBe(WORDS.length);
+    expect(last(a).match!.deadlineAt).toBe(last(b).match!.deadlineAt);
 
     for (let i = 0; i < WORDS.length; i += 1) {
       const word = wordOf(last(a));
@@ -198,6 +202,19 @@ describe("duel socket", () => {
     const [forA, forB] = [last(a), last(b)];
     expect(forA.match!.result).toMatchObject({ winnerSeat: 0, endReason: "finished", xpAwarded: 6, dailyXpToday: 6, dailyCap: 20 });
     expect(forB.match!.result).toMatchObject({ winnerSeat: 0, xpAwarded: 1, dailyXpToday: 1 });
+
+    // Each is known to the other by nickname only, never by the account's name or email.
+    for (const [p, other] of [[a, "b"], [b, "a"]] as const) {
+      expect(p.raw.join()).not.toContain(`Real ${other}`);
+      expect(p.raw.join()).not.toContain(`${other}@example.com`);
+    }
+
+    // Both have met every word; each has learned only the ones they got right.
+    const [idA, idB] = [userIdOf(a), userIdOf(b)];
+    expect((await games.recentWordIds(idA, 80)).sort()).toEqual(pool.map((w) => w.id));
+    expect((await games.recentWordIds(idB, 80)).sort()).toEqual(pool.map((w) => w.id));
+    expect(await games.learnedWordIds(idA)).toHaveLength(WORDS.length);
+    expect(await games.learnedWordIds(idB)).toHaveLength(1);
     expect(forA.players.map((p) => p.score)).toEqual([6, 1]);
     expect(await duels.matchPlayers(forA.match!.matchId)).toHaveLength(2);
   });

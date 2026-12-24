@@ -164,6 +164,15 @@ describe("hints", () => {
     expect(hint(s)).toEqual({ ok: false, code: "NO_HINTS" });
   });
 
+  it("opens no more letters in a word than that word allows, and does not charge the refusal", () => {
+    const s = new Story().lobby();
+    s.do({ type: "start", seat: 0, matchId: "m1", puzzles: puzzles().map((p) => ({ ...p, maxHints: 1 })) });
+    s.do({ type: "tick" }, 3_000);
+    expect(hint(s)).toEqual({ ok: true });
+    expect(hint(s)).toEqual({ ok: false, code: "WORD_LIMIT" });
+    expect(s.room.match!.hintsLeft).toEqual([1, 2]);
+  });
+
   it("charges a hint that has nothing safe to open, so it cannot be used to check an answer", () => {
     const s = new Story().started();
     const probe = () => s.do({ type: "hint", seat: 0, actionId: "p", matchId: "m1", roundIndex: 0, filled: answerOf(s.puzzle()) });
