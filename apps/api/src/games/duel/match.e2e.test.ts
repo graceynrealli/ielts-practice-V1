@@ -268,6 +268,14 @@ describe("duel socket", () => {
     expect(last(a).match).toMatchObject({ matchId: first, status: "completed" });
   });
 
+  it("notices a silently lost connection well within one word", async () => {
+    const auth = await login("a");
+    const ref = (await http().post("/games/duel/rooms").set(auth).send({ size: 10 })).body as DuelRoomRef;
+    const socket = open({ ticket: await ticketOf(auth), roomId: ref.roomId });
+    const beat = await new Promise<{ pingInterval: number; pingTimeout: number }>((resolve) => socket.io.engine.on("handshake", resolve));
+    expect(beat.pingInterval + beat.pingTimeout).toBeLessThanOrEqual(20_000);
+  });
+
   it("lets a new device take over", async () => {
     const { a, roomId } = await lobby();
     const second = await connect(a.auth, roomId);

@@ -10,8 +10,8 @@ export type DuelSocket = {
   disconnect(): unknown;
 };
 
-/** `gone`: no seat in the room any more. `replaced`: another device took over. `left`: the player left. */
-export type DuelSessionStatus = "connecting" | "online" | "offline" | "gone" | "replaced" | "left";
+/** `gone`: no seat in the room any more. `replaced`: another device took over. `left`: the player left. `closed`: the duel is switched off. */
+export type DuelSessionStatus = "connecting" | "online" | "offline" | "gone" | "replaced" | "left" | "closed";
 export type DuelSessionState = { status: DuelSessionStatus; view: DuelView | null; clockOffset: number };
 export type DuelSessionReply = DuelReply | { ok: false; code: "OFFLINE" };
 
@@ -43,7 +43,7 @@ export const createDuelSession = ({ roomId, getTicket, open, onChange, now = Dat
     onChange(state);
   };
 
-  const over = (): boolean => state.status === "gone" || state.status === "replaced" || state.status === "left";
+  const over = (): boolean => state.status === "gone" || state.status === "replaced" || state.status === "left" || state.status === "closed";
 
   const drop = (): void => {
     attempt += 1;
@@ -72,8 +72,11 @@ export const createDuelSession = ({ roomId, getTicket, open, onChange, now = Dat
     let ticket: string;
     try {
       ticket = await getTicket();
-    } catch {
-      if (mine === attempt) lost();
+    } catch (error) {
+      // Every duel endpoint answers 404 while the feature is off.
+      if (mine !== attempt) return;
+      if ((error as { status?: number }).status === 404) end("closed");
+      else lost();
       return;
     }
     if (mine !== attempt) return;

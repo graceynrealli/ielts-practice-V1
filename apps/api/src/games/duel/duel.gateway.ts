@@ -12,6 +12,9 @@ import { TicketService } from "./ticket.service";
 
 const FLOOD_WINDOW_MS = 5_000;
 const FLOOD_LIMIT = 30;
+/** A connection that died without closing is noticed within the two together: well inside one word. */
+const PING_INTERVAL_MS = 8_000;
+const PING_TIMEOUT_MS = 8_000;
 
 type Session = { userId: string; roomId: string; recent: number[] };
 
@@ -30,7 +33,7 @@ const allowedOrigin = (socket: Socket, webOrigin: string): boolean => {
   }
 };
 
-@WebSocketGateway({ namespace: "/duel", transports: ["websocket"] })
+@WebSocketGateway({ namespace: "/duel", transports: ["websocket"], pingInterval: PING_INTERVAL_MS, pingTimeout: PING_TIMEOUT_MS })
 export class DuelGateway implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect {
   private readonly logger = new Logger(DuelGateway.name);
   /** One connection per player: a newer one replaces it. */

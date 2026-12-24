@@ -53,6 +53,13 @@ beforeEach(() => { vi.useFakeTimers(); sockets = []; states = []; tickets = 0; }
 afterEach(() => vi.useRealTimers());
 
 describe("duel session", () => {
+  it("stops trying when the duel is switched off", async () => {
+    make(async () => { throw Object.assign(new Error("not found"), { status: 404 }); }).start();
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(last().status).toBe("closed");
+    expect(states.filter((s) => s.status === "connecting")).toHaveLength(1);
+  });
+
   it("connects with a ticket and keeps the newest state and the server's clock", async () => {
     await online();
     expect(socket().auth).toEqual({ ticket: "t1", roomId: "r1" });
