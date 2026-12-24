@@ -252,10 +252,11 @@ const act = (room: DuelRoom, action: Exclude<DuelAction, { type: "tick" | "recov
     const free = SEATS.find((seat) => !room.players[seat]);
     if (free === undefined || isRunning(room.match)) return fail("ROOM_FULL");
     room.players[free] = newPlayer(action.userId, action.nickname, now);
-    // The last match was against someone else.
+    const other = room.players[otherSeat(free)];
+    // The last match was against someone else, and so was any request to play it again.
+    if (room.match && other) other.ready = other.rematch = false;
     room.match = null;
     // Whoever was away, say sending the code, gets a whole grace period from now.
-    const other = room.players[otherSeat(free)];
     if (other && !other.connected) other.disconnectedAt = now;
     room.expiresAt = now + RULES.roomTtlMs;
     return OK;
@@ -281,7 +282,9 @@ const act = (room: DuelRoom, action: Exclude<DuelAction, { type: "tick" | "recov
       return OK;
     case "rematch":
       if (!room.match || isRunning(room.match)) return fail("NOT_READY");
-      player.rematch = true;
+      // `ready` is what the other one can see: it is how they learn that a rematch was asked for.
+      player.rematch = player.ready = true;
+      refreshStatus(room);
       return OK;
     case "start":
       return start(room, action, now);

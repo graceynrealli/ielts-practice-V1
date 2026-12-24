@@ -3,6 +3,7 @@ import { GHEPCHU_DUEL_RULES as RULES } from "./config";
 import { nextDeadline } from "./engine";
 import { closedRounds, duelScoreOf } from "./state";
 import { answerOf, puzzles, Story } from "./test-fixtures";
+import { viewFor } from "./view";
 
 describe("lobby", () => {
   it("seats a second player and refuses a third", () => {
@@ -220,6 +221,22 @@ describe("result", () => {
     expect(s.do(again)).toEqual({ ok: false, code: "NOT_READY" });
     s.do({ type: "rematch", seat: 1 });
     expect(s.do(again)).toEqual({ ok: true });
+  });
+
+  it("tells the other one that a rematch was asked for", () => {
+    const s = new Story().started(1);
+    play(s, [true], [false]);
+    s.do({ type: "rematch", seat: 1 });
+    expect(viewFor(s.room, 0, s.now).players.map((p) => p.ready)).toEqual([false, true]);
+  });
+
+  it("drops the request once a new opponent takes the other seat", () => {
+    const s = new Story().started(1);
+    play(s, [true], [false]);
+    s.do({ type: "rematch", seat: 0 });
+    s.do({ type: "leave", seat: 1 });
+    s.do({ type: "join", userId: "uc", nickname: "Mầm 3333" });
+    expect(s.room.players[0]).toMatchObject({ ready: false, rematch: false });
   });
 });
 

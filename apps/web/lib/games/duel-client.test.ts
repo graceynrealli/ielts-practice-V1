@@ -57,8 +57,8 @@ describe("the last room of this device", () => {
 });
 
 describe("avatarText", () => {
-  it("tells opponents apart although every nickname starts alike", () => {
-    expect(avatarText("Mầm 4821")).toBe("21");
+  it("draws an avatar as the first letter of the nickname", () => {
+    expect(avatarText("Mầm 4821")).toBe("M");
     expect(avatarText("Bạn")).toBe("B");
   });
 });

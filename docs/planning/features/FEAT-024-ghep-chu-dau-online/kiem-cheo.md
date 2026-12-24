@@ -19,5 +19,3 @@ Ngày 2026-12-24, chạy ở máy local: API thật + PostgreSQL thật, ngườ
 
 ## Việc nhỏ đã biết
 - XP từ game (kể cả đấu) không cộng vào tổng XP ở đầu trang; tổng đó chỉ tính XP bài học, như các game khác.
-- Người kia không được báo khi bạn mời đấu lại (cần sửa hợp đồng API).
-- Ảnh đại diện đối thủ là hai số cuối của biệt danh, khác spec (chữ cái đầu).

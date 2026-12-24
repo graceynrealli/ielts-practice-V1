@@ -82,7 +82,12 @@ export function Result({ view, session, offline, onLeave }: Props) {
       );
     }
     const label = away ? `Chờ ${name} kết nối lại` : asked ? `Chờ ${name} đồng ý` : "Đấu lại";
-    return <Button label={label} tone="mint" disabled={away || asked || offline} onPress={() => void rematch()} />;
+    return (
+      <>
+        {!away && !asked && other?.ready && <Text style={duelStyles.note} accessibilityRole="alert">{`${name} muốn đấu lại!`}</Text>}
+        <Button label={label} tone="mint" disabled={away || asked || offline} onPress={() => void rematch()} />
+      </>
+    );
   };
 
   return (

@@ -24,7 +24,7 @@ export const Result = ({ view, session, online, onLeave, onWaitingRoom }: Result
   const gone = opponentGone(view);
   const outcome = resultText(view);
   const otherSeat = view.you === 0 ? 1 : 0;
-  /** The server does not say who asked for a rematch, so only our own request is shown. */
+  /** The view does not echo our own request back, so it is remembered here. */
   const [asked, setAsked] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [reporting, setReporting] = useState(false);
@@ -70,6 +70,7 @@ export const Result = ({ view, session, online, onLeave, onWaitingRoom }: Result
           </>
         ) : reported !== "blocked" && (
           <>
+            {!asked && other?.connected && other.ready && <p role="status">{other.nickname} muốn đấu lại!</p>}
             <button type="button" className="gc-primary" disabled={!online || asked || !other?.connected} onClick={() => void rematch()}>
               {asked ? "Đã mời đấu lại" : "Đấu lại"}
             </button>

@@ -147,6 +147,11 @@ describe("result", () => {
     expect(finished({ winnerSeat: 1, xpAwarded: 0 })).toContain("Bạn thua rồi");
   });
 
+  it("says when the other one asks for a rematch", () => {
+    expect(finished()).not.toContain("muốn đấu lại");
+    expect(finished({}, { players: [player(0, { score: 1 }), player(1, { nickname: "Mầm 4821", ready: true })] })).toContain("Mầm 4821 muốn đấu lại");
+  });
+
   it("offers the waiting room instead of a rematch once the other one has left", () => {
     const html = finished({ endReason: "left" }, { players: [player(0, { score: 1 }), player(1, { connected: false })] });
     expect(html).toContain("Bạn kia đã rời trận");

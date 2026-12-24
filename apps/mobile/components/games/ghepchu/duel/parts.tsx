@@ -6,8 +6,8 @@ import { game } from "../../../theme";
 
 export const topicName = (topic: string | null): string => (topic ? (VOCAB_TOPIC_LABELS[topic] ?? topic) : "Trộn chủ đề");
 
-/** Every generated nickname starts with "Mầm", so its number tells players apart better than a first letter. */
-export const initialOf = (name: string): string => /\d{2}$/.exec(name)?.[0] ?? name.charAt(0).toUpperCase();
+/** The avatar is the first letter of the nickname (spec section 4). */
+export const initialOf = (name: string): string => name.charAt(0).toUpperCase();
 
 export function Avatar({ name, mine, size = 44 }: { name: string; mine: boolean; size?: number }) {
   return (

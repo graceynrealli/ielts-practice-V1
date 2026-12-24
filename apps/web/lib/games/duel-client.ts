@@ -43,8 +43,8 @@ export const lastRoom = (storage: StorageLike = window.localStorage): string | n
   }
 };
 
-/** Every nickname is "Mầm 1234", so the first letter says nothing: show the end of the number. */
-export const avatarText = (nickname: string): string => /\d{2}$/.exec(nickname)?.[0] ?? nickname.charAt(0);
+/** The avatar is the first letter of the nickname (spec section 4). */
+export const avatarText = (nickname: string): string => nickname.charAt(0).toUpperCase();
 
 /** The page of one room. Opening it joins the room, so it is both the invite link and what survives a reload. */
 export const invitePath = (code: string | null): string =>

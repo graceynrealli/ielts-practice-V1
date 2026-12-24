@@ -1,3 +1,4 @@
+import { initialOf } from "../components/games/ghepchu/duel/parts";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import { Alert, AppState, BackHandler, Share } from "react-native";
@@ -515,6 +516,20 @@ describe("duel match", () => {
     expect(screen.getByLabelText("Chia sẻ link mời")).toBeTruthy();
     await push(view({ players: [player(0), player(1)] }));
     expect(screen.getByText("Phòng chờ")).toBeTruthy();
+  });
+
+  it("says when the opponent asks for a rematch, and still takes our answer", async () => {
+    await playing(finished());
+    expect(screen.queryByText(/muốn đấu lại/)).toBeNull();
+    await push(finished({}, [player(0), player(1, { ready: true })]));
+    expect(screen.getByText("Lá 1234 muốn đấu lại!")).toBeTruthy();
+    await press("Đấu lại");
+    expect(lastSent()).toEqual(["duel:rematch", {}]);
+  });
+
+  it("draws an avatar as the first letter of the nickname", () => {
+    expect(initialOf("Mầm 4821")).toBe("M");
+    expect(initialOf("lá 1234")).toBe("L");
   });
 
   it("holds the rematch while the opponent is reconnecting, and explains a refusal", async () => {
