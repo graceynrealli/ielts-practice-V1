@@ -6,7 +6,10 @@ import { APP_CONFIG, type AppConfig } from "../config";
 import { CMS_STORE, type CmsStore } from "../cms/cms-store";
 import { fillDifficulty } from "./content-tools";
 
-/** How often each API instance re-reads the published lessons, so an instance that did not handle a publish catches up. */
+/**
+ * How often an instance that is serving lessons checks for a publish it did not handle itself. Nothing is asked
+ * while the lessons are unused: an idle database is then left to sleep (Neon bills the hours it is awake).
+ */
 const REFRESH_MS = 30_000;
 
 const sortLessons = (lessons: Lesson[]): Lesson[] =>
@@ -22,6 +25,10 @@ export class LessonsService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(LessonsService.name);
   private lessons: Lesson[];
   private timer: NodeJS.Timeout | undefined;
+  /** Whether the lessons have been read since the last check. */
+  private used = false;
+  /** What the loaded lessons were read at; unset until a load succeeds. */
+  private revision: string | undefined;
   /** Lesson ids already warned about, so the 30s refresh does not repeat the legacy warning. */
   private readonly warnedLegacy = new Set<string>();
 
@@ -37,7 +44,11 @@ export class LessonsService implements OnModuleInit, OnModuleDestroy {
     if (!this.store) return;
     if ((await this.store.listLessons()).length === 0) await this.seed(this.store);
     await this.refresh();
-    this.timer = setInterval(() => void this.refresh(), REFRESH_MS);
+    this.timer = setInterval(() => {
+      if (!this.used) return;
+      this.used = false;
+      void this.refresh();
+    }, REFRESH_MS);
     this.timer.unref();
   }
 
@@ -45,10 +56,16 @@ export class LessonsService implements OnModuleInit, OnModuleDestroy {
     if (this.timer) clearInterval(this.timer);
   }
 
-  /** Reloads the published lessons from the database; on failure keeps the lessons already loaded. */
+  /**
+   * Reloads the published lessons if the database has changed; on failure keeps the lessons already loaded.
+   * Content is large, so only the revision is read when nothing new has been published.
+   */
   async refresh(): Promise<void> {
     if (!this.store) return;
     try {
+      // Read before the content: a publish in between is then seen again by the next check.
+      const revision = await this.store.publishedRevision();
+      if (revision === this.revision) return;
       const published = await this.store.listPublished();
       const parsed = published.flatMap((raw) => {
         const content = this.withDifficulty(raw);
@@ -57,6 +74,7 @@ export class LessonsService implements OnModuleInit, OnModuleDestroy {
         return result.success ? [result.data] : [];
       });
       this.lessons = sortLessons(parsed);
+      this.revision = revision;
     } catch (error) {
       this.logger.error(`Could not refresh lessons: ${error instanceof Error ? error.message : String(error)}`);
     }
@@ -79,16 +97,22 @@ export class LessonsService implements OnModuleInit, OnModuleDestroy {
     return added;
   }
 
+  /** The loaded lessons, noting that someone wants them. */
+  private current(): Lesson[] {
+    this.used = true;
+    return this.lessons;
+  }
+
   findBySlug(slug: string): Lesson | undefined {
-    return this.lessons.find((l) => l.slug === slug);
+    return this.current().find((l) => l.slug === slug);
   }
 
   exists(lessonId: string): boolean {
-    return this.lessons.some((l) => l.id === lessonId);
+    return this.current().some((l) => l.id === lessonId);
   }
 
   findById(lessonId: string): Lesson | undefined {
-    return this.lessons.find((l) => l.id === lessonId);
+    return this.current().find((l) => l.id === lessonId);
   }
 
   /** true when the published lesson has at least one exercise at this difficulty. */
@@ -103,7 +127,7 @@ export class LessonsService implements OnModuleInit, OnModuleDestroy {
 
   /** Lists only lessons whose `tracks` include the requested track, grouped by level and ordered by `order`. */
   roadmap(track: Roadmap["track"]): Roadmap {
-    const inTrack = this.lessons.filter((l) => l.tracks.includes(track));
+    const inTrack = this.current().filter((l) => l.tracks.includes(track));
     const levels = [...new Set(inTrack.map((l) => l.level))].map((level) => ({
       level,
       lessons: inTrack

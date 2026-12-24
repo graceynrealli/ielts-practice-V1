@@ -62,6 +62,8 @@ export type CmsStore = {
   publishVersion(lessonId: string, number: number, at: Date): Promise<VersionRow>;
   /** Content of every published, non-archived lesson, for the public catalog. */
   listPublished(): Promise<unknown[]>;
+  /** A short fingerprint of what listPublished would return: it changes whenever that does, and reads no content. */
+  publishedRevision(): Promise<string>;
 
   listRoles(): Promise<RoleRow[]>;
   getRole(id: string): Promise<RoleRow | null>;
