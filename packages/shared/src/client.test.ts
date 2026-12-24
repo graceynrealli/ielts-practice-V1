@@ -393,3 +393,34 @@ describe("memory round", () => {
     await expect(setup([], null).api.getGameTopics()).rejects.toMatchObject({ status: 401 });
   });
 });
+
+describe("ghép chữ client", () => {
+  const puzzle = { wordId: "w", word: "cat", pos: "n", topic: "animals", exampleEn: "A cat.", maxHints: 1, meaningVi: "con mèo", length: 3, slots: ["c", null, null], tiles: ["a", "t", "z", "q"] };
+
+  it("deals a ván of the chosen size and topic", async () => {
+    const { api, calls } = setup([json({ roundId: "r", game: "ghepchu", hints: 5, puzzles: [puzzle] })]);
+    await expect(api.startGhepChuRound({ size: 15, topic: "animals" })).resolves.toMatchObject({ hints: 5 });
+    expect(JSON.parse(calls[0]!.init!.body as string)).toEqual({ game: "ghepchu", size: 15, topic: "animals" });
+  });
+  it("sends check, hint, reveal, progress and gift to their routes", async () => {
+    const { api, calls } = setup([
+      json({ correct: true, wrongCount: 0, canReveal: false, streak: 1, hints: 5, added: 0 }),
+      json({ position: 1, letter: "a", hints: 4, used: 1, max: 1 }),
+      json({ revealed: true }),
+      json({ hints: 4, hintCap: 10, giftAvailable: true, topics: [] }),
+      json({ hints: 7, added: 3 }),
+    ]);
+    await api.checkGhepChuWord("r 1", { index: 0, letters: ["a", "t"], attempt: 1 });
+    await api.takeGhepChuHint("r 1", { index: 0, filled: [null, null], use: 1 });
+    await api.revealGhepChuWord("r 1", 0);
+    await api.getGhepChuProgress(420);
+    await api.claimGhepChuGift(420);
+    expect(calls.map((c) => c.url.replace("http://api.test", ""))).toEqual([
+      "/games/rounds/r%201/check", "/games/rounds/r%201/hint", "/games/rounds/r%201/reveal", "/games/ghepchu/progress?tzOffsetMinutes=420", "/games/ghepchu/gift",
+    ]);
+  });
+  it("keeps the error code of a refused request", async () => {
+    const { api } = setup([json({ code: "NO_HINTS", message: "NO_HINTS" }, 409)]);
+    await expect(api.takeGhepChuHint("r", { index: 0, filled: [], use: 1 })).rejects.toMatchObject({ status: 409, code: "NO_HINTS" });
+  });
+});
