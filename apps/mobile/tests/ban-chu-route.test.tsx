@@ -6,12 +6,12 @@ const mockApi = { startBanChuRound: jest.fn(), completeBanChuRound: jest.fn(), g
 let mockUser: object | null = { name: "Hoa" };
 jest.mock("../lib/api", () => ({ api: new Proxy({}, { get: (_t, key: string) => mockApi[key as keyof typeof mockApi] }) }));
 jest.mock("../lib/session", () => ({ useSession: () => ({ ready: true, user: mockUser }) }));
-jest.mock("../components/account-section", () => ({ AccountSection: () => { const { Text: T } = require("react-native"); return <T>Đăng nhập Google</T>; } }));
+jest.mock("../components/account-section", () => ({ AccountSection: () => { const { Text: T } = jest.requireActual("react-native"); return <T>Đăng nhập Google</T>; } }));
 jest.mock("expo-router", () => ({ useRouter: () => ({ canGoBack: () => true, back: jest.fn(), replace: jest.fn(), push: jest.fn() }), Stack: { Screen: () => null } }));
 // The court has its own tests; here a press ends the ván.
 jest.mock("../components/games/ban-chu/game", () => ({
   BanChuGame: ({ onEnd }: { onEnd: (end: object) => void }) => {
-    const { Pressable: P, Text: T } = require("react-native");
+    const { Pressable: P, Text: T } = jest.requireActual("react-native");
     return <P onPress={() => onEnd({ phase: "over", lives: 0, score: 0, hits: 0, shots: 0, bestCombo: 0, missed: [], correctWordIds: [], seenWordIds: [] })}><T>Kết thúc ván</T></P>;
   },
 }));

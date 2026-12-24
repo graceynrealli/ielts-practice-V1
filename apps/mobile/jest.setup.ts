@@ -11,8 +11,8 @@ jest.mock("./lib/use-reduce-motion", () => ({ useReduceMotion: () => true }));
 // Bắn chữ: the animation and canvas libraries need their native side. Animations jump to their end.
 jest.mock("react-native-worklets", () => ({ scheduleOnRN: (run: (...args: unknown[]) => void, ...args: unknown[]) => run(...args) }));
 jest.mock("react-native-reanimated", () => {
-  const { View } = require("react-native");
-  const { useRef } = require("react");
+  const { View } = jest.requireActual("react-native");
+  const { useRef } = jest.requireActual("react");
   return {
     __esModule: true,
     default: { View },
