@@ -3,14 +3,12 @@
 import type { GameTopic, WordSearchLevel } from "@ielts/shared";
 import { useCallback, useEffect, useState } from "react";
 import { getTopics, type RoundOptions } from "../../lib/games/client";
-import { GhepChuGame } from "./ghepchu-game";
 import { MemoryGame } from "./memory-game";
 import { RoundRunner } from "./round-runner";
 import { WordSearchGame } from "./wordsearch-game";
 import { WordSearchChooser, WordSearchStatus } from "./wordsearch-screens";
 
 export const MemoryPage = () => <RoundRunner game="memory" title="Lật thẻ" render={(api) => <MemoryGame {...api} />} />;
-export const GhepChuPage = () => <RoundRunner game="ghepchu" title="Ghép chữ" render={(api) => <GhepChuGame {...api} />} />;
 
 export const WordSearchPage = () => {
   const [level, setLevel] = useState<WordSearchLevel>("easy");
