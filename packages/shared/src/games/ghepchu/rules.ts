@@ -15,18 +15,15 @@ export const outcomeOf = (state: WordState): Outcome | null => {
 export const maxHintsFor = (blanks: number): number => Math.max(0, Math.min(GHEPCHU_RULES.hintPerWord, blanks - 1));
 
 /**
- * The first position a hint should open: a blank that is empty or wrong.
+ * The first position a hint should open: a blank that is empty or wrong. Null when at most one such blank
+ * is left, so the learner always places the last letter.
  * `slots` covers the whole word (letter = shown, null = blank); `filled` covers the blanks only, in order.
  */
 export const hintTarget = (word: string, slots: readonly (string | null)[], filled: readonly (string | null)[]): { position: number; letter: string } | null => {
-  let blank = 0;
-  for (const [position, shown] of slots.entries()) {
-    if (shown !== null) continue;
-    const letter = word.charAt(position);
-    if (filled[blank] !== letter) return { position, letter };
-    blank += 1;
-  }
-  return null;
+  const blanks = slots.flatMap((shown, position) => (shown === null ? [position] : []));
+  const open = blanks.filter((position, blank) => filled[blank] !== word.charAt(position));
+  const first = open[0];
+  return first === undefined || open.length < 2 ? null : { position: first, letter: word.charAt(first) };
 };
 
 /** Clean words in a row, counting back from the last finished one. `order` lists word indexes as they were finished. */

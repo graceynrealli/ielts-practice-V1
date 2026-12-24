@@ -7,7 +7,7 @@ import {
 import { LessonsService } from "../../lessons/lessons.service";
 import { STORE, type Store } from "../../store/store";
 import { GAMES_STORE, type GamesStore } from "../games-store";
-import { localDayStart } from "../games.service";
+import { localDayStart } from "../local-day";
 import { learnerLevelOf } from "../learner-level";
 import { isBanChuEnabled } from "./flag";
 

@@ -229,6 +229,8 @@ model GameRound {
   reason      String?
   createdAt   DateTime  @default(now()) @map("created_at")
   completedAt DateTime? @map("completed_at")
+  /// Ghép chữ: progress of each word (FEAT-022).
+  state       Json?
 
   @@index([userId, completedAt])
   @@map("game_rounds")
@@ -253,4 +255,34 @@ model GameConfig {
   updatedAt DateTime @default(now()) @map("updated_at")
 
   @@map("game_config")
+}
+
+/// Ghép chữ "Mở 1 chữ" points (FEAT-022). No row means the starting balance.
+model GameHintWallet {
+  userId      String    @id @map("user_id")
+  balance     Int       @default(5)
+  lastGiftAt  DateTime? @map("last_gift_at")
+  /// The learner's calendar day already claimed.
+  lastGiftDay Int?      @map("last_gift_day")
+
+  @@map("game_hint_wallets")
+}
+
+/// Best stars a learner has on a Ghép chữ topic.
+model GameTopicStars {
+  userId   String @map("user_id")
+  topicKey String @map("topic_key")
+  stars    Int
+
+  @@id([userId, topicKey])
+  @@map("game_topic_stars")
+}
+
+/// Words a learner has built by themselves at least once.
+model GameWordLearned {
+  userId String @map("user_id")
+  wordId String @map("word_id")
+
+  @@id([userId, wordId])
+  @@map("game_words_learned")
 }
