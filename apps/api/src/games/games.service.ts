@@ -1,8 +1,8 @@
 import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { randomUUID } from "node:crypto";
 import {
-  DEFAULT_GAME_XP, MEMORY_WORD_COUNT, applyDailyCap, buildMemoryBoards, buildWordSearch, createRng, gameXpFor,
-  learnerLevelFrom, memoryStage, memoryWordsShown, pickWords, rememberRecent, roundCompleteSchema, roundStartSchema, WORD_SEARCH_LEVELS,
+  BAN_CHU_GAME, DEFAULT_GAME_XP, MEMORY_WORD_COUNT, applyDailyCap, buildMemoryBoards, buildWordSearch, createRng, gameXpFor,
+  memoryStage, memoryWordsShown, pickWords, rememberRecent, roundCompleteSchema, roundStartSchema, WORD_SEARCH_LEVELS,
   type GameWord, type MemoryStyle, type RoundCreated, type RoundResult, type TopicsResult, type WordSearchLevel, type WordSearchRound,
 } from "@ielts/shared";
 import { LessonsService } from "../lessons/lessons.service";
@@ -10,6 +10,7 @@ import { STORE, type Store } from "../store/store";
 import { GameConfigService } from "./game-config.service";
 import { GAMES_STORE, type GamesStore, type RoundRow } from "./games-store";
 import { GhepChuService } from "./ghepchu/service";
+import { learnerLevelOf } from "./learner-level";
 import { localDayStart } from "./local-day";
 import { pickSearchWords } from "./word-search-deal";
 
@@ -41,11 +42,7 @@ export class GamesService {
     if (!parsed.success) throw new BadRequestException("Invalid game");
     const { game, level = DEFAULT_SEARCH_LEVEL, topic } = parsed.data;
     if (game === "ghepchu") return this.ghepChu.start(userId, parsed.data);
-    const [pool, recentIds, progress] = await Promise.all([this.games.listPublishedWords(), this.games.recentWordIds(userId, RECENT_LIMIT), this.store.listProgress(userId)]);
-    const learnerLevel = learnerLevelFrom(progress.flatMap((p) => {
-      const lessonLevel = this.lessons.findById(p.lessonId)?.level;
-      return lessonLevel ? [lessonLevel] : [];
-    }));
+    const [pool, recentIds, learnerLevel] = await Promise.all([this.games.listPublishedWords(), this.games.recentWordIds(userId, RECENT_LIMIT), learnerLevelOf(userId, this.store, this.lessons)]);
     const seed = Math.floor(Math.random() * 0x7fffffff);
     const roundId = randomUUID();
     const deal = { pool, recentIds, learnerLevel, rng: createRng(seed) };
@@ -82,8 +79,10 @@ export class GamesService {
     if (!parsed.success) throw new BadRequestException("Invalid result");
     const input = parsed.data;
     const round = await this.games.getRound(userId, roundId);
-    if (!round) throw new NotFoundException();
+    // Bắn chữ is handed in at its own endpoint.
+    if (!round || round.game === BAN_CHU_GAME) throw new NotFoundException();
     if (round.game === "ghepchu") return this.ghepChu.complete(userId, round, input);
+    const game = round.game;
     const now = new Date();
     const since = localDayStart(now, input.tzOffsetMinutes);
     const words = await this.games.getWordsByIds(round.wordIds);
@@ -92,7 +91,7 @@ export class GamesService {
     const completed = isCompleted(round.game, wordsDone, total);
     // Lật thẻ ends on a clock, so only the pairs really matched need to be plausible.
     const tooFast = input.durationMs < (round.game === "memory" ? wordsDone : total) * MIN_MS_PER_WORD;
-    const earned = completed && !tooFast ? gameXpFor(round.game, { completed, wordsDone }) : 0;
+    const earned = completed && !tooFast ? gameXpFor(game, { completed, wordsDone }) : 0;
     const reason = !completed ? "incomplete" : tooFast ? "too_fast" : null;
     const result = await this.games.completeRound(
       userId, roundId,

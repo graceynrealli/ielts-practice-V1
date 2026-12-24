@@ -1,6 +1,6 @@
 # FEAT-021: Game "Bắn chữ" (bắn bóng từ vựng)
 
-Trạng thái: **grace đã chốt các câu hỏi mở** (mục 9). **Cập nhật 2026-12-23** theo bản thử trên iPhone: trần trôi liên tục, 3 tim, thắng thua, ván 120 giây (Q18 đến Q26). Luật chơi trong `packages/shared` đã theo bản này; web, mobile và API chưa làm.
+Trạng thái: **grace đã chốt các câu hỏi mở** (mục 9). **Cập nhật 2026-12-23** theo bản thử trên iPhone: trần trôi liên tục, 3 tim, thắng thua, ván 120 giây (Q18 đến Q26). Luật chơi trong `packages/shared` đã theo bản này; API đã làm (T07, T08); web và mobile chưa làm.
 Bản mock và ảnh `mock/` là bản **trước** cập nhật, còn 3 chấm trượt và nút chọn thời gian. Chỗ khác nhau thì theo spec này.
 
 Nguồn: [00-yeu-cau.md](00-yeu-cau.md), bản mock https://claude.ai/artifact/4tvh2EFsXr2HnJHohAMrEP (màn "A. Bắn chữ"), `mock/ban-chu.js`, `mock/*.png`. Kế thừa [FEAT-019](../FEAT-019-tro-choi/spec.md) mục 11.
@@ -85,7 +85,7 @@ Người học chủ yếu trình độ thấp, nên chữ phải to, rõ và l�
 
 ### 5.6 Kết thúc, XP, chống gian lận
 - **AC29.** Màn kết thúc hiện "Chiến thắng!" hoặc "Thua rồi" (AC54), điểm, số phát đúng/tổng, chuỗi dài nhất, tối đa 6 từ trượt gần nhất (không trùng, dạng "từ · nghĩa"; không trượt thì ẩn mục này) và "Chơi lại". "Chơi lại" là ván mới, chia lại từ theo AC3.
-- **AC30.** XP: 1 XP cho mỗi **từ khác nhau** bắn đúng, **tối đa 8 XP một ván**, trong trần **20 XP/ngày dùng chung mọi game** (ngày địa phương của người chơi). Thua vẫn được XP của các từ đã bắn đúng (Q25, **chờ grace xác nhận**). Màn kết thúc hiện XP nhận được và thanh XP game hôm nay (Q1). Hết trần vẫn chơi tiếp được.
+- **AC30.** XP: 1 XP cho mỗi **từ khác nhau** bắn đúng, **tối đa 8 XP một ván**, trong trần **20 XP/ngày dùng chung mọi game** (ngày địa phương của người chơi). Thua vẫn được XP của các từ đã bắn đúng (Q25). Màn kết thúc hiện XP nhận được và thanh XP game hôm nay (Q1). Hết trần vẫn chơi tiếp được.
 - **AC31.** XP do server tính. Chỉ tính từ nằm trong lô đã chia cho ván đó, mỗi từ một lần, và không nhiều hơn 1 từ cho mỗi giây thực tế server đo được từ lúc chia ván. Điểm (score) do client tính, chỉ để hiển thị (Q3).
 - **AC32.** Kết quả được nộp khi ván kết thúc (hết giờ hoặc hết tim). Nộp lại cùng một ván không cộng XP lần hai. Ván bỏ dở (thoát, tải lại trang, đóng app) không có XP. Người khác không nộp được kết quả cho ván của mình.
 - **AC33.** Từ được coi là "đã gặp" (để tránh ở ván sau) là từ đã lên nòng hoặc ở ô kế tiếp, không phải cả lô; vẫn nhớ 30 từ gần nhất (Q2).
@@ -192,8 +192,8 @@ Cột cuối là nội dung đã chốt.
 | Q22 | Thời lượng ván? | Mặc định 120 giây; người chơi không chọn và không thấy chỗ đặt; admin đặt là việc sau |
 | Q23 | Báo mất tim? | Có cảnh báo trước và lúc mất tim (AC55, AC56) |
 | Q24 | Chữ thông báo | Rút gọn, grace đã duyệt từng câu (AC1, AC19, AC25, AC27, AC56) |
-| Q25 | Thua có được XP không? | **Đề xuất: có, chờ grace xác nhận** |
-| Q26 | Giảm chuyển động thì trần có trôi không? | **Đề xuất: có (là luật chơi), chờ grace xác nhận** |
+| Q25 | Thua có được XP không? | Có (grace chốt 2026-12-24) |
+| Q26 | Giảm chuyển động thì trần có trôi không? | Có, vì là luật chơi (grace chốt 2026-12-24) |
 
 ## 10. Chưa kiểm chứng
 - Bản thử đã chơi trên iPhone bằng Expo Go (đời máy chưa ghi). grace **chưa xác nhận** trên máy: bản sửa màn nháy, thẻ mất tim, chữ rút gọn.

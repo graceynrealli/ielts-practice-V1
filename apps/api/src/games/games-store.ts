@@ -1,9 +1,12 @@
-import type { GameKind, GameWord, LastGift } from "@ielts/shared";
+import type { BAN_CHU_GAME, GameKind, GameWord, LastGift } from "@ielts/shared";
+
+/** Every game with rows in `game_rounds`; Bắn chữ has its own endpoints, so it is not a GameKind. */
+export type StoredGameKind = GameKind | typeof BAN_CHU_GAME;
 
 export type RoundRow = {
   id: string;
   userId: string;
-  game: GameKind;
+  game: StoredGameKind;
   wordIds: string[];
   seed: number;
   status: "started" | "completed";
@@ -11,6 +14,7 @@ export type RoundRow = {
   xpEarned: number;
   xpAwarded: number;
   reason: string | null;
+  createdAt: Date;
   completedAt: Date | null;
   /** Ghép chữ: what has happened to each word; parsed by the service. */
   state?: unknown;

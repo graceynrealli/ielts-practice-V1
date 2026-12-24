@@ -32,7 +32,7 @@ export class MemoryGamesStore implements GamesStore {
   }
 
   async createRound(row: NewRound): Promise<void> {
-    this.rounds.set(row.id, { ...row, status: "started", wordsDone: 0, xpEarned: 0, xpAwarded: 0, reason: null, completedAt: null });
+    this.rounds.set(row.id, { ...row, status: "started", wordsDone: 0, xpEarned: 0, xpAwarded: 0, reason: null, createdAt: new Date(), completedAt: null });
   }
 
   async getRound(userId: string, roundId: string): Promise<RoundRow | null> {

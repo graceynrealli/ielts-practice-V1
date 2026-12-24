@@ -1,10 +1,11 @@
 import { Injectable, OnModuleDestroy } from "@nestjs/common";
 import { Prisma, PrismaClient } from "@prisma/client";
-import { GHEPCHU_RULES, gameKindSchema, vocabLevelSchema, type GameWord } from "@ielts/shared";
+import { BAN_CHU_GAME, GHEPCHU_RULES, gameKindSchema, vocabLevelSchema, type GameWord } from "@ielts/shared";
 import { z } from "zod";
 import type { GamesStore, HintWallet, NewRound, RoundCompletion, RoundContext, RoundMutation, RoundRow } from "./games-store";
 
 const idsSchema = z.array(z.string());
+const storedGameSchema = z.union([gameKindSchema, z.literal(BAN_CHU_GAME)]);
 
 const WORD_SELECT = { id: true, word: true, meaningVi: true, level: true, topicKey: true, exampleEn: true, pos: true } as const;
 
@@ -136,11 +137,11 @@ export class PrismaGamesStore implements GamesStore, OnModuleDestroy {
     return { balance: row.balance, lastGift: row.lastGiftAt && row.lastGiftDay !== null ? { at: row.lastGiftAt, day: row.lastGiftDay } : null };
   }
 
-  private toRow(row: { id: string; userId: string; game: string; wordIds: unknown; seed: number; status: string; wordsDone: number; xpEarned: number; xpAwarded: number; reason: string | null; completedAt: Date | null; state: unknown }): RoundRow {
+  private toRow(row: { id: string; userId: string; game: string; wordIds: unknown; seed: number; status: string; wordsDone: number; xpEarned: number; xpAwarded: number; reason: string | null; createdAt: Date; completedAt: Date | null; state: unknown }): RoundRow {
     return {
-      id: row.id, userId: row.userId, game: gameKindSchema.parse(row.game), wordIds: idsSchema.parse(row.wordIds), seed: row.seed,
+      id: row.id, userId: row.userId, game: storedGameSchema.parse(row.game), wordIds: idsSchema.parse(row.wordIds), seed: row.seed,
       status: row.status === "completed" ? "completed" : "started", wordsDone: row.wordsDone, xpEarned: row.xpEarned, xpAwarded: row.xpAwarded,
-      reason: row.reason, completedAt: row.completedAt, state: row.state,
+      reason: row.reason, createdAt: row.createdAt, completedAt: row.completedAt, state: row.state,
     };
   }
 }
