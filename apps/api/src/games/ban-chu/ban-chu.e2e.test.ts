@@ -59,12 +59,10 @@ describe("Bắn chữ API", () => {
   beforeEach(async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-12-24T03:00:00Z"));
-    vi.stubEnv("BAN_CHU_ENABLED", "true");
     await build(words(200));
   });
   afterEach(async () => {
     await app.close();
-    vi.unstubAllEnvs();
     vi.useRealTimers();
   });
 
@@ -75,18 +73,12 @@ describe("Bắn chữ API", () => {
   const ids = (round: BanChuRound, count = round.words.length): string[] => round.words.slice(0, count).map((w) => w.id);
   const answer = (round: BanChuRound, count: number) => ({ correctWordIds: ids(round, count), seenWordIds: ids(round, count) });
 
-  it("tells anyone whether the game is on", async () => {
+  it("tells anyone the game is on, with nothing to set on the host", async () => {
     expect((await http().get("/games/ban-chu/config")).body).toEqual({ enabled: true });
-    vi.stubEnv("BAN_CHU_ENABLED", "1");
-    expect((await http().get("/games/ban-chu/config")).body).toEqual({ enabled: false });
   });
   it("needs a login to play", async () => {
     expect((await http().post("/games/ban-chu/rounds")).status).toBe(401);
     expect((await http().post("/games/ban-chu/rounds/x/complete").send({})).status).toBe(401);
-  });
-  it("deals no ván while the game is off", async () => {
-    vi.stubEnv("BAN_CHU_ENABLED", "false");
-    expect((await start()).status).toBe(404);
   });
   it("deals 80 different words and records none as seen yet", async () => {
     const markSeen = vi.spyOn(store, "markSeen");
@@ -152,12 +144,6 @@ describe("Bắn chữ API", () => {
     await complete(round.roundId, { correctWordIds: [], seenWordIds: ids(round, 30) });
     const next = new Set(ids(await deal()));
     expect(ids(round, 30).filter((id) => next.has(id))).toEqual([]);
-  });
-  it("still takes the result after the game is switched off", async () => {
-    const round = await deal();
-    play(60);
-    vi.stubEnv("BAN_CHU_ENABLED", "false");
-    expect((await complete(round.roundId, answer(round, 1))).status).toBe(201);
   });
   it("rejects a malformed result", async () => {
     const round = await deal();

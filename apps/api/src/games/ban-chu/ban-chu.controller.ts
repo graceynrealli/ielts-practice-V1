@@ -2,7 +2,6 @@ import { Body, Controller, Get, Param, Post, Req, UseGuards } from "@nestjs/comm
 import type { BanChuConfig, BanChuResult, BanChuRound } from "@ielts/shared";
 import { JwtAuthGuard, type AuthedRequest } from "../../auth/jwt-auth.guard";
 import { BanChuService } from "./ban-chu.service";
-import { isBanChuEnabled } from "./flag";
 
 const requireUserId = (request: AuthedRequest): string => {
   if (!request.userId) throw new Error("JwtAuthGuard must run before this handler");
@@ -13,10 +12,10 @@ const requireUserId = (request: AuthedRequest): string => {
 export class BanChuController {
   constructor(private readonly banChu: BanChuService) {}
 
-  /** Public, so a signed-out app can still show the entry. */
+  /** Public, and always on: apps already installed ask before showing the entry. */
   @Get("config")
   config(): BanChuConfig {
-    return { enabled: isBanChuEnabled() };
+    return { enabled: true };
   }
 
   @Post("rounds")

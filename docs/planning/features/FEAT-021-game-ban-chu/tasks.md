@@ -27,7 +27,7 @@ Mục này thay **thứ tự ở mục 3**. Mô tả chi tiết từng việc (T
 | 1. API (**đã xong**) | T07, T08 | Store nhận ván `banchu`; 3 endpoint; cờ `BAN_CHU_ENABLED` mặc định tắt | e2e xanh |
 | 2. Web (**đã xong**, hạt nổ dùng CSS thay Canvas) | T12-T16 | Màn bắt đầu, sân chơi, điều khiển, hiệu ứng, thẻ ở `/games` | Chơi được ở máy, 360x640 và màn rộng |
 | 3. App (**đã xong**, chờ thử trên iPhone) | T11 (ADR), T17-T22 | ADR: Reanimated cho bóng, Skia `Atlas` cho hạt (theo bản thử); sân chơi, điều khiển, hiệu ứng, lối vào | grace thử trên iPhone |
-| 4. Bật | T24 ([acceptance.md](acceptance.md)) | Kiểm tay theo AC; grace đặt `BAN_CHU_ENABLED=true` trên Render | Game hiện trên production |
+| 4. Bật | T24 ([acceptance.md](acceptance.md)) | Kiểm tay theo AC (không còn cờ, spec Q31) | Game hiện trên production |
 
 Đợt 2 và 3 làm sau đợt 1. Luật làm theo TDD; reviewer chạy trước mỗi PR.
 
@@ -169,7 +169,7 @@ Luật cho mọi việc R: chỉ di chuyển và tách, không sửa luật, ch�
 
 Refactor đi trước mã Bắn chữ để game mới viết thẳng vào cấu trúc đích. Spike không đạt thì dừng phần mobile và báo grace; web vẫn đi tiếp.
 
-Merge vào main là deploy production: các việc R lên thẳng người dùng nên phải xanh và đã xem tay. Cờ Bắn chữ mặc định tắt.
+Merge vào main là deploy production: các việc R lên thẳng người dùng nên phải xanh và đã xem tay.
 
 ## 4. Rủi ro
 
@@ -195,7 +195,7 @@ Worktree `.claude/worktrees/agent-a36ed2c0bbb0a25ad` (nhánh `feature/feat-019-m
 2. Commit thư mục FEAT-021, `canvas-research.md`, `engine-research.md` (chưa được git theo dõi) trước khi giao việc.
 3. Thử spike T11 trên iPhone, ghi đời máy và cảm nhận.
 4. Duyệt nghĩa đổi ở T10.
-5. Đặt `BAN_CHU_ENABLED=true` trên Render khi T24 đạt; `false` để tắt.
+5. *(Bỏ, spec Q31: không còn cờ bật/tắt.)*
 6. Cho TestFlight: kiểm đã có tài khoản Apple Developer chưa, chưa có thì đăng ký (99 USD/năm); tài khoản Expo; bundle id; OAuth client iOS thêm vào `GOOGLE_CLIENT_ID`; chạy `eas build`, nộp TestFlight.
 7. Kiểm số từ `published` trong DB production (cần ít nhất 50 từ dài 3-8 trong tầm cấp của người học A1).
 

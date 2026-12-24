@@ -243,7 +243,7 @@ export const createApiClient = (options: ApiClientOptions) => {
     /** Public: whether Bắn chữ is switched on. */
     getBanChuConfig: (): Promise<BanChuConfig> => getJson("/games/ban-chu/config", banChuConfigSchema),
 
-    /** 404: the game is off. 409: not enough words. */
+    /** 409: not enough words. */
     startBanChuRound: (): Promise<BanChuRound> => getJson("/games/ban-chu/rounds", banChuRoundSchema, { method: "POST", auth: true }),
 
     completeBanChuRound: (roundId: string, result: BanChuComplete): Promise<BanChuResult> =>

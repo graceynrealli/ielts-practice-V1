@@ -1,9 +1,9 @@
 # FEAT-021: kiểm tay trước khi bật game
 
-Đánh dấu từng dòng. Đạt hết thì đặt `BAN_CHU_ENABLED=true` trên Render.
+Đánh dấu từng dòng. Game đã bật sẵn (Q31), lỗi nào thấy thì ghi lại.
 
 ## Web (màn 360x640 và màn rộng)
-- [ ] `/games` có thẻ Bắn chữ khi cờ bật, không có khi cờ tắt (AC51)
+- [ ] `/games` có thẻ Bắn chữ
 - [ ] Màn bắt đầu: 4 dòng luật, không có đồng hồ (AC1, AC28)
 - [ ] Thấy trọn thanh trên cùng, bảng, bệ bắn, không phải cuộn; chữ trong bóng đọc được (AC34)
 - [ ] Rê chuột, kéo cảm ứng ngắm được; kéo xuống dưới bệ rồi thả thì huỷ (AC13, AC15, AC41)
@@ -20,7 +20,7 @@
 - [ ] Lật thẻ, Ghép chữ, Tìm từ vẫn chơi được
 
 ## iPhone (Expo Go)
-- [ ] Tab Game có Bắn chữ khi cờ bật (AC51)
+- [ ] Tab Game có Bắn chữ
 - [ ] Kéo ngắm, thả bắn; không giật khi nổ (AC45, AC48)
 - [ ] Vuốt mép trái trong ván không thoát game (AC45)
 - [ ] Ra nền, khoá màn hình thì tự tạm dừng (AC46)
