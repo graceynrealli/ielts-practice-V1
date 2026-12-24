@@ -95,6 +95,8 @@ export class MatchService implements OnApplicationBootstrap, OnModuleDestroy {
     const [a, b] = room.players;
     if (seat !== room.ownerSeat) return { ok: false, code: "NOT_OWNER" };
     if (!a || !b) return { ok: false, code: "NOT_READY" };
+    // A block made in this room after they met also ends rematches.
+    if (await this.duels.isBlocked(a.userId, b.userId)) return { ok: false, code: "NOT_READY" };
     const puzzles = await this.dealer.deal(room.settings, [a.userId, b.userId]);
     const done = await this.apply(roomId, { type: "start", seat, matchId: randomUUID(), puzzles });
     return done?.ack ?? { ok: false, code: "NOT_IN_ROOM" };

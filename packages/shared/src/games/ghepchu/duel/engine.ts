@@ -82,7 +82,11 @@ const remove = (room: DuelRoom, seat: Seat, now: number, why: "left" | "disconne
     const played = match.rounds.some((round) => round.submissions.some((s) => s !== null));
     const bothAway = why === "disconnect_timeout" && room.players[stayed]?.connected !== true;
     if (!played || bothAway) endMatch(room, match, now, "cancelled", null);
-    else endMatch(room, match, now, why, stayed, seat);
+    else {
+      // The word the one who stayed had already answered still counts for them.
+      if (match.status === "in_progress" && match.rounds[match.roundIndex]!.submissions[stayed]) match.phase = "reveal";
+      endMatch(room, match, now, why, stayed, seat);
+    }
   }
   room.players[seat] = null;
   if (room.ownerSeat === seat && room.players[otherSeat(seat)]) room.ownerSeat = otherSeat(seat);
@@ -239,6 +243,10 @@ const act = (room: DuelRoom, action: Exclude<DuelAction, { type: "tick" | "recov
     room.players[free] = newPlayer(action.userId, action.nickname, now);
     // The last match was against someone else.
     room.match = null;
+    // Whoever was away, say sending the code, gets a whole grace period from now.
+    const other = room.players[otherSeat(free)];
+    if (other && !other.connected) other.disconnectedAt = now;
+    room.expiresAt = now + RULES.roomTtlMs;
     return OK;
   }
   const player = room.players[action.seat];
@@ -256,6 +264,7 @@ const act = (room: DuelRoom, action: Exclude<DuelAction, { type: "tick" | "recov
       return OK;
     case "ready":
       player.ready = action.ready;
+      if (!isRunning(room.match)) room.expiresAt = now + RULES.roomTtlMs;
       refreshStatus(room);
       return OK;
     case "rematch":

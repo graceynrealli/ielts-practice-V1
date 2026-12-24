@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { GHEPCHU_DUEL_RULES as RULES } from "./config";
 import { nextDeadline } from "./engine";
+import { closedRounds, duelScoreOf } from "./state";
 import { answerOf, puzzles, Story } from "./test-fixtures";
 
 describe("lobby", () => {
@@ -61,6 +62,28 @@ describe("lobby", () => {
     s.do({ type: "connect", seat: 0 });
     s.do({ type: "tick" }, RULES.roomTtlMs);
     expect(s.room.status).toBe("expired");
+  });
+
+  it("gives an absent owner a full grace period from the moment a friend joins", () => {
+    const s = new Story();
+    s.do({ type: "connect", seat: 0 });
+    s.do({ type: "disconnect", seat: 0 });
+    s.do({ type: "join", userId: "ub", nickname: "B" }, RULES.graceMs * 2);
+    s.do({ type: "tick" }, RULES.graceMs - 1);
+    expect(s.room.players[0]).not.toBeNull();
+    expect(s.room.ownerSeat).toBe(0);
+    s.do({ type: "tick" }, 1);
+    expect(s.room.players[0]).toBeNull();
+  });
+
+  it("counts the waiting time again from a join or a ready", () => {
+    const s = new Story();
+    s.do({ type: "connect", seat: 0 });
+    s.do({ type: "join", userId: "ub", nickname: "B" }, RULES.roomTtlMs - 1_000);
+    expect(s.room.expiresAt).toBe(s.now + RULES.roomTtlMs);
+    s.do({ type: "connect", seat: 1 });
+    s.do({ type: "ready", seat: 1, ready: true }, 60_000);
+    expect(s.room.expiresAt).toBe(s.now + RULES.roomTtlMs);
   });
 });
 
@@ -222,6 +245,26 @@ describe("leaving and disconnecting", () => {
     s.do({ type: "disconnect", seat: 1 }, 5_000);
     s.do({ type: "tick" }, RULES.graceMs);
     expect(s.room.match?.status).toBe("cancelled");
+  });
+
+  it("counts the open word the one who stayed had already answered", () => {
+    const s = new Story().started();
+    s.submit(1, true);
+    s.submit(0, false);
+    s.do({ type: "tick" }, RULES.revealMs);
+    s.submit(0, true);
+    s.do({ type: "leave", seat: 1 });
+    expect(duelScoreOf(s.room.match!, 0)).toBe(1);
+    expect(closedRounds(s.room.match!)).toBe(2);
+  });
+
+  it("does not count an open word the one who stayed had not answered", () => {
+    const s = new Story().started();
+    s.submit(0, true);
+    s.submit(1, true);
+    s.do({ type: "tick" }, RULES.revealMs);
+    s.do({ type: "leave", seat: 1 });
+    expect(closedRounds(s.room.match!)).toBe(1);
   });
 });
 

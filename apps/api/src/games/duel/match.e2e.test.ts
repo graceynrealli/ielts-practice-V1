@@ -257,6 +257,17 @@ describe("duel socket", () => {
     expect((await see(a, (v) => v.match?.result)).match!.result).toMatchObject({ winnerSeat: 0, endReason: "left" });
   });
 
+  it("does not start a rematch once one of them has blocked the other", async () => {
+    const { a, b } = await started();
+    for (let i = 0; i < WORDS.length; i += 1) await playWord(a, b);
+    const first = last(a).match!.matchId;
+    await send(a, "duel:rematch");
+    expect((await http().post("/games/duel/reports").set(a.auth).send({ matchId: first, block: true })).status).toBe(204);
+    expect(await send(b, "duel:rematch")).toEqual({ ok: false, code: "NOT_READY" });
+    await pause(100);
+    expect(last(a).match).toMatchObject({ matchId: first, status: "completed" });
+  });
+
   it("lets a new device take over", async () => {
     const { a, roomId } = await lobby();
     const second = await connect(a.auth, roomId);
