@@ -1,6 +1,7 @@
 import type { DuelView } from "@ielts/shared";
 import { describe, expect, it } from "vitest";
-import { builtWord, hintButton, hintProblem, opponentGone, resultText, secondsText, waitingView, xpText } from "./duel-match";
+import { announceXp, builtWord, hintButton, hintProblem, opponentGone, resultText, secondsText, waitingView, xpText } from "./duel-match";
+import { PROGRESS_CHANGED_EVENT } from "../merge-guest";
 
 type Player = DuelView["players"][number];
 type Match = NonNullable<DuelView["match"]>;
@@ -104,3 +105,19 @@ describe("hintProblem", () => {
     expect(hintProblem({ ok: false, code: "NO_HINTS" }, { opened: 0, maxHints: 2 })).toContain("hết gợi ý");
   });
 });
+
+describe("announceXp", () => {
+  const heard = (xpAwarded: number): number => {
+    const target = new EventTarget();
+    let count = 0;
+    target.addEventListener(PROGRESS_CHANGED_EVENT, () => (count += 1));
+    announceXp(result({ xpAwarded }), target);
+    return count;
+  };
+
+  it("has the XP total reloaded only when the match earned some", () => {
+    expect(heard(3)).toBe(1);
+    expect(heard(0)).toBe(0);
+  });
+});
+

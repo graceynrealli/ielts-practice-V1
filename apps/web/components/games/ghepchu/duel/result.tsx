@@ -3,7 +3,7 @@
 import type { DuelSession, DuelView, SoundEvent } from "@ielts/shared";
 import { useEffect, useState } from "react";
 import { duelAckText, roomSeats } from "../../../../lib/games/duel-client";
-import { opponentGone, resultText, xpText } from "../../../../lib/games/duel-match";
+import { announceXp, opponentGone, resultText, xpText } from "../../../../lib/games/duel-match";
 import { playSound, preloadSounds } from "../../../../lib/sound";
 import { speak } from "../../../../lib/speak";
 import { Confetti } from "../../../practice/confetti";
@@ -35,6 +35,8 @@ export const Result = ({ view, session, online, onLeave, onWaitingRoom }: Result
   useEffect(() => {
     if (won) playSound("levelPass");
   }, [won]);
+  // The XP arrives a moment after the result itself.
+  useEffect(() => announceXp(result, window), [result.xpAwarded]);
 
   const rematch = async (): Promise<void> => {
     setProblem(null);

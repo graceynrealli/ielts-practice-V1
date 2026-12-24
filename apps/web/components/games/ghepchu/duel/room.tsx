@@ -68,7 +68,7 @@ const InviteCard = ({ code }: { code: string }) => {
 
 type WaitingProps = { view: DuelView; session: DuelSession; online: boolean; onLeave: () => void };
 
-const WaitingRoom = ({ view, session, online, onLeave }: WaitingProps) => {
+export const WaitingRoom = ({ view, session, online, onLeave }: WaitingProps) => {
   const { me, other, isOwner, canStart } = roomSeats(view);
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
