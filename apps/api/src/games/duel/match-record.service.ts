@@ -14,8 +14,8 @@ const TZ_OFFSET_MINUTES = 420;
 /** What a finished match leaves behind: the record, XP and the words each player met. */
 @Injectable()
 export class MatchRecordService {
-  /** One write per match, whoever asks first; safe to run again after a restart. */
-  private readonly done = new Map<string, Promise<DuelXp[]>>();
+  /** The last match of each room, so that it is written once however often it is asked for. */
+  private readonly done = new Map<string, { matchId: string; xp: Promise<DuelXp[]> }>();
 
   constructor(
     @Inject(DUEL_STORE) private readonly duels: DuelStore,
@@ -23,19 +23,20 @@ export class MatchRecordService {
     @Inject(DUEL_CLOCK) private readonly clock: DuelClock,
   ) {}
 
-  /** XP of each seat. */
+  /** XP of each seat. Safe to run again after a failure or a restart. */
   settle(room: DuelRoom, match: DuelMatch): Promise<DuelXp[]> {
-    const known = this.done.get(match.matchId);
-    if (known) return known;
-    const work = this.write(room, match);
-    this.done.set(match.matchId, work);
-    // A failed write is tried again the next time the room changes.
-    work.catch(() => this.done.delete(match.matchId));
-    return work;
+    const known = this.done.get(room.roomId);
+    if (known?.matchId === match.matchId) return known.xp;
+    const entry = { matchId: match.matchId, xp: this.write(room, match) };
+    this.done.set(room.roomId, entry);
+    entry.xp.catch(() => {
+      if (this.done.get(room.roomId) === entry) this.done.delete(room.roomId);
+    });
+    return entry.xp;
   }
 
-  forget(matchId: string): void {
-    this.done.delete(matchId);
+  forget(roomId: string): void {
+    this.done.delete(roomId);
   }
 
   private async write(room: DuelRoom, match: DuelMatch): Promise<DuelXp[]> {

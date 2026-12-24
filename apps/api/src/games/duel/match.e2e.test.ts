@@ -5,7 +5,7 @@ import { actionId, type DuelReply, type DuelRoomRef, type DuelView, type GameWor
 import type { AddressInfo } from "node:net";
 import { io, type Socket } from "socket.io-client";
 import request from "supertest";
-import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppModule } from "../../app.module";
 import { GOOGLE_VERIFIER } from "../../auth/google-verifier";
 import { CMS_STORE } from "../../cms/cms-store";
@@ -16,6 +16,7 @@ import { GAMES_STORE } from "../games-store";
 import { MemoryGamesStore } from "../memory-games-store";
 import { DUEL_CLOCK, type DuelClock } from "./duel-clock";
 import { DUEL_STORE } from "./duel-store";
+import { MatchService } from "./match.service";
 import { MemoryDuelStore } from "./memory-duel-store";
 
 const WORDS = ["bread", "apple", "lemon", "grape", "pizza", "candy"];
@@ -288,5 +289,69 @@ describe("duel socket", () => {
     clock.time += 5 * 60_000;
     await boot();
     expect((await duels.getRoom(roomId))!.match).toMatchObject({ status: "cancelled", winnerSeat: null });
+  });
+});
+
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+describe("duel socket when things go wrong", () => {
+  it("does not leave a player marked as here when the connection drops at once", async () => {
+    const auth = await login("a");
+    const ref = (await http().post("/games/duel/rooms").set(auth).send({ size: 10 })).body as DuelRoomRef;
+    const ticket = await ticketOf(auth);
+    const read = duels.getRoom.bind(duels);
+    vi.spyOn(duels, "getRoom").mockImplementation(async (id) => { await pause(30); return read(id); });
+    const socket = open({ ticket, roomId: ref.roomId });
+    await until(() => socket.connected);
+    socket.close();
+    await pause(300);
+    expect((await read(ref.roomId))!.players[0]!.connected).toBe(false);
+  });
+
+  it("records a drop even when the database fails once", async () => {
+    const { b, roomId } = await lobby();
+    vi.spyOn(duels, "mutateRoom").mockRejectedValueOnce(new Error("down"));
+    b.socket.close();
+    await pause(100);
+    await clock.advance(2_000);
+    expect((await duels.getRoom(roomId))!.players[1]!.connected).toBe(false);
+  });
+
+  it("tries the timer again after a failure", async () => {
+    const { a } = await started();
+    vi.spyOn(duels, "mutateRoom").mockRejectedValueOnce(new Error("down"));
+    await clock.advance(31_000);
+    await clock.advance(2_000);
+    await see(a, (v) => v.match?.reveal);
+  });
+
+  it("still shows the result when XP cannot be written, and gives the XP later", async () => {
+    const { a, b } = await started();
+    for (let i = 0; i < WORDS.length - 1; i += 1) await playWord(a, b);
+    vi.spyOn(games, "recordFinished").mockRejectedValueOnce(new Error("down"));
+    await playWord(a, b);
+    await see(a, (v) => v.match?.result);
+    await clock.advance(2_000);
+    await see(a, (v) => v.match?.result?.xpAwarded === 6);
+  });
+
+  it("recovers the other rooms when one cannot be read", async () => {
+    const [authA, authB] = [await login("a"), await login("b")];
+    const refs: DuelRoomRef[] = [];
+    for (const auth of [authA, authB]) refs.push((await http().post("/games/duel/rooms").set(auth).send({ size: 10 })).body as DuelRoomRef);
+    await app.close();
+    clock.time += 5_000;
+    vi.spyOn(duels, "mutateRoom").mockRejectedValueOnce(new Error("down"));
+    await boot();
+    await clock.advance(2_000);
+    for (const ref of refs) expect((await duels.getRoom(ref.roomId))!.version).toBeGreaterThan(1);
+  });
+
+  it("does not let an older state replace the timer of a newer one", async () => {
+    const { roomId } = await lobby();
+    const before = (await duels.getRoom(roomId))!;
+    const schedule = vi.spyOn(clock, "schedule");
+    app.get(MatchService).track({ ...before, version: before.version - 1 });
+    expect(schedule).not.toHaveBeenCalled();
   });
 });

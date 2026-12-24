@@ -4,7 +4,7 @@ import { applyHint, initBoard, type GhepChuBoard, type GhepChuLetter } from "../
 
 /** States can arrive out of order around a reconnect: keep the newest one of a room. */
 export const newerView = <T extends { roomId: string; version: number }>(current: T | null, incoming: T): T =>
-  current && current.roomId === incoming.roomId && current.version >= incoming.version ? current : incoming;
+  current && current.roomId === incoming.roomId && current.version > incoming.version ? current : incoming;
 
 /** Add this to the device clock to get the server's. */
 export const clockOffset = (serverNow: string, receivedAt: number): number => Date.parse(serverNow) - receivedAt;

@@ -47,6 +47,15 @@ describe("lobby", () => {
     expect(s.room.players[1]).toBeNull();
   });
 
+  it("keeps the seat of someone waiting alone, say to send the link, until the room expires", () => {
+    const s = new Story();
+    s.do({ type: "connect", seat: 0 });
+    s.do({ type: "disconnect", seat: 0 });
+    s.do({ type: "tick" }, RULES.graceMs + 1);
+    expect(s.room.players[0]).not.toBeNull();
+    expect(nextDeadline(s.room)).toBe(s.room.expiresAt);
+  });
+
   it("expires a room that waits too long", () => {
     const s = new Story();
     s.do({ type: "connect", seat: 0 });
@@ -101,10 +110,13 @@ describe("rounds", () => {
     expect(s.room.match?.phase).toBe("reveal");
   });
 
-  it("does not wait for a disconnected player once the other has submitted", () => {
+  it("keeps the word open for a player who dropped, until both answer or time runs out", () => {
     const s = new Story().started();
     s.do({ type: "disconnect", seat: 1 });
     s.submit(0, true);
+    expect(s.room.match?.phase).toBe("open");
+    s.do({ type: "connect", seat: 1 });
+    s.submit(1, true);
     expect(s.room.match?.phase).toBe("reveal");
   });
 });

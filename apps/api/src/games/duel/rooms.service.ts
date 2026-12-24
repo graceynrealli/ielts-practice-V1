@@ -7,6 +7,7 @@ import { randomInt, randomUUID } from "node:crypto";
 import { GAMES_STORE, type GamesStore } from "../games-store";
 import { DUEL_CLOCK, type DuelClock } from "./duel-clock";
 import { DUEL_STORE, type DuelStore } from "./duel-store";
+import { KeyedQueue } from "./keyed-queue";
 import { MatchService } from "./match.service";
 
 const CODE_TRIES = 5;
@@ -22,6 +23,8 @@ const refOf = ({ roomId, code }: DuelRoom): DuelRoomRef => ({ roomId, code });
 export class RoomsService {
   /** Times of each account's wrong codes. Per account, because every web player arrives from the web server's address. */
   private readonly misses = new Map<string, number[]>();
+  /** One create or join at a time per account, so that a player ends up in one room. */
+  private readonly perUser = new KeyedQueue();
 
   constructor(
     @Inject(DUEL_STORE) private readonly duels: DuelStore,
@@ -34,6 +37,10 @@ export class RoomsService {
     const parsed = duelCreateRoomSchema.safeParse(body);
     if (!parsed.success) throw new BadRequestException("Invalid room");
     const { size, topic = null } = parsed.data;
+    return this.perUser.run(userId, () => this.open(userId, size, topic));
+  }
+
+  private async open(userId: string, size: DuelRoom["settings"]["size"], topic: string | null): Promise<DuelRoomRef> {
     if ((await this.wordsFor(topic)) < GHEPCHU_RULES.minWords) throw conflict("NOT_ENOUGH_WORDS");
     await this.leaveWaitingRoom(userId);
     const nickname = await this.duels.nickname(userId, newNickname());
@@ -47,21 +54,27 @@ export class RoomsService {
     throw new Error("Could not find a free room code");
   }
 
-  async join(userId: string, body: unknown): Promise<DuelRoomRef> {
+  join(userId: string, body: unknown): Promise<DuelRoomRef> {
+    return this.perUser.run(userId, () => this.enter(userId, body));
+  }
+
+  private async enter(userId: string, body: unknown): Promise<DuelRoomRef> {
     const now = this.clock.now();
     const recent = (this.misses.get(userId) ?? []).filter((at) => now - at < MINUTE_MS);
     if (recent.length >= RULES.joinTriesPerMinute) throw new HttpException("Too many wrong codes", HttpStatus.TOO_MANY_REQUESTS);
     const parsed = duelJoinSchema.safeParse(body);
     if (!parsed.success) throw new BadRequestException("Invalid code");
     const found = await this.duels.findRoomByCode(parsed.data.code);
-    const room = found ? await this.matches.apply(found.roomId, { type: "tick" }) : null;
-    if (!room || room.room.status === "closed" || room.room.status === "expired" || (await this.isBlockedIn(userId, room.room))) {
+    const room = found ? (await this.matches.apply(found.roomId, { type: "tick" }))?.room : null;
+    if (!room || room.status === "closed" || room.status === "expired" || (await this.isBlockedIn(userId, room))) {
       this.misses.set(userId, [...recent, now]);
       throw roomNotFound();
     }
-    if (room.room.players.some((p) => p?.userId === userId)) return refOf(room.room);
+    if (room.players.some((p) => p?.userId === userId)) return refOf(room);
+    // Before leaving your own room: a code that cannot be joined must cost nothing.
+    if (room.status === "in_match" || room.players.every((p) => p !== null)) throw conflict("ROOM_FULL");
     await this.leaveWaitingRoom(userId);
-    const joined = await this.matches.apply(room.room.roomId, { type: "join", userId, nickname: await this.duels.nickname(userId, newNickname()) });
+    const joined = await this.matches.apply(room.roomId, { type: "join", userId, nickname: await this.duels.nickname(userId, newNickname()) });
     if (!joined) throw roomNotFound();
     if (!joined.ack.ok) throw conflict(joined.ack.code);
     return refOf(joined.room);

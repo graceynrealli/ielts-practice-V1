@@ -8,7 +8,9 @@ describe("duel client", () => {
   it("ignores an older state of the same room, never of another", () => {
     expect(newerView(view(5), view(4))).toEqual(view(5));
     expect(newerView(view(5), view(6))).toEqual(view(6));
-    expect(newerView(view(5), view(5))).toEqual(view(5));
+    // The same version again is the server filling something in, such as XP.
+    const again = view(5);
+    expect(newerView(view(5), again)).toBe(again);
     expect(newerView(view(5), view(1, "r2"))).toEqual(view(1, "r2"));
     expect(newerView(null, view(1))).toEqual(view(1));
   });

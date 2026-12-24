@@ -338,6 +338,8 @@ model DuelReport {
   reason     String?
   createdAt  DateTime @default(now()) @map("created_at")
 
+  @@index([reporterId])
+  @@index([reportedId])
   @@map("duel_reports")
 }
 

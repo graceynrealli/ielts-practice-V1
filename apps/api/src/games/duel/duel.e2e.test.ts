@@ -4,7 +4,7 @@ import { Test } from "@nestjs/testing";
 import type { DuelRoomRef, GameWord } from "@ielts/shared";
 import { randomUUID } from "node:crypto";
 import request from "supertest";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { AppModule } from "../../app.module";
 import { GOOGLE_VERIFIER } from "../../auth/google-verifier";
 import { CMS_STORE } from "../../cms/cms-store";
@@ -167,5 +167,44 @@ describe("duel switched off", () => {
     expect((await http().get("/games/duel/config").set(a)).body).toEqual({ enabled: false });
     expect((await create(a)).status).toBe(404);
     expect((await http().post("/games/duel/ticket").set(a)).status).toBe(404);
+  });
+});
+
+/** Makes a store call take as long as a real database, so that requests overlap. */
+const slow = (method: "findRoomByCode" | "roomOf"): void => {
+  const real = store[method].bind(store);
+  vi.spyOn(store, method).mockImplementation(async (value: string) => {
+    const read = await real(value);
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    return read;
+  });
+};
+
+describe("requests sent at the same time", () => {
+  it("counts every wrong code", async () => {
+    await boot();
+    const a = await login("a");
+    slow("findRoomByCode");
+    const answers = await Promise.all(Array.from({ length: 30 }, () => join(a, "ZZZZZZ")));
+    expect(answers.filter((res) => res.status === 404)).toHaveLength(10);
+  });
+
+  it("leaves one player in one room", async () => {
+    await boot();
+    const a = await login("a");
+    slow("roomOf");
+    const answers = await Promise.all([create(a), create(a)]);
+    expect(answers.map((res) => res.status)).toEqual([201, 201]);
+    expect(await store.openRoomIds()).toHaveLength(1);
+  });
+
+  it("keeps your waiting room when the code you type is for a full one", async () => {
+    await boot();
+    const [a, b, c] = [await login("a"), await login("b"), await login("c")];
+    const full = (await create(a)).body as DuelRoomRef;
+    await join(b, full.code);
+    const own = (await create(c)).body as DuelRoomRef;
+    expect((await join(c, full.code)).status).toBe(409);
+    expect((await store.getRoom(own.roomId))!.status).toBe("waiting");
   });
 });

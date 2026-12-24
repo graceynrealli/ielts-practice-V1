@@ -1,7 +1,8 @@
 import { Inject, Injectable, Logger, OnApplicationBootstrap, OnModuleDestroy } from "@nestjs/common";
-import { applyDuel, isRunning, nextDeadline, seatOf, viewFor, type DuelAck, type DuelAction, type DuelRoom, type DuelView } from "@ielts/shared";
+import { applyDuel, isRunning, nextDeadline, seatOf, viewFor, type DuelAck, type DuelAction, type DuelMatch, type DuelRoom, type DuelView, type DuelXp } from "@ielts/shared";
 import { randomUUID } from "node:crypto";
 import { APP_CONFIG, type AppConfig } from "../../config";
+import { retryDelay } from "./backoff";
 import { DealService } from "./deal.service";
 import { DUEL_CLOCK, type DuelClock } from "./duel-clock";
 import { DUEL_STORE, type DuelStore } from "./duel-store";
@@ -14,6 +15,9 @@ export type DuelChange = { room: DuelRoom; ack: DuelAck };
 export class MatchService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly logger = new Logger(MatchService.name);
   private readonly timers = new Map<string, () => void>();
+  /** Newest version each open room's timer was set from. */
+  private readonly tracked = new Map<string, number>();
+  private readonly retries = new Set<() => void>();
   private listener: (room: DuelRoom) => Promise<void> = async () => undefined;
   private closing = false;
 
@@ -29,10 +33,27 @@ export class MatchService implements OnApplicationBootstrap, OnModuleDestroy {
   async onApplicationBootstrap(): Promise<void> {
     if (!this.config.duelEnabled) return;
     try {
-      for (const roomId of await this.duels.openRoomIds()) await this.apply(roomId, { type: "recover" });
+      // One by one, so a room that cannot be read does not leave the others without a timer.
+      for (const roomId of await this.duels.openRoomIds()) await this.retrying(() => this.apply(roomId, { type: "recover" }));
     } catch (error) {
       // The rest of the API must start even when rooms cannot be read.
-      this.logger.error("Could not recover duel rooms", error instanceof Error ? error.stack : undefined);
+      this.log("Could not list duel rooms", error);
+    }
+  }
+
+  /** Does `work` now and, if it fails, again later until it succeeds or the server closes. */
+  async retrying(work: () => Promise<unknown>, failures = 0): Promise<void> {
+    if (this.closing) return;
+    try {
+      await work();
+    } catch (error) {
+      this.log("Duel work failed, will try again", error);
+      if (this.closing) return;
+      const cancel = this.clock.schedule(retryDelay(failures + 1), async () => {
+        this.retries.delete(cancel);
+        await this.retrying(work, failures + 1);
+      });
+      this.retries.add(cancel);
     }
   }
 
@@ -43,8 +64,9 @@ export class MatchService implements OnApplicationBootstrap, OnModuleDestroy {
 
   onModuleDestroy(): void {
     this.closing = true;
-    for (const cancel of this.timers.values()) cancel();
+    for (const cancel of [...this.timers.values(), ...this.retries]) cancel();
     this.timers.clear();
+    this.retries.clear();
   }
 
   onChange(listener: (room: DuelRoom) => Promise<void>): void {
@@ -78,10 +100,12 @@ export class MatchService implements OnApplicationBootstrap, OnModuleDestroy {
     return done?.ack ?? { ok: false, code: "NOT_IN_ROOM" };
   }
 
-  /** What one seat is sent. XP is added once the match is over. */
+  /** What one seat is sent. XP is added once the match is over and written. */
   async views(room: DuelRoom): Promise<(userId: string) => DuelView | null> {
     const match = room.match;
-    const xp = match && !isRunning(match) ? await this.records.settle(room, match) : null;
+    let xp: DuelXp[] | null = null;
+    // A failed write must not hide the result; `publish` keeps trying and sends the XP when it has it.
+    if (match && !isRunning(match)) xp = await this.records.settle(room, match).catch(() => null);
     const now = this.clock.now();
     return (userId) => {
       const seat = seatOf(room, userId);
@@ -89,31 +113,72 @@ export class MatchService implements OnApplicationBootstrap, OnModuleDestroy {
     };
   }
 
-  /** Sets the timer for the next thing that happens by itself. */
+  /** Sets the timer for the next thing that happens by itself. A state older than the last one is ignored. */
   track(room: DuelRoom): void {
+    if ((this.tracked.get(room.roomId) ?? 0) > room.version) return;
     this.timers.get(room.roomId)?.();
     this.timers.delete(room.roomId);
     const at = nextDeadline(room);
     if (at === null || this.closing) {
-      if (room.match) this.records.forget(room.match.matchId);
+      this.tracked.delete(room.roomId);
       return;
     }
+    this.tracked.set(room.roomId, room.version);
+    this.schedule(room.roomId, Math.max(0, at - this.clock.now()), 0);
+  }
+
+  private schedule(roomId: string, ms: number, failures: number): void {
     this.timers.set(
-      room.roomId,
-      this.clock.schedule(Math.max(0, at - this.clock.now()), async () => {
-        await this.apply(room.roomId, { type: "tick" }).catch((error: unknown) => this.logger.error("Duel timer failed", error instanceof Error ? error.stack : undefined));
+      roomId,
+      this.clock.schedule(ms, async () => {
+        try {
+          await this.apply(roomId, { type: "tick" });
+        } catch (error) {
+          this.log("Duel timer failed", error);
+          // Nothing else would wake this room up.
+          if (!this.closing) this.schedule(roomId, retryDelay(failures + 1), failures + 1);
+        }
       }),
     );
   }
 
   private async publish(room: DuelRoom): Promise<void> {
-    try {
+    const match = room.match;
+    if (match && !isRunning(match)) {
       // Settle even when nobody is connected to be told.
-      if (room.match && !isRunning(room.match)) await this.records.settle(room, room.match);
+      const settled = await this.records.settle(room, match).then(() => true, () => false);
+      // Keeps the finished match even if the room moves on to another one meanwhile.
+      if (!settled) void this.settleLater(room, match);
+    }
+    await this.tell(room);
+    // Nobody will ask about a closed room again.
+    if (room.status === "closed" || room.status === "expired") this.records.forget(room.roomId);
+  }
+
+  private async settleLater(room: DuelRoom, match: DuelMatch): Promise<void> {
+    let first = true;
+    await this.retrying(async () => {
+      // The attempt in `publish` has only just failed: wait before the next one.
+      if (first) {
+        first = false;
+        throw new Error("Match not settled yet");
+      }
+      await this.records.settle(room, match);
+      const current = await this.duels.getRoom(room.roomId);
+      if (current?.match?.matchId === match.matchId) await this.tell(current);
+    });
+  }
+
+  private async tell(room: DuelRoom): Promise<void> {
+    try {
       await this.listener(room);
     } catch (error) {
       // The change is stored; a failure here must not turn it into an error for the player.
-      this.logger.error("Could not publish a duel room", error instanceof Error ? error.stack : undefined);
+      this.log("Could not publish a duel room", error);
     }
+  }
+
+  private log(message: string, error: unknown): void {
+    this.logger.error(message, error instanceof Error ? error.stack : undefined);
   }
 }

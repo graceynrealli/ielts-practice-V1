@@ -6,6 +6,7 @@ import { duelHandshakeSchema, duelHintSchema, duelReadySchema, duelSubmitSchema,
 import type { Namespace, Socket } from "socket.io";
 import { APP_CONFIG, type AppConfig } from "../../config";
 import { DUEL_STORE, type DuelStore } from "./duel-store";
+import { KeyedQueue } from "./keyed-queue";
 import { MatchService } from "./match.service";
 import { TicketService } from "./ticket.service";
 
@@ -34,6 +35,8 @@ export class DuelGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
   private readonly logger = new Logger(DuelGateway.name);
   /** One connection per player: a newer one replaces it. */
   private readonly sockets = new Map<string, Socket>();
+  /** Connects and disconnects of one player are applied in the order they happened. */
+  private readonly presence = new KeyedQueue();
 
   constructor(
     @Inject(APP_CONFIG) private readonly config: AppConfig,
@@ -52,7 +55,7 @@ export class DuelGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
     this.matches.onChange((room) => this.broadcast(room));
   }
 
-  async handleConnection(socket: Socket): Promise<void> {
+  handleConnection(socket: Socket): Promise<void> {
     const { userId } = sessionOf(socket);
     const older = this.sockets.get(userId);
     this.sockets.set(userId, socket);
@@ -60,21 +63,32 @@ export class DuelGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
       older.emit("duel:replaced");
       older.disconnect(true);
     }
-    await this.safely(async () => {
-      const before = await this.duels.getRoom(sessionOf(socket).roomId);
-      const done = await this.act(socket, (seat) => ({ type: "connect", seat }));
-      // Nothing changed (a takeover): the newcomer still needs the state.
-      if (done && before && done.room.version === before.version) await this.send(socket, done.room);
+    return this.presence.run(userId, async () => {
+      try {
+        const before = await this.duels.getRoom(sessionOf(socket).roomId);
+        const done = await this.act(socket, (seat) => ({ type: "connect", seat }));
+        // Nothing changed (a takeover): the newcomer still needs the state.
+        if (done && before && done.room.version === before.version) await this.send(socket, done.room);
+      } catch (error) {
+        this.logger.error("Duel connection failed", error instanceof Error ? error.stack : undefined);
+        // The client comes back with a new ticket.
+        socket.disconnect(true);
+      }
     });
   }
 
-  async handleDisconnect(socket: Socket): Promise<void> {
+  handleDisconnect(socket: Socket): Promise<void> {
     const { userId } = sessionOf(socket);
-    if (this.sockets.get(userId) !== socket) return;
+    if (this.sockets.get(userId) !== socket) return Promise.resolve();
     this.sockets.delete(userId);
-    // Shutting down drops everyone one by one, which would close the word on whoever goes first; "recover" handles it on start.
-    if (this.matches.stopping) return;
-    await this.safely(() => this.act(socket, (seat) => ({ type: "disconnect", seat })));
+    // Shutting down drops everyone one by one; "recover" handles it on start.
+    if (this.matches.stopping) return Promise.resolve();
+    return this.presence.run(userId, () =>
+      this.matches.retrying(async () => {
+        // Back again before a retry: they are not away.
+        if (!this.sockets.has(userId)) await this.act(socket, (seat) => ({ type: "disconnect", seat }));
+      }),
+    );
   }
 
   @SubscribeMessage("duel:ready")

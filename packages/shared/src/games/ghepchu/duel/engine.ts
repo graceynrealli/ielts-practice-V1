@@ -102,22 +102,22 @@ const reveal = (match: DuelMatch, now: number): void => {
   match.phaseEndsAt = now + RULES.revealMs;
 };
 
-/** Closes the word early once nobody who is here still has to answer. */
-const revealIfAllIn = (room: DuelRoom, now: number): void => {
-  const match = room.match;
-  if (!isRunning(match) || match.status !== "in_progress" || match.phase !== "open") return;
-  const round = match.rounds[match.roundIndex]!;
-  const waiting = SEATS.some((seat) => room.players[seat]?.connected && !round.submissions[seat]);
-  if (!waiting && round.submissions.some((s) => s !== null)) reveal(match, now);
+/**
+ * When an absent player loses the seat, or null. Someone waiting alone before any match keeps it until the room
+ * expires: they have usually just left to send the code to a friend.
+ */
+const graceEnds = (room: DuelRoom, seat: Seat): number | null => {
+  const player = room.players[seat];
+  if (!player || player.connected || player.disconnectedAt === null) return null;
+  if (!room.match && !room.players[otherSeat(seat)]) return null;
+  return player.disconnectedAt + RULES.graceMs;
 };
-
-const graceEnds = (player: DuelPlayer | null): number | null => (player && !player.connected && player.disconnectedAt !== null ? player.disconnectedAt + RULES.graceMs : null);
 
 /** Does whatever time alone has made due. */
 const tick = (room: DuelRoom, now: number): boolean => {
   let changed = false;
   for (const seat of SEATS) {
-    const ends = graceEnds(room.players[seat]);
+    const ends = graceEnds(room, seat);
     // Also after a match: its player list keeps the names for the one still reading the result.
     if (ends !== null && now >= ends) { remove(room, seat, now, "disconnect_timeout"); changed = true; }
   }
@@ -141,7 +141,6 @@ const tick = (room: DuelRoom, now: number): boolean => {
 const recover = (room: DuelRoom, now: number): DuelAck => {
   const match = room.match;
   if (isRunning(match) && now - match.phaseEndsAt > RULES.graceMs) endMatch(room, match, now, "cancelled", null);
-  // Set directly, not through "disconnect": that could close the word on the one still marked as here.
   for (const player of room.players) {
     if (!player) continue;
     player.connected = false;
@@ -208,7 +207,8 @@ const submit = (room: DuelRoom, action: Extract<DuelAction, { type: "submit" }>,
   const puzzle = match.puzzles[match.roundIndex]!;
   if (action.letters.length !== blanksOf(puzzle).length) return fail("INCOMPLETE");
   round.submissions[action.seat] = { actionId: action.actionId, letters: action.letters, correct: isGhepChuSolved(puzzle, puzzle.word, action.letters), ms: now - match.openedAt };
-  revealIfAllIn(room, now);
+  // A player who dropped keeps their time on the word, so it closes early only when both have answered.
+  if (round.submissions.every((one) => one !== null)) reveal(match, now);
   return OK;
 };
 
@@ -250,7 +250,6 @@ const act = (room: DuelRoom, action: Exclude<DuelAction, { type: "tick" | "recov
       return OK;
     case "disconnect":
       if (player.connected) { player.connected = false; player.disconnectedAt = now; }
-      revealIfAllIn(room, now);
       return OK;
     case "leave":
       remove(room, action.seat, now, "left");
@@ -286,7 +285,7 @@ export const applyDuel = (before: DuelRoom, action: DuelAction, now: number): { 
 export const nextDeadline = (room: DuelRoom): number | null => {
   if (!isOpen(room)) return null;
   const match = room.match;
-  const times = room.players.flatMap((player) => graceEnds(player) ?? []);
+  const times = SEATS.flatMap((seat) => graceEnds(room, seat) ?? []);
   if (isRunning(match)) times.push(match.status === "in_progress" && match.phase === "open" ? match.phaseEndsAt + RULES.lagMs : match.phaseEndsAt);
   else times.push(room.expiresAt);
   return Math.min(...times);
