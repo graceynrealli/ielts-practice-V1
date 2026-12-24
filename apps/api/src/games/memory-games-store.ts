@@ -27,8 +27,8 @@ export class MemoryGamesStore implements GamesStore {
     this.seen.set(userId, map);
   }
 
-  async createRound(row: Omit<RoundRow, "status" | "wordsDone" | "xpEarned" | "xpAwarded" | "reason" | "completedAt">): Promise<void> {
-    this.rounds.set(row.id, { ...row, status: "started", wordsDone: 0, xpEarned: 0, xpAwarded: 0, reason: null, completedAt: null });
+  async createRound(row: Omit<RoundRow, "status" | "wordsDone" | "xpEarned" | "xpAwarded" | "reason" | "createdAt" | "completedAt">): Promise<void> {
+    this.rounds.set(row.id, { ...row, status: "started", wordsDone: 0, xpEarned: 0, xpAwarded: 0, reason: null, createdAt: new Date(), completedAt: null });
   }
 
   async getRound(userId: string, roundId: string): Promise<RoundRow | null> {

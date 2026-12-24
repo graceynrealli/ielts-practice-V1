@@ -1,9 +1,12 @@
-import type { GameKind, GameWord } from "@ielts/shared";
+import type { BAN_CHU_GAME, GameKind, GameWord } from "@ielts/shared";
+
+/** Every game with rows in `game_rounds`; Bắn chữ has its own endpoints, so it is not a GameKind. */
+export type StoredGameKind = GameKind | typeof BAN_CHU_GAME;
 
 export type RoundRow = {
   id: string;
   userId: string;
-  game: GameKind;
+  game: StoredGameKind;
   wordIds: string[];
   seed: number;
   status: "started" | "completed";
@@ -11,6 +14,7 @@ export type RoundRow = {
   xpEarned: number;
   xpAwarded: number;
   reason: string | null;
+  createdAt: Date;
   completedAt: Date | null;
 };
 
@@ -30,7 +34,7 @@ export type GamesStore = {
   /** Oldest first. */
   recentWordIds(userId: string, limit: number): Promise<string[]>;
   markSeen(userId: string, wordIds: readonly string[], at: Date): Promise<void>;
-  createRound(row: Omit<RoundRow, "status" | "wordsDone" | "xpEarned" | "xpAwarded" | "reason" | "completedAt">): Promise<void>;
+  createRound(row: Omit<RoundRow, "status" | "wordsDone" | "xpEarned" | "xpAwarded" | "reason" | "createdAt" | "completedAt">): Promise<void>;
   getRound(userId: string, roundId: string): Promise<RoundRow | null>;
   /**
    * One transaction: the first call completes the round, reads the XP already given today from `since`,

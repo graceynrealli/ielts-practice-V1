@@ -1,10 +1,11 @@
 import { Injectable, OnModuleDestroy } from "@nestjs/common";
 import { PrismaClient } from "@prisma/client";
-import { gameKindSchema, vocabLevelSchema, type GameWord } from "@ielts/shared";
+import { BAN_CHU_GAME, gameKindSchema, vocabLevelSchema, type GameWord } from "@ielts/shared";
 import { z } from "zod";
 import type { GamesStore, RoundCompletion, RoundRow } from "./games-store";
 
 const idsSchema = z.array(z.string());
+const storedGameSchema = z.union([gameKindSchema, z.literal(BAN_CHU_GAME)]);
 
 const WORD_SELECT = { id: true, word: true, meaningVi: true, level: true, topicKey: true, exampleEn: true } as const;
 
@@ -43,7 +44,7 @@ export class PrismaGamesStore implements GamesStore, OnModuleDestroy {
     );
   }
 
-  async createRound(row: Omit<RoundRow, "status" | "wordsDone" | "xpEarned" | "xpAwarded" | "reason" | "completedAt">): Promise<void> {
+  async createRound(row: Omit<RoundRow, "status" | "wordsDone" | "xpEarned" | "xpAwarded" | "reason" | "createdAt" | "completedAt">): Promise<void> {
     await this.db.gameRound.create({ data: { id: row.id, userId: row.userId, game: row.game, wordIds: row.wordIds, seed: row.seed } });
   }
 
@@ -69,11 +70,11 @@ export class PrismaGamesStore implements GamesStore, OnModuleDestroy {
     });
   }
 
-  private toRow(row: { id: string; userId: string; game: string; wordIds: unknown; seed: number; status: string; wordsDone: number; xpEarned: number; xpAwarded: number; reason: string | null; completedAt: Date | null }): RoundRow {
+  private toRow(row: { id: string; userId: string; game: string; wordIds: unknown; seed: number; status: string; wordsDone: number; xpEarned: number; xpAwarded: number; reason: string | null; createdAt: Date; completedAt: Date | null }): RoundRow {
     return {
-      id: row.id, userId: row.userId, game: gameKindSchema.parse(row.game), wordIds: idsSchema.parse(row.wordIds), seed: row.seed,
+      id: row.id, userId: row.userId, game: storedGameSchema.parse(row.game), wordIds: idsSchema.parse(row.wordIds), seed: row.seed,
       status: row.status === "completed" ? "completed" : "started", wordsDone: row.wordsDone, xpEarned: row.xpEarned, xpAwarded: row.xpAwarded,
-      reason: row.reason, completedAt: row.completedAt,
+      reason: row.reason, createdAt: row.createdAt, completedAt: row.completedAt,
     };
   }
 }

@@ -12,6 +12,8 @@ import { CMS_STORE } from "./cms/cms-store";
 import { CmsService } from "./cms/cms.service";
 import { PermissionGuard } from "./cms/permission.guard";
 import { PrismaCmsStore } from "./cms/prisma-cms-store";
+import { BanChuController } from "./games/ban-chu/ban-chu.controller";
+import { BanChuService } from "./games/ban-chu/ban-chu.service";
 import { GamesController } from "./games/games.controller";
 import { GAMES_STORE } from "./games/games-store";
 import { GamesService } from "./games/games.service";
@@ -37,7 +39,7 @@ import { STORE } from "./store/store";
       }),
     }),
   ],
-  controllers: [HealthController, AuthController, LessonsController, MeController, AdminController, XpController, GamesController],
+  controllers: [HealthController, AuthController, LessonsController, MeController, AdminController, XpController, GamesController, BanChuController],
   providers: [
     AuthService,
     LessonsService,
@@ -45,6 +47,7 @@ import { STORE } from "./store/store";
     XpConfigService,
     GameConfigService,
     GamesService,
+    BanChuService,
     JwtAuthGuard,
     PermissionGuard,
     { provide: APP_GUARD, useClass: ThrottlerGuard },

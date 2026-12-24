@@ -10,6 +10,33 @@ grace đã chốt thêm (spec mục 9):
 
 **Cập nhật 2026-12-23 (spec Q18-Q26):** đổi luật chơi. Trạng thái: **R01, T01-T06 đã xong theo luật mới** (làm trước R02 nên T01 không còn chờ R02). T11 đã có bản thử (worktree `ielts-practice-spike`, chỉ để tham khảo giao diện), còn thiếu ADR. Các việc khác chưa làm. Admin đặt thời lượng ván: chưa có việc, cần lập kế hoạch riêng.
 
+## 0. Kế hoạch cập nhật 2026-12-24 (grace đã chốt)
+
+Mục này thay **thứ tự ở mục 3**. Mô tả chi tiết từng việc (T07, T08...) vẫn ở mục 2.
+
+### 0.1 Thay đổi so với kế hoạch cũ
+- Trên `main` đã có: luật chơi Bắn chữ (R01, T01-T06). Chưa có API, web, app.
+- Lật thẻ và Tìm từ đã được làm lại (#117, #124), thêm cấu hình game của admin. Phần R02-R06 (gom code ba game cũ) phải lập lại nếu vẫn muốn làm.
+- Đề xuất: **hoãn R02-R06**. Bắn chữ viết vào thư mục riêng `ban-chu/` ở API, web, app; không sửa game đang chạy.
+- Kho từ: 308 từ A1, 86 từ A2; đủ cho lô 80 (T06 đã loại nghĩa trùng trong lô). **T09, T10 không còn chặn** việc bật game, làm sau.
+- App: main đã có lối vào nhiều game, nên Bắn chữ là một mục trong đó (thay Q9).
+
+### 0.2 Các đợt
+| Đợt | Việc | Nội dung | Xong khi |
+|---|---|---|---|
+| 1. API (**đã xong**) | T07, T08 | Store nhận ván `banchu`; 3 endpoint; cờ `BAN_CHU_ENABLED` mặc định tắt | e2e xanh |
+| 2. Web | T12-T16 | Màn bắt đầu, sân chơi, điều khiển, hiệu ứng, thẻ ở `/games` | Chơi được ở máy, 360x640 và màn rộng |
+| 3. App | T11 (ADR), T17-T22 | ADR: Reanimated cho bóng, Skia `Atlas` cho hạt (theo bản thử); sân chơi, điều khiển, hiệu ứng, lối vào | grace thử trên iPhone |
+| 4. Bật | T24 | Kiểm tay theo AC; grace đặt `BAN_CHU_ENABLED=true` trên Render | Game hiện trên production |
+
+Đợt 2 và 3 làm sau đợt 1. Luật làm theo TDD; reviewer chạy trước mỗi PR.
+
+### 0.3 grace đã chốt (2026-12-24)
+- Hoãn R02-R06; Bắn chữ viết vào thư mục riêng `ban-chu/`.
+- Q25, Q26 theo đề xuất; giữ 9 giây một hàng.
+- Mỗi đợt một PR (thay quy tắc mỗi việc một PR ở mục 2).
+- App đợt này thử bằng Expo Go; TestFlight (T23) làm sau.
+
 ## 1. Module game (AC49, AC52)
 
 Toàn bộ phần game nằm trong một module ở mỗi tầng. Trong đó có phần chung và mỗi game một thư mục.
