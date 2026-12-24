@@ -25,9 +25,14 @@ export const MatchScreen = ({ view, session, clockOffset, online, onLeave, onWai
   if (match.result) return <Result key={match.matchId} view={view} session={session} online={online} onLeave={onLeave} onWaitingRoom={onWaitingRoom} />;
   if (!match.puzzle) return <DuelNotice text="Đang mở từ…" />;
   return (
-    <>
-      <Play key={`${match.matchId}:${match.roundIndex}`} view={view} session={session} clockOffset={clockOffset} online={online} onExit={() => setLeaving(true)} />
-      {leaving && <LeaveSheet onStay={() => setLeaving(false)} onLeave={onLeave} />}
-    </>
+    <Play
+      key={`${match.matchId}:${match.roundIndex}`}
+      view={view}
+      session={session}
+      clockOffset={clockOffset}
+      online={online}
+      onExit={() => setLeaving(true)}
+      dialog={leaving && <LeaveSheet onStay={() => setLeaving(false)} onLeave={onLeave} />}
+    />
   );
 };

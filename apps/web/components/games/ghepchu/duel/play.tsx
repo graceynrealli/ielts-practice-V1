@@ -4,7 +4,7 @@ import {
   GHEPCHU_DUEL_RULES as RULES, VOCAB_TOPIC_LABELS, boardFor, filled, filledSlots, isFull, letterAt, place, secondsLeft, unplace,
   type DuelSession, type DuelSessionReply, type DuelView, type GhepChuBoard, type SoundEvent,
 } from "@ielts/shared";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { avatarText, duelAckText, roomSeats } from "../../../../lib/games/duel-client";
 import { builtWord, hintButton, hintProblem } from "../../../../lib/games/duel-match";
 import { playSound, preloadSounds } from "../../../../lib/sound";
@@ -19,10 +19,18 @@ const POS_TEXT: Record<string, string> = { n: "danh từ", v: "động từ", ad
 const HURRY_SECONDS = 5;
 
 type Match = NonNullable<DuelView["match"]>;
-type PlayProps = { view: DuelView; session: DuelSession; clockOffset: number; online: boolean; onExit: () => void };
+type PlayProps = {
+  view: DuelView;
+  session: DuelSession;
+  clockOffset: number;
+  online: boolean;
+  onExit: () => void;
+  /** A dialog over the game. It has to be inside .gc, which covers everything outside it. */
+  dialog: ReactNode;
+};
 
 /** One word of the match (mock screens 4 to 6). Keyed by match and word, so nothing carries over to the next one. */
-export const Play = ({ view, session, clockOffset, online, onExit }: PlayProps) => {
+export const Play = ({ view, session, clockOffset, online, onExit, dialog }: PlayProps) => {
   const now = useNow();
   const match = view.match as Match;
   const puzzle = match.puzzle!;
@@ -75,7 +83,7 @@ export const Play = ({ view, session, clockOffset, online, onExit }: PlayProps) 
   // Typing on a computer: letters take a tile, Backspace gives the last one back, Enter submits.
   useEffect(() => {
     const onKey = (event: globalThis.KeyboardEvent): void => {
-      if (!editable || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (!editable || dialog || event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.key === "Enter") {
         // Enter on a focused button already presses it.
         if (!(event.target instanceof HTMLButtonElement)) submit();
@@ -104,7 +112,7 @@ export const Play = ({ view, session, clockOffset, online, onExit }: PlayProps) 
   };
 
   return (
-    <div className="gc gc-play">
+    <div className="gc gc-play gcd-play">
       {revealed?.answers.find((a) => a.seat === view.you)?.correct && <Confetti />}
       <div className="gc-column">
         <div className="gc-hud">
@@ -178,19 +186,22 @@ export const Play = ({ view, session, clockOffset, online, onExit }: PlayProps) 
             </div>
           ) : (
             <>
-              <button type="button" className="gc-primary" disabled={!editable || !isFull(board)} onClick={submit}>
-                {left === 0 ? "Hết giờ" : isFull(board) ? "Nộp" : "Điền đủ ô rồi nộp"}
-              </button>
-              <div className="gc-tools">
-                <button type="button" className="gc-hint" disabled={!editable || hint.disabled} onClick={askHint}>
-                  💡 Mở 1 chữ<small>{hint.note}</small>
+              <div className="gcd-actions">
+                <button type="button" className="gc-primary" disabled={!editable || !isFull(board)} onClick={submit}>
+                  {left === 0 ? "Hết giờ" : isFull(board) ? "Nộp" : "Điền đủ ô rồi nộp"}
                 </button>
+                <div className="gc-tools">
+                  <button type="button" className="gc-hint" disabled={!editable || hint.disabled} onClick={askHint}>
+                    💡 Mở 1 chữ<small>{hint.note}</small>
+                  </button>
+                </div>
               </div>
-              <p className="gc-note gcd-center">Mỗi từ chỉ nộp 1 lần.</p>
+              <p className="gc-note gcd-center gcd-once">Mỗi từ chỉ nộp 1 lần.</p>
             </>
           )}
         </div>
       </div>
+      {dialog}
     </div>
   );
 };

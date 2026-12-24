@@ -7,6 +7,7 @@ import { waitingView } from "../../../../lib/games/duel-match";
 import { Countdown } from "./countdown";
 import { MatchScreen } from "./match-screen";
 import { DuelNotice } from "./notice";
+import { useDeviceOnline } from "./use-device-online";
 import { useDuelSession } from "./use-duel-session";
 
 const ROOM_MINUTES = GHEPCHU_DUEL_RULES.roomTtlMs / 60_000;
@@ -123,6 +124,7 @@ const WaitingRoom = ({ view, session, online, onLeave }: WaitingProps) => {
 export const Room = ({ roomId, onExit, onTakeOver }: { roomId: string; onExit: () => void; onTakeOver: () => void }) => {
   const { state, session } = useDuelSession(roomId);
   const stage = duelStage(state);
+  const deviceOnline = useDeviceOnline();
   /** The match whose result the player has closed, to wait in the room for someone else. */
   const [dismissed, setDismissed] = useState<string | null>(null);
 
@@ -142,7 +144,7 @@ export const Room = ({ roomId, onExit, onTakeOver }: { roomId: string; onExit: (
   if (stage === "offline") return <DuelNotice mood="worry" text="Chưa kết nối được. Đang thử lại…" onBack={onExit} />;
   const { view } = state;
   if (!view || !session || stage === "connecting" || stage === "left") return <DuelNotice text="Đang vào phòng…" />;
-  const online = state.status === "online";
+  const online = state.status === "online" && deviceOnline;
   if (stage === "countdown") return <Countdown view={view} clockOffset={state.clockOffset} online={online} />;
   const matchId = view.match?.matchId;
   const back = stage === "match" && dismissed === matchId;

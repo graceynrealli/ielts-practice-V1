@@ -65,3 +65,27 @@
 .gcd-reasons { display: flex; flex-direction: column; gap: 10px; }
 .gcd-check { display: flex; align-items: center; gap: 12px; min-height: 48px; }
 .gcd-check input { flex: none; width: 26px; height: 26px; }
+.gcd-actions { display: flex; flex-direction: column; gap: 10px; }
+/* Narrow phones: the number in the nickname matters more than the avatar showing part of it. */
+@media (max-width: 359px) {
+  .gcd-side .gcd-avatar { display: none; }
+}
+/* Short phones: the clock is running, so every letter has to be on screen without scrolling. */
+@media (max-height: 640px) {
+  .gcd-play .gc-hud { padding-top: 8px; }
+  .gcd-play .gcd-scores { padding: 4px 8px; }
+  .gcd-play .gc-board { gap: 6px; padding: 8px 6px 12px; }
+  .gc.gcd-play .gc-slot { min-height: 40px; }
+  .gc.gcd-play .gc-tile { width: 42px; height: 44px; font-size: 22px; }
+  .gcd-play .gc-tray { gap: 6px; }
+  .gcd-play .pr-mascot { display: none; }
+  .gcd-play .gc-bubble { padding: 4px 14px; }
+  .gcd-play .gc-bubble b { font-size: 18px; }
+  .gcd-play .gc-deck { gap: 6px; padding-top: 8px; padding-bottom: 10px; }
+  .gcd-play .gcd-actions { flex-direction: row; }
+  .gcd-play .gcd-actions > * { flex: 1; min-width: 0; }
+  .gc.gcd-play .gcd-actions .gc-primary { min-height: 52px; font-size: 15px; }
+  .gc.gcd-play .gc-answer button { min-height: 40px; }
+  .gcd-play .gcd-once { display: none; }
+  .gcd-play .gcd-lost span { display: none; }
+}
