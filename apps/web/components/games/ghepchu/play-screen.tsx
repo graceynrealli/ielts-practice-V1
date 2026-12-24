@@ -182,36 +182,49 @@ export const PlayScreen = ({ round, finish, isReview, onExit, onReview, onNewRou
         <div className="gc-scene">
           <div className="gc-hill" aria-hidden="true" />
           {toast && <p className="gc-toast" role="status">{toast}</p>}
+          <div className="gc-stage">
+            <div className="gc-board">
+              <p className="gc-kind" aria-live="polite">{[VOCAB_TOPIC_LABELS[puzzle.topic], POS_TEXT[puzzle.pos], `${puzzle.length} chữ cái`].filter(Boolean).join(" · ")}</p>
+              <div className="gc-slots" data-shake={status === "wrong"} style={{ "--n": puzzle.length } as CSSProperties}>
+                {board.slots.map((_, i) => {
+                  const letter = status === "shown" ? puzzle.word.charAt(i) : letterAt(board, i);
+                  return (
+                    <button
+                      key={`${turn.index}-${i}`}
+                      type="button"
+                      className="gc-slot"
+                      data-state={slotState(i)}
+                      data-next={i === nextBlank}
+                      disabled={status !== "playing" || retry !== null || board.slots[i] !== null || board.locked[i]}
+                      aria-label={letter ? `Chữ ${letter}` : `Ô trống ${i + 1}`}
+                      onClick={() => setTurn({ ...turn, board: unplace(board, i) })}
+                    >
+                      {letter}
+                    </button>
+                  );
+                })}
+              </div>
+              {!dead && !over && status !== "wrong" && (
+                  <div className="gc-tray">
+                    {board.tiles.map((letter, t) => (
+                      <button key={`${turn.index}-${t}`} type="button" className="gc-tile" disabled={board.placed.includes(t) || status !== "playing" || retry !== null} onClick={() => put(t)}>
+                        {letter}
+                      </button>
+                    ))}
+                  </div>
+              )}
+            </div>
+            <Garden outcomes={outcomes} total={puzzles.length} current={turn.index} />
+          </div>
           <div className="gc-speak">
-            <Mascot mood={status === "right" ? "cheer" : status === "wrong" || status === "shown" ? "sad" : "happy"} size={72} />
+            <Mascot mood={status === "right" ? "cheer" : status === "wrong" || status === "shown" ? "sad" : "happy"} size={56} />
             <div className="gc-bubble" aria-live="polite">
-              <small>{[VOCAB_TOPIC_LABELS[puzzle.topic], POS_TEXT[puzzle.pos], `${puzzle.length} chữ cái`].filter(Boolean).join(" · ")}</small>
               <b>{puzzle.meaningVi}</b>
               {turn.example && !over && <p>{puzzle.exampleEn.replace(new RegExp(puzzle.word, "gi"), "_____")}</p>}
             </div>
           </div>
-          <Garden outcomes={outcomes} total={puzzles.length} current={turn.index} />
         </div>
         <div className="gc-deck">
-          <div className="gc-slots" data-shake={status === "wrong"} style={{ "--n": puzzle.length } as CSSProperties}>
-            {board.slots.map((_, i) => {
-              const letter = status === "shown" ? puzzle.word.charAt(i) : letterAt(board, i);
-              return (
-                <button
-                  key={`${turn.index}-${i}`}
-                  type="button"
-                  className="gc-slot"
-                  data-state={slotState(i)}
-                  data-next={i === nextBlank}
-                  disabled={status !== "playing" || retry !== null || board.slots[i] !== null || board.locked[i]}
-                  aria-label={letter ? `Chữ ${letter}` : `Ô trống ${i + 1}`}
-                  onClick={() => setTurn({ ...turn, board: unplace(board, i) })}
-                >
-                  {letter}
-                </button>
-              );
-            })}
-          </div>
           {dead ? (
             <>
               <p className="gc-msg" role="alert">Ván này không còn chơi tiếp được.</p>
@@ -249,13 +262,6 @@ export const PlayScreen = ({ round, finish, isReview, onExit, onReview, onNewRou
                     💡 Mở 1 chữ<small>{noHintLeft ? "Phần còn lại tự ghép" : `Còn ${puzzle.maxHints - turn.hintsUsed} lần`}</small>
                   </button>
                 )}
-              </div>
-              <div className="gc-tray">
-                {board.tiles.map((letter, t) => (
-                  <button key={`${turn.index}-${t}`} type="button" className="gc-tile" disabled={board.placed.includes(t) || status !== "playing" || retry !== null} onClick={() => put(t)}>
-                    {letter}
-                  </button>
-                ))}
               </div>
               {turn.wrong >= GHEPCHU_RULES.revealAfterWrong && status === "playing" && retry === null && <button type="button" onClick={reveal}>Xem đáp án (từ này không có XP)</button>}
             </>

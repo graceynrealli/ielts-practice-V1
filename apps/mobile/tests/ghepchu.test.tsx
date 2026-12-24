@@ -202,4 +202,12 @@ describe("ghép chữ screen", () => {
     await press("Về bản đồ");
     expect(screen.getByLabelText("Trộn tất cả")).toBeTruthy();
   });
+
+  it("puts the letters on top and the meaning just above the helpers", async () => {
+    await start();
+    const tree = JSON.stringify(screen.toJSON());
+    const order = ["3 chữ cái", "Ô trống 2", "Chọn chữ a", "Cây 1:", "con mèo", "Mở 1 chữ"].map((text) => tree.indexOf(text));
+    expect(order).not.toContain(-1);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+  });
 });
