@@ -24,6 +24,11 @@ export default function GamesScreen() {
               <GameButton label="Chơi Lật thẻ" onPress={() => router.push("/games/memory")} />
             </GameCard>
             <GameCard style={styles.card}>
+              <Text style={styles.name}>🌱 Ghép chữ</Text>
+              <Text style={styles.body}>Đọc nghĩa, ghép từng chữ cái thành từ tiếng Anh và trồng cả khu vườn.</Text>
+              <GameButton label="Chơi Ghép chữ" onPress={() => router.push("/games/ghep-chu")} />
+            </GameCard>
+            <GameCard style={styles.card}>
               <Text style={styles.name}>🔎 Tìm từ</Text>
               <Text style={styles.body}>Đọc nghĩa tiếng Việt, khoanh từ tiếng Anh trong bảng chữ.</Text>
               <GameButton label="Chơi Tìm từ" onPress={() => router.push("/games/tim-tu")} />

@@ -40,6 +40,20 @@ import {
   type BanChuRound,
 } from "./games/ban-chu/api";
 import type { WordSearchLevel } from "./games/wordsearch/levels";
+import {
+  ghepChuCheckResultSchema,
+  ghepChuGiftResultSchema,
+  ghepChuHintResultSchema,
+  ghepChuProgressSchema,
+  ghepChuRevealResultSchema,
+  ghepChuRoundSchema,
+  type GhepChuGiftResult,
+  type GhepChuHint,
+  type GhepChuHintResult,
+  type GhepChuProgress,
+  type GhepChuRound,
+  type RoundCheckResult,
+} from "./games/ghepchu/api";
 import { lessonSchema, type Lesson } from "./lesson";
 import { xpValuesSchema, type XpValues } from "./xp";
 import type { Track } from "./index";
@@ -48,6 +62,8 @@ export class ApiError extends Error {
   constructor(
     readonly status: number,
     message: string,
+    /** The `code` of the error body, when the API sends one. */
+    readonly code?: string,
   ) {
     super(message);
     this.name = "ApiError";
@@ -141,7 +157,8 @@ export const createApiClient = (options: ApiClientOptions) => {
       res = await send(path, opts, next.accessToken);
     }
     if (res.ok || (allow404 && res.status === 404)) return res;
-    throw new ApiError(res.status, `API ${path} responded ${res.status}`);
+    const body = (await res.json().catch(() => null)) as { code?: unknown } | null;
+    throw new ApiError(res.status, `API ${path} responded ${res.status}`, typeof body?.code === "string" ? body.code : undefined);
   };
 
   const getJson = async <T>(path: string, schema: ZodType<T, ZodTypeDef, unknown>, opts: RequestOptions = {}): Promise<T> =>
@@ -202,6 +219,21 @@ export const createApiClient = (options: ApiClientOptions) => {
         body: { game: "wordsearch", level: options.level, topic: options.topic ?? undefined },
         auth: true,
       }),
+
+    /** Leave `topic` out to mix every topic; `reviewOf` deals the weak words of a finished ván instead. */
+    startGhepChuRound: (options: { size?: number; topic?: string; reviewOf?: string } = {}): Promise<GhepChuRound> =>
+      getJson("/games/rounds", ghepChuRoundSchema, { method: "POST", body: { game: "ghepchu", ...options }, auth: true }),
+    checkGhepChuWord: (roundId: string, check: { index: number; letters: string[]; attempt: number }): Promise<RoundCheckResult> =>
+      getJson(`/games/rounds/${encodeURIComponent(roundId)}/check`, ghepChuCheckResultSchema, { method: "POST", body: check, auth: true }),
+    takeGhepChuHint: (roundId: string, hint: GhepChuHint): Promise<GhepChuHintResult> =>
+      getJson(`/games/rounds/${encodeURIComponent(roundId)}/hint`, ghepChuHintResultSchema, { method: "POST", body: hint, auth: true }),
+    revealGhepChuWord: async (roundId: string, index: number): Promise<void> => {
+      await getJson(`/games/rounds/${encodeURIComponent(roundId)}/reveal`, ghepChuRevealResultSchema, { method: "POST", body: { index }, auth: true });
+    },
+    getGhepChuProgress: (tzOffsetMinutes: number): Promise<GhepChuProgress> =>
+      getJson(`/games/ghepchu/progress${query({ tzOffsetMinutes })}`, ghepChuProgressSchema, { auth: true }),
+    claimGhepChuGift: (tzOffsetMinutes: number): Promise<GhepChuGiftResult> =>
+      getJson("/games/ghepchu/gift", ghepChuGiftResultSchema, { method: "POST", body: { tzOffsetMinutes }, auth: true }),
 
     getGameTopics: async (): Promise<GameTopic[]> => (await getJson("/games/topics", topicsResultSchema, { auth: true })).topics,
 
