@@ -15,7 +15,7 @@ export const LostOverlay = ({ view, clockOffset }: { view: DuelView; clockOffset
   return (
     <div className="gcd-lost" role="status">
       <b>Bạn kia mất kết nối. Giữ chỗ {secondsLeft(other.graceEndsAt, clockOffset, now)} giây.</b>
-      <span>Quá giờ thì bạn thắng. Nếu chưa ai nộp từ nào thì trận được huỷ.</span>
+      <span>Quá giờ thì bạn thắng. Trận được huỷ nếu chưa ai nộp từ nào hoặc do máy chủ gặp lỗi.</span>
     </div>
   );
 };

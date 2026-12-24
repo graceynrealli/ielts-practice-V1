@@ -1,6 +1,7 @@
 "use client";
 
 import { secondsLeft, type DuelView } from "@ielts/shared";
+import { useEffect } from "react";
 import { roomSeats } from "../../../../lib/games/duel-client";
 import { builtWord, secondsText } from "../../../../lib/games/duel-match";
 import { speak } from "../../../../lib/speak";
@@ -12,6 +13,11 @@ type Match = NonNullable<DuelView["match"]>;
 export const Reveal = ({ view, clockOffset }: { view: DuelView; clockOffset: number }) => {
   const now = useNow();
   const { reveal, puzzle, deadlineAt, roundIndex, total } = view.match as Match;
+  // Said aloud once, as in the single-player game; this respects the sound setting.
+  const word = reveal?.word;
+  useEffect(() => {
+    if (word) speak(word);
+  }, [word]);
   if (!reveal || !puzzle) return null;
   const { me, other } = roomSeats(view);
   const rows = [me, other].flatMap((player) => {

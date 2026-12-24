@@ -176,7 +176,7 @@ export const Play = ({ view, session, clockOffset, online, onExit, dialog }: Pla
           </div>
         </div>
         <div className="gc-deck">
-          {problem && <p className="gc-msg" role="alert">{problem}</p>}
+          {problem && !own && !revealed && <p className="gc-msg" role="alert">{problem}</p>}
           {revealed ? (
             <Reveal view={view} clockOffset={clockOffset} />
           ) : own ? (
