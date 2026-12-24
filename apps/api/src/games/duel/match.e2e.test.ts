@@ -1,7 +1,9 @@
 import "reflect-metadata";
 import type { INestApplication } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
-import { actionId, type DuelReply, type DuelRoomRef, type DuelView, type GameWord } from "@ielts/shared";
+import {
+  actionId, createDuelSession, type DuelReply, type DuelRoomRef, type DuelSession, type DuelSessionState, type DuelSocket, type DuelView, type GameWord,
+} from "@ielts/shared";
 import type { AddressInfo } from "node:net";
 import { io, type Socket } from "socket.io-client";
 import request from "supertest";
@@ -373,4 +375,166 @@ describe("duel socket when things go wrong", () => {
     app.get(MatchService).track({ ...before, version: before.version - 1 });
     expect(schedule).not.toHaveBeenCalled();
   });
+});
+
+/** The session web and app both run on, against the real gateway: each flow of the duel from the player's side. */
+describe("duel flows through the shared client", () => {
+  type Client = { auth: Auth; session: DuelSession; state: () => DuelSessionState; sockets: Socket[] };
+  const clients: Client[] = [];
+  afterEach(() => { for (const client of clients.splice(0)) client.session.stop(); });
+
+  const client = async (auth: Auth, roomId: string): Promise<Client> => {
+    let state: DuelSessionState = { status: "connecting", view: null, clockOffset: 0 };
+    const opened: Socket[] = [];
+    const session = createDuelSession({
+      roomId,
+      getTicket: async () => {
+        const res = await http().post("/games/duel/ticket").set(auth);
+        if (res.status >= 300) throw Object.assign(new Error("no ticket"), { status: res.status });
+        return (res.body as { ticket: string }).ticket;
+      },
+      open: (handshake) => {
+        const socket = open(handshake);
+        opened.push(socket);
+        return socket as unknown as DuelSocket;
+      },
+      onChange: (next) => { state = next; },
+    });
+    const made = { auth, session, state: () => state, sockets: opened };
+    clients.push(made);
+    session.start();
+    await until(() => state.status === "online");
+    return made;
+  };
+
+  /** Reconnecting waits a real second or more. */
+  const eventually = (test: () => unknown) => vi.waitFor(() => expect(test()).toBeTruthy(), { timeout: 8_000, interval: 20 });
+  const matchOf = (c: Client) => c.state().view?.match;
+  const onWord = (c: Client, index: number) => eventually(() => c.state().status === "online" && matchOf(c)?.phase === "open" && matchOf(c)?.roundIndex === index && matchOf(c)?.puzzle);
+
+  const room = async () => {
+    const [authA, authB] = [await login("a"), await login("b")];
+    const ref = (await http().post("/games/duel/rooms").set(authA).send({ size: 10 })).body as DuelRoomRef;
+    await http().post("/games/duel/rooms/join").set(authB).send({ code: ref.code });
+    return { a: await client(authA, ref.roomId), b: await client(authB, ref.roomId), ref };
+  };
+
+  const playing = async () => {
+    const made = await room();
+    expect(await made.b.session.ready(true)).toEqual({ ok: true });
+    expect(await made.a.session.startMatch()).toEqual({ ok: true });
+    await eventually(() => matchOf(made.a)?.status === "countdown" && matchOf(made.b)?.status === "countdown");
+    await clock.advance(3_000);
+    await onWord(made.a, 0);
+    await onWord(made.b, 0);
+    return made;
+  };
+
+  const lettersFor = (c: Client, correct: boolean): string[] => {
+    const { slots, meaningVi } = matchOf(c)!.puzzle!;
+    const word = WORDS[Number(meaningVi.replace("nghĩa ", ""))]!;
+    return [...word].filter((_, i) => slots[i] === null).map((letter) => (correct ? letter : "z"));
+  };
+
+  /** A answers right, B wrong; both end up on the next word, or on the result. */
+  const word = async (a: Client, b: Client) => {
+    const index = matchOf(a)!.roundIndex;
+    expect(await a.session.submit(lettersFor(a, true))).toEqual({ ok: true });
+    expect(await b.session.submit(lettersFor(b, false))).toEqual({ ok: true });
+    await eventually(() => matchOf(a)?.reveal && matchOf(b)?.reveal);
+    await clock.advance(3_000);
+    await eventually(() => [a, b].every((c) => matchOf(c)?.status === "completed" || matchOf(c)?.roundIndex === index + 1));
+  };
+
+  const drop = (c: Client) => c.sockets[c.sockets.length - 1]!.io.engine.close();
+
+  it("plays from the waiting room to the result, with a hint, then a rematch", async () => {
+    const { a, b } = await playing();
+    expect(await a.session.hint(matchOf(a)!.puzzle!.slots.filter((slot) => slot === null).map(() => null))).toEqual({ ok: true });
+    await eventually(() => matchOf(a)!.openedHints.length === 1);
+    expect(matchOf(b)!.openedHints).toEqual([]);
+
+    for (let i = 0; i < WORDS.length; i += 1) await word(a, b);
+    await eventually(() => matchOf(a)?.result && matchOf(a)!.result!.dailyCap > 0);
+    expect(matchOf(a)!.result).toMatchObject({ endReason: "finished", winnerSeat: 0, xpAwarded: WORDS.length });
+    expect(matchOf(b)!.result).toMatchObject({ winnerSeat: 0, xpAwarded: 0 });
+
+    const first = matchOf(a)!.matchId;
+    expect(await a.session.rematch()).toEqual({ ok: true });
+    expect(await b.session.rematch()).toEqual({ ok: true });
+    await eventually(() => [a, b].every((c) => matchOf(c)?.status === "countdown" && matchOf(c)!.matchId !== first));
+  }, 30_000);
+
+  it("reconnects by itself and finds the same word", async () => {
+    const { a, b } = await playing();
+    await word(a, b);
+    drop(b);
+    await eventually(() => a.state().view!.players[1]?.connected === false);
+    expect(a.state().view!.players[1]!.graceEndsAt).not.toBeNull();
+    await eventually(() => b.state().status === "online" && b.sockets.length === 2);
+    await eventually(() => a.state().view!.players[1]?.connected === true);
+    expect(matchOf(b)).toMatchObject({ status: "in_progress", roundIndex: 1 });
+  }, 20_000);
+
+  it("gives the match to the one who stayed, and tells the late one the seat is gone", async () => {
+    const { a, b, ref } = await playing();
+    await word(a, b);
+    b.session.stop();
+    await eventually(() => a.state().view!.players[1]?.connected === false);
+    await clock.advance(30_000);
+    await eventually(() => matchOf(a)?.result);
+    expect(matchOf(a)!.result).toMatchObject({ endReason: "disconnect_timeout", winnerSeat: 0 });
+    let status = "";
+    const late = createDuelSession({ roomId: ref.roomId, getTicket: () => ticketOf(b.auth), open: (handshake) => open(handshake) as unknown as DuelSocket, onChange: (s) => { status = s.status; } });
+    late.start();
+    await eventually(() => status === "gone");
+    late.stop();
+  }, 20_000);
+
+  it("cancels, with no winner, when both stay away", async () => {
+    const { a, b, ref } = await playing();
+    await word(a, b);
+    a.session.stop();
+    b.session.stop();
+    await vi.waitFor(async () => expect((await duels.getRoom(ref.roomId))!.players.every((p) => p?.connected === false)).toBe(true));
+    await clock.advance(31_000);
+    await vi.waitFor(async () => expect((await duels.getRoom(ref.roomId))!.match).toMatchObject({ status: "cancelled", winnerSeat: null }));
+  }, 20_000);
+
+  it("ends the match for the other when one leaves, after which the room can take someone new", async () => {
+    const { a, b, ref } = await playing();
+    await word(a, b);
+    expect(await b.session.leave()).toEqual({ ok: true });
+    expect(b.state().status).toBe("left");
+    await eventually(() => matchOf(a)?.result);
+    expect(matchOf(a)!.result).toMatchObject({ endReason: "left", winnerSeat: 0 });
+    const c = await login("c");
+    expect((await http().post("/games/duel/rooms/join").set(c).send({ code: ref.code })).status).toBeLessThan(300);
+    await eventually(() => a.state().view!.match === null && a.state().view!.players.length === 2);
+  }, 20_000);
+
+  it("hands the seat to the newest device", async () => {
+    const { a, ref } = await room();
+    const second = await client(a.auth, ref.roomId);
+    await eventually(() => a.state().status === "replaced");
+    expect(second.state().status).toBe("online");
+  });
+
+  it("closes a room that nobody starts", async () => {
+    const { a, b } = await room();
+    await clock.advance(600_000);
+    await eventually(() => a.state().view?.roomStatus === "expired" && b.state().view?.roomStatus === "expired");
+  });
+
+  it("carries on after the server restarts, both finding their way back", async () => {
+    const { a, b } = await playing();
+    await word(a, b);
+    await app.close();
+    await eventually(() => a.state().status !== "online" && b.state().status !== "online");
+    await boot();
+    await onWord(a, 1);
+    await onWord(b, 1);
+    await word(a, b);
+    expect(a.state().view!.players.map((p) => p.score)).toEqual([2, 0]);
+  }, 30_000);
 });
