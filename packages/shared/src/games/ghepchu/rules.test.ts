@@ -35,7 +35,11 @@ describe("hintTarget", () => {
     expect(hintTarget("coffee", slots, ["c", "x", null])).toEqual({ position: 2, letter: "f" });
   });
   it("handles a repeated letter by position", () => {
-    expect(hintTarget("coffee", slots, ["c", "f", null])).toEqual({ position: 3, letter: "f" });
+    expect(hintTarget("coffee", slots, ["c", null, null])).toEqual({ position: 2, letter: "f" });
+  });
+  it("never opens the last blank left for the learner", () => {
+    expect(hintTarget("coffee", slots, ["c", "f", null])).toBeNull();
+    expect(hintTarget("coffee", slots, ["x", "f", "f"])).toBeNull();
   });
   it("is null when every blank is right", () => {
     expect(hintTarget("coffee", slots, ["c", "f", "f"])).toBeNull();

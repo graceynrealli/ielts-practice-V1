@@ -35,8 +35,11 @@ describe("seeded output stays the same", () => {
     expect(pool.slice(0, 3).map((w) => buildGhepChu(w, rng))).toMatchInlineSnapshot(`
       [
         {
+          "exampleEn": "",
           "length": 5,
+          "maxHints": 2,
           "meaningVi": "nghĩa house",
+          "pos": "",
           "slots": [
             null,
             "o",
@@ -52,11 +55,16 @@ describe("seeded output stays the same", () => {
             "e",
             "s",
           ],
+          "topic": "",
+          "word": "house",
           "wordId": "w0",
         },
         {
+          "exampleEn": "",
           "length": 5,
+          "maxHints": 2,
           "meaningVi": "nghĩa water",
+          "pos": "",
           "slots": [
             null,
             null,
@@ -72,11 +80,16 @@ describe("seeded output stays the same", () => {
             "f",
             "r",
           ],
+          "topic": "",
+          "word": "water",
           "wordId": "w1",
         },
         {
+          "exampleEn": "",
           "length": 5,
+          "maxHints": 2,
           "meaningVi": "nghĩa money",
+          "pos": "",
           "slots": [
             null,
             null,
@@ -92,6 +105,8 @@ describe("seeded output stays the same", () => {
             "m",
             "q",
           ],
+          "topic": "",
+          "word": "money",
           "wordId": "w2",
         },
       ]
