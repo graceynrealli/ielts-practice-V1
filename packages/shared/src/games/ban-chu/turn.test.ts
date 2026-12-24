@@ -6,7 +6,7 @@ import { bubble, manyWords, rock, word } from "./test-fixtures";
 import type { BanChuBubble } from "./types";
 
 const turnWith = (bubbles: BanChuBubble[], extra: Partial<TurnState> = {}): TurnState => ({
-  board: { ...emptyBoard(), bubbles, nextId: 1000 }, score: 0, combo: 0, bestCombo: 0, leftMs: 60_000, bomb: false, lives: 3, ...extra,
+  board: { ...emptyBoard(), bubbles, nextId: 1000 }, score: 0, combo: 0, bestCombo: 0, bomb: false, lives: 3, ...extra,
 });
 const fire = (turn: TurnState, hitId: number | null, ammo: string, end = { x: 195, y: 127 }) =>
   resolveTurn(turn, { hitId, end, ammo: word(ammo) }, manyWords, createRng(5));
@@ -32,7 +32,6 @@ describe("a right shot", () => {
     const hanging = [bubble(1, 0, 0, 0), bubble(9, 0, 4, 1), bubble(5, 1, 0, 1), bubble(6, 2, 0, 2), bubble(7, 2, 1, 3)];
     const { turn, events } = fire(turnWith(hanging), 1, "b1");
     expect(turn.score).toBe(10 + 3 * 20);
-    expect(turn.leftMs).toBe(60_000);
     expect(types(events)).toEqual(["hit", "popped", "dropped", "points"]);
   });
   it("earns a bomb on every 4th hit in a row", () => {
@@ -82,7 +81,7 @@ describe("after every shot", () => {
   it("cuts the board at the line and costs a heart, not time", () => {
     const { turn, events } = fire(turnWith(tall()), 100, "b101");
     expect(rowCount(turn.board.bubbles)).toBeLessThanOrEqual(8);
-    expect([turn.lives, turn.leftMs]).toEqual([2, 60_000]);
+    expect(turn.lives).toBe(2);
     expect(types(events)).toContain("deadline");
   });
   it("drops what only hung from the rows cut at the line", () => {

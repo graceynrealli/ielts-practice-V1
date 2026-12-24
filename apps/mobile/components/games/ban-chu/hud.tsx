@@ -1,4 +1,4 @@
-import { BAN_CHU, formatClock } from "@ielts/shared";
+import { BAN_CHU } from "@ielts/shared";
 import { Canvas, Path } from "@shopify/react-native-skia";
 import { useEffect, useRef } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
@@ -7,7 +7,7 @@ import Animated, { Easing, useAnimatedStyle, useSharedValue, withSequence, withT
 import { Text } from "../../text";
 import { game } from "../../theme";
 
-type Props = { lives: number; leftMs: number; durationSec: number; score: number; combo: number; onPause: () => void; onExit: () => void };
+type Props = { lives: number; score: number; combo: number; onPause: () => void; onExit: () => void };
 
 // Drawn, not typed: iOS shows the "♥" character as an emoji and ignores its colour.
 const HEART = "M12 21C5 15.5 2 12 2 8.2C2 5.3 4.3 3 7.2 3C9.1 3 10.9 4 12 5.6C13.1 4 14.9 3 16.8 3C19.7 3 22 5.3 22 8.2C22 12 19 15.5 12 21Z";
@@ -29,9 +29,8 @@ function Heart({ full }: { full: boolean }) {
   );
 }
 
-/** Pause, clock, score, streak and hearts: the only chrome during a ván. */
-export function Hud({ lives, leftMs, durationSec, score, combo, onPause, onExit }: Props) {
-  const hurry = leftMs <= BAN_CHU.time.warnSec * 1000;
+/** Pause, score, streak and hearts: the only chrome during a ván. */
+export function Hud({ lives, score, combo, onPause, onExit }: Props) {
   return (
     <View style={styles.hud}>
       <View style={styles.row}>
@@ -42,10 +41,7 @@ export function Hud({ lives, leftMs, durationSec, score, combo, onPause, onExit 
           <View style={styles.bar} />
           <View style={styles.bar} />
         </Pressable>
-        <View style={styles.clock}>
-          <View style={[styles.fill, { width: `${Math.min(100, (leftMs / 10) / durationSec)}%`, backgroundColor: hurry ? game.red : game.mint }]} />
-          <Text allowFontScaling={false} style={styles.time}>{formatClock(leftMs)}</Text>
-        </View>
+        <View style={styles.spacer} />
         <View style={styles.score}>
           <Text allowFontScaling={false} style={styles.scoreText}>{score}</Text>
         </View>
@@ -82,9 +78,7 @@ const styles = StyleSheet.create({
   pause: { width: 44, height: 44, borderRadius: 22, backgroundColor: game.card, borderWidth: 2, borderBottomWidth: 4, borderColor: game.line, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5 },
   close: { fontWeight: "900", fontSize: 18, color: game.ink },
   bar: { width: 5, height: 16, borderRadius: 2, backgroundColor: game.ink },
-  clock: { flex: 1, height: 30, borderRadius: 15, backgroundColor: game.card, borderWidth: 2, borderColor: game.line, overflow: "hidden", justifyContent: "center" },
-  fill: { position: "absolute", left: 0, top: 0, bottom: 0 },
-  time: { textAlign: "center", fontWeight: "900", fontSize: 16, color: game.ink },
+  spacer: { flex: 1 },
   score: { minWidth: 72, height: 40, paddingHorizontal: 10, borderRadius: 14, backgroundColor: game.sunSoft, borderWidth: 2, borderBottomWidth: 4, borderColor: game.sunDark, alignItems: "center", justifyContent: "center" },
   scoreText: { fontWeight: "900", fontSize: 18, color: game.ink },
   hearts: { flexDirection: "row", gap: 4, marginLeft: "auto", paddingRight: 6 },

@@ -6,7 +6,7 @@ import type { BanChuBubble, BanChuWord, Point } from "./types";
 
 const { score: points, rows } = BAN_CHU;
 
-export type TurnState = { board: Board; score: number; combo: number; bestCombo: number; leftMs: number; bomb: boolean; lives: number };
+export type TurnState = { board: Board; score: number; combo: number; bestCombo: number; bomb: boolean; lives: number };
 
 /** A bubble with where it was: the board may have shifted by the time the screen animates it. */
 export type PlacedBubble = BanChuBubble & { center: Point };

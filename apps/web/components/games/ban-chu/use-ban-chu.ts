@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  BAN_CHU, BAN_CHU_TEXT, banChuMessage, createBanChuGame, createRng, flightPoint, landShot, pauseGame, resumeGame, startShot, stepBanChu, swapAmmo,
+  BAN_CHU, BAN_CHU_TEXT, banChuMessage, createBanChuGame, createRng, flightPoint, landShot, pauseGame, quitGame, resumeGame, startShot, stepBanChu, swapAmmo,
   type BanChuEvent, type BanChuState, type BanChuWord, type PlacedBubble, type Point,
 } from "@ielts/shared";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -30,7 +30,7 @@ const motionOn = (): boolean => document.documentElement.dataset["motion"] !== "
 export const useBanChu = (words: readonly BanChuWord[]) => {
   const rng = useRef(createRng(Date.now() % 0x7fffffff));
   const [view, setView] = useState<BanChuView>(() => ({
-    state: createBanChuGame(words, BAN_CHU.time.defaultSec, rng.current), ball: null, message: BAN_CHU_TEXT.aimHint, missed: false, answerId: null, fx: [], heartLost: false, ready: false,
+    state: createBanChuGame(words, rng.current), ball: null, message: BAN_CHU_TEXT.aimHint, missed: false, answerId: null, fx: [], heartLost: false, ready: false,
   }));
   const current = useRef(view);
   const flown = useRef(0);
@@ -83,7 +83,7 @@ export const useBanChu = (words: readonly BanChuWord[]) => {
       const ids = new Set(added.map((f) => f.id));
       later(BAN_CHU.effects.floatMs, (v) => ({ ...v, fx: v.fx.filter((f) => !ids.has(f.id)) }));
     }
-    if (state.phase === "over") playSound(state.lives ? "levelPass" : "levelFail");
+    if (state.phase === "over") playSound("levelFail");
     return next;
   }, [later]);
 
@@ -144,5 +144,10 @@ export const useBanChu = (words: readonly BanChuWord[]) => {
   const pause = useCallback(() => change(pauseGame), [change]);
   const resume = useCallback(() => change(resumeGame), [change]);
 
-  return { view, fire, swap, pause, resume };
+  const quit = useCallback(() => {
+    change(quitGame);
+    playSound("levelPass");
+  }, [change]);
+
+  return { view, fire, swap, pause, resume, quit };
 };

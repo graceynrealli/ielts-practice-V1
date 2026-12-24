@@ -40,3 +40,9 @@ export const aimKey = (key: string, shift: boolean, angleDeg: number): AimComman
 
 /** How much to narrow a word that is wider than its bubble, so letters keep their 11 px height (AC34). */
 export const squeezeToBubble = (textWidth: number, maxWidth: number): number => (textWidth > maxWidth ? maxWidth / textWidth : 1);
+
+/** The best score of this device after a ván; `stored` is what the screen read back, if anything. */
+export const banChuRecord = (stored: string | null, score: number): { best: number; isNew: boolean } => {
+  const best = Number(stored) || 0;
+  return score > best ? { best: score, isNew: true } : { best, isNew: false };
+};

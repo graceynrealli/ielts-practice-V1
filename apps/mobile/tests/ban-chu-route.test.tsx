@@ -4,6 +4,7 @@ import { BanChuEntry } from "../components/games/ban-chu/entry-card";
 
 const mockApi = { startBanChuRound: jest.fn(), completeBanChuRound: jest.fn(), getBanChuConfig: jest.fn() };
 let mockUser: object | null = { name: "Hoa" };
+let mockScore = 0;
 jest.mock("../lib/api", () => ({ api: new Proxy({}, { get: (_t, key: string) => mockApi[key as keyof typeof mockApi] }) }));
 jest.mock("../lib/session", () => ({ useSession: () => ({ ready: true, user: mockUser }) }));
 jest.mock("../components/account-section", () => ({ AccountSection: () => { const { Text: T } = jest.requireActual("react-native"); return <T>Đăng nhập Google</T>; } }));
@@ -12,7 +13,7 @@ jest.mock("expo-router", () => ({ useRouter: () => ({ canGoBack: () => true, bac
 jest.mock("../components/games/ban-chu/game", () => ({
   BanChuGame: ({ onEnd }: { onEnd: (end: object) => void }) => {
     const { Pressable: P, Text: T } = jest.requireActual("react-native");
-    return <P onPress={() => onEnd({ phase: "over", lives: 0, score: 0, hits: 0, shots: 0, bestCombo: 0, missed: [], correctWordIds: [], seenWordIds: [] })}><T>Kết thúc ván</T></P>;
+    return <P onPress={() => onEnd({ phase: "over", lives: 0, score: mockScore, hits: 0, shots: 0, bestCombo: 0, missed: [], correctWordIds: [], seenWordIds: [] })}><T>Kết thúc ván</T></P>;
   },
 }));
 
@@ -25,6 +26,7 @@ const playOnce = async () => {
 
 beforeEach(() => {
   mockUser = { name: "Hoa" };
+  mockScore = 0;
   Object.values(mockApi).forEach((f) => f.mockReset());
 });
 
@@ -69,4 +71,31 @@ it("shows the entry only while the game is on", async () => {
   await render(<BanChuEntry />);
   await act(async () => undefined);
   expect(screen.getByText("Chơi Bắn chữ")).toBeTruthy();
+});
+
+it("shows the score record kept on this device", async () => {
+  mockApi.startBanChuRound.mockResolvedValue(round("a"));
+  mockApi.completeBanChuRound.mockResolvedValue(saved(1));
+  await render(<BanChuRoute />);
+  await press("Bắt đầu");
+  await playOnce();
+  await act(async () => undefined);
+  expect(screen.getByText("Hết tim!")).toBeTruthy();
+  expect(screen.getByText("Kỷ lục: 0")).toBeTruthy();
+});
+
+it("announces a new record, then keeps it for the next ván", async () => {
+  mockApi.startBanChuRound.mockResolvedValue(round("a"));
+  mockApi.completeBanChuRound.mockResolvedValue(saved(1));
+  mockScore = 120;
+  await render(<BanChuRoute />);
+  await press("Bắt đầu");
+  await playOnce();
+  await act(async () => undefined);
+  expect(screen.getByText("Kỷ lục mới: 120!")).toBeTruthy();
+  mockScore = 50;
+  await press("Chơi lại");
+  await playOnce();
+  await act(async () => undefined);
+  expect(screen.getByText("Kỷ lục: 120")).toBeTruthy();
 });

@@ -1,4 +1,4 @@
-import { BAN_CHU, BAN_CHU_TEXT, banChuOutcome, banChuSummary, banChuXpText, formatClock, type BanChuResult, type BanChuState } from "@ielts/shared";
+import { BAN_CHU_TEXT, banChuSummary, banChuXpText, type banChuRecord, type BanChuResult, type BanChuState } from "@ielts/shared";
 import type { ReactNode } from "react";
 import { Mascot, type MascotMood } from "../../practice/mascot";
 
@@ -14,7 +14,6 @@ const BackToGames = () => <a className="bc-btn bc-btn-alt" href="/games">Về da
 
 export const StartScreen = ({ busy, onStart }: { busy: boolean; onStart: () => void }) => (
   <Sheet mood="cheer" title={BAN_CHU_TEXT.title}>
-    <p className="bc-clock">{formatClock(BAN_CHU.time.defaultSec * 1000)}</p>
     <ul className="bc-rules">{BAN_CHU_TEXT.rules.map((rule) => <li key={rule}>{rule}</li>)}</ul>
     <button type="button" className="bc-btn" disabled={busy} onClick={onStart}>{busy ? "Đang chia từ…" : "Bắt đầu"}</button>
     <BackToGames />
@@ -31,16 +30,16 @@ export const ErrorScreen = ({ text, onRetry }: { text: string; onRetry?: (() => 
 
 export type Saving = { kind: "sending" } | { kind: "saved"; result: BanChuResult } | { kind: "failed"; retry?: () => void };
 
-export const EndScreen = ({ state, saving, onAgain }: { state: BanChuState; saving: Saving; onAgain: () => void }) => {
-  const won = banChuOutcome(state) === "won";
+export const EndScreen = ({ state, saving, record, onAgain }: { state: BanChuState; saving: Saving; record?: ReturnType<typeof banChuRecord> | undefined; onAgain: () => void }) => {
   const { score, hits, shots, bestCombo, missed } = banChuSummary(state);
   return (
-    <Sheet mood={won ? "cheer" : "sad"} title={won ? "Chiến thắng!" : "Thua rồi"}>
+    <Sheet mood={record?.isNew || state.lives ? "cheer" : "sad"} title={BAN_CHU_TEXT.overTitle(state.lives)}>
       <dl className="bc-stats">
         <div><dt>điểm</dt><dd>{score}</dd></div>
         <div><dt>phát đúng</dt><dd>{hits}/{shots}</dd></div>
         <div><dt>chuỗi dài nhất</dt><dd>{bestCombo}</dd></div>
       </dl>
+      {record && <p>{BAN_CHU_TEXT.record(record.best, record.isNew)}</p>}
       {saving.kind === "sending" && <p>Đang lưu XP…</p>}
       {saving.kind === "saved" && (
         <>

@@ -12,7 +12,7 @@ beforeEach(() => jest.useFakeTimers());
 afterEach(() => jest.useRealTimers());
 
 it("warns about a lost heart and keeps the ván running", async () => {
-  await render(<BanChuGame words={words} onEnd={() => undefined} onExit={() => undefined} />);
+  await render(<BanChuGame words={words} onEnd={() => undefined} />);
   await wait(BAN_CHU.effects.introMs);
   for (let s = 0; s < 120 && !screen.queryByText("Ối, mất 1 tim!"); s += 1) await wait(1000);
   expect(screen.getByText("Ối, mất 1 tim!")).toBeTruthy();

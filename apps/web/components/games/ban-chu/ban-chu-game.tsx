@@ -1,6 +1,6 @@
 "use client";
 
-import { BAN_CHU, BAN_CHU_TEXT, banChuInDanger, formatClock, isPermanentSendError, type BanChuRound, type BanChuState } from "@ielts/shared";
+import { BAN_CHU, BAN_CHU_TEXT, banChuInDanger, banChuRecord, isPermanentSendError, type BanChuRound, type BanChuState } from "@ielts/shared";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { preloadSounds } from "../../../lib/sound";
 import { banChuStartError, completeBanChu, startBanChu } from "../../../lib/games/ban-chu-client";
@@ -11,16 +11,25 @@ import { useBanChu, type BanChuView } from "./use-ban-chu";
 import "./ban-chu.css";
 
 const moodOf = ({ state, missed }: BanChuView): MascotMood => {
-  if (state.leftMs <= BAN_CHU.time.warnSec * 1000 || banChuInDanger(state)) return "time";
+  if (banChuInDanger(state)) return "time";
   if (missed) return "sad";
   return state.combo ? "cheer" : "happy";
 };
 
+// Storage can be blocked (private windows): the ván still ends, only the record is not kept.
+const readRecord = (): string | null => {
+  try { return window.localStorage.getItem(BAN_CHU.recordKey); } catch { return null; }
+};
+const keepRecord = (best: number): void => {
+  try { window.localStorage.setItem(BAN_CHU.recordKey, String(best)); } catch { /* not kept */ }
+};
+
 const Play = ({ round, onAgain }: { round: BanChuRound; onAgain: () => void }) => {
-  const { view, fire, swap, pause, resume } = useBanChu(round.words);
+  const { view, fire, swap, pause, resume, quit } = useBanChu(round.words);
   const { state, message, missed, heartLost } = view;
   const [leaving, setLeaving] = useState(false);
   const [saving, setSaving] = useState<Saving>({ kind: "sending" });
+  const [record, setRecord] = useState<ReturnType<typeof banChuRecord>>();
   const sent = useRef(false);
   const playing = state.phase === "playing";
 
@@ -37,6 +46,9 @@ const Play = ({ round, onAgain }: { round: BanChuRound; onAgain: () => void }) =
   useEffect(() => {
     if (state.phase !== "over" || sent.current) return;
     sent.current = true;
+    const next = banChuRecord(readRecord(), state.score);
+    if (next.isNew) keepRecord(next.best);
+    setRecord(next);
     void send(state);
   }, [state, send]);
 
@@ -51,19 +63,14 @@ const Play = ({ round, onAgain }: { round: BanChuRound; onAgain: () => void }) =
     };
   }, [pause]);
 
-  if (state.phase === "over") return <EndScreen state={state} saving={saving} onAgain={onAgain} />;
+  if (state.phase === "over") return <EndScreen state={state} saving={saving} record={record} onAgain={onAgain} />;
 
-  const seconds = Math.ceil(state.leftMs / 1000);
   const lost = BAN_CHU_TEXT.heartLost(state.lives);
   return (
     <>
       <div className="bc-hud">
         <button type="button" className="bc-icon" aria-label="Thoát" onClick={() => { pause(); setLeaving(true); }}>✕</button>
         <button type="button" className="bc-icon" aria-label="Tạm dừng" onClick={pause}>❚❚</button>
-        <div className="bc-time" data-warn={seconds <= BAN_CHU.time.warnSec} role="timer" aria-label={`Còn ${seconds} giây`}>
-          <i style={{ transform: `scaleX(${state.leftMs / (state.durationSec * 1000)})` }} />
-          <b>{formatClock(state.leftMs)}</b>
-        </div>
         <strong className="bc-score">{state.score}{state.combo > 1 && <span className="bc-combo">x{state.combo}</span>}</strong>
         <span className="bc-hearts" role="img" aria-label={`Còn ${state.lives} tim`}>
           {Array.from({ length: BAN_CHU.lives }, (_, i) => <i key={i} data-lost={i >= state.lives}>♥</i>)}
@@ -85,11 +92,11 @@ const Play = ({ round, onAgain }: { round: BanChuRound; onAgain: () => void }) =
         </div>
       )}
       {!playing && (
-        <Sheet mood="happy" title={leaving ? "Thoát ván?" : "Tạm dừng"}>
-          {leaving && <p>Thoát thì ván này không được tính XP.</p>}
+        <Sheet mood="happy" title={leaving ? "Kết thúc ván?" : "Tạm dừng"}>
+          {leaving && <p>{BAN_CHU_TEXT.quitAsk}</p>}
           <button type="button" className="bc-btn" autoFocus onClick={() => { setLeaving(false); resume(); }}>{leaving ? "Ở lại" : "Tiếp tục"}</button>
           {leaving
-            ? <a className="bc-btn bc-btn-alt" href="/games">Thoát</a>
+            ? <button type="button" className="bc-btn bc-btn-alt" onClick={quit}>Kết thúc</button>
             : <button type="button" className="bc-btn bc-btn-alt" onClick={() => setLeaving(true)}>Thoát</button>}
         </Sheet>
       )}

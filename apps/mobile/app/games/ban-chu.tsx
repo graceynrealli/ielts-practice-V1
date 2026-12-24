@@ -1,4 +1,4 @@
-import { isPermanentSendError, type BanChuRound, type BanChuState } from "@ielts/shared";
+import { BAN_CHU, banChuRecord, isPermanentSendError, type BanChuRound, type BanChuState } from "@ielts/shared";
 import { Stack, useRouter } from "expo-router";
 import { useCallback, useRef, useState } from "react";
 import { ScrollView, StyleSheet } from "react-native";
@@ -13,6 +13,7 @@ import { Text } from "../../components/text";
 import { game } from "../../components/theme";
 import { api } from "../../lib/api";
 import { useSession } from "../../lib/session";
+import { deviceStore } from "../../lib/storage";
 
 type Phase =
   | { kind: "start"; busy: boolean }
@@ -32,6 +33,7 @@ export default function BanChuRoute() {
   const { ready, user } = useSession();
   const [phase, setPhase] = useState<Phase>({ kind: "start", busy: false });
   const [saving, setSaving] = useState<Saving>({ kind: "sending" });
+  const [record, setRecord] = useState<ReturnType<typeof banChuRecord>>();
   const dealing = useRef(false);
   /** The ván whose result is on screen: a slow answer for an earlier one is dropped. */
   const shown = useRef<string | null>(null);
@@ -67,16 +69,23 @@ export default function BanChuRoute() {
       }
     };
     setPhase({ kind: "result", round, end });
+    setRecord(undefined);
+    // Storage failing only loses the record line.
+    void deviceStore.getItem(BAN_CHU.recordKey).then(async (stored) => {
+      const next = banChuRecord(stored, end.score);
+      if (shown.current === round.roundId) setRecord(next);
+      if (next.isNew) await deviceStore.setItem(BAN_CHU.recordKey, String(next.best));
+    }).catch(() => undefined);
     void send();
   }, [round]);
 
   const body = () => {
     // A session that ends mid-ván must not take the court away; only the result needs signing in.
-    if (phase.kind === "playing") return <BanChuGame key={phase.round.roundId} words={phase.round.words} onEnd={finish} onExit={exit} />;
+    if (phase.kind === "playing") return <BanChuGame key={phase.round.roundId} words={phase.round.words} onEnd={finish} />;
     if (phase.kind === "result") {
       return (
         // A session that ran out mid-ván: sign in here, then "Thử lại" sends the same ván.
-        <ResultSheet state={phase.end} saving={saving} onAgain={() => void start()} onExit={exit}>
+        <ResultSheet state={phase.end} saving={saving} record={record} onAgain={() => void start()} onExit={exit}>
           {user ? null : <AccountSection />}
         </ResultSheet>
       );

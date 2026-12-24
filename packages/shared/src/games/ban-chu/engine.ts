@@ -9,15 +9,17 @@ export type { BanChuEvent, PlacedBubble } from "./turn";
 
 export type BanChuState = TurnState & {
   phase: "playing" | "paused" | "over";
-  durationSec: number;
+  /** Time played, pauses left out. */
+  elapsedMs: number;
   words: readonly BanChuWord[];
   /** The meaning on the launcher and the one after it; `next` is null when only one word can be hit. */
   ammo: BanChuWord;
   next: BanChuWord | null;
   /** The shot in the air: the screen animates `path`, then calls `landShot`. */
   flight: (Shot & { offsetY: number }) | null;
-  /** Time until the ceiling comes down another row. */
+  /** Time until the ceiling comes down another row, and how long that row takes in all. */
   nextRowMs: number;
+  rowEveryMs: number;
   shots: number;
   hits: number;
   missed: BanChuWord[];
@@ -52,22 +54,24 @@ const endIfLost = (state: BanChuState): BanChuState => (state.lives ? state : { 
 /** The board is at its last row: the next one dealt costs a heart. */
 export const banChuInDanger = ({ phase, board }: Pick<BanChuState, "phase" | "board">): boolean => phase === "playing" && rowCount(board.bubbles) >= BAN_CHU.rows.max;
 
-/** Won by lasting until the time is up with a heart left. */
-export const banChuOutcome = (state: BanChuState): "won" | "lost" | null => (state.phase !== "over" ? null : state.lives ? "won" : "lost");
+const { startMs, fasterByMs, fasterEveryMs, minMs } = BAN_CHU.pace;
 
-export const createBanChuGame = (words: readonly BanChuWord[], durationSec: number, rng: Rng): BanChuState => {
+/** How long a row takes after this much play. */
+export const rowInterval = (elapsedMs: number): number => Math.max(minMs, startMs - Math.floor(elapsedMs / fasterEveryMs) * fasterByMs);
+
+export const createBanChuGame = (words: readonly BanChuWord[], rng: Rng): BanChuState => {
   const board = pushRows(emptyBoard(), words, BAN_CHU.rows.start, rng);
   const loaded = loadAmmo(board, -BAN_CHU.bubble.rowStep, null, null, rng);
   return {
-    phase: "playing", durationSec, leftMs: durationSec * 1000, words, board, ...loaded, flight: null, nextRowMs: BAN_CHU.rows.descendEveryMs,
+    phase: "playing", elapsedMs: 0, words, board, ...loaded, flight: null, nextRowMs: startMs, rowEveryMs: startMs,
     score: 0, combo: 0, bestCombo: 0, bomb: false, lives: BAN_CHU.lives, shots: 0, hits: 0,
     missed: [], correctWordIds: [], seenWordIds: remember([], loaded.ammo, loaded.next),
   };
 };
 
 /** The board creeps down from one row up until the next row is due, so dealing that row moves nothing. */
-export const boardOffset = ({ nextRowMs }: Pick<BanChuState, "nextRowMs">): number => {
-  const left = Math.max(0, nextRowMs) / BAN_CHU.rows.descendEveryMs;
+export const boardOffset = ({ nextRowMs, rowEveryMs }: Pick<BanChuState, "nextRowMs" | "rowEveryMs">): number => {
+  const left = Math.max(0, nextRowMs) / rowEveryMs;
   return left ? -BAN_CHU.bubble.rowStep * left : 0;
 };
 
@@ -100,12 +104,11 @@ export const landShot = (state: BanChuState, rng: Rng): { state: BanChuState; ev
 export const swapAmmo = (state: BanChuState): BanChuState =>
   state.phase !== "playing" || state.flight || !state.next ? state : { ...state, ammo: state.next, next: state.ammo };
 
-export const tick = (state: BanChuState, ms: number): BanChuState => {
-  if (state.phase !== "playing") return state;
-  const leftMs = Math.max(0, state.leftMs - ms);
-  const nextRowMs = state.nextRowMs - ms;
-  return leftMs ? { ...state, leftMs, nextRowMs } : { ...state, leftMs, nextRowMs, phase: "over", flight: null };
-};
+export const tick = (state: BanChuState, ms: number): BanChuState =>
+  state.phase !== "playing" ? state : { ...state, elapsedMs: state.elapsedMs + ms, nextRowMs: state.nextRowMs - ms };
+
+/** The player ends the ván: what was earned so far is handed in like any other. */
+export const quitGame = (state: BanChuState): BanChuState => (state.phase === "over" ? state : { ...state, phase: "over", flight: null });
 
 /** The ceiling comes down when its time is up, once no shot is in the air. */
 export const descend = (state: BanChuState, rng: Rng): { state: BanChuState; events: BanChuEvent[] } => {
@@ -114,12 +117,13 @@ export const descend = (state: BanChuState, rng: Rng): { state: BanChuState; eve
   const turn = settle({ ...state, board: pushRow(state.board, state.words, rng) }, state.words, rng, events);
   // Keep what the player is aiming with while it can still be hit.
   const offsetY = -BAN_CHU.bubble.rowStep;
+  const rowEveryMs = rowInterval(state.elapsedMs);
   const open = new Set(reachableWords(turn.board.bubbles, turn.board.shift, offsetY).map((w) => w.id));
   const keeps = open.has(state.ammo.id) && (!state.next || open.has(state.next.id));
   const loaded = keeps ? { ammo: state.ammo, next: state.next } : loadAmmo(turn.board, offsetY, null, state.ammo, rng);
   return {
     events,
-    state: endIfLost({ ...state, ...turn, ...loaded, nextRowMs: BAN_CHU.rows.descendEveryMs, seenWordIds: remember(state.seenWordIds, loaded.ammo, loaded.next) }),
+    state: endIfLost({ ...state, ...turn, ...loaded, nextRowMs: rowEveryMs, rowEveryMs, seenWordIds: remember(state.seenWordIds, loaded.ammo, loaded.next) }),
   };
 };
 

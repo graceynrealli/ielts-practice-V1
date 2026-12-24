@@ -6,12 +6,15 @@ export const BAN_CHU = {
   bubble: { radius: 31, textWidth: 56, colStep: 64, rowStep: 56, stagger: 32, origin: { x: 35, y: 127 }, longRowCols: 6, shortRowCols: 5 },
   distance: { hit: 52, cluster: 70, bomb: 140 },
   aim: { minDeg: 12, maxDeg: 168, scanStepDeg: 1.5, maxBounces: 40, dotStart: 20, dotSpacing: 28, dotCount: 20 },
-  rows: { start: 5, min: 4, max: 9, keptAfterDeadline: 8, descendEveryMs: 9_000 },
+  rows: { start: 5, min: 4, max: 9, keptAfterDeadline: 8 },
+  /** Time the ceiling takes to come down one row: it gets shorter the longer a ván lasts. */
+  pace: { startMs: 9_000, fasterByMs: 1_000, fasterEveryMs: 60_000, minMs: 5_000 },
   lives: 3,
   miss: { hintMs: 1400 },
   color: { sameAsLeft: 0.28, sameAsBelow: 0.2, belowMaxDx: 40 },
   score: { pop: 10, drop: 20, clearBonus: 500, maxMultiplier: 5, hitsPerStep: 2, bombEvery: 4 },
-  time: { defaultSec: 120, warnSec: 10 },
+  /** Where each device keeps its own best score. */
+  recordKey: "banChu.best",
   /** Speed of a shot in court units per millisecond, and how long the screen effects last. */
   flight: { unitsPerMs: 1.5 },
   effects: { introMs: 600, popMs: 350, fallMs: 700, floatMs: 900, heartLostMs: 1700 },
