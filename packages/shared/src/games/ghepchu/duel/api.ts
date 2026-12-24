@@ -46,6 +46,9 @@ export const duelAckSchema = z.union([
   }),
 ]);
 
+/** What a socket message is answered with: the rules' refusals, plus the transport's. */
+export type DuelReply = z.infer<typeof duelAckSchema>;
+
 const playerSchema = z.object({
   seat,
   nickname: z.string(),

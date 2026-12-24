@@ -228,3 +228,20 @@ describe("clock and version", () => {
     expect(s.room.version).toBe(before + 1);
   });
 });
+
+describe("after a server restart", () => {
+  it("plays on, giving both a fresh grace period to reconnect, without closing the word", () => {
+    const s = new Story().started();
+    s.submit(0, true);
+    s.do({ type: "recover" }, 5_000);
+    expect(s.room.match).toMatchObject({ status: "in_progress", phase: "open" });
+    expect(s.room.players.map((p) => [p!.connected, p!.disconnectedAt])).toEqual([[false, s.now], [false, s.now]]);
+  });
+
+  it("cancels a match that was down for longer than the grace period, with no loser", () => {
+    const s = new Story().started();
+    s.submit(0, true);
+    s.do({ type: "recover" }, RULES.roundMs + RULES.graceMs + 1);
+    expect(s.room.match).toMatchObject({ status: "cancelled", winnerSeat: null, forfeitedSeat: null });
+  });
+});

@@ -1,7 +1,7 @@
 import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { randomUUID } from "node:crypto";
 import {
-  BAN_CHU_GAME, DEFAULT_GAME_XP, MEMORY_WORD_COUNT, applyDailyCap, buildMemoryBoards, buildWordSearch, createRng, gameXpFor,
+  BAN_CHU_GAME, GHEPCHU_DUEL_GAME, DEFAULT_GAME_XP, MEMORY_WORD_COUNT, applyDailyCap, buildMemoryBoards, buildWordSearch, createRng, gameXpFor,
   memoryStage, memoryWordsShown, pickWords, rememberRecent, roundCompleteSchema, roundStartSchema, WORD_SEARCH_LEVELS,
   type GameWord, type MemoryStyle, type RoundCreated, type RoundResult, type TopicsResult, type WordSearchLevel, type WordSearchRound,
 } from "@ielts/shared";
@@ -80,7 +80,8 @@ export class GamesService {
     const input = parsed.data;
     const round = await this.games.getRound(userId, roundId);
     // Bắn chữ is handed in at its own endpoint.
-    if (!round || round.game === BAN_CHU_GAME) throw new NotFoundException();
+    // Bắn chữ and duels are scored by their own services.
+    if (!round || round.game === BAN_CHU_GAME || round.game === GHEPCHU_DUEL_GAME) throw new NotFoundException();
     if (round.game === "ghepchu") return this.ghepChu.complete(userId, round, input);
     const game = round.game;
     const now = new Date();

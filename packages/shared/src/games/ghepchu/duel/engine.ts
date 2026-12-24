@@ -14,7 +14,9 @@ export type DuelAction =
   | { type: "start"; seat: Seat; matchId: string; puzzles: GhepChuPuzzle[] }
   | ({ type: "submit"; letters: string[] } & Turn)
   | ({ type: "hint"; filled: (string | null)[] } & Turn)
-  | { type: "tick" };
+  | { type: "tick" }
+  /** The server came back up: nobody is connected any more. */
+  | { type: "recover" };
 
 export type DuelErrorCode =
   | "ROOM_FULL" | "ROOM_CLOSED" | "NOT_IN_ROOM" | "NOT_OWNER" | "NOT_READY" | "WRONG_ROUND"
@@ -136,6 +138,19 @@ const tick = (room: DuelRoom, now: number): boolean => {
   return changed;
 };
 
+const recover = (room: DuelRoom, now: number): DuelAck => {
+  const match = room.match;
+  if (isRunning(match) && now - match.phaseEndsAt > RULES.graceMs) endMatch(room, match, now, "cancelled", null);
+  // Set directly, not through "disconnect": that could close the word on the one still marked as here.
+  for (const player of room.players) {
+    if (!player) continue;
+    player.connected = false;
+    player.disconnectedAt = now;
+  }
+  refreshStatus(room);
+  return OK;
+};
+
 const start = (room: DuelRoom, action: Extract<DuelAction, { type: "start" }>, now: number): DuelAck => {
   if (action.seat !== room.ownerSeat) return fail("NOT_OWNER");
   const [a, b] = room.players;
@@ -215,7 +230,7 @@ const hint = (room: DuelRoom, action: Extract<DuelAction, { type: "hint" }>, now
   return OK;
 };
 
-const act = (room: DuelRoom, action: Exclude<DuelAction, { type: "tick" }>, now: number): DuelAck => {
+const act = (room: DuelRoom, action: Exclude<DuelAction, { type: "tick" | "recover" }>, now: number): DuelAck => {
   if (!isOpen(room)) return fail("ROOM_CLOSED");
   if (action.type === "join") {
     if (seatOf(room, action.userId) !== null) return OK;
@@ -260,7 +275,7 @@ const act = (room: DuelRoom, action: Exclude<DuelAction, { type: "tick" }>, now:
 /** The only way a room changes. Returns a new room; `version` rises only when something did change. */
 export const applyDuel = (before: DuelRoom, action: DuelAction, now: number): { room: DuelRoom; ack: DuelAck; changed: boolean } => {
   const room = JSON.parse(JSON.stringify(before)) as DuelRoom;
-  const ack = action.type === "tick" ? (tick(room, now), OK) : act(room, action, now);
+  const ack = action.type === "tick" ? (tick(room, now), OK) : action.type === "recover" ? recover(room, now) : act(room, action, now);
   const changed = JSON.stringify(room) !== JSON.stringify(before);
   if (!changed) return { room: before, ack, changed };
   room.version += 1;

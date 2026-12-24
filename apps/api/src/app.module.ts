@@ -15,6 +15,11 @@ import { PrismaCmsStore } from "./cms/prisma-cms-store";
 import { BanChuController } from "./games/ban-chu/ban-chu.controller";
 import { BanChuService } from "./games/ban-chu/ban-chu.service";
 import { DuelController, DuelEnabledGuard } from "./games/duel/duel.controller";
+import { DUEL_CLOCK, systemClock } from "./games/duel/duel-clock";
+import { DuelGateway } from "./games/duel/duel.gateway";
+import { DealService } from "./games/duel/deal.service";
+import { MatchRecordService } from "./games/duel/match-record.service";
+import { MatchService } from "./games/duel/match.service";
 import { DUEL_STORE } from "./games/duel/duel-store";
 import { PrismaDuelStore } from "./games/duel/prisma-duel-store";
 import { RoomsService } from "./games/duel/rooms.service";
@@ -56,6 +61,11 @@ import { STORE } from "./store/store";
     BanChuService,
     GhepChuService,
     RoomsService,
+    MatchService,
+    MatchRecordService,
+    DealService,
+    DuelGateway,
+    { provide: DUEL_CLOCK, useValue: systemClock },
     TicketService,
     DuelEnabledGuard,
     JwtAuthGuard,
