@@ -59,6 +59,10 @@ export const RoadmapView = ({ roadmap, track }: { roadmap: Roadmap; track: Track
             </Link>
           ))}
         </nav>
+        <Link href="/phat-am" className="card ipa-entry">
+          <strong>🔊 Phát âm</strong>
+          <span className="muted">Bảng IPA: nghe 41 âm và xem cách đặt miệng</span>
+        </Link>
         {empty ? null : <div className="only-mobile"><ContinueButton roadmap={roadmap} /></div>}
 
         {empty ? (

@@ -107,3 +107,58 @@ Con số là ước tính cho việc của agent cộng thời gian grace nghe v
 - Q4. Có cần bài tập nghe ngay giai đoạn 1? Mặc định: có, chỉ cho cặp tối thiểu.
 - Q5. Nút loa có theo công tắc âm thanh không? Mặc định: không, nút loa là hành động chủ động.
 - Q6. Có thêm thuật ngữ IPA vào lộ trình IELTS Speaking (FEAT-011) không? Mặc định: để sau.
+
+## 12. Trang bảng IPA trên web (bổ sung 2026-12-23, chờ duyệt)
+Đã chốt ngày 2026-12-23: **giọng Mỹ**, **làm đủ hình miệng chuyển động ngay đợt đầu**. Tham khảo bố cục và luồng của một trang học phát âm (ForumFlash, `/cong-cu/bang-ipa`). Hình vẽ, lời hướng dẫn, từ ví dụ và âm thanh đều tự làm, không lấy file hay chép chữ của họ.
+
+Phần này thay mô tả bảng IPA ở mục 7 (thẻ mở ở dưới, chỉ nghe từ ví dụ) và thay số 44 âm ở AC4.
+
+### Luồng
+1. Mở `/phat-am` từ một mục nhỏ "Phát âm" ở màn Lộ trình (web hiện không có trang chủ riêng: `/` chuyển sang `/roadmap`). Quyền truy cập theo cổng đăng nhập chung.
+2. Màn rộng: bảng âm bên trái, khung chi tiết dính bên phải. Màn hẹp: khung chi tiết nằm dưới, chọn âm thì cuộn tới.
+3. Bảng chia 3 nhóm: nguyên âm đơn, nguyên âm đôi, phụ âm. Mỗi ô có ký hiệu và một từ ví dụ. Phụ âm hữu thanh và vô thanh khác nền, kèm chú thích bằng chữ.
+4. Mặc định chọn âm đầu, không tự phát tiếng. Bấm một ô thì phát âm và chạy hình.
+5. Khung chi tiết, từ trên xuống: ký hiệu và loại âm; hình cắt miệng; Phát lại và tốc độ 0.5x, 0.75x, 1x, 1.5x, 2x; thanh tiến trình; các bước đặt miệng; mẹo tiếng Việt và cặp dễ nhầm; 3 từ ví dụ bấm nghe; liên kết video hướng dẫn giọng Mỹ (nguồn chọn khi làm, grace duyệt).
+
+### Bộ âm (41, chốt lại khi soạn dữ liệu)
+- Nguyên âm đơn (12): iː ɪ ɛ æ ɑː ɔː ʊ uː ʌ ə ɝ ɚ
+- Nguyên âm đôi (5): eɪ aɪ ɔɪ aʊ oʊ
+- Phụ âm (24): p b t d k ɡ tʃ dʒ f v θ ð s z ʃ ʒ h m n ŋ l r w j
+
+Mọi ký hiệu phải qua `IPA_PATTERN` trong `packages/shared/src/lesson.ts`.
+
+### Hình miệng chuyển động
+- Một hình SVG cắt dọc duy nhất, điều khiển bằng thông số của từng âm: hình lưỡi, độ mở hàm, môi (dẹt, trung tính, tròn), ngạc mềm (mũi đóng hay mở), dây thanh rung, luồng hơi.
+- Mỗi âm là một chuỗi mốc theo thời gian, nội suy giữa các mốc: nguyên âm đôi đi từ khẩu hình đầu tới khẩu hình cuối; âm tắc (p t k...) có đóng rồi bật.
+- Hình chạy theo độ dài và tốc độ của file tiếng. Không thêm thư viện hoạt ảnh.
+- `prefers-reduced-motion`: không tự chuyển động, hiện khẩu hình chính.
+
+### Âm thanh
+- Từ ví dụ: tạo bằng Piper, giọng `en_US-libritts_r` người đọc 0 (103 từ). Giọng `en_US-ljspeech` dùng trước đó phát âm theo kiểu Anh nên bỏ.
+- Âm đơn lẻ: tạo bằng cách cắt từ từ đệm, kiểm bằng máy nhận âm và formant; người nghe duyệt từng âm. Âm không đạt thì ô đó phát từ ví dụ và khung ghi rõ. Không dùng giọng máy của trình duyệt cho âm đơn lẻ.
+
+### Dữ liệu
+Dữ liệu 41 âm là hằng số có kiểu trong `packages/shared/src/ipa`, không qua API hay DB. `api-contract.yaml` không đổi.
+
+### Tiêu chí chấp nhận
+- AC10: `/phat-am` hiện đủ bộ âm theo 3 nhóm; chọn bằng chuột, chạm và bàn phím.
+- AC11: Mỗi âm có khẩu hình, các bước, mẹo, 3 từ ví dụ; mọi từ có file tiếng thật (test).
+- AC12: Phát lại và 5 tốc độ đổi cả tiếng lẫn hình.
+- AC13: Người hiểu ngữ âm duyệt khẩu hình và nội dung 41 âm trước khi merge.
+- AC14: Dùng được trên màn rộng 360px; tôn trọng giảm chuyển động; thiếu file tiếng không làm hỏng trang.
+
+### Rủi ro và ngoài phạm vi
+- R8: Hình vẽ sai dạy người học sai. Giảm: làm mẫu 4 âm (iː, θ, p, aɪ) cho grace xem trước khi vẽ hết.
+- Mobile: giao diện làm sau, ở việc riêng (T018-4m); asset và logic dùng chung từ đầu (mục 13).
+
+## 13. Dùng chung cho web và app (grace yêu cầu 2026-12-24)
+| Thứ | Nguồn duy nhất | Web | App |
+|---|---|---|---|
+| 41 âm: chữ, ví dụ, khẩu hình, nhịp | `packages/shared/src/ipa` | import `@ielts/shared` | import `@ielts/shared` |
+| Hình miệng (đường vẽ SVG) | `mouthShapes()` trong shared | `<svg><path>` | `react-native-svg` (thêm khi làm T018-4m) |
+| Nhịp hình theo tiếng | `progressAt()`, `totalMs()` | `requestAnimationFrame` + `Audio` | `requestAnimationFrame` + `expo-audio` (thêm khi làm T018-4m) |
+| File tiếng | `scripts/generate-ipa-audio.py` | `apps/web/public/audio/ipa` | `apps/mobile/assets/audio/ipa` (bản sao, có test bắt giống hệt) |
+
+Màu và bố cục do mỗi bên tự quyết. App cần bảng `require()` cho từng file (Metro không nạp đường dẫn động); tạo bảng đó trong T018-4m.
+
+Hoãn khỏi đợt web đầu (2026-12-24): liên kết video hướng dẫn giọng Mỹ (mục 12, khung chi tiết); người hiểu ngữ âm duyệt khẩu hình và nội dung (AC13); thử phát tiếng trên iPhone thật.

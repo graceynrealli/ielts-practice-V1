@@ -3,10 +3,10 @@
 import { usePathname } from "next/navigation";
 import { AdminLink } from "./admin/admin-link";
 
-/** Pill navigation in the header. The lesson pages belong to "Lộ trình". */
+/** Pill navigation in the header. The lesson and pronunciation pages belong to "Lộ trình". */
 export const MainNav = () => {
   const path = usePathname() ?? "";
-  const onRoadmap = path === "/" || path.startsWith("/roadmap") || path.startsWith("/lessons");
+  const onRoadmap = path === "/" || path.startsWith("/roadmap") || path.startsWith("/lessons") || path.startsWith("/phat-am");
   const onGames = path.startsWith("/games");
   const onMe = path.startsWith("/me");
   return (
