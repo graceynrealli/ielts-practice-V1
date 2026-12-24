@@ -2,6 +2,7 @@ import { useRouter } from "expo-router";
 import { ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { AccountSection } from "../../components/account-section";
+import { BanChuEntry } from "../../components/games/ban-chu/entry-card";
 import { GameCard } from "../../components/game/card";
 import { GameButton } from "../../components/practice/game-button";
 import { Text } from "../../components/text";
@@ -27,6 +28,7 @@ export default function GamesScreen() {
               <Text style={styles.body}>Đọc nghĩa tiếng Việt, khoanh từ tiếng Anh trong bảng chữ.</Text>
               <GameButton label="Chơi Tìm từ" onPress={() => router.push("/games/tim-tu")} />
             </GameCard>
+            <BanChuEntry />
           </>
         ) : (
           <>

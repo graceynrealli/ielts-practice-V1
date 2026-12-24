@@ -393,3 +393,27 @@ describe("memory round", () => {
     await expect(setup([], null).api.getGameTopics()).rejects.toMatchObject({ status: 401 });
   });
 });
+
+describe("Bắn chữ", () => {
+  const result = { roundId: "r1", wordsCounted: 1, xpEarned: 1, xpAwarded: 1, xpMaxPerRound: 8, dailyXpToday: 1, dailyCap: 20 };
+  const round = {
+    roundId: "11111111-1111-4111-8111-111111111111",
+    game: "banchu",
+    words: Array.from({ length: 50 }, (_, i) => ({ id: `w${i}`, word: "house", meaningVi: `nghĩa ${i}` })),
+  };
+
+  it("asks whether the game is on without signing in", async () => {
+    const { api, calls, auth } = setup([json({ enabled: true })], null);
+    expect(await api.getBanChuConfig()).toEqual({ enabled: true });
+    expect(calls[0]?.url).toBe("http://api.test/games/ban-chu/config");
+    expect(auth(0)).toBeUndefined();
+  });
+
+  it("deals a ván and hands it in, signed in", async () => {
+    const { api, calls, auth } = setup([json(round, 201), json(result, 201)]);
+    expect((await api.startBanChuRound()).words).toHaveLength(50);
+    expect(await api.completeBanChuRound("r1", { correctWordIds: ["w1"], seenWordIds: ["w1"], tzOffsetMinutes: 420 })).toEqual(result);
+    expect(calls.map((c) => c.url)).toEqual(["http://api.test/games/ban-chu/rounds", "http://api.test/games/ban-chu/rounds/r1/complete"]);
+    expect(auth(1)).toBe("Bearer a1");
+  });
+});

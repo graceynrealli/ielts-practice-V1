@@ -3,3 +3,4 @@
 - [0002 Mobile Expo: Metro, điều hướng, Expo Go vs dev build](0002-mobile-expo-metro-navigation.md) - Accepted
 - [0003 Nội dung bài học trong PostgreSQL, CMS có phân quyền](0003-lesson-content-in-database.md) - Accepted
 - [0004 Bảng từ vựng riêng làm nguồn dữ liệu game, chọn từ theo cấp độ](0004-vocabulary-data-for-games.md) - Accepted
+- [0005](0005-mobile-game-rendering.md): Vẽ game trên mobile bằng Reanimated và Skia (Proposed)

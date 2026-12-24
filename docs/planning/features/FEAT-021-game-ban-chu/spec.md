@@ -1,6 +1,6 @@
 # FEAT-021: Game "Bắn chữ" (bắn bóng từ vựng)
 
-Trạng thái: **grace đã chốt các câu hỏi mở** (mục 9). **Cập nhật 2026-12-23** theo bản thử trên iPhone: trần trôi liên tục, 3 tim, thắng thua, ván 120 giây (Q18 đến Q26). Luật chơi trong `packages/shared` đã theo bản này; API đã làm (T07, T08); web và mobile chưa làm.
+Trạng thái: **grace đã chốt các câu hỏi mở** (mục 9). **Cập nhật 2026-12-23** theo bản thử trên iPhone: trần trôi liên tục, 3 tim, thắng thua, ván 120 giây (Q18 đến Q26). Luật chơi trong `packages/shared` đã theo bản này; API, web và mobile đã làm; chờ kiểm tay theo acceptance.md.
 Bản mock và ảnh `mock/` là bản **trước** cập nhật, còn 3 chấm trượt và nút chọn thời gian. Chỗ khác nhau thì theo spec này.
 
 Nguồn: [00-yeu-cau.md](00-yeu-cau.md), bản mock https://claude.ai/artifact/4tvh2EFsXr2HnJHohAMrEP (màn "A. Bắn chữ"), `mock/ban-chu.js`, `mock/*.png`. Kế thừa [FEAT-019](../FEAT-019-tro-choi/spec.md) mục 11.

@@ -26,8 +26,8 @@ Mục này thay **thứ tự ở mục 3**. Mô tả chi tiết từng việc (T
 |---|---|---|---|
 | 1. API (**đã xong**) | T07, T08 | Store nhận ván `banchu`; 3 endpoint; cờ `BAN_CHU_ENABLED` mặc định tắt | e2e xanh |
 | 2. Web (**đã xong**, hạt nổ dùng CSS thay Canvas) | T12-T16 | Màn bắt đầu, sân chơi, điều khiển, hiệu ứng, thẻ ở `/games` | Chơi được ở máy, 360x640 và màn rộng |
-| 3. App | T11 (ADR), T17-T22 | ADR: Reanimated cho bóng, Skia `Atlas` cho hạt (theo bản thử); sân chơi, điều khiển, hiệu ứng, lối vào | grace thử trên iPhone |
-| 4. Bật | T24 | Kiểm tay theo AC; grace đặt `BAN_CHU_ENABLED=true` trên Render | Game hiện trên production |
+| 3. App (**đã xong**, chờ thử trên iPhone) | T11 (ADR), T17-T22 | ADR: Reanimated cho bóng, Skia `Atlas` cho hạt (theo bản thử); sân chơi, điều khiển, hiệu ứng, lối vào | grace thử trên iPhone |
+| 4. Bật | T24 ([acceptance.md](acceptance.md)) | Kiểm tay theo AC; grace đặt `BAN_CHU_ENABLED=true` trên Render | Game hiện trên production |
 
 Đợt 2 và 3 làm sau đợt 1. Luật làm theo TDD; reviewer chạy trước mỗi PR.
 

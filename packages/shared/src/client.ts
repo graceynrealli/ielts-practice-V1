@@ -30,6 +30,15 @@ import {
   type RoundResult,
   type WordSearchRoundCreated,
 } from "./games/classic-api";
+import {
+  banChuConfigSchema,
+  banChuResultSchema,
+  banChuRoundSchema,
+  type BanChuComplete,
+  type BanChuConfig,
+  type BanChuResult,
+  type BanChuRound,
+} from "./games/ban-chu/api";
 import type { WordSearchLevel } from "./games/wordsearch/levels";
 import { lessonSchema, type Lesson } from "./lesson";
 import { xpValuesSchema, type XpValues } from "./xp";
@@ -198,6 +207,15 @@ export const createApiClient = (options: ApiClientOptions) => {
 
     completeRound: (roundId: string, result: RoundComplete): Promise<RoundResult> =>
       getJson(`/games/rounds/${encodeURIComponent(roundId)}/complete`, roundResultSchema, { method: "POST", body: result, auth: true }),
+
+    /** Public: whether Bắn chữ is switched on. */
+    getBanChuConfig: (): Promise<BanChuConfig> => getJson("/games/ban-chu/config", banChuConfigSchema),
+
+    /** 404: the game is off. 409: not enough words. */
+    startBanChuRound: (): Promise<BanChuRound> => getJson("/games/ban-chu/rounds", banChuRoundSchema, { method: "POST", auth: true }),
+
+    completeBanChuRound: (roundId: string, result: BanChuComplete): Promise<BanChuResult> =>
+      getJson(`/games/ban-chu/rounds/${encodeURIComponent(roundId)}/complete`, banChuResultSchema, { method: "POST", body: result, auth: true }),
 
     getAttempts: (params: { lessonId?: string; limit?: number } = {}): Promise<AttemptSummary[]> =>
       getJson(`/me/attempts${query(params)}`, z.array(attemptSummarySchema), { auth: true }),
