@@ -1,4 +1,4 @@
-import { BAN_CHU, BAN_CHU_TEXT, banChuOutcome, banChuSummary, banChuXpText, formatClock, type BanChuResult, type BanChuState } from "@ielts/shared";
+import { BAN_CHU_TEXT, banChuSummary, banChuXpText, type banChuRecord, type BanChuResult, type BanChuState } from "@ielts/shared";
 import type { ReactNode } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 
@@ -23,7 +23,6 @@ function Sheet({ mood, title, children }: { mood: Mood; title: string; children:
 export function StartSheet({ busy, onStart, onExit }: { busy: boolean; onStart: () => void; onExit: () => void }) {
   return (
     <Sheet mood="cheer" title={BAN_CHU_TEXT.title}>
-      <Text style={styles.clock}>{formatClock(BAN_CHU.time.defaultSec * 1000)}</Text>
       {BAN_CHU_TEXT.rules.map((rule) => <Text key={rule} style={styles.rule}>{rule}</Text>)}
       <View style={styles.full}>
         <GameButton label={busy ? "Đang chia từ..." : "Bắt đầu"} disabled={busy} onPress={onStart} />
@@ -35,11 +34,11 @@ export function StartSheet({ busy, onStart, onExit }: { busy: boolean; onStart: 
 
 export function PauseSheet({ leaving, onResume, onAskLeave, onLeave }: { leaving: boolean; onResume: () => void; onAskLeave: () => void; onLeave: () => void }) {
   return (
-    <Sheet mood="happy" title={leaving ? "Thoát ván?" : "Tạm dừng"}>
-      {leaving ? <Text style={styles.rule}>Thoát thì ván này không được tính XP.</Text> : null}
+    <Sheet mood="happy" title={leaving ? "Kết thúc ván?" : "Tạm dừng"}>
+      {leaving ? <Text style={styles.rule}>{BAN_CHU_TEXT.quitAsk}</Text> : null}
       <View style={styles.full}>
         <GameButton label={leaving ? "Ở lại" : "Tiếp tục"} onPress={onResume} />
-        <GameButton label="Thoát" tone="plain" onPress={leaving ? onLeave : onAskLeave} />
+        <GameButton label={leaving ? "Kết thúc" : "Thoát"} tone="plain" onPress={leaving ? onLeave : onAskLeave} />
       </View>
     </Sheet>
   );
@@ -47,12 +46,12 @@ export function PauseSheet({ leaving, onResume, onAskLeave, onLeave }: { leaving
 
 export type Saving = { kind: "sending" } | { kind: "saved"; result: BanChuResult } | { kind: "failed"; retry?: () => void };
 
-export function ResultSheet({ state, saving, onAgain, onExit, children }: { state: BanChuState; saving: Saving; onAgain: () => void; onExit: () => void; children?: ReactNode }) {
+export function ResultSheet({ state, saving, record, onAgain, onExit, children }: { state: BanChuState; saving: Saving; record?: ReturnType<typeof banChuRecord> | undefined; onAgain: () => void; onExit: () => void; children?: ReactNode }) {
   const { score, hits, shots, bestCombo, missed } = banChuSummary(state);
-  const won = banChuOutcome(state) === "won";
   return (
-    <Sheet mood={won ? "cheer" : "sad"} title={won ? "Chiến thắng!" : "Thua rồi"}>
+    <Sheet mood={record?.isNew || state.lives ? "cheer" : "sad"} title={BAN_CHU_TEXT.overTitle(state.lives)}>
       <Text style={styles.big}>{score}</Text>
+      {record ? <Text style={styles.rule}>{BAN_CHU_TEXT.record(record.best, record.isNew)}</Text> : null}
       <Text style={styles.rule}>{`Phát đúng ${hits}/${shots} · Chuỗi dài nhất ${bestCombo}`}</Text>
       {saving.kind === "sending" ? <Text style={styles.rule}>Đang lưu XP...</Text> : null}
       {saving.kind === "saved" ? (
@@ -79,7 +78,6 @@ const styles = StyleSheet.create({
   cover: { position: "absolute", left: 0, top: 0, right: 0, bottom: 0, backgroundColor: game.bg },
   scroll: { flexGrow: 1, alignItems: "center", justifyContent: "center", gap: 10, padding: 24 },
   title: { fontSize: 28, fontWeight: "900", color: game.ink },
-  clock: { fontSize: 20, fontWeight: "900", color: game.ink },
   rule: { fontSize: 16, fontWeight: "700", color: game.ink, textAlign: "center" },
   big: { fontSize: 48, fontWeight: "900", color: game.sunInk },
   track: { alignSelf: "stretch", height: 12, borderRadius: 6, backgroundColor: game.line, overflow: "hidden" },

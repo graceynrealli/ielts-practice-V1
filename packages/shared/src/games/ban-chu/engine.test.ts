@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { createRng } from "../core";
-import { banChuInDanger, banChuOutcome, boardOffset, banChuSummary, createBanChuGame, descend, landShot, pauseGame, resumeGame, startShot, swapAmmo, tick, type BanChuState } from "./engine";
+import { banChuInDanger, boardOffset, banChuSummary, createBanChuGame, descend, landShot, pauseGame, quitGame, rowInterval, resumeGame, startShot, swapAmmo, tick, type BanChuState } from "./engine";
 import { cellCenter, reachableWords, traceShot } from "./geometry";
-import { banChuMessage, formatClock } from "./text";
+import { banChuMessage } from "./text";
 import { bubble, manyWords, word } from "./test-fixtures";
 
-const start = (seed = 7) => createBanChuGame(manyWords, 90, createRng(seed));
+const start = (seed = 7) => createBanChuGame(manyWords, createRng(seed));
 const reachableIds = (s: BanChuState) => reachableWords(s.board.bubbles, s.board.shift, boardOffset(s)).map((w) => w.id);
 /** An angle whose shot lands on the word (right) or anywhere else (wrong). */
 const angleFor = (s: BanChuState, right: boolean): number => {
@@ -31,7 +31,7 @@ describe("a new ván", () => {
     expect(start(3)).toEqual(start(3));
   });
   it("disables swapping when only one word can be hit", () => {
-    const s = createBanChuGame(manyWords.slice(0, 1), 60, createRng(1));
+    const s = createBanChuGame(manyWords.slice(0, 1), createRng(1));
     expect(s.next).toBeNull();
     expect(swapAmmo(s)).toBe(s);
   });
@@ -48,7 +48,7 @@ describe("shooting", () => {
     const s = start();
     const swapped = swapAmmo(s);
     expect([swapped.ammo, swapped.next]).toEqual([s.next, s.ammo]);
-    expect(swapped.leftMs).toBe(s.leftMs);
+    expect(swapped.elapsedMs).toBe(s.elapsedMs);
   });
   it("records a hit, loads the next word and never the one just fired", () => {
     const before = start();
@@ -70,10 +70,15 @@ describe("shooting", () => {
 });
 
 describe("clock", () => {
-  it("ends the ván at zero and drops a shot still in the air", () => {
-    const over = tick(startShot(start(), 90), 90_000);
-    expect([over.phase, over.leftMs, over.flight]).toEqual(["over", 0, null]);
+  it("has no time limit", () => {
+    const later = tick(start(), 3_600_000);
+    expect([later.phase, later.elapsedMs]).toEqual(["playing", 3_600_000]);
+  });
+  it("can be ended by the player, keeping what was earned and dropping a shot in the air", () => {
+    const over = quitGame(pauseGame(startShot(start(), 90)));
+    expect([over.phase, over.flight, over.lives]).toEqual(["over", null, 3]);
     expect(landShot(over, createRng(1)).state).toBe(over);
+    expect(quitGame(over)).toBe(over);
   });
   it("stands still while paused", () => {
     const paused = pauseGame(startShot(start(), 90));
@@ -97,9 +102,6 @@ describe("summary and texts", () => {
     const message = banChuMessage([{ type: "hit", word: word("cat") }, { type: "popped", bubbles: fallen }, { type: "bombReady" }]);
     expect(message).toBe("cat = nghĩa cat  ·  Có bóng nổ!");
   });
-  it("formats the clock, rounding seconds up", () => {
-    expect([formatClock(90_000), formatClock(9_100), formatClock(0)]).toEqual(["1:30", "0:10", "0:00"]);
-  });
 });
 
 describe("whole ván runs with random angles", () => {
@@ -109,7 +111,7 @@ describe("whole ván runs with random angles", () => {
     const blocked: number[] = [];
     for (let seed = 1; seed <= 20; seed += 1) {
       const rng = createRng(seed);
-      let s = createBanChuGame(words, 120, rng);
+      let s = createBanChuGame(words, rng);
       for (let shot = 0; shot < 60 && s.phase === "playing"; shot += 1) {
         // Every other shot aims at the answer so hits, drops and bombs happen too.
         const aimed = shot % 2 === 0 && reachableIds(s).includes(s.ammo.id);
@@ -159,8 +161,7 @@ describe("the ceiling coming down on its own", () => {
       if (lives.at(-1) !== s.lives) lives.push(s.lives);
     }
     expect(lives).toEqual([3, 2, 1, 0]);
-    expect([s.phase, s.flight, banChuOutcome(s)]).toEqual(["over", null, "lost"]);
-    expect(s.leftMs).toBe(90_000);
+    expect([s.phase, s.flight]).toEqual(["over", null]);
   });
   it("warns when the next row will cost a heart", () => {
     let s = start();
@@ -173,9 +174,14 @@ describe("the ceiling coming down on its own", () => {
     expect(seen).toEqual([[5, false], [6, false], [7, false], [8, false], [9, true]]);
     expect(banChuInDanger({ ...s, phase: "over" })).toBe(false);
   });
-  it("wins by still standing when the time is up", () => {
-    expect(banChuOutcome(start())).toBeNull();
-    expect(banChuOutcome(tick(start(), 90_000))).toBe("won");
+  it("speeds up by a second every minute, down to 5 seconds a row", () => {
+    expect([0, 59_999, 60_000, 180_000, 240_000, 600_000].map(rowInterval)).toEqual([9_000, 9_000, 8_000, 6_000, 5_000, 5_000]);
+  });
+  it("gives the next row the pace of the moment it is dealt, without a jump", () => {
+    const late = { ...start(), elapsedMs: 120_000, nextRowMs: 0 };
+    const { state } = descend(late, createRng(1));
+    expect([state.rowEveryMs, state.nextRowMs, boardOffset(state)]).toEqual([7_000, 7_000, -56]);
+    expect(boardOffset(tick(state, 3_500))).toBe(-28);
   });
 });
 

@@ -8,11 +8,14 @@ export const BAN_CHU_TEXT = {
     "Bắn vào từ tiếng Anh đúng nghĩa.",
     "Đúng thì nổ cả chùm cùng màu.",
     `Đúng ${BAN_CHU.score.bombEvery} lần liền được bóng nổ.`,
-    "Bóng chạm vạch mất 1 tim. Trụ hết giờ là thắng.",
+    "Bóng chạm vạch mất 1 tim. Hết tim là hết ván.",
   ],
   aimHint: "Kéo để ngắm, thả để bắn",
   bombReady: "Có bóng nổ!",
   boardCleared: `Sạch bảng! +${BAN_CHU.score.clearBonus}`,
+  quitAsk: "Kết thúc ván này? Bạn vẫn được tính XP.",
+  overTitle: (lives: number) => (lives ? "Kết thúc ván" : "Hết tim!"),
+  record: (best: number, isNew: boolean) => (isNew ? `Kỷ lục mới: ${best}!` : `Kỷ lục: ${best}`),
   heartLost: (left: number) => ({ title: "Ối, mất 1 tim!", cheer: left > 1 ? "Cố lên nhé!" : "Tim cuối rồi!" }),
 } as const;
 
@@ -33,11 +36,6 @@ const describeEvent = (event: BanChuEvent): string | null => {
 /** One line about a landed shot; the answer stays even when more happens after it (AC22). */
 export const banChuMessage = (events: readonly BanChuEvent[]): string =>
   events.map(describeEvent).filter((line): line is string => line !== null).join("  ·  ");
-
-export const formatClock = (ms: number): string => {
-  const seconds = Math.ceil(ms / 1000);
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-};
 
 /** The XP line of the result screen (AC30). */
 export const banChuXpText = ({ xpEarned, xpAwarded, dailyXpToday, dailyCap, reason }: BanChuResult): string => {

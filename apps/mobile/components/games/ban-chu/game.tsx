@@ -1,6 +1,6 @@
 import {
   aimDots, aimFromPoint, BAN_CHU, banChuInDanger, banChuMessage, BAN_CHU_TEXT, boardOffset, cellCenter, courtScale, createBanChuGame, createRng, landShot, pauseGame,
-  resumeGame, startShot, stepBanChu, swapAmmo, traceShot, type BanChuBubble, type BanChuEvent, type BanChuState, type BanChuWord, type PlacedBubble, type Point,
+  quitGame, resumeGame, startShot, stepBanChu, swapAmmo, traceShot, type BanChuBubble, type BanChuEvent, type BanChuState, type BanChuWord, type PlacedBubble, type Point,
 } from "@ielts/shared";
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AppState, BackHandler, PanResponder, Pressable, StyleSheet, View, useWindowDimensions } from "react-native";
@@ -52,7 +52,7 @@ const rowsPushed = (before: BanChuState, after: BanChuState): number => {
   return Math.max(0, ...after.board.bubbles.map((b) => b.row - (rows.get(b.id) ?? b.row)));
 };
 
-export function BanChuGame({ words, onEnd, onExit }: { words: readonly BanChuWord[]; onEnd: (end: BanChuState) => void; onExit: () => void }) {
+export function BanChuGame({ words, onEnd }: { words: readonly BanChuWord[]; onEnd: (end: BanChuState) => void }) {
   const reduce = useReduceMotion();
   const window = useWindowDimensions();
   const [state, setState] = useState<BanChuState | null>(null);
@@ -251,6 +251,11 @@ export function BanChuGame({ words, onEnd, onExit }: { words: readonly BanChuWor
     return () => sub.remove();
   }, []);
 
+  const quit = () => {
+    if (current.current) update(quitGame(current.current));
+    dropDots();
+  };
+
   // Android's back button asks before leaving (AC45).
   useEffect(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
@@ -271,7 +276,7 @@ export function BanChuGame({ words, onEnd, onExit }: { words: readonly BanChuWor
     const height = (BAN_CHU.rows.start * BAN_CHU.bubble.rowStep + BAN_CHU.bubble.radius * 2) * scale;
     creep.value = -BAN_CHU.bubble.rowStep * scale;
     slide.value = withSequence(withTiming(-height, { duration: 0 }), withTiming(0, { duration: BAN_CHU.effects.introMs, easing: Easing.out(Easing.cubic) }));
-    update(createBanChuGame(words, BAN_CHU.time.defaultSec, rng.current));
+    update(createBanChuGame(words, rng.current));
     later(BAN_CHU.effects.introMs, () => setIntro(false));
   }, []);
 
@@ -321,12 +326,11 @@ export function BanChuGame({ words, onEnd, onExit }: { words: readonly BanChuWor
     return { transform: [{ translateX: at.x - 40 }, { translateY: at.y - 40 }] };
   });
 
-  const hurry = !!state && state.leftMs <= BAN_CHU.time.warnSec * 1000;
-  const mascot: Mood = hurry || (!!state && banChuInDanger(state)) ? "time" : mood;
+  const mascot: Mood = !!state && banChuInDanger(state) ? "time" : mood;
 
   return (
     <View style={styles.screen}>
-      <Hud lives={state?.lives ?? BAN_CHU.lives} leftMs={state?.leftMs ?? BAN_CHU.time.defaultSec * 1000} durationSec={state?.durationSec ?? BAN_CHU.time.defaultSec} score={state?.score ?? 0} combo={state?.combo ?? 0} onPause={pause} onExit={askLeave} />
+      <Hud lives={state?.lives ?? BAN_CHU.lives} score={state?.score ?? 0} combo={state?.combo ?? 0} onPause={pause} onExit={askLeave} />
       <View style={styles.court} onLayout={(e) => setScale(courtScale(e.nativeEvent.layout.width, e.nativeEvent.layout.height))}>
         {scale > 0 && state ? (
           <View style={{ width: BAN_CHU.court.width * scale, height: (BAN_CHU.court.bottom - BAN_CHU.court.top) * scale }}>
@@ -362,7 +366,7 @@ export function BanChuGame({ words, onEnd, onExit }: { words: readonly BanChuWor
       <Text allowFontScaling={false} numberOfLines={2} style={styles.message}>{message}</Text>
       {lost && state?.phase !== "over" ? <HeartLost key={lost.key} left={lost.left} still={reduce} /> : null}
       {state?.phase === "paused" ? (
-        <PauseSheet leaving={leaving} onResume={() => { setLeaving(false); resume(); }} onAskLeave={() => setLeaving(true)} onLeave={onExit} />
+        <PauseSheet leaving={leaving} onResume={() => { setLeaving(false); resume(); }} onAskLeave={() => setLeaving(true)} onLeave={quit} />
       ) : null}
     </View>
   );

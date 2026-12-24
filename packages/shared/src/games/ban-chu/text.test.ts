@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { BAN_CHU } from "./config";
 import { BAN_CHU_TEXT, banChuMessage } from "./text";
 
 describe("what the player is told", () => {
@@ -29,14 +28,8 @@ describe("before the ván starts", () => {
       "Bắn vào từ tiếng Anh đúng nghĩa.",
       "Đúng thì nổ cả chùm cùng màu.",
       "Đúng 4 lần liền được bóng nổ.",
-      "Bóng chạm vạch mất 1 tim. Trụ hết giờ là thắng.",
+      "Bóng chạm vạch mất 1 tim. Hết tim là hết ván.",
     ]);
     expect(BAN_CHU_TEXT.aimHint).toBe("Kéo để ngắm, thả để bắn");
-  });
-});
-
-describe("the length of a ván", () => {
-  it("is 120 seconds unless an admin says otherwise", () => {
-    expect(BAN_CHU.time.defaultSec).toBe(120);
   });
 });
