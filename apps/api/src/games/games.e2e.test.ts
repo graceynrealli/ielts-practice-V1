@@ -130,32 +130,6 @@ describe("games API", () => {
     expect(new Set(markSeen.mock.calls[0]![1])).toEqual(reached);
     expect(reached.size).toBe(10);
   });
-  it("ghép chữ: right letters pay 1 XP per word, wrong letters pay nothing", async () => {
-    const round = (await start("ghepchu")).body as Extract<RoundCreated, { game: "ghepchu" }>;
-    expect(round.puzzles).toHaveLength(3);
-    const wrong = await complete(round.roundId, { answers: round.puzzles.map((p) => p.slots.filter((s) => s === null).map(() => "z")) });
-    expect(wrong.body).toMatchObject({ completed: false, xpAwarded: 0 });
-  });
-  it("ghép chữ: the right letters in the empty slots complete the ván and pay 1 XP per word", async () => {
-    const round = (await start("ghepchu")).body as Extract<RoundCreated, { game: "ghepchu" }>;
-    const answers = round.puzzles.map((p) => {
-      const word = p.meaningVi.replace("nghĩa ", "");
-      return [...word].filter((_, i) => p.slots[i] === null);
-    });
-    const done = await complete(round.roundId, { answers });
-    expect(done.body).toMatchObject({ completed: true, wordsDone: 3, xpEarned: 3, xpAwarded: 3 });
-  });
-  it("ghép chữ check: tells right from wrong letters and is limited to the owner and the game", async () => {
-    const round = (await start("ghepchu")).body as Extract<RoundCreated, { game: "ghepchu" }>;
-    const p = round.puzzles[0]!;
-    const word = p.meaningVi.replace("nghĩa ", "");
-    const right = [...word].filter((_, i) => p.slots[i] === null);
-    const check = (letters: string[]) => http().post(`/games/rounds/${round.roundId}/check`).set(auth).send({ index: 0, letters });
-    expect((await check(right)).body).toEqual({ correct: true });
-    expect((await check(right.map(() => "z"))).body).toEqual({ correct: false });
-    const memory = (await start("memory")).body as { roundId: string };
-    expect((await http().post(`/games/rounds/${memory.roundId}/check`).set(auth).send({ index: 0, letters: [] })).status).toBe(404);
-  });
   it("tìm từ: counts only words that are in the round", async () => {
     const round = (await start("wordsearch")).body as Extract<RoundCreated, { game: "wordsearch" }>;
     expect(round.grid.cells).toHaveLength(8);

@@ -1,9 +1,17 @@
 import { shuffle, type GameWord, type Rng } from "../core";
 import { ALPHABET } from "../core/alphabet";
 import { GHEPCHU_RULES } from "./config";
+import { maxHintsFor } from "./rules";
 
 export type GhepChuPuzzle = {
   wordId: string;
+  /** The English word: needed for audio and the example. Reading it early is not guarded against (FEAT-022). */
+  word: string;
+  pos: string;
+  topic: string;
+  exampleEn: string;
+  /** "Mở 1 chữ" uses this word allows. */
+  maxHints: number;
   meaningVi: string;
   length: number;
   /** Letter or null (to fill) for each position. */
@@ -24,7 +32,10 @@ export const buildGhepChu = (word: GameWord, rng: Rng, distractors = 2): GhepChu
     const ch = ALPHABET[Math.floor(rng() * ALPHABET.length)] as string;
     if (!letters.includes(ch) && !extras.includes(ch)) extras.push(ch);
   }
-  return { wordId: word.id, meaningVi: word.meaningVi, length: letters.length, slots, tiles: shuffle([...missing, ...extras], rng) };
+  return {
+    wordId: word.id, word: word.word, pos: word.pos ?? "", topic: word.topic ?? "", exampleEn: word.exampleEn ?? "",
+    maxHints: maxHintsFor(missing.length), meaningVi: word.meaningVi, length: letters.length, slots, tiles: shuffle([...missing, ...extras], rng),
+  };
 };
 
 /** True when the filled letters (in slot order for the empty slots) complete `word`. */
