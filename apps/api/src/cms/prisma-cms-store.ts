@@ -98,9 +98,18 @@ export class PrismaCmsStore implements CmsStore, OnModuleDestroy {
   async listPublished(): Promise<unknown[]> {
     const lessons = await this.db.lesson.findMany({
       where: { archivedAt: null, publishedNumber: { not: null } },
-      include: { versions: true },
+      include: { versions: { where: { status: "published" } } },
     });
     return lessons.flatMap((l) => l.versions.filter((v) => v.number === l.publishedNumber).map((v) => v.content));
+  }
+
+  async publishedRevision(): Promise<string> {
+    const lessons = await this.db.lesson.findMany({
+      where: { archivedAt: null, publishedNumber: { not: null } },
+      select: { id: true, publishedNumber: true, versions: { where: { status: "published" }, select: { rowVersion: true } } },
+      orderBy: { id: "asc" },
+    });
+    return lessons.map((l) => `${l.id}:${l.publishedNumber}:${l.versions[0]?.rowVersion}`).join();
   }
 
   async listRoles(): Promise<RoleRow[]> {

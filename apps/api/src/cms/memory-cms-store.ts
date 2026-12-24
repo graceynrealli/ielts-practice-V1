@@ -73,6 +73,14 @@ export class MemoryCmsStore implements CmsStore {
       .filter((c) => c !== undefined);
   }
 
+  async publishedRevision(): Promise<string> {
+    return [...this.lessons.values()]
+      .filter((l) => !l.archived && l.publishedNumber !== null)
+      .map((l) => `${l.id}:${l.publishedNumber}:${this.versions.find((v) => v.lessonId === l.id && v.number === l.publishedNumber)?.rowVersion}`)
+      .sort()
+      .join();
+  }
+
   async listRoles(): Promise<RoleRow[]> {
     return [...this.roles.values()].map((r) => ({ ...r, permissions: [...r.permissions] }));
   }

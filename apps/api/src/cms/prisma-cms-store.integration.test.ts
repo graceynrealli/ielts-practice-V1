@@ -24,12 +24,16 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaCmsStore (postgres)", () =>
     expect(saved?.rowVersion).toBe(1);
 
     await store.publishVersion(id, 1, new Date());
+    const revision = await store.publishedRevision();
+    expect(await store.publishedRevision()).toBe(revision);
     await store.publishVersion(id, 2, new Date());
+    expect(await store.publishedRevision()).not.toBe(revision);
     expect((await store.listVersions(id)).map((v) => v.status)).toEqual(["superseded", "published"]);
     expect((await store.getLesson(id))?.publishedNumber).toBe(2);
     expect(await store.listPublished()).toContainEqual({ title: "two" });
     await store.setArchived(id, true);
     expect(await store.listPublished()).not.toContainEqual({ title: "two" });
+    expect(await store.publishedRevision()).not.toContain(`${id}:`);
   });
 
   it("rejects a duplicate slug", async () => {

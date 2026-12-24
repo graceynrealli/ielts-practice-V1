@@ -118,3 +118,80 @@ describe("LessonsService with a database holding an old lesson", () => {
     }
   });
 });
+
+describe("LessonsService keeping up with the database", () => {
+  const REFRESH_MS = 30_000;
+  const ID = "a1-01-live";
+  let dir: string;
+  let store: MemoryCmsStore;
+  let service: LessonsService;
+
+  const publish = async (title: string): Promise<void> => {
+    const content = { ...lesson({ id: ID, level: "A1", order: 1 }), title };
+    const version = await store.insertVersion({ lessonId: ID, status: "draft", content, authorId: null });
+    await store.publishVersion(ID, version.number, new Date());
+  };
+  const titleNow = () => service.findById(ID)?.title;
+  const tick = (times = 1) => vi.advanceTimersByTimeAsync(REFRESH_MS * times);
+
+  beforeEach(async () => {
+    vi.useFakeTimers();
+    dir = mkdtempSync(join(tmpdir(), "lessons-live-"));
+    store = new MemoryCmsStore();
+    await store.insertLesson({ id: ID, slug: ID, level: "A1", order: 1, tracks: ["grammar"] });
+    await publish("First");
+    service = new LessonsService({ lessonsDir: dir } as AppConfig, store);
+    await service.onModuleInit();
+  });
+  afterEach(() => {
+    service.onModuleDestroy();
+    vi.useRealTimers();
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  it("asks the database nothing while nobody uses the lessons", async () => {
+    const revision = vi.spyOn(store, "publishedRevision");
+    const load = vi.spyOn(store, "listPublished");
+    await tick(20);
+    expect(revision).not.toHaveBeenCalled();
+    expect(load).not.toHaveBeenCalled();
+  });
+
+  it("only asks for the revision while nothing new has been published", async () => {
+    const revision = vi.spyOn(store, "publishedRevision");
+    const load = vi.spyOn(store, "listPublished");
+    service.roadmap("grammar");
+    await tick();
+    expect(revision).toHaveBeenCalledTimes(1);
+    expect(load).not.toHaveBeenCalled();
+    await tick(5);
+    expect(revision).toHaveBeenCalledTimes(1);
+  });
+
+  it("picks up a publish made elsewhere once the lessons are used again", async () => {
+    await publish("Second");
+    await tick(3);
+    expect(titleNow()).toBe("First");
+    await tick();
+    expect(titleNow()).toBe("Second");
+  });
+
+  it("drops an archived lesson", async () => {
+    await store.setArchived(ID, true);
+    service.findBySlug(ID);
+    await tick();
+    expect(service.exists(ID)).toBe(false);
+  });
+
+  it("loads again after a failed load", async () => {
+    vi.spyOn(Logger.prototype, "error").mockImplementation(() => undefined);
+    await publish("Second");
+    vi.spyOn(store, "listPublished").mockRejectedValueOnce(new Error("down"));
+    titleNow();
+    await tick();
+    expect(titleNow()).toBe("First");
+    await tick();
+    expect(titleNow()).toBe("Second");
+    vi.restoreAllMocks();
+  });
+});
