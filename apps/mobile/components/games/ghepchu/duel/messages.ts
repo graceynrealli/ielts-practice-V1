@@ -1,0 +1,36 @@
+import { DUEL_CODE_LENGTH, type DuelSessionReply } from "@ielts/shared";
+
+export const DUEL_OFF_MESSAGE = "Đấu online đang tạm tắt.";
+export const BAD_CODE_MESSAGE = `Mã phòng gồm ${DUEL_CODE_LENGTH} ký tự, không có chữ I, O và số 0, 1.`;
+const NETWORK_MESSAGE = "Không làm được. Kiểm tra mạng rồi thử lại.";
+
+const HTTP_CODES: Record<string, string> = {
+  ROOM_NOT_FOUND: "Không tìm thấy phòng. Kiểm tra lại mã, hoặc phòng đã hết hạn.",
+  ROOM_FULL: "Phòng đã đủ 2 người.",
+  NOT_ENOUGH_WORDS: "Chủ đề này chưa đủ từ. Bạn chọn chủ đề khác nhé.",
+  ALREADY_IN_ROOM: "Bạn đang ở trong một trận khác. Nhập mã của phòng đó để quay lại, hoặc đợi trận kết thúc.",
+};
+
+const HTTP_STATUSES: Record<number, string> = {
+  400: BAD_CODE_MESSAGE,
+  401: "Bạn cần đăng nhập lại.",
+  404: DUEL_OFF_MESSAGE,
+  429: "Bạn nhập sai mã quá nhiều lần. Đợi 1 phút rồi thử lại.",
+};
+
+export const httpMessage = (error: unknown): string => {
+  const { status, code } = (error ?? {}) as { status?: number; code?: string };
+  return (code ? HTTP_CODES[code] : undefined) ?? (status ? HTTP_STATUSES[status] : undefined) ?? NETWORK_MESSAGE;
+};
+
+const ACK_CODES: Record<string, string> = {
+  OFFLINE: "Mất kết nối nên chưa gửi được. Bạn thử lại nhé.",
+  NOT_READY: "Chưa bắt đầu được: cần đủ 2 người đang kết nối và bạn kia đã sẵn sàng.",
+  NOT_OWNER: "Chỉ chủ phòng mới bắt đầu được.",
+  NOT_IN_ROOM: "Bạn không còn ở trong phòng này.",
+  ROOM_CLOSED: "Phòng đã đóng.",
+  RATE_LIMITED: "Bạn bấm nhanh quá. Đợi vài giây rồi thử lại.",
+};
+
+/** What to say when an action was refused; null when it went through. */
+export const ackMessage = (reply: DuelSessionReply): string | null => (reply.ok ? null : (ACK_CODES[reply.code] ?? "Chưa làm được. Bạn thử lại nhé."));
