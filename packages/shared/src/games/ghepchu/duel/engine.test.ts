@@ -287,6 +287,16 @@ describe("leaving and disconnecting", () => {
     s.do({ type: "tick" });
     expect(s.room.match).toMatchObject({ endReason: "disconnect_timeout", winnerSeat: 1 });
   });
+
+  it("keeps the seat of the one left alone after a match, so the code can still be sent", () => {
+    const s = new Story().started();
+    s.do({ type: "leave", seat: 1 });
+    s.do({ type: "disconnect", seat: 0 });
+    s.do({ type: "tick" }, RULES.graceMs * 2);
+    expect(s.room.players[0]).not.toBeNull();
+    expect(s.room.status).toBe("waiting");
+    expect(nextDeadline(s.room)).toBe(s.room.expiresAt);
+  });
 });
 
 describe("clock and version", () => {

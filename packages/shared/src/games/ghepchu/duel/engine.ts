@@ -107,14 +107,14 @@ const reveal = (match: DuelMatch, now: number): void => {
 };
 
 /**
- * When an absent player loses the seat, or null. Someone waiting alone before any match keeps it until the room
+ * When an absent player loses the seat, or null. Someone waiting alone, before or after a match, keeps it until the room
  * expires: they have usually just left to send the code to a friend.
  */
 const graceEnds = (room: DuelRoom, seat: Seat): number | null => {
   const player = room.players[seat];
   if (!player || player.connected || player.disconnectedAt === null) return null;
   const other = room.players[otherSeat(seat)];
-  if (!room.match && !other) return null;
+  if (!isRunning(room.match) && !other) return null;
   const own = player.disconnectedAt + RULES.graceMs;
   // With both away from a running match, it is only given up once both are overdue.
   if (isRunning(room.match) && other && !other.connected && other.disconnectedAt !== null) return Math.max(own, other.disconnectedAt + RULES.graceMs);
