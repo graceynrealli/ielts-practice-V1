@@ -68,6 +68,7 @@ export function BanChuGame({ words, onEnd, onExit }: { words: readonly BanChuWor
   const current = useRef<BanChuState | null>(null);
   const rng = useRef(createRng(Date.now() % 0x7fffffff));
   const touch = useRef<Point | null>(null);
+  const finger = useRef<string | null>(null);
   const landedWhilePaused = useRef(false);
   const ended = useRef(false);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -145,12 +146,13 @@ export function BanChuGame({ words, onEnd, onExit }: { words: readonly BanChuWor
     if (points?.type === "points" && !reduce) {
       const at = toScreen({ x: points.at.x, y: points.at.y + dy }, scale);
       setGhosts(gone);
-      later(BAN_CHU.effects.fallMs, () => setGhosts([]));
+      later(BAN_CHU.effects.fallMs, () => setGhosts((all) => (all === gone ? [] : all)));
       origin.value = at;
       progress.value = 0;
       progress.value = withTiming(1, { duration: 700 });
-      setGain({ key: Date.now(), gain: points.gain, at });
-      later(BAN_CHU.effects.floatMs, () => setGain(null));
+      const key = Date.now();
+      setGain({ key, gain: points.gain, at });
+      later(BAN_CHU.effects.floatMs, () => setGain((now) => (now?.key === key ? null : now)));
     }
     const miss = events.find((e) => e.type === "miss");
     if (miss?.type === "miss") {
@@ -179,7 +181,7 @@ export function BanChuGame({ words, onEnd, onExit }: { words: readonly BanChuWor
     path.value = [];
     setMood(events.some((e) => e.type === "miss") ? "sad" : "cheer");
     apply(before, next, events);
-  }, [scale, reduce]);
+  }, [scale, reduce, intro]);
 
   const fire = (x: number, y: number) => {
     const angle = aim(x, y);
@@ -283,10 +285,17 @@ export function BanChuGame({ words, onEnd, onExit }: { words: readonly BanChuWor
     () =>
       PanResponder.create({
         onStartShouldSetPanResponder: () => true,
-        onPanResponderGrant: (e) => aim(e.nativeEvent.locationX, e.nativeEvent.locationY),
+        onPanResponderGrant: (e) => {
+          finger.current = e.nativeEvent.identifier;
+          aim(e.nativeEvent.locationX, e.nativeEvent.locationY);
+        },
         // A second finger is ignored (AC45).
         onPanResponderMove: (e) => { if ((e.nativeEvent.touches?.length ?? 1) < 2) aim(e.nativeEvent.locationX, e.nativeEvent.locationY); },
-        onPanResponderRelease: (e) => fire(e.nativeEvent.locationX, e.nativeEvent.locationY),
+        // Only the finger that started the aim fires it.
+        onPanResponderRelease: (e) => {
+          if (e.nativeEvent.identifier !== finger.current) return dropDots();
+          fire(e.nativeEvent.locationX, e.nativeEvent.locationY);
+        },
         onPanResponderTerminate: dropDots,
       }),
     [scale, land, intro, reduce],
@@ -351,7 +360,7 @@ export function BanChuGame({ words, onEnd, onExit }: { words: readonly BanChuWor
         ) : null}
       </View>
       <Text allowFontScaling={false} numberOfLines={2} style={styles.message}>{message}</Text>
-      {lost && state?.phase !== "over" ? <HeartLost key={lost.key} left={lost.left} /> : null}
+      {lost && state?.phase !== "over" ? <HeartLost key={lost.key} left={lost.left} still={reduce} /> : null}
       {state?.phase === "paused" ? (
         <PauseSheet leaving={leaving} onResume={() => { setLeaving(false); resume(); }} onAskLeave={() => setLeaving(true)} onLeave={onExit} />
       ) : null}

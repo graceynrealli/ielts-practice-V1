@@ -33,6 +33,8 @@ export default function BanChuRoute() {
   const [phase, setPhase] = useState<Phase>({ kind: "start", busy: false });
   const [saving, setSaving] = useState<Saving>({ kind: "sending" });
   const dealing = useRef(false);
+  /** The ván whose result is on screen: a slow answer for an earlier one is dropped. */
+  const shown = useRef<string | null>(null);
   const exit = useCallback(() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/games")), [router]);
 
   const start = useCallback(async (): Promise<void> => {
@@ -54,12 +56,14 @@ export default function BanChuRoute() {
     if (!round) return;
     const body = { correctWordIds: end.correctWordIds, seenWordIds: end.seenWordIds, tzOffsetMinutes: -new Date().getTimezoneOffset() };
     // Sending twice is safe (the API counts a ván once), so a failed send is retried as is.
+    shown.current = round.roundId;
+    const settle = (next: Saving) => { if (shown.current === round.roundId) setSaving(next); };
     const send = async (): Promise<void> => {
       setSaving({ kind: "sending" });
       try {
-        setSaving({ kind: "saved", result: await api.completeBanChuRound(round.roundId, body) });
+        settle({ kind: "saved", result: await api.completeBanChuRound(round.roundId, body) });
       } catch (error) {
-        setSaving(isPermanentSendError(error) ? { kind: "failed" } : { kind: "failed", retry: () => void send() });
+        settle(isPermanentSendError(error) ? { kind: "failed" } : { kind: "failed", retry: () => void send() });
       }
     };
     setPhase({ kind: "result", round, end });
@@ -69,7 +73,14 @@ export default function BanChuRoute() {
   const body = () => {
     // A session that ends mid-ván must not take the court away; only the result needs signing in.
     if (phase.kind === "playing") return <BanChuGame key={phase.round.roundId} words={phase.round.words} onEnd={finish} onExit={exit} />;
-    if (phase.kind === "result") return <ResultSheet state={phase.end} saving={saving} onAgain={() => void start()} onExit={exit} />;
+    if (phase.kind === "result") {
+      return (
+        // A session that ran out mid-ván: sign in here, then "Thử lại" sends the same ván.
+        <ResultSheet state={phase.end} saving={saving} onAgain={() => void start()} onExit={exit}>
+          {user ? null : <AccountSection />}
+        </ResultSheet>
+      );
+    }
     if (!ready || !user) {
       return (
         <ScrollView contentContainerStyle={styles.content}>

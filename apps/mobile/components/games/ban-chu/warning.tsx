@@ -22,14 +22,20 @@ export function DangerLine({ top, danger }: { top: number; danger: boolean }) {
 }
 
 /** A soft red edge, a buzz and the mascot cheering the player on; the ván keeps running underneath. */
-export function HeartLost({ left }: { left: number }) {
+export function HeartLost({ left, still }: { left: number; still: boolean }) {
   const edge = useSharedValue(1);
   const words = useSharedValue(0);
   useEffect(() => {
     Vibration.vibrate();
+    // With less motion the card just shows: a timed fade would be skipped to its invisible end (AC40).
+    if (still) {
+      edge.value = 0;
+      words.value = 1;
+      return;
+    }
     edge.value = withTiming(0, { duration: 600 });
     words.value = withSequence(withTiming(1, { duration: 150 }), withDelay(1_200, withTiming(0, { duration: 250 })));
-  }, [edge, words]);
+  }, [edge, words, still]);
   const { title, cheer } = BAN_CHU_TEXT.heartLost(left);
   const edgeStyle = useAnimatedStyle(() => ({ opacity: edge.value }));
   const wordStyle = useAnimatedStyle(() => ({ opacity: words.value, transform: [{ scale: 0.8 + 0.2 * words.value }] }));

@@ -47,7 +47,7 @@ export function PauseSheet({ leaving, onResume, onAskLeave, onLeave }: { leaving
 
 export type Saving = { kind: "sending" } | { kind: "saved"; result: BanChuResult } | { kind: "failed"; retry?: () => void };
 
-export function ResultSheet({ state, saving, onAgain, onExit }: { state: BanChuState; saving: Saving; onAgain: () => void; onExit: () => void }) {
+export function ResultSheet({ state, saving, onAgain, onExit, children }: { state: BanChuState; saving: Saving; onAgain: () => void; onExit: () => void; children?: ReactNode }) {
   const { score, hits, shots, bestCombo, missed } = banChuSummary(state);
   const won = banChuOutcome(state) === "won";
   return (
@@ -64,6 +64,7 @@ export function ResultSheet({ state, saving, onAgain, onExit }: { state: BanChuS
         </>
       ) : null}
       {saving.kind === "failed" ? <Text style={styles.rule}>Chưa lưu được XP.</Text> : null}
+      {children}
       {missed.map((w) => <Text key={w.id} style={styles.missed}>{`${w.word} · ${w.meaningVi}`}</Text>)}
       <View style={styles.full}>
         {saving.kind === "failed" && saving.retry ? <GameButton label="Thử lại" onPress={saving.retry} /> : null}
