@@ -17,6 +17,7 @@ import { BanChuService } from "./games/ban-chu/ban-chu.service";
 import { GamesController } from "./games/games.controller";
 import { GAMES_STORE } from "./games/games-store";
 import { GamesService } from "./games/games.service";
+import { GhepChuService } from "./games/ghepchu/service";
 import { PrismaGamesStore } from "./games/prisma-games-store";
 import { HealthController } from "./health.controller";
 import { LessonsController } from "./lessons/lessons.controller";
@@ -48,6 +49,7 @@ import { STORE } from "./store/store";
     GameConfigService,
     GamesService,
     BanChuService,
+    GhepChuService,
     JwtAuthGuard,
     PermissionGuard,
     { provide: APP_GUARD, useClass: ThrottlerGuard },

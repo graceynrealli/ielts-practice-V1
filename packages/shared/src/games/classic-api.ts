@@ -1,5 +1,7 @@
 import { z } from "zod";
-import type { GhepChuPuzzle } from "./ghepchu";
+import { GHEPCHU_RULES } from "./ghepchu/config";
+import { ghepChuSummarySchema } from "./ghepchu/api";
+import type { GhepChuPuzzle } from "./ghepchu/puzzle";
 import type { MemoryCard } from "./memory";
 import { DEFAULT_MEMORY_STYLE, memoryStyleSchema, type MemoryStyle } from "./memory/style";
 import { wordSearchLevelSchema } from "./wordsearch/levels";
@@ -11,8 +13,12 @@ export const roundStartSchema = z.object({
   game: gameKindSchema,
   /** Tìm từ only; the server plays "easy" when left out. */
   level: wordSearchLevelSchema.optional(),
-  /** Tìm từ only: a topic key from GET /games/topics; left out mixes every topic. */
+  /** Tìm từ and Ghép chữ: a topic key from GET /games/topics; left out mixes every topic. */
   topic: z.string().regex(/^[a-z]+$/).optional(),
+  /** Ghép chữ only: how many words; the server deals 10 when left out. */
+  size: z.union([z.literal(GHEPCHU_RULES.sizes[0]), z.literal(GHEPCHU_RULES.sizes[1]), z.literal(GHEPCHU_RULES.sizes[2])]).optional(),
+  /** Ghép chữ only: a finished ván whose words that were not right first time are dealt again. */
+  reviewOf: z.string().max(64).optional(),
 });
 export type RoundStart = z.infer<typeof roundStartSchema>;
 
@@ -48,11 +54,12 @@ export const isPermanentSendError = (error: unknown): boolean => {
 
 /** Ghép chữ: ask whether the letters placed into the empty slots of one word are right. */
 export const roundCheckSchema = z.object({
-  index: z.number().int().min(0).max(9),
+  index: z.number().int().min(0).max(19),
   letters: z.array(z.string().length(1)).max(12),
+  /** Which try of this word it is, so a resend is not counted twice. Web builds from before FEAT-022 send none. */
+  attempt: z.number().int().min(1).optional(),
 });
 export type RoundCheck = z.infer<typeof roundCheckSchema>;
-export type RoundCheckResult = { correct: boolean };
 
 export const wordSearchEntrySchema = z.object({
   word: z.string(),
@@ -87,7 +94,7 @@ export type TopicsResult = z.infer<typeof topicsResultSchema>;
 export type RoundCreated =
   /** `cards` repeats the first board for web builds from before boards; remove it once none are open. */
   | { roundId: string; game: "memory"; style: MemoryStyle; boards: MemoryCard[][]; cards?: MemoryCard[] }
-  | { roundId: string; game: "ghepchu"; puzzles: GhepChuPuzzle[] }
+  | { roundId: string; game: "ghepchu"; puzzles: GhepChuPuzzle[]; hints: number }
   | WordSearchRoundCreated;
 
 export type RoundResult = {
@@ -103,6 +110,8 @@ export type RoundResult = {
   dailyCap: number;
   /** Set when the result was not counted, e.g. "too_fast". */
   reason?: "too_fast" | "incomplete";
+  /** Ghép chữ only. */
+  ghepchu?: z.infer<typeof ghepChuSummarySchema>;
 };
 
 /** Response shapes the API client checks (Lật thẻ on mobile). */
@@ -125,4 +134,5 @@ export const roundResultSchema = z.object({
   dailyXpToday: z.number(),
   dailyCap: z.number(),
   reason: z.enum(["too_fast", "incomplete"]).optional(),
+  ghepchu: ghepChuSummarySchema.optional(),
 });

@@ -1,8 +1,8 @@
-import type { GameKind, GameTopic, RoundCheckResult, RoundCreated, RoundResult, RoundStart, TopicsResult } from "@ielts/shared";
+import type { GameKind, GameTopic, GhepChuGiftResult, GhepChuHint, GhepChuHintResult, GhepChuProgress, RoundCheckResult, RoundCreated, RoundResult, RoundStart, TopicsResult } from "@ielts/shared";
 import { SESSION_EXPIRED_EVENT } from "../gate";
 
 export class GameApiError extends Error {
-  constructor(readonly status: number, message: string) {
+  constructor(readonly status: number, message: string, readonly code?: string) {
     super(message);
   }
 }
@@ -13,7 +13,10 @@ export class OutdatedApiError extends Error {}
 const call = async <T>(path: string, init: RequestInit = {}): Promise<T> => {
   const res = await fetch(`/api/games/${path}`, { credentials: "same-origin", cache: "no-store", ...init });
   if (res.status === 401) window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
-  if (!res.ok) throw new GameApiError(res.status, `games/${path} responded ${res.status}`);
+  if (!res.ok) {
+    const body = (await res.json().catch(() => null)) as { code?: unknown } | null;
+    throw new GameApiError(res.status, `games/${path} responded ${res.status}`, typeof body?.code === "string" ? body.code : undefined);
+  }
   return (await res.json()) as T;
 };
 
@@ -25,12 +28,18 @@ export const startRound = async (game: GameKind, options: RoundOptions = {}): Pr
   const round = await post<RoundCreated>("rounds", { game, ...options });
   if (round.game === "memory" && !Array.isArray(round.boards)) throw new OutdatedApiError("memory round without boards");
   if (round.game === "wordsearch" && !Array.isArray(round.grid.entries)) throw new OutdatedApiError("word search round without entries");
+  if (round.game === "ghepchu" && typeof round.puzzles[0]?.word !== "string") throw new OutdatedApiError("ghép chữ round without words");
   return round;
 };
 export const getTopics = async (): Promise<GameTopic[]> => (await call<TopicsResult>("topics")).topics;
-export const checkWord = (roundId: string, index: number, letters: string[]): Promise<RoundCheckResult> => post(`rounds/${roundId}/check`, { index, letters });
+export const checkWord = (roundId: string, index: number, letters: string[], attempt: number): Promise<RoundCheckResult> => post(`rounds/${roundId}/check`, { index, letters, attempt });
+export const takeWordHint = (roundId: string, hint: GhepChuHint): Promise<GhepChuHintResult> => post(`rounds/${roundId}/hint`, hint);
+export const revealWord = (roundId: string, index: number): Promise<{ revealed: true }> => post(`rounds/${roundId}/reveal`, { index });
+const tzOffsetMinutes = (): number => -new Date().getTimezoneOffset();
+export const getGhepChuProgress = (): Promise<GhepChuProgress> => call(`ghepchu/progress?tzOffsetMinutes=${tzOffsetMinutes()}`);
+export const claimGhepChuGift = (): Promise<GhepChuGiftResult> => post("ghepchu/gift", { tzOffsetMinutes: tzOffsetMinutes() });
 export const completeRound = (roundId: string, body: Record<string, unknown>): Promise<RoundResult> =>
-  post(`rounds/${roundId}/complete`, { tzOffsetMinutes: -new Date().getTimezoneOffset(), ...body });
+  post(`rounds/${roundId}/complete`, { tzOffsetMinutes: tzOffsetMinutes(), ...body });
 
 /** What the learner reads when a round cannot start. */
 export const startErrorText = (error: unknown): string => {
