@@ -1,5 +1,6 @@
-import { useCallback, useRef } from "react";
-import { Alert, ScrollView, View } from "react-native";
+import { GHEPCHU_DUEL_RULES } from "@ielts/shared";
+import { useCallback, useEffect, useRef } from "react";
+import { Alert, BackHandler, ScrollView, View } from "react-native";
 
 import { useDuelSession } from "../../../../lib/use-duel-session";
 import { LoadingView } from "../../../state-view";
@@ -7,9 +8,11 @@ import { Text } from "../../../text";
 import { CloseButton } from "../../word-search-screens";
 import { Button } from "../ui";
 import { Countdown } from "./countdown";
-import { MatchStage } from "./match-stage";
 import { DUEL_OFF_MESSAGE, NOT_IN_ROOM_MESSAGE } from "./messages";
 import { duelStyles } from "./parts";
+import { Play } from "./play";
+import { Result } from "./result";
+import { Reveal } from "./reveal";
 import { WaitingRoom } from "./waiting-room";
 
 const ENDED = {
@@ -38,17 +41,34 @@ export function Room({ roomId, onExit }: { roomId: string; onExit: (keepSeat?: b
 
   // Walking out of a running match loses it, so ask first.
   const confirmLeave = (): void => {
-    if (view?.match?.status !== "in_progress") {
+    const running = view?.match?.status;
+    if (running !== "countdown" && running !== "in_progress") {
       void leave();
       return;
     }
-    Alert.alert("Thoát trận?", "Thoát bây giờ là bạn thua trận này.", [
+    const warning = running === "countdown" ? "Trận chưa bắt đầu sẽ bị hủy." : "Thoát bây giờ là bạn thua trận này.";
+    Alert.alert("Thoát trận?", warning, [
       { text: "Ở lại", style: "cancel" },
       { text: "Thoát", style: "destructive", onPress: () => void leave() },
     ]);
   };
 
   const ended = status === "gone" || status === "replaced" || status === "closed" ? status : view?.roomStatus === "expired" || view?.roomStatus === "closed" ? "expired" : null;
+  // Android's back key does what the close button on screen would.
+  const back = useRef<() => void>(() => undefined);
+  back.current = () => {
+    if (ended) onExit(ended === "replaced");
+    else if (!view) onExit(true);
+    else confirmLeave();
+  };
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
+      back.current();
+      return true;
+    });
+    return () => subscription.remove();
+  }, []);
+
   if (ended) {
     return (
       <ScrollView contentContainerStyle={duelStyles.content}>
@@ -59,29 +79,45 @@ export function Room({ roomId, onExit }: { roomId: string; onExit: (keepSeat?: b
     );
   }
 
-  const offline = status === "offline";
+  // Reconnecting counts as offline: what is on screen may be old and nothing can be sent.
+  const offline = status !== "online";
   if (!view || !session) {
     return (
       <ScrollView contentContainerStyle={duelStyles.content}>
         <View style={duelStyles.close}>
           <CloseButton onPress={() => onExit(true)} />
         </View>
-        {offline
-          ? <Text style={duelStyles.alert} accessibilityRole="alert">Chưa kết nối được. Đang thử lại...</Text>
+        {status === "offline"
+          ? (
+            <>
+              <Text style={duelStyles.alert} accessibilityRole="alert">Chưa kết nối được. Đang thử lại...</Text>
+              <Button label="Thử lại ngay" tone="mint" onPress={() => session?.resume()} />
+            </>
+          )
           : <LoadingView label="Đang vào phòng..." />}
       </ScrollView>
     );
   }
 
   const match = view.match;
+  const screen = () => {
+    if (!match) return <WaitingRoom view={view} session={session} onLeave={confirmLeave} />;
+    if (match.status === "countdown") return <Countdown view={view} deadlineAt={match.deadlineAt} clockOffset={clockOffset} offline={offline} />;
+    if (match.result) return <Result key={match.matchId} view={view} session={session} offline={offline} onLeave={confirmLeave} />;
+    if (!match.puzzle) return <LoadingView />;
+    if (match.reveal) return <Reveal key={match.roundIndex} view={view} clockOffset={clockOffset} onLeave={confirmLeave} />;
+    return <Play key={`${match.matchId}:${match.roundIndex}`} view={view} session={session} clockOffset={clockOffset} offline={offline} onLeave={confirmLeave} />;
+  };
+
   return (
     <>
-      {offline && <Text style={duelStyles.alert} accessibilityRole="alert">Mất kết nối. Đang thử lại...</Text>}
-      {match?.status === "countdown"
-        ? <Countdown view={view} deadlineAt={match.deadlineAt} clockOffset={clockOffset} offline={offline} />
-        : match
-          ? <MatchStage view={view} session={session} clockOffset={clockOffset} onLeave={confirmLeave} />
-          : <WaitingRoom view={view} session={session} onLeave={confirmLeave} />}
+      {offline && (
+        <>
+          <Text style={duelStyles.alert} accessibilityRole="alert">Mất kết nối. Đang thử lại...</Text>
+          {match?.status === "in_progress" && <Text style={duelStyles.note}>{`Trận vẫn chạy. Bạn có ${GHEPCHU_DUEL_RULES.graceMs / 1000} giây để quay lại.`}</Text>}
+        </>
+      )}
+      {screen()}
     </>
   );
 }

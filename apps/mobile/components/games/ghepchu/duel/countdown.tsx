@@ -1,22 +1,13 @@
-import { secondsLeft, type DuelView } from "@ielts/shared";
-import { useEffect, useState } from "react";
+import { type DuelView } from "@ielts/shared";
 import { StyleSheet, View } from "react-native";
 
 import { Text } from "../../../text";
 import { game } from "../../../theme";
 import { Avatar, duelStyles } from "./parts";
+import { useSecondsLeft } from "./use-seconds-left";
 
-const TICK_MS = 200;
-
-/** Seconds to the start, by the server's clock: a phone's own clock is often off. */
 export function Countdown({ view, deadlineAt, clockOffset, offline }: { view: DuelView; deadlineAt: string; clockOffset: number; offline: boolean }) {
-  const [now, setNow] = useState(Date.now);
-  useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), TICK_MS);
-    return () => clearInterval(timer);
-  }, []);
-  // `now` can be older than the newest clock offset until the next tick.
-  const left = secondsLeft(deadlineAt, clockOffset, Math.max(now, Date.now()));
+  const left = useSecondsLeft(deadlineAt, clockOffset);
 
   return (
     <View style={styles.box}>

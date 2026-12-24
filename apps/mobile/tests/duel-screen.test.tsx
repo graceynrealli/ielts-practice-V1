@@ -1,16 +1,17 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
-import { AppState, Share } from "react-native";
+import { Alert, AppState, BackHandler, Share } from "react-native";
 import { ApiError, type DuelView } from "@ielts/shared";
 
 import GhepChuRoute from "../app/games/ghep-chu";
 import DuelRoute from "../app/games/ghep-chu-duel";
 
 const mockRouter = { back: jest.fn(), replace: jest.fn(), push: jest.fn(), canGoBack: () => true };
-jest.mock("expo-router", () => ({ useRouter: () => mockRouter }));
+const mockScreenOptions = jest.fn();
+jest.mock("expo-router", () => ({ useRouter: () => mockRouter, Stack: { Screen: ({ options }: { options: object }) => { mockScreenOptions(options); return null; } } }));
 jest.mock("expo-speech", () => ({ speak: jest.fn(), stop: jest.fn() }));
 
-const mockDuelApi = { enabled: jest.fn(), ticket: jest.fn(), createRoom: jest.fn(), joinRoom: jest.fn() };
+const mockDuelApi = { enabled: jest.fn(), ticket: jest.fn(), createRoom: jest.fn(), joinRoom: jest.fn(), report: jest.fn() };
 jest.mock("../lib/duel-api", () => ({ duelApi: new Proxy({}, { get: (_t, name: string) => (...args: unknown[]) => (mockDuelApi as Record<string, jest.Mock>)[name]!(...args) }) }));
 
 const mockProgress = jest.fn();
@@ -190,8 +191,8 @@ describe("duel waiting room", () => {
     const server = Date.now() + 60_000;
     await push(view({ serverNow: new Date(server).toISOString(), roomStatus: "in_match", players: [player(0), player(1)], match: match("countdown", new Date(server + 3_000).toISOString()) }));
     expect(screen.getByText("3")).toBeTruthy();
-    await push(view({ roomStatus: "in_match", players: [player(0), player(1)], match: match("in_progress", new Date(server + 33_000).toISOString()) }));
-    expect(screen.getByText("Trận đã bắt đầu")).toBeTruthy();
+    await push(view({ roomStatus: "in_match", players: [player(0), player(1)], match: { ...match("in_progress", new Date(server + 33_000).toISOString())!, puzzle: { length: 3, meaningVi: "con mèo", pos: "n", topic: "animals", slots: ["c", null, null], tiles: ["a", "t"], maxHints: 1 } } }));
+    expect(screen.getByLabelText("Thoát trận")).toBeTruthy();
   });
 });
 
@@ -276,6 +277,258 @@ describe("duel when things go wrong", () => {
     await act(async () => socket().fire("disconnect"));
     expect(screen.getByText("Đang kết nối lại...")).toBeTruthy();
     expect(screen.queryByText("3")).toBeNull();
+  });
+});
+
+const puzzle = { length: 3, meaningVi: "con mèo", pos: "n", topic: "animals", slots: ["c", null, null], tiles: ["a", "t", "q", "z"], maxHints: 1 };
+const nextPuzzle = { ...puzzle, meaningVi: "con chó", slots: ["d", null, null], tiles: ["o", "g", "x", "y"] };
+const MATCH_ID = "0b0e1f6a-0000-4000-8000-000000000001";
+type MatchView = NonNullable<DuelView["match"]>;
+const inSeconds = (seconds: number) => new Date(Date.now() + seconds * 1000).toISOString();
+const duel = (over: Partial<MatchView> = {}, players: DuelView["players"] = [player(0), player(1)], state: Partial<DuelView> = {}) =>
+  view({
+    roomStatus: "in_match",
+    players,
+    match: { matchId: MATCH_ID, status: "in_progress", roundIndex: 0, total: 10, phase: "open", deadlineAt: inSeconds(30), puzzle, yourResult: null, openedHints: [], reveal: null, result: null, ...over },
+    ...state,
+  });
+const revealed = (mine: string[] | null, theirs: string[] | null) =>
+  duel({
+    phase: "reveal", deadlineAt: inSeconds(3), yourResult: mine ? { correct: true, letters: mine } : null,
+    reveal: { word: "cat", answers: [{ seat: 0, letters: mine, correct: mine?.join("") === "at", ms: mine ? 4200 : null }, { seat: 1, letters: theirs, correct: theirs?.join("") === "at", ms: theirs ? 9000 : null }] },
+  }, [player(0, { score: mine ? 1 : 0, submitted: mine !== null }), player(1, { submitted: theirs !== null })]);
+type Result = NonNullable<MatchView["result"]>;
+const finished = (result: Partial<Result> = {}, players: DuelView["players"] = [player(0, { score: 2 }), player(1, { score: 1 })]) =>
+  duel({
+    status: result.endReason === "cancelled" ? "cancelled" : "completed", puzzle: null,
+    result: { winnerSeat: 0, endReason: "finished", words: [{ word: "cat", meaningVi: "con mèo", correct: [true, false] }], xpAwarded: 2, dailyXpToday: 5, dailyCap: 20, ...result },
+  }, players, { roomStatus: "waiting" });
+const gone = player(1, { connected: false, score: 0 });
+const disabled = (label: string) => screen.getByLabelText(label).props.accessibilityState.disabled;
+const spell = async (letters: string) => { for (const letter of letters) await press(`Chọn chữ ${letter}`); };
+const lastSent = () => socket().sent[socket().sent.length - 1];
+const playing = async (state: DuelView = duel()) => { await open(); await press("Tạo phòng"); await push(state); };
+
+describe("duel match", () => {
+  let back: (() => boolean | null | undefined)[] = [];
+  let appListeners: ((state: string) => void)[] = [];
+  beforeEach(() => {
+    back = [];
+    appListeners = [];
+    jest.spyOn(BackHandler, "addEventListener").mockImplementation((_type, listener) => {
+      back.push(listener as () => boolean | null | undefined);
+      return { remove: () => { back = back.filter((one) => one !== (listener as unknown)); } };
+    });
+    jest.spyOn(AppState, "addEventListener").mockImplementation((_type, listener) => { appListeners.push(listener as (state: string) => void); return { remove: jest.fn() }; });
+  });
+  afterEach(() => jest.restoreAllMocks());
+  const hardwareBack = () => act(async () => { expect(back[back.length - 1]!()).toBe(true); });
+
+  it("plays a whole match: countdown, words, reveal, result and rematch", async () => {
+    const speech = jest.requireMock("expo-speech") as { speak: jest.Mock };
+    speech.speak.mockClear();
+    await enterRoom({ players: [player(0), player(1, { ready: true })] });
+    await press("Bắt đầu");
+    await push(duel({ status: "countdown", puzzle: null, deadlineAt: inSeconds(3) }));
+    expect(screen.getByText("Chuẩn bị nhé!")).toBeTruthy();
+
+    await push(duel());
+    expect(screen.getByText("con mèo")).toBeTruthy();
+    expect(screen.getByText("Từ 1/10")).toBeTruthy();
+    expect(screen.getByText("Lá 1234 đang ghép...")).toBeTruthy();
+    expect(disabled("Nộp")).toBe(true);
+    expect(screen.queryByLabelText("Nghe lại")).toBeNull();
+    await spell("at");
+    await press("Nộp");
+    expect(lastSent()).toEqual(["duel:submit", { actionId: expect.stringMatching(/^[0-9a-f-]{36}$/), matchId: MATCH_ID, roundIndex: 0, letters: ["a", "t"] }]);
+    await push(duel({ yourResult: { correct: true, letters: ["a", "t"] } }, [player(0, { submitted: true }), player(1)]));
+    expect(screen.getByText("Đúng rồi!")).toBeTruthy();
+    expect(screen.getByText("Chờ Lá 1234 ghép xong...")).toBeTruthy();
+    expect(screen.queryByLabelText("Nộp")).toBeNull();
+    expect(speech.speak).not.toHaveBeenCalled();
+
+    await push(revealed(["a", "t"], null));
+    expect(screen.getByText("cat")).toBeTruthy();
+    expect(screen.getByLabelText("Bạn: cat, đúng, 4,2 giây")).toBeTruthy();
+    expect(screen.getByLabelText("Lá 1234: không nộp")).toBeTruthy();
+    expect(screen.getByText(/Từ tiếp theo sau \d giây/)).toBeTruthy();
+    expect(speech.speak).toHaveBeenCalledWith("cat", expect.anything());
+
+    await push(duel({ roundIndex: 1, puzzle: nextPuzzle }, [player(0, { score: 1 }), player(1, { submitted: true })]));
+    expect(screen.getByText("con chó")).toBeTruthy();
+    expect(screen.getByLabelText("Tỉ số: bạn 1, Lá 1234 0")).toBeTruthy();
+    expect(screen.getByText("Lá 1234 đã nộp")).toBeTruthy();
+    expect(screen.getByLabelText("Ô trống 2")).toBeTruthy();
+
+    await push(finished());
+    expect(screen.getByText("Bạn thắng!")).toBeTruthy();
+    expect(screen.getByText("2 : 1")).toBeTruthy();
+    expect(screen.getByText("+2 XP")).toBeTruthy();
+    expect(screen.getByLabelText("cat: con mèo. Bạn đúng, Lá 1234 sai")).toBeTruthy();
+    await press("Đấu lại");
+    expect(lastSent()).toEqual(["duel:rematch", {}]);
+    expect(disabled("Chờ Lá 1234 đồng ý")).toBe(true);
+
+    await push(duel({ matchId: "0b0e1f6a-0000-4000-8000-000000000002", status: "countdown", puzzle: null, deadlineAt: inSeconds(3) }));
+    expect(screen.getByText("Chuẩn bị nhé!")).toBeTruthy();
+  });
+
+  it("takes a letter back, and uses a hint the server sends", async () => {
+    await playing();
+    await press("Chọn chữ q");
+    await press("Ô 2: q");
+    expect(screen.getByLabelText("Ô trống 2")).toBeTruthy();
+    await press("Mở 1 chữ");
+    expect(lastSent()).toEqual(["duel:hint", expect.objectContaining({ roundIndex: 0, filled: [null, null] })]);
+    await push(duel({ openedHints: [{ position: 1, letter: "a" }] }, [player(0, { hintsLeft: 1 }), player(1)]));
+    expect(screen.getByLabelText("Ô 2: a").props.accessibilityState.disabled).toBe(true);
+    expect(disabled("Mở 1 chữ")).toBe(true);
+    await push(duel({ roundIndex: 1, puzzle: nextPuzzle }, [player(0, { hintsLeft: 0 }), player(1)]));
+    expect(disabled("Hết gợi ý")).toBe(true);
+  });
+
+  it("says that a hint with nothing safe to open was still used up", async () => {
+    await playing();
+    socket().reply = { ok: false, code: "WORD_LIMIT" };
+    await press("Mở 1 chữ");
+    await push(duel({}, [player(0, { hintsLeft: 1 }), player(1)]));
+    expect(screen.getByText(/nhiều nhất 1 ô chưa đúng.*đã mất 1 gợi ý/)).toBeTruthy();
+    expect(screen.getByText("Còn 1 gợi ý")).toBeTruthy();
+  });
+
+  it("says when a word has no more hints to give, which costs nothing", async () => {
+    await playing();
+    let answer: (reply: object) => void = () => undefined;
+    socket().reply = new Promise((resolve) => { answer = resolve; });
+    // The word's last hint was opened by an earlier press whose state is only arriving now.
+    await press("Mở 1 chữ");
+    await push(duel({ openedHints: [{ position: 1, letter: "a" }] }, [player(0, { hintsLeft: 1 }), player(1)]));
+    await act(async () => answer({ ok: false, code: "WORD_LIMIT" }));
+    expect(screen.queryByText(/đã mất 1 gợi ý/)).toBeNull();
+    expect(screen.getByText(/không mở thêm được/)).toBeTruthy();
+  });
+
+  it("says why a word was refused", async () => {
+    await playing();
+    await spell("at");
+    socket().reply = { ok: false, code: "TOO_LATE" };
+    await press("Nộp");
+    expect(screen.getByText(/Hết giờ rồi/)).toBeTruthy();
+  });
+
+  it("keeps the letters while offline, and gets the state again after the app was in the background", async () => {
+    await playing();
+    await press("Chọn chữ a");
+    await act(async () => socket().fire("disconnect"));
+    expect(screen.getByText("Mất kết nối. Đang thử lại...")).toBeTruthy();
+    expect(screen.getByText(/Trận vẫn chạy/)).toBeTruthy();
+    await press("Chọn chữ t");
+    expect(disabled("Nộp")).toBe(true);
+    const before = mockSockets.length;
+    await act(async () => { appListeners.forEach((listener) => listener("active")); });
+    await wait();
+    expect(mockSockets.length).toBe(before + 1);
+    await push(duel());
+    expect(screen.queryByText("Mất kết nối. Đang thử lại...")).toBeNull();
+    expect(screen.getByLabelText("Ô 2: a")).toBeTruthy();
+    await push(duel({ yourResult: { correct: false, letters: ["q", "z"] } }, [player(0, { submitted: true }), player(1)]));
+    expect(screen.getByText("Chưa đúng")).toBeTruthy();
+    expect(screen.getByLabelText("Ô 2: q")).toBeTruthy();
+  });
+
+  it("counts down the seat of an opponent who lost the connection", async () => {
+    await playing();
+    await push(duel({}, [player(0), player(1, { connected: false, graceEndsAt: inSeconds(25) })]));
+    expect(screen.getByText(/Lá 1234 mất mạng. Giữ chỗ thêm 2\d giây/)).toBeTruthy();
+    expect(screen.getByLabelText("Chọn chữ a")).toBeTruthy();
+  });
+
+  it("asks before leaving, from the button and from the hardware back key", async () => {
+    const alert = jest.spyOn(Alert, "alert").mockImplementation(() => undefined);
+    await playing();
+    expect(mockScreenOptions).toHaveBeenLastCalledWith({ gestureEnabled: false });
+    await press("Thoát trận");
+    await hardwareBack();
+    expect(alert).toHaveBeenCalledTimes(2);
+    expect(alert).toHaveBeenLastCalledWith("Thoát trận?", "Thoát bây giờ là bạn thua trận này.", expect.any(Array));
+    expect(socket().sent).toEqual([]);
+    await act(async () => { alert.mock.calls[1]![2]![1]!.onPress!(); });
+    expect(lastSent()).toEqual(["duel:leave", {}]);
+    expect(screen.getByLabelText("Tạo phòng")).toBeTruthy();
+    expect(mockScreenOptions).toHaveBeenLastCalledWith({ gestureEnabled: true });
+  });
+
+  it("leaves a finished match without asking", async () => {
+    const alert = jest.spyOn(Alert, "alert").mockImplementation(() => undefined);
+    await playing(finished());
+    await hardwareBack();
+    await wait();
+    expect(alert).not.toHaveBeenCalled();
+    expect(lastSent()).toEqual(["duel:leave", {}]);
+    expect(screen.getByLabelText("Tạo phòng")).toBeTruthy();
+  });
+
+  it.each<[string, Partial<Result>, DuelView["players"], string, RegExp]>([
+    ["lost", { winnerSeat: 1 }, [player(0, { score: 1 }), player(1, { score: 2 })], "Bạn thua rồi", /Lá 1234 đúng nhiều hơn/],
+    ["won on time", {}, [player(0, { score: 1 }), player(1, { score: 1 })], "Bạn thắng!", /Bằng điểm, bạn nhanh hơn/],
+    ["draw", { winnerSeat: null }, [player(0), player(1)], "Hòa nhau", /Bằng điểm và bằng thời gian/],
+    ["opponent left", { endReason: "left" }, [player(0, { score: 1 }), gone], "Bạn thắng!", /Lá 1234 đã thoát trận/],
+    ["opponent timed out", { endReason: "disconnect_timeout" }, [player(0), gone], "Bạn thắng!", /Lá 1234 mất mạng quá lâu/],
+    ["cancelled", { endReason: "cancelled", winnerSeat: null, words: [], xpAwarded: 0 }, [player(0), gone], "Trận bị hủy", /Không ai thắng, không có XP/],
+  ])("explains a result: %s", async (_name, result, players, title, reason) => {
+    await playing(finished(result, players));
+    expect(screen.getByText(title)).toBeTruthy();
+    expect(screen.getByText(reason)).toBeTruthy();
+  });
+
+  it("says when XP is capped, and when it is not counted yet", async () => {
+    await playing(finished({ xpAwarded: 0, dailyXpToday: 20 }));
+    expect(screen.getByText(/trần XP/)).toBeTruthy();
+    await push(finished({ xpAwarded: 0, dailyXpToday: 0, dailyCap: 0 }));
+    expect(screen.getByText("Đang tính XP...")).toBeTruthy();
+  });
+
+  it("offers the code instead of a rematch once the opponent is gone, and shows the waiting room when someone joins", async () => {
+    await playing(finished({ endReason: "cancelled", winnerSeat: null, words: [] }, [player(0), gone]));
+    expect(screen.queryByLabelText("Đấu lại")).toBeNull();
+    expect(screen.getByText(/Lá 1234 đã rời phòng/)).toBeTruthy();
+    expect(screen.getByText(/K7M2QX/)).toBeTruthy();
+    expect(screen.getByLabelText("Chia sẻ link mời")).toBeTruthy();
+    await push(view({ players: [player(0), player(1)] }));
+    expect(screen.getByText("Phòng chờ")).toBeTruthy();
+  });
+
+  it("holds the rematch while the opponent is reconnecting, and explains a refusal", async () => {
+    await playing(finished({}, [player(0), player(1, { connected: false, graceEndsAt: inSeconds(20) })]));
+    expect(disabled("Chờ Lá 1234 kết nối lại")).toBe(true);
+    await push(finished());
+    socket().reply = { ok: false, code: "NOT_READY" };
+    await press("Đấu lại");
+    expect(screen.getByText(/Chưa đấu lại được/)).toBeTruthy();
+    expect(screen.getByLabelText("Đấu lại")).toBeTruthy();
+  });
+
+  it("reports and blocks the opponent, after which there is no rematch", async () => {
+    mockDuelApi.report.mockRejectedValueOnce(new TypeError("offline")).mockResolvedValue(undefined);
+    await playing(finished());
+    await press("Báo cáo hoặc chặn");
+    await press("Tên không phù hợp");
+    await press("Chặn người này");
+    expect(screen.getByText(/Chưa gửi được/)).toBeTruthy();
+    await press("Chặn người này");
+    expect(mockDuelApi.report).toHaveBeenLastCalledWith({ matchId: MATCH_ID, block: true, reason: "nickname" });
+    expect(screen.getByText(/Đã chặn Lá 1234/)).toBeTruthy();
+    expect(screen.queryByLabelText("Đấu lại")).toBeNull();
+    expect(screen.queryByLabelText("Báo cáo hoặc chặn")).toBeNull();
+  });
+
+  it("can report without blocking", async () => {
+    mockDuelApi.report.mockResolvedValue(undefined);
+    await playing(finished());
+    await press("Báo cáo hoặc chặn");
+    await press("Chỉ báo cáo");
+    expect(mockDuelApi.report).toHaveBeenCalledWith({ matchId: MATCH_ID, block: false });
+    expect(screen.getByLabelText("Đấu lại")).toBeTruthy();
   });
 });
 

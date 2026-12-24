@@ -1,4 +1,4 @@
-import { useRouter } from "expo-router";
+import { Stack, useRouter } from "expo-router";
 import { type DuelRoomRef } from "@ielts/shared";
 import { useCallback, useEffect, useState } from "react";
 import { ScrollView, StyleSheet } from "react-native";
@@ -71,7 +71,13 @@ export default function GhepChuDuelRoute() {
     );
   };
 
-  return <SafeAreaView style={styles.safe}>{body()}</SafeAreaView>;
+  return (
+    <SafeAreaView style={styles.safe}>
+      {/* In a room the swipe back would walk out without asking. */}
+      <Stack.Screen options={{ gestureEnabled: !(room && room.userId === userId) }} />
+      {body()}
+    </SafeAreaView>
+  );
 }
 
 const styles = StyleSheet.create({ safe: { flex: 1, backgroundColor: game.bg } });

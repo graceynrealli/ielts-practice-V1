@@ -30,8 +30,16 @@ const ACK_CODES: Record<string, string> = {
   NOT_OWNER: "Chỉ chủ phòng mới bắt đầu được.",
   NOT_IN_ROOM: NOT_IN_ROOM_MESSAGE,
   ROOM_CLOSED: "Phòng đã đóng.",
+  TOO_LATE: "Hết giờ rồi, không kịp nữa.",
+  WRONG_ROUND: "Từ này đã qua rồi.",
+  ALREADY_SUBMITTED: "Bạn đã nộp từ này rồi.",
+  NO_HINTS: "Bạn đã hết gợi ý trong trận này.",
+  WORD_LIMIT: "Từ này không mở thêm được. Phần còn lại bạn tự ghép nhé.",
   RATE_LIMITED: "Bạn bấm nhanh quá. Đợi vài giây rồi thử lại.",
 };
+
+/** A hint asked for when at most one blank is not right yet opens nothing, and the server still takes it. */
+export const WASTED_HINT_MESSAGE = "Từ này còn nhiều nhất 1 ô chưa đúng nên không mở chữ. Bạn tự kiểm tra nhé. Bạn đã mất 1 gợi ý.";
 
 /** What to say when an action was refused; null when it went through. */
 export const ackMessage = (reply: DuelSessionReply): string | null => (reply.ok ? null : (ACK_CODES[reply.code] ?? "Chưa làm được. Bạn thử lại nhé."));

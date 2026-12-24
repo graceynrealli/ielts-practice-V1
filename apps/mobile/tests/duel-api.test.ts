@@ -38,6 +38,13 @@ describe("duel HTTP calls", () => {
     expect(fetchMock.mock.calls[1][1].headers.Authorization).toBe("Bearer a2");
   });
 
+  it("sends a report, which has no body to read back", async () => {
+    fetchMock.mockResolvedValue({ ok: true, status: 204, json: async () => { throw new SyntaxError("empty"); } } as unknown as Response);
+    await expect(duelApi.report({ matchId: "m", block: true })).resolves.toBeUndefined();
+    expect(fetchMock.mock.calls[0][0]).toBe("http://api.test/games/duel/reports");
+    expect(fetchMock.mock.calls[0][1]).toMatchObject({ method: "POST", body: JSON.stringify({ matchId: "m", block: true }) });
+  });
+
   it("asks nothing when signed out", async () => {
     mockTokens = null;
     await expect(duelApi.enabled()).rejects.toMatchObject({ status: 401 });
