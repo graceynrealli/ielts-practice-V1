@@ -1,4 +1,5 @@
 import { BAN_CHU } from "./config";
+import type { BanChuResult } from "./api";
 import type { BanChuEvent } from "./turn";
 
 export const BAN_CHU_TEXT = {
@@ -36,4 +37,11 @@ export const banChuMessage = (events: readonly BanChuEvent[]): string =>
 export const formatClock = (ms: number): string => {
   const seconds = Math.ceil(ms / 1000);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+};
+
+/** The XP line of the result screen (AC30). */
+export const banChuXpText = ({ xpEarned, xpAwarded, dailyXpToday, dailyCap, reason }: BanChuResult): string => {
+  if (xpEarned > xpAwarded) return `+${xpAwarded} XP. Hôm nay bạn đã đạt trần XP từ game.`;
+  const earned = `+${xpAwarded} XP (${dailyXpToday}/${dailyCap} hôm nay)`;
+  return reason === "too_fast" ? `${earned}. Một số từ bắn quá nhanh nên chưa được tính.` : earned;
 };

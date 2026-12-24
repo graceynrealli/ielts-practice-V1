@@ -12,6 +12,10 @@ export const BAN_CHU = {
   color: { sameAsLeft: 0.28, sameAsBelow: 0.2, belowMaxDx: 40 },
   score: { pop: 10, drop: 20, clearBonus: 500, maxMultiplier: 5, hitsPerStep: 2, bombEvery: 4 },
   time: { defaultSec: 120, warnSec: 10 },
+  /** Speed of a shot in court units per millisecond, and how long the screen effects last. */
+  flight: { unitsPerMs: 1.5 },
+  effects: { introMs: 600, popMs: 350, fallMs: 700, floatMs: 900, heartLostMs: 1700 },
+  keys: { slowDeg: 2, fastDeg: 10 },
   words: { batch: 80, minBatch: 50, minLength: 3, maxLength: 8, levelsAbove: 1 },
   xp: { perWord: 1, maxPerRound: 8, msPerWord: 1_000 },
   font: { base: 15, long: 13, longest: 12, longFrom: 6, longestFrom: 7, minCssPx: 11 },

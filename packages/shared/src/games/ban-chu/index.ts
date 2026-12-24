@@ -5,5 +5,6 @@ export * from "./api";
 export * from "./geometry";
 export * from "./engine";
 export * from "./text";
+export * from "./play";
 export * from "./deal";
 export * from "./xp";
