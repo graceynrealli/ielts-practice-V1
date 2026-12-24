@@ -31,6 +31,3 @@ services:
       # Address of the web app, without a trailing slash.
       - key: WEB_ORIGIN
         sync: false
-      # Bắn chữ (FEAT-021) is on only when this is exactly "true". Set in the Render dashboard.
-      - key: BAN_CHU_ENABLED
-        sync: false

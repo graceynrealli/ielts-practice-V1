@@ -9,7 +9,6 @@ import { STORE, type Store } from "../../store/store";
 import { GAMES_STORE, type GamesStore } from "../games-store";
 import { localDayStart } from "../local-day";
 import { learnerLevelOf } from "../learner-level";
-import { isBanChuEnabled } from "./flag";
 
 /** Bắn chữ remembers fewer words than the board games: its batch is large and the word bank small (spec Q2). */
 const RECENT_LIMIT = 30;
@@ -23,7 +22,6 @@ export class BanChuService {
   ) {}
 
   async start(userId: string): Promise<BanChuRound> {
-    if (!isBanChuEnabled()) throw new NotFoundException("Game is not available");
     const [pool, recentIds, learnerLevel] = await Promise.all([
       this.games.listPublishedWords(), this.games.recentWordIds(userId, RECENT_LIMIT), learnerLevelOf(userId, this.store, this.lessons),
     ]);
@@ -35,7 +33,6 @@ export class BanChuService {
     return { roundId, game: BAN_CHU_GAME, words };
   }
 
-  /** Taken even with the game switched off: the ván was dealt while it was on. */
   async complete(userId: string, roundId: string, body: unknown): Promise<BanChuResult> {
     const parsed = banChuCompleteSchema.safeParse(body);
     if (!parsed.success) throw new BadRequestException("Invalid result");

@@ -124,7 +124,7 @@ Người học chủ yếu trình độ thấp, nên chữ phải to, rõ và l�
 - **AC52.** Việc gom ba game cũ vào module **không đổi hành vi**: luật, XP, API và giao diện của chúng giữ nguyên, test cũ vẫn xanh. Ba game cũ chưa đưa lên mobile trong đợt này.
 - **AC50.** Trình đọc màn hình cho phần chơi **để việc sau**; web và mobile vẫn đặt nhãn cho các nút điều khiển (bắt đầu, đổi, tạm dừng, thoát) (Q7).
 
-- **AC51.** Có cờ bật/tắt Bắn chữ: tắt thì web và mobile ẩn lối vào và API không chia ván (Q14).
+- **AC51.** *(Bỏ, Q31: không còn cờ bật/tắt, Bắn chữ luôn bật.)*
 
 ## 6. Trạng thái màn hình
 | Trạng thái | Web | Mobile |
@@ -198,6 +198,7 @@ Cột cuối là nội dung đã chốt.
 | Q28 | Ván kết thúc khi nào? | Vô tận: hết 3 tim, hoặc người chơi tự kết thúc |
 | Q29 | Tốc độ trần? | 9 giây một hàng, mỗi phút chơi nhanh thêm 1 giây, thấp nhất 5 giây |
 | Q30 | Thoát giữa ván, kỷ lục? | Kết thúc giữa ván vẫn được XP; kỷ lục điểm lưu trên từng máy |
+| Q31 | Còn cần cờ bật/tắt không? (2026-12-24) | Không. Bỏ biến `BAN_CHU_ENABLED`, thay Q14. `GET /games/ban-chu/config` vẫn còn và luôn trả `enabled: true` cho bản app đã cài |
 
 ## 10. Chưa kiểm chứng
 - Bản thử đã chơi trên iPhone bằng Expo Go (đời máy chưa ghi). grace **chưa xác nhận** trên máy: bản sửa màn nháy, thẻ mất tim, chữ rút gọn.
