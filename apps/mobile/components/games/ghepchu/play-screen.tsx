@@ -159,38 +159,66 @@ export function PlayScreen({ round, onExit, onFinish }: Props) {
         <MockButton accessibilityLabel={`Kho gợi ý: ${hints}`} onPress={() => setSheet(true)}><Text style={styles.strong}>{`💡 ${hints}`}</Text></MockButton>
       </View>
 
-      <ScrollView style={styles.flex} contentContainerStyle={styles.scene}>
+      <View style={styles.sky}>
+        <View style={styles.sun} />
+        <View style={styles.cloud} />
+        <View style={styles.hill} />
         {toast && <Text style={styles.toast}>{toast}</Text>}
+        <ScrollView style={styles.flex} contentContainerStyle={styles.scene}>
+          <View style={styles.board}>
+            <Text style={[styles.small, styles.kind]}>{[VOCAB_TOPIC_LABELS[puzzle.topic], POS_TEXT[puzzle.pos], `${puzzle.length} chữ cái`].filter(Boolean).join(" · ")}</Text>
+            <View style={styles.slots}>
+              {board.slots.map((shown, i) => {
+                const letter = status === "shown" ? puzzle.word.charAt(i) : letterAt(board, i);
+                return (
+                  <MockButton
+                    key={`${turn.index}-${i}`}
+                    accessibilityLabel={letter ? `Ô ${i + 1}: ${letter}` : `Ô trống ${i + 1}`}
+                    disabled={!free || shown !== null || board.locked[i]}
+                    onPress={() => setTurn({ ...turn, board: unplace(board, i) })}
+                    depth={0}
+                    style={[styles.slot, slotStyle(i)]}
+                  >
+                    <Text allowFontScaling={false} style={[styles.letter, puzzle.length > 7 && styles.letterSmall]}>{letter.toUpperCase()}</Text>
+                  </MockButton>
+                );
+              })}
+            </View>
+
+            {!dead && !over && status !== "wrong" && (
+                <View style={styles.tray}>
+                  {board.tiles.map((letter, t) => {
+                    const used = board.placed.includes(t);
+                    return (
+                      <MockButton
+                        key={`${turn.index}-${t}`}
+                        accessibilityLabel={`Chọn chữ ${letter}`}
+                        accessibilityState={{ disabled: used || !free }}
+                        disabled={used || !free}
+                        onPress={() => put(t)}
+                        edge={game.skyDark}
+                        style={[styles.tile, used && styles.used]}
+                      >
+                        <Text allowFontScaling={false} style={styles.letter}>{letter.toUpperCase()}</Text>
+                      </MockButton>
+                    );
+                  })}
+                </View>
+            )}
+          </View>
+
+          <Garden outcomes={outcomes} total={puzzles.length} current={turn.index} />
+        </ScrollView>
         <View style={styles.speak}>
-          <Mascot mood={status === "right" ? "cheer" : status === "wrong" || status === "shown" ? "sad" : "happy"} size={68} decorative still />
+          <Mascot mood={status === "right" ? "cheer" : status === "wrong" || status === "shown" ? "sad" : "happy"} size={56} decorative still />
           <View style={styles.bubble}>
-            <Text style={styles.small}>{[VOCAB_TOPIC_LABELS[puzzle.topic], POS_TEXT[puzzle.pos], `${puzzle.length} chữ cái`].filter(Boolean).join(" · ")}</Text>
             <Text style={styles.meaning}>{puzzle.meaningVi}</Text>
             {turn.example && !over && <Text style={styles.small}>{puzzle.exampleEn.replace(new RegExp(puzzle.word, "gi"), "_____")}</Text>}
           </View>
         </View>
-        <Garden outcomes={outcomes} total={puzzles.length} current={turn.index} />
-      </ScrollView>
+      </View>
 
       <View style={styles.deck}>
-        <View style={styles.slots}>
-          {board.slots.map((shown, i) => {
-            const letter = status === "shown" ? puzzle.word.charAt(i) : letterAt(board, i);
-            return (
-              <MockButton
-                key={`${turn.index}-${i}`}
-                accessibilityLabel={letter ? `Ô ${i + 1}: ${letter}` : `Ô trống ${i + 1}`}
-                disabled={!free || shown !== null || board.locked[i]}
-                onPress={() => setTurn({ ...turn, board: unplace(board, i) })}
-                depth={0}
-                style={[styles.slot, slotStyle(i)]}
-              >
-                <Text allowFontScaling={false} style={[styles.letter, puzzle.length > 7 && styles.letterSmall]}>{letter.toUpperCase()}</Text>
-              </MockButton>
-            );
-          })}
-        </View>
-
         {dead ? (
           <>
             <Text style={styles.msg} accessibilityRole="alert">Ván này không còn chơi tiếp được.</Text>
@@ -230,24 +258,6 @@ export function PlayScreen({ round, onExit, onFinish }: Props) {
                   : <Button label="Mở 1 chữ" note={noHintLeft ? "Phần còn lại tự ghép" : `Còn ${puzzle.maxHints - turn.hintsUsed} lần`} tone="sun" disabled={noHintLeft || !free} onPress={hint} />}
               </View>
             </View>
-            <View style={styles.tray}>
-              {board.tiles.map((letter, t) => {
-                const used = board.placed.includes(t);
-                return (
-                  <MockButton
-                    key={`${turn.index}-${t}`}
-                    accessibilityLabel={`Chọn chữ ${letter}`}
-                    accessibilityState={{ disabled: used || !free }}
-                    disabled={used || !free}
-                    onPress={() => put(t)}
-                    edge={game.skyDark}
-                    style={[styles.tile, used && styles.used]}
-                  >
-                    <Text allowFontScaling={false} style={styles.letter}>{letter.toUpperCase()}</Text>
-                  </MockButton>
-                );
-              })}
-            </View>
             {status === "playing" && revealButton}
           </>
         )}
@@ -265,12 +275,18 @@ const styles = StyleSheet.create({
   strong: { fontSize: 16, fontWeight: "900", color: game.ink },
   bar: { flex: 1, height: 16, borderRadius: 8, overflow: "hidden", backgroundColor: game.line },
   barFill: { height: "100%", backgroundColor: game.sun },
-  scene: { flexGrow: 1, justifyContent: "flex-end", gap: 8, paddingHorizontal: 10, paddingBottom: 8 },
+  board: { gap: 10, marginVertical: "auto", padding: 10, paddingVertical: 14, backgroundColor: game.sunSoft, borderRadius: 26 },
+  kind: { textAlign: "center" },
+  sky: { flex: 1, gap: 8, paddingHorizontal: 10, paddingBottom: 8, overflow: "hidden" },
+  scene: { flexGrow: 1, justifyContent: "flex-end", gap: 8, paddingTop: 8 },
+  sun: { position: "absolute", top: 14, right: 28, width: 46, height: 46, borderRadius: 23, backgroundColor: "#ffe27a" },
+  cloud: { position: "absolute", top: 70, left: 24, width: 72, height: 24, borderRadius: 12, backgroundColor: "#fff", opacity: 0.85 },
+  hill: { position: "absolute", left: -60, right: -60, bottom: -70, height: 220, borderTopLeftRadius: 220, borderTopRightRadius: 220, backgroundColor: "#8ddb7c" },
   toast: { alignSelf: "center", paddingHorizontal: 16, paddingVertical: 8, borderRadius: 99, backgroundColor: game.sun, fontSize: 15, fontWeight: "900", color: game.onSun },
-  speak: { flexDirection: "row", alignItems: "flex-end", gap: 8 },
-  bubble: { flex: 1, padding: 12, gap: 2, backgroundColor: game.card, borderRadius: 20, borderBottomLeftRadius: 4 },
+  speak: { flexDirection: "row", alignItems: "center", gap: 8 },
+  bubble: { flex: 1, paddingHorizontal: 14, paddingVertical: 8, gap: 2, backgroundColor: game.card, borderRadius: 20, borderBottomLeftRadius: 4 },
   small: { fontSize: 13, fontWeight: "700", color: game.muted },
-  meaning: { fontSize: 24, fontWeight: "900", color: game.ink },
+  meaning: { fontSize: 22, fontWeight: "900", color: game.ink },
   deck: { gap: 10, padding: 10, paddingTop: 14, backgroundColor: game.sunSoft, borderTopLeftRadius: 28, borderTopRightRadius: 28 },
   slots: { flexDirection: "row", justifyContent: "center", gap: 4 },
   slot: { flex: 1, maxWidth: 50, minHeight: 52, paddingHorizontal: 0, borderRadius: 10 },

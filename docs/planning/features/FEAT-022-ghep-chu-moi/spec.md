@@ -49,7 +49,7 @@ Bản đồ chủ đề → chọn số từ (10, 15, 20; mặc định 10) → 
 Từ 210 lên **ít nhất 800**: A1 ≥ 300, A2 ≥ 300, B1 ≥ 200. Giữ 15 chủ đề, mỗi chủ đề ≥ 20 từ. Từ tự soạn, không chép danh sách có bản quyền (ADR 0004). API tự nạp và **xuất bản** khi khởi động, nên grace duyệt nghĩa **trước khi merge** PR nội dung.
 
 ## 6. Giao diện
-Theo mock: bản đồ đường đi có sao và "đã học / tổng"; màn chơi có Mầm đọc nghĩa trong vườn, hàng cây (mỗi từ một ô: hoa = đúng ngay, lá = nhờ giúp, cây khô = xem đáp án), bàn chữ ở đáy. Có chế độ tối, chữ bay vào ô, pháo giấy, âm thanh tắt được (theo cài đặt âm thanh sẵn có của app), tôn trọng giảm chuyển động. Vùng chạm ≥ 44px trừ ô chữ khi từ dài hơn 7 chữ; không tràn ngang ở 360px.
+Theo mock: bản đồ đường đi có sao và "đã học / tổng"; màn chơi từ trên xuống: thanh trên cùng, khối ghép chữ (loại từ, ô chữ, khay chữ) ở giữa khoảng trống, hàng cây (mỗi từ một ô: hoa = đúng ngay, lá = nhờ giúp, cây khô = xem đáp án), Mầm đọc nghĩa (nhỏ, ngang hàng với bong bóng), các nút trợ giúp ở đáy. Trên màn hình rộng, màn chơi nằm trong khung cỡ điện thoại. Luôn dùng trời sáng, không có bản tối (PO chốt 2026-12-24, khác mock HTML). Chữ bay vào ô, pháo giấy, âm thanh tắt được (theo cài đặt âm thanh sẵn có của app), tôn trọng giảm chuyển động. Vùng chạm ≥ 44px trừ ô chữ khi từ dài hơn 7 chữ; không tràn ngang ở 360px.
 
 Mobile cùng luật và luồng; phát âm bằng `expo-speech`; hình vẽ bằng `View`, không thêm thư viện vẽ; không thêm thư viện âm thanh nếu app chưa có.
 
