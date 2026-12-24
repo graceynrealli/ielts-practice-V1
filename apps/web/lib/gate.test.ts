@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gateRedirect, isPublicPath } from "./gate";
+import { gateRedirect, isPublicPath, returnPath, welcomeHref } from "./gate";
 
 describe("isPublicPath", () => {
   it("allows welcome and privacy only", () => {
@@ -28,5 +28,25 @@ describe("gateRedirect (AC1-AC3)", () => {
     expect(gateRedirect("/roadmap", true)).toBeNull();
     expect(gateRedirect("/privacy", true)).toBeNull();
     expect(gateRedirect("/welcome", true)).toBe("/roadmap");
+  });
+});
+
+describe("invite link through the sign-in (FEAT-024)", () => {
+  const invite = "/games/ghepchu/duel?code=K7M2QX";
+  const welcome = `/welcome?next=${encodeURIComponent(invite)}`;
+  it("keeps the code when a signed-out visitor is sent to /welcome", () => {
+    expect(gateRedirect("/games/ghepchu/duel", false, "?code=K7M2QX")).toBe(welcome);
+    expect(welcomeHref("/games/ghepchu/duel", "?code=K7M2QX")).toBe(welcome);
+    expect(welcomeHref("/roadmap", "")).toBe("/welcome");
+  });
+  it("goes back to the invite once signed in", () => {
+    expect(returnPath(`?next=${encodeURIComponent(invite)}`)).toBe(invite);
+    expect(gateRedirect("/welcome", true, `?next=${encodeURIComponent(invite)}`)).toBe(invite);
+  });
+  it("never follows any other address", () => {
+    for (const next of ["https://evil.example", "//evil.example", "/admin", "/games/ghepchu/duel?code=K7M2QX&x=1", "/games/ghepchu/duel/../../../admin"]) {
+      expect(returnPath(`?next=${encodeURIComponent(next)}`)).toBe("/roadmap");
+    }
+    expect(returnPath("")).toBe("/roadmap");
   });
 });

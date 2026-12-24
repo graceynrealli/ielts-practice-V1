@@ -23,9 +23,27 @@ export const HOME_PATH = "/roadmap";
 export const isPublicPath = (pathname: string): boolean =>
   PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
+/** The duel page. An invite link to it carries the room code, which must survive the sign-in (FEAT-024). */
+export const DUEL_PATH = "/games/ghepchu/duel";
+
+/** The only addresses the sign-in may send someone back to: a strict list, so it cannot redirect anywhere else. */
+const RETURNABLE = new RegExp(`^${DUEL_PATH}(\\?code=[A-Z2-9]{6})?$`);
+
+/** Where to go once signed in, from the /welcome query string. */
+export const returnPath = (search: string): string => {
+  const next = new URLSearchParams(search).get("next");
+  return next && RETURNABLE.test(next) ? next : HOME_PATH;
+};
+
+/** The /welcome address for a visitor who has to sign in before seeing this page. */
+export const welcomeHref = (pathname: string, search: string): string => {
+  const from = `${pathname}${search}`;
+  return RETURNABLE.test(from) ? `${WELCOME_PATH}?next=${encodeURIComponent(from)}` : WELCOME_PATH;
+};
+
 /** Where to send the visitor, or null to let the request through. */
-export const gateRedirect = (pathname: string, hasSession: boolean): string | null => {
-  if (hasSession) return pathname === WELCOME_PATH ? HOME_PATH : null;
+export const gateRedirect = (pathname: string, hasSession: boolean, search = ""): string | null => {
+  if (hasSession) return pathname === WELCOME_PATH ? returnPath(search) : null;
   if (isPublicPath(pathname)) return null;
-  return isAdminPath(pathname) ? ADMIN_LOGIN_PATH : WELCOME_PATH;
+  return isAdminPath(pathname) ? ADMIN_LOGIN_PATH : welcomeHref(pathname, search);
 };
