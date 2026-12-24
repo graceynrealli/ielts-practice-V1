@@ -1,3 +1,4 @@
+import { BanChuEntry } from "../../components/games/ban-chu/entry-card";
 import "../../components/games/games-hub.css";
 
 export const metadata = { title: "Game từ vựng · IELTS Practice" };
@@ -25,6 +26,7 @@ const GamesHub = () => (
           </a>
         </li>
       ))}
+      <BanChuEntry />
     </ul>
   </section>
 );
