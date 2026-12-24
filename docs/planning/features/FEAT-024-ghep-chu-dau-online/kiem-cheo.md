@@ -9,6 +9,7 @@ Ngày 2026-12-24, chạy ở máy local: API thật + PostgreSQL thật, ngườ
 | Khởi động lại API ở từ thứ 3 (tắt khoảng 4 giây): trận chơi tiếp, không ai bị tính thua (AC8) | Đạt |
 | Web rời trang khoảng 6 giây rồi quay lại: app báo đối thủ mất mạng, trận chơi tiếp | Đạt |
 | Đấu lại | Đạt |
+| Bản API mới lên trong khi bản cũ còn giữ kết nối (kiểu deploy của Render): người chơi chuyển sang bản mới, trận chơi tiếp (test tự động, chưa thử trên Render) | Đạt |
 | App thoát trận sau khi đã nộp: web thắng, thấy "Bạn kia đã rời trận" | Đạt |
 
 ## Còn phải thử tay
@@ -17,6 +18,6 @@ Ngày 2026-12-24, chạy ở máy local: API thật + PostgreSQL thật, ngườ
 - Deploy thật trên Render giữa trận; đăng nhập Google; mạng di động chậm.
 
 ## Việc nhỏ đã biết
-- Đấu xong, số XP ở thanh đầu trang web có thể còn là số cũ cho tới lần tải lại.
+- XP từ game (kể cả đấu) không cộng vào tổng XP ở đầu trang; tổng đó chỉ tính XP bài học, như các game khác.
 - Người kia không được báo khi bạn mời đấu lại (cần sửa hợp đồng API).
 - Ảnh đại diện đối thủ là hai số cuối của biệt danh, khác spec (chữ cái đầu).

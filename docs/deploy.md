@@ -319,7 +319,7 @@ Migration `0011_duel` tự chạy khi API khởi động.
 
 ### Lưu ý khi chạy
 - Chỉ chạy **một instance** API: vé kết nối, giới hạn tần suất và danh sách kết nối đang nằm trong bộ nhớ.
-- Mỗi lần deploy API, người đang đấu bị ngắt kết nối. Trận chơi tiếp nếu cả hai vào lại trong 30 giây, nếu không thì bị hủy, không ai thua. Tránh deploy giờ đông.
+- Khi deploy, Render chạy bản mới song song bản cũ. Người đang đấu được chuyển sang bản mới trong vài giây và chơi tiếp; ai không vào lại được trong 30 giây thì trận bị hủy, không ai thua. Chưa thử trên Render thật, nên vẫn tránh deploy giờ đông.
 - API Render Free ngủ khi rảnh: người mở phòng đầu tiên phải chờ, trừ khi có việc ping `/health` đều đặn.
 
 ### Xem báo cáo

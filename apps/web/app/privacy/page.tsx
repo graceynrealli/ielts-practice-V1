@@ -27,7 +27,13 @@ const PrivacyPage = () => (
       <li>Phòng và kết quả trận: ai chơi với ai, chữ bạn đã ghép, đúng hay sai, thời gian và người thắng.</li>
       <li>Danh sách người bạn chặn, và báo cáo bạn gửi hoặc người khác gửi về bạn.</li>
     </ul>
-    <p>Người cùng đấu chỉ thấy biệt danh, điểm, chữ bạn ghép sau khi mỗi từ kết thúc, và bạn có đang kết nối hay không. Họ không thấy tên hay email Google của bạn.</p>
+    <p>Người cùng đấu với bạn thấy:</p>
+    <ul>
+      <li>Biệt danh và điểm của bạn.</li>
+      <li>Bạn có đang kết nối, đã sẵn sàng, đã nộp bài hay chưa, và còn mấy lượt gợi ý.</li>
+      <li>Sau khi mỗi từ kết thúc: chữ bạn đã ghép, đúng hay sai và bạn mất bao lâu.</li>
+    </ul>
+    <p>Họ không thấy tên hay email Google của bạn.</p>
 
     <h2>Chúng tôi dùng để làm gì</h2>
     <p>Để lưu và đồng bộ tiến độ học của bạn giữa các thiết bị, để tổ chức trận đấu, và để xử lý báo cáo vi phạm.</p>

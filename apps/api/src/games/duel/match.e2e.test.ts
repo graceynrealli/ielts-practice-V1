@@ -537,4 +537,24 @@ describe("duel flows through the shared client", () => {
     await word(a, b);
     expect(a.state().view!.players.map((p) => p.score)).toEqual([2, 0]);
   }, 30_000);
+
+  it("moves players over when a new instance takes over while the old one still holds their sockets", async () => {
+    const { a, b } = await playing();
+    await word(a, b);
+    const old = app;
+    // As Render deploys: the new instance starts (and recovers) before the old one is told to stop.
+    await boot();
+    try {
+      await vi.waitFor(() => expect([a, b].map((c) => c.sockets.length)).toEqual([2, 2]), { timeout: 12_000, interval: 100 });
+      await onWord(a, 1);
+      await onWord(b, 1);
+      await eventually(() => a.state().view!.players.every((p) => p.connected));
+      await clock.advance(1_000);
+      expect(matchOf(a)).toMatchObject({ status: "in_progress" });
+      await word(a, b);
+    } finally {
+      for (const c of [a, b]) c.session.stop();
+      await old.close();
+    }
+  }, 40_000);
 });

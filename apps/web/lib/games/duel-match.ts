@@ -1,5 +1,4 @@
 import type { DuelSessionReply, DuelView } from "@ielts/shared";
-import { PROGRESS_CHANGED_EVENT } from "../merge-guest";
 import { duelAckText, roomSeats } from "./duel-client";
 
 /** What the play and result screens of the duel say and show, without any UI. */
@@ -34,11 +33,6 @@ export const resultText = (view: DuelView): DuelOutcome => {
   else if (result.endReason === "disconnect_timeout") detail = "Bạn kia mất kết nối quá lâu.";
   else if (result.winnerSeat !== null && me?.score === other?.score) detail = "Bằng điểm, người ghép đúng nhanh hơn thắng.";
   return { title, detail, mood };
-};
-
-/** Tells the XP total in the header to load again: the duel adds XP on the server, behind its back. */
-export const announceXp = (result: Result, target: EventTarget): void => {
-  if (result.xpAwarded > 0) target.dispatchEvent(new Event(PROGRESS_CHANGED_EVENT));
 };
 
 /** `score` is what the player could have earned: 1 XP for each right word. */

@@ -1,4 +1,4 @@
-import { Inject, Logger } from "@nestjs/common";
+import { Inject, Logger, type OnModuleDestroy } from "@nestjs/common";
 import {
   ConnectedSocket, MessageBody, OnGatewayConnection, OnGatewayDisconnect, OnGatewayInit, SubscribeMessage, WebSocketGateway,
 } from "@nestjs/websockets";
@@ -15,8 +15,10 @@ const FLOOD_LIMIT = 30;
 /** A connection that died without closing is noticed within the two together: well inside one word. */
 const PING_INTERVAL_MS = 8_000;
 const PING_TIMEOUT_MS = 8_000;
+/** How often the sockets held here are checked against the stored room; well inside the grace period. */
+const SEAT_CHECK_MS = 5_000;
 
-type Session = { userId: string; roomId: string; recent: number[] };
+type Session = { userId: string; roomId: string; recent: number[]; seated?: boolean };
 
 const sessionOf = (socket: Socket): Session => socket.data as Session;
 const INVALID: DuelReply = { ok: false, code: "INVALID" };
@@ -34,12 +36,13 @@ const allowedOrigin = (socket: Socket, webOrigin: string): boolean => {
 };
 
 @WebSocketGateway({ namespace: "/duel", transports: ["websocket"], pingInterval: PING_INTERVAL_MS, pingTimeout: PING_TIMEOUT_MS })
-export class DuelGateway implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect {
+export class DuelGateway implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect, OnModuleDestroy {
   private readonly logger = new Logger(DuelGateway.name);
   /** One connection per player: a newer one replaces it. */
   private readonly sockets = new Map<string, Socket>();
   /** Connects and disconnects of one player are applied in the order they happened. */
   private readonly presence = new KeyedQueue();
+  private seatCheck?: ReturnType<typeof setInterval>;
 
   constructor(
     @Inject(APP_CONFIG) private readonly config: AppConfig,
@@ -56,6 +59,33 @@ export class DuelGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
       );
     });
     this.matches.onChange((room) => this.broadcast(room));
+    this.seatCheck = setInterval(() => void this.dropStrays(), SEAT_CHECK_MS);
+    this.seatCheck.unref();
+  }
+
+  onModuleDestroy(): void {
+    clearInterval(this.seatCheck);
+  }
+
+  /**
+   * During a rolling deploy the new instance takes over the rooms while this one still holds the sockets. Its players
+   * are stored as away without knowing it: cut them off, so that they reconnect to the instance now in charge.
+   */
+  private async dropStrays(): Promise<void> {
+    for (const [userId, socket] of this.sockets) {
+      await this.presence
+        .run(userId, async () => {
+          const { roomId, seated } = sessionOf(socket);
+          if (!seated || this.sockets.get(userId) !== socket) return;
+          const room = await this.duels.getRoom(roomId);
+          const seat = room ? seatOf(room, userId) : null;
+          if (room && seat !== null && room.players[seat]?.connected) return;
+          // Forgotten first, so that this drop is not recorded as the player leaving.
+          this.sockets.delete(userId);
+          socket.disconnect(true);
+        })
+        .catch((error: unknown) => this.logger.error("Duel seat check failed", error instanceof Error ? error.stack : undefined));
+    }
   }
 
   handleConnection(socket: Socket): Promise<void> {
@@ -72,6 +102,7 @@ export class DuelGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
         const done = await this.act(socket, (seat) => ({ type: "connect", seat }));
         // Nothing changed (a takeover): the newcomer still needs the state.
         if (done && before && done.room.version === before.version) await this.send(socket, done.room);
+        sessionOf(socket).seated = true;
       } catch (error) {
         this.logger.error("Duel connection failed", error instanceof Error ? error.stack : undefined);
         // The client comes back with a new ticket.
