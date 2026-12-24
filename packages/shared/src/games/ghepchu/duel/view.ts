@@ -1,4 +1,5 @@
 import type { GhepChuPuzzle } from "../puzzle";
+import type { DuelView } from "./api";
 import { GHEPCHU_DUEL_RULES as RULES } from "./config";
 import { SEATS, closedRounds, isRunning, duelScoreOf, type DuelMatch, type DuelRoom, type Seat } from "./state";
 
@@ -68,7 +69,7 @@ const matchView = (match: DuelMatch, seat: Seat, xp: DuelXp | undefined) => {
 };
 
 /** What one player may see. The server sends nothing else about a room. */
-export const viewFor = (room: DuelRoom, seat: Seat, now: number, xp?: DuelXp) => ({
+export const viewFor = (room: DuelRoom, seat: Seat, now: number, xp?: DuelXp): DuelView => ({
   version: room.version,
   serverNow: iso(now),
   you: seat,
