@@ -1,0 +1,30 @@
+.ipa { display: grid; gap: 16px; }
+@media (min-width: 800px) {
+  .ipa { grid-template-columns: 1fr 1.4fr; align-items: start; }
+  .ipa-panel { position: sticky; top: calc(var(--header-h) + 12px); max-height: calc(100vh - var(--header-h) - 24px); overflow-y: auto; }
+}
+.ipa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; list-style: none; padding: 0; margin: 0; }
+.ipa-groups { display: grid; gap: 8px; }
+/* the header wraps to two rows on phones */
+.ipa-panel { scroll-margin-top: 128px; }
+.ipa-cell, .ipa-speeds button, .ipa-words button { font: inherit; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 14px; min-height: var(--min-tap); cursor: pointer; }
+.ipa-cell { display: grid; width: 100%; padding: 8px; justify-items: center; }
+.ipa-cell strong { font-size: 1.5rem; }
+.ipa-cell-voiced { background: var(--sky-soft); }
+.ipa-cell[aria-pressed="true"], .ipa-speeds button[aria-pressed="true"] { background: var(--mint-soft); border-color: var(--mint-dark); }
+.ipa-controls, .ipa-speeds, .ipa-words { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ipa-controls { justify-content: space-between; }
+.ipa-speeds button { padding: 0 10px; min-width: var(--min-tap); }
+.ipa-words button { padding: 0 14px; }
+.ipa-progress { width: 100%; height: 6px; margin-top: 8px; accent-color: var(--mint-dark); }
+.ipa-tip { background: var(--sun-soft); border-radius: 14px; padding: 12px; }
+.mouth { width: 100%; height: auto; max-height: 340px; }
+.mouth-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.mouth-tongue { fill: #f4a7b9; stroke: #b4546c; stroke-width: 2; }
+.mouth-tooth { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+.mouth-voice { fill: none; stroke: var(--ink); stroke-width: 3; }
+.mouth-voice-on { stroke: var(--red-dark); animation: mouth-buzz 0.12s linear infinite alternate; }
+.mouth-air { stroke: var(--sky-dark); stroke-width: 3; stroke-linecap: round; }
+.mouth-label { fill: var(--muted); font-size: 11px; }
+@keyframes mouth-buzz { to { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .mouth-voice-on { animation: none; } }
