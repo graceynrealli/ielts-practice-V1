@@ -1,15 +1,15 @@
 import { Injectable, OnModuleDestroy } from "@nestjs/common";
-import { PrismaClient } from "@prisma/client";
-import { gameKindSchema, vocabLevelSchema, type GameWord } from "@ielts/shared";
+import { Prisma, PrismaClient } from "@prisma/client";
+import { GHEPCHU_RULES, gameKindSchema, vocabLevelSchema, type GameWord } from "@ielts/shared";
 import { z } from "zod";
-import type { GamesStore, RoundCompletion, RoundRow } from "./games-store";
+import type { GamesStore, HintWallet, NewRound, RoundCompletion, RoundContext, RoundMutation, RoundRow } from "./games-store";
 
 const idsSchema = z.array(z.string());
 
-const WORD_SELECT = { id: true, word: true, meaningVi: true, level: true, topicKey: true, exampleEn: true } as const;
+const WORD_SELECT = { id: true, word: true, meaningVi: true, level: true, topicKey: true, exampleEn: true, pos: true } as const;
 
-const toWord = (r: { id: string; word: string; meaningVi: string; level: string; topicKey: string; exampleEn: string }): GameWord => ({
-  id: r.id, word: r.word, meaningVi: r.meaningVi, level: vocabLevelSchema.parse(r.level), topic: r.topicKey, exampleEn: r.exampleEn,
+const toWord = (r: { id: string; word: string; meaningVi: string; level: string; topicKey: string; exampleEn: string; pos: string }): GameWord => ({
+  id: r.id, word: r.word, meaningVi: r.meaningVi, level: vocabLevelSchema.parse(r.level), topic: r.topicKey, exampleEn: r.exampleEn, pos: r.pos,
 });
 
 @Injectable()
@@ -43,8 +43,8 @@ export class PrismaGamesStore implements GamesStore, OnModuleDestroy {
     );
   }
 
-  async createRound(row: Omit<RoundRow, "status" | "wordsDone" | "xpEarned" | "xpAwarded" | "reason" | "completedAt">): Promise<void> {
-    await this.db.gameRound.create({ data: { id: row.id, userId: row.userId, game: row.game, wordIds: row.wordIds, seed: row.seed } });
+  async createRound(row: NewRound): Promise<void> {
+    await this.db.gameRound.create({ data: { id: row.id, userId: row.userId, game: row.game, wordIds: row.wordIds, seed: row.seed, ...(row.state ? { state: row.state as Prisma.InputJsonValue } : {}) } });
   }
 
   async getRound(userId: string, roundId: string): Promise<RoundRow | null> {
@@ -69,11 +69,78 @@ export class PrismaGamesStore implements GamesStore, OnModuleDestroy {
     });
   }
 
-  private toRow(row: { id: string; userId: string; game: string; wordIds: unknown; seed: number; status: string; wordsDone: number; xpEarned: number; xpAwarded: number; reason: string | null; completedAt: Date | null }): RoundRow {
+  async hintWallet(userId: string): Promise<HintWallet> {
+    return this.walletOf(this.db, userId);
+  }
+
+  async mutateRound<T>(userId: string, roundId: string, since: Date, change: (context: RoundContext) => RoundMutation<T>): Promise<{ result: T; xpToday: number } | null> {
+    return this.db.$transaction(async (tx) => {
+      // One request per learner at a time: hints cannot be spent twice, nor the daily cap passed.
+      await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId} FOR UPDATE`;
+      const row = await tx.gameRound.findFirst({ where: { id: roundId, userId } });
+      if (!row) return null;
+      const todayOf = async (): Promise<number> => (await tx.gameRound.aggregate({ where: { userId, completedAt: { gte: since } }, _sum: { xpAwarded: true } }))._sum.xpAwarded ?? 0;
+      const wallet = await this.walletOf(tx, userId);
+      const root = (row.state as { reviewOf?: string | null } | null)?.reviewOf;
+      const paid = root
+        ? await tx.gameRound.findFirst({ where: { userId, game: "ghepchu", AND: [{ state: { path: ["reviewOf"], equals: root } }, { state: { path: ["reviewPaid"], equals: true } }] }, select: { id: true } })
+        : null;
+      const mutation = change({ round: this.toRow(row), balance: wallet.balance, reviewRewarded: paid !== null, xpToday: await todayOf() });
+      await tx.gameRound.update({
+        where: { id: roundId },
+        data: {
+          state: mutation.state as Prisma.InputJsonValue,
+          ...(mutation.completion ? {
+            status: "completed", wordsDone: mutation.completion.wordsDone, moves: mutation.completion.moves, durationMs: mutation.completion.durationMs,
+            xpEarned: mutation.completion.xpEarned, xpAwarded: mutation.completion.xpAwarded, reason: mutation.completion.reason, completedAt: mutation.completion.completedAt,
+          } : {}),
+        },
+      });
+      if (mutation.balance !== undefined && mutation.balance !== wallet.balance) {
+        await tx.gameHintWallet.upsert({ where: { userId }, create: { userId, balance: mutation.balance }, update: { balance: mutation.balance } });
+      }
+      if (mutation.learnedWordIds?.length) await tx.gameWordLearned.createMany({ data: mutation.learnedWordIds.map((wordId) => ({ userId, wordId })), skipDuplicates: true });
+      if (mutation.topicStars) {
+        const { topic, stars } = mutation.topicStars;
+        const key = { userId_topicKey: { userId, topicKey: topic } };
+        const before = await tx.gameTopicStars.findUnique({ where: key });
+        if (!before) await tx.gameTopicStars.create({ data: { userId, topicKey: topic, stars } });
+        else if (before.stars < stars) await tx.gameTopicStars.update({ where: key, data: { stars } });
+      }
+      return { result: mutation.result, xpToday: await todayOf() };
+    });
+  }
+
+  async claimGift(userId: string, claim: (wallet: HintWallet) => HintWallet | null): Promise<HintWallet | null> {
+    return this.db.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId} FOR UPDATE`;
+      const next = claim(await this.walletOf(tx, userId));
+      if (!next) return null;
+      const data = { balance: next.balance, lastGiftAt: next.lastGift?.at ?? null, lastGiftDay: next.lastGift?.day ?? null };
+      await tx.gameHintWallet.upsert({ where: { userId }, create: { userId, ...data }, update: data });
+      return next;
+    });
+  }
+
+  async topicStars(userId: string): Promise<Record<string, number>> {
+    return Object.fromEntries((await this.db.gameTopicStars.findMany({ where: { userId } })).map((r) => [r.topicKey, r.stars]));
+  }
+
+  async learnedWordIds(userId: string): Promise<string[]> {
+    return (await this.db.gameWordLearned.findMany({ where: { userId }, select: { wordId: true } })).map((r) => r.wordId);
+  }
+
+  private async walletOf(db: Prisma.TransactionClient, userId: string): Promise<HintWallet> {
+    const row = await db.gameHintWallet.findUnique({ where: { userId } });
+    if (!row) return { balance: GHEPCHU_RULES.hintStart, lastGift: null };
+    return { balance: row.balance, lastGift: row.lastGiftAt && row.lastGiftDay !== null ? { at: row.lastGiftAt, day: row.lastGiftDay } : null };
+  }
+
+  private toRow(row: { id: string; userId: string; game: string; wordIds: unknown; seed: number; status: string; wordsDone: number; xpEarned: number; xpAwarded: number; reason: string | null; completedAt: Date | null; state: unknown }): RoundRow {
     return {
       id: row.id, userId: row.userId, game: gameKindSchema.parse(row.game), wordIds: idsSchema.parse(row.wordIds), seed: row.seed,
       status: row.status === "completed" ? "completed" : "started", wordsDone: row.wordsDone, xpEarned: row.xpEarned, xpAwarded: row.xpAwarded,
-      reason: row.reason, completedAt: row.completedAt,
+      reason: row.reason, completedAt: row.completedAt, state: row.state,
     };
   }
 }
