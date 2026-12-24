@@ -12,7 +12,7 @@ Chưa làm việc nào cho đến khi grace chốt [spec.md](spec.md) (Q4 đến
 | T018-4b | content | `content/feat-018-t4b-ipa-data` | Dữ liệu 41 âm: ví dụ, bước đặt miệng, mẹo, cặp dễ nhầm, thông số khẩu hình | T018-4a | AC11, AC13 |
 | T018-4c | scripts (backend) | `feature/feat-018-t4c-ipa-sounds` | Tạo tiếng cho từ ví dụ và âm đơn lẻ, người nghe duyệt, ghi `CREDITS.md` | T018-4b | AC11 |
 | T018-4 | apps/web (frontend) | `feature/feat-018-t4-ipa-chart` | Trang `/phat-am` theo mục 12 và mục "Phát âm" ở Lộ trình | T018-4a, T018-4b, T018-4c | AC10 đến AC14 |
-| T018-4m | apps/mobile (frontend) | `feature/feat-018-t4m-ipa-mobile` | Màn bảng IPA trên app: `react-native-svg`, `expo-audio`, bảng require file tiếng, dùng dữ liệu và hình học từ shared | T018-4 | AC10 đến AC12, AC14 |
+| T018-4m | apps/mobile (frontend) | `feature/feat-018-t4m-ipa-mobile` | Màn bảng IPA trên app: vẽ bằng Skia, `expo-audio`, bảng require file tiếng, dùng dữ liệu và hình học từ shared | T018-4 | AC10 đến AC12, AC14 |
 | T018-5 | content | `content/feat-018-t5-lessons-1` | 3 đến 4 bài đầu (âm khó với người Việt, âm cuối) | T018-1, T018-2 | AC7 |
 | T018-6 | apps/mobile (frontend) | `feature/feat-018-t6-mobile` | Mobile hiểu khối mới, phát bằng expo-audio, dự phòng expo-speech; phát hành trước khi bài dùng khối mới vào DB | T018-1 | AC3 |
 | T018-7 | apps/web admin (frontend) | `feature/feat-018-t7-admin-editor` | Mẫu soạn khối `pronunciation`, kiểm ký hiệu IPA khi lưu | T018-1 | AC1 |
