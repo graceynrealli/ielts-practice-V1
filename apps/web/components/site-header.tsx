@@ -3,10 +3,9 @@
 import { usePathname } from "next/navigation";
 import { isPublicPath } from "../lib/gate";
 import { AuthMenu } from "./auth-menu";
-import { GearIcon } from "./icons";
+import { GearIcon, LeafIcon } from "./icons";
 import { HeaderStats } from "./header-stats";
 import { MainNav } from "./main-nav";
-import { Mascot } from "./practice/mascot";
 
 /** Full header for signed-in pages; only the logo on the public pages (welcome, privacy). */
 export const SiteHeader = () => {
@@ -16,7 +15,7 @@ export const SiteHeader = () => {
     <header className="site-header">
       <div className="site-header-in">
         <a href="/" className="site-title">
-          <Mascot mood="happy" size={34} />
+          <span className="brand-tile" aria-hidden="true"><LeafIcon /></span>
           <span>IELTS Practice</span>
         </a>
         {minimal ? null : (

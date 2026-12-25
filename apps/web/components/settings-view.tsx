@@ -2,6 +2,7 @@
 
 import { motionEnabled } from "@ielts/shared";
 import { useEffect, useState } from "react";
+import { ChevronRightIcon, ShieldIcon } from "./icons";
 import { updateSettings, useSettings } from "../lib/settings";
 import { readVibration, vibrate, writeVibration } from "../lib/haptics";
 import { playSound, preloadSounds } from "../lib/sound";
@@ -102,6 +103,11 @@ export const SettingsView = () => {
           <Switch on={animated} label="Hiệu ứng chuyển động" onToggle={() => updateSettings({ motion: animated ? "off" : "on" })} />
         </div>
       </section>
+      <a href="/privacy" className="card settings-link">
+        <span className="settings-ico" aria-hidden="true"><ShieldIcon /></span>
+        <span className="settings-title">Chính sách quyền riêng tư</span>
+        <span className="settings-chev" aria-hidden="true"><ChevronRightIcon /></span>
+      </a>
     </div>
   );
 };
