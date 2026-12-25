@@ -47,3 +47,13 @@ describe("RoadmapView empty track", () => {
     expect(html).not.toContain("Học lộ trình");
   });
 });
+
+describe("RoadmapView pronunciation card", () => {
+  it("uses the shared SVG icon, not an emoji", () => {
+    const html = renderToStaticMarkup(createElement(RoadmapView, { roadmap, track: "grammar" }));
+    const card = html.slice(html.indexOf('href="/phat-am"'), html.indexOf("</a>", html.indexOf('href="/phat-am"')));
+    expect(card).toContain("<svg");
+    expect(card).not.toContain("🔊");
+    expect(card).toContain("Phát âm");
+  });
+});
