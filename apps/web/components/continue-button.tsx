@@ -5,6 +5,7 @@ import Link from "next/link";
 import { LEVEL_LABELS } from "../lib/tracks";
 import { Mascot } from "./practice/mascot";
 import { useProgress } from "./progress-provider";
+import "./roadmap.css";
 
 /** AC6: one "Học tiếp" card and button next to the roadmap. */
 export const ContinueButton = ({ roadmap }: { roadmap: Roadmap }) => {
@@ -22,9 +23,9 @@ export const ContinueButton = ({ roadmap }: { roadmap: Roadmap }) => {
   return (
     <div className="continue">
       <div className="card hero-card">
-        <Mascot mood="happy" size={56} />
+        <Mascot mood="happy" size={72} />
         <div className="t">
-          <b>Học tiếp</b>
+          <b className="eyebrow">Học tiếp</b>
           <p className="sub">{next.lesson.title}</p>
           <p className="sub">{LEVEL_LABELS[next.level]}</p>
         </div>

@@ -1,0 +1,101 @@
+/* Stitch restyle for roadmap, Của tôi and lesson pages. Selectors are scoped (.wmain, .les-page) so they win over the global rules. */
+
+/* ---- shared cards ---- */
+.wmain .card, .les-page .card { border-width: 2px; border-bottom-width: 3px; border-radius: 20px; }
+.wmain .rail .card { padding: 20px; gap: 14px; }
+.wmain .rail h3 { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 800; }
+.rail-ico { display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; font-size: 1.15rem; border-radius: 12px; }
+.rail-ico-sky { background: #d2e4ff; }
+.rail-ico-sun { background: #ffdf9e; }
+
+/* ---- roadmap: segmented tabs ---- */
+.wmain .tabrow.segmented { display: inline-flex; width: fit-content; max-width: 100%; gap: 4px; padding: 6px; background: #e2f2e8; border-radius: 18px; }
+.wmain .tabrow.segmented .tab { flex: 1 1 auto; min-height: 44px; padding: 0 22px; color: #3d4a40; background: transparent; border: 0; border-radius: 14px; font-weight: 800; }
+.wmain .tabrow.segmented .tab-active { color: var(--ink); background: #fff; box-shadow: 0 3px 0 #d7e6dd; }
+@media (max-width: 639px) { .wmain .tabrow.segmented { display: flex; width: 100%; } .wmain .tabrow.segmented .tab { padding: 0 8px; } }
+
+/* ---- level banner ---- */
+.wmain .unit { display: grid; gap: 12px; padding: 18px 20px; color: var(--ink); background: #fff; border: 2px solid #d8e6da; border-bottom-width: 3px; border-radius: 20px; box-shadow: none; }
+.wmain .unit-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.wmain .unit-pill { padding: 2px 12px; font-size: .9rem; font-weight: 800; color: #002110; background: #77fbb2; border-radius: 999px; }
+.wmain .unit h2 { flex: 1; min-width: 0; font-size: 1.35rem; font-weight: 800; }
+.wmain .unit .level-count { display: block; font-size: .95rem; font-weight: 800; color: #006d41; }
+.wmain .unit .thick { height: 16px; }
+
+/* ---- winding path ---- */
+.wmain .level { gap: 14px; }
+.wmain .path { gap: 0; padding: 32px 0 24px; background: #fff; border: 2px solid #d8e6da; border-bottom-width: 3px; border-radius: 20px; }
+.wmain .node-wrap { z-index: 1; align-content: start; height: 176px; }
+.wmain .node-wrap:last-child { height: auto; min-height: 150px; }
+.wmain .connector { position: absolute; z-index: 0; top: 0; left: 50%; width: 300px; height: 176px; margin-left: -150px; overflow: visible; pointer-events: none; fill: none; stroke: #bccabe; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 12 12; }
+.wmain .connector-done { stroke: #22b573; stroke-width: 8; stroke-dasharray: none; }
+.wmain .lnode { position: relative; z-index: 1; width: 80px; height: 80px; color: #6d7a70; background: #d7e6dd; box-shadow: 0 5px 0 #bccabe; }
+.wmain .lnode:active { box-shadow: 0 1px 0 #bccabe; }
+.wmain .lnode svg { width: 34px; height: 34px; }
+.wmain .lnode.done { color: #fff; background: #22b573; box-shadow: 0 5px 0 #006d41; }
+.wmain .lnode.done:active { box-shadow: 0 1px 0 #006d41; }
+.wmain .lnode.current, .wmain .lnode.learning { width: 96px; height: 96px; color: #261a00; background: #f9bd11; border: 0; box-shadow: 0 5px 0 #c99700, 0 0 0 5px #ffdf9e; }
+.wmain .lnode.current:active, .wmain .lnode.learning:active { box-shadow: 0 1px 0 #c99700, 0 0 0 5px #ffdf9e; }
+.wmain .lnode.current svg, .wmain .lnode.learning svg { width: 42px; height: 42px; }
+.wmain .lname { max-width: 220px; margin-top: 12px; padding: 5px 16px; font-size: .9rem; font-weight: 700; background: #e8f7ee; border: 1px solid #bccabe; border-radius: 999px; }
+.wmain [data-state="current"] .lname, .wmain [data-state="learning"] .lname { font-weight: 800; background: #ffdf9e; border-color: #f9bd11; }
+.wmain .node-wrap[data-state="current"] { height: 190px; }
+.wmain .start { top: -34px; padding: 3px 14px; font-size: .75rem; letter-spacing: .08em; color: #261a00; background: #f9bd11; border: 1px solid #c99700; border-radius: 999px; }
+.wmain .start::after { display: none; }
+.wmain .node-mascot { top: 8px; left: calc(50% + 62px); }
+@media (max-width: 479px) { .wmain .node-mascot { display: none; } }
+
+/* ---- right rail ---- */
+.wmain .continue .hero-card { gap: 16px; }
+.wmain .continue .hero-card .eyebrow { display: block; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #006d41; }
+.wmain .continue .btn { border-radius: 18px; box-shadow: 0 5px 0 #006d41; color: #fff; background: #22b573; }
+.wmain .goal .thick { height: 14px; }
+.wmain .goal .thick > i { background: #399ffe; }
+.wmain .week { gap: 8px; }
+.wmain .week li { font-size: .75rem; font-weight: 700; }
+.wmain .week i { width: 36px; height: 36px; color: #6d7a70; background: #d7e6dd; border: 1px solid #bccabe; }
+.wmain .week i.d { color: #fff; background: #22b573; border-color: #22b573; }
+.wmain .week i svg { width: 16px; height: 16px; }
+.wmain .week-today i { box-shadow: 0 0 0 3px #a0c9ff; }
+
+/* ---- Của tôi ---- */
+.wmain .me-main > h1 { font-size: 1.75rem; font-weight: 800; }
+.wmain .bigstat { padding: 18px; gap: 12px; }
+.wmain .bigstat-icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; background: #ffdf9e; border-radius: 14px; }
+.wmain .bigstat-icon.ok { color: #fff; background: #22b573; }
+.wmain .bigstat strong { font-weight: 800; }
+.wmain .me-card { padding: 20px; }
+.wmain .me-card h2 { font-size: 1.2rem; font-weight: 800; }
+.wmain .me-levels .thick { height: 14px; }
+.wmain .hist-list li + li { border-top-width: 1px; border-color: #d8e6da; }
+@media (max-width: 639px) { .wmain .bigstat-icon { width: 40px; height: 40px; } }
+
+/* ---- lesson ---- */
+.les-page { gap: 20px; }
+.les-page .back-link { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 800; color: #3d4a40; text-decoration: none; }
+.les-page .back-link:hover { color: #006d41; }
+.les-page .les-head h1 { font-size: 1.5rem; font-weight: 800; }
+.les-page .les-head .stat-chip { min-height: 28px; padding: 0 14px; font-size: .8rem; color: #001c37; background: #d2e4ff; border: 1px solid #a0c9ff; border-radius: 999px; }
+.les-page .segs { padding: 12px; background: #fff; border: 2px solid #bccabe; border-bottom-width: 3px; border-radius: 16px; }
+.les-page .seg { min-height: 44px; font-size: .85rem; background: #e2f2e8; border: 2px solid #bccabe; border-bottom-width: 2px; }
+.les-page .seg.done { color: #006d41; background: #fff; border-color: #22b573; }
+.les-page .seg.done i { color: #fff; background: #22b573; }
+.les-page .seg.on { color: #002110; background: #77fbb2; border-color: #22b573; }
+.les-page .seg.on i { color: #002110; background: #fff; }
+.les-page .segprog { height: 14px; padding: 2px; background: #d7e6dd; }
+.les-page .segprog > b { background: #22b573; }
+.les-page .seg-card { gap: 16px; padding: 24px; }
+.les-page .seg-card .stat-chip { min-height: 30px; font-size: .85rem; font-weight: 800; color: #006d41; background: #e2f2e8; border: 0; border-radius: 999px; }
+.les-page .block h2 { font-size: 1.3rem; font-weight: 800; }
+.les-page .prose { font-size: 1.1rem; font-weight: 500; line-height: 1.7; }
+.les-page .example { padding: 14px 16px; background: #e8f7ee; border: 2px solid #bccabe; border-left: 5px solid #22b573; border-radius: 16px; }
+.les-page .example .en { font-size: 1.1rem; }
+.les-page .tip { background: rgba(255, 223, 158, .55); border: 2px solid #f9bd11; border-radius: 20px; box-shadow: 0 3px 0 #f9bd11; }
+.les-page .tip-warning { background: var(--red-soft); border-color: var(--red); box-shadow: 0 3px 0 var(--red); }
+.les-page table { border: 2px solid #bccabe; border-radius: 16px; }
+.les-page th { color: #006d41; background: #e8f7ee; }
+.les-page td { border-top: 1px solid #bccabe; }
+.les-page .cta-bar { border-radius: 20px; border-width: 2px; border-bottom-width: 3px; }
+.les-page .cta-bar .btn { border-radius: 14px; color: #fff; background: #22b573; box-shadow: 0 5px 0 #006d41; }
+.les-page .cta-bar .btn-secondary { color: var(--ink); background: #fff; border: 2px solid #bccabe; box-shadow: 0 4px 0 #bccabe; }
+.les-page .cta-bar .btn:disabled { color: var(--muted); background: #d7e6dd; box-shadow: 0 5px 0 #bccabe; }
