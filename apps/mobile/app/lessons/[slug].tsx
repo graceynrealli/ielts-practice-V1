@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 2,
     borderBottomColor: game.line,
   },
-  title: { flex: 1, fontSize: 22, fontWeight: "900", color: game.ink, lineHeight: 28 },
+  title: { flex: 1, fontSize: 24, fontWeight: "800", color: game.ink, lineHeight: 30 },
   bar: { height: 14 },
   live: { fontSize: 14, fontWeight: "700", color: game.muted },
   practice: { alignItems: "center", gap: 10, paddingVertical: 24 },

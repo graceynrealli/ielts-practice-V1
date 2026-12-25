@@ -47,7 +47,7 @@ export function StepPills({ steps, current, onSelect }: { steps: readonly Step[]
 }
 
 const PILLS: Record<PillState, { bg: string; border: string; dot: string; dotInk: string }> = {
-  done: { bg: game.card, border: game.mint, dot: game.mint, dotInk: game.onMint },
+  done: { bg: game.mintSoft, border: game.mint, dot: game.mint, dotInk: game.onMint },
   current: { bg: game.sunSoft, border: game.sun, dot: game.sun, dotInk: game.onSun },
   todo: { bg: game.card, border: game.line, dot: game.line, dotInk: game.muted },
 };
