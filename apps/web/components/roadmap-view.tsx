@@ -8,6 +8,7 @@ import { countToday } from "../lib/week";
 import { DEFAULT_TRACK, nodeState, pathOffset, TRACK_HINTS, TRACK_LABELS, TRACK_ORDER } from "../lib/tracks";
 import { useActivity } from "../lib/use-activity";
 import { ContinueButton } from "./continue-button";
+import { SpeakerIcon } from "./icons";
 import { LessonRow } from "./lesson-row";
 import { LevelHeading } from "./level-heading";
 import { useProgress } from "./progress-provider";
@@ -70,7 +71,7 @@ export const RoadmapView = ({ roadmap, track }: { roadmap: Roadmap; track: Track
         <p className="muted">{TRACK_HINTS[track]}</p>
         {empty ? null : <div className="only-mobile"><ContinueButton roadmap={roadmap} /></div>}
         <Link href="/phat-am" className="card ipa-entry">
-          <strong>🔊 Phát âm</strong>
+          <strong><SpeakerIcon />Phát âm</strong>
           <span className="muted">Bảng IPA: nghe 41 âm và xem cách đặt miệng</span>
         </Link>
 
