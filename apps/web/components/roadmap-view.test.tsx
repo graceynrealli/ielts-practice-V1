@@ -23,3 +23,11 @@ describe("RoadmapView order on small screens", () => {
     expect(pronunciation).toBeGreaterThan(mobileContinue);
   });
 });
+
+describe("RoadmapView tabs", () => {
+  it("explains the current track under the tabs", () => {
+    const html = renderToStaticMarkup(createElement(RoadmapView, { roadmap: { ...roadmap, track: "cefr" }, track: "cefr" }));
+    expect(html).toContain("thang trình độ quốc tế");
+    expect(html.indexOf("Ngữ pháp")).toBeLessThan(html.indexOf("IELTS"));
+  });
+});
