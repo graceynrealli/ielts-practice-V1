@@ -2,7 +2,8 @@
 
 import { nextLesson, VN_TZ_OFFSET_MINUTES, type Roadmap, type Track } from "@ielts/shared";
 import Link from "next/link";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import { scrollToCurrentNode } from "../lib/scroll-to-current";
 import { countToday } from "../lib/week";
 import { DEFAULT_TRACK, nodeState, pathOffset, TRACK_HINTS, TRACK_LABELS, TRACK_ORDER } from "../lib/tracks";
 import { useActivity } from "../lib/use-activity";
@@ -47,6 +48,13 @@ export const RoadmapView = ({ roadmap, track }: { roadmap: Roadmap; track: Track
   const next = ready ? nextLesson(roadmap, [...byLesson.values()]) : null;
   const nextId = next && next.kind !== "done" ? next.lesson.id : null;
   const empty = roadmap.levels.length === 0;
+
+  const scrolled = useRef(false);
+  useEffect(() => {
+    if (scrolled.current || !nextId) return;
+    scrolled.current = true;
+    scrollToCurrentNode({ document, window });
+  }, [nextId]);
 
   return (
     <div className="wmain">
