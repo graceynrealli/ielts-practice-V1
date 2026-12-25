@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { adminApi } from "../../lib/admin-api";
 import { ADMIN_LOGIN_PATH } from "../../lib/gate";
+import "./admin.css";
 
 const PermissionsContext = createContext<readonly Permission[]>([]);
 
