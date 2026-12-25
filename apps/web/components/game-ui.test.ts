@@ -38,6 +38,11 @@ describe("LessonRow", () => {
     expect(html).not.toContain("Cao nhất");
   });
 
+  it("has exactly one link per lesson, so a screen reader reads each lesson once and the name is tappable through it", () => {
+    const html = renderToStaticMarkup(createElement(LessonRow, { lesson, state: "current", offset: 0, pointer: true, score: 90 }));
+    expect(html.match(/<a /g)).toHaveLength(1);
+  });
+
   const entry = (status: "in_progress") => ({ lessonId: "a", status, score: null, updatedAt: "2026-01-01T00:00:00Z" }) as const;
 
   it("says the real progress: next lesson, learning lesson that is not next, and next that was started", () => {

@@ -126,19 +126,21 @@ a.ipa-entry { color: var(--ink); text-decoration: none; }
 .path { list-style: none; display: grid; gap: 40px; justify-items: center; margin: 0; padding: 40px 0 20px; }
 .node-wrap { position: relative; display: grid; justify-items: center; transform: translateX(var(--dx, 0)); }
 .lnode { display: grid; place-items: center; width: 82px; height: 76px; color: var(--muted); text-decoration: none; background: var(--line); border-radius: 50%; box-shadow: 0 7px 0 var(--line-dark); transition: transform .08s, box-shadow .08s; }
-.lnode:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--line-dark); }
+.node-wrap:active .lnode { transform: translateY(5px); box-shadow: 0 2px 0 var(--line-dark); }
 .lnode.cur, .lnode.current { color: #4a3200; background: var(--sun); box-shadow: 0 7px 0 var(--sun-dark); }
 .lnode.learning { color: #4a3200; background: var(--sun-soft); border: 4px solid var(--sun); box-shadow: 0 7px 0 var(--sun-dark); }
-.lnode.learning:active { box-shadow: 0 2px 0 var(--sun-dark); }
-.lnode.current:active { box-shadow: 0 2px 0 var(--sun-dark); }
+.node-wrap:active .lnode.learning { box-shadow: 0 2px 0 var(--sun-dark); }
+.node-wrap:active .lnode.current { box-shadow: 0 2px 0 var(--sun-dark); }
 .lnode.done { color: var(--btn-ink); background: var(--mint); box-shadow: 0 7px 0 var(--mint-dark); }
-.lnode.done:active { box-shadow: 0 2px 0 var(--mint-dark); }
+.node-wrap:active .lnode.done { box-shadow: 0 2px 0 var(--mint-dark); }
+/* Stretched link: the whole node (name, badge, score) opens the lesson. Press feedback sits on the wrapper so the link keeps its full size while pressed. */
+.lnode::after { content: ""; position: absolute; inset: 0; }
 .lnode svg { width: 34px; height: 34px; }
 .lname { max-width: 190px; margin-top: 14px; font-size: 1rem; font-weight: 800; text-align: center; line-height: 1.3; }
 .best-score { margin-top: 2px; font-size: .875rem; font-weight: 800; color: var(--green-ink); }
-.start { position: absolute; top: -36px; padding: 3px 12px; font-size: .8rem; font-weight: 900; color: var(--green-ink); background: var(--card); border: 2px solid var(--line); border-radius: 12px; animation: pr-bob 1.6s ease-in-out infinite; }
+.start { pointer-events: none; position: absolute; top: -36px; padding: 3px 12px; font-size: .8rem; font-weight: 900; color: var(--green-ink); background: var(--card); border: 2px solid var(--line); border-radius: 12px; animation: pr-bob 1.6s ease-in-out infinite; }
 .start::after { content: ""; position: absolute; bottom: -8px; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--line); border-bottom: 0; }
-.node-mascot { position: absolute; top: 4px; left: calc(50% + 44px); }
+.node-mascot { position: absolute; top: 4px; left: calc(50% + 44px); pointer-events: none; }
 .hero-card { display: flex; align-items: center; gap: 14px; }
 .hero-card .t { flex: 1; min-width: 0; }
 .hero-card b { font-size: 1.05rem; }
