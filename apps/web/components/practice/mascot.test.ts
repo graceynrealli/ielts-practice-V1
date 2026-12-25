@@ -9,10 +9,13 @@ describe("Mascot", () => {
     expect(html).toContain(`aria-label="Nhân vật Mầm, vẻ mặt ${MOOD_LABEL[mood]}"`);
   });
 
-  it("slopes the brows up toward the centre for sad and worry only", () => {
-    const brow = "M30 44l10-4M70 44l-10-4";
-    expect(renderToStaticMarkup(createElement(Mascot, { mood: "sad" }))).toContain(brow);
-    expect(renderToStaticMarkup(createElement(Mascot, { mood: "worry" }))).toContain(brow);
-    expect(renderToStaticMarkup(createElement(Mascot, { mood: "happy" }))).not.toContain(brow);
+  it("shows a sweat drop for worry only and a frown for sad only", () => {
+    const drop = "M128 52C128 52";
+    const frown = "M74 85Q80 81 86 85";
+    const html = (mood: MascotMood) => renderToStaticMarkup(createElement(Mascot, { mood }));
+    expect(html("worry")).toContain(drop);
+    expect(html("sad")).not.toContain(drop);
+    expect(html("sad")).toContain(frown);
+    expect(html("happy")).not.toContain(frown);
   });
 });
