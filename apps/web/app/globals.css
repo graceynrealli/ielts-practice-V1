@@ -131,7 +131,7 @@ a.ipa-entry { color: var(--ink); text-decoration: none; }
 .lnode.learning { color: #4a3200; background: var(--sun-soft); border: 4px solid var(--sun); box-shadow: 0 7px 0 var(--sun-dark); }
 .lnode.learning:active { box-shadow: 0 2px 0 var(--sun-dark); }
 .lnode.current:active { box-shadow: 0 2px 0 var(--sun-dark); }
-.lnode.done { color: var(--green-ink); background: var(--mint); box-shadow: 0 7px 0 var(--mint-dark); }
+.lnode.done { color: var(--btn-ink); background: var(--mint); box-shadow: 0 7px 0 var(--mint-dark); }
 .lnode.done:active { box-shadow: 0 2px 0 var(--mint-dark); }
 .lnode svg { width: 34px; height: 34px; }
 .lname { max-width: 190px; margin-top: 14px; font-size: 1rem; font-weight: 800; text-align: center; line-height: 1.3; }
