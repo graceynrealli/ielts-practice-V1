@@ -1,11 +1,19 @@
 import { describe, expect, it, vi } from "vitest";
 import { scrollToCurrentNode } from "./scroll-to-current";
 
-const setup = (over: { hash?: string; scrollY?: number; top?: number; bottom?: number; reduce?: boolean; node?: boolean } = {}) => {
+const setup = (over: { hash?: string; scrollY?: number; top?: number; bottom?: number; reduce?: boolean; node?: boolean; headerBottom?: number } = {}) => {
   const scrollIntoView = vi.fn();
   const node = { getBoundingClientRect: () => ({ top: over.top ?? 900, bottom: over.bottom ?? 990 }) as DOMRect, scrollIntoView };
   const env = {
-    document: { querySelector: vi.fn(() => (over.node === false ? null : node)) },
+    document: {
+      querySelector: vi.fn((selector: string) =>
+        selector === ".site-header"
+          ? { getBoundingClientRect: () => ({ bottom: over.headerBottom ?? 68 }) as DOMRect, scrollIntoView: vi.fn() }
+          : over.node === false
+            ? null
+            : node,
+      ),
+    },
     window: {
       scrollY: over.scrollY ?? 0,
       innerHeight: 700,
@@ -45,6 +53,13 @@ describe("scrollToCurrentNode", () => {
     const { env, scrollIntoView } = setup({ top: 40, bottom: 130 });
     expect(scrollToCurrentNode(env)).toBe(true);
     expect(scrollIntoView).toHaveBeenCalled();
+  });
+
+  it("measures the header: on a phone it is three rows tall, so a node at 150px is still hidden behind it", () => {
+    const phone = setup({ top: 150, bottom: 240, headerBottom: 170 });
+    expect(scrollToCurrentNode(phone.env)).toBe(true);
+    const desktop = setup({ top: 150, bottom: 240, headerBottom: 68 });
+    expect(scrollToCurrentNode(desktop.env)).toBe(false);
   });
 
   it("respects a #hash and a page that is already scrolled", () => {
