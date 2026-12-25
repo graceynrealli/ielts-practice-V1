@@ -13,7 +13,7 @@ export const LevelHeading = ({ roadmap, level }: { roadmap: Roadmap; level: Leve
     <div className="unit">
       <div className="unit-top">
         <span className="unit-pill" aria-hidden="true">{level}</span>
-        <h2>{LEVEL_LABELS[level]}</h2>
+        <h2>{LEVEL_LABELS[level].replace(/^\S+ · /, "")}</h2>
         {ready && item && item.total > 0 ? <span className="level-count">{levelProgressLabel(item.completed, item.total)} bài hoàn thành</span> : null}
       </div>
       {ready && item && item.total > 0 ? (
