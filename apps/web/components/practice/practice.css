@@ -1,0 +1,75 @@
+/* Stitch restyle of the practice flow (level picker, questions, feedback, results).
+   Layered on top of the base practice rules in globals.css; mobile first, desktop at 768px. */
+
+/* Question card: the prompt reads as a white card with a heavier 3px bottom edge. */
+.practice-root .pr-bubble { border-bottom-width: 4px; border-radius: 20px; padding: 14px 16px; }
+.practice-root .pr-caption { font-size: .8rem; letter-spacing: .02em; }
+.practice-root .pr-q { font-size: 1.4rem; line-height: 1.35; }
+
+/* Progress and timer: 16px pill with highlight, timer as a chip. */
+.practice-root .pr-bar { height: 16px; }
+.practice-root .pr-timer { padding: 6px 14px; background: var(--pr-card); border: 2px solid var(--pr-line); border-bottom-width: 3px; border-radius: 999px; }
+.practice-root .pr-timer-track { height: 12px; }
+.practice-root .pr-timer-fill::after { top: 3px; height: 3px; }
+.practice-root .pr-timer-num { min-width: 72px; font-size: 1.1rem; }
+.practice-root .pr-timer-label { margin-top: -6px; }
+
+/* Choice tiles: selected = sky border and tint, bottom edge. */
+.practice-root .option { border-bottom-width: 4px; border-radius: 18px; font-size: 1.1rem; justify-content: center; text-align: center; }
+.practice-root .option-picked { border-bottom-width: 4px; box-shadow: 0 0 0 1px var(--pr-sky) inset; }
+.practice-root .chip { border-bottom-width: 4px; border-radius: 16px; }
+.practice-root .chip-chosen { box-shadow: 0 0 0 1px var(--pr-sky) inset; }
+.practice-root .answer-line { min-height: 64px; padding: 10px; background: var(--pr-card); border-radius: 18px; }
+.practice-root .field input, .practice-root .field textarea { border-bottom-width: 4px; border-radius: 18px; }
+
+/* Buttons keep the 5px 3D edge; ghost = white with the line border. */
+.practice-root .btn { border-radius: 18px; }
+.practice-root .btn-secondary { color: var(--pr-ink); }
+
+/* Feedback sheet: rounded top, mascot-free text block with a clear title. */
+.pr-sheet { border-top-width: 3px; padding: 18px 16px 20px; }
+.pr-sheet-title { font-size: 1.35rem; }
+.pr-sheet-title > span[aria-hidden="true"] { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; flex: none; font-size: 1.1rem; color: #fff; border-radius: 50%; background: var(--pr-g); }
+.pr-sheet-wrong .pr-sheet-title > span[aria-hidden="true"] { background: var(--pr-red); }
+.pr-sheet-out .pr-sheet-title > span[aria-hidden="true"] { background: var(--pr-sun); color: var(--pr-amber-ink); }
+
+/* Intro and level-done screens, result screen. */
+.pr-center { padding: 8px 0; }
+.pr-kicker { padding: 4px 14px; background: var(--pr-sky-soft); border-radius: 999px; }
+.pr-chip { border-bottom-width: 3px; }
+.pr-stat { border-bottom-width: 4px; border-radius: 18px; }
+.pr-pill { border: 2px solid currentColor; }
+.practice-root .feedback { border-radius: 18px; border-bottom-width: 3px; }
+
+/* Level picker. */
+.lv-wrap { gap: 16px; }
+.lv-head { flex-direction: column; text-align: center; gap: 8px; }
+.lv-head h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; }
+.lv-card { border-bottom-width: 5px; border-radius: 20px; }
+.lv-card:focus-visible { outline: 3px solid var(--sky-dark, #1c72c4); outline-offset: 3px; }
+
+@media (min-width: 768px) {
+  /* Desktop: a centered 680px column without the phone frame. */
+  .practice-root { max-width: 680px; padding: 24px 0 0; background: transparent; border-radius: 0; min-height: min(760px, calc(100vh - 140px)); gap: 20px; }
+  .practice-root .pr-q { font-size: 1.75rem; }
+  .practice-root .pr-bubble { padding: 20px 24px; }
+  .practice-root .options { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .practice-root .option { min-height: 68px; font-size: 1.2rem; }
+  .pr-foot { position: static; margin: 8px 0 0; padding: 0; background: transparent; border-top: 0; display: flex; justify-content: flex-end; }
+  .pr-foot > .btn { width: auto; min-width: 200px; }
+  .pr-foot.pr-stack { display: grid; justify-content: stretch; }
+  .pr-foot.pr-stack > .btn { width: 100%; }
+  .pr-sheet { position: sticky; margin: auto -24px 0; padding: 20px 24px 24px; border: 3px solid; border-bottom: 0; border-radius: 24px 24px 0 0; }
+  .pr-sheet > .btn { width: auto; min-width: 200px; justify-self: end; }
+  .pr-title { font-size: 2rem; }
+  .pr-stats { max-width: 520px; }
+
+  .lv-wrap { max-width: 880px; }
+  .lv-list { grid-template-columns: repeat(3, 1fr); }
+  .lv-card { grid-template-columns: 1fr; align-content: start; min-height: 168px; padding: 18px; }
+  .lv-stars { grid-row: auto; justify-content: flex-start; min-width: 0; width: fit-content; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .practice-root .option:active, .practice-root .chip:active { transform: none; }
+}

@@ -6,6 +6,7 @@ import {
   type Difficulty, type Exercise, type ItemResponse, type Lesson, type PracticeResult,
 } from "@ielts/shared";
 import Link from "next/link";
+import "./practice.css";
 import { useEffect, useRef, useState } from "react";
 import { InlineText } from "../inline-text";
 import { bubblePrompt, ItemInput } from "./item-input";
