@@ -13,11 +13,15 @@ export const MOOD_LABEL: Record<Mood, string> = {
   time: "Nhân vật Mầm, sốt ruột vì hết giờ",
 };
 
-const BODY = game.sun;
-const BODY_EDGE = game.sunDark;
-const LEAF = game.mint;
-const LEAF_DARK = game.mintDark;
-const EYE = "#3a2500";
+const HEAD_LIGHT = "#58de98";
+const HEAD_DARK = game.mint;
+const STROKE = "#006d41";
+const GLASSES = "#0061a6";
+const BUD = "#f9bd11";
+const TUNIC = "#399ffe";
+const TUNIC_STROKE = "#00497e";
+const SKIN_FEET = game.red;
+const EYE = "#1e2b25";
 
 interface Props {
   mood: Mood;
@@ -29,8 +33,9 @@ interface Props {
 }
 
 /**
- * "Mầm", our own round sprout: a yellow body with two green leaves. Drawn with plain Views on a 100x100 grid
- * (no image or SVG dependency), so it scales with `size` and works offline.
+ * "Mầm", the folded-leaf page-bud explorer from the Stitch character sheet: a squarish two-tone mint head with round
+ * blue glasses and a yellow bud on a stem, in a blue tunic. Drawn with plain Views on a 100x100 grid (no image or SVG
+ * dependency), so it scales with `size` and works offline.
  */
 export function Mascot({ mood, size = 78, decorative = false, still = false }: Props) {
   const reduce = useReduceMotion();
@@ -59,8 +64,10 @@ export function Mascot({ mood, size = 78, decorative = false, still = false }: P
     height: h * k,
     ...extra,
   });
-  const eyeY = mood === "sad" ? 55 : 52;
-  const cheerEyes = mood === "cheer";
+  const stroke = Math.max(1, 2.5 * k);
+  const line = (cx: number, cy: number, w: number, h: number, extra: ViewStyle = {}) =>
+    box(cx, cy, w, h, { backgroundColor: EYE, borderRadius: 2 * k, ...extra });
+  const eyeY = mood === "sad" ? 38 : 36;
 
   return (
     <Animated.View
@@ -71,59 +78,69 @@ export function Mascot({ mood, size = 78, decorative = false, still = false }: P
       accessibilityElementsHidden={decorative}
       style={{ width: size, height: size, transform: [{ translateY: lift }] }}
     >
-      {/* leaves and stem */}
-      <View style={box(49, 17, 5, 14, { backgroundColor: LEAF_DARK, borderRadius: 3 * k })} />
-      <View style={box(34, 13, 28, 15, { backgroundColor: LEAF, borderRadius: 9 * k, transform: [{ rotate: "-28deg" }] })} />
-      <View style={box(65, 11, 28, 15, { backgroundColor: LEAF_DARK, borderRadius: 9 * k, transform: [{ rotate: "28deg" }] })} />
-      {/* body */}
+      {/* bud on a stem */}
+      <View style={box(50, 9, 3, 11, { backgroundColor: STROKE, borderRadius: k })} />
+      <View style={box(50, 5, 10, 10, { backgroundColor: BUD, borderRadius: 5 * k, borderWidth: stroke, borderColor: STROKE })} />
+      {/* feet */}
+      <View style={box(39, 94, 14, 8, { backgroundColor: SKIN_FEET, borderRadius: 4 * k, borderWidth: stroke, borderColor: STROKE })} />
+      <View style={box(61, 94, 14, 8, { backgroundColor: SKIN_FEET, borderRadius: 4 * k, borderWidth: stroke, borderColor: STROKE })} />
+      {/* tunic */}
       <View
-        style={box(50, 58, 80, 76, {
-          backgroundColor: BODY,
-          borderRadius: 40 * k,
-          borderBottomWidth: 4 * k,
-          borderBottomColor: BODY_EDGE,
+        style={box(50, 76, 40, 32, {
+          backgroundColor: TUNIC,
+          borderTopLeftRadius: 8 * k,
+          borderTopRightRadius: 8 * k,
+          borderBottomLeftRadius: 5 * k,
+          borderBottomRightRadius: 5 * k,
+          borderWidth: stroke,
+          borderColor: TUNIC_STROKE,
         })}
       />
+      <View style={box(50, 74, 7, 18, { backgroundColor: BUD, borderRadius: 2 * k })} />
+      {/* arms */}
+      <View style={box(27, 74, 9, 20, { backgroundColor: HEAD_DARK, borderRadius: 5 * k, borderWidth: stroke, borderColor: STROKE })} />
+      <View style={box(73, mood === "happy" || mood === "cheer" ? 66 : 74, 9, 20, { backgroundColor: HEAD_DARK, borderRadius: 5 * k, borderWidth: stroke, borderColor: STROKE })} />
+      {/* head: two-tone folded leaf */}
+      <View style={box(50, 38, 56, 50, { backgroundColor: HEAD_DARK, borderRadius: 14 * k, borderWidth: stroke, borderColor: STROKE, overflow: "hidden" })}>
+        <View style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 25 * k, backgroundColor: HEAD_LIGHT }} />
+      </View>
       {/* cheeks */}
-      <View style={box(24, 66, 13, 9, { backgroundColor: "#ff9a8a", opacity: 0.7, borderRadius: 7 * k })} />
-      <View style={box(76, 66, 13, 9, { backgroundColor: "#ff9a8a", opacity: 0.7, borderRadius: 7 * k })} />
+      <View style={box(28, 47, 9, 6, { backgroundColor: "#ff8f84", opacity: 0.8, borderRadius: 4 * k })} />
+      <View style={box(72, 47, 9, 6, { backgroundColor: "#ff8f84", opacity: 0.8, borderRadius: 4 * k })} />
       {/* brows for sad and worried faces */}
       {(mood === "sad" || mood === "worry") && (
         <>
-          <View style={box(35, 41, 12, 4, { backgroundColor: game.brown, borderRadius: 2 * k, transform: [{ rotate: "-20deg" }] })} />
-          <View style={box(65, 41, 12, 4, { backgroundColor: game.brown, borderRadius: 2 * k, transform: [{ rotate: "20deg" }] })} />
+          <View style={line(36, 25, 12, 3.5, { transform: [{ rotate: "-20deg" }] })} />
+          <View style={line(64, 25, 12, 3.5, { transform: [{ rotate: "20deg" }] })} />
         </>
       )}
-      {/* eyes */}
-      {cheerEyes ? (
-        <>
-          <View style={box(38, 52, 14, 8, { borderTopWidth: 4 * k, borderLeftWidth: 4 * k, borderRightWidth: 4 * k, borderColor: EYE, borderTopLeftRadius: 8 * k, borderTopRightRadius: 8 * k })} />
-          <View style={box(62, 52, 14, 8, { borderTopWidth: 4 * k, borderLeftWidth: 4 * k, borderRightWidth: 4 * k, borderColor: EYE, borderTopLeftRadius: 8 * k, borderTopRightRadius: 8 * k })} />
-        </>
-      ) : (
-        [38, 62].map((x) => (
-          <View key={x}>
-            <View style={box(x, eyeY, 14, 17, { backgroundColor: "#ffffff", borderRadius: 9 * k })} />
-            <View style={box(x + 1, eyeY + 1, 8, 8, { backgroundColor: EYE, borderRadius: 4 * k })} />
-            <View style={box(x + 2.5, eyeY - 1, 3, 3, { backgroundColor: "#ffffff", borderRadius: 2 * k })} />
-          </View>
-        ))
-      )}
+      {/* round glasses with pupils */}
+      {[36, 64].map((x) => (
+        <View key={x}>
+          <View style={box(x, eyeY, 21, 21, { backgroundColor: mood === "cheer" ? "transparent" : "#ffffff", borderRadius: 11 * k, borderWidth: 2.5 * k, borderColor: GLASSES })} />
+          {mood === "cheer" ? (
+            <View style={box(x, eyeY + 1, 10, 6, { borderTopWidth: 3 * k, borderLeftWidth: 3 * k, borderRightWidth: 3 * k, borderColor: EYE, borderTopLeftRadius: 6 * k, borderTopRightRadius: 6 * k })} />
+          ) : (
+            <View style={box(x + (mood === "time" ? 3 : 0), eyeY + (mood === "sad" ? 2 : 0), mood === "worry" ? 5 : 8, mood === "worry" ? 5 : 8, { backgroundColor: EYE, borderRadius: 4 * k })} />
+          )}
+        </View>
+      ))}
+      <View style={box(50, eyeY, 8, 2.5, { backgroundColor: GLASSES })} />
       {/* mouth */}
       {mood === "happy" && (
-        <View style={box(50, 69, 20, 10, { borderBottomWidth: 4 * k, borderLeftWidth: 4 * k, borderRightWidth: 4 * k, borderColor: game.brown, borderBottomLeftRadius: 10 * k, borderBottomRightRadius: 10 * k })} />
+        <View style={box(50, 52, 14, 7, { borderBottomWidth: 3 * k, borderLeftWidth: 3 * k, borderRightWidth: 3 * k, borderColor: EYE, borderBottomLeftRadius: 8 * k, borderBottomRightRadius: 8 * k })} />
       )}
       {mood === "cheer" && (
-        <View style={box(50, 70, 24, 13, { backgroundColor: "#7a2a1d", borderBottomLeftRadius: 13 * k, borderBottomRightRadius: 13 * k })} />
+        <View style={box(50, 53, 17, 10, { backgroundColor: "#7a2a1d", borderBottomLeftRadius: 10 * k, borderBottomRightRadius: 10 * k })} />
       )}
       {mood === "sad" && (
-        <View style={box(50, 73, 18, 9, { borderTopWidth: 4 * k, borderLeftWidth: 4 * k, borderRightWidth: 4 * k, borderColor: game.brown, borderTopLeftRadius: 9 * k, borderTopRightRadius: 9 * k })} />
+        <View style={box(50, 54, 13, 6, { borderTopWidth: 3 * k, borderLeftWidth: 3 * k, borderRightWidth: 3 * k, borderColor: EYE, borderTopLeftRadius: 7 * k, borderTopRightRadius: 7 * k })} />
       )}
-      {mood === "worry" && <View style={box(50, 71, 10, 12, { backgroundColor: "#7a2a1d", borderRadius: 6 * k })} />}
-      {mood === "time" && <View style={box(50, 71, 18, 4, { backgroundColor: game.brown, borderRadius: 2 * k })} />}
+      {mood === "worry" && <View style={box(50, 53, 8, 9, { backgroundColor: "#7a2a1d", borderRadius: 5 * k })} />}
+      {mood === "time" && <View style={line(50, 53, 13, 3)} />}
       {/* sweat drop */}
       {(mood === "worry" || mood === "time") && (
-        <View style={box(82, 40, 8, 11, { backgroundColor: "#7cc4ff", borderRadius: 5 * k })} />
+        <View style={box(84, 34, 8, 11, { backgroundColor: "#7cc4ff", borderRadius: 5 * k })} />
       )}
     </Animated.View>
   );
