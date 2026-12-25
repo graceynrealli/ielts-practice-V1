@@ -1,7 +1,8 @@
 import { StyleSheet, View } from "react-native";
+import { game } from "../theme";
 import { CardsIcon, HomeIcon, UserIcon } from "./icons";
 
-export const TAB_ICON_BOX = { width: 40, height: 26 } as const;
+export const TAB_ICON_BOX = { width: 56, height: 28 } as const;
 const GLYPH_SIZE = 24;
 const GLYPHS = { home: HomeIcon, user: UserIcon, cards: CardsIcon } as const;
 
@@ -9,10 +10,16 @@ const GLYPHS = { home: HomeIcon, user: UserIcon, cards: CardsIcon } as const;
 export function TabIcon({ name, focused }: { name: keyof typeof GLYPHS; focused: boolean }) {
   const Glyph = GLYPHS[name];
   return (
-    <View testID="tab-icon-box" style={styles.box} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-      <Glyph size={GLYPH_SIZE} gray={!focused} />
+    <View style={[styles.pill, focused && styles.pillOn]}>
+      <View testID="tab-icon-box" style={styles.box} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+        <Glyph size={GLYPH_SIZE} gray={!focused} />
+      </View>
     </View>
   );
 }
 
-const styles = StyleSheet.create({ box: { ...TAB_ICON_BOX, alignItems: "center", justifyContent: "center" } });
+const styles = StyleSheet.create({
+  pill: { width: 56, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center" },
+  pillOn: { backgroundColor: game.mintSoft },
+  box: { ...TAB_ICON_BOX, alignItems: "center", justifyContent: "center" },
+});

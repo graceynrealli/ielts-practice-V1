@@ -26,7 +26,7 @@ export default function TabsLayout() {
         headerLeft: () => <HeaderBrand />,
         headerRight: () => <HeaderStats />,
         sceneStyle: { backgroundColor: game.bg },
-        tabBarActiveTintColor: game.skyDark,
+        tabBarActiveTintColor: game.mintInk,
         tabBarInactiveTintColor: game.muted,
         tabBarLabelStyle: { fontSize: 11, lineHeight: TAB_LABEL_LINE_HEIGHT, ...labelWeight },
         tabBarIconStyle: TAB_ICON_BOX,
@@ -36,6 +36,8 @@ export default function TabsLayout() {
           paddingBottom: bottom,
           backgroundColor: game.card,
           borderTopWidth: 2,
+          borderTopLeftRadius: 20,
+          borderTopRightRadius: 20,
           borderTopColor: game.line,
         },
       }}
