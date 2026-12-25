@@ -27,26 +27,26 @@
 .practice-root .btn-secondary { color: var(--pr-ink); }
 
 /* Feedback sheet: rounded top, mascot-free text block with a clear title. */
-.pr-sheet { border-top-width: 3px; padding: 18px 16px 20px; }
-.pr-sheet-title { font-size: 1.35rem; }
-.pr-sheet-title > span[aria-hidden="true"] { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; flex: none; font-size: 1.1rem; color: #fff; border-radius: 50%; background: var(--pr-g); }
-.pr-sheet-wrong .pr-sheet-title > span[aria-hidden="true"] { background: var(--pr-red); }
-.pr-sheet-out .pr-sheet-title > span[aria-hidden="true"] { background: var(--pr-sun); color: var(--pr-amber-ink); }
+.practice-root .pr-sheet { border-top-width: 3px; padding: 18px 16px 20px; }
+.practice-root .pr-sheet-title { font-size: 1.35rem; }
+.practice-root .pr-sheet-title > span[aria-hidden="true"] { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; flex: none; font-size: 1.1rem; color: #fff; border-radius: 50%; background: var(--pr-g-d); }
+.practice-root .pr-sheet-wrong .pr-sheet-title > span[aria-hidden="true"] { background: var(--pr-red-d); }
+.practice-root .pr-sheet-out .pr-sheet-title > span[aria-hidden="true"] { background: var(--pr-sun); color: var(--pr-amber-ink); }
 
 /* Intro and level-done screens, result screen. */
-.pr-center { padding: 8px 0; }
-.pr-kicker { padding: 4px 14px; background: var(--pr-sky-soft); border-radius: 999px; }
-.pr-chip { border-bottom-width: 3px; }
-.pr-stat { border-bottom-width: 4px; border-radius: 18px; }
-.pr-pill { border: 2px solid currentColor; }
+.practice-root .pr-center { padding: 8px 0; }
+.practice-root .pr-kicker { padding: 4px 14px; color: #0f4f8c; background: var(--pr-sky-soft); border-radius: 999px; }
+.practice-root .pr-chip { border-bottom-width: 3px; }
+.practice-root .pr-stat { border-bottom-width: 4px; border-radius: 18px; }
+.practice-root .pr-pill { border: 2px solid currentColor; }
 .practice-root .feedback { border-radius: 18px; border-bottom-width: 3px; }
 
 /* Level picker. */
 .lv-wrap { gap: 16px; }
-.lv-head { flex-direction: column; text-align: center; gap: 8px; }
-.lv-head h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; }
-.lv-card { border-bottom-width: 5px; border-radius: 20px; }
-.lv-card:focus-visible { outline: 3px solid var(--sky-dark, #1c72c4); outline-offset: 3px; }
+.lv-wrap .lv-head { flex-direction: column; text-align: center; gap: 8px; }
+.lv-wrap .lv-head h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; }
+.lv-wrap .lv-card { border-bottom-width: 5px; border-radius: 20px; }
+.lv-wrap .lv-card:focus-visible { outline: 3px solid var(--sky-dark, #1c72c4); outline-offset: 3px; }
 
 @media (min-width: 768px) {
   /* Desktop: a centered 680px column without the phone frame. */
@@ -55,19 +55,19 @@
   .practice-root .pr-bubble { padding: 20px 24px; }
   .practice-root .options { grid-template-columns: 1fr 1fr; gap: 14px; }
   .practice-root .option { min-height: 68px; font-size: 1.2rem; }
-  .pr-foot { position: static; margin: 8px 0 0; padding: 0; background: transparent; border-top: 0; display: flex; justify-content: flex-end; }
-  .pr-foot > .btn { width: auto; min-width: 200px; }
-  .pr-foot.pr-stack { display: grid; justify-content: stretch; }
-  .pr-foot.pr-stack > .btn { width: 100%; }
-  .pr-sheet { position: sticky; margin: auto -24px 0; padding: 20px 24px 24px; border: 3px solid; border-bottom: 0; border-radius: 24px 24px 0 0; }
-  .pr-sheet > .btn { width: auto; min-width: 200px; justify-self: end; }
-  .pr-title { font-size: 2rem; }
-  .pr-stats { max-width: 520px; }
+  .practice-root .pr-foot { position: static; margin: 8px 0 0; padding: 0; background: transparent; border-top: 0; display: flex; justify-content: flex-end; }
+  .practice-root .pr-foot > .btn { width: auto; min-width: 200px; }
+  .practice-root .pr-foot.pr-stack { display: grid; justify-content: stretch; }
+  .practice-root .pr-foot.pr-stack > .btn { width: 100%; }
+  .practice-root .pr-sheet { position: sticky; margin: auto -24px 0; padding: 20px 24px 24px; border: 3px solid; border-bottom: 0; border-radius: 24px 24px 0 0; }
+  .practice-root .pr-sheet > .btn { width: auto; min-width: 200px; justify-self: end; }
+  .practice-root .pr-title { font-size: 2rem; }
+  .practice-root .pr-stats { max-width: 520px; }
 
   .lv-wrap { max-width: 880px; }
-  .lv-list { grid-template-columns: repeat(3, 1fr); }
-  .lv-card { grid-template-columns: 1fr; align-content: start; min-height: 168px; padding: 18px; }
-  .lv-stars { grid-row: auto; justify-content: flex-start; min-width: 0; width: fit-content; }
+  .lv-wrap .lv-list { grid-template-columns: repeat(3, 1fr); }
+  .lv-wrap .lv-card { grid-template-columns: 1fr; align-content: start; min-height: 168px; padding: 18px; }
+  .lv-wrap .lv-stars { grid-row: auto; justify-content: flex-start; min-width: 0; width: fit-content; }
 }
 
 @media (prefers-reduced-motion: reduce) {
