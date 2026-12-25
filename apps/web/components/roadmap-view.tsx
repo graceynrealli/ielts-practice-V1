@@ -4,7 +4,7 @@ import { nextLesson, VN_TZ_OFFSET_MINUTES, type Roadmap, type Track } from "@iel
 import Link from "next/link";
 import { useMemo } from "react";
 import { countToday } from "../lib/week";
-import { nodeState, pathOffset, TRACK_LABELS, TRACK_ORDER } from "../lib/tracks";
+import { nodeState, pathOffset, TRACK_HINTS, TRACK_LABELS, TRACK_ORDER } from "../lib/tracks";
 import { useActivity } from "../lib/use-activity";
 import { ContinueButton } from "./continue-button";
 import { LessonRow } from "./lesson-row";
@@ -59,6 +59,7 @@ export const RoadmapView = ({ roadmap, track }: { roadmap: Roadmap; track: Track
             </Link>
           ))}
         </nav>
+        <p className="muted">{TRACK_HINTS[track]}</p>
         {empty ? null : <div className="only-mobile"><ContinueButton roadmap={roadmap} /></div>}
         <Link href="/phat-am" className="card ipa-entry">
           <strong>🔊 Phát âm</strong>
