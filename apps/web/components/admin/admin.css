@@ -1,0 +1,50 @@
+/* Admin area, Stitch desktop screens. Selectors are prefixed with .adm / .adm-login for specificity over globals.css. */
+.adm { grid-template-columns: 256px minmax(0, 1fr); gap: 28px; }
+.adm .adm-nav { gap: 6px; padding: 18px 14px; background: #fff; border: 2px solid #bccabe; border-radius: 20px; border-bottom-width: 4px; }
+.adm .adm-nav::before { content: "Quản trị"; padding: 0 10px 8px; font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.adm .adm-nav a { padding: 10px 12px; font-weight: 700; font-size: .95rem; color: #3d4a40; border-radius: 12px; border: 2px solid transparent; transition: background .15s; }
+.adm .adm-nav a:hover { background: #e8f7ee; color: #111e19; }
+.adm .adm-nav .adm-nav-on { color: #006d41; background: #e8f7ee; border-color: rgb(88 222 152 / .5); font-weight: 800; }
+.adm .adm-main { gap: 16px; max-width: 1180px; }
+.adm .adm-bar h1, .adm-main > div > h1, .adm-main h1 { font-size: 2.25rem; line-height: 1.22; letter-spacing: -.02em; font-weight: 800; }
+.adm .adm-filters { gap: 12px; margin: 0 0 4px; }
+.adm .adm-filters input[type="search"] { min-width: 300px; min-height: 44px; background: #fff; border: 2px solid #bccabe; border-radius: 12px; }
+.adm .adm-filters input[type="search"]:focus, .adm .adm-field input:focus, .adm .adm-field textarea:focus, .adm .adm-field select:focus { border-color: #399ffe; outline: none; }
+.adm .adm-filters .chip { min-height: 40px; border: 2px solid #bccabe; border-radius: 12px; background: #fff; font-weight: 700; }
+.adm .adm-filters .chip-chosen { color: #00497e; background: #d2e4ff; border-color: #399ffe; }
+.adm .table-scroll { background: #fff; border: 2px solid #bccabe; border-bottom-width: 4px; border-radius: 16px; overflow: hidden; }
+.adm .adm-table th { padding: 14px 20px; font-size: .875rem; font-weight: 800; color: #3d4a40; background: #e8f7ee; border-bottom: 2px solid #bccabe; }
+.adm .adm-table td { padding: 14px 20px; border-bottom: 1px solid rgb(188 202 190 / .6); }
+.adm .adm-table tbody tr:hover { background: rgb(232 247 238 / .6); }
+.adm .adm-table tbody tr:last-child td { border-bottom: 0; }
+.adm .adm-table td a { font-weight: 800; color: #0061a6; text-decoration: none; }
+.adm .adm-table td a:hover { text-decoration: underline; }
+.adm .adm-status { padding: 4px 12px; font-size: .75rem; font-weight: 800; color: #3d4a40; background: #ddece2; }
+.adm .adm-published { color: #002110; background: #77fbb2; }
+.adm .adm-draft { color: #3d4a40; background: #ddece2; }
+.adm .adm-in_review { color: #261a00; background: #ffdf9e; }
+.adm .adm-card { background: #fff; border: 2px solid #bccabe; border-bottom-width: 4px; border-radius: 20px; padding: 20px 22px; }
+.adm .adm-level { border-left-color: #22b573; }
+.adm .adm-tabs { gap: 6px; padding: 6px; margin: 12px 0; background: #e2f2e8; border: 0; border-radius: 16px; }
+.adm .adm-tab { margin: 0; padding: 8px 16px; border: 0; border-radius: 12px; font-weight: 800; color: #3d4a40; }
+.adm .adm-tab-on { color: #fff; background: #22b573; box-shadow: 0 3px 0 #128a54; }
+.adm .adm-x { border-radius: 12px; border-color: #bccabe; }
+.adm .adm-list { border-color: #bccabe; border-radius: 16px; }
+.adm .adm-log li { grid-template-columns: 200px 1fr auto; padding: 12px 4px; border-bottom: 1px solid rgb(188 202 190 / .6); }
+.adm .adm-groups li { border-color: #bccabe; border-radius: 12px; }
+.adm .adm-error, .adm .adm-ok, .adm .adm-issues, .adm .adm-flag { border-radius: 14px; }
+.adm .btn { border-radius: 12px; }
+
+/* login (Stitch admin login) */
+.adm-login { max-width: 440px; margin: 48px auto; padding: 32px 28px; display: grid; gap: 20px; background: #fff; border: 2px solid #bccabe; border-bottom-width: 4px; border-radius: 24px; }
+.adm-login h1 { font-size: 1.75rem; letter-spacing: -.015em; font-weight: 800; text-align: center; }
+.adm-login .adm-grid { max-width: none; }
+.adm-login [role="alert"] { padding: 10px 14px; color: #93000a; background: #ffdad6; border: 2px solid #ba1a1a; border-radius: 12px; }
+.adm-login .sub { text-align: center; }
+
+@media (max-width: 859px) {
+  .adm { grid-template-columns: 1fr; gap: 14px; }
+  .adm .adm-nav::before { display: none; }
+  .adm .adm-main h1 { font-size: 1.75rem; }
+  .adm .adm-log li { grid-template-columns: 1fr; }
+}
