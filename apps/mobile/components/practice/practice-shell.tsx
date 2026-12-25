@@ -276,7 +276,9 @@ export function PracticeShell({ exercises, difficulty, xp, onOtherLevel, hasNext
       <Text style={styles.muted} accessibilityRole="header">{progressLabel(state, exercises)}</Text>
       <View style={styles.timerSlot}>
         {limit !== null && !checked && supported ? (
-          <CountdownBar seconds={clock.seconds} fraction={clock.fraction} reduceMotion={reduceMotion} />
+          <View style={styles.timerCard}>
+            <CountdownBar seconds={clock.seconds} fraction={clock.fraction} reduceMotion={reduceMotion} />
+          </View>
         ) : null}
       </View>
 
@@ -288,13 +290,14 @@ export function PracticeShell({ exercises, difficulty, xp, onOtherLevel, hasNext
       >
         <QuestionStage stageKey={stageKey} outcome={outcome} reduceMotion={reduceMotion}>
           <View style={styles.askRow}>
-            <Mascot mood={moodFor(result, urgency)} size={78} decorative />
+            {checked ? null : <Mascot mood={moodFor(result, urgency)} size={78} decorative />}
             <View style={styles.bubble}>
+              <View style={styles.tail} />
               <Text style={styles.cap}>{exercise.title.toUpperCase()}</Text>
-              <InlineText text={bubbleQuestion(exercise, state.itemIndex)} style={styles.question} />
               <InlineText text={exercise.instruction} style={styles.instruction} />
             </View>
           </View>
+          <InlineText text={bubbleQuestion(exercise, state.itemIndex)} style={styles.question} />
           {supported ? (
             <ItemInput
               key={stageKey}
@@ -310,7 +313,7 @@ export function PracticeShell({ exercises, difficulty, xp, onOtherLevel, hasNext
       </ScrollView>
 
       {checked && result ? (
-        <FeedbackSheet tone={tone} title={sheetTitle(result)} accessibilityLabel={verdictLabel(result)} reduceMotion={reduceMotion}>
+        <FeedbackSheet tone={tone} mood={moodFor(result, null)} title={sheetTitle(result)} accessibilityLabel={verdictLabel(result)} reduceMotion={reduceMotion}>
           {sheetBody}
         </FeedbackSheet>
       ) : footer ? (
@@ -323,11 +326,15 @@ export function PracticeShell({ exercises, difficulty, xp, onOtherLevel, hasNext
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: game.bg },
   content: { padding: 16, paddingBottom: 24, gap: 10 },
-  footer: { padding: 14, borderTopWidth: 2, borderTopColor: game.line, backgroundColor: game.card, gap: 10 },
+  footer: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 16, backgroundColor: game.bg, gap: 10 },
   top: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 12, paddingTop: 10 },
-  close: { width: 48, height: 48, alignItems: "center", justifyContent: "center", borderRadius: 14 },
+  close: { width: 48, height: 48, alignItems: "center", justifyContent: "center", borderRadius: 24 },
   closeText: { fontSize: 24, fontWeight: "900", color: game.muted },
   timerSlot: { minHeight: 42, paddingHorizontal: 16, justifyContent: "center" },
+  timerCard: {
+    backgroundColor: game.card, borderWidth: 2, borderBottomWidth: 3, borderColor: game.line, borderRadius: radius.button,
+    paddingHorizontal: 14, paddingTop: 8, paddingBottom: 0,
+  },
   center: { alignItems: "center", gap: 12, paddingVertical: 16 },
   title: { fontSize: 24, fontWeight: "900", color: game.ink, textAlign: "center" },
   score: { fontSize: 24, fontWeight: "900", color: game.mintDark },
@@ -336,12 +343,16 @@ const styles = StyleSheet.create({
   muted: { fontSize: 14, fontWeight: "800", color: game.muted, paddingHorizontal: 16 },
   askRow: { flexDirection: "row", alignItems: "flex-end", gap: 12 },
   bubble: {
-    flex: 1, backgroundColor: game.card, borderWidth: 2, borderColor: game.line, borderRadius: radius.button,
-    paddingHorizontal: 14, paddingVertical: 12, gap: 4,
+    flex: 1, backgroundColor: game.card, borderWidth: 2, borderBottomWidth: 3, borderColor: game.line, borderRadius: radius.card + 4,
+    paddingHorizontal: 16, paddingVertical: 12, gap: 4, marginBottom: 12,
+  },
+  tail: {
+    position: "absolute", left: -8, bottom: 18, width: 14, height: 14, backgroundColor: game.card,
+    borderLeftWidth: 2, borderBottomWidth: 2, borderColor: game.line, transform: [{ rotate: "45deg" }],
   },
   cap: { fontSize: 12, fontWeight: "900", letterSpacing: 1, color: game.skyDark },
-  question: { fontSize: 21, fontWeight: "900", color: game.ink },
-  instruction: { fontSize: 14, fontWeight: "600", color: game.muted },
+  question: { fontSize: 28, lineHeight: 36, fontWeight: "800", color: game.ink },
+  instruction: { fontSize: 17, fontWeight: "800", color: game.ink },
   sheetBody: { gap: 6, paddingBottom: 4 },
   selfMark: { gap: 8, marginTop: 4 },
 });

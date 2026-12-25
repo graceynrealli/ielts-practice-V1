@@ -72,6 +72,7 @@ export default function LevelPickerScreen() {
             <View style={styles.head}>
               <Mascot mood="cheer" size={72} decorative />
               <View style={styles.headText}>
+                <View style={styles.tail} />
                 <Text style={styles.title} accessibilityRole="header">{data.title}</Text>
                 <Text style={styles.sub}>Chọn mức phù hợp với bạn. Đúng hết các câu là đạt.</Text>
               </View>
@@ -110,11 +111,18 @@ export default function LevelPickerScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: game.bg },
-  content: { padding: 16, paddingBottom: 32, gap: 14 },
+  content: { padding: 16, paddingBottom: 32, gap: 16 },
   head: { flexDirection: "row", alignItems: "center", gap: 12 },
-  headText: { flex: 1, gap: 2 },
-  title: { fontSize: 22, fontWeight: "900", color: game.ink, lineHeight: 28 },
-  sub: { fontSize: 16, fontWeight: "600", color: game.muted },
+  headText: {
+    flex: 1, gap: 2, backgroundColor: game.card, borderWidth: 2, borderBottomWidth: 3, borderColor: game.line, borderRadius: 20,
+    paddingHorizontal: 14, paddingVertical: 10,
+  },
+  tail: {
+    position: "absolute", left: -8, top: 24, width: 14, height: 14, backgroundColor: game.card,
+    borderLeftWidth: 2, borderBottomWidth: 2, borderColor: game.line, transform: [{ rotate: "45deg" }],
+  },
+  title: { fontSize: 20, fontWeight: "800", color: game.ink, lineHeight: 26 },
+  sub: { fontSize: 15, fontWeight: "600", color: game.muted },
   list: { gap: 12 },
   note: { fontSize: 15, fontWeight: "700", color: game.muted, textAlign: "center" },
 });

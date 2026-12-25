@@ -19,7 +19,7 @@ export function TapItem({ item, locked, onChange }: Props) {
   return (
     <View>
       <Text style={shared.muted}>Chạm vào một từ trong câu.</Text>
-      <View style={shared.row} accessibilityLabel="Chạm vào một từ">
+      <View style={[shared.row, { gap: 12 }]} accessibilityLabel="Chạm vào một từ">
         {splitWords(item.sentence).map((word, index) => (
           <Chip
             key={index}
