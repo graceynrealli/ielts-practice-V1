@@ -4,7 +4,7 @@ import type { Track } from "@ielts/shared";
 import { TRACK_LABELS, TRACK_ORDER } from "../lib/roadmap";
 import { MIN_TAP, game } from "./theme";
 
-/** IELTS / CEFR / Ngữ pháp as three chunky pills; the chosen one is sky blue. */
+/** Ngữ pháp / CEFR / IELTS as a segmented control in a rounded track; the chosen one is a white mint-ink pill. */
 export function TrackTabs({ value, onChange }: { value: Track; onChange: (track: Track) => void }) {
   return (
     <View style={styles.row} accessibilityRole="tablist">
@@ -32,22 +32,26 @@ export function TrackTabs({ value, onChange }: { value: Track; onChange: (track:
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", gap: 8, paddingHorizontal: 16, paddingTop: 4, paddingBottom: 8 },
+  row: {
+    flexDirection: "row",
+    gap: 4,
+    marginHorizontal: 16,
+    marginTop: 4,
+    marginBottom: 8,
+    padding: 4,
+    borderRadius: 999,
+    backgroundColor: game.line,
+  },
   tab: {
     flex: 1,
     minHeight: MIN_TAP,
     paddingHorizontal: 8,
-    paddingVertical: 8,
-    borderRadius: 14,
-    borderWidth: 2,
-    borderBottomWidth: 4,
-    borderColor: game.line,
-    backgroundColor: game.card,
+    borderRadius: 999,
     justifyContent: "center",
     alignItems: "center",
   },
-  tabSelected: { backgroundColor: game.sky, borderColor: game.skyDark },
-  tabPressed: { borderBottomWidth: 2, marginTop: 2 },
-  label: { fontSize: 17, fontWeight: "900", color: game.ink },
-  labelSelected: { color: game.onSky },
+  tabSelected: { backgroundColor: game.card, borderBottomWidth: 2, borderBottomColor: game.lineDark },
+  tabPressed: { opacity: 0.7 },
+  label: { fontSize: 16, fontWeight: "800", color: game.muted },
+  labelSelected: { color: game.mintInk },
 });
