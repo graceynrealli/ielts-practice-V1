@@ -8,7 +8,7 @@
   --edge: 5px; --press: 4px; --radius-md: 18px; --radius-lg: 22px; --min-tap: 48px;
   /* extras that are not design tokens */
   --muted: #4f6158; --btn-ink: #0f2a1e; --green-ink: #0d6b3f; --amber-ink: #6b4500; --red-ink: #a82a21; --line-dark: #b9c8bf;
-  --header-h: 68px; /* single-row sticky header (>= 640px); sticky side panels sit below it */
+  --header-h: 72px; /* single-row sticky header (>= 640px); sticky side panels sit below it */
   --font: var(--font-nunito), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -89,11 +89,10 @@ a.stat-chip { justify-self: start; }
 .site-title { display: inline-flex; align-items: center; gap: 12px; font-size: 1.4rem; font-weight: 900; letter-spacing: -.01em; color: #006d41; text-decoration: none; }
 .brand-tile { display: grid; place-items: center; width: 36px; height: 36px; color: #fff; background: var(--mint); border-bottom: 3px solid #006d41; border-radius: 12px; }
 .brand-tile svg { width: 22px; height: 22px; }
-.site-title .pr-mascot { animation: none; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; padding: 4px; margin: 0 auto; background: #e2f2e8; border-radius: 999px; }
-.pillnav { display: inline-flex; align-items: center; min-height: 40px; padding: 0 22px; font-weight: 800; color: #3d4a40; text-decoration: none; border-radius: 999px; transition: background .15s; }
+.pillnav { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; font-weight: 800; color: #3d4a40; text-decoration: none; border-radius: 999px; transition: background .15s; }
 .pillnav:hover { background: rgba(255, 255, 255, .7); }
-.pillnav.on { color: #fff; background: var(--mint); border-bottom: 3px solid var(--mint-dark); }
+.pillnav.on { color: var(--btn-ink); background: var(--mint); border-bottom: 3px solid var(--mint-dark); }
 .header-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
 .auth-menu { display: flex; align-items: center; gap: 10px; }
 .avatar { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; }
@@ -110,7 +109,8 @@ a.stat-chip { justify-self: start; }
 .auth-confirm p { flex-basis: 100%; }
 @media (max-width: 639px) {
   .site-nav { order: 3; flex-basis: 100%; }
-  .pillnav { flex: 1; justify-content: center; }
+  .site-header-in { padding: 10px 16px; }
+  .pillnav { flex: 1; justify-content: center; padding: 0 12px; }
   .auth-name { display: none; }
   .site-title span:not(.brand-tile) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
@@ -474,7 +474,7 @@ a.hrow:hover .hist-title { text-decoration: underline; }
 .lv-badge-hard { color: var(--red-ink); background: var(--red-soft); border-color: var(--red); }
 
 /* XP (FEAT-014) */
-.stat-chip.xp { color: var(--sky-dark); background: var(--sky-soft); border-color: #a0c9ff; }
+.stat-chip.xp { color: #0f4f8c; background: var(--sky-soft); border-color: #a0c9ff; }
 .stat-chip.xp-wait { min-width: 72px; background: var(--line); border-color: var(--line); animation: lv-pulse 1.2s ease-in-out infinite; }
 .tri-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 640px) { .tri-four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

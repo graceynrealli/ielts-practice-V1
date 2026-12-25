@@ -63,9 +63,3 @@ export const ChevronRightIcon = () => (
   </svg>
 );
 
-export const SoundIcon = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M4 10v4h4l5 4V6L8 10z" fill="currentColor" />
-    <path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11" />
-  </svg>
-);
