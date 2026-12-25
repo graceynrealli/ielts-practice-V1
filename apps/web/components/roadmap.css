@@ -32,12 +32,12 @@
 .wmain .lnode { position: relative; z-index: 1; width: 80px; height: 80px; color: #6d7a70; background: #d7e6dd; box-shadow: 0 5px 0 #bccabe; }
 .wmain .lnode:active { box-shadow: 0 1px 0 #bccabe; }
 .wmain .lnode svg { width: 34px; height: 34px; }
-.wmain .lnode.done { color: #fff; background: #22b573; box-shadow: 0 5px 0 #006d41; }
+.wmain .lnode.done { color: #fff; background: #0d7a4a; box-shadow: 0 5px 0 #006d41; }
 .wmain .lnode.done:active { box-shadow: 0 1px 0 #006d41; }
 .wmain .lnode.current, .wmain .lnode.learning { width: 96px; height: 96px; color: #261a00; background: #f9bd11; border: 0; box-shadow: 0 5px 0 #c99700, 0 0 0 5px #ffdf9e; }
 .wmain .lnode.current:active, .wmain .lnode.learning:active { box-shadow: 0 1px 0 #c99700, 0 0 0 5px #ffdf9e; }
 .wmain .lnode.current svg, .wmain .lnode.learning svg { width: 42px; height: 42px; }
-.wmain .lname { max-width: 220px; margin-top: 12px; padding: 5px 16px; font-size: .9rem; font-weight: 700; background: #e8f7ee; border: 1px solid #bccabe; border-radius: 999px; }
+.wmain .lname { position: relative; z-index: 1; max-width: 220px; margin-top: 12px; padding: 5px 16px; font-size: .9rem; font-weight: 700; background: #e8f7ee; border: 1px solid #bccabe; border-radius: 999px; }
 .wmain [data-state="current"] .lname, .wmain [data-state="learning"] .lname { font-weight: 800; background: #ffdf9e; border-color: #f9bd11; }
 .wmain .node-wrap[data-state="current"] { height: 190px; }
 .wmain .start { top: -34px; padding: 3px 14px; font-size: .75rem; letter-spacing: .08em; color: #261a00; background: #f9bd11; border: 1px solid #c99700; border-radius: 999px; }
@@ -48,13 +48,14 @@
 /* ---- right rail ---- */
 .wmain .continue .hero-card { gap: 16px; }
 .wmain .continue .hero-card .eyebrow { display: block; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #006d41; }
-.wmain .continue .btn { border-radius: 18px; box-shadow: 0 5px 0 #006d41; color: #fff; background: #22b573; }
+.wmain .continue .btn { border-radius: 18px; box-shadow: 0 5px 0 #006d41; color: #fff; background: #0d7a4a; }
+.wmain .continue .btn:active:not(:disabled) { box-shadow: 0 1px 0 #006d41; }
 .wmain .goal .thick { height: 14px; }
 .wmain .goal .thick > i { background: #399ffe; }
 .wmain .week { gap: 8px; }
 .wmain .week li { font-size: .75rem; font-weight: 700; }
 .wmain .week i { width: 36px; height: 36px; color: #6d7a70; background: #d7e6dd; border: 1px solid #bccabe; }
-.wmain .week i.d { color: #fff; background: #22b573; border-color: #22b573; }
+.wmain .week i.d { color: #fff; background: #0d7a4a; border-color: #0d7a4a; }
 .wmain .week i svg { width: 16px; height: 16px; }
 .wmain .week-today i { box-shadow: 0 0 0 3px #a0c9ff; }
 
@@ -79,7 +80,7 @@
 .les-page .segs { padding: 12px; background: #fff; border: 2px solid #bccabe; border-bottom-width: 3px; border-radius: 16px; }
 .les-page .seg { min-height: 44px; font-size: .85rem; background: #e2f2e8; border: 2px solid #bccabe; border-bottom-width: 2px; }
 .les-page .seg.done { color: #006d41; background: #fff; border-color: #22b573; }
-.les-page .seg.done i { color: #fff; background: #22b573; }
+.les-page .seg.done i { color: #fff; background: #0d7a4a; }
 .les-page .seg.on { color: #002110; background: #77fbb2; border-color: #22b573; }
 .les-page .seg.on i { color: #002110; background: #fff; }
 .les-page .segprog { height: 14px; padding: 2px; background: #d7e6dd; }
@@ -96,6 +97,7 @@
 .les-page th { color: #006d41; background: #e8f7ee; }
 .les-page td { border-top: 1px solid #bccabe; }
 .les-page .cta-bar { border-radius: 20px; border-width: 2px; border-bottom-width: 3px; }
-.les-page .cta-bar .btn { border-radius: 14px; color: #fff; background: #22b573; box-shadow: 0 5px 0 #006d41; }
+.les-page .cta-bar .btn { border-radius: 14px; color: #fff; background: #0d7a4a; box-shadow: 0 5px 0 #006d41; }
+.les-page .cta-bar .btn:active:not(:disabled) { box-shadow: 0 1px 0 #006d41; }
 .les-page .cta-bar .btn-secondary { color: var(--ink); background: #fff; border: 2px solid #bccabe; box-shadow: 0 4px 0 #bccabe; }
 .les-page .cta-bar .btn:disabled { color: var(--muted); background: #d7e6dd; box-shadow: 0 5px 0 #bccabe; }
