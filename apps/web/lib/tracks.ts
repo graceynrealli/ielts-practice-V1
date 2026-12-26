@@ -7,7 +7,15 @@ export const TRACK_LABELS: Record<Track, string> = {
   grammar: "Ngữ pháp",
 };
 
-export const TRACK_ORDER: readonly Track[] = ["ielts", "cefr", "grammar"];
+/** The default track comes first, so the first tab is the one the page opens on. */
+export const TRACK_ORDER: readonly Track[] = ["grammar", "cefr", "ielts"];
+
+/** One plain line under the tabs: what each track is, for people who do not know the terms. */
+export const TRACK_HINTS: Record<Track, string> = {
+  grammar: "Học ngữ pháp từ cơ bản, từng bước một.",
+  cefr: "CEFR là thang trình độ quốc tế, từ A1 (mới bắt đầu) đến C2 (rất giỏi).",
+  ielts: "Luyện các bài thường gặp trong kỳ thi IELTS.",
+};
 
 export const LEVEL_LABELS: Record<Level, string> = {
   A1: "A1 · Căn bản",

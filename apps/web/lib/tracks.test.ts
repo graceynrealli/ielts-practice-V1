@@ -1,6 +1,6 @@
 import type { ProgressEntry } from "@ielts/shared";
 import { describe, expect, it } from "vitest";
-import { nodeLabel, nodeState, parseTrack, pathOffset, progressByLesson, statusOf } from "./tracks";
+import { DEFAULT_TRACK, nodeLabel, nodeState, parseTrack, pathOffset, progressByLesson, statusOf, TRACK_HINTS, TRACK_LABELS, TRACK_ORDER } from "./tracks";
 
 describe("parseTrack", () => {
   it("accepts known tracks", () => {
@@ -10,6 +10,17 @@ describe("parseTrack", () => {
   it("falls back to grammar", () => {
     expect(parseTrack(undefined)).toBe("grammar");
     expect(parseTrack("toeic")).toBe("grammar");
+  });
+});
+
+describe("track tabs", () => {
+  it("lists every track once, with the default track first", () => {
+    expect(TRACK_ORDER[0]).toBe(DEFAULT_TRACK);
+    expect([...TRACK_ORDER].sort()).toEqual(Object.keys(TRACK_LABELS).sort());
+  });
+  it("explains every track in a line, and says what CEFR is", () => {
+    for (const track of TRACK_ORDER) expect(TRACK_HINTS[track].length).toBeGreaterThan(0);
+    expect(TRACK_HINTS.cefr).toContain("A1");
   });
 });
 
