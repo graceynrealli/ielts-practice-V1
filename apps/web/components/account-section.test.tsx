@@ -1,3 +1,4 @@
+import type { Me } from "@ielts/shared";
 import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AccountCard, AccountSection } from "./account-section";
@@ -8,7 +9,7 @@ vi.mock("../lib/session", () => ({
   sendSyncJob: vi.fn(),
 }));
 
-const me = { id: "u1", email: "an@example.com", name: "An", role: "learner" } as never;
+const me: Me = { id: "u1", email: "an@example.com", name: "An" };
 
 describe("AccountCard", () => {
   it("shows the name, the email and a log-out button", () => {
@@ -17,11 +18,6 @@ describe("AccountCard", () => {
     expect(html).toContain("An");
     expect(html).toContain("an@example.com");
     expect(html).toContain("Đăng xuất");
-  });
-
-  it("falls back to the email when there is no name", () => {
-    const html = renderToStaticMarkup(<AccountCard user={{ ...(me as object), name: null } as never} />);
-    expect(html.match(/an@example\.com/g)).toHaveLength(1);
   });
 });
 

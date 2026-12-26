@@ -12,7 +12,7 @@ export const AccountCard = ({ user }: { user: Me }) => (
     <section className="card settings-card" aria-label="Tài khoản">
       <div className="settings-row">
         <div className="settings-text">
-          <span className="settings-title">{user.name ?? user.email}</span>
+          <span className="settings-title">{user.name || user.email}</span>
           {user.name ? <span className="sub">{user.email}</span> : null}
         </div>
         <LogoutControl />

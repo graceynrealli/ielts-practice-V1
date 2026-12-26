@@ -517,7 +517,7 @@ a.hrow:hover .hist-title { text-decoration: underline; }
 .settings-col { flex-direction: column; align-items: stretch; gap: 6px; }
 .settings-off { opacity: .5; }
 .settings-line { display: flex; justify-content: space-between; }
-.settings-text { display: grid; gap: 2px; min-width: 0; }
+.settings-text { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .settings-title { font-weight: 900; font-size: 1.05rem; }
 .settings-value { font-weight: 900; }
 .settings input[type="range"] { width: 100%; min-height: var(--min-tap); margin: 0; accent-color: var(--mint); }
