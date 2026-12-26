@@ -107,10 +107,13 @@ a.stat-chip { justify-self: start; }
 .auth-confirm { display: flex; flex-wrap: wrap; gap: 10px; background: var(--sun-soft); border: 2px solid var(--sun); }
 .auth-confirm p { flex-basis: 100%; }
 @media (max-width: 639px) {
-  .site-nav { order: 3; flex-basis: 100%; }
-  .pillnav { flex: 1; justify-content: center; }
+  .site-nav { order: 3; flex-basis: 100%; flex-wrap: nowrap; gap: 4px; }
+  .pillnav { flex: 1; justify-content: center; min-width: 0; padding: 0 6px; font-size: .9rem; white-space: nowrap; }
   .auth-name { display: none; }
   .site-title span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 359px) {
+  .pillnav { padding: 0 3px; font-size: .8rem; }
 }
 
 /* roadmap: a winding path of round nodes */
