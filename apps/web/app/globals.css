@@ -134,8 +134,8 @@ a.ipa-entry { color: var(--ink); text-decoration: none; }
 .lnode.done { color: var(--green-ink); background: var(--mint); box-shadow: 0 7px 0 var(--mint-dark); }
 .lnode.done:active { box-shadow: 0 2px 0 var(--mint-dark); }
 .lnode svg { width: 34px; height: 34px; }
-.lname { max-width: 190px; margin-top: 14px; font-size: .9rem; font-weight: 800; text-align: center; line-height: 1.3; }
-.best-score { margin-top: 2px; font-size: .8rem; font-weight: 800; color: var(--green-ink); }
+.lname { max-width: 190px; margin-top: 14px; font-size: 1rem; font-weight: 800; text-align: center; line-height: 1.3; }
+.best-score { margin-top: 2px; font-size: .875rem; font-weight: 800; color: var(--green-ink); }
 .start { position: absolute; top: -36px; padding: 3px 12px; font-size: .8rem; font-weight: 900; color: var(--green-ink); background: var(--card); border: 2px solid var(--line); border-radius: 12px; animation: pr-bob 1.6s ease-in-out infinite; }
 .start::after { content: ""; position: absolute; bottom: -8px; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--line); border-bottom: 0; }
 .node-mascot { position: absolute; top: 4px; left: calc(50% + 44px); }
@@ -469,6 +469,7 @@ a.hrow:hover .hist-title { text-decoration: underline; }
 .lv-badge { display: inline-block; padding: 1px 8px; font-size: .75rem; font-weight: 900; color: var(--amber-ink); background: var(--sun-soft); border: 2px solid var(--sun); border-radius: 999px; }
 .lv-badge-easy { color: var(--green-ink); background: var(--mint-soft); border-color: var(--mint); }
 .lv-badge-hard { color: var(--red-ink); background: var(--red-soft); border-color: var(--red); }
+.node-wrap .lv-badge { font-size: .875rem; }
 
 /* XP (FEAT-014) */
 .stat-chip.xp { color: var(--amber-ink); }
