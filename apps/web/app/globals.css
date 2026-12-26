@@ -111,6 +111,8 @@ a.stat-chip { justify-self: start; }
   .pillnav { flex: 1; justify-content: center; min-width: 0; padding: 0 6px; font-size: .9rem; white-space: nowrap; }
   .auth-name { display: none; }
   .logout-header { display: none; } /* phones log out from Cài đặt */
+  .site-header { position: static; }
+  .auth-error, .auth-notice, .auth-confirm { top: 12px; }
   .site-header-in { gap: 6px 8px; padding: 8px 12px; }
   .header-right { gap: 4px; }
   .header-right .stat-chip { padding: 2px 8px; gap: 4px; font-size: .9rem; white-space: nowrap; }
