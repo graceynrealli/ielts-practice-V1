@@ -43,7 +43,7 @@ export const AuthMenu = () => {
             <span className="av" aria-hidden="true">{(user.name ?? user.email).trim().charAt(0).toUpperCase()}</span>
             <span className="auth-name">{user.name ?? user.email}</span>
           </span>
-          <LogoutControl />
+          <LogoutControl className="logout-header" />
         </>
       ) : null}
       {notice ? (

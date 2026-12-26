@@ -110,6 +110,10 @@ a.stat-chip { justify-self: start; }
   .site-nav { order: 3; flex-basis: 100%; flex-wrap: nowrap; gap: 4px; }
   .pillnav { flex: 1; justify-content: center; min-width: 0; padding: 0 6px; font-size: .9rem; white-space: nowrap; }
   .auth-name { display: none; }
+  .logout-header { display: none; } /* phones log out from Cài đặt */
+  .site-header-in { gap: 6px 8px; padding: 8px 12px; }
+  .header-right { gap: 4px; }
+  .header-right .stat-chip { padding: 2px 8px; gap: 4px; font-size: .9rem; white-space: nowrap; }
   .site-title span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 @media (max-width: 359px) {
