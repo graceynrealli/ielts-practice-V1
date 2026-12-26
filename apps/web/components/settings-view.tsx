@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { updateSettings, useSettings } from "../lib/settings";
 import { readVibration, vibrate, writeVibration } from "../lib/haptics";
 import { playSound, preloadSounds } from "../lib/sound";
+import { AccountSection } from "./account-section";
 
 const Switch = ({ on, label, onToggle }: { on: boolean; label: string; onToggle: () => void }) => (
   <button type="button" role="switch" aria-checked={on} aria-label={label} className={`switch${on ? " switch-on" : ""}`} onClick={onToggle}>
@@ -102,6 +103,7 @@ export const SettingsView = () => {
           <Switch on={animated} label="Hiệu ứng chuyển động" onToggle={() => updateSettings({ motion: animated ? "off" : "on" })} />
         </div>
       </section>
+      <AccountSection />
     </div>
   );
 };
