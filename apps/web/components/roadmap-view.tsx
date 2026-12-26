@@ -4,7 +4,7 @@ import { nextLesson, VN_TZ_OFFSET_MINUTES, type Roadmap, type Track } from "@iel
 import Link from "next/link";
 import { useMemo } from "react";
 import { countToday } from "../lib/week";
-import { nodeState, pathOffset, TRACK_HINTS, TRACK_LABELS, TRACK_ORDER } from "../lib/tracks";
+import { DEFAULT_TRACK, nodeState, pathOffset, TRACK_HINTS, TRACK_LABELS, TRACK_ORDER } from "../lib/tracks";
 import { useActivity } from "../lib/use-activity";
 import { ContinueButton } from "./continue-button";
 import { LessonRow } from "./lesson-row";
@@ -67,7 +67,14 @@ export const RoadmapView = ({ roadmap, track }: { roadmap: Roadmap; track: Track
         </Link>
 
         {empty ? (
-          <p className="empty">Lộ trình {TRACK_LABELS[track]} đang được soạn. Bạn quay lại sau nhé.</p>
+          <div className="empty">
+            <p>Lộ trình {TRACK_LABELS[track]} đang được soạn. Bạn quay lại sau nhé.</p>
+            {track === DEFAULT_TRACK ? null : (
+              <Link className="btn btn-sun" href={`/roadmap?track=${DEFAULT_TRACK}`}>
+                Học lộ trình {TRACK_LABELS[DEFAULT_TRACK]}
+              </Link>
+            )}
+          </div>
         ) : (
           roadmap.levels.map(({ level, lessons }) => (
             <section key={level} className="level">

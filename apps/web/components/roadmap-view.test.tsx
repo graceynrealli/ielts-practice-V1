@@ -31,3 +31,19 @@ describe("RoadmapView tabs", () => {
     expect(html.indexOf("Ngữ pháp")).toBeLessThan(html.indexOf("IELTS"));
   });
 });
+
+describe("RoadmapView empty track", () => {
+  const empty = (track: "ielts" | "grammar") => renderToStaticMarkup(createElement(RoadmapView, { roadmap: { track, levels: [] }, track }));
+
+  it("sends people from an empty track to the default one", () => {
+    const html = empty("ielts");
+    expect(html).toContain("đang được soạn");
+    expect(html).toContain('href="/roadmap?track=grammar"');
+  });
+
+  it("offers no button when the default track itself is empty", () => {
+    const html = empty("grammar");
+    expect(html).toContain("đang được soạn");
+    expect(html).not.toContain("Học lộ trình");
+  });
+});
