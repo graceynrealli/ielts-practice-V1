@@ -37,6 +37,10 @@ import { GameConfigService } from "./games/game-config.service";
 import { XpConfigService } from "./xp/xp-config.service";
 import { XpController } from "./xp/xp.controller";
 import { PrismaStore } from "./store/prisma-store";
+import { PrismaVocabStore } from "./vocab/prisma-vocab-store";
+import { VocabController } from "./vocab/vocab.controller";
+import { VocabService } from "./vocab/vocab.service";
+import { VOCAB_STORE } from "./vocab/vocab-store";
 import { STORE } from "./store/store";
 
 @Module({
@@ -50,7 +54,7 @@ import { STORE } from "./store/store";
       }),
     }),
   ],
-  controllers: [HealthController, AuthController, LessonsController, MeController, AdminController, XpController, GamesController, BanChuController, DuelController],
+  controllers: [HealthController, AuthController, LessonsController, MeController, AdminController, XpController, GamesController, BanChuController, DuelController, VocabController],
   providers: [
     AuthService,
     LessonsService,
@@ -60,6 +64,7 @@ import { STORE } from "./store/store";
     GamesService,
     BanChuService,
     GhepChuService,
+    VocabService,
     RoomsService,
     MatchService,
     MatchRecordService,
@@ -76,6 +81,7 @@ import { STORE } from "./store/store";
     { provide: CMS_STORE, useClass: PrismaCmsStore },
     { provide: GAMES_STORE, useClass: PrismaGamesStore },
     { provide: DUEL_STORE, useClass: PrismaDuelStore },
+    { provide: VOCAB_STORE, useClass: PrismaVocabStore },
     {
       provide: GOOGLE_VERIFIER,
       inject: [APP_CONFIG],

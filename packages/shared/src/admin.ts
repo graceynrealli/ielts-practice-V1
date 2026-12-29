@@ -11,6 +11,9 @@ export const permissionSchema = z.enum([
   "audit.read",
   "xp.manage",
   "game.manage",
+  "vocab.read",
+  "vocab.edit",
+  "vocab.publish",
 ]);
 export type Permission = z.infer<typeof permissionSchema>;
 export const ALL_PERMISSIONS: readonly Permission[] = permissionSchema.options;
@@ -28,8 +31,8 @@ export interface DefaultRole {
 export const ADMIN_ROLE_KEY = "admin";
 export const DEFAULT_ROLES: readonly DefaultRole[] = [
   { key: ADMIN_ROLE_KEY, name: "Quản trị", permissions: ALL_PERMISSIONS },
-  { key: "editor", name: "Biên tập", permissions: ["lesson.read_draft", "lesson.edit", "lesson.submit"] },
-  { key: "reviewer", name: "Duyệt bài", permissions: ["lesson.read_draft", "lesson.publish"] },
+  { key: "editor", name: "Biên tập", permissions: ["lesson.read_draft", "lesson.edit", "lesson.submit", "vocab.read", "vocab.edit"] },
+  { key: "reviewer", name: "Duyệt bài", permissions: ["lesson.read_draft", "lesson.publish", "vocab.read", "vocab.publish"] },
 ];
 
 export const roleInputSchema = z.object({
