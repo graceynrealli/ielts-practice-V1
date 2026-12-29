@@ -109,11 +109,19 @@ a.stat-chip { justify-self: start; }
 .auth-confirm { display: flex; flex-wrap: wrap; gap: 10px; background: var(--sun-soft); border: 2px solid var(--sun); }
 .auth-confirm p { flex-basis: 100%; }
 @media (max-width: 639px) {
-  .site-nav { order: 3; flex-basis: 100%; }
-  .site-header-in { padding: 10px 16px; }
-  .pillnav { flex: 1; justify-content: center; padding: 0 12px; }
+  .site-nav { order: 3; flex-basis: 100%; flex-wrap: nowrap; gap: 4px; }
+  .pillnav { flex: 1; justify-content: center; min-width: 0; padding: 0 6px; font-size: .9rem; white-space: nowrap; }
   .auth-name { display: none; }
+  .logout-header { display: none; } /* phones log out from Cài đặt */
+  .site-header { position: static; }
+  .auth-error, .auth-notice, .auth-confirm { top: 124px; } /* below the two header rows (<= 118px) */
+  .site-header-in { gap: 6px 8px; padding: 8px 12px; }
+  .header-right { gap: 4px; }
+  .header-right .stat-chip { padding: 2px 8px; gap: 4px; font-size: .9rem; white-space: nowrap; }
   .site-title span:not(.brand-tile) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 359px) {
+  .pillnav { padding: 0 3px; font-size: .8rem; }
 }
 
 /* roadmap: a winding path of round nodes */
@@ -122,30 +130,34 @@ a.stat-chip { justify-self: start; }
 .tab { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 12px; font-weight: 900; color: var(--ink); text-align: center; text-decoration: none; background: var(--card); border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 14px; }
 .tab-active { background: var(--sky); border-color: var(--sky-dark); }
 a.ipa-entry { color: var(--ink); text-decoration: none; }
+a.ipa-entry svg { width: 22px; height: 22px; margin-right: 8px; vertical-align: -4px; color: var(--sky-dark); }
 .level { display: grid; gap: 6px; }
 .unit { padding: 12px 16px; color: var(--btn-ink); background: var(--mint); border-radius: var(--radius-md); box-shadow: 0 var(--edge) 0 var(--mint-dark); }
 .unit h2 { font-size: 1.05rem; }
 .unit .level-count { display: block; font-size: .88rem; font-weight: 700; }
 .path { list-style: none; display: grid; gap: 40px; justify-items: center; margin: 0; padding: 40px 0 20px; }
 .node-wrap { position: relative; display: grid; justify-items: center; transform: translateX(var(--dx, 0)); }
-.lnode { display: grid; place-items: center; width: 82px; height: 76px; color: var(--muted); text-decoration: none; background: var(--line); border-radius: 50%; box-shadow: 0 7px 0 var(--line-dark); transition: transform .08s, box-shadow .08s; }
-.lnode:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--line-dark); }
+.lnode { display: grid; place-items: center; width: 82px; height: 76px; color: var(--muted); text-decoration: none; background: var(--line); border-radius: 50%; box-shadow: 0 7px 0 var(--line-dark); transition: transform .08s, box-shadow .08s, background-color .2s, color .2s; }
+.node-wrap:active .lnode { transform: translateY(5px); box-shadow: 0 2px 0 var(--line-dark); }
 .lnode.cur, .lnode.current { color: #4a3200; background: var(--sun); box-shadow: 0 7px 0 var(--sun-dark); }
 .lnode.learning { color: #4a3200; background: var(--sun-soft); border: 4px solid var(--sun); box-shadow: 0 7px 0 var(--sun-dark); }
-.lnode.learning:active { box-shadow: 0 2px 0 var(--sun-dark); }
-.lnode.current:active { box-shadow: 0 2px 0 var(--sun-dark); }
-.lnode.done { color: var(--green-ink); background: var(--mint); box-shadow: 0 7px 0 var(--mint-dark); }
-.lnode.done:active { box-shadow: 0 2px 0 var(--mint-dark); }
+.node-wrap:active .lnode.learning { box-shadow: 0 2px 0 var(--sun-dark); }
+.node-wrap:active .lnode.current { box-shadow: 0 2px 0 var(--sun-dark); }
+.lnode.done { color: var(--btn-ink); background: var(--mint); box-shadow: 0 7px 0 var(--mint-dark); }
+.node-wrap:active .lnode.done { box-shadow: 0 2px 0 var(--mint-dark); }
+/* Stretched link: the whole node (name, badge, score) opens the lesson. Press feedback sits on the wrapper so the link keeps its full size while pressed. */
+.lnode::after { content: ""; position: absolute; inset: 0; }
 .lnode svg { width: 34px; height: 34px; }
-.lname { max-width: 190px; margin-top: 14px; font-size: .9rem; font-weight: 800; text-align: center; line-height: 1.3; }
-.best-score { margin-top: 2px; font-size: .8rem; font-weight: 800; color: var(--green-ink); }
-.start { position: absolute; top: -36px; padding: 3px 12px; font-size: .8rem; font-weight: 900; color: var(--green-ink); background: var(--card); border: 2px solid var(--line); border-radius: 12px; animation: pr-bob 1.6s ease-in-out infinite; }
+.lname { max-width: 190px; margin-top: 14px; font-size: 1rem; font-weight: 800; text-align: center; line-height: 1.3; }
+.best-score { margin-top: 2px; font-size: .875rem; font-weight: 800; color: var(--green-ink); }
+.start { pointer-events: none; position: absolute; top: -36px; padding: 3px 12px; font-size: .8rem; font-weight: 900; color: var(--green-ink); background: var(--card); border: 2px solid var(--line); border-radius: 12px; animation: pr-bob 1.6s ease-in-out infinite; }
 .start::after { content: ""; position: absolute; bottom: -8px; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--line); border-bottom: 0; }
-.node-mascot { position: absolute; top: 4px; left: calc(50% + 44px); }
+.node-mascot { position: absolute; top: 4px; left: calc(50% + 44px); pointer-events: none; }
 .hero-card { display: flex; align-items: center; gap: 14px; }
 .hero-card .t { flex: 1; min-width: 0; }
 .hero-card b { font-size: 1.05rem; }
 .continue { display: grid; gap: 12px; }
+.continue-wait { min-height: 176px; background: var(--card); border: 2px dashed var(--line); border-radius: var(--radius-lg); }
 .goal .thick { height: 14px; }
 .week { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; }
 .week li { display: grid; flex: 1; justify-items: center; gap: 3px; font-size: .75rem; font-weight: 800; color: var(--muted); }
@@ -473,6 +485,7 @@ a.hrow:hover .hist-title { text-decoration: underline; }
 .lv-badge { display: inline-block; padding: 1px 8px; font-size: .75rem; font-weight: 900; color: var(--amber-ink); background: var(--sun-soft); border: 2px solid var(--sun); border-radius: 999px; }
 .lv-badge-easy { color: var(--green-ink); background: var(--mint-soft); border-color: var(--mint); }
 .lv-badge-hard { color: var(--red-ink); background: var(--red-soft); border-color: var(--red); }
+.node-wrap .lv-badge { font-size: .875rem; }
 
 /* XP (FEAT-014) */
 .stat-chip.xp { color: #0f4f8c; background: var(--sky-soft); border-color: #a0c9ff; }
@@ -513,7 +526,7 @@ a.hrow:hover .hist-title { text-decoration: underline; }
 .settings-col { flex-direction: column; align-items: stretch; gap: 6px; }
 .settings-off { opacity: .5; }
 .settings-line { display: flex; justify-content: space-between; }
-.settings-text { display: grid; gap: 2px; min-width: 0; }
+.settings-text { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .settings-title { font-weight: 900; font-size: 1.05rem; }
 .settings-value { font-weight: 900; }
 .settings input[type="range"] { width: 100%; min-height: var(--min-tap); margin: 0; accent-color: var(--mint); }

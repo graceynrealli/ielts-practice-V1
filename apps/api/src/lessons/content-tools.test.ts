@@ -16,7 +16,7 @@ const lesson = (id: string, order: number, exercises: unknown[]) => ({
 const publish = async (store: MemoryCmsStore, content: { id: string; slug: string; level: string; order: number; tracks: string[] }) => {
   await store.insertLesson({ id: content.id, slug: content.slug, level: content.level, order: content.order, tracks: content.tracks });
   const version = await store.insertVersion({ lessonId: content.id, status: "draft", content, authorId: "someone" });
-  await store.publishVersion(content.id, version.number, new Date());
+  await store.publishVersion(content.id, version.number, version.rowVersion, new Date());
 };
 
 describe("fillDifficulty", () => {
@@ -50,7 +50,7 @@ describe("content tools", () => {
 
       // An editor changes the published lesson; the next seed must leave it alone.
       const draft = await store.insertVersion({ lessonId: "a1-01-a", status: "draft", content: { ...source, title: "Edited" }, authorId: "editor" });
-      await store.publishVersion("a1-01-a", draft.number, new Date());
+      await store.publishVersion("a1-01-a", draft.number, draft.rowVersion, new Date());
       expect(await service.seed(store)).toBe(0);
       expect(await service.seed(store)).toBe(0);
       expect((await store.listVersions("a1-01-a")).map((v) => v.number)).toEqual([1, 2]);

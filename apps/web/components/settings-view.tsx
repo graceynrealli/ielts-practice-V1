@@ -6,6 +6,7 @@ import { ChevronRightIcon, ShieldIcon } from "./icons";
 import { updateSettings, useSettings } from "../lib/settings";
 import { readVibration, vibrate, writeVibration } from "../lib/haptics";
 import { playSound, preloadSounds } from "../lib/sound";
+import { AccountSection } from "./account-section";
 
 const Switch = ({ on, label, onToggle }: { on: boolean; label: string; onToggle: () => void }) => (
   <button type="button" role="switch" aria-checked={on} aria-label={label} className={`switch${on ? " switch-on" : ""}`} onClick={onToggle}>
@@ -108,6 +109,7 @@ export const SettingsView = () => {
         <span className="settings-title">Chính sách quyền riêng tư</span>
         <span className="settings-chev" aria-hidden="true"><ChevronRightIcon /></span>
       </a>
+      <AccountSection />
     </div>
   );
 };

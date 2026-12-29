@@ -1,6 +1,6 @@
 import { Body, Controller, Get, HttpCode, Param, ParseIntPipe, Post, Put, Query, Req, UseGuards } from "@nestjs/common";
 import { z } from "zod";
-import { roleInputSchema, saveContentSchema, type Permission } from "@ielts/shared";
+import { roleInputSchema, saveContentSchema, versionActionSchema, type Permission } from "@ielts/shared";
 import { parseBody } from "../auth/parse";
 import { JwtAuthGuard, type AuthedRequest } from "../auth/jwt-auth.guard";
 import { GameConfigService } from "../games/game-config.service";
@@ -71,15 +71,17 @@ export class AdminController {
   @Post("lessons/:id/versions/:number/submit")
   @HttpCode(200)
   @RequirePermission("lesson.submit")
-  submit(@Req() request: AuthedRequest, @Param("id") id: string, @Param("number", ParseIntPipe) number: number) {
-    return this.cms.submit(id, number, actor(request));
+  submit(@Req() request: AuthedRequest, @Param("id") id: string, @Param("number", ParseIntPipe) number: number, @Body() body: unknown) {
+    const { rowVersion } = parseBody(versionActionSchema, body);
+    return this.cms.submit(id, number, rowVersion, actor(request));
   }
 
   @Post("lessons/:id/versions/:number/publish")
   @HttpCode(200)
   @RequirePermission("lesson.publish")
-  publish(@Req() request: AuthedRequest, @Param("id") id: string, @Param("number", ParseIntPipe) number: number) {
-    return this.cms.publish(id, number, actor(request));
+  publish(@Req() request: AuthedRequest, @Param("id") id: string, @Param("number", ParseIntPipe) number: number, @Body() body: unknown) {
+    const { rowVersion } = parseBody(versionActionSchema, body);
+    return this.cms.publish(id, number, rowVersion, actor(request));
   }
 
   @Post("lessons/:id/archive")

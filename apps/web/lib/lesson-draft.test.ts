@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  blankExercise, blankLesson, changeExerciseType, difficultyGroups, draftIssues, EXERCISE_TYPES, isPublishBlocked, issuesUnder, move, prefillDifficulty, previewLevels, unconfirmedBlockText, unconfirmedLevels, removeAt, replaceAt, without,
-} from "./lesson-draft";
+  blankExercise, blankLesson, changeExerciseType, difficultyGroups, draftIssues, EXERCISE_TYPES, isPublishBlocked, issuesUnder, move, prefillDifficulty, previewLevels, unconfirmedBlockText, unconfirmedLevels, removeAt, replaceAt, without, publishState } from "./lesson-draft";
 
 describe("lesson draft helpers", () => {
   it("edits lists without changing the original", () => {
@@ -113,5 +112,16 @@ describe("unconfirmed levels", () => {
 
   it("hides preview levels with no questions", () => {
     expect(previewLevels([{ questions: 0 }, { questions: 2 }])).toEqual([{ questions: 2 }]);
+  });
+});
+
+describe("publishState", () => {
+  it("offers publishing only for a saved in-review version", () => {
+    expect(publishState("in_review", false)).toEqual({ enabled: true, hint: null });
+  });
+
+  it("asks for review first on a draft, or on an in-review version with unsaved edits", () => {
+    expect(publishState("draft", false)).toEqual({ enabled: false, hint: "Cần gửi duyệt trước" });
+    expect(publishState("in_review", true)).toEqual({ enabled: false, hint: "Lưu rồi gửi duyệt lại trước" });
   });
 });

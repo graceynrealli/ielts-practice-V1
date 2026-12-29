@@ -51,13 +51,13 @@ export class MemoryCmsStore implements CmsStore {
   }
   async updateVersion(lessonId: string, number: number, expected: number, patch: VersionPatch, authorId: string | null): Promise<VersionRow | null> {
     const v = this.versions.find((x) => x.lessonId === lessonId && x.number === number);
-    if (!v || v.rowVersion !== expected) return null;
+    if (!v || v.rowVersion !== expected || (v.status !== "draft" && v.status !== "in_review")) return null;
     Object.assign(v, patch, { rowVersion: v.rowVersion + 1, updatedAt: new Date(), authorId: authorId ?? v.authorId });
     return { ...v };
   }
-  async publishVersion(lessonId: string, number: number, at: Date): Promise<VersionRow> {
+  async publishVersion(lessonId: string, number: number, expected: number, at: Date): Promise<VersionRow | null> {
     const target = this.versions.find((x) => x.lessonId === lessonId && x.number === number);
-    if (!target) throw new Error("version not found");
+    if (!target || target.rowVersion !== expected || target.status === "published") return null;
     for (const v of this.versions) {
       if (v.lessonId === lessonId && v.status === "published") v.status = "superseded";
     }

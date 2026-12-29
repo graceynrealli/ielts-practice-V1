@@ -14,7 +14,7 @@ const lesson = (id: string, version: number, title = id): Lesson =>
 const publish = async (store: MemoryCmsStore, content: Lesson, authorId: string | null) => {
   await store.insertLesson({ id: content.id, slug: content.slug, level: content.level, order: content.order, tracks: content.tracks });
   const version = await store.insertVersion({ lessonId: content.id, status: "draft", content, authorId });
-  await store.publishVersion(content.id, version.number, new Date());
+  await store.publishVersion(content.id, version.number, version.rowVersion, new Date());
 };
 
 describe("updateFromFiles", () => {

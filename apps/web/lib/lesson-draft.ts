@@ -155,3 +155,10 @@ export const unconfirmedBlockText = (levels: readonly number[], action: "submit"
 
 /** Level cards shown in the admin preview: a difficulty whose levels hold no questions would open an empty practice, so it is hidden. */
 export const previewLevels = <T extends { questions: number }>(summary: readonly T[]): T[] => summary.filter((s) => s.questions > 0);
+
+/** Whether the publish button works for an open version: only what was submitted and not edited since. */
+export const publishState = (status: "draft" | "in_review", unsaved: boolean): { enabled: boolean; hint: string | null } => {
+  if (status === "draft") return { enabled: false, hint: "Cần gửi duyệt trước" };
+  if (unsaved) return { enabled: false, hint: "Lưu rồi gửi duyệt lại trước" };
+  return { enabled: true, hint: null };
+};

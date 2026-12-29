@@ -73,6 +73,11 @@ describe("admin CMS api", () => {
     expect(res.status).toBe(200);
   };
   const as = (token: string) => ({ Authorization: `Bearer ${token}` });
+  /** Submit or publish the way the editor does: with the rowVersion it currently shows. */
+  const act = async (token: string, lesson: string, number: number, name: "submit" | "publish") => {
+    const current = await cms.getVersion(lesson, number);
+    return http().post(`/admin/lessons/${lesson}/versions/${number}/${name}`).set(as(token)).send({ rowVersion: current?.rowVersion ?? 0 });
+  };
 
   it("serves every seeded lesson from the database unchanged", async () => {
     const res = await http().get(`/lessons/${SLUG}`);
@@ -113,11 +118,11 @@ describe("admin CMS api", () => {
 
     // Learners still see the published version.
     expect((await http().get(`/lessons/${SLUG}`)).body.title).toBe(fileContent["title"]);
-    expect((await http().post(`/admin/lessons/${LESSON}/versions/${number}/submit`).set(as(linh))).body.status).toBe("in_review");
-    expect((await http().post(`/admin/lessons/${LESSON}/versions/${number}/publish`).set(as(linh))).status).toBe(403);
+    expect((await act(linh, LESSON, number, "submit")).body.status).toBe("in_review");
+    expect((await act(linh, LESSON, number, "publish")).status).toBe(403);
     expect((await http().put(`/admin/lessons/${LESSON}/versions/${number}`).set(as(minh)).send({ content: edited, rowVersion: 0 })).status).toBe(403);
 
-    const published = await http().post(`/admin/lessons/${LESSON}/versions/${number}/publish`).set(as(minh));
+    const published = await act(minh, LESSON, number, "publish");
     expect(published.status).toBe(200);
     expect((await http().get(`/lessons/${SLUG}`)).body.title).toBe("Sở hữu (đã sửa)");
     const versions = (await http().get(`/admin/lessons/${LESSON}/versions`).set(as(boss))).body as { status: string }[];
@@ -128,9 +133,10 @@ describe("admin CMS api", () => {
     const boss = await login("boss");
     const draft = (await http().post(`/admin/lessons/${LESSON}/versions`).set(as(boss))).body;
     await http().put(`/admin/lessons/${LESSON}/versions/${draft.number}`).set(as(boss)).send({ content: { ...draft.content, title: "Mới" }, rowVersion: draft.rowVersion });
-    await http().post(`/admin/lessons/${LESSON}/versions/${draft.number}/publish`).set(as(boss));
+    await act(boss, LESSON, draft.number, "submit");
+    await act(boss, LESSON, draft.number, "publish");
     expect((await http().get(`/lessons/${SLUG}`)).body.title).toBe("Mới");
-    const back = await http().post(`/admin/lessons/${LESSON}/versions/1/publish`).set(as(boss));
+    const back = await act(boss, LESSON, 1, "publish");
     expect(back.status).toBe(200);
     expect(back.body.number).toBe(3);
     expect((await http().get(`/lessons/${SLUG}`)).body.title).toBe(fileContent["title"]);
@@ -154,8 +160,8 @@ describe("admin CMS api", () => {
     const boss = await login("boss");
     const legacy = { ...fileContent, id: "a1-97-legacy", slug: "legacy", order: 97, exercises: (fileContent["exercises"] as object[]).map(({ ...e }) => { delete (e as { difficulty?: unknown }).difficulty; return e; }) };
     await cms.insertLesson({ id: "a1-97-legacy", slug: "legacy", level: "A1", order: 97, tracks: ["grammar"] });
-    const version = await cms.insertVersion({ lessonId: "a1-97-legacy", status: "draft", content: legacy, authorId: null });
-    const res = await http().post(`/admin/lessons/a1-97-legacy/versions/${version.number}/publish`).set(as(boss));
+    const version = await cms.insertVersion({ lessonId: "a1-97-legacy", status: "in_review", content: legacy, authorId: null });
+    const res = await act(boss, "a1-97-legacy", version.number, "publish");
     expect(res.status).toBe(400);
     expect(res.body.errors).toEqual([{ path: "exercises", message: "Bài chưa có mức nào có cấp bài tập" }]);
     expect((await http().get("/lessons/legacy")).status).toBe(404);
@@ -167,17 +173,18 @@ describe("admin CMS api", () => {
     const draft = (await http().post(`/admin/lessons/${LESSON}/versions`).set(as(boss))).body;
     const onlyEasy = (draft.content.exercises as { difficulty: string }[]).map((e) => ({ ...e, difficulty: "easy" }));
     await http().put(`/admin/lessons/${LESSON}/versions/${draft.number}`).set(as(boss)).send({ content: { ...draft.content, exercises: onlyEasy }, rowVersion: draft.rowVersion });
-    expect((await http().post(`/admin/lessons/${LESSON}/versions/${draft.number}/publish`).set(as(boss))).status).toBe(200);
+    await act(boss, LESSON, draft.number, "submit");
+    expect((await act(boss, LESSON, draft.number, "publish")).status).toBe(200);
   });
 
   it("rolls back to a version saved before difficulty existed by assigning it by rule", async () => {
     const boss = await login("boss");
     const stripped = { ...fileContent, title: "Cũ", exercises: (fileContent["exercises"] as object[]).map(({ ...e }) => { delete (e as { difficulty?: unknown }).difficulty; return e; }) };
     const old = await cms.insertVersion({ lessonId: LESSON, status: "draft", content: stripped, authorId: null });
-    await cms.publishVersion(LESSON, old.number, new Date());
+    await cms.publishVersion(LESSON, old.number, old.rowVersion, new Date());
     const next = await cms.insertVersion({ lessonId: LESSON, status: "draft", content: fileContent, authorId: null });
-    await cms.publishVersion(LESSON, next.number, new Date());
-    const back = await http().post(`/admin/lessons/${LESSON}/versions/${old.number}/publish`).set(as(boss));
+    await cms.publishVersion(LESSON, next.number, next.rowVersion, new Date());
+    const back = await act(boss, LESSON, old.number, "publish");
     expect(back.status).toBe(200);
     const served = (await http().get(`/lessons/${SLUG}`)).body as { title: string; exercises: { difficulty: string }[] };
     expect(served.title).toBe("Cũ");
@@ -222,7 +229,8 @@ describe("admin CMS api", () => {
     const dup = await http().post("/admin/lessons").set(as(boss)).send({ content });
     expect(dup.status).toBe(400);
     expect(dup.body.errors.map((e: { path: string }) => e.path).sort()).toEqual(["id", "order", "slug"]);
-    await http().post(`/admin/lessons/a1-99-new/versions/1/publish`).set(as(boss));
+    await act(boss, "a1-99-new", 1, "submit");
+    await act(boss, "a1-99-new", 1, "publish");
     expect((await http().get("/lessons/new")).status).toBe(200);
     expect((await http().post("/admin/lessons/a1-99-new/archive").set(as(boss))).status).toBe(204);
     expect((await http().get("/lessons/new")).status).toBe(404);
@@ -247,5 +255,87 @@ describe("admin CMS api", () => {
     expect((await http().post("/admin/roles").set(as(boss)).send({ name: "x", permissions: ["nope"] })).status).toBe(400);
     const audit = (await http().get("/admin/audit").set(as(boss))).body.items as { action: string }[];
     expect(audit.map((a) => a.action)).toContain("role.create");
+  });
+
+  describe("publishing exactly what was reviewed (FEAT-023)", () => {
+    const action = (token: string, number: number, name: "submit" | "publish", body: object) =>
+      http().post(`/admin/lessons/${LESSON}/versions/${number}/${name}`).set(as(token)).send(body);
+    const save = (token: string, number: number, content: object, rowVersion: number) =>
+      http().put(`/admin/lessons/${LESSON}/versions/${number}`).set(as(token)).send({ content, rowVersion });
+    const liveTitle = async () => (await http().get(`/lessons/${SLUG}`)).body.title as string;
+    const openDraft = async () => {
+      const boss = await login("boss");
+      const draft = (await http().post(`/admin/lessons/${LESSON}/versions`).set(as(boss))).body;
+      return { boss, draft };
+    };
+
+    it("refuses to publish content saved after the reviewer opened it (409)", async () => {
+      const { boss, draft } = await openDraft();
+      const reviewed = (await action(boss, draft.number, "submit", { rowVersion: draft.rowVersion })).body;
+      const later = await save(boss, draft.number, { ...draft.content, title: "Chưa duyệt" }, reviewed.rowVersion);
+      expect(later.status).toBe(200);
+      const res = await action(boss, draft.number, "publish", { rowVersion: reviewed.rowVersion });
+      expect(res.status).toBe(409);
+      expect(res.body.content.title).toBe("Chưa duyệt");
+      expect(res.body.rowVersion).toBe(later.body.rowVersion);
+      expect(await liveTitle()).toBe(fileContent["title"]);
+    });
+
+    it("refuses to submit with a stale rowVersion (409)", async () => {
+      const { boss, draft } = await openDraft();
+      const saved = (await save(boss, draft.number, { ...draft.content, title: "Sau" }, draft.rowVersion)).body;
+      const res = await action(boss, draft.number, "submit", { rowVersion: draft.rowVersion });
+      expect(res.status).toBe(409);
+      expect(res.body.rowVersion).toBe(saved.rowVersion);
+    });
+
+    it("needs a rowVersion to submit or publish (400)", async () => {
+      const { boss, draft } = await openDraft();
+      expect((await action(boss, draft.number, "submit", {})).status).toBe(400);
+      expect((await action(boss, draft.number, "publish", {})).status).toBe(400);
+    });
+
+    it("never changes a published version through save or the store", async () => {
+      const { boss, draft } = await openDraft();
+      const reviewed = (await action(boss, draft.number, "submit", { rowVersion: draft.rowVersion })).body;
+      const published = (await action(boss, draft.number, "publish", { rowVersion: reviewed.rowVersion })).body;
+      expect((await save(boss, draft.number, { ...draft.content, title: "Lén" }, published.rowVersion)).status).toBe(409);
+      // The store refuses too: a save that passed the status check just before the publish must not land.
+      expect(await cms.updateVersion(LESSON, draft.number, published.rowVersion, { content: draft.content, status: "draft" }, null)).toBeNull();
+      expect(await cms.publishVersion(LESSON, draft.number, published.rowVersion, new Date())).toBeNull();
+      expect((await cms.getVersion(LESSON, draft.number))?.status).toBe("published");
+    });
+
+    it("leaves the live version alone when the claimed rowVersion is stale", async () => {
+      const { boss, draft } = await openDraft();
+      await action(boss, draft.number, "submit", { rowVersion: draft.rowVersion });
+      expect(await cms.publishVersion(LESSON, draft.number, draft.rowVersion, new Date())).toBeNull();
+      expect((await cms.getVersion(LESSON, 1))?.status).toBe("published");
+      expect((await cms.getLesson(LESSON))?.publishedNumber).toBe(1);
+    });
+  });
+
+  describe("review before publishing (FEAT-023)", () => {
+    const newDraft = async (token: string) => (await http().post(`/admin/lessons/${LESSON}/versions`).set(as(token))).body;
+
+    it("refuses to publish a draft that was never submitted, even for an admin (409)", async () => {
+      const boss = await login("boss");
+      const draft = await newDraft(boss);
+      const res = await act(boss, LESSON, draft.number, "publish");
+      expect(res.status).toBe(409);
+      expect(res.body.message).toBe("Cần gửi duyệt trước khi xuất bản");
+      expect((await cms.getLesson(LESSON))?.publishedNumber).toBe(1);
+    });
+
+    it("sends an edited in-review version back to draft, so it must be submitted again", async () => {
+      const boss = await login("boss");
+      const draft = await newDraft(boss);
+      const reviewed = (await act(boss, LESSON, draft.number, "submit")).body;
+      const saved = await http().put(`/admin/lessons/${LESSON}/versions/${draft.number}`).set(as(boss)).send({ content: draft.content, rowVersion: reviewed.rowVersion });
+      expect(saved.body.status).toBe("draft");
+      expect((await act(boss, LESSON, draft.number, "publish")).status).toBe(409);
+      await act(boss, LESSON, draft.number, "submit");
+      expect((await act(boss, LESSON, draft.number, "publish")).status).toBe(200);
+    });
   });
 });

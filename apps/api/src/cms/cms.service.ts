@@ -151,20 +151,22 @@ export class CmsService implements OnModuleInit {
     return toDto(saved);
   }
 
-  async submit(lessonId: string, number: number, actorId: string): Promise<VersionDto> {
-    const current = await this.requireVersion(lessonId, number);
+  async submit(lessonId: string, number: number, rowVersion: number, actorId: string): Promise<VersionDto> {
+    const current = await this.requireUnchanged(lessonId, number, rowVersion);
     if (current.status !== "draft") throw new ConflictException("Chỉ bản nháp mới gửi duyệt được");
     await this.validate(current.content, lessonId);
-    const saved = await this.store.updateVersion(lessonId, number, current.rowVersion, { status: "in_review" }, actorId);
+    const saved = await this.store.updateVersion(lessonId, number, rowVersion, { status: "in_review" }, actorId);
     if (!saved) throw new ConflictException(toDto(await this.requireVersion(lessonId, number)));
     await this.audit(actorId, "lesson.submit", "lesson", lessonId);
     return toDto(saved);
   }
 
-  /** Publishes a draft or in-review version; publishing an old (superseded) one rolls back by copying it into a new version. */
-  async publish(lessonId: string, number: number, actorId: string): Promise<VersionDto> {
-    const current = await this.requireVersion(lessonId, number);
+  /** Publishes an in-review version; publishing an old (superseded) one rolls back by copying it into a new version. */
+  async publish(lessonId: string, number: number, rowVersion: number, actorId: string): Promise<VersionDto> {
+    const current = await this.requireUnchanged(lessonId, number, rowVersion);
     if (current.status === "published") throw new ConflictException("Bản này đang được xuất bản");
+    // A superseded version was live before, so rolling back to it needs no second review.
+    if (current.status === "draft") throw new ConflictException("Cần gửi duyệt trước khi xuất bản");
     // Rolling back to a version saved before FEAT-014: it gets `difficulty` by rule D1, like the catalog does.
     const content = current.status === "superseded" ? fillDifficulty(current.content).content : current.content;
     // Checked on the raw content so the author sees one clear message instead of a schema error on every exercise.
@@ -175,7 +177,8 @@ export class CmsService implements OnModuleInit {
       current.status === "superseded"
         ? await this.store.insertVersion({ lessonId, status: "draft", content: lesson, authorId: actorId })
         : current;
-    const published = await this.store.publishVersion(lessonId, target.number, new Date());
+    const published = await this.store.publishVersion(lessonId, target.number, target.rowVersion, new Date());
+    if (!published) throw new ConflictException(toDto(await this.requireVersion(lessonId, target.number)));
     await this.store.updateLessonMeta(lessonId, { slug: lesson.slug, level: lesson.level, order: lesson.order, tracks: lesson.tracks });
     await this.lessons.refresh();
     await this.audit(actorId, current.status === "superseded" ? "lesson.rollback" : "lesson.publish", "lesson", lessonId);
@@ -256,6 +259,13 @@ export class CmsService implements OnModuleInit {
   }
 
   // ---- helpers ----
+
+  /** The version as the caller last saw it, or 409 with the newer one. */
+  private async requireUnchanged(lessonId: string, number: number, rowVersion: number) {
+    const current = await this.requireVersion(lessonId, number);
+    if (current.rowVersion !== rowVersion) throw new ConflictException(toDto(current));
+    return current;
+  }
 
   private async audit(actorId: string, action: string, entity: string, entityId: string): Promise<void> {
     await this.store.appendAudit({ actorId, action, entity, entityId });

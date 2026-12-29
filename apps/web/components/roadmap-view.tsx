@@ -2,11 +2,13 @@
 
 import { nextLesson, VN_TZ_OFFSET_MINUTES, type Roadmap, type Track } from "@ielts/shared";
 import Link from "next/link";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import { scrollToCurrentNode } from "../lib/scroll-to-current";
 import { countToday } from "../lib/week";
-import { nodeState, pathOffset, TRACK_LABELS, TRACK_ORDER } from "../lib/tracks";
+import { DEFAULT_TRACK, nodeState, pathOffset, TRACK_HINTS, TRACK_LABELS, TRACK_ORDER } from "../lib/tracks";
 import { useActivity } from "../lib/use-activity";
 import { ContinueButton } from "./continue-button";
+import { SpeakerIcon } from "./icons";
 import { LessonRow } from "./lesson-row";
 import { LevelHeading } from "./level-heading";
 import { useProgress } from "./progress-provider";
@@ -48,6 +50,13 @@ export const RoadmapView = ({ roadmap, track }: { roadmap: Roadmap; track: Track
   const nextId = next && next.kind !== "done" ? next.lesson.id : null;
   const empty = roadmap.levels.length === 0;
 
+  const scrolled = useRef(false);
+  useEffect(() => {
+    if (scrolled.current || !nextId) return;
+    scrolled.current = true;
+    scrollToCurrentNode({ document, window });
+  }, [nextId]);
+
   return (
     <div className="wmain">
       <div className="pathbox">
@@ -59,14 +68,22 @@ export const RoadmapView = ({ roadmap, track }: { roadmap: Roadmap; track: Track
             </Link>
           ))}
         </nav>
+        <p className="muted">{TRACK_HINTS[track]}</p>
+        {empty ? null : <div className="only-mobile"><ContinueButton roadmap={roadmap} /></div>}
         <Link href="/phat-am" className="card ipa-entry">
-          <strong>🔊 Phát âm</strong>
+          <strong><SpeakerIcon />Phát âm</strong>
           <span className="muted">Bảng IPA: nghe 41 âm và xem cách đặt miệng</span>
         </Link>
-        {empty ? null : <div className="only-mobile"><ContinueButton roadmap={roadmap} /></div>}
 
         {empty ? (
-          <p className="empty">Lộ trình {TRACK_LABELS[track]} đang được soạn. Bạn quay lại sau nhé.</p>
+          <div className="empty">
+            <p>Lộ trình {TRACK_LABELS[track]} đang được soạn. Bạn quay lại sau nhé.</p>
+            {track === DEFAULT_TRACK ? null : (
+              <Link className="btn btn-sun" href={`/roadmap?track=${DEFAULT_TRACK}`}>
+                Học lộ trình {TRACK_LABELS[DEFAULT_TRACK]}
+              </Link>
+            )}
+          </div>
         ) : (
           roadmap.levels.map(({ level, lessons }) => (
             <section key={level} className="level">

@@ -44,4 +44,10 @@ export const saveContentSchema = z.object({
 });
 export type SaveContent = z.infer<typeof saveContentSchema>;
 
+/** Submit and publish act on the version the caller saw; a newer rowVersion answers 409. */
+export const versionActionSchema = z.object({
+  rowVersion: z.number().int().nonnegative(),
+});
+export type VersionAction = z.infer<typeof versionActionSchema>;
+
 export const hasPermission = (granted: readonly Permission[], needed: Permission): boolean => granted.includes(needed);

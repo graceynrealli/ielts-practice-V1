@@ -56,10 +56,13 @@ export type CmsStore = {
   getVersion(lessonId: string, number: number): Promise<VersionRow | null>;
   /** The version gets the next number of its lesson and rowVersion 0. */
   insertVersion(v: Pick<VersionRow, "lessonId" | "status" | "content" | "authorId">): Promise<VersionRow>;
-  /** Applies the patch only if rowVersion still equals `expected`; returns null otherwise. Bumps rowVersion. */
+  /** Applies the patch only to a draft or in-review version whose rowVersion still equals `expected`; returns null otherwise. Bumps rowVersion. */
   updateVersion(lessonId: string, number: number, expected: number, patch: VersionPatch, authorId: string | null): Promise<VersionRow | null>;
-  /** One transaction: the current published version becomes superseded, this one published. */
-  publishVersion(lessonId: string, number: number, at: Date): Promise<VersionRow>;
+  /**
+   * One transaction: the current published version becomes superseded, this one published.
+   * Returns null, changing nothing, if rowVersion is no longer `expected` or the version is already published.
+   */
+  publishVersion(lessonId: string, number: number, expected: number, at: Date): Promise<VersionRow | null>;
   /** Content of every published, non-archived lesson, for the public catalog. */
   listPublished(): Promise<unknown[]>;
   /** A short fingerprint of what listPublished would return: it changes whenever that does, and reads no content. */
