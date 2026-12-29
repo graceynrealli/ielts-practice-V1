@@ -1,0 +1,55 @@
+openapi: 3.0.3
+info:
+  title: FEAT-023 safe lesson review
+  version: 0.1.0
+paths:
+  /admin/lessons/{id}/versions/{number}/submit:
+    post:
+      summary: Submit a draft for review (lesson.submit)
+      parameters:
+        - { $ref: "#/components/parameters/LessonId" }
+        - { $ref: "#/components/parameters/Number" }
+      requestBody: { $ref: "#/components/requestBodies/RowVersion" }
+      responses:
+        "200": { description: Version now in_review, with the new rowVersion }
+        "400": { description: rowVersion missing or content invalid }
+        "403": { description: Missing permission }
+        "404": { description: Unknown lesson or version }
+        "409": { description: "Stale rowVersion (body carries the latest version) or not a draft" }
+  /admin/lessons/{id}/versions/{number}/publish:
+    post:
+      summary: Publish an in_review version, or roll back to a superseded one (lesson.publish)
+      parameters:
+        - { $ref: "#/components/parameters/LessonId" }
+        - { $ref: "#/components/parameters/Number" }
+      requestBody: { $ref: "#/components/requestBodies/RowVersion" }
+      responses:
+        "200": { description: Published version }
+        "400": { description: rowVersion missing or content invalid }
+        "403": { description: "Missing permission, or the caller wrote this version and is not an admin" }
+        "404": { description: Unknown lesson or version }
+        "409": { description: "Stale rowVersion (body carries the latest version), not submitted, or already published" }
+  /admin/lessons/{id}/versions/{number}:
+    put:
+      summary: Save a draft (lesson.edit); body unchanged
+      parameters:
+        - { $ref: "#/components/parameters/LessonId" }
+        - { $ref: "#/components/parameters/Number" }
+      responses:
+        "200": { description: Saved; status is draft; caller recorded as an editor }
+        "409": { description: Stale rowVersion, or the version is published or superseded }
+components:
+  parameters:
+    LessonId: { name: id, in: path, required: true, schema: { type: string } }
+    Number: { name: number, in: path, required: true, schema: { type: integer, minimum: 1 } }
+  requestBodies:
+    RowVersion:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [rowVersion]
+            additionalProperties: false
+            properties:
+              rowVersion: { type: integer, minimum: 0 }

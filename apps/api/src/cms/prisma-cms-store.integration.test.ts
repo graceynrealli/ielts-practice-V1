@@ -23,8 +23,11 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaCmsStore (postgres)", () =>
     const saved = await store.updateVersion(id, 1, 0, { content: { title: "uno" } }, null);
     expect(saved?.rowVersion).toBe(1);
 
-    await store.publishVersion(id, 1, new Date());
-    await store.publishVersion(id, 2, new Date());
+    expect(await store.publishVersion(id, 1, 0, new Date())).toBeNull();
+    await store.publishVersion(id, 1, 1, new Date());
+    // A published version cannot be edited, even with its current rowVersion.
+    expect(await store.updateVersion(id, 1, 2, { content: { title: "late" } }, null)).toBeNull();
+    await store.publishVersion(id, 2, 0, new Date());
     expect((await store.listVersions(id)).map((v) => v.status)).toEqual(["superseded", "published"]);
     expect((await store.getLesson(id))?.publishedNumber).toBe(2);
     expect(await store.listPublished()).toContainEqual({ title: "two" });

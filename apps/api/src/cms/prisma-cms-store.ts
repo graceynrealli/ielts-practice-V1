@@ -80,17 +80,23 @@ export class PrismaCmsStore implements CmsStore, OnModuleDestroy {
     if (patch.content !== undefined) data.content = asJson(patch.content);
     if (patch.publishedAt !== undefined) data.publishedAt = patch.publishedAt;
     if (authorId !== null) data.authorId = authorId;
-    const claimed = await this.db.lessonVersion.updateMany({ where: { lessonId, number, rowVersion: expected }, data });
+    const claimed = await this.db.lessonVersion.updateMany({ where: { lessonId, number, rowVersion: expected, status: { in: ["draft", "in_review"] } }, data });
     if (claimed.count === 0) return null;
     return this.getVersion(lessonId, number);
   }
-  async publishVersion(lessonId: string, number: number, at: Date): Promise<VersionRow> {
+  async publishVersion(lessonId: string, number: number, expected: number, at: Date): Promise<VersionRow | null> {
     return this.db.$transaction(async (tx) => {
-      await tx.lessonVersion.updateMany({ where: { lessonId, status: "published" }, data: { status: "superseded", rowVersion: { increment: 1 } } });
-      const row = await tx.lessonVersion.update({
-        where: { lessonId_number: { lessonId, number } },
+      // Claim first: a concurrent save or publish changed rowVersion, and then nothing else may move.
+      const claimed = await tx.lessonVersion.updateMany({
+        where: { lessonId, number, rowVersion: expected, status: { not: "published" } },
         data: { status: "published", publishedAt: at, updatedAt: at, rowVersion: { increment: 1 } },
       });
+      if (claimed.count === 0) return null;
+      await tx.lessonVersion.updateMany({
+        where: { lessonId, status: "published", number: { not: number } },
+        data: { status: "superseded", rowVersion: { increment: 1 } },
+      });
+      const row = await tx.lessonVersion.findUniqueOrThrow({ where: { lessonId_number: { lessonId, number } } });
       await tx.lesson.update({ where: { id: lessonId }, data: { publishedNumber: number } });
       return toVersion(row);
     });

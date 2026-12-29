@@ -73,7 +73,7 @@ describe("LessonsService with a database holding an old lesson", () => {
       const store = new MemoryCmsStore();
       await store.insertLesson({ id: old.id, slug: old.slug, level: old.level, order: old.order, tracks: ["grammar", "cefr"] });
       const version = await store.insertVersion({ lessonId: old.id, status: "draft", content: old, authorId: null });
-      await store.publishVersion(old.id, version.number, new Date());
+      await store.publishVersion(old.id, version.number, version.rowVersion, new Date());
 
       const service = new LessonsService({ lessonsDir: dir } as AppConfig, store);
       await service.onModuleInit();
@@ -93,7 +93,7 @@ describe("LessonsService with a database holding an old lesson", () => {
     const store = new MemoryCmsStore();
     await store.insertLesson({ id: old.id, slug: old.slug, level: old.level, order: old.order, tracks: ["grammar", "cefr"] });
     const version = await store.insertVersion({ lessonId: old.id, status: "draft", content: old, authorId: null });
-    await store.publishVersion(old.id, version.number, new Date());
+    await store.publishVersion(old.id, version.number, version.rowVersion, new Date());
     const service = new LessonsService({ lessonsDir: dir } as AppConfig, store);
     await service.onModuleInit();
     service.onModuleDestroy();

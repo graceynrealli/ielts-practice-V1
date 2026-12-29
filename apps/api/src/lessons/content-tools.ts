@@ -47,7 +47,7 @@ export const migrateDifficulty = async (store: CmsStore): Promise<MigrateDifficu
       continue;
     }
     const version = await store.insertVersion({ lessonId: lesson.id, status: "draft", content: parsed.data, authorId: null });
-    await store.publishVersion(lesson.id, version.number, new Date());
+    await store.publishVersion(lesson.id, version.number, version.rowVersion, new Date());
     result.migrated.push(lesson.id);
   }
   return result;

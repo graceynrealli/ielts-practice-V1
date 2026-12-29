@@ -92,8 +92,10 @@ export const adminApi = {
   newDraft: async (id: string) => (await send("POST", `${lessonPath(id)}/versions`)) as VersionDto,
   save: async (id: string, number: number, content: unknown, rowVersion: number) =>
     (await send("PUT", lessonPath(id, number), { content, rowVersion })) as VersionDto,
-  submit: async (id: string, number: number) => (await send("POST", `${lessonPath(id, number)}/submit`)) as VersionDto,
-  publish: async (id: string, number: number) => (await send("POST", `${lessonPath(id, number)}/publish`)) as VersionDto,
+  submit: async (id: string, number: number, rowVersion: number) =>
+    (await send("POST", `${lessonPath(id, number)}/submit`, { rowVersion })) as VersionDto,
+  publish: async (id: string, number: number, rowVersion: number) =>
+    (await send("POST", `${lessonPath(id, number)}/publish`, { rowVersion })) as VersionDto,
   archive: async (id: string) => void (await send("POST", `${lessonPath(id)}/archive`)),
   users: async () => (await send("GET", "users")) as AdminUser[],
   roles: async () => (await send("GET", "roles")) as AdminRole[],

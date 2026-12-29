@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { adminApi, Conflict, ValidationFailed, type VersionDto } from "../../lib/admin-api";
 import {
   LEVELS, TRACKS, blankExercise, blankLesson, difficultyGroups, draftIssues, isPublishBlocked, move, prefillDifficulty, PUBLISH_BLOCKED_TEXT,
-  removeAt, replaceAt, EXERCISE_TYPES, previewLevels, unconfirmedBlockText, unconfirmedLevels,
+  removeAt, replaceAt, EXERCISE_TYPES, previewLevels, unconfirmedBlockText, unconfirmedLevels, publishState,
 } from "../../lib/lesson-draft";
 import { SectionView } from "../lesson-sections";
 import { PracticeShell } from "../practice/practice-shell";
@@ -133,6 +133,7 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
 
   const issues = useMemo(() => [...draftIssues(draft), ...serverIssues], [draft, serverIssues]);
   const status = loaded?.current.status;
+  const publishing = status === "draft" || status === "in_review" ? publishState(status, unsaved) : null;
 
   const change = (next: Lesson) => {
     setDraft(next);
@@ -189,11 +190,16 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
     return true;
   };
 
-  const withSaved = (step: (id: string, number: number) => Promise<unknown>, okText: string) => () => run(async () => {
+  const withSaved = (step: (id: string, number: number, rowVersion: number) => Promise<unknown>, okText: string) => () => run(async () => {
     if (!loaded || lessonId === null) return;
-    if (unsaved) await adminApi.save(lessonId, loaded.current.number, draft, loaded.current.rowVersion);
     const number = loaded.current.number;
-    const result = await step(lessonId, number);
+    let { rowVersion } = loaded.current;
+    if (unsaved) {
+      ({ rowVersion } = await adminApi.save(lessonId, number, draft, rowVersion));
+      // Pick up the saved version now, so a refused step does not leave the editor on a stale rowVersion.
+      await reload(lessonId, number);
+    }
+    const result = await step(lessonId, number, rowVersion);
     const resultNumber = typeof result === "object" && result !== null && "number" in result && typeof result.number === "number" ? result.number : number;
     await reload(lessonId, resultNumber);
     setNotice({ kind: "ok", text: okText });
@@ -240,8 +246,11 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
           {editable && status === "draft" && canSubmit && (
             <button type="button" className="btn btn-secondary" disabled={busy || issues.length > 0} onClick={() => { if (!blockedByUnconfirmed("submit")) void withSaved(adminApi.submit, "Đã gửi duyệt.")(); }}>Gửi duyệt</button>
           )}
-          {lessonId !== null && (status === "draft" || status === "in_review") && canPublish && (
-            <button type="button" className="btn" disabled={busy || issues.length > 0} onClick={() => { if (!blockedByUnconfirmed("publish")) void withSaved(adminApi.publish, "Đã xuất bản. Học viên thấy ngay.")(); }}>Xuất bản</button>
+          {lessonId !== null && publishing && canPublish && (
+            <>
+              <button type="button" className="btn" disabled={busy || issues.length > 0 || !publishing.enabled} onClick={() => { if (!blockedByUnconfirmed("publish")) void withSaved(adminApi.publish, "Đã xuất bản. Học viên thấy ngay.")(); }}>Xuất bản</button>
+              {publishing.hint && <span className="muted">{publishing.hint}</span>}
+            </>
           )}
           {lessonId !== null && (status === "published" || status === "superseded") && canEdit && (
             <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => void newDraft()}>Sửa (tạo bản nháp mới)</button>
