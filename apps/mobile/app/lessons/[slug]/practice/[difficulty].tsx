@@ -8,7 +8,7 @@ import { SaveNotice } from "../../../../components/practice/save-notice";
 import { PracticeShell, type FinishedRun } from "../../../../components/practice/practice-shell";
 import { GameButton } from "../../../../components/practice/game-button";
 import { ErrorView, LoadingView, MessageView } from "../../../../components/state-view";
-import { colors, game } from "../../../../components/theme";
+import { game } from "../../../../components/theme";
 import { api } from "../../../../lib/api";
 import { parseDifficulty } from "../../../../lib/difficulty-view";
 import { finishInputFor } from "../../../../lib/save-result";
@@ -72,7 +72,7 @@ export default function PracticeLevelScreen() {
   const title = difficulty ? `Mức ${DIFFICULTY_LABEL[difficulty]}` : "Luyện tập";
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: ready ? game.bg : colors.bg }} edges={ready ? ["top", "left", "right", "bottom"] : ["left", "right", "bottom"]}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: game.bg }} edges={ready ? ["top", "left", "right", "bottom"] : ["left", "right", "bottom"]}>
       <Stack.Screen options={{ headerShown: !ready, title, headerBackTitle: "Chọn mức" }} />
       {state.status === "loading" && <ScrollView><LoadingView label="Đang tải bài tập..." /></ScrollView>}
       {state.status === "error" && <ScrollView><ErrorView message="Không tải được bài tập." onRetry={retry} /></ScrollView>}

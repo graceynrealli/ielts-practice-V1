@@ -33,9 +33,9 @@ export function LevelIntro({ exercise, levelIndex, levelCount }: Props) {
 const styles = StyleSheet.create({
   box: { alignItems: "center", gap: 12, paddingVertical: 12 },
   cap: { fontSize: 14, fontWeight: "900", letterSpacing: 1, color: game.skyDark },
-  title: { fontSize: 26, fontWeight: "900", color: game.ink, textAlign: "center" },
+  title: { fontSize: 28, lineHeight: 36, fontWeight: "800", color: game.ink, textAlign: "center" },
   sub: { fontSize: 17, fontWeight: "600", color: game.muted, textAlign: "center" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "center" },
-  chip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12, borderWidth: 2, borderColor: game.line, backgroundColor: game.card },
+  chip: { paddingHorizontal: 14, paddingVertical: 6, borderRadius: 999, borderWidth: 2, borderColor: game.line, backgroundColor: game.card },
   chipText: { fontSize: 15, fontWeight: "900", color: game.ink },
 });

@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { Text, TextInput } from "../text";
 import { InlineText } from "../inline-text";
 import { GameButton } from "./game-button";
-import { EDGE, GAME_TOUCH, game } from "../theme";
+import { EDGE, GAME_TOUCH, game, radius } from "../theme";
 import { TapItem } from "./tap-item";
 import { Chip, shared } from "./ui";
 
@@ -34,8 +34,10 @@ function ChoiceInput({ exercise, itemIndex, locked, onChange }: SubProps<Of<"cho
   const item = exercise.items[itemIndex];
   const [picked, setPicked] = useState<number | null>(null);
   if (!item) return null;
+  // Short answers sit two per row like the design; long ones keep a full-width row each.
+  const grid = item.options.every((o) => o.length <= 16);
   return (
-    <View accessibilityRole="radiogroup" accessibilityLabel="Chọn một đáp án" style={styles.options}>
+    <View accessibilityRole="radiogroup" accessibilityLabel="Chọn một đáp án" style={[styles.options, grid && styles.optionsGrid]}>
       {item.options.map((option, index) => {
         const selected = picked === index;
         const status = locked ? (index === item.answer ? "right" : selected ? "wrong" : null) : null;
@@ -44,6 +46,7 @@ function ChoiceInput({ exercise, itemIndex, locked, onChange }: SubProps<Of<"cho
             key={index}
             style={({ pressed }) => [
               styles.option,
+              grid && styles.optionGrid,
               selected && !locked && styles.optionPicked,
               status === "right" && styles.optionRight,
               status === "wrong" && styles.optionWrong,
@@ -58,12 +61,12 @@ function ChoiceInput({ exercise, itemIndex, locked, onChange }: SubProps<Of<"cho
               onChange({ type: "choice", index });
             }}
           >
-            <View style={[styles.key, selected && !locked && styles.keyPicked]}>
-              <Text style={[styles.keyText, selected && !locked && styles.keyTextPicked]}>
-                {status === "right" ? "✓" : status === "wrong" ? "✗" : String.fromCharCode(65 + index)}
+            <Text style={[styles.optionText, selected && !locked && styles.optionTextPicked]}>{option}</Text>
+            {status ? (
+              <Text style={[styles.mark, { color: status === "right" ? game.mintInk : game.redInk }]}>
+                {status === "right" ? "✓" : "✗"}
               </Text>
-            </View>
-            <Text style={styles.optionText}>{option}</Text>
+            ) : null}
           </Pressable>
         );
       })}
@@ -249,28 +252,29 @@ export function ItemInput({ exercise, itemIndex, locked, onChange }: Props) {
 }
 
 const styles = StyleSheet.create({
-  options: { gap: 10 },
+  options: { gap: 12 },
+  optionsGrid: { flexDirection: "row", flexWrap: "wrap" },
   option: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
-    minHeight: GAME_TOUCH + 2,
+    justifyContent: "center",
+    gap: 8,
+    minHeight: GAME_TOUCH + 6,
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderWidth: 2,
     borderBottomWidth: EDGE,
     borderColor: game.line,
-    borderRadius: 16,
+    borderRadius: radius.card + 4,
     backgroundColor: game.card,
   },
+  optionGrid: { flexBasis: "47%", flexGrow: 1 },
   optionPicked: { borderColor: game.sky, backgroundColor: game.skySoft },
   optionRight: { borderColor: game.mint, backgroundColor: game.mintSoft },
   optionWrong: { borderColor: game.red, backgroundColor: game.redSoft },
   optionPressed: { borderBottomWidth: 2, marginTop: EDGE - 2 },
-  key: { width: 32, height: 32, borderRadius: 10, borderWidth: 2, borderColor: game.line, alignItems: "center", justifyContent: "center" },
-  keyPicked: { backgroundColor: game.sky, borderColor: game.sky },
-  keyText: { fontSize: 15, fontWeight: "900", color: game.muted },
-  keyTextPicked: { color: "#06203a" },
-  optionText: { flex: 1, fontSize: 19, fontWeight: "800", color: game.ink },
-  answerLine: { minHeight: GAME_TOUCH, padding: 8, borderWidth: 2, borderStyle: "dashed", borderColor: game.line, borderRadius: 16 },
+  mark: { fontSize: 20, fontWeight: "900" },
+  optionText: { flexShrink: 1, fontSize: 21, fontWeight: "800", color: game.ink, textAlign: "center" },
+  optionTextPicked: { color: game.skyDark },
+  answerLine: { minHeight: GAME_TOUCH + 8, padding: 10, borderWidth: 2, borderStyle: "dashed", borderColor: game.lineDark, borderRadius: radius.card + 4, backgroundColor: game.card, alignItems: "center" },
 });

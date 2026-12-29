@@ -8,7 +8,7 @@ import { RESULT_BUTTON_LABEL, resultButtons, verdictText, type ResultButton } fr
 import { scoreLine, timedOutCount } from "../../lib/practice-view";
 import { xpLine, type XpReceipt } from "../../lib/xp-view";
 import { InlineText } from "../inline-text";
-import { game } from "../theme";
+import { game, radius } from "../theme";
 import { GameButton } from "./game-button";
 import { Mascot } from "./mascot";
 
@@ -38,7 +38,7 @@ export function ResultView({ exercises, state, firstRun, difficulty, xp }: Props
   const xpText = xpLine({ passed, retry: retrying }, xp);
   return (
     <View style={styles.box}>
-      <Mascot mood={passed ? "cheer" : "sad"} size={130} />
+      <View style={[styles.halo, passed ? styles.haloPass : styles.haloFail]}><Mascot mood={passed ? "cheer" : "sad"} size={120} /></View>
       <Text style={styles.title} accessibilityRole="header">
         {retrying ? "Kết quả làm lại câu sai" : passed ? `Xong mức ${DIFFICULTY_LABEL[difficulty]}!` : "Gần được rồi!"}
       </Text>
@@ -152,7 +152,7 @@ export function ResultActions({ state, firstRun, hasNext, onRetryWrong, onRestar
 
 const styles = StyleSheet.create({
   box: { gap: 12, alignItems: "center" },
-  title: { fontSize: 30, fontWeight: "900", color: game.ink, textAlign: "center" },
+  title: { fontSize: 28, lineHeight: 36, fontWeight: "800", color: game.ink, textAlign: "center" },
   pill: { paddingHorizontal: 18, paddingVertical: 6, borderRadius: 999 },
   pass: { backgroundColor: game.mintSoft },
   fail: { backgroundColor: game.redSoft },
@@ -161,14 +161,23 @@ const styles = StyleSheet.create({
   xpGain: { backgroundColor: game.sunSoft, borderWidth: 2, borderColor: game.sun },
   xpText: { fontSize: 16, fontWeight: "800", color: game.muted, textAlign: "center" },
   xpTextGain: { fontSize: 24, fontWeight: "900", color: game.sunInk },
-  stats: { flexDirection: "row", gap: 10, alignSelf: "stretch" },
-  stat: { flex: 1, borderWidth: 2, borderColor: game.line, borderRadius: 16, overflow: "hidden", backgroundColor: game.card },
-  statHead: { fontSize: 12, fontWeight: "900", letterSpacing: 1, color: "#ffffff", textAlign: "center", paddingVertical: 4 },
-  statValue: { fontSize: 22, fontWeight: "900", color: game.ink, textAlign: "center", paddingVertical: 10 },
+  halo: { width: 160, height: 160, borderRadius: 80, borderWidth: 2, alignItems: "center", justifyContent: "center" },
+  haloPass: { backgroundColor: game.mintSoft, borderColor: game.line },
+  haloFail: { backgroundColor: game.redSoft, borderColor: game.line },
+  stats: { flexDirection: "row", gap: 12, alignSelf: "stretch" },
+  stat: {
+    flex: 1, alignItems: "center", gap: 6, paddingVertical: 14, paddingHorizontal: 6, borderWidth: 2, borderBottomWidth: 4,
+    borderColor: game.line, borderRadius: radius.button, backgroundColor: game.card,
+  },
+  statHead: {
+    fontSize: 12, fontWeight: "900", letterSpacing: 1, color: "#ffffff", textAlign: "center", paddingVertical: 3, paddingHorizontal: 10,
+    borderRadius: 999, overflow: "hidden",
+  },
+  statValue: { fontSize: 26, fontWeight: "900", color: game.ink, textAlign: "center" },
   sub: { fontSize: 16, fontWeight: "700", color: game.muted, textAlign: "center" },
   list: { alignSelf: "stretch", gap: 8 },
   heading: { fontSize: 20, fontWeight: "900", color: game.ink },
-  card: { borderWidth: 2, borderRadius: 16, padding: 12, gap: 4, alignSelf: "stretch" },
+  card: { borderWidth: 2, borderBottomWidth: 4, borderRadius: radius.button, padding: 12, gap: 4, alignSelf: "stretch" },
   cardRight: { borderColor: game.mint, backgroundColor: game.mintSoft },
   cardWrong: { borderColor: game.red, backgroundColor: game.redSoft },
   cardHead: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", gap: 8 },
