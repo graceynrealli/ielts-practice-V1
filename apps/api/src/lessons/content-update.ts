@@ -56,7 +56,7 @@ export const updateFromFiles = async (
     }
     if (!options.dryRun) {
       const version = await store.insertVersion({ lessonId: file.id, status: "draft", content: file, authorId: null });
-      await store.publishVersion(file.id, version.number, new Date());
+      await store.publishVersion(file.id, version.number, version.rowVersion, new Date());
     }
     result.updated.push({ id: file.id, from, to: file.version });
   }
