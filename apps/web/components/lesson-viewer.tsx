@@ -7,6 +7,7 @@ import { buildSteps, initialStepState, parseStepHash, stepFraction, stepHash, st
 import { SectionView } from "./lesson-sections";
 import { LessonStepper } from "./lesson-stepper";
 import { Mascot } from "./practice/mascot";
+import "./roadmap.css";
 
 export interface PracticeInfo {
   levels: number;
@@ -69,7 +70,7 @@ export const LessonViewer = ({ slug, title, levelLabel, sections, practice }: Pr
 
   return (
     <article className="les-page">
-      <Link href="/roadmap" className="stat-chip back">← Lộ trình</Link>
+      <Link href="/roadmap" className="back-link">← Lộ trình</Link>
       <header className="les-head">
         <Mascot mood="happy" size={64} />
         <div>

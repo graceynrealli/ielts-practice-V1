@@ -12,6 +12,7 @@ import { HistoryList } from "./history-list";
 import { LevelProgressList } from "./level-progress-list";
 import { StatCards, XpByDifficulty } from "./stat-cards";
 import { useMeData } from "./use-me-data";
+import "../roadmap.css";
 
 /** `roadmap` is null when the server could not load it: the blocks that need it show the error state. */
 export const MeView = ({ roadmap }: { roadmap: Roadmap | null }) => {
