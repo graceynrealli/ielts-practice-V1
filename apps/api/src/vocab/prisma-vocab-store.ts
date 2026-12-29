@@ -1,7 +1,7 @@
 import { Injectable, OnModuleDestroy } from "@nestjs/common";
 import { Prisma, PrismaClient, type VocabItem } from "@prisma/client";
 import { vocabLevelSchema, vocabStatusSchema, type VocabLevel } from "@ielts/shared";
-import type { VocabFilter, VocabRow, VocabStore } from "./vocab-store";
+import { vocabAudit, type NewVocabRow, type VocabAction, type VocabExpected, type VocabFilter, type VocabPatch, type VocabRow, type VocabStore } from "./vocab-store";
 
 const toRow = (item: VocabItem): VocabRow => ({
   id: item.id,
@@ -16,6 +16,8 @@ const toRow = (item: VocabItem): VocabRow => ({
   rowVersion: item.rowVersion,
   updatedAt: item.updatedAt,
 });
+
+const isDuplicate = (error: unknown): boolean => error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002";
 
 /** Prisma passes `%` and `_` through to LIKE, so the search text is escaped first. */
 const literal = (text: string): string => text.replace(/[\\%_]/g, "\\$&");
@@ -51,6 +53,37 @@ export class PrismaVocabStore implements VocabStore, OnModuleDestroy {
   async get(id: string): Promise<VocabRow | null> {
     const item = await this.db.vocabItem.findUnique({ where: { id } });
     return item ? toRow(item) : null;
+  }
+
+  async create({ topic, ...word }: NewVocabRow, actorId: string): Promise<{ row: VocabRow } | { existingId: string }> {
+    try {
+      return await this.db.$transaction(async (tx) => {
+        const row = toRow(await tx.vocabItem.create({ data: { ...word, topicKey: topic, wordLength: word.word.length, status: "draft" } }));
+        await tx.auditLog.create({ data: vocabAudit("vocab.create", actorId, null, row) });
+        return { row };
+      });
+    } catch (error) {
+      // The unique index on `word` decides, so two requests at once cannot both create it.
+      const existing = isDuplicate(error) ? await this.db.vocabItem.findUnique({ where: { word: word.word }, select: { id: true } }) : null;
+      if (!existing) throw error;
+      return { existingId: existing.id };
+    }
+  }
+
+  async change(id: string, expected: VocabExpected, { topic, ...patch }: VocabPatch, actorId: string, action: VocabAction): Promise<VocabRow | null> {
+    return this.db.$transaction(async (tx) => {
+      // Read for the audit row only; the write below carries the checks.
+      const found = await tx.vocabItem.findUnique({ where: { id } });
+      if (!found || found.rowVersion !== expected.rowVersion) return null;
+      const { count } = await tx.vocabItem.updateMany({
+        where: { id, rowVersion: expected.rowVersion, status: { in: [...expected.statuses] } },
+        data: { ...patch, ...(topic ? { topicKey: topic } : {}), rowVersion: { increment: 1 } },
+      });
+      if (count === 0) return null;
+      const after = toRow(await tx.vocabItem.findUniqueOrThrow({ where: { id } }));
+      await tx.auditLog.create({ data: vocabAudit(action, actorId, toRow(found), after) });
+      return after;
+    });
   }
 
   async countPublishedByLevel(): Promise<Partial<Record<VocabLevel, number>>> {

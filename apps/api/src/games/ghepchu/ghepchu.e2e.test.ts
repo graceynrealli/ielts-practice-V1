@@ -162,6 +162,16 @@ describe("ghép chữ API", () => {
     await solve(again);
     expect((await complete(again)).ghepchu).toMatchObject({ added: 0 });
   });
+  it("finishes a running ván after a word is hidden, and never deals that word again", async () => {
+    const r = await deal();
+    const hidden = r.puzzles[0]!.word;
+    for (const i of [0, 1]) await fail(r, i, 1);
+    games.hide(pool.find((w) => w.word === hidden)!.id);
+    await solve(r);
+    expect(await complete(r)).toMatchObject({ completed: true, wordsTotal: 10 });
+    const review = await deal({ reviewOf: r.roundId });
+    expect(review.puzzles.map((p) => p.word)).toEqual([r.puzzles[1]!.word]);
+  });
   it("has nothing to review after a clean ván, and rejects an unfinished or foreign one", async () => {
     const r = await deal();
     expect((await post("/rounds", { game: "ghepchu", reviewOf: r.roundId })).status).toBe(404);

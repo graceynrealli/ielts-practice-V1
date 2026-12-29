@@ -6,8 +6,8 @@ import { CMS_STORE, type CmsStore } from "./cms-store";
 
 const PERMISSION_KEY = "required-permission";
 
-/** The handler needs this permission. A handler with no decorator is refused, so a forgotten one fails closed. */
-export const RequirePermission = (permission: Permission) => SetMetadata(PERMISSION_KEY, permission);
+/** The handler needs all of these permissions. A handler with no decorator is refused, so a forgotten one fails closed. */
+export const RequirePermission = (...permissions: [Permission, ...Permission[]]) => SetMetadata(PERMISSION_KEY, permissions);
 /** The handler only needs a signed-in user. */
 export const AnySignedInUser = () => SetMetadata(PERMISSION_KEY, "any");
 
@@ -20,12 +20,13 @@ export class PermissionGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const needed = this.reflector.get<Permission | "any" | undefined>(PERMISSION_KEY, context.getHandler());
+    const needed = this.reflector.get<Permission[] | "any" | undefined>(PERMISSION_KEY, context.getHandler());
     if (needed === undefined) throw new ForbiddenException();
     if (needed === "any") return true;
     const { userId } = context.switchToHttp().getRequest<AuthedRequest>();
     if (!userId) throw new ForbiddenException();
-    if (!hasPermission(await this.cms.permissionsOf(userId), needed)) throw new ForbiddenException();
+    const granted = await this.cms.permissionsOf(userId);
+    if (!needed.every((permission) => hasPermission(granted, permission))) throw new ForbiddenException();
     return true;
   }
 }

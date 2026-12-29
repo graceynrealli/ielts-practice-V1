@@ -12,8 +12,15 @@ export class MemoryGamesStore implements GamesStore {
 
   constructor(private readonly words: GameWord[]) {}
 
+  private readonly hidden = new Set<string>();
+
+  /** Takes a word out of new deals, as hiding it in /admin does; getWordsByIds still finds it. */
+  hide(wordId: string): void {
+    this.hidden.add(wordId);
+  }
+
   async listPublishedWords(): Promise<GameWord[]> {
-    return [...this.words];
+    return this.words.filter((w) => !this.hidden.has(w.id));
   }
 
   async getWordsByIds(ids: readonly string[]): Promise<GameWord[]> {

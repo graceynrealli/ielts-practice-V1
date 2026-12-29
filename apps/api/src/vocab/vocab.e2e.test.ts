@@ -37,7 +37,7 @@ describe("admin vocabulary api (read)", () => {
     process.env["LESSONS_DIR"] = join(__dirname, "../../../../content/lessons");
     store = new MemoryStore();
     cms = new MemoryCmsStore(store);
-    vocab = new MemoryVocabStore(store);
+    vocab = new MemoryVocabStore(store, cms);
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
       .overrideProvider(STORE).useValue(store)
       .overrideProvider(CMS_STORE).useValue(cms)
