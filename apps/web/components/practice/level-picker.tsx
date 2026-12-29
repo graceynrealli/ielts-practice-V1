@@ -2,6 +2,7 @@
 
 import { DIFFICULTY_LABEL, levelStatusOf, type Difficulty, type DifficultySummary, type LevelState, type LevelStatus } from "@ielts/shared";
 import Link from "next/link";
+import "./practice.css";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { cardLabel, levelHref, nextCardIndex, STATUS_GLYPH, STATUS_TEXT } from "../../lib/practice-level";
 import { currentXpConfig, fetchXpConfigFromBff, loadXpConfig } from "../../lib/xp-config";

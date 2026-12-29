@@ -1,5 +1,6 @@
 import { DIFFICULTY_LABEL, isPassed, scoreOf, type Difficulty, type Exercise } from "@ielts/shared";
 import Link from "next/link";
+import "./practice.css";
 import { lessonHref, levelButtonText, levelHref, pickerHref, RESULT_BUTTON_TEXT, resultPlan, type ResultButton } from "../../lib/practice-level";
 import { NO_XP_LINE, xpLineText, type XpLine } from "../../lib/xp-line";
 import { InlineText } from "../inline-text";
