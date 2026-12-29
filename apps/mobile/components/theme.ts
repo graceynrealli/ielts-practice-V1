@@ -51,7 +51,7 @@ export const game = {
   onRed: "#2b0705",
 };
 
-export const radius = { button: 18, card: 16, pill: 999 };
+export const radius = { button: 18, card: 20, pill: 999 };
 /** Game buttons and answer rows are at least this high (dp). */
 export const GAME_TOUCH = 56;
 /** Smallest tap target for secondary controls (dp), from the shared design tokens. */

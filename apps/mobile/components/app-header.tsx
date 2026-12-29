@@ -5,10 +5,9 @@ import { Text } from "./text";
 import { useSession } from "../lib/session";
 import { useStreakBlock, useXpBlock } from "../lib/use-progress";
 import { xpChipLabel, xpChipText } from "../lib/xp-view";
-import { Mascot } from "./practice/mascot";
 import { game } from "./theme";
 
-/** Orange-on-white chip "🔥 4". Renders nothing without a streak. */
+/** White chip "🔥 4". Renders nothing without a streak. */
 export function StreakChip({ days }: { days: number }) {
   const label = streakLabel(days);
   if (!label) return null;
@@ -29,7 +28,7 @@ export function HeaderStreak() {
 /** Sun-coloured chip "120 XP". Always shows a number, "0 XP" included; read aloud as "Tổng 120 điểm XP" (AC43, AC48). */
 export function XpChip({ total }: { total: number }) {
   return (
-    <View style={styles.chip} accessible accessibilityRole="summary" accessibilityLabel={xpChipLabel(total)}>
+    <View style={[styles.chip, styles.xpChip]} accessible accessibilityRole="summary" accessibilityLabel={xpChipLabel(total)}>
       <Text style={styles.star} importantForAccessibility="no">⭐</Text>
       <Text style={styles.xp} importantForAccessibility="no">{xpChipText(total)}</Text>
     </View>
@@ -70,7 +69,9 @@ export function HeaderStats() {
 export function HeaderBrand() {
   return (
     <View style={styles.brand} accessible accessibilityRole="header" accessibilityLabel="IELTS Practice">
-      <Mascot mood="happy" size={36} decorative />
+      <View style={styles.tile} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+        <View style={styles.leaf} />
+      </View>
       <Text style={styles.name} importantForAccessibility="no">IELTS Practice</Text>
     </View>
   );
@@ -78,18 +79,31 @@ export function HeaderBrand() {
 
 const styles = StyleSheet.create({
   brand: { flexDirection: "row", alignItems: "center", gap: 8, paddingLeft: 16 },
-  name: { fontSize: 20, fontWeight: "900", color: game.mintInk },
+  tile: {
+    width: 32,
+    height: 32,
+    borderRadius: 10,
+    backgroundColor: game.mint,
+    borderBottomWidth: 3,
+    borderBottomColor: game.mintDark,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  leaf: { width: 14, height: 14, borderTopLeftRadius: 9, borderBottomRightRadius: 9, borderTopRightRadius: 2, borderBottomLeftRadius: 2, borderWidth: 2, borderColor: "#ffffff" },
+  name: { fontSize: 20, fontWeight: "900", color: game.ink },
   chip: {
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
     minHeight: 40,
     paddingHorizontal: 12,
-    borderRadius: 14,
+    borderRadius: 999,
     borderWidth: 2,
+    borderBottomWidth: 3,
     borderColor: game.line,
     backgroundColor: game.card,
   },
+  xpChip: { backgroundColor: game.sunSoft, borderColor: game.sun },
   flame: { fontSize: 18 },
   stats: { flexDirection: "row", alignItems: "center", gap: 8, marginRight: 16 },
   star: { fontSize: 16 },

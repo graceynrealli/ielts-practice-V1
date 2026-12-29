@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderBottomWidth: 4,
     borderColor: game.line,
-    borderRadius: 18,
+    borderRadius: 20,
     padding: 14,
     gap: 8,
   },
