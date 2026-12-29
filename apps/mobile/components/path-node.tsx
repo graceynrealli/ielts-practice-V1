@@ -14,6 +14,8 @@ const FILL: Record<NodeState, { bg: string; edge: string; ink: string }> = {
   current: { bg: game.sun, edge: game.sunDark, ink: game.onSun },
   todo: { bg: game.line, edge: game.lineDark, ink: game.muted },
 };
+/** Gold ring around the current node. */
+const RING = 8;
 
 interface Props {
   state: NodeState;
@@ -30,12 +32,12 @@ interface Props {
   onPress: () => void;
 }
 
-/** A small closed book drawn with Views, for lessons not started yet. */
-function BookGlyph({ color }: { color: string }) {
+/** A small padlock drawn with Views, for lessons not started yet. */
+function LockGlyph({ color }: { color: string }) {
   return (
-    <View style={styles.book}>
-      <View style={[styles.page, { backgroundColor: color, borderTopLeftRadius: 6, borderBottomLeftRadius: 4 }]} />
-      <View style={[styles.page, { backgroundColor: color, borderTopRightRadius: 6, borderBottomRightRadius: 4 }]} />
+    <View style={styles.lock}>
+      <View style={[styles.shackle, { borderColor: color }]} />
+      <View style={[styles.lockBody, { backgroundColor: color }]} />
     </View>
   );
 }
@@ -80,6 +82,7 @@ export function PathNode({ state, title, detail, badge = null, bubble, offset, a
       {({ pressed }) => (
         <>
           <View style={styles.nodeBox}>
+            {current ? <View style={styles.ring} pointerEvents="none" /> : null}
             <View
               style={[
                 styles.node,
@@ -88,8 +91,8 @@ export function PathNode({ state, title, detail, badge = null, bubble, offset, a
               ]}
             >
               {state === "done" ? <Text style={[styles.glyph, { color: f.ink }]}>✓</Text> : null}
-              {current ? <Text style={[styles.glyph, { color: f.ink }]}>★</Text> : null}
-              {state === "todo" ? <BookGlyph color={f.ink} /> : null}
+              {current ? <Text style={[styles.glyph, { color: f.ink }]}>▶</Text> : null}
+              {state === "todo" ? <LockGlyph color={f.ink} /> : null}
             </View>
             {current ? <Bubble text={bubble} /> : null}
             {current ? (
@@ -119,9 +122,31 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   glyph: { fontSize: 36, fontWeight: "900", lineHeight: 42, includeFontPadding: false },
-  book: { flexDirection: "row", gap: 2 },
-  page: { width: 13, height: 22 },
-  name: { marginTop: 10, maxWidth: 190, fontSize: 15, fontWeight: "800", color: game.ink, textAlign: "center" },
+  ring: {
+    position: "absolute",
+    top: -RING,
+    left: -RING,
+    right: -RING,
+    bottom: -RING + NODE_EDGE,
+    borderRadius: (NODE_WIDTH + RING * 2) / 2,
+    backgroundColor: game.sunSoft,
+  },
+  lock: { alignItems: "center" },
+  shackle: { width: 16, height: 14, borderWidth: 4, borderBottomWidth: 0, borderTopLeftRadius: 8, borderTopRightRadius: 8 },
+  lockBody: { width: 26, height: 18, borderRadius: 5 },
+  name: {
+    marginTop: 10,
+    maxWidth: 220,
+    paddingHorizontal: 14,
+    paddingVertical: 4,
+    borderRadius: 999,
+    overflow: "hidden",
+    backgroundColor: game.card,
+    fontSize: 15,
+    fontWeight: "800",
+    color: game.ink,
+    textAlign: "center",
+  },
   detail: { fontSize: 14, fontWeight: "700", color: game.muted, textAlign: "center" },
   badge: {
     marginTop: 2,
@@ -139,12 +164,12 @@ const styles = StyleSheet.create({
   bubble: {
     backgroundColor: game.card,
     borderWidth: 2,
-    borderColor: game.line,
-    borderRadius: 12,
-    paddingHorizontal: 12,
+    borderColor: game.sun,
+    borderRadius: 999,
+    paddingHorizontal: 14,
     paddingVertical: 3,
   },
-  bubbleText: { fontSize: 14, fontWeight: "900", color: game.mintInk },
+  bubbleText: { fontSize: 14, fontWeight: "800", color: game.brown },
   bubbleTip: {
     width: 0,
     height: 0,
@@ -153,6 +178,6 @@ const styles = StyleSheet.create({
     borderTopWidth: 8,
     borderLeftColor: "transparent",
     borderRightColor: "transparent",
-    borderTopColor: game.line,
+    borderTopColor: game.sun,
   },
 });

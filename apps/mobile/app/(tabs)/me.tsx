@@ -65,6 +65,6 @@ export default function MeScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: game.bg },
   content: { padding: 16, gap: 14, paddingBottom: 32 },
-  title: { fontSize: 26, fontWeight: "900", color: game.ink },
+  title: { fontSize: 28, lineHeight: 36, fontWeight: "800", color: game.ink },
   muted: { fontSize: 16, fontWeight: "600", color: game.muted },
 });

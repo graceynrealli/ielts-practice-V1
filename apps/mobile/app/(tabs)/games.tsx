@@ -49,8 +49,8 @@ export default function GamesScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: game.bg },
   content: { padding: 16, gap: 12 },
-  title: { fontSize: 28, fontWeight: "900", color: game.ink },
-  card: { gap: 10, padding: 16, borderBottomWidth: 5 },
+  title: { fontSize: 28, lineHeight: 36, fontWeight: "800", color: game.ink },
+  card: { gap: 10, padding: 16, borderRadius: 20, borderBottomWidth: 5 },
   name: { fontSize: 20, fontWeight: "900", color: game.ink },
   body: { fontSize: 16, fontWeight: "700", color: game.muted },
 });
