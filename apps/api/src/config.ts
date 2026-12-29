@@ -13,6 +13,8 @@ export type AppConfig = {
   /** Admin account kept in step with ADMIN_USERNAME + ADMIN_PASSWORD_HASH on every start; null = password login has no bootstrap. */
   adminLogin: { username: string; passwordHash: string } | null;
   webOrigin: string;
+  /** Online Ghép chữ duel (FEAT-024); off unless DUEL_ENABLED=true. */
+  duelEnabled: boolean;
   accessTtlSeconds: number;
   refreshTtlSeconds: number;
 };
@@ -71,6 +73,7 @@ export const loadConfig = (env: Env = process.env): AppConfig => {
     adminLogin: parseAdminLogin(env),
     lessonsDir: resolveLessonsDir(env),
     webOrigin: env["WEB_ORIGIN"] ?? "http://localhost:3000",
+    duelEnabled: env["DUEL_ENABLED"] === "true",
     accessTtlSeconds: 15 * 60,
     refreshTtlSeconds: 30 * 24 * 60 * 60,
   };

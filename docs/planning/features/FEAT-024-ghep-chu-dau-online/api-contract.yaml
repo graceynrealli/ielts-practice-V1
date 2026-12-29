@@ -1,0 +1,145 @@
+openapi: 3.0.3
+info:
+  title: FEAT-024 Ghép chữ đấu online
+  version: 0.1.0
+  description: >
+    HTTP cho phòng và vé; Socket.IO (namespace /duel) cho trận. Web gọi HTTP qua /api/games/... như hiện nay.
+    Mọi endpoint yêu cầu Bearer token. DUEL_ENABLED=false thì /games/duel/config trả enabled=false, mọi endpoint khác ở đây trả 404.
+security: [{ bearer: [] }]
+paths:
+  /games/duel/config:
+    get:
+      responses:
+        "200": { content: { application/json: { schema: { type: object, required: [enabled], properties: { enabled: { type: boolean } } } } } }
+  /games/duel/ticket:
+    post:
+      summary: Vé một lần, sống 60 giây, để mở socket
+      responses:
+        "201": { content: { application/json: { schema: { type: object, required: [ticket, expiresAt], properties: { ticket: { type: string }, expiresAt: { type: string, format: date-time } } } } } }
+  /games/duel/rooms:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [size]
+              properties:
+                topic: { type: string, description: bỏ trống là trộn chủ đề }
+                size: { type: integer, enum: [10, 15, 20] }
+      responses:
+        "201": { content: { application/json: { schema: { $ref: "#/components/schemas/RoomRef" } } } }
+        "409": { description: "ALREADY_IN_ROOM | NOT_ENOUGH_WORDS" }
+  /games/duel/rooms/join:
+    post:
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [code], properties: { code: { type: string, pattern: "^[A-HJ-NP-Z2-9]{6}$" } } } } } }
+      responses:
+        "200": { content: { application/json: { schema: { $ref: "#/components/schemas/RoomRef" } } } }
+        "404": { description: "ROOM_NOT_FOUND (cũng dùng khi bị chặn, hết hạn)" }
+        "409": { description: "ROOM_FULL | ALREADY_IN_ROOM" }
+        "429": { description: "quá 10 lần thử sai mỗi phút, tính theo tài khoản" }
+  /games/duel/reports:
+    post:
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [matchId, block], properties: { matchId: { type: string, format: uuid }, block: { type: boolean }, reason: { type: string, enum: [nickname, cheating, other] } } } } } }
+      responses:
+        "204": { description: đã ghi; người bị báo cáo là đối thủ trong trận }
+        "404": { description: không phải người chơi của trận }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  schemas:
+    RoomRef:
+      type: object
+      required: [roomId, code]
+      properties: { roomId: { type: string, format: uuid }, code: { type: string } }
+    Player:
+      type: object
+      required: [seat, nickname, owner, ready, connected, score]
+      properties:
+        seat: { type: integer, enum: [0, 1] }
+        nickname: { type: string }
+        owner: { type: boolean }
+        ready: { type: boolean }
+        connected: { type: boolean }
+        graceEndsAt: { type: string, format: date-time, nullable: true }
+        score: { type: integer, description: chỉ tính các Round đã đóng }
+        submitted: { type: boolean }
+        hintsLeft: { type: integer }
+    Puzzle:
+      type: object
+      description: KHÔNG có trường word hay exampleEn
+      required: [length, meaningVi, pos, topic, slots, tiles, maxHints]
+      properties:
+        length: { type: integer }
+        meaningVi: { type: string }
+        pos: { type: string }
+        topic: { type: string }
+        slots: { type: array, items: { type: string, nullable: true } }
+        tiles: { type: array, items: { type: string } }
+        maxHints: { type: integer }
+    Answer:
+      type: object
+      required: [seat, correct]
+      properties:
+        seat: { type: integer }
+        letters: { type: array, items: { type: string }, nullable: true, description: null là không nộp }
+        correct: { type: boolean }
+        ms: { type: integer, nullable: true }
+    RoomView:
+      type: object
+      description: Trạng thái đầy đủ cho MỘT người nhận, đã lọc
+      required: [version, serverNow, you, roomId, code, roomStatus, settings, players]
+      properties:
+        version: { type: integer, description: tăng dần; client bỏ bản cũ hơn }
+        serverNow: { type: string, format: date-time }
+        you: { type: integer, enum: [0, 1] }
+        roomId: { type: string }
+        code: { type: string }
+        roomStatus: { type: string, enum: [waiting, ready, in_match, closed, expired] }
+        settings: { type: object, properties: { topic: { type: string, nullable: true }, size: { type: integer } } }
+        players: { type: array, items: { $ref: "#/components/schemas/Player" } }
+        match:
+          type: object
+          nullable: true
+          required: [matchId, status, roundIndex, total]
+          properties:
+            matchId: { type: string }
+            status: { type: string, enum: [countdown, in_progress, completed, cancelled] }
+            roundIndex: { type: integer }
+            total: { type: integer }
+            phase: { type: string, enum: [open, reveal] }
+            deadlineAt: { type: string, format: date-time }
+            puzzle: { $ref: "#/components/schemas/Puzzle" }
+            yourResult: { type: object, nullable: true, properties: { correct: { type: boolean }, letters: { type: array, items: { type: string } } } }
+            openedHints: { type: array, items: { type: object, properties: { position: { type: integer }, letter: { type: string } } } }
+            reveal: { type: object, nullable: true, description: chỉ khi phase=reveal, properties: { word: { type: string }, answers: { type: array, items: { $ref: "#/components/schemas/Answer" } } } }
+            result:
+              type: object
+              nullable: true
+              properties:
+                winnerSeat: { type: integer, nullable: true }
+                endReason: { type: string, enum: [finished, left, disconnect_timeout, cancelled] }
+                words: { type: array, items: { type: object, properties: { word: { type: string }, meaningVi: { type: string }, correct: { type: array, items: { type: boolean } } } } }
+                xpAwarded: { type: integer }
+                dailyXpToday: { type: integer }
+                dailyCap: { type: integer }
+    Ack:
+      type: object
+      required: [ok]
+      properties:
+        ok: { type: boolean }
+        code: { type: string, enum: [NOT_IN_ROOM, NOT_OWNER, NOT_READY, WRONG_ROUND, ALREADY_SUBMITTED, TOO_LATE, INCOMPLETE, NO_HINTS, WORD_LIMIT, RATE_LIMITED, INVALID] }
+x-socket:
+  namespace: /duel
+  handshake: "auth: { ticket, roomId }. Từ chối: UNAUTHORIZED | NOT_IN_ROOM. Mỗi lần kết nối lại xin vé mới."
+  serverEvents:
+    duel:state: RoomView, gửi ngay khi kết nối và sau mọi thay đổi
+    duel:replaced: kết nối này bị thiết bị khác thay, client không tự kết nối lại
+  clientEvents:
+    duel:ready: "{ ready: boolean } -> Ack"
+    duel:start: "{} -> Ack (chủ phòng)"
+    duel:submit: "{ actionId: uuid, matchId, roundIndex, letters: string[] } -> Ack. Cùng actionId trả cùng Ack"
+    duel:hint: "{ actionId: uuid, matchId, roundIndex, filled: (string|null)[] } -> Ack"
+    duel:leave: "{} -> Ack"
+    duel:rematch: "{} -> Ack, cả hai gửi thì tạo trận mới"

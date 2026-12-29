@@ -1,5 +1,6 @@
 name: keepalive
-# Wakes the free Render API and the free Neon database every 10 minutes, 07:00-22:59 Vietnam time (UTC+7).
+# Wakes the free Render API every 10 minutes, 07:00-22:59 Vietnam time (UTC+7).
+# It calls /health, not /health/db: keeping the free Neon database awake uses up its monthly compute hours.
 # Needs the repository variable API_URL (Settings > Secrets and variables > Actions > Variables), e.g. https://ielts-api.onrender.com
 # GitHub may delay scheduled runs by several minutes, and pauses schedules after 60 days without repository activity.
 on:
@@ -14,8 +15,8 @@ jobs:
     env:
       API_URL: ${{ vars.API_URL }}
     steps:
-      - name: Ping /health/db
+      - name: Ping /health
         run: |
           if [ -z "$API_URL" ]; then echo "Bỏ qua: chưa đặt biến API_URL"; exit 0; fi
           # A sleeping Render service needs about a minute to wake, so allow it.
-          curl --fail --silent --show-error --max-time 100 --retry 2 --retry-delay 10 "${API_URL%/}/health/db" > /dev/null
+          curl --fail --silent --show-error --max-time 100 --retry 2 --retry-delay 10 "${API_URL%/}/health" > /dev/null

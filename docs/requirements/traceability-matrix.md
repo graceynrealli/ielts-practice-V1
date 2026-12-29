@@ -25,7 +25,7 @@ Phiên bản 1.0, 2026-12-21. Nối: mục tiêu nghiệp vụ (BR) -> yêu cầ
 | NFR | Nội dung | Cài đặt / bằng chứng | Kiểm thử |
 |---|---|---|---|
 | NFR-01 | Tải trang <= 2 s | chưa đo | chưa |
-| NFR-02 | Khởi động nguội API | `.github/workflows/keepalive.yml`, `/health/db` | `health.controller.test.ts` |
+| NFR-02 | Khởi động nguội API | `.github/workflows/keepalive.yml`, `/health` | `health.controller.test.ts` |
 | NFR-03..07 | Bảo mật | `auth/*`, `main.ts`, `me.controller.ts` | `password-hash.test.ts`, `password-login.e2e.test.ts`, `bff.test.ts`, TC-35 |
 | NFR-08 | Riêng tư | `apps/web/app/privacy/page.tsx` | TC kiểm tay |
 | NFR-09 | Tin cậy, hàng đợi | `web/lib/local-store.ts`, `shared/me-data.ts` | `local-store.test.ts`, `me-data.test.ts` |

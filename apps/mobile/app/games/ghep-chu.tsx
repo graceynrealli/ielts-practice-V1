@@ -15,6 +15,7 @@ import { ErrorView, LoadingView } from "../../components/state-view";
 import { Text } from "../../components/text";
 import { game } from "../../components/theme";
 import { api } from "../../lib/api";
+import { useDuelEnabled } from "../../lib/use-duel-enabled";
 import { useSession } from "../../lib/session";
 
 type Choice = { size?: number; topic?: string; reviewOf?: string };
@@ -62,6 +63,8 @@ export default function GhepChuRoute() {
   const kind = useRef(phase.kind);
   kind.current = phase.kind;
   const userId = user?.id ?? null;
+  // The way into the online duel stays hidden unless the API says it is switched on.
+  const duelOn = useDuelEnabled(userId).availability.kind === "on";
   useEffect(() => {
     if (userId === null || (openedFor.current === userId && kind.current !== "playing")) return;
     openedFor.current = userId;
@@ -158,6 +161,7 @@ export default function GhepChuRoute() {
             onGift={() => void claim()}
             onHints={() => setSheet(true)}
             onClose={exit}
+            {...(duelOn ? { onDuel: () => router.push("/games/ghep-chu-duel") } : {})}
           />
           {sheet && <HintSheet hints={progress.hints} onClose={() => setSheet(false)} />}
         </>

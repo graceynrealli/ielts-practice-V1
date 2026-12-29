@@ -1,7 +1,7 @@
-import type { BAN_CHU_GAME, GameKind, GameWord, LastGift } from "@ielts/shared";
+import type { BAN_CHU_GAME, GHEPCHU_DUEL_GAME, GameKind, GameWord, LastGift } from "@ielts/shared";
 
 /** Every game with rows in `game_rounds`; Bắn chữ has its own endpoints, so it is not a GameKind. */
-export type StoredGameKind = GameKind | typeof BAN_CHU_GAME;
+export type StoredGameKind = GameKind | typeof BAN_CHU_GAME | typeof GHEPCHU_DUEL_GAME;
 
 export type RoundRow = {
   id: string;
@@ -51,7 +51,16 @@ export type RoundCompletion = {
   completedAt: Date;
 };
 
+/** A ván the server ran itself (a duel): stored already completed. */
+export type FinishedRound = Pick<RoundRow, "id" | "userId" | "game" | "wordIds" | "wordsDone" | "xpEarned" | "reason"> & { durationMs: number; completedAt: Date };
+
 export type GamesStore = {
+  /**
+   * One transaction: stores the ván once, `award` deciding the XP from what was given since `since`.
+   * A later call with the same id changes nothing.
+   */
+  recordFinished(row: FinishedRound, since: Date, award: (xpToday: number) => number): Promise<{ xpAwarded: number; xpToday: number }>;
+  markLearned(userId: string, wordIds: readonly string[]): Promise<void>;
   /** Only `published` words. */
   listPublishedWords(): Promise<GameWord[]>;
   getWordsByIds(ids: readonly string[]): Promise<GameWord[]>;

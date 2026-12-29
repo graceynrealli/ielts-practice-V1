@@ -26,9 +26,11 @@ interface Props {
   onGift: () => void;
   onHints: () => void;
   onClose: () => void;
+  /** Left out while the online duel is switched off. */
+  onDuel?: () => void;
 }
 
-export function MapScreen({ progress, size, notice, onSize, onStart, onGift, onHints, onClose }: Props) {
+export function MapScreen({ progress, size, notice, onSize, onStart, onGift, onHints, onClose, onDuel }: Props) {
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <View style={styles.hud}>
@@ -58,6 +60,7 @@ export function MapScreen({ progress, size, notice, onSize, onStart, onGift, onH
         ))}
       </View>
       <Button label="Trộn tất cả" tone="mint" onPress={() => onStart()} />
+      {onDuel && <Button label="Đấu với bạn" note="2 người, cùng từ, cùng lúc" onPress={onDuel} />}
       <View style={styles.path}>
         {progress.topics.map((topic, i) => {
           const name = VOCAB_TOPIC_LABELS[topic.key] ?? topic.key;

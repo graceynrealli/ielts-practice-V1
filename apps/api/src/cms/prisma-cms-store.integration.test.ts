@@ -27,12 +27,16 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaCmsStore (postgres)", () =>
     await store.publishVersion(id, 1, 1, new Date());
     // A published version cannot be edited, even with its current rowVersion.
     expect(await store.updateVersion(id, 1, 2, { content: { title: "late" } }, null)).toBeNull();
+    const revision = await store.publishedRevision();
+    expect(await store.publishedRevision()).toBe(revision);
     await store.publishVersion(id, 2, 0, new Date());
+    expect(await store.publishedRevision()).not.toBe(revision);
     expect((await store.listVersions(id)).map((v) => v.status)).toEqual(["superseded", "published"]);
     expect((await store.getLesson(id))?.publishedNumber).toBe(2);
     expect(await store.listPublished()).toContainEqual({ title: "two" });
     await store.setArchived(id, true);
     expect(await store.listPublished()).not.toContainEqual({ title: "two" });
+    expect(await store.publishedRevision()).not.toContain(`${id}:`);
   });
 
   it("rejects a duplicate slug", async () => {

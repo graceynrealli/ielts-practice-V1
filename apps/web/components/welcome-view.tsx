@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { HOME_PATH } from "../lib/gate";
+import { returnPath } from "../lib/gate";
 import { fetchSession } from "../lib/session";
 import { GoogleSignIn } from "./google-sign-in";
 import { Mascot } from "./practice/mascot";
@@ -16,14 +16,14 @@ export const WelcomeView = () => {
   useEffect(() => {
     let alive = true;
     fetchSession()
-      .then((me) => alive && me && router.replace(HOME_PATH))
+      .then((me) => alive && me && router.replace(returnPath(window.location.search)))
       .catch(() => undefined);
     return () => {
       alive = false;
     };
   }, [router]);
 
-  const goHome = useCallback(() => window.location.assign(HOME_PATH), []);
+  const goHome = useCallback(() => window.location.assign(returnPath(window.location.search)), []);
 
   if (step === "login") {
     return (

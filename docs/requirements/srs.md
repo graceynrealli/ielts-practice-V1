@@ -148,7 +148,7 @@ Mỗi mục có trạng thái. Nơi kiểm chứng ghi trong [test-plan.md](test
 | Mã | Nhóm | Yêu cầu | TT |
 |---|---|---|---|
 | NFR-01 | Hiệu năng | Trang bài tải nội dung chính trong 2 giây trên 4G trung bình | **[Giả định]** Mục tiêu, chưa đo |
-| NFR-02 | Hiệu năng | API khởi động nguội trên gói miễn phí có thể chậm; lịch `keepalive` gọi `/health/db` để giảm | Có (giảm thiểu) |
+| NFR-02 | Hiệu năng | API khởi động nguội trên gói miễn phí có thể chậm; lịch `keepalive` gọi `/health` để giảm | Có (giảm thiểu) |
 | NFR-03 | Bảo mật | Không lưu mật khẩu học viên; mật khẩu admin lưu dạng hash (`password-hash.ts`), chỉ nhận hash hợp lệ từ lệnh `admin:hash` | Có |
 | NFR-04 | Bảo mật | Giới hạn tần suất: toàn cục và 10 yêu cầu/phút/IP cho `/auth/*` (`@nestjs/throttler`) | Có |
 | NFR-05 | Bảo mật | Token không để trong `localStorage` ở web thật (cookie httpOnly) | Có |

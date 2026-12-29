@@ -55,7 +55,7 @@ Mobile: Expo (`apps/mobile`), chạy qua Expo Go hoặc bản thử nội bộ (
 | Việc | Cách làm |
 |---|---|
 | Kiểm API sống | `GET /health`, `GET /health/db` |
-| Chống API ngủ (gói free) | Workflow `keepalive.yml` gọi `/health/db` mỗi 10 phút, 07:00 đến 22:59 giờ Việt Nam (cron `*/10 0-15 * * *` UTC). GitHub tạm dừng lịch sau 60 ngày repo không hoạt động; có thể trễ vài phút |
+| Chống API ngủ (gói free) | Workflow `keepalive.yml` gọi `/health` mỗi 10 phút (không chạm database, để Neon được nghỉ và không hết hạn mức compute), 07:00 đến 22:59 giờ Việt Nam (cron `*/10 0-15 * * *` UTC). GitHub tạm dừng lịch sau 60 ngày repo không hoạt động; có thể trễ vài phút |
 | Gán quyền cho người soạn | `/admin/people` |
 | Đổi XP | `/admin/xp` |
 | Xem ai đã làm gì | `/admin/audit` |
