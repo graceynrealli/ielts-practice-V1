@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { ADMIN_HOME_PATH } from "../../lib/gate";
 import { loginWithPassword, type PasswordLoginResult } from "../../lib/session";
 import { GoogleSignIn } from "../google-sign-in";
+import "./admin.css";
 
 const MESSAGES: Record<Exclude<PasswordLoginResult, "ok">, string> = {
   rejected: "Tên đăng nhập hoặc mật khẩu không đúng.",
@@ -37,7 +38,7 @@ export const AdminLogin = () => {
   };
 
   return (
-    <section className="welcome-card" aria-labelledby="admin-login-title">
+    <section className="adm-login" aria-labelledby="admin-login-title">
       <h1 id="admin-login-title">Đăng nhập quản trị</h1>
       <form className="adm-grid" onSubmit={(event) => void onSubmit(event)}>
         <label className="field">
