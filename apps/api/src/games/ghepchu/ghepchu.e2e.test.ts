@@ -4,12 +4,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { INestApplication } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
-import type { GameWord, GhepChuPuzzle, RoundCreated, RoundResult } from "@ielts/shared";
+import { DEFAULT_GAME_XP_CONFIG, type GameWord, type GhepChuPuzzle, type RoundCreated, type RoundResult } from "@ielts/shared";
 import request from "supertest";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { AppModule } from "../../app.module";
 import { GOOGLE_VERIFIER } from "../../auth/google-verifier";
-import { CMS_STORE } from "../../cms/cms-store";
+import { CMS_STORE, type CmsStore } from "../../cms/cms-store";
 import { MemoryCmsStore } from "../../cms/memory-cms-store";
 import { MemoryStore } from "../../store/memory-store";
 import { STORE } from "../../store/store";
@@ -136,6 +136,13 @@ describe("ghép chữ API", () => {
     expect(await complete(r)).toMatchObject({ xpAwarded: 10, ghepchu: { added: 2, hints: 10 } });
     const food = (await progress()).topics.find((t) => t.key === "food");
     expect(food).toEqual({ key: "food", total: 12, learned: 10, stars: 3 });
+  });
+  it("pays by the configured rule and cap", async () => {
+    const config = { ...DEFAULT_GAME_XP_CONFIG, dailyCap: 7, games: { ...DEFAULT_GAME_XP_CONFIG.games, ghepchu: { ...DEFAULT_GAME_XP_CONFIG.games.ghepchu, solo: { mode: "per_word" as const, xp: 4, every: 5, max: null } } } };
+    await app.get<CmsStore>(CMS_STORE).updateGameXpConfig(0, config, "admin", { actorId: "admin", action: "game_xp.config.update", entity: "game_xp_config", entityId: "1", detail: {} });
+    const r = await deal();
+    await solve(r);
+    expect(await complete(r)).toMatchObject({ xpEarned: 8, xpAwarded: 7, dailyXpToday: 7, dailyCap: 7 });
   });
   it("gives no XP or bonus to a ván finished too fast", async () => {
     const r = await deal();

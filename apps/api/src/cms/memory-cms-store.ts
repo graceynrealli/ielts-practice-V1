@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { DEFAULT_XP_CONFIG, type Permission, type XpValues } from "@ielts/shared";
-import type { AdminUserRow, AuditInput, AuditRow, CmsStore, GameConfigRow, LessonRow, RoleRow, VersionPatch, VersionRow, XpConfigRow } from "./cms-store";
+import { DEFAULT_XP_CONFIG, type Permission, type XpValues, type GameXpConfig } from "@ielts/shared";
+import type { AdminUserRow, AuditInput, AuditRow, CmsStore, GameConfigRow, LessonRow, RoleRow, GameXpConfigRow, VersionPatch, VersionRow, XpConfigRow } from "./cms-store";
 import type { MemoryStore } from "../store/memory-store";
 
 /** In-memory CmsStore for tests. `users` lets listUsers see the accounts of a MemoryStore. */
@@ -156,6 +156,16 @@ export class MemoryCmsStore implements CmsStore {
     else this.ownXp = next;
     await this.appendAudit(audit);
     return { ...next };
+  }
+  private gameXp: GameXpConfigRow | null = null;
+  async getGameXpConfig(): Promise<GameXpConfigRow | null> {
+    return this.gameXp && structuredClone(this.gameXp);
+  }
+  async updateGameXpConfig(expected: number, config: GameXpConfig, actorId: string, audit: AuditInput): Promise<GameXpConfigRow | null> {
+    if ((this.gameXp?.rowVersion ?? 0) !== expected) return null;
+    this.gameXp = { config: structuredClone(config), rowVersion: expected + 1, updatedBy: actorId, updatedAt: new Date() };
+    await this.appendAudit(audit);
+    return structuredClone(this.gameXp);
   }
   async listAudit(limit: number, before?: Date): Promise<AuditRow[]> {
     return this.audit.filter((a) => !before || a.createdAt < before).slice(0, limit);

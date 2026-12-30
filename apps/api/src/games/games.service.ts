@@ -1,12 +1,13 @@
 import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { randomUUID } from "node:crypto";
 import {
-  BAN_CHU_GAME, DEFAULT_GAME_XP, MEMORY_WORD_COUNT, applyDailyCap, buildMemoryBoards, buildWordSearch, createRng, gameXpFor, isDuelStoredGame,
-  memoryStage, memoryWordsShown, pickWords, rememberRecent, roundCompleteSchema, roundStartSchema, WORD_SEARCH_LEVELS,
+  BAN_CHU_GAME, MEMORY_WORD_COUNT, applyDailyCap, buildMemoryBoards, buildWordSearch, createRng, isDuelStoredGame,
+  memoryStage, memoryWordsShown, pickWords, rememberRecent, roundCompleteSchema, roundStartSchema, roundXp, wordSearchLevelSchema, WORD_SEARCH_LEVELS,
   type GameWord, type MemoryStyle, type RoundCreated, type RoundResult, type TopicsResult, type WordSearchLevel, type WordSearchRound,
 } from "@ielts/shared";
 import { LessonsService } from "../lessons/lessons.service";
 import { STORE, type Store } from "../store/store";
+import { GameXpConfigService } from "../xp/game-xp-config.service";
 import { GameConfigService } from "./game-config.service";
 import { GAMES_STORE, type GamesStore, type RoundRow } from "./games-store";
 import { GhepChuService } from "./ghepchu/service";
@@ -35,6 +36,7 @@ export class GamesService {
     private readonly lessons: LessonsService,
     private readonly config: GameConfigService,
     private readonly ghepChu: GhepChuService,
+    private readonly xp: GameXpConfigService,
   ) {}
 
   async start(userId: string, body: unknown): Promise<RoundCreated> {
@@ -61,7 +63,8 @@ export class GamesService {
       dealt = words.slice(0, buildMemoryBoards(words, createRng(seed + 1)).flat().length / 2);
       created = this.memoryRound(roundId, dealt, seed, await this.config.memoryStyle());
     }
-    await this.games.createRound({ id: roundId, userId, game, wordIds: dealt.map((w) => w.id), seed });
+    // The level is kept so that XP by level never depends on what the client says.
+    await this.games.createRound({ id: roundId, userId, game, wordIds: dealt.map((w) => w.id), seed, ...(game === "wordsearch" ? { state: { level } } : {}) });
     // Lật thẻ deals more boards than most learners reach, so it records words when the ván ends.
     if (game === "wordsearch") await this.markSeen(userId, dealt.map((w) => w.id));
     return created;
@@ -91,19 +94,23 @@ export class GamesService {
     const completed = isCompleted(round.game, wordsDone, total);
     // Lật thẻ ends on a clock, so only the pairs really matched need to be plausible.
     const tooFast = input.durationMs < (round.game === "memory" ? wordsDone : total) * MIN_MS_PER_WORD;
-    const earned = completed && !tooFast ? gameXpFor(game, { completed, wordsDone }) : 0;
+    const { dailyCap, games } = await this.xp.current();
+    // A ván from before FEAT-032 has no level stored and counts as easy.
+    const dealtLevel = wordSearchLevelSchema.safeParse((round.state as { level?: unknown } | null | undefined)?.level).data;
+    const counts = completed && !tooFast;
+    const earned = counts ? roundXp(games[game].solo, { correct: wordsDone, eligible: wordsDone > 0, level: dealtLevel }) : 0;
     const reason = !completed ? "incomplete" : tooFast ? "too_fast" : null;
     const result = await this.games.completeRound(
       userId, roundId,
       { wordsDone, moves: input.moves ?? null, durationMs: input.durationMs, xpEarned: earned, reason, completedAt: now },
-      since, (xpToday) => applyDailyCap(earned, xpToday),
+      since, (xpToday) => applyDailyCap(earned, xpToday, { dailyCap }),
     );
     if (!result) throw new NotFoundException();
     const saved = result.round;
     if (round.game === "memory") await this.markSeen(userId, round.wordIds.slice(0, memoryWordsShown(saved.wordsDone, round.wordIds.length)));
     return {
       roundId, completed: isCompleted(round.game, saved.wordsDone, total), wordsDone: saved.wordsDone, wordsTotal: total,
-      xpEarned: saved.xpEarned, xpAwarded: saved.xpAwarded, dailyXpToday: result.xpToday, dailyCap: DEFAULT_GAME_XP.dailyCap,
+      xpEarned: saved.xpEarned, xpAwarded: saved.xpAwarded, dailyXpToday: Math.min(result.xpToday, dailyCap), dailyCap,
       ...(saved.reason === "too_fast" || saved.reason === "incomplete" ? { reason: saved.reason } : {}),
     };
   }

@@ -1,9 +1,10 @@
 import "reflect-metadata";
 import {
-  WORDSEARCH_DUEL_RULES as RULES, actionId, wordSearchDuelViewSchema,
+  DEFAULT_GAME_XP_CONFIG, WORDSEARCH_DUEL_RULES as RULES, actionId, wordSearchDuelViewSchema,
   type DuelRoomRef, type DuelView, type WordSearchCell, type WordSearchDuelMatch, type WordSearchDuelView,
 } from "@ielts/shared";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { CMS_STORE, type CmsStore } from "../../cms/cms-store";
 import { DUEL_DEALERS } from "./deals";
 import {
   app, boot, clock, duels, games, http, last, login, open, see, send, setDuelEnv, startWorld, stopWorld, ticketOf, until, userIdOf,
@@ -71,6 +72,35 @@ const expectNoLeak = (p: Player): void => {
 };
 
 describe("a whole Tìm từ match", () => {
+  it("pays by the configured duel rule", async () => {
+    const config = { ...DEFAULT_GAME_XP_CONFIG, games: { ...DEFAULT_GAME_XP_CONFIG.games, wordsearch: { ...DEFAULT_GAME_XP_CONFIG.games.wordsearch, duel: { mode: "per_round" as const, xp: 9 } } } };
+    await app.get<CmsStore>(CMS_STORE).updateGameXpConfig(0, config, "admin", { actorId: "admin", action: "game_xp.config.update", entity: "game_xp_config", entityId: "1", detail: {} });
+    const { a, b, words } = await started();
+    for (const [i, word] of words.entries()) {
+      await clock.advance(1_000);
+      expect(await claim(i % 2 ? b : a, word.start, word.end)).toEqual({ ok: true });
+      for (const p of [a, b]) await seeTaken(p, i);
+    }
+    await clock.advance(0);
+    for (const p of [a, b]) await see(p, (v) => v.match?.status === "completed");
+    expect(matchOf(a).result).toMatchObject({ xpAwarded: 9 });
+    expect(matchOf(b).result).toMatchObject({ xpAwarded: 9 });
+  });
+
+  it("never sends a cap of 0", async () => {
+    const config = { ...DEFAULT_GAME_XP_CONFIG, dailyCap: 0 };
+    await app.get<CmsStore>(CMS_STORE).updateGameXpConfig(0, config, "admin", { actorId: "admin", action: "game_xp.config.update", entity: "game_xp_config", entityId: "1", detail: {} });
+    const { a, b, words } = await started();
+    for (const [i, word] of words.entries()) {
+      await clock.advance(1_000);
+      expect(await claim(i % 2 ? b : a, word.start, word.end)).toEqual({ ok: true });
+      for (const p of [a, b]) await seeTaken(p, i);
+    }
+    await clock.advance(0);
+    for (const p of [a, b]) await see(p, (v) => v.match?.status === "completed");
+    expect(matchOf(a).result).toMatchObject({ xpAwarded: 0, dailyXpToday: 0, dailyCap: 1 });
+  });
+
   it("is raced on one board until every word is claimed", async () => {
     const saveMatch = vi.spyOn(duels, "saveMatch");
     const { a, b, roomId, words } = await started();

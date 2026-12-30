@@ -96,6 +96,17 @@ model LevelProgress {
   @@map("level_progress")
 }
 
+/// Single row (id = 1), absent until an admin first saves. `config` is GameXpConfig of packages/shared.
+model GameXpConfig {
+  id         Int      @id
+  config     Json
+  rowVersion Int      @map("row_version")
+  updatedBy  String?  @map("updated_by")
+  updatedAt  DateTime @default(now()) @map("updated_at")
+
+  @@map("game_xp_config")
+}
+
 /// Single row (id = 1). CHECK constraints (id = 1, 0..1000) live in migration 0005.
 model XpConfig {
   id         Int      @id

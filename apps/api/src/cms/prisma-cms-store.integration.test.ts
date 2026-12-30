@@ -1,3 +1,4 @@
+import { DEFAULT_GAME_XP_CONFIG, type GameXpConfig } from "@ielts/shared";
 import { afterAll, describe, expect, it } from "vitest";
 import { PrismaStore } from "../store/prisma-store";
 import { PrismaCmsStore } from "./prisma-cms-store";
@@ -107,5 +108,17 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaCmsStore (postgres)", () =>
       await store.appendAudit({ actorId: null, action: "plain", entity: "lesson", entityId: id });
       expect((await store.listAudit(5))[0]).toMatchObject({ action: "plain", detail: null });
     });
+  });
+
+  it("creates the game XP config on the first save and lets one of two racing saves win", async () => {
+    const entry = { actorId: null, action: "game_xp.config.update", entity: "game_xp_config", entityId: "1", detail: {} };
+    const before = await store.getGameXpConfig();
+    const from = before?.rowVersion ?? 0;
+    const results = await Promise.all([30, 40].map((dailyCap) => store.updateGameXpConfig(from, { ...DEFAULT_GAME_XP_CONFIG, dailyCap }, "u1", entry)));
+    expect(results.filter((r) => r !== null)).toHaveLength(1);
+    expect((await store.getGameXpConfig())?.rowVersion).toBe(from + 1);
+    expect(await store.updateGameXpConfig(from, DEFAULT_GAME_XP_CONFIG, "u1", entry)).toBeNull();
+    // Leave the database paying what it paid before.
+    await store.updateGameXpConfig(from + 1, (before?.config ?? DEFAULT_GAME_XP_CONFIG) as GameXpConfig, "u1", entry);
   });
 });
