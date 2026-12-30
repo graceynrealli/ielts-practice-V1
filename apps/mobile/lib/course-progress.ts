@@ -1,4 +1,4 @@
-import { courseProgressSchema, type ApiClient, type CourseProgress, type CourseQuizSubmit } from "@ielts/shared";
+import { ApiError, courseProgressSchema, type ApiClient, type CourseProgress, type CourseQuizSubmit } from "@ielts/shared";
 import type { KeyValueStore } from "./storage";
 
 /** Course progress: the account when signed in, this device for a guest (no XP, FEAT-031 R9). */
@@ -12,7 +12,11 @@ export type CourseDeps = {
 };
 
 /** `xp` is what the server gave; a guest gets none. */
-export type CourseSaved = { status: "saved"; xp: number } | { status: "guest" } | { status: "failed" };
+export type CourseSaved = { status: "saved"; xp: number } | { status: "guest" } | { status: "failed" }
+  /** 409: the lesson changed since it was loaded, so sending again cannot work. */
+  | { status: "stale" };
+
+const failureOf = (error: unknown): CourseSaved => ({ status: error instanceof ApiError && error.status === 409 ? "stale" : "failed" });
 
 const readGuest = async (store: KeyValueStore): Promise<CourseProgress[]> => {
   try {
@@ -40,8 +44,8 @@ export const saveCourseCards = async (deps: CourseDeps, lessonId: string, versio
   if (!deps.signedIn) return writeGuest(deps.store, lessonId, (p) => ({ ...p, cardsDone: true }));
   try {
     return { status: "saved", xp: (await deps.api.completeCourseCards(lessonId, version)).xpAwarded };
-  } catch {
-    return { status: "failed" };
+  } catch (error) {
+    return failureOf(error);
   }
 };
 
@@ -53,7 +57,7 @@ export const saveCourseQuiz = async (deps: CourseDeps, lessonId: string, submit:
   }
   try {
     return { status: "saved", xp: (await deps.api.submitCourseQuiz(lessonId, submit)).xpAwarded };
-  } catch {
-    return { status: "failed" };
+  } catch (error) {
+    return failureOf(error);
   }
 };

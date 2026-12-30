@@ -35,6 +35,11 @@ export default function CourseLessonScreen() {
     setView({ name: "menu" });
     reload();
   };
+  const reloadLesson = () => {
+    setCardsSave(null);
+    setView({ name: "menu" });
+    retry();
+  };
   const finishCards = async () => {
     if (!lesson) return;
     setView({ name: "menu" });
@@ -52,13 +57,13 @@ export default function CourseLessonScreen() {
           {state.status === "error" && <ErrorView message="Không tải được bài." onRetry={retry} />}
           {lesson && view.name === "cards" && <CardsView lesson={lesson} reversed={reversed} onDone={() => void finishCards()} onExit={exit} />}
           {lesson && view.name === "quiz" && (
-            <QuizView key={view.seed} lesson={lesson} difficulty={view.difficulty} seed={view.seed} deps={deps} onAgain={() => setView({ ...view, seed: newQuizSeed() })} onExit={exit} />
+            <QuizView key={view.seed} lesson={lesson} difficulty={view.difficulty} seed={view.seed} deps={deps} onReload={reloadLesson} onAgain={() => setView({ ...view, seed: newQuizSeed() })} onExit={exit} />
           )}
           {lesson && view.name === "menu" && (
             <>
               <Text style={course.sub}>{lesson.deckTitle} · {lesson.cards.length} thẻ · ★ {courseStars(mine)}/{COURSE_MAX_STARS}</Text>
               {failed && <ErrorView message="Không tải được tiến độ." onRetry={reload} />}
-              {cardsSave && <SaveLine save={cardsSave} onRetry={() => void finishCards()} />}
+              {cardsSave && <SaveLine save={cardsSave} onRetry={() => void finishCards()} onReload={reloadLesson} />}
               <GameCard>
                 <Text style={course.heading}>Học thẻ {cardsDone ? "★" : ""}</Text>
                 <View style={course.pair}>

@@ -67,8 +67,8 @@ function Question({ question, checked, answer, onCheck }: {
   );
 }
 
-export function QuizView({ lesson, difficulty, seed, deps, onAgain, onExit }: {
-  lesson: CourseLesson; difficulty: Difficulty; seed: number; deps: () => CourseDeps; onAgain: () => void; onExit: () => void;
+export function QuizView({ lesson, difficulty, seed, deps, onAgain, onExit, onReload }: {
+  lesson: CourseLesson; difficulty: Difficulty; seed: number; deps: () => CourseDeps; onAgain: () => void; onExit: () => void; onReload: () => void;
 }) {
   const questions = useMemo(() => buildCourseQuiz(lesson.cards, difficulty, seed), [lesson, difficulty, seed]);
   const [session, setSession] = useState(initialQuiz);
@@ -93,7 +93,7 @@ export function QuizView({ lesson, difficulty, seed, deps, onAgain, onExit }: {
           <Text style={course.title}>{grade.passed ? "Hoàn thành bài tập" : "Chưa đạt, thử lại nhé"}</Text>
           <Text style={course.word}>{grade.score}%</Text>
           <Text style={course.sub}>{grade.right}/{grade.total} câu đúng · đạt từ {COURSE_PASS_PERCENT}%</Text>
-          {(grade.passed || save.status === "failed") && <SaveLine save={save} onRetry={() => void send()} />}
+          {(grade.passed || save.status === "failed" || save.status === "stale") && <SaveLine save={save} onRetry={() => void send()} onReload={onReload} />}
         </GameCard>
         <GameButton label="Về bài học" onPress={onExit} />
         <GameButton label="Làm lại" tone="plain" onPress={onAgain} />

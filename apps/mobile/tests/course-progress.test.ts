@@ -1,3 +1,4 @@
+import { ApiError } from "@ielts/shared";
 import { loadCourseProgress, saveCourseCards, saveCourseQuiz, type CourseDeps } from "../lib/course-progress";
 
 const memory = () => {
@@ -32,5 +33,7 @@ describe("course progress", () => {
     const deps: CourseDeps = { signedIn: true, store: memory(), api };
     expect(await saveCourseCards(deps, "a-1", 1)).toEqual({ status: "saved", xp: 10 });
     expect(await saveCourseQuiz(deps, "a-1", submit, true)).toEqual({ status: "failed" });
+    api.submitCourseQuiz.mockRejectedValueOnce(new ApiError(409, "changed"));
+    expect(await saveCourseQuiz(deps, "a-1", submit, true)).toEqual({ status: "stale" });
   });
 });
