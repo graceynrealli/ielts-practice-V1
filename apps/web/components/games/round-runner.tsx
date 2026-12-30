@@ -2,7 +2,9 @@
 
 import { isPermanentSendError, roundDurationMs, type GameKind, type RoundCreated, type RoundResult } from "@ielts/shared";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { refreshActivity } from "../../lib/use-activity";
 import { Confetti } from "../practice/confetti";
+import { BonusLine } from "./bonus-line";
 import { GameApiError, startErrorText, startRound, completeRound, type RoundOptions } from "../../lib/games/client";
 import "./games.css";
 
@@ -63,6 +65,7 @@ export const RoundRunner = ({ game, title, render, options, renderStatus, onNoWo
       try {
         const done = await completeRound(roundId, body);
         setPhase({ kind: "result", result: done, renderResult });
+        refreshActivity(); // the header total includes this ván now (AC29)
       } catch (error) {
         setPhase(isPermanentSendError(error)
           ? { kind: "error", text: "Ván này không gửi được nên không tính XP.", label: "Chơi ván mới" }
@@ -102,13 +105,15 @@ export const RoundRunner = ({ game, title, render, options, renderStatus, onNoWo
 };
 
 const ResultView = ({ result, onAgain }: { result: RoundResult; onAgain: () => void }) => {
-  const percent = Math.min(100, Math.round((result.dailyXpToday / result.dailyCap) * 100));
+  // The admin may set the cap to 0.
+  const percent = result.dailyCap > 0 ? Math.min(100, Math.round((result.dailyXpToday / result.dailyCap) * 100)) : 0;
   return (
     <div className="gm-result">
       {result.completed && !result.reason && <Confetti />}
       <h2>{result.completed ? "Hoàn thành! 🎉" : "Chưa xong, thử lại nhé"}</h2>
       <p>{result.wordsDone}/{result.wordsTotal} từ</p>
       <div className="gm-xp">+{result.xpAwarded} XP</div>
+      <BonusLine xpBonus={result.xpBonus} />
       {result.reason === "too_fast" && <p>Ván này quá nhanh nên chưa được tính XP.</p>}
       {result.xpEarned > result.xpAwarded && result.completed && !result.reason && <p>Hôm nay bạn đã đạt trần XP từ game, vẫn chơi tiếp được.</p>}
       <div className="gm-bar" role="progressbar" aria-valuemin={0} aria-valuemax={result.dailyCap} aria-valuenow={result.dailyXpToday} aria-label="XP game hôm nay">

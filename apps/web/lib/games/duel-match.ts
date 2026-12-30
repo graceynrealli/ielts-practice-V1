@@ -39,13 +39,15 @@ export const duelOutcome = (view: DuelRoomView, tieDetail: string): DuelOutcome 
 
 export const resultText = (view: DuelRoomView): DuelOutcome => duelOutcome(view, TIE_DETAIL);
 
-/** `score` is what the player could have earned: 1 XP for each right word. */
+/** `score` only matters for an API without `capReached`, where each right word earned 1 XP. */
 export const xpText = (result: DuelBaseResult, score: number, cancelled: boolean): string => {
   if (cancelled) return "Trận này không tính XP.";
   // The server sends zeros until it has written the XP.
   if (result.dailyCap === 0) return "Đang tính XP…";
-  if (result.xpAwarded < score && result.dailyXpToday >= result.dailyCap) {
-    return `+${result.xpAwarded} XP. Hôm nay bạn đã đạt trần ${result.dailyCap} XP từ game.`;
+  if (result.capReached ?? (result.xpAwarded < score && result.dailyXpToday >= result.dailyCap)) {
+    // A cap of 0 is sent as 1 (older clients read 0 as "still counting"): then no number is named.
+    const cap = result.dailyXpToday >= result.dailyCap ? `${result.dailyCap} XP` : "XP";
+    return `+${result.xpAwarded} XP. Hôm nay bạn đã đạt trần ${cap} từ game.`;
   }
   return `+${result.xpAwarded} XP`;
 };

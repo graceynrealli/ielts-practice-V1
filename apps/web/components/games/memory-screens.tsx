@@ -1,6 +1,7 @@
 import { MEMORY_RULES, memoryReview, memoryStars, type MemoryGameState, type RoundResult } from "@ielts/shared";
 import type { ReactNode } from "react";
 import { Mascot, type MascotMood } from "../practice/mascot";
+import { BonusLine } from "./bonus-line";
 
 export const MemorySheet = ({ mood, title, top = false, children }: { mood: MascotMood; title: string; top?: boolean; children: ReactNode }) => (
   <div className="mm-sheet" data-top={top}>
@@ -33,6 +34,7 @@ export const MemoryResult = ({ state, result, onAgain }: { state: MemoryGameStat
           <div><dt>chuỗi dài nhất</dt><dd>{state.bestStreak}</dd></div>
         </dl>
         <p className="mm-xp">{xpText(result)}</p>
+        <BonusLine xpBonus={result.xpBonus} className="mm-xp" />
         <button type="button" className="mm-btn" onClick={onAgain}>Chơi ván mới</button>
         <a className="mm-btn mm-btn-alt" href="/games">Về danh sách game</a>
         {review.length > 0 && (
