@@ -1,9 +1,7 @@
 "use client";
 
 import type { Me } from "@ielts/shared";
-import { useEffect, useState } from "react";
-import { fetchSession } from "../lib/session";
-import { onSessionRecovered } from "../lib/session-recovery";
+import { useSessionUser } from "../lib/use-session-user";
 import { LogoutControl } from "./logout-control";
 
 /** Account card of the settings page: who is signed in and the "Đăng xuất" button. */
@@ -24,24 +22,6 @@ export const AccountCard = ({ user }: { user: Me }) => (
 
 /** Shows the account card only for a signed-in learner; guests and signed-out visitors see nothing. */
 export const AccountSection = () => {
-  const [user, setUser] = useState<Me | null>(null);
-
-  useEffect(() => {
-    let alive = true;
-    const load = () => {
-      fetchSession()
-        .then((me) => {
-          if (alive) setUser(me);
-        })
-        .catch(() => undefined);
-    };
-    load();
-    const unsubscribe = onSessionRecovered(load);
-    return () => {
-      alive = false;
-      unsubscribe();
-    };
-  }, []);
-
+  const user = useSessionUser();
   return user ? <AccountCard user={user} /> : null;
 };

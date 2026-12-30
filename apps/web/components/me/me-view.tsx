@@ -1,95 +1,91 @@
 "use client";
 
-import { buildHistory, levelProgress, nextLesson, VN_TZ_OFFSET_MINUTES, type Roadmap } from "@ielts/shared";
-import Link from "next/link";
+import { continueItems, levelProgress, VN_TZ_OFFSET_MINUTES } from "@ielts/shared";
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
+import type { MeContent } from "../../lib/me-content";
+import { currentLevelValue } from "../../lib/me-summary";
+import { useSettings } from "../../lib/settings";
+import { DEFAULT_TRACK } from "../../lib/tracks";
 import { useActivity } from "../../lib/use-activity";
+import { useIsAdmin } from "../../lib/use-is-admin";
+import { useSessionUser } from "../../lib/use-session-user";
+import { BoltIcon, ChartIcon, ClockIcon, GridIcon, LogoutIcon, ShieldIcon, SoundIcon } from "../icons";
+import { LogoutControl } from "../logout-control";
 import { WeekDots } from "../week-dots";
 import { BlockError, BlockLoading } from "./block-states";
 import { ContinueCard } from "./continue-card";
-import { HistoryList } from "./history-list";
-import { LevelProgressList } from "./level-progress-list";
-import { StatCards, XpByDifficulty } from "./stat-cards";
+import { MenuGroup, MenuRow } from "./menu";
+import { ProfileCard } from "./profile-card";
+import { StatTiles } from "./stat-tiles";
+import { useCourseProgress } from "./use-course-progress";
 import { useMeData } from "./use-me-data";
 import "../roadmap.css";
+import "./me.css";
 
-/** `roadmap` is null when the server could not load it: the blocks that need it show the error state. */
-export const MeView = ({ roadmap }: { roadmap: Roadmap | null }) => {
+/** The "Của tôi" hub: who you are, where to go on, the numbers, and the doors to the rest. */
+export const MeView = ({ roadmaps, decks }: MeContent) => {
   const router = useRouter();
-  const { source, progress, attempts, reload: reloadData } = useMeData();
+  const { source, progress, reload: reloadData } = useMeData();
+  const course = useCourseProgress(source);
   const activity = useActivity();
+  const user = useSessionUser();
+  const isAdmin = useIsAdmin();
+  const { soundEnabled } = useSettings();
+  const now = useMemo(() => new Date(), [activity.attemptDates]);
+
+  const roadmap = roadmaps.find((r) => r.track === DEFAULT_TRACK) ?? null;
   // Without a roadmap, retrying must reload the server-rendered page, not just the client data.
   const reload = () => (roadmap ? reloadData() : router.refresh());
-  const now = useMemo(() => new Date(), [attempts]);
-
-  const firstLesson = roadmap ? nextLesson(roadmap, []) : null;
-  const startHref = firstLesson && firstLesson.kind !== "done" ? `/lessons/${firstLesson.lesson.slug}` : null;
-
   const levels = roadmap && progress.status === "ready" ? levelProgress(roadmap, progress.data) : null;
-  const completed = levels ? levels.reduce((sum, l) => sum + l.completed, 0) : null;
-  const total = levels ? levels.reduce((sum, l) => sum + l.total, 0) : null;
 
   return (
-    <div className="wmain">
+    <div className="wmain me-page">
       <div className="me-main">
-        <h1>Của tôi</h1>
+        {user ? <ProfileCard user={user} /> : <h1>Của tôi</h1>}
         {source === "local" ? (
           <p className="banner info">
             Bạn đang học với tư cách khách: tiến độ lưu trên máy này. Đăng nhập (góc trên) để lưu và đồng bộ.
           </p>
         ) : null}
 
-        <StatCards
-          streak={activity.streak}
-          completed={completed}
-          total={total}
-          attempts={activity.attemptsCount}
-          totalXp={activity.ready ? activity.totalXp : null}
-        />
-        <XpByDifficulty xp={activity.xpByDifficulty} gameXp={activity.gameXp} />
-
         {!roadmap || progress.status === "error" ? (
           <BlockError onRetry={reload} />
-        ) : progress.status === "loading" ? (
+        ) : progress.status === "loading" || course === null ? (
           <BlockLoading label="tiến độ" />
-        ) : levels ? (
-          <>
-            <div className="only-mobile">
-              <ContinueCard next={nextLesson(roadmap, progress.data)} />
-            </div>
-            <LevelProgressList items={levels} />
-          </>
-        ) : null}
-
-        {!roadmap || attempts.status === "error" ? (
-          <BlockError onRetry={reload} />
-        ) : attempts.status === "loading" ? (
-          <BlockLoading label="lịch sử làm bài" />
         ) : (
-          <HistoryList items={buildHistory(attempts.data, roadmap, now)} startHref={startHref} />
+          <ContinueCard items={continueItems({ roadmaps, progress: progress.data, decks, course })} />
         )}
 
-        <p>
-          <Link href="/roadmap" className="btn btn-secondary">
-            Xem lộ trình
-          </Link>
-        </p>
-      </div>
-
-      <aside className="rail" aria-label="Học tiếp và tuần này">
-        {roadmap && progress.status === "ready" ? (
-          <div className="only-desktop">
-            <ContinueCard next={nextLesson(roadmap, progress.data)} />
-          </div>
-        ) : null}
+        <StatTiles
+          totalXp={activity.ready ? activity.totalXp : null}
+          streak={activity.streak}
+          completed={levels ? levels.reduce((sum, l) => sum + l.completed, 0) : null}
+          total={levels ? levels.reduce((sum, l) => sum + l.total, 0) : null}
+        />
         {activity.attemptDates ? (
-          <section className="card">
-            <h3>Tuần này</h3>
+          <section className="card me-week">
+            <h2>Tuần này</h2>
             <WeekDots dates={activity.attemptDates} now={now} tzOffsetMinutes={VN_TZ_OFFSET_MINUTES} />
           </section>
         ) : null}
-      </aside>
+
+        <MenuGroup title="Học tập">
+          <MenuRow href="/me/progress" icon={<ChartIcon />} label="Theo trình độ" value={levels ? currentLevelValue(levels) : undefined} />
+          <MenuRow href="/me/history" icon={<ClockIcon />} label="Lịch sử làm bài" value={activity.attemptsCount === null ? undefined : `${activity.attemptsCount} lần`} />
+          <MenuRow href="/me/xp" icon={<BoltIcon />} label="XP theo cấp" value={activity.ready && activity.totalXp !== null ? `${activity.totalXp} XP` : undefined} />
+        </MenuGroup>
+        <MenuGroup title="Cài đặt">
+          <MenuRow href="/settings" icon={<SoundIcon />} label="Âm thanh và hiệu ứng" value={soundEnabled ? "Bật" : "Tắt"} />
+          <MenuRow href="/privacy" icon={<ShieldIcon />} label="Chính sách quyền riêng tư" />
+          {isAdmin ? <MenuRow href="/admin" icon={<GridIcon />} label="Quản trị" /> : null}
+        </MenuGroup>
+        {user ? (
+          <div className="me-logout">
+            <LogoutControl icon={<LogoutIcon />} />
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 };

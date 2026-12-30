@@ -9,7 +9,7 @@ import { XpChip } from "./header-stats";
 import { LessonRow } from "./lesson-row";
 import { LessonStepper } from "./lesson-stepper";
 import { HistoryList } from "./me/history-list";
-import { StatCards, XpByDifficulty } from "./me/stat-cards";
+import { XpByDifficulty } from "./me/xp-by-difficulty";
 import { WeekDots } from "./week-dots";
 
 const lesson = { id: "a", slug: "so-huu", title: "Tính từ sở hữu", order: 1 };
@@ -77,23 +77,6 @@ describe("LessonStepper", () => {
   });
 });
 
-describe("StatCards", () => {
-  it("shows dashes for unknown numbers instead of inventing them", () => {
-    const html = renderToStaticMarkup(createElement(StatCards, { streak: null, completed: null, total: null, attempts: null }));
-    expect(html.match(/–/g)).toHaveLength(3);
-    expect(html).not.toContain("XP");
-    const withXp = renderToStaticMarkup(createElement(StatCards, { streak: null, completed: null, total: null, attempts: null, totalXp: null }));
-    expect(withXp.match(/–/g)).toHaveLength(4);
-    expect(withXp).toContain("điểm XP");
-  });
-
-  it("shows the real numbers", () => {
-    const html = renderToStaticMarkup(createElement(StatCards, { streak: 4, completed: 2, total: 14, attempts: 9 }));
-    expect(html).toContain("2/14");
-    expect(html).toContain("ngày liên tiếp");
-  });
-});
-
 describe("HistoryList", () => {
   const item = (id: string, score: number): HistoryItem => ({ id, title: "Bài 05", href: "/lessons/x", score, when: "hôm nay", difficulty: null, xpAwarded: 0 });
 
@@ -115,11 +98,6 @@ describe("WeekDots", () => {
 });
 
 describe("XP in the UI (AC43, AC44, AC48)", () => {
-  it("StatCards shows the real total, 0 included", () => {
-    expect(renderToStaticMarkup(createElement(StatCards, { streak: 1, completed: 1, total: 2, attempts: 3, totalXp: 120 }))).toContain("120");
-    expect(renderToStaticMarkup(createElement(StatCards, { streak: 1, completed: 1, total: 2, attempts: 3, totalXp: 0 }))).toContain(">0<");
-  });
-
   it("XpByDifficulty adds the game XP, so the numbers add up to the total", () => {
     const split = { easy: 0, medium: 0, hard: 0 };
     const html = renderToStaticMarkup(createElement(XpByDifficulty, { xp: split, gameXp: 7 }));

@@ -112,7 +112,9 @@ a.stat-chip { justify-self: start; }
   .site-nav { order: 3; flex-basis: 100%; flex-wrap: nowrap; gap: 4px; }
   .pillnav { flex: 1; justify-content: center; min-width: 0; padding: 0 6px; font-size: .9rem; white-space: nowrap; }
   .auth-name { display: none; }
-  .logout-header { display: none; } /* phones log out from Cài đặt */
+  .logout-header { display: none; }
+  /* phones reach settings, admin, the account and log out from Của tôi */
+  .header-right .icon-link, .auth-menu .avatar, .pillnav-admin { display: none; }
   .site-header { position: static; }
   .auth-error, .auth-notice, .auth-confirm { top: 124px; } /* below the two header rows (<= 118px) */
   .site-header-in { gap: 6px 8px; padding: 8px 12px; }
@@ -216,13 +218,6 @@ td { padding: 8px 12px; text-align: left; vertical-align: top; border-top: 2px s
 
 /* Của tôi */
 .me-main { display: grid; gap: 14px; min-width: 0; }
-.tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.bigstat { display: flex; align-items: center; gap: 10px; }
-.bigstat-icon svg { display: block; width: 34px; height: 34px; }
-.bigstat-icon.ok { color: var(--mint); }
-.bigstat strong { display: block; font-size: 1.8rem; font-weight: 900; line-height: 1.1; }
-.bigstat .sub { font-size: .85rem; line-height: 1.2; }
-@media (max-width: 639px) { .bigstat { flex-direction: column; gap: 4px; padding: 12px 6px; text-align: center; } .bigstat-icon svg { width: 28px; height: 28px; } .bigstat strong { font-size: 1.5rem; } }
 .me-card h2 { margin-bottom: 4px; }
 .me-skeleton { min-height: 96px; }
 .me-levels { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
@@ -492,8 +487,6 @@ a.hrow:hover .hist-title { text-decoration: underline; }
 /* XP (FEAT-014) */
 .stat-chip.xp { color: #0f4f8c; background: var(--sky-soft); border-color: #a0c9ff; }
 .stat-chip.xp-wait { min-width: 72px; background: var(--line); border-color: var(--line); animation: lv-pulse 1.2s ease-in-out infinite; }
-.tri-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 640px) { .tri-four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .xp-split { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 8px 0 0; padding: 0; list-style: none; }
 .xp-split li { display: flex; align-items: center; gap: 8px; }
 .hist-xp { font-weight: 900; color: var(--amber-ink); }

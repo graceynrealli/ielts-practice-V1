@@ -2,7 +2,7 @@ import "reflect-metadata";
 import { join } from "node:path";
 import type { INestApplication } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
-import { buildCourseQuiz, type CourseCard, type CourseLesson, type CourseQuestion, type Permission } from "@ielts/shared";
+import { buildCourseQuiz, type CourseCard, type CourseLesson, type CourseProgress, type CourseQuestion, type Permission } from "@ielts/shared";
 import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { AppModule } from "../app.module";
@@ -159,7 +159,9 @@ describe("vocabulary course api", () => {
     expect(failed.body).toMatchObject({ passed: false, score: 0, xpAwarded: 0 });
     expect((await post("/me/course/a1-1/quiz", token, submit)).body).toMatchObject({ passed: true, score: 100, xpAwarded: 20, totalXp: 30 });
     expect((await post("/me/course/a1-1/quiz", token, submit)).body).toMatchObject({ xpAwarded: 0, totalXp: 30 });
-    expect((await get("/me/course", token)).body).toEqual([{ lessonId: "a1-1", cardsDone: true, passed: ["medium"] }]);
+    expect((await get("/me/course", token)).body).toEqual([{ lessonId: "a1-1", cardsDone: true, passed: ["medium"], updatedAt: expect.any(String) }]);
+    const [row] = (await get("/me/course", token)).body as CourseProgress[];
+    expect(Number.isNaN(Date.parse(row?.updatedAt ?? ""))).toBe(false);
     expect((await get("/me/stats", token)).body.totalXp).toBe(30);
   });
 

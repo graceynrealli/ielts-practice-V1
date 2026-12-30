@@ -134,6 +134,8 @@ export const courseProgressSchema = z.object({
   lessonId: z.string(),
   cardsDone: z.boolean(),
   passed: z.array(difficultySchema),
+  /** Last pass in the lesson (ISO time). Optional: clients and data from before FEAT-033 do not have it. */
+  updatedAt: z.string().optional(),
 });
 export type CourseProgress = z.infer<typeof courseProgressSchema>;
 

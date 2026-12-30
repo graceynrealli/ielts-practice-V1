@@ -29,3 +29,4 @@ export * from "./vocab-admin";
 export * from "./games";
 export * from "./ipa";
 export * from "./course";
+export * from "./continue";
