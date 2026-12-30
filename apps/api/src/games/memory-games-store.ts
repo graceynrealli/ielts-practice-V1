@@ -68,6 +68,11 @@ export class MemoryGamesStore implements GamesStore {
     this.learned.set(userId, new Set([...(this.learned.get(userId) ?? []), ...wordIds]));
   }
 
+  /** What the database sums for the learner's total XP. */
+  totalXp(userId: string): number {
+    return [...this.rounds.values()].filter((r) => r.userId === userId).reduce((sum, r) => sum + r.xpAwarded + r.xpBonus, 0);
+  }
+
   /** For tests: all the XP a learner has. */
   async xpToday(userId: string): Promise<number> {
     return this.xpSince(userId, new Date(0));

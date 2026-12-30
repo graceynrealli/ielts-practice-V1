@@ -31,6 +31,22 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaStore (postgres)", () => {
     expect(b.email).toBe("a2@example.com");
   });
 
+  it("adds the XP and bonus of every ván to the total, apart from the levels", async () => {
+    const user = await store.upsertUserByGoogle(`${sub}-games`, "g@example.com", "G");
+    const client = new PrismaClient();
+    await client.gameRound.createMany({ data: [
+      { userId: user.id, game: "memory", wordIds: [], seed: 1, status: "completed", xpAwarded: 4, xpBonus: 5, completedAt: new Date() },
+      { userId: user.id, game: "banchu", wordIds: [], seed: 1, status: "completed", xpAwarded: 8, completedAt: new Date() },
+    ] });
+    await client.levelProgress.create({ data: { userId: user.id, lessonId: "l1", difficulty: "medium", status: "passed", xpAwarded: 20 } });
+    const other = await store.upsertUserByGoogle(`${sub}-other`, "o@example.com", "O");
+    await client.gameRound.create({ data: { userId: other.id, game: "memory", wordIds: [], seed: 1, status: "completed", xpAwarded: 3, completedAt: new Date() } });
+    expect(await store.xpTotals(user.id)).toEqual({ totalXp: 37, gameXp: 17, xpByDifficulty: { easy: 0, medium: 20, hard: 0 } });
+    await client.user.delete({ where: { id: other.id } });
+    await client.user.delete({ where: { id: user.id } });
+    await client.$disconnect();
+  });
+
   it("consumes a refresh token exactly once and ignores expired ones", async () => {
     const user = await store.upsertUserByGoogle(sub, "a@example.com", "A");
     await store.saveRefreshToken(user.id, `hash-ok-${sub}`, new Date(Date.now() + 60_000));

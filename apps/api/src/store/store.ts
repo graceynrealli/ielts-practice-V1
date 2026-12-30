@@ -36,7 +36,8 @@ export type UserCounts = { attemptsCount: number; completedLessons: number };
 /** XP table as stored: a single row with an optimistic-lock version. */
 export type XpConfigRecord = XpValues & { rowVersion: number; updatedBy: string | null; updatedAt: Date };
 
-export type XpTotals = { totalXp: number; xpByDifficulty: XpValues };
+/** `totalXp` is lesson and course XP by difficulty plus `gameXp`. */
+export type XpTotals = { totalXp: number; gameXp: number; xpByDifficulty: XpValues };
 
 export type RecordAttemptInput = {
   userId: string;

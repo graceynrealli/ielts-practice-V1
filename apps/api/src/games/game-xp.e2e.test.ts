@@ -64,8 +64,9 @@ describe("configurable game XP", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-12-24T03:00:00Z"));
     const users = new MemoryStore();
-    cms = new MemoryCmsStore(users);
     store = new MemoryGamesStore(pool);
+    users.gameXpOf = (userId) => store.totalXp(userId);
+    cms = new MemoryCmsStore(users);
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
       .overrideProvider(STORE).useValue(users)
       .overrideProvider(CMS_STORE).useValue(cms)
@@ -239,6 +240,30 @@ describe("configurable game XP", () => {
       expect(await firstWin()).toEqual({ xp: 0, claimed: false });
       await save(DEFAULT_GAME_XP_CONFIG);
       expect((await playSearch()).result).toMatchObject({ xpBonus: 5 });
+    });
+  });
+
+  describe("total XP", () => {
+    const stats = async () => (await http().get("/me/stats").set(learner)).body as { totalXp: number; gameXp: number; xpByDifficulty: { easy: number; medium: number; hard: number } };
+
+    it("counts game XP and bonuses, inside the cap or not, and keeps the levels for lessons", async () => {
+      expect(await stats()).toMatchObject({ totalXp: 0, gameXp: 0 });
+      await playSearch();
+      await save(configWith({ dailyCap: 7, firstWin: { xp: 5, countsTowardCap: false } }));
+      await playSearch();
+      expect(await stats()).toMatchObject({ totalXp: 12, gameXp: 12, xpByDifficulty: { easy: 0, medium: 0, hard: 0 } });
+    });
+
+    it("is what a lesson attempt answers with too", async () => {
+      await playSearch();
+      const res = await http().post("/me/attempts").set(learner).send({ lessonId: FIXTURE_ID, answers: {}, score: 1 });
+      expect(res.body).toMatchObject({ totalXp: 10 });
+    });
+
+    it("keeps what old ván gave when the config changes", async () => {
+      await playSearch();
+      await save(solo("wordsearch", { mode: "per_round", xp: 900 }));
+      expect((await stats()).gameXp).toBe(10);
     });
   });
 });
