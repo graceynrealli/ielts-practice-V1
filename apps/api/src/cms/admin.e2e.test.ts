@@ -2,11 +2,13 @@ import "reflect-metadata";
 import { join } from "node:path";
 import { readdirSync, readFileSync } from "node:fs";
 import type { INestApplication } from "@nestjs/common";
+import type { NestExpressApplication } from "@nestjs/platform-express";
 import { Test } from "@nestjs/testing";
-import { ALL_PERMISSIONS, difficultySplit } from "@ielts/shared";
+import { ALL_PERMISSIONS, difficultySplit, lessonSchema } from "@ielts/shared";
 import request from "supertest";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppModule } from "../app.module";
+import { configureBodyParser } from "../body-parser";
 import { GOOGLE_VERIFIER } from "../auth/google-verifier";
 import { MemoryStore } from "../store/memory-store";
 import { STORE } from "../store/store";
@@ -43,7 +45,9 @@ describe("admin CMS api", () => {
       .overrideProvider(CMS_STORE).useValue(cms)
       .overrideProvider(GOOGLE_VERIFIER).useValue(fakeGoogle)
       .compile();
-    app = moduleRef.createNestApplication();
+    const nest = moduleRef.createNestApplication<NestExpressApplication>({ bodyParser: false });
+    configureBodyParser(nest);
+    app = nest;
     await app.init();
   });
 
@@ -336,6 +340,215 @@ describe("admin CMS api", () => {
       expect((await act(boss, LESSON, draft.number, "publish")).status).toBe(409);
       await act(boss, LESSON, draft.number, "submit");
       expect((await act(boss, LESSON, draft.number, "publish")).status).toBe(200);
+    });
+  });
+
+  describe("export (FEAT-028)", () => {
+    const exportLessons = (token: string, ids: string, source: string) =>
+      http().get("/admin/lessons/export").query({ ids, source }).set(as(token));
+    const exportAudit = () => cms.audit.filter((a) => a.action === "lesson.export").map((a) => a.entityId).sort();
+    const OTHER = "a1-04-danh-tu-dem-duoc";
+    const draftWithTitle = async (token: string, title: string) => {
+      const draft = (await http().post(`/admin/lessons/${LESSON}/versions`).set(as(token))).body;
+      await http().put(`/admin/lessons/${LESSON}/versions/${draft.number}`).set(as(token))
+        .send({ content: { ...draft.content, title }, rowVersion: draft.rowVersion });
+    };
+
+    it("needs a login and lesson.read_draft", async () => {
+      expect((await http().get("/admin/lessons/export").query({ ids: LESSON, source: "latest" })).status).toBe(401);
+      const linh = await login("linh");
+      expect((await exportLessons(linh, LESSON, "latest")).status).toBe(403);
+      expect(exportAudit()).toEqual([]);
+    });
+
+    it("rejects a missing or unknown source and empty or too many ids (400)", async () => {
+      const boss = await login("boss");
+      expect((await http().get("/admin/lessons/export").query({ ids: LESSON }).set(as(boss))).status).toBe(400);
+      expect((await exportLessons(boss, LESSON, "draft")).status).toBe(400);
+      expect((await exportLessons(boss, ",", "latest")).status).toBe(400);
+      const many = Array.from({ length: 201 }, (_, i) => `x-${i}`).join(",");
+      expect((await exportLessons(boss, many, "latest")).status).toBe(400);
+    });
+
+    it("returns lessons that pass the schema and writes one audit row each", async () => {
+      const boss = await login("boss");
+      const res = await exportLessons(boss, `${LESSON},${OTHER},${LESSON}`, "published");
+      expect(res.status).toBe(200);
+      expect(res.body.skipped).toEqual([]);
+      expect(res.body.lessons.map((l: { id: string }) => l.id)).toEqual([LESSON, OTHER]);
+      for (const lesson of res.body.lessons) expect(lessonSchema.safeParse(lesson).success).toBe(true);
+      expect(exportAudit()).toEqual([OTHER, LESSON]);
+    });
+
+    it("gives the live version for published and the newest draft for latest", async () => {
+      const boss = await login("boss");
+      await draftWithTitle(boss, "Bản nháp mới");
+      expect((await exportLessons(boss, LESSON, "published")).body.lessons[0].title).toBe(fileContent["title"]);
+      expect((await exportLessons(boss, LESSON, "latest")).body.lessons[0].title).toBe("Bản nháp mới");
+    });
+
+    it("skips never published and unknown lessons, and says why", async () => {
+      const boss = await login("boss");
+      const fresh = { ...fileContent, id: "a1-90-moi", slug: "moi", order: 90 };
+      expect((await http().post("/admin/lessons").set(as(boss)).send({ content: fresh })).status).toBe(201);
+      const res = await exportLessons(boss, `a1-90-moi,khong-co,${LESSON}`, "published");
+      expect(res.body.skipped).toEqual([{ id: "a1-90-moi", reason: "never_published" }, { id: "khong-co", reason: "not_found" }]);
+      expect(res.body.lessons).toHaveLength(1);
+      expect(exportAudit()).toEqual([LESSON]);
+      expect((await exportLessons(boss, "a1-90-moi", "latest")).body.lessons[0].id).toBe("a1-90-moi");
+    });
+
+    it("exports an archived lesson", async () => {
+      const boss = await login("boss");
+      await http().post(`/admin/lessons/${LESSON}/archive`).set(as(boss));
+      expect((await exportLessons(boss, LESSON, "published")).body.lessons).toHaveLength(1);
+    });
+
+    it("fills difficulty by rule and still exports a draft that no longer passes the schema", async () => {
+      const boss = await login("boss");
+      const exercises = (fileContent["exercises"] as Record<string, unknown>[]).map((e) => Object.fromEntries(Object.entries(e).filter(([key]) => key !== "difficulty")));
+      await cms.insertVersion({ lessonId: LESSON, status: "draft", content: { ...fileContent, exercises }, authorId: null });
+      await cms.insertVersion({ lessonId: OTHER, status: "draft", content: { id: OTHER }, authorId: null });
+      const res = await exportLessons(boss, `${LESSON},${OTHER}`, "latest");
+      expect(res.status).toBe(200);
+      expect(res.body.lessons[0].exercises.every((e: object) => "difficulty" in e)).toBe(true);
+      expect(res.body.lessons[1]).toEqual({ id: OTHER });
+    });
+  });
+
+  describe("import (FEAT-028)", () => {
+    const preview = (token: string, content: unknown) => http().post("/admin/lessons/import/preview").set(as(token)).send({ content });
+    const importLesson = (token: string, content: unknown, expectedLatest: number | null) =>
+      http().post("/admin/lessons/import").set(as(token)).send({ content, expectedLatest });
+    const fresh = { ...fileContent, id: "a1-90-moi", slug: "moi", order: 90, tracks: ["grammar"] };
+    const stored = async (token: string) =>
+      (await http().get("/admin/lessons/export").query({ ids: LESSON, source: "latest" }).set(as(token))).body.lessons[0] as Record<string, unknown>;
+    const snapshot = async () => ({ lessons: (await cms.listLessons()).length, versions: (await cms.listVersions(LESSON)).length, audit: cms.audit.length });
+
+    it("needs a login and lesson.edit", async () => {
+      expect((await http().post("/admin/lessons/import/preview").send({ content: fresh })).status).toBe(401);
+      expect((await http().post("/admin/lessons/import").send({ content: fresh, expectedLatest: null })).status).toBe(401);
+      const boss = await login("boss");
+      const minh = await login("minh");
+      await give(boss, "minh@example.com", "reviewer");
+      expect((await preview(minh, fresh)).status).toBe(403);
+      expect((await importLesson(minh, fresh, null)).status).toBe(403);
+    });
+
+    it("rejects a body of the wrong shape (400)", async () => {
+      const boss = await login("boss");
+      expect((await http().post("/admin/lessons/import/preview").set(as(boss)).send({})).status).toBe(400);
+      expect((await http().post("/admin/lessons/import").set(as(boss)).send({ content: fresh })).status).toBe(400);
+    });
+
+    it("takes a lesson up to 2 MB, and only on admin routes", async () => {
+      const boss = await login("boss");
+      const sized = (kb: number) => ({ ...fresh, sections: [{ type: "text", title: "Lý thuyết", body: "a".repeat(kb * 1024) }] });
+      const big = await importLesson(boss, sized(900), null);
+      expect(big.status).toBe(201);
+      expect((await preview(boss, sized(2100))).status).toBe(413);
+      expect((await http().post("/auth/google").send({ idToken: "a".repeat(600 * 1024) })).status).toBe(413);
+    });
+
+    it("previews every kind of lesson without writing anything", async () => {
+      const boss = await login("boss");
+      const same = await stored(boss);
+      const before = await snapshot();
+      expect((await preview(boss, same)).body).toEqual({ status: "identical", lessonId: LESSON, latestNumber: 1, errors: [], warnings: [], changes: [] });
+      const changed = (await preview(boss, { ...same, title: "Mới" })).body;
+      expect(changed).toMatchObject({ status: "changed", latestNumber: 1, changes: [{ path: "title", kind: "changed", before: fileContent["title"], after: "Mới" }] });
+      expect((await preview(boss, fresh)).body).toMatchObject({ status: "new", latestNumber: null, errors: [], changes: [] });
+      const bad = (await preview(boss, { ...fresh, slug: SLUG })).body;
+      expect(bad.status).toBe("invalid");
+      expect(bad.errors).toContainEqual({ path: "slug", message: `Slug "${SLUG}" đã có` });
+      expect((await preview(boss, null)).body).toMatchObject({ status: "invalid", lessonId: null });
+      expect(await snapshot()).toEqual(before);
+    });
+
+    it("warns about unknown fields and does not store them", async () => {
+      const boss = await login("boss");
+      const res = await preview(boss, { ...fresh, hnit: "x" });
+      expect(res.body).toMatchObject({ status: "new", warnings: [{ path: "hnit" }] });
+      const created = await importLesson(boss, { ...fresh, hnit: "x" }, null);
+      expect(created.status).toBe(201);
+      expect(created.body.content).not.toHaveProperty("hnit");
+    });
+
+    it("creates a new lesson as a draft by the importer, hidden from learners, with one audit row", async () => {
+      const boss = await login("boss");
+      const res = await importLesson(boss, fresh, null);
+      expect(res.status).toBe(201);
+      expect(res.body).toMatchObject({ lessonId: "a1-90-moi", number: 1, status: "draft", authorId: userId("boss@example.com") });
+      expect((await http().get("/lessons/moi")).status).toBe(404);
+      expect(cms.audit.filter((a) => a.action === "lesson.import").map((a) => a.entityId)).toEqual(["a1-90-moi"]);
+      expect((await act(boss, "a1-90-moi", 1, "submit")).status).toBe(200);
+      expect((await act(boss, "a1-90-moi", 1, "publish")).status).toBe(200);
+      expect((await http().get("/lessons/moi")).status).toBe(200);
+    });
+
+    it("adds a draft to a changed lesson even when the content version is the same", async () => {
+      const boss = await login("boss");
+      const edited = { ...(await stored(boss)), title: "Sửa trong file" };
+      const res = await importLesson(boss, edited, 1);
+      expect(res.status).toBe(201);
+      expect(res.body).toMatchObject({ number: 2, status: "draft" });
+      expect((await http().get(`/lessons/${SLUG}`)).body.title).toBe(fileContent["title"]);
+      expect((await cms.listVersions(LESSON))).toHaveLength(2);
+    });
+
+    it("refuses with 409 what preview would skip, and a lesson that changed since preview", async () => {
+      const boss = await login("boss");
+      const same = await stored(boss);
+      expect((await importLesson(boss, same, 1)).status).toBe(409);
+      const stale = await importLesson(boss, { ...same, title: "A" }, 5);
+      expect(stale.status).toBe(409);
+      expect(stale.body.message).toContain("đã đổi");
+      await http().post(`/admin/lessons/${LESSON}/versions`).set(as(boss));
+      expect((await preview(boss, { ...same, title: "A" })).body.status).toBe("open_draft");
+      const busy = await importLesson(boss, { ...same, title: "A" }, 1);
+      expect(busy.status).toBe(409);
+      expect(busy.body.message).toContain("bản nháp");
+      expect(await cms.listVersions(LESSON)).toHaveLength(2);
+    });
+
+    it("skips an archived lesson", async () => {
+      const boss = await login("boss");
+      const same = await stored(boss);
+      await http().post(`/admin/lessons/${LESSON}/archive`).set(as(boss));
+      expect((await preview(boss, { ...same, title: "A" })).body.status).toBe("archived");
+      expect((await importLesson(boss, { ...same, title: "A" }, 1)).status).toBe(409);
+    });
+
+    it("answers 400 with the problems for an invalid lesson", async () => {
+      const boss = await login("boss");
+      const res = await importLesson(boss, { ...fresh, title: "" }, null);
+      expect(res.status).toBe(400);
+      expect(res.body.errors.length).toBeGreaterThan(0);
+      expect(await cms.getLesson("a1-90-moi")).toBeNull();
+    });
+
+    it("treats a stored version from before difficulty existed as identical to its export", async () => {
+      const boss = await login("boss");
+      const exercises = (fileContent["exercises"] as object[]).map((e) => Object.fromEntries(Object.entries(e).filter(([key]) => key !== "difficulty")));
+      await cms.insertVersion({ lessonId: LESSON, status: "draft", content: { ...fileContent, exercises }, authorId: null });
+      const draft = await cms.getVersion(LESSON, 2);
+      await cms.publishVersion(LESSON, 2, draft?.rowVersion ?? 0, new Date());
+      expect((await preview(boss, await stored(boss))).body.status).toBe("identical");
+    });
+
+    it("never looks up an id that cannot be a lesson id", async () => {
+      const boss = await login("boss");
+      const lookup = vi.spyOn(cms, "getLesson");
+      const res = await preview(boss, { ...fresh, id: "a\u0000b" });
+      expect(res.body).toMatchObject({ status: "invalid", latestNumber: null });
+      expect(lookup).not.toHaveBeenCalled();
+    });
+
+    it("can import again a lesson left without any version", async () => {
+      const boss = await login("boss");
+      await cms.insertLesson({ id: "a1-90-moi", slug: "moi", level: "A1", order: 90, tracks: ["grammar"] });
+      expect((await preview(boss, fresh)).body).toMatchObject({ status: "new", latestNumber: null });
+      expect((await importLesson(boss, fresh, null)).status).toBe(201);
     });
   });
 });

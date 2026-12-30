@@ -7,7 +7,7 @@ import { adminApi, type AuditEntry } from "../../lib/admin-api";
 
 const ACTION_LABEL: Record<string, string> = {
   "lesson.create": "Tạo bài", "lesson.draft": "Tạo bản nháp", "lesson.save": "Lưu bản nháp", "lesson.submit": "Gửi duyệt",
-  "lesson.publish": "Xuất bản", "lesson.rollback": "Quay lại bản cũ", "lesson.archive": "Lưu trữ bài",
+  "lesson.publish": "Xuất bản", "lesson.rollback": "Quay lại bản cũ", "lesson.archive": "Lưu trữ bài", "lesson.export": "Tải bài", "lesson.import": "Nhập bài",
   "vocab.create": "Thêm từ", "vocab.update": "Sửa từ", "vocab.submit": "Gửi duyệt từ", "vocab.publish": "Xuất bản từ",
   "vocab.hide": "Ẩn từ", "vocab.review": "Rà từ",
   "xp.config.update": "Sửa điểm XP",
