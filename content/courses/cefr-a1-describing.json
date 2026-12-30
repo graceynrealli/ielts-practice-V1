@@ -761,7 +761,7 @@
       },
       {
        "en": "Doesn't it look a little strange?",
-       "vi": "Nó không trông khác thường đâu nhỉ?"
+       "vi": "Trông nó chẳng phải hơi lạ sao?"
       }
      ]
     },
@@ -999,7 +999,7 @@
      "examples": [
       {
        "en": "She was wearing a black hat.",
-       "vi": "Cô ấy đội 1 chiếc mũ đen"
+       "vi": "Cô ấy đội một chiếc mũ đen."
       },
       {
        "en": "The black cat is running fast.",
@@ -1235,7 +1235,7 @@
     {
      "word": "correct",
      "pos": "adjective",
-     "ipa": "kɝˈɛkt",
+     "ipa": "kəˈrɛkt",
      "meaningVi": "đúng, chính xác",
      "noteVi": "Ngược lại là 'wrong' (sai).",
      "examples": [
@@ -1553,8 +1553,8 @@
      "meaningVi": "xấu; xấu xí",
      "examples": [
       {
-       "en": "He hid his ugly face.",
-       "vi": "Anh ta giấu khuôn mặt xấu xí của mình."
+       "en": "This is an ugly hat.",
+       "vi": "Đây là một cái mũ xấu."
       },
       {
        "en": "I'm not ugly. I'm pretty.",
@@ -2013,7 +2013,7 @@
     {
      "word": "T-shirt",
      "pos": "noun",
-     "ipa": "ˈtiˌsɝt",
+     "ipa": "ˈtiˌʃɝt",
      "meaningVi": "áo thun",
      "noteVi": "Viết là T-shirt, có dấu gạch ngang.",
      "examples": [

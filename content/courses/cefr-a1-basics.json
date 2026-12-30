@@ -35,8 +35,8 @@
      "noteVi": "Đổi theo chủ ngữ: am, is, are.",
      "examples": [
       {
-       "en": "Nothing is beautiful but the truth.",
-       "vi": "Chỉ có sự thật là tốt đẹp."
+       "en": "I want to be a doctor.",
+       "vi": "Tôi muốn trở thành bác sĩ."
       },
       {
        "en": "They are my friends.",
@@ -81,7 +81,7 @@
      "word": "the",
      "pos": "determiner",
      "ipa": "ðə",
-     "meaningVi": "cái, con, người (xác định)",
+     "meaningVi": "(mạo từ xác định) cái, con, người đó",
      "noteVi": "Dùng với danh từ cụ thể, đã biết.",
      "examples": [
       {
@@ -154,7 +154,7 @@
      "examples": [
       {
        "en": "Take a book and read it.",
-       "vi": "Hãy lấy 1 quyển sách và đọc nó"
+       "vi": "Hãy lấy một quyển sách và đọc nó."
       },
       {
        "en": "This is such a sad story.",
@@ -228,7 +228,7 @@
      "examples": [
       {
        "en": "Take a book and read it.",
-       "vi": "Hãy lấy 1 quyển sách và đọc nó"
+       "vi": "Hãy lấy một quyển sách và đọc nó."
       },
       {
        "en": "It is very cold today.",
@@ -411,7 +411,7 @@
      "examples": [
       {
        "en": "I want a piece of candy.",
-       "vi": "Tôi muốn 1 miếng kẹo"
+       "vi": "Tôi muốn một miếng kẹo."
       },
       {
        "en": "I'm tired of eating fast food.",
@@ -434,7 +434,7 @@
      "examples": [
       {
        "en": "Take a book and read it.",
-       "vi": "Hãy lấy 1 quyển sách và đọc nó"
+       "vi": "Hãy lấy một quyển sách và đọc nó."
       },
       {
        "en": "I love both cats and dogs.",
@@ -1100,7 +1100,7 @@
       },
       {
        "en": "You can't expect much of him.",
-       "vi": "Cậu không thể trông trờ gì nhiều ở cậu ta."
+       "vi": "Cậu không thể trông chờ gì nhiều ở cậu ta."
       }
      ]
     },
@@ -1575,7 +1575,7 @@
     {
      "word": "new",
      "pos": "adjective",
-     "ipa": "nju",
+     "ipa": "nu",
      "meaningVi": "mới",
      "noteVi": "Đứng trước danh từ, không dùng a new.",
      "examples": [
@@ -1903,7 +1903,7 @@
       },
       {
        "en": "Visitors may not feed the animals.",
-       "vi": "Khách thăm quan không được cho động vật ăn."
+       "vi": "Khách tham quan không được cho động vật ăn."
       }
      ]
     },
@@ -1977,7 +1977,7 @@
     {
      "word": "remember",
      "pos": "verb",
-     "ipa": "riˈmɛmbɝ",
+     "ipa": "rɪˈmɛmbɝ",
      "meaningVi": "nhớ, nhớ ra",
      "noteVi": "\"Remember to + động từ\" là nhớ làm việc gì; \"remember + -ing\" là nhớ đã làm gì.",
      "examples": [
@@ -2136,7 +2136,7 @@
     {
      "word": "around",
      "pos": "preposition",
-     "ipa": "ɝˈaʊn",
+     "ipa": "əˈraʊnd",
      "meaningVi": "quanh; khoảng (thời gian)",
      "noteVi": "around + thời điểm: khoảng lúc nào đó.",
      "examples": [
@@ -2310,7 +2310,7 @@
     {
      "word": "yourself",
      "pos": "pronoun",
-     "ipa": "ˈjɔrsɛlf",
+     "ipa": "jɔrˈsɛlf",
      "meaningVi": "chính bạn; tự bạn",
      "examples": [
       {
@@ -2670,7 +2670,7 @@
     {
      "word": "news",
      "pos": "noun",
-     "ipa": "njuz",
+     "ipa": "nuz",
      "meaningVi": "tin tức",
      "noteVi": "Không đếm được. Không nói a news. Muốn nói một tin dùng a piece of news.",
      "examples": [
@@ -3047,7 +3047,7 @@
     {
      "word": "between",
      "pos": "preposition",
-     "ipa": "bitˈwin",
+     "ipa": "bɪˈtwin",
      "meaningVi": "giữa (hai người hoặc hai vật)",
      "noteVi": "Dùng cho hai người hoặc hai vật; từ ba trở lên dùng \"among\".",
      "examples": [
@@ -3160,7 +3160,7 @@
      "examples": [
       {
        "en": "I want a piece of candy.",
-       "vi": "Tôi muốn 1 miếng kẹo"
+       "vi": "Tôi muốn một miếng kẹo."
       },
       {
        "en": "Does anyone want another piece of cake?",
@@ -3496,7 +3496,7 @@
     {
      "word": "beside",
      "pos": "preposition",
-     "ipa": "ˌbiˈsaɪd",
+     "ipa": "bɪˈsaɪd",
      "meaningVi": "bên cạnh",
      "noteVi": "beside + danh từ. Khác với besides (ngoài ra).",
      "examples": [
@@ -3721,7 +3721,7 @@
     {
      "word": "below",
      "pos": "adverb",
-     "ipa": "biˈloʊ",
+     "ipa": "bɪˈloʊ",
      "meaningVi": "bên dưới; phía dưới",
      "noteVi": "Đứng một mình: the floor below.",
      "examples": [
@@ -3738,7 +3738,7 @@
     {
      "word": "below",
      "pos": "preposition",
-     "ipa": "biˈloʊ",
+     "ipa": "bɪˈloʊ",
      "meaningVi": "dưới",
      "noteVi": "below + danh từ.",
      "examples": [
@@ -3778,7 +3778,7 @@
     {
      "word": "tube",
      "pos": "noun",
-     "ipa": "tjub",
+     "ipa": "tub",
      "meaningVi": "ống; tuýp",
      "examples": [
       {

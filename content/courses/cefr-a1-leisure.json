@@ -36,7 +36,7 @@
      "examples": [
       {
        "en": "Take a book and read it.",
-       "vi": "Hãy lấy 1 quyển sách và đọc nó"
+       "vi": "Hãy lấy một quyển sách và đọc nó."
       },
       {
        "en": "This is a book about stars.",
@@ -406,7 +406,7 @@
     {
      "word": "piano",
      "pos": "noun",
-     "ipa": "piˈænə",
+     "ipa": "piˈænoʊ",
      "meaningVi": "đàn piano",
      "noteVi": "Khi chơi nhạc cụ thường dùng \"the\": play the piano.",
      "examples": [
@@ -972,7 +972,7 @@
     {
      "word": "event",
      "pos": "noun",
-     "ipa": "iˈvɛnt",
+     "ipa": "ɪˈvɛnt",
      "meaningVi": "sự kiện",
      "noteVi": "Sự kiện lớn hoặc nhỏ, ví dụ buổi hòa nhạc hay bữa tiệc.",
      "examples": [

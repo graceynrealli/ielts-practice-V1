@@ -259,7 +259,7 @@
      "examples": [
       {
        "en": "Take a book and read it.",
-       "vi": "Hãy lấy 1 quyển sách và đọc nó"
+       "vi": "Hãy lấy một quyển sách và đọc nó."
       },
       {
        "en": "Please do not take photos here.",
@@ -618,7 +618,7 @@
      "examples": [
       {
        "en": "Take a book and read it.",
-       "vi": "Hãy lấy 1 quyển sách và đọc nó"
+       "vi": "Hãy lấy một quyển sách và đọc nó."
       },
       {
        "en": "I read a book while eating.",
@@ -825,7 +825,7 @@
       },
       {
        "en": "She speaks to her friend.",
-       "vi": "Cô ấy nói chuyện với bạn."
+       "vi": "Cô ấy nói chuyện với người bạn của mình."
       }
      ]
     }
@@ -992,7 +992,7 @@
      "examples": [
       {
        "en": "She was wearing a black hat.",
-       "vi": "Cô ấy đội 1 chiếc mũ đen"
+       "vi": "Cô ấy đội một chiếc mũ đen."
       },
       {
        "en": "The king always wears a crown.",
@@ -1905,7 +1905,7 @@
     {
      "word": "repeat",
      "pos": "verb",
-     "ipa": "riˈpit",
+     "ipa": "rɪˈpit",
      "meaningVi": "nhắc lại; lặp lại",
      "noteVi": "Dùng khi muốn ai đó nói lại điều vừa nói.",
      "examples": [

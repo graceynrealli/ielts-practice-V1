@@ -14,7 +14,7 @@
      "word": "me",
      "pos": "pronoun",
      "ipa": "mi",
-     "meaningVi": "tôi, tao (dạng tân ngữ)",
+     "meaningVi": "tôi (tân ngữ)",
      "noteVi": "Dùng sau động từ hoặc giới từ, như give me hoặc with me. Không dùng I ở vị trí này.",
      "examples": [
       {
@@ -31,7 +31,7 @@
      "word": "we",
      "pos": "pronoun",
      "ipa": "wi",
-     "meaningVi": "chúng tôi; tụi tôi (chủ ngữ)",
+     "meaningVi": "chúng tôi; chúng ta (chủ ngữ)",
      "examples": [
       {
        "en": "We need money to do anything.",
@@ -315,8 +315,8 @@
        "vi": "Anh chàng đó là bạn tôi."
       },
       {
-       "en": "Do you guys like white wine?",
-       "vi": "Các bạn có thích rượu vang trắng không?"
+       "en": "Are you guys ready?",
+       "vi": "Các bạn sẵn sàng chưa?"
       }
      ]
     },

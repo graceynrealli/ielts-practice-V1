@@ -1,7 +1,17 @@
 {
  "read|verb": {
   "ipa": "rid",
-  "noteVi": "Quá khứ và phân từ cũng viết “read” nhưng đọc là /rɛd/."
+  "noteVi": "Quá khứ và phân từ cũng viết “read” nhưng đọc là /rɛd/.",
+  "examples": [
+   {
+    "en": "Take a book and read it.",
+    "vi": "Hãy lấy một quyển sách và đọc nó."
+   },
+   {
+    "en": "I read a book while eating.",
+    "vi": "Tôi đọc sách lúc ăn cơm."
+   }
+  ]
  },
  "live|verb": {
   "ipa": "lɪv"
@@ -31,7 +41,17 @@
   "ipa": "ɪˈmædʒən"
  },
  "a|determiner": {
-  "ipa": "ə"
+  "ipa": "ə",
+  "examples": [
+   {
+    "en": "Take a book and read it.",
+    "vi": "Hãy lấy một quyển sách và đọc nó."
+   },
+   {
+    "en": "This is such a sad story.",
+    "vi": "Đây là một câu chuyện buồn như vậy"
+   }
+  ]
  },
  "important|adjective": {
   "ipa": "ɪmˈpɔrtənt"
@@ -74,7 +94,17 @@
   "meaningVi": "áo sơ mi; áo"
  },
  "much|adverb": {
-  "noteVi": "Hay đi với very, hoặc dùng trong câu hỏi và câu phủ định. Trong câu khẳng định thường dùng a lot."
+  "noteVi": "Hay đi với very, hoặc dùng trong câu hỏi và câu phủ định. Trong câu khẳng định thường dùng a lot.",
+  "examples": [
+   {
+    "en": "I like my job very much.",
+    "vi": "Tôi thích công việc của tôi rất nhiều"
+   },
+   {
+    "en": "You can't expect much of him.",
+    "vi": "Cậu không thể trông chờ gì nhiều ở cậu ta."
+   }
+  ]
  },
  "large|adjective": {
   "noteVi": "Trang trọng hơn “big” một chút.",
@@ -100,5 +130,311 @@
     "vi": "Cô ấy trông ốm yếu và gầy gò."
    }
   ]
+ },
+ "reading|noun": {
+  "ipa": "ˈridɪŋ"
+ },
+ "T-shirt|noun": {
+  "ipa": "ˈtiˌʃɝt"
+ },
+ "Saturday|noun": {
+  "ipa": "ˈsætɝˌdeɪ"
+ },
+ "around|preposition": {
+  "ipa": "əˈraʊnd"
+ },
+ "yourself|pronoun": {
+  "ipa": "jɔrˈsɛlf"
+ },
+ "eleven|number": {
+  "ipa": "ɪˈlɛvən"
+ },
+ "due|adjective": {
+  "ipa": "du"
+ },
+ "new|adjective": {
+  "ipa": "nu"
+ },
+ "tube|noun": {
+  "ipa": "tub"
+ },
+ "news|noun": {
+  "ipa": "nuz"
+ },
+ "Tuesday|noun": {
+  "ipa": "ˈtuzˌdeɪ"
+ },
+ "piano|noun": {
+  "ipa": "piˈænoʊ"
+ },
+ "arrive|verb": {
+  "ipa": "əˈraɪv"
+ },
+ "correct|adjective": {
+  "ipa": "kəˈrɛkt"
+ },
+ "before|adverb": {
+  "ipa": "bɪˈfɔr"
+ },
+ "before|preposition": {
+  "ipa": "bɪˈfɔr"
+ },
+ "below|adverb": {
+  "ipa": "bɪˈloʊ"
+ },
+ "below|preposition": {
+  "ipa": "bɪˈloʊ"
+ },
+ "beside|preposition": {
+  "ipa": "bɪˈsaɪd"
+ },
+ "between|preposition": {
+  "ipa": "bɪˈtwin"
+ },
+ "event|noun": {
+  "ipa": "ɪˈvɛnt"
+ },
+ "remember|verb": {
+  "ipa": "rɪˈmɛmbɝ"
+ },
+ "repeat|verb": {
+  "ipa": "rɪˈpit"
+ },
+ "strange|adjective": {
+  "examples": [
+   {
+    "en": "I saw a strange woman there.",
+    "vi": "Tôi đã trông thấy một người phụ nữ lạ mặt ở đó."
+   },
+   {
+    "en": "Doesn't it look a little strange?",
+    "vi": "Trông nó chẳng phải hơi lạ sao?"
+   }
+  ]
+ },
+ "black|adjective": {
+  "examples": [
+   {
+    "en": "She was wearing a black hat.",
+    "vi": "Cô ấy đội một chiếc mũ đen."
+   },
+   {
+    "en": "The black cat is running fast.",
+    "vi": "Con mèo đen chạy nhanh thế."
+   }
+  ]
+ },
+ "ugly|adjective": {
+  "examples": [
+   {
+    "en": "This is an ugly hat.",
+    "vi": "Đây là một cái mũ xấu."
+   },
+   {
+    "en": "I'm not ugly. I'm pretty.",
+    "vi": "Tôi không xấu. Tôi đẹp."
+   }
+  ]
+ },
+ "take|verb": {
+  "examples": [
+   {
+    "en": "Take a book and read it.",
+    "vi": "Hãy lấy một quyển sách và đọc nó."
+   },
+   {
+    "en": "Please do not take photos here.",
+    "vi": "Đề nghị không chụp ảnh ở đây."
+   }
+  ]
+ },
+ "speak|verb": {
+  "examples": [
+   {
+    "en": "Can you speak English?",
+    "vi": "Bạn có nói được tiếng Anh không?"
+   },
+   {
+    "en": "She speaks to her friend.",
+    "vi": "Cô ấy nói chuyện với người bạn của mình."
+   }
+  ]
+ },
+ "wear|verb": {
+  "examples": [
+   {
+    "en": "She was wearing a black hat.",
+    "vi": "Cô ấy đội một chiếc mũ đen."
+   },
+   {
+    "en": "The king always wears a crown.",
+    "vi": "Vị vua đó lúc nào cũng đeo một chiếc vương miện."
+   }
+  ]
+ },
+ "guy|noun": {
+  "examples": [
+   {
+    "en": "That guy is my friend",
+    "vi": "Anh chàng đó là bạn tôi."
+   },
+   {
+    "en": "Are you guys ready?",
+    "vi": "Các bạn sẵn sàng chưa?"
+   }
+  ]
+ },
+ "want|verb": {
+  "examples": [
+   {
+    "en": "I want a piece of candy.",
+    "vi": "Tôi muốn một miếng kẹo."
+   },
+   {
+    "en": "I want to see you again.",
+    "vi": "Tôi muốn được gặp lại bạn thêm một lần nữa."
+   }
+  ]
+ },
+ "dear|adjective": {
+  "examples": [
+   {
+    "en": "She is very dear to me.",
+    "vi": "Tôi rất quý cô ấy."
+   },
+   {
+    "en": "It's time to wake up, dear.",
+    "vi": "Đến giờ dậy rồi con yêu."
+   }
+  ]
+ },
+ "animal|noun": {
+  "examples": [
+   {
+    "en": "Visitors may not feed the animals.",
+    "vi": "Khách tham quan không được cho động vật ăn."
+   },
+   {
+    "en": "An elephant is an enormous animal.",
+    "vi": "Voi là một loài động vật to khổng lồ."
+   }
+  ]
+ },
+ "temple|noun": {
+  "examples": [
+   {
+    "en": "My hobby is visiting old temples.",
+    "vi": "Tôi có thú vui đi thăm những ngôi đền cổ."
+   },
+   {
+    "en": "Let's visit some temples tomorrow.",
+    "vi": "Ngày mai chúng ta hãy đến tham quan một vài ngôi đền."
+   }
+  ]
+ },
+ "book|noun": {
+  "examples": [
+   {
+    "en": "Take a book and read it.",
+    "vi": "Hãy lấy một quyển sách và đọc nó."
+   },
+   {
+    "en": "This is a book about stars.",
+    "vi": "Đây là quyển sách về những vì sao."
+   }
+  ]
+ },
+ "be|verb": {
+  "examples": [
+   {
+    "en": "I want to be a doctor.",
+    "vi": "Tôi muốn trở thành bác sĩ."
+   },
+   {
+    "en": "They are my friends.",
+    "vi": "Họ là bạn của tôi."
+   }
+  ]
+ },
+ "it|pronoun": {
+  "examples": [
+   {
+    "en": "Take a book and read it.",
+    "vi": "Hãy lấy một quyển sách và đọc nó."
+   },
+   {
+    "en": "It is very cold today.",
+    "vi": "Hôm nay trời rất lạnh."
+   }
+  ]
+ },
+ "of|preposition": {
+  "examples": [
+   {
+    "en": "I want a piece of candy.",
+    "vi": "Tôi muốn một miếng kẹo."
+   },
+   {
+    "en": "I'm tired of eating fast food.",
+    "vi": "Tôi ngán thức ăn nhanh quá rồi."
+   }
+  ]
+ },
+ "and|conjunction": {
+  "examples": [
+   {
+    "en": "Take a book and read it.",
+    "vi": "Hãy lấy một quyển sách và đọc nó."
+   },
+   {
+    "en": "I love both cats and dogs.",
+    "vi": "Tôi thích cả chó lẫn mèo."
+   }
+  ]
+ },
+ "may|modal": {
+  "examples": [
+   {
+    "en": "May I ask about your family?",
+    "vi": "Tôi có thể hỏi về gia đình bạn được không?"
+   },
+   {
+    "en": "Visitors may not feed the animals.",
+    "vi": "Khách tham quan không được cho động vật ăn."
+   }
+  ]
+ },
+ "piece|noun": {
+  "examples": [
+   {
+    "en": "I want a piece of candy.",
+    "vi": "Tôi muốn một miếng kẹo."
+   },
+   {
+    "en": "Does anyone want another piece of cake?",
+    "vi": "Có ai muốn một miếng bánh khác không?"
+   }
+  ]
+ },
+ "house|noun": {
+  "examples": [
+   {
+    "en": "His house is near the subway.",
+    "vi": "Nhà anh ta ở gần ga tàu điện ngầm."
+   },
+   {
+    "en": "I'll stay in the house today.",
+    "vi": "Hôm nay tôi sẽ ở trong nhà."
+   }
+  ]
+ },
+ "the|determiner": {
+  "meaningVi": "(mạo từ xác định) cái, con, người đó"
+ },
+ "we|pronoun": {
+  "meaningVi": "chúng tôi; chúng ta (chủ ngữ)"
+ },
+ "me|pronoun": {
+  "meaningVi": "tôi (tân ngữ)"
  }
 }
