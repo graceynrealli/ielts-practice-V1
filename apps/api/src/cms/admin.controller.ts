@@ -1,6 +1,6 @@
 import { Body, Controller, Get, HttpCode, Param, ParseIntPipe, Post, Put, Query, Req, UseGuards } from "@nestjs/common";
 import { z } from "zod";
-import { exportQuerySchema, roleInputSchema, saveContentSchema, versionActionSchema, type Permission } from "@ielts/shared";
+import { exportQuerySchema, importPreviewRequestSchema, importRequestSchema, roleInputSchema, saveContentSchema, versionActionSchema, type Permission } from "@ielts/shared";
 import { parseBody } from "../auth/parse";
 import { JwtAuthGuard, type AuthedRequest } from "../auth/jwt-auth.guard";
 import { GameConfigService } from "../games/game-config.service";
@@ -42,6 +42,20 @@ export class AdminController {
   exportLessons(@Req() request: AuthedRequest, @Query() query: unknown) {
     const { ids, source } = parseBody(exportQuerySchema, query);
     return this.cms.exportLessons(ids, source, actor(request));
+  }
+
+  @Post("lessons/import/preview")
+  @HttpCode(200)
+  @RequirePermission("lesson.edit")
+  previewImport(@Body() body: unknown) {
+    return this.cms.previewImport(parseBody(importPreviewRequestSchema, body).content);
+  }
+
+  @Post("lessons/import")
+  @RequirePermission("lesson.edit")
+  importLesson(@Req() request: AuthedRequest, @Body() body: unknown) {
+    const { content, expectedLatest } = parseBody(importRequestSchema, body);
+    return this.cms.importLesson(content, expectedLatest, actor(request));
   }
 
   @Post("lessons")
