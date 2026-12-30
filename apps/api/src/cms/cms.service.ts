@@ -4,9 +4,15 @@ import {
   ALL_PERMISSIONS,
   DEFAULT_ROLES,
   lessonContentIssues,
+  lessonDiff,
   lessonSchema,
   publishIssues,
+  unknownFields,
   type ContentIssue,
+  type ExportResult,
+  type ExportSource,
+  type ImportPreview,
+  type ImportStatus,
   type Lesson,
   type Permission,
   type RoleInput,
@@ -46,6 +52,26 @@ const toDto = (v: VersionRow): VersionDto => ({
 const invalid = (errors: ContentIssue[]): BadRequestException => new BadRequestException({ errors });
 
 const OPEN: VersionRow["status"][] = ["draft", "in_review"];
+
+/** Why an import is refused, for the lessons preview marks as skipped. */
+const IMPORT_REFUSED: Partial<Record<ImportStatus, string>> = {
+  archived: "Bài này đã lưu trữ",
+  open_draft: "Bài này đang có bản nháp, xử lý bản đó trước",
+  identical: "Nội dung giống hệt bản mới nhất",
+};
+
+/** The id rule of `lessonSchema`: anything else (a NUL byte breaks Postgres) is not worth a lookup. */
+const LESSON_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+/** `lesson` is what a draft would store; null when the content is invalid. */
+type Classified = { preview: ImportPreview; lesson: Lesson | null; isNewRow: boolean };
+
+/** Stored content in the form an imported file is compared in: difficulty filled, unknown keys dropped. */
+const comparable = (content: unknown): unknown => {
+  const filled = fillDifficulty(content).content;
+  const parsed = lessonSchema.safeParse(filled);
+  return parsed.success ? parsed.data : filled;
+};
 
 @Injectable()
 export class CmsService implements OnModuleInit {
@@ -114,13 +140,80 @@ export class CmsService implements OnModuleInit {
     return toDto(await this.requireVersion(lessonId, number));
   }
 
-  async createLesson(content: unknown, actorId: string): Promise<VersionDto> {
-    const lesson = await this.validate(content);
+  /** Lesson contents for download; a draft that no longer passes the schema is still returned as it is. */
+  async exportLessons(ids: string[], source: ExportSource, actorId: string): Promise<ExportResult> {
+    const result: ExportResult = { lessons: [], skipped: [] };
+    for (const id of ids) {
+      const lesson = await this.store.getLesson(id);
+      const version = lesson && (await this.versionToExport(lesson, source));
+      if (!version) {
+        const reason = lesson && source === "published" ? "never_published" : "not_found";
+        result.skipped.push({ id, reason });
+        continue;
+      }
+      result.lessons.push(fillDifficulty(version.content).content);
+      await this.audit(actorId, "lesson.export", "lesson", id);
+    }
+    return result;
+  }
+
+  private async versionToExport(lesson: LessonRow, source: ExportSource): Promise<VersionRow | null> {
+    if (source === "latest") return (await this.store.listVersions(lesson.id)).at(-1) ?? null;
+    return lesson.publishedNumber === null ? null : this.store.getVersion(lesson.id, lesson.publishedNumber);
+  }
+
+  /** What importing this lesson would do (R3); writes nothing. */
+  async previewImport(content: unknown): Promise<ImportPreview> {
+    return (await this.classify(content)).preview;
+  }
+
+  /** Creates a draft from one lesson of a file; `expectedLatest` is what the preview reported (R6). */
+  async importLesson(content: unknown, expectedLatest: number | null, actorId: string): Promise<VersionDto> {
+    const { preview, lesson, isNewRow } = await this.classify(content);
+    if (!lesson) throw invalid(preview.errors);
+    const refused = IMPORT_REFUSED[preview.status];
+    if (refused) throw new ConflictException(refused);
+    if (preview.latestNumber !== expectedLatest) throw new ConflictException("Bài đã đổi sau khi xem trước, hãy kiểm tra lại file");
+    if (isNewRow) await this.insertLessonRow(lesson);
+    // One write carries the new content, so an interrupted import cannot leave a draft that copies the old one.
+    const version = await this.store.insertVersion({ lessonId: lesson.id, status: "draft", content: lesson, authorId: actorId });
+    await this.audit(actorId, "lesson.import", "lesson", lesson.id);
+    return toDto(version);
+  }
+
+  private async classify(content: unknown): Promise<Classified> {
+    const id = (content as { id?: unknown } | null | undefined)?.id;
+    const lessonId = typeof id === "string" ? id : null;
+    const row = lessonId !== null && LESSON_ID.test(lessonId) ? await this.store.getLesson(lessonId) : null;
+    const versions = row ? await this.store.listVersions(row.id) : [];
+    const latest = versions.at(-1) ?? null;
+    const filled = fillDifficulty(content).content;
+    const { lesson, errors } = await this.check(filled, row?.id);
+    const preview: ImportPreview = { status: "invalid", lessonId, latestNumber: latest?.number ?? null, errors, warnings: [], changes: [] };
+    if (!lesson || errors.length > 0) return { preview, lesson: null, isNewRow: !row };
+
+    preview.warnings = unknownFields(filled, lesson);
+    const changes = latest ? lessonDiff(comparable(latest.content), lesson) : [];
+    if (row?.archived) preview.status = "archived";
+    else if (versions.some((v) => OPEN.includes(v.status))) preview.status = "open_draft";
+    else if (!latest) preview.status = "new";
+    else if (changes.length === 0) preview.status = "identical";
+    else Object.assign(preview, { status: "changed", changes });
+    // A row without any version (an interrupted create) counts as new and is reused.
+    return { preview, lesson, isNewRow: !row };
+  }
+
+  private async insertLessonRow(lesson: Lesson): Promise<void> {
     try {
       await this.store.insertLesson({ id: lesson.id, slug: lesson.slug, level: lesson.level, order: lesson.order, tracks: lesson.tracks });
     } catch {
       throw new ConflictException("Mã bài hoặc slug đã có");
     }
+  }
+
+  async createLesson(content: unknown, actorId: string): Promise<VersionDto> {
+    const lesson = await this.validate(content);
+    await this.insertLessonRow(lesson);
     const version = await this.store.insertVersion({ lessonId: lesson.id, status: "draft", content: lesson, authorId: actorId });
     await this.audit(actorId, "lesson.create", "lesson", lesson.id);
     return toDto(version);
@@ -285,9 +378,15 @@ export class CmsService implements OnModuleInit {
 
   /** Schema + content rules + uniqueness against the other lessons; throws 400 with every problem found. */
   private async validate(content: unknown, lessonId?: string): Promise<Lesson> {
+    const { lesson, errors } = await this.check(content, lessonId);
+    if (!lesson || errors.length > 0) throw invalid(errors);
+    return lesson;
+  }
+
+  private async check(content: unknown, lessonId?: string): Promise<{ lesson: Lesson | null; errors: ContentIssue[] }> {
     const parsed = lessonSchema.safeParse(content);
     if (!parsed.success) {
-      throw invalid(parsed.error.issues.map((i) => ({ path: i.path.join("."), message: i.message })));
+      return { lesson: null, errors: parsed.error.issues.map((i) => ({ path: i.path.join("."), message: i.message })) };
     }
     const lesson = parsed.data;
     const issues = lessonContentIssues(lesson);
@@ -298,7 +397,6 @@ export class CmsService implements OnModuleInit {
     if (others.some((o) => o.level === lesson.level && o.order === lesson.order)) {
       issues.push({ path: "order", message: `Thứ tự ${lesson.order} ở trình độ ${lesson.level} đã có` });
     }
-    if (issues.length > 0) throw invalid(issues);
-    return lesson;
+    return { lesson, errors: issues };
   }
 }
