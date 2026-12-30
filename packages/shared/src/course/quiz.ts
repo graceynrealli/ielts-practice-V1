@@ -30,14 +30,16 @@ const distractors = (cards: readonly CourseCard[], right: string, pick: (c: Cour
 
 const build = (kind: Kind, card: CourseCard, cards: readonly CourseCard[], rng: Rng): CourseQuestion => {
   const sameMeaning = cards.filter((c) => c.meaningVi === card.meaningVi).map((c) => c.word);
+  // Another meaning of the same spelling ("book") would also be right, so it is never offered as a wrong one.
+  const otherWords = cards.filter((c) => c.word.toLowerCase() !== card.word.toLowerCase());
   switch (kind) {
     case "true_false": {
-      const wrong = distractors(cards, card.meaningVi, (c) => c.meaningVi, rng)[0];
+      const wrong = distractors(otherWords, card.meaningVi, (c) => c.meaningVi, rng)[0];
       const truthful = rng() < 0.5 || wrong === undefined;
       return { kind, word: card.word, shownMeaning: truthful ? card.meaningVi : wrong, answer: truthful };
     }
     case "choose_meaning": {
-      const options = shuffle([card.meaningVi, ...distractors(cards, card.meaningVi, (c) => c.meaningVi, rng)], rng);
+      const options = shuffle([card.meaningVi, ...distractors(otherWords, card.meaningVi, (c) => c.meaningVi, rng)], rng);
       return { kind, word: card.word, options, answer: options.indexOf(card.meaningVi) };
     }
     case "choose_word": {

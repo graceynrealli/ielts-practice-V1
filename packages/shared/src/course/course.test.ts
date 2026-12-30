@@ -40,6 +40,19 @@ describe("buildCourseQuiz", () => {
   });
 });
 
+describe("a word with two meanings", () => {
+  it("never offers its other meaning as a wrong one", () => {
+    const books = [...cards, card("book", "quyển sách"), { ...card("book", "đặt chỗ"), pos: "verb" as const }];
+    for (let seed = 0; seed < 50; seed += 1) {
+      for (const q of buildCourseQuiz(books, "easy", seed)) {
+        const offered = q.kind === "choose_meaning" ? q.options : q.kind === "true_false" ? [q.shownMeaning] : [];
+        if ("word" in q && q.word === "book") expect(offered.includes("quyển sách") && offered.includes("đặt chỗ")).toBe(false);
+        if (q.kind === "true_false" && q.word === "book" && !q.answer) expect(["quyển sách", "đặt chỗ"]).not.toContain(q.shownMeaning);
+      }
+    }
+  });
+});
+
 describe("gradeCourseQuiz", () => {
   const quiz = buildCourseQuiz(cards, "easy", 3);
 

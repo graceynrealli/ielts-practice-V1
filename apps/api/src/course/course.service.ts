@@ -7,6 +7,7 @@ import {
   courseQuizSubmitSchema,
   gradeCourseQuiz,
   hasPermission,
+  openCourseLessons,
   parseCourseFile,
   vocabRowVersionSchema,
   type AdminCourseDeck,
@@ -34,6 +35,11 @@ const parse = <S extends ZodTypeAny>(schema: S, input: unknown): z.output<S> => 
     throw new BadRequestException({ errors: parsed.error.issues.map((i) => ({ path: i.path.join("."), message: i.message })) });
   }
   return parsed.data;
+};
+
+/** Ids are kebab-case; anything else (such as a NUL byte) would reach the database and fail there as a 500. */
+const assertId = (id: string): void => {
+  if (!/^[a-z0-9-]+$/.test(id)) throw new NotFoundException();
 };
 
 const isLive = (row: CourseRow): boolean => row.publishedCards !== null && !row.hidden;
@@ -73,6 +79,7 @@ export class CourseService {
   }
 
   async deck(deckId: string): Promise<CourseDeck> {
+    assertId(deckId);
     const found = await this.course.getDeck(deckId);
     const summary = found ? toSummary(found) : null;
     if (!found || !summary || summary.lessonCount === 0) throw new NotFoundException();
@@ -81,6 +88,7 @@ export class CourseService {
   }
 
   async lesson(id: string): Promise<CourseLesson> {
+    assertId(id);
     const row = await this.course.getLesson(id);
     if (!row || !row.published || row.hidden) throw new NotFoundException();
     const deck = await this.course.getDeck(row.deckId);
@@ -108,7 +116,8 @@ export class CourseService {
 
   async cardsDone(userId: string, lessonId: string, body: unknown): Promise<CourseAward> {
     const { version } = parse(courseCardsDoneSchema, body);
-    await this.current(lessonId, version);
+    const lesson = await this.current(lessonId, version);
+    await this.assertOpen(userId, lesson);
     return this.store.awardCourse(userId, lessonId, "cards");
   }
 
@@ -125,6 +134,13 @@ export class CourseService {
     const grade = gradeCourseQuiz(questions, answers);
     const award = grade.passed ? await this.store.awardCourse(userId, lessonId, difficulty satisfies CourseMode) : await this.noAward(userId);
     return { ...grade, ...award };
+  }
+
+  /** R5 on the server: the XP of a lesson cannot be taken before the lesson before it is done. */
+  private async assertOpen(userId: string, lesson: CourseLesson): Promise<void> {
+    const deck = await this.course.getDeck(lesson.deckId);
+    const open = openCourseLessons(deck?.lessons.filter(isLive) ?? [], await this.progress(userId));
+    if (!open.has(lesson.id)) throw new ConflictException({ reason: "locked", message: "Học xong bài trước đã." });
   }
 
   private async noAward(userId: string): Promise<CourseAward> {
@@ -205,7 +221,8 @@ export class CourseService {
     const deck = await this.course.getDeck(deckId);
     if (!deck) throw new NotFoundException();
     let published = 0;
-    for (const row of deck.lessons.filter((l) => l.draftCards !== null)) {
+    // A hidden lesson stays hidden: it comes back only when someone publishes that lesson itself.
+    for (const row of deck.lessons.filter((l) => l.draftCards !== null && !l.hidden)) {
       if (await this.course.change(row.id, row.rowVersion, "publish", actorId)) published += 1;
     }
     return { published };

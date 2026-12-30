@@ -3,6 +3,8 @@ import { Prisma, PrismaClient, type CourseDeck as DeckRecord, type CourseLesson 
 import { courseLessonContentSchema, levelSchema, type CourseDeckMeta, type CourseLessonContent } from "@ielts/shared";
 import { courseAudit, type CourseDeckRows, type CourseDraft, type CourseMove, type CourseRow, type CourseRowFull, type CourseStore } from "./course-store";
 
+const IMPORT_TIMEOUT_MS = 30_000;
+
 const rowSelect = {
   id: true, deckId: true, order: true, draftTitle: true, draftCards: true, publishedTitle: true,
   publishedCards: true, hidden: true, version: true, rowVersion: true,
@@ -60,7 +62,8 @@ export class PrismaCourseStore implements CourseStore, OnModuleDestroy {
         });
       }
       await tx.auditLog.create({ data: courseAudit("course.import", actorId, id, { lessons: lessons.map((l) => l.id) }) });
-    });
+      // Up to 100 upserts to a distant database can pass the 5 s default.
+    }, { timeout: IMPORT_TIMEOUT_MS });
   }
 
   async change(id: string, rowVersion: number, move: CourseMove, actorId: string): Promise<CourseRow | null> {

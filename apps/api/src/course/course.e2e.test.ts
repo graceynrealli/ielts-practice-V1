@@ -112,6 +112,31 @@ describe("vocabulary course api", () => {
     expect((await get("/course/lessons/a1-1")).status).toBe(404);
   });
 
+  it("does not bring a hidden lesson back with the deck publish", async () => {
+    const token = await publish();
+    await post("/admin/course/import", token, { file: file("Bài mới"), dryRun: false });
+    const { rowVersion } = (await get("/admin/course", token)).body[0].lessons[0];
+    await post("/admin/course/lessons/a1-1/hide", token, { rowVersion });
+    expect((await post("/admin/course/decks/a1/publish", token)).body).toEqual({ published: 0 });
+    expect((await get("/course/lessons/a1-1")).status).toBe(404);
+  });
+
+  it("gives no XP for a lesson that is still locked", async () => {
+    const token = await admin();
+    const two = { ...file(), lessons: [1, 2].map((order) => ({ order, title: `Bài ${order}`, cards })) };
+    await post("/admin/course/import", token, { file: two, dryRun: false });
+    await post("/admin/course/decks/a1/publish", token);
+    const learner = await signIn("minh");
+    expect((await post("/me/course/a1-2/cards", learner, { version: 1 })).status).toBe(409);
+    await post("/me/course/a1-1/cards", learner, { version: 1 });
+    expect((await post("/me/course/a1-2/cards", learner, { version: 1 })).body.xpAwarded).toBe(10);
+  });
+
+  it("answers 404 to an id it cannot have", async () => {
+    expect((await get("/course/lessons/%00")).status).toBe(404);
+    expect((await get("/course/decks/%00")).status).toBe(404);
+  });
+
   it("reports every problem of a bad file", async () => {
     const token = await admin();
     const res = await post("/admin/course/import", token, { file: { ...file(), lessons: [{ order: 1, title: "x", cards: [] }] }, dryRun: true });
