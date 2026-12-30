@@ -22,6 +22,7 @@ const NAV: readonly { href: string; label: string; needs: Permission }[] = [
   { href: "/admin/xp", label: "Điểm XP", needs: "xp.manage" },
   { href: "/admin/games", label: "Game", needs: "game.manage" },
   { href: "/admin/vocab", label: "Từ vựng", needs: "vocab.read" },
+  { href: "/admin/course", label: "Khoá từ vựng", needs: "vocab.read" },
   { href: "/admin/audit", label: "Nhật ký", needs: "audit.read" },
 ];
 
