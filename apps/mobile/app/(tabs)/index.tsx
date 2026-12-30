@@ -4,6 +4,7 @@ import { Text } from "../../components/text";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { levelProgress, nextLesson, type ProgressEntry, type Roadmap, type Track } from "@ielts/shared";
 import { ContinueButton } from "../../components/continue-button";
+import { DeckList } from "../../components/course/deck-list";
 import { PronunciationEntry } from "../../components/ipa/entry-card";
 import { LevelSection } from "../../components/level-section";
 import { ErrorView, LoadingView, MessageView } from "../../components/state-view";
@@ -47,6 +48,11 @@ export default function RoadmapScreen() {
   const [track, setTrack] = useState<Track>(DEFAULT_TRACK);
   const load = useCallback(() => api.getRoadmap(track), [track]);
   const { state, retry } = useAsync(load);
+  // Published vocabulary decks take the place of the lesson path on the CEFR tab (FEAT-031 R4).
+  // A failed read gives no decks, so the tab keeps its lessons.
+  const loadDecks = useCallback(async () => (track === "cefr" ? await api.getCourseDecks().catch(() => []) : []), [track]);
+  const decks = useAsync(loadDecks).state;
+  const deckList = track === "cefr" && decks.status === "ready" ? decks.data : [];
   // Progress is optional here: while it loads or fails, the roadmap still works without x/y.
   const progress = useProgressBlock().state;
   const entries = progress.status === "ready" ? progress.data : null;
@@ -60,7 +66,8 @@ export default function RoadmapScreen() {
         <PronunciationEntry />
         {state.status === "loading" && <LoadingView label="Đang tải lộ trình..." />}
         {state.status === "error" && <ErrorView message="Không tải được lộ trình." onRetry={retry} />}
-        {state.status === "ready" &&
+        {deckList.length > 0 && <DeckList decks={deckList} />}
+        {state.status === "ready" && deckList.length === 0 &&
           (isRoadmapEmpty(state.data) ? (
             <MessageView title={`${TRACK_LABELS[track]}: đang soạn`} body="Bài học của phần này sắp có." />
           ) : (
