@@ -3,6 +3,7 @@
 export type AuthMode = "google" | "mock" | "unavailable";
 
 export const LOGIN_ERROR_MESSAGE = "Không đăng nhập được. Bạn thử lại nhé.";
+export const LOGIN_WAKING_MESSAGE = "Máy chủ đang thức dậy, bạn đợi khoảng 1 phút nhé.";
 
 export const GSI_SCRIPT_SRC = "https://accounts.google.com/gsi/client";
 

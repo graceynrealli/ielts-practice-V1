@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { decideAuthMode, extractCredential, GSI_SCRIPT_SRC, LOGIN_ERROR_MESSAGE } from "../lib/auth-ui";
+import { decideAuthMode, extractCredential, GSI_SCRIPT_SRC, LOGIN_ERROR_MESSAGE, LOGIN_WAKING_MESSAGE } from "../lib/auth-ui";
 import { loginWithGoogle, MOCK_ENABLED, mockLogin } from "../lib/session";
 
 type GoogleId = {
@@ -22,6 +22,7 @@ export const GoogleSignIn = ({ onSignedIn }: { onSignedIn: () => void }) => {
   const mode = decideAuthMode(CLIENT_ID, MOCK_ENABLED);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [waking, setWaking] = useState(false);
   const [scriptLoaded, setScriptLoaded] = useState(false);
   const buttonRef = useRef<HTMLDivElement>(null);
 
@@ -30,13 +31,15 @@ export const GoogleSignIn = ({ onSignedIn }: { onSignedIn: () => void }) => {
       const idToken = extractCredential(response);
       if (!idToken) return setError(LOGIN_ERROR_MESSAGE);
       setBusy(true);
+      setError(null);
       try {
-        if (await loginWithGoogle(idToken)) onSignedIn();
+        if (await loginWithGoogle(idToken, () => setWaking(true))) onSignedIn();
         else setError(LOGIN_ERROR_MESSAGE);
       } catch {
         setError(LOGIN_ERROR_MESSAGE);
       } finally {
         setBusy(false);
+        setWaking(false);
       }
     },
     [onSignedIn],
@@ -75,7 +78,7 @@ export const GoogleSignIn = ({ onSignedIn }: { onSignedIn: () => void }) => {
       ) : (
         <p className="muted">Đăng nhập chưa được cấu hình.</p>
       )}
-      {busy ? <p role="status" className="muted">Đang đăng nhập…</p> : null}
+      {busy ? <p role="status" className="muted">{waking ? LOGIN_WAKING_MESSAGE : "Đang đăng nhập…"}</p> : null}
       {error ? (
         <p role="alert" className="auth-error">
           {error}

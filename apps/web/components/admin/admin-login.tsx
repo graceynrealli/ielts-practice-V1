@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { LOGIN_WAKING_MESSAGE } from "../../lib/auth-ui";
 import { ADMIN_HOME_PATH } from "../../lib/gate";
 import { loginWithPassword, type PasswordLoginResult } from "../../lib/session";
 import { GoogleSignIn } from "../google-sign-in";
@@ -16,6 +17,7 @@ const MESSAGES: Record<Exclude<PasswordLoginResult, "ok">, string> = {
 export const AdminLogin = () => {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [waking, setWaking] = useState(false);
   const goAdmin = () => window.location.assign(ADMIN_HOME_PATH);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -27,13 +29,14 @@ export const AdminLogin = () => {
     setBusy(true);
     setError(null);
     try {
-      const result = await loginWithPassword(username, password);
+      const result = await loginWithPassword(username, password, () => setWaking(true));
       if (result === "ok") return goAdmin();
       setError(MESSAGES[result]);
     } catch {
       setError(MESSAGES.error);
     } finally {
       setBusy(false);
+      setWaking(false);
     }
   };
 
@@ -49,6 +52,7 @@ export const AdminLogin = () => {
           <span>Mật khẩu</span>
           <input name="password" type="password" autoComplete="current-password" maxLength={200} required />
         </label>
+        {waking ? <p role="status" className="muted">{LOGIN_WAKING_MESSAGE}</p> : null}
         {error ? <p role="alert">{error}</p> : null}
         <button type="submit" className="btn btn-block" disabled={busy}>
           {busy ? "Đang đăng nhập…" : "Đăng nhập"}
