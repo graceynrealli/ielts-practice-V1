@@ -48,3 +48,16 @@
   .adm .adm-main h1 { font-size: 1.75rem; }
   .adm .adm-log li { grid-template-columns: 1fr; }
 }
+
+/* vocabulary (FEAT-027) */
+/* The wide table scrolls inside its box instead of widening the page on a phone. */
+.adm-vocab { min-width: 0; }
+.adm-vocab-totals { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; padding: 0; list-style: none; }
+.adm .adm-filters select { min-height: 44px; padding: 0 12px; font: inherit; font-weight: 700; background: #fff; border: 2px solid #bccabe; border-radius: 12px; }
+.adm-vocab-check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 800; }
+.adm-vocab-check input, .adm .adm-vocab-scroll input { width: 20px; height: 20px; accent-color: #22b573; }
+.adm .adm-vocab-scroll { overflow-x: auto; }
+.adm .adm-vocab-scroll th, .adm .adm-vocab-scroll td { padding: 12px 14px; }
+.adm .adm-vocab-scroll tbody th { font-weight: 800; color: #111e19; background: transparent; text-align: left; border-bottom: 1px solid rgb(188 202 190 / .6); }
+.adm-vocab-actions { position: sticky; bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 10px 16px; background: #d2e4ff; border: 2px solid #399ffe; border-radius: 16px; }
+.adm-vocab-pages { align-items: center; margin-top: 12px; }
