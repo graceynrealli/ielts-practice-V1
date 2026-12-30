@@ -28,7 +28,7 @@
 .me-week { display: grid; gap: 10px; }
 .me-group { display: grid; gap: 8px; }
 .me-group h2 { padding-left: 6px; color: var(--muted); }
-.wmain .card.me-menu { margin: 0; padding: 0 16px; list-style: none; }
+.wmain .card.me-menu { gap: 0; margin: 0; padding: 0 16px; list-style: none; }
 .me-menu li + li { border-top: 1px solid var(--line); }
 .me-row { display: flex; align-items: center; gap: 14px; min-height: 64px; color: var(--ink); font-weight: 800; text-decoration: none; }
 .me-row-ico { display: grid; place-items: center; flex: none; width: 40px; height: 40px; color: #12508a; background: #e1f0ff; border-radius: 12px; }
@@ -42,3 +42,4 @@
 .wmain .me-subhead h1 { font-size: 1.4rem; font-weight: 900; }
 .me-back { display: grid; place-items: center; flex: none; width: 44px; height: 44px; color: var(--ink); }
 .me-back svg { width: 24px; height: 24px; }
+@media (max-width: 359px) { .wmain .card.me-menu { padding: 0 10px; } .me-row { gap: 8px; font-size: .9rem; } .me-row-ico { width: 32px; height: 32px; } .me-row-value { font-size: .8rem; } }
