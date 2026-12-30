@@ -58,6 +58,8 @@
 .wmain .week i.d { color: #fff; background: #0d7a4a; border-color: #0d7a4a; }
 .wmain .week i svg { width: 16px; height: 16px; }
 .wmain .week-today i { box-shadow: 0 0 0 3px #a0c9ff; }
+/* Seven 36px dots do not fit a 320px phone. */
+@media (max-width: 380px) { .wmain .week { gap: 4px; } .wmain .week i { width: 30px; height: 30px; } }
 
 /* ---- Của tôi ---- */
 .wmain .me-main > h1 { font-size: 1.75rem; font-weight: 800; }

@@ -36,3 +36,10 @@ describe("globals.css mirrors designTokens", () => {
     expect(designTokens.font).toBe("Nunito");
   });
 });
+
+describe("globals.css keeps phones from scrolling sideways", () => {
+  // Without it the screen-reader text inside the stepper escapes the scroller and widens the whole page.
+  it("makes the lesson stepper the containing block of its hidden text", () => {
+    expect(/^\.segs\s*\{[^}]*position:\s*relative/m.test(css)).toBe(true);
+  });
+});
