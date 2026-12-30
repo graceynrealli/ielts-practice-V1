@@ -7,8 +7,9 @@ import { BanChuEntry } from "../components/games/ban-chu/entry-card";
 const mockApi = { startBanChuRound: jest.fn(), completeBanChuRound: jest.fn(), getBanChuConfig: jest.fn() };
 let mockUser: object | null = { name: "Hoa" };
 let mockScore = 0;
+const mockRefreshXp = jest.fn();
 jest.mock("../lib/api", () => ({ api: new Proxy({}, { get: (_t, key: string) => mockApi[key as keyof typeof mockApi] }) }));
-jest.mock("../lib/session", () => ({ useSession: () => ({ ready: true, user: mockUser }) }));
+jest.mock("../lib/session", () => ({ useSession: () => ({ ready: true, user: mockUser, savedCount: 0, refreshXp: mockRefreshXp }) }));
 jest.mock("../components/account-section", () => ({ AccountSection: () => { const { Text: T } = jest.requireActual("react-native"); return <T>Đăng nhập Google</T>; } }));
 jest.mock("expo-router", () => ({ useRouter: () => ({ canGoBack: () => true, back: jest.fn(), replace: jest.fn(), push: jest.fn() }), Stack: { Screen: () => null } }));
 // The court has its own tests; here a press ends the ván.
@@ -30,6 +31,7 @@ beforeEach(() => {
   mockUser = { name: "Hoa" };
   mockScore = 0;
   Object.values(mockApi).forEach((f) => f.mockReset());
+  mockRefreshXp.mockReset();
 });
 
 it("hands the ván in and shows the XP", async () => {
@@ -39,6 +41,8 @@ it("hands the ván in and shows the XP", async () => {
   await press("▶ Oánh solo");
   await playOnce();
   expect(screen.getByText("+3 XP (3/20 hôm nay)")).toBeTruthy();
+  expect(mockApi.completeBanChuRound).toHaveBeenCalledWith("a", expect.objectContaining({ supportsConfiguredXp: true }));
+  expect(mockRefreshXp).toHaveBeenCalledTimes(1);
 });
 
 it("ignores a late answer for the ván before", async () => {

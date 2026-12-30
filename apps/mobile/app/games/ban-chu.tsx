@@ -30,7 +30,7 @@ const startError = (error: unknown): { text: string; retry: boolean } => {
 
 export default function BanChuRoute() {
   const router = useRouter();
-  const { ready, user } = useSession();
+  const { ready, user, refreshXp } = useSession();
   const [phase, setPhase] = useState<Phase>({ kind: "start", busy: false });
   const [saving, setSaving] = useState<Saving>({ kind: "sending" });
   const [record, setRecord] = useState<ReturnType<typeof banChuRecord>>();
@@ -56,7 +56,7 @@ export default function BanChuRoute() {
   const round = phase.kind === "playing" ? phase.round : null;
   const finish = useCallback((end: BanChuState): void => {
     if (!round) return;
-    const body = { correctWordIds: end.correctWordIds, seenWordIds: end.seenWordIds, tzOffsetMinutes: -new Date().getTimezoneOffset() };
+    const body = { correctWordIds: end.correctWordIds, seenWordIds: end.seenWordIds, tzOffsetMinutes: -new Date().getTimezoneOffset(), supportsConfiguredXp: true };
     // Sending twice is safe (the API counts a ván once), so a failed send is retried as is.
     shown.current = round.roundId;
     const settle = (next: Saving) => { if (shown.current === round.roundId) setSaving(next); };
@@ -64,6 +64,7 @@ export default function BanChuRoute() {
       setSaving({ kind: "sending" });
       try {
         settle({ kind: "saved", result: await api.completeBanChuRound(round.roundId, body) });
+        refreshXp();
       } catch (error) {
         settle(isPermanentSendError(error) ? { kind: "failed" } : { kind: "failed", retry: () => void send() });
       }
@@ -77,7 +78,7 @@ export default function BanChuRoute() {
       if (next.isNew) await deviceStore.setItem(BAN_CHU.recordKey, String(next.best));
     }).catch(() => undefined);
     void send();
-  }, [round]);
+  }, [round, refreshXp]);
 
   const body = () => {
     // A session that ends mid-ván must not take the court away; only the result needs signing in.

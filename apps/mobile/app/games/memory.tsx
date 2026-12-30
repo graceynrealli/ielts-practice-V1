@@ -8,6 +8,7 @@ import { MemoryGame, MemoryResult } from "../../components/games/memory-game";
 import { ErrorView, LoadingView } from "../../components/state-view";
 import { game } from "../../components/theme";
 import { api } from "../../lib/api";
+import { useSession } from "../../lib/session";
 
 type Phase =
   | { kind: "loading" }
@@ -17,6 +18,7 @@ type Phase =
 
 export default function MemoryScreen() {
   const router = useRouter();
+  const { refreshXp } = useSession();
   const [phase, setPhase] = useState<Phase>({ kind: "loading" });
   const startedAt = useRef(0);
   const exit = useCallback(() => router.back(), [router]);
@@ -44,6 +46,7 @@ export default function MemoryScreen() {
     const send = async (): Promise<void> => {
       try {
         setPhase({ kind: "result", end, result: await api.completeRound(roundId, body) });
+        refreshXp();
       } catch (error) {
         setPhase(isPermanentSendError(error)
           ? { kind: "error", text: "Ván này không gửi được nên không tính XP.", retry: () => void load(), label: "Chơi ván mới" }
@@ -51,7 +54,7 @@ export default function MemoryScreen() {
       }
     };
     void send();
-  }, [roundId, load]);
+  }, [roundId, load, refreshXp]);
 
   return (
     <SafeAreaView style={styles.safe}>
