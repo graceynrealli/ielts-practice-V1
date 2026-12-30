@@ -1,0 +1,113 @@
+openapi: 3.0.3
+info:
+  title: FEAT-028 lesson import and export
+  version: 0.1.0
+# All endpoints are new and sit behind JwtAuthGuard + PermissionGuard (apps/api/src/cms/admin.controller.ts).
+# The web reaches them through the existing /api/admin proxy (apps/web/app/api/admin/[...path]/route.ts, 512 KB body limit).
+paths:
+  /admin/lessons/export:
+    get:
+      summary: Lesson contents for download (lesson.read_draft); one audit row "lesson.export" per lesson returned
+      parameters:
+        - { name: ids, in: query, required: true, description: Comma separated lesson ids, 1 to 200, schema: { type: string } }
+        - { name: source, in: query, required: true, schema: { type: string, enum: [published, latest] } }
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [lessons, skipped]
+                properties:
+                  lessons: { type: array, items: { type: object, description: Lesson content, difficulty filled by rule D1 } }
+                  skipped:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, reason]
+                      properties:
+                        id: { type: string }
+                        reason: { type: string, enum: [not_found, never_published] }
+        "400": { description: ids or source missing or invalid }
+        "401": { description: Not signed in }
+        "403": { description: Missing permission }
+  /admin/lessons/import/preview:
+    post:
+      summary: Classify one lesson without writing anything (lesson.edit)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content]
+              additionalProperties: false
+              properties:
+                content: { description: One lesson as read from the file }
+      responses:
+        "200":
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Preview" }
+        "400": { description: Body is not the expected shape (an invalid lesson is a 200 with status invalid) }
+        "401": { description: Not signed in }
+        "403": { description: Missing permission }
+        "413": { description: Lesson larger than 512 KB }
+  /admin/lessons/import:
+    post:
+      summary: Create a draft from one lesson (lesson.edit); audit row "lesson.import"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content, expectedLatest]
+              additionalProperties: false
+              properties:
+                content: {}
+                expectedLatest:
+                  type: integer
+                  nullable: true
+                  minimum: 1
+                  description: latestNumber returned by preview; null for a new lesson
+      responses:
+        "201": { description: The new draft (same shape as the other version endpoints, VersionDto) }
+        "400": { description: "{ errors: [{ path, message }] }, as in POST /admin/lessons" }
+        "401": { description: Not signed in }
+        "403": { description: Missing permission }
+        "409": { description: "The lesson changed since preview, is archived, has an open draft, or has identical content; message says which" }
+        "413": { description: Lesson larger than 512 KB }
+components:
+  schemas:
+    Preview:
+      type: object
+      required: [status, latestNumber, errors, warnings, changes]
+      properties:
+        status: { type: string, enum: [new, changed, identical, open_draft, archived, invalid] }
+        lessonId: { type: string, nullable: true }
+        latestNumber: { type: integer, nullable: true }
+        errors:
+          type: array
+          items: { $ref: "#/components/schemas/Issue" }
+        warnings:
+          type: array
+          description: Unknown fields that will be dropped (spec AC12)
+          items: { $ref: "#/components/schemas/Issue" }
+        changes:
+          type: array
+          description: Only for status changed
+          items:
+            type: object
+            required: [path, kind]
+            properties:
+              path: { type: string }
+              kind: { type: string, enum: [added, removed, changed] }
+              before: {}
+              after: {}
+    Issue:
+      type: object
+      required: [path, message]
+      properties:
+        path: { type: string }
+        message: { type: string }
