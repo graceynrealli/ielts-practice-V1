@@ -14,7 +14,7 @@ const match = (extra: Partial<Match> = {}): Match => ({
   matchId: "m", status: "completed", roundIndex: 9, total: 10, phase: "reveal", deadlineAt: "2026-01-01T00:00:03.000Z", puzzle: null, yourResult: null, openedHints: [], reveal: null, result: result(), ...extra,
 });
 const view = (scores: [number, number], extra: Partial<Match> = {}, other: Partial<Player> = {}): DuelView => ({
-  version: 1, serverNow: "2026-01-01T00:00:00.000Z", you: 0, roomId: "r", code: "K7M2QX", roomStatus: "waiting", settings: { topic: null, size: 10 },
+  game: "ghepchu", version: 1, serverNow: "2026-01-01T00:00:00.000Z", you: 0, roomId: "r", code: "K7M2QX", roomStatus: "waiting", settings: { topic: null, size: 10 },
   players: [player(0, { score: scores[0] }), player(1, { score: scores[1], ...other })], match: match(extra),
 });
 const gone = { connected: false, graceEndsAt: null };

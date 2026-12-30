@@ -20,18 +20,23 @@ const PrivacyPage = () => (
     </ul>
     <p>Nếu bạn không đăng nhập, tiến độ chỉ nằm trên máy của bạn và không gửi đi đâu.</p>
 
-    <h2>Khi bạn đấu Ghép chữ với bạn bè</h2>
+    <h2>Khi bạn đấu với bạn bè (Ghép chữ, Lật thẻ, Tìm từ)</h2>
     <p>Bạn phải đăng nhập mới đấu được. Chúng tôi lưu thêm:</p>
     <ul>
       <li>Biệt danh do ứng dụng tạo cho bạn (ví dụ “Mầm 4821”).</li>
-      <li>Phòng và kết quả trận: ai chơi với ai, chữ bạn đã ghép, đúng hay sai, thời gian và người thắng.</li>
+      <li>Phòng và lịch sử trận: chơi game nào, ai chơi với ai, các từ trong trận, điểm, thời gian và người thắng.</li>
+      <li>Ghép chữ: chữ bạn đã ghép, đúng hay sai.</li>
+      <li>Lật thẻ: thẻ đã lật và cặp thẻ ai lấy được.</li>
+      <li>Tìm từ: từ ai tìm được, đoạn bạn đã khoanh và lúc tìm được.</li>
       <li>Danh sách người bạn chặn, và báo cáo bạn gửi hoặc người khác gửi về bạn.</li>
     </ul>
     <p>Người cùng đấu với bạn thấy:</p>
     <ul>
       <li>Biệt danh và điểm của bạn.</li>
-      <li>Bạn có đang kết nối, đã sẵn sàng, đã nộp bài hay chưa, và còn mấy lượt gợi ý.</li>
-      <li>Sau khi mỗi từ kết thúc: chữ bạn đã ghép, đúng hay sai và bạn mất bao lâu.</li>
+      <li>Bạn có đang kết nối và đã sẵn sàng hay chưa.</li>
+      <li>Ghép chữ: bạn đã nộp bài hay chưa, còn mấy lượt gợi ý, và sau mỗi từ là chữ bạn đã ghép, đúng hay sai, mất bao lâu.</li>
+      <li>Lật thẻ: thẻ bạn lật và cặp bạn lấy được.</li>
+      <li>Tìm từ: từ bạn đã tìm được và vị trí của nó trên bảng.</li>
     </ul>
     <p>Họ không thấy tên hay email Google của bạn.</p>
 

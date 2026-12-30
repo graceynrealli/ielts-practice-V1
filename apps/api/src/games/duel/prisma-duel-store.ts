@@ -1,12 +1,12 @@
 import { Injectable, OnModuleDestroy } from "@nestjs/common";
 import { Prisma, PrismaClient } from "@prisma/client";
-import type { DuelRoom } from "@ielts/shared";
+import type { DuelRoomState } from "@ielts/shared";
 import type { DuelMatchRecord, DuelReportRecord, DuelStore } from "./duel-store";
 
 const CLOSED = ["closed", "expired"];
 
 /** The columns beside `state` only exist to find a room. */
-const columns = (room: DuelRoom) => ({
+const columns = (room: DuelRoomState) => ({
   code: room.code,
   status: room.status,
   playerA: room.players[0]?.userId ?? null,
@@ -15,7 +15,7 @@ const columns = (room: DuelRoom) => ({
 });
 
 /** Only this API writes `state`, so it is read back as it was written. */
-const toRoom = (row: { state: Prisma.JsonValue } | null): DuelRoom | null => (row ? (row.state as unknown as DuelRoom) : null);
+const toRoom = (row: { state: Prisma.JsonValue } | null): DuelRoomState | null => (row ? (row.state as unknown as DuelRoomState) : null);
 
 const isDuplicate = (error: unknown): boolean => error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002";
 
@@ -27,7 +27,7 @@ export class PrismaDuelStore implements DuelStore, OnModuleDestroy {
     await this.db.$disconnect();
   }
 
-  async createRoom(room: DuelRoom): Promise<boolean> {
+  async createRoom(room: DuelRoomState): Promise<boolean> {
     try {
       await this.db.duelRoom.create({ data: { id: room.roomId, ...columns(room) } });
       return true;
@@ -37,15 +37,15 @@ export class PrismaDuelStore implements DuelStore, OnModuleDestroy {
     }
   }
 
-  async getRoom(roomId: string): Promise<DuelRoom | null> {
+  async getRoom(roomId: string): Promise<DuelRoomState | null> {
     return toRoom(await this.db.duelRoom.findUnique({ where: { id: roomId } }));
   }
 
-  async findRoomByCode(code: string): Promise<DuelRoom | null> {
+  async findRoomByCode(code: string): Promise<DuelRoomState | null> {
     return toRoom(await this.db.duelRoom.findFirst({ where: { code, status: { notIn: CLOSED } } }));
   }
 
-  async roomOf(userId: string): Promise<DuelRoom | null> {
+  async roomOf(userId: string): Promise<DuelRoomState | null> {
     return toRoom(await this.db.duelRoom.findFirst({ where: { OR: [{ playerA: userId }, { playerB: userId }], status: { notIn: CLOSED } }, orderBy: { createdAt: "desc" } }));
   }
 
@@ -53,7 +53,7 @@ export class PrismaDuelStore implements DuelStore, OnModuleDestroy {
     return (await this.db.duelRoom.findMany({ where: { status: { notIn: CLOSED } }, select: { id: true } })).map((r) => r.id);
   }
 
-  async mutateRoom<T>(roomId: string, change: (room: DuelRoom) => { room: DuelRoom; result: T }): Promise<{ room: DuelRoom; result: T } | null> {
+  async mutateRoom<T>(roomId: string, change: (room: DuelRoomState) => { room: DuelRoomState; result: T }): Promise<{ room: DuelRoomState; result: T } | null> {
     return this.db.$transaction(async (tx) => {
       // Two players act on one row: the second waits for the first.
       await tx.$queryRaw`SELECT id FROM duel_rooms WHERE id = ${roomId} FOR UPDATE`;

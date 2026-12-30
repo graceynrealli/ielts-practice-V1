@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import { GHEPCHU_DUEL_RULES as RULES, type DuelTicket } from "@ielts/shared";
+import { DUEL_RULES as RULES, type DuelTicket } from "@ielts/shared";
 import { createHash, randomBytes } from "node:crypto";
 
 const hashOf = (ticket: string): string => createHash("sha256").update(ticket).digest("hex");

@@ -34,3 +34,8 @@ services:
       # "true" turns the online Ghép chữ duel on (FEAT-024); off otherwise. See docs/deploy.md, part 8.
       - key: DUEL_ENABLED
         sync: false
+      # "true" turns on the Lật thẻ / Tìm từ duel (FEAT-029, FEAT-030); each also needs DUEL_ENABLED.
+      - key: DUEL_MEMORY_ENABLED
+        sync: false
+      - key: DUEL_WORDSEARCH_ENABLED
+        sync: false

@@ -19,7 +19,7 @@ class FakeSocket implements DuelSocket {
 }
 
 const view = (version: number, over: Partial<NonNullable<DuelView["match"]>> | null = null): DuelView => ({
-  version, serverNow: "1970-01-01T00:01:00.000Z", you: 0, roomId: "r1", code: "ABCDEF", roomStatus: "waiting",
+  game: "ghepchu", version, serverNow: "1970-01-01T00:01:00.000Z", you: 0, roomId: "r1", code: "ABCDEF", roomStatus: "waiting",
   settings: { topic: null, size: 10 }, players: [],
   match: over && { matchId: "m1", status: "in_progress", roundIndex: 0, total: 10, phase: "open", deadlineAt: "1970-01-01T00:01:30.000Z", puzzle: null, yourResult: null, openedHints: [], reveal: null, result: null, ...over },
 });

@@ -1,7 +1,7 @@
-import type { BAN_CHU_GAME, GHEPCHU_DUEL_GAME, GameKind, GameWord, LastGift } from "@ielts/shared";
+import type { BAN_CHU_GAME, DuelStoredGame, GameKind, GameWord, LastGift } from "@ielts/shared";
 
 /** Every game with rows in `game_rounds`; Bắn chữ has its own endpoints, so it is not a GameKind. */
-export type StoredGameKind = GameKind | typeof BAN_CHU_GAME | typeof GHEPCHU_DUEL_GAME;
+export type StoredGameKind = GameKind | typeof BAN_CHU_GAME | DuelStoredGame;
 
 export type RoundRow = {
   id: string;

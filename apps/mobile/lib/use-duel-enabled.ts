@@ -1,8 +1,9 @@
+import type { DuelConfig } from "@ielts/shared";
 import { useEffect, useRef, useState } from "react";
 
 import { duelApi } from "./duel-api";
 
-export type DuelAvailability = { kind: "loading" } | { kind: "on" } | { kind: "off" } | { kind: "unreachable"; error: unknown };
+export type DuelAvailability = { kind: "loading" } | { kind: "on"; games: DuelConfig["games"] } | { kind: "off" } | { kind: "unreachable"; error: unknown };
 
 const FIRST_RETRY_MS = 3_000;
 const MAX_RETRY_MS = 30_000;
@@ -25,7 +26,8 @@ export function useDuelEnabled(userId: string | null): { availability: DuelAvail
     let wait = FIRST_RETRY_MS;
     const ask = (): void => {
       duelApi.enabled().then(
-        (enabled) => { if (alive) setAvailability({ kind: enabled ? "on" : "off" }); },
+        // `games.ghepchu` is the master switch: with it off no duel is on.
+        (games) => { if (alive) setAvailability(games.ghepchu ? { kind: "on", games } : { kind: "off" }); },
         (error: unknown) => {
           if (!alive) return;
           if ((error as { status?: unknown } | null)?.status === 404) return setAvailability({ kind: "off" });

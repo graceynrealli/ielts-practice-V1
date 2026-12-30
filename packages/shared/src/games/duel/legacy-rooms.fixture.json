@@ -1,0 +1,698 @@
+{
+  "ready": {
+    "now": 1000,
+    "room": {
+      "roomId": "r1",
+      "code": "K7M2QX",
+      "settings": {
+        "topic": null,
+        "size": 10
+      },
+      "status": "ready",
+      "ownerSeat": 0,
+      "players": [
+        {
+          "userId": "ua",
+          "nickname": "Mầm 1111",
+          "ready": false,
+          "rematch": false,
+          "connected": true,
+          "disconnectedAt": null
+        },
+        {
+          "userId": "ub",
+          "nickname": "Mầm 2222",
+          "ready": true,
+          "rematch": false,
+          "connected": true,
+          "disconnectedAt": null
+        }
+      ],
+      "match": null,
+      "version": 5,
+      "expiresAt": 601000
+    }
+  },
+  "countdown": {
+    "now": 1000,
+    "room": {
+      "roomId": "r1",
+      "code": "K7M2QX",
+      "settings": {
+        "topic": null,
+        "size": 10
+      },
+      "status": "in_match",
+      "ownerSeat": 0,
+      "players": [
+        {
+          "userId": "ua",
+          "nickname": "Mầm 1111",
+          "ready": false,
+          "rematch": false,
+          "connected": true,
+          "disconnectedAt": null
+        },
+        {
+          "userId": "ub",
+          "nickname": "Mầm 2222",
+          "ready": true,
+          "rematch": false,
+          "connected": true,
+          "disconnectedAt": null
+        }
+      ],
+      "match": {
+        "matchId": "m1",
+        "status": "countdown",
+        "puzzles": [
+          {
+            "wordId": "w0",
+            "word": "lemon",
+            "pos": "",
+            "topic": "",
+            "exampleEn": "",
+            "maxHints": 2,
+            "meaningVi": "quả chanh",
+            "length": 5,
+            "slots": [
+              null,
+              null,
+              null,
+              null,
+              "n"
+            ],
+            "tiles": [
+              "z",
+              "l",
+              "m",
+              "e",
+              "h",
+              "o"
+            ]
+          },
+          {
+            "wordId": "w1",
+            "word": "bread",
+            "pos": "",
+            "topic": "",
+            "exampleEn": "",
+            "maxHints": 2,
+            "meaningVi": "bánh mì",
+            "length": 5,
+            "slots": [
+              null,
+              null,
+              "e",
+              null,
+              null
+            ],
+            "tiles": [
+              "q",
+              "w",
+              "b",
+              "d",
+              "r",
+              "a"
+            ]
+          },
+          {
+            "wordId": "w2",
+            "word": "sugar",
+            "pos": "",
+            "topic": "",
+            "exampleEn": "",
+            "maxHints": 2,
+            "meaningVi": "đường",
+            "length": 5,
+            "slots": [
+              null,
+              null,
+              "g",
+              null,
+              null
+            ],
+            "tiles": [
+              "m",
+              "t",
+              "r",
+              "u",
+              "s",
+              "a"
+            ]
+          }
+        ],
+        "players": [
+          {
+            "userId": "ua",
+            "nickname": "Mầm 1111"
+          },
+          {
+            "userId": "ub",
+            "nickname": "Mầm 2222"
+          }
+        ],
+        "roundIndex": 0,
+        "phase": "open",
+        "openedAt": 1000,
+        "phaseEndsAt": 4000,
+        "rounds": [
+          {
+            "submissions": [
+              null,
+              null
+            ],
+            "hints": [
+              [],
+              []
+            ]
+          },
+          {
+            "submissions": [
+              null,
+              null
+            ],
+            "hints": [
+              [],
+              []
+            ]
+          },
+          {
+            "submissions": [
+              null,
+              null
+            ],
+            "hints": [
+              [],
+              []
+            ]
+          }
+        ],
+        "hintsLeft": [
+          2,
+          2
+        ],
+        "winnerSeat": null,
+        "endReason": null,
+        "forfeitedSeat": null,
+        "startedAt": 1000,
+        "endedAt": null
+      },
+      "version": 6,
+      "expiresAt": 601000
+    }
+  },
+  "open": {
+    "now": 4700,
+    "room": {
+      "roomId": "r1",
+      "code": "K7M2QX",
+      "settings": {
+        "topic": null,
+        "size": 10
+      },
+      "status": "in_match",
+      "ownerSeat": 0,
+      "players": [
+        {
+          "userId": "ua",
+          "nickname": "Mầm 1111",
+          "ready": false,
+          "rematch": false,
+          "connected": true,
+          "disconnectedAt": null
+        },
+        {
+          "userId": "ub",
+          "nickname": "Mầm 2222",
+          "ready": true,
+          "rematch": false,
+          "connected": true,
+          "disconnectedAt": null
+        }
+      ],
+      "match": {
+        "matchId": "m1",
+        "status": "in_progress",
+        "puzzles": [
+          {
+            "wordId": "w0",
+            "word": "lemon",
+            "pos": "",
+            "topic": "",
+            "exampleEn": "",
+            "maxHints": 2,
+            "meaningVi": "quả chanh",
+            "length": 5,
+            "slots": [
+              null,
+              null,
+              null,
+              null,
+              "n"
+            ],
+            "tiles": [
+              "z",
+              "l",
+              "m",
+              "e",
+              "h",
+              "o"
+            ]
+          },
+          {
+            "wordId": "w1",
+            "word": "bread",
+            "pos": "",
+            "topic": "",
+            "exampleEn": "",
+            "maxHints": 2,
+            "meaningVi": "bánh mì",
+            "length": 5,
+            "slots": [
+              null,
+              null,
+              "e",
+              null,
+              null
+            ],
+            "tiles": [
+              "q",
+              "w",
+              "b",
+              "d",
+              "r",
+              "a"
+            ]
+          },
+          {
+            "wordId": "w2",
+            "word": "sugar",
+            "pos": "",
+            "topic": "",
+            "exampleEn": "",
+            "maxHints": 2,
+            "meaningVi": "đường",
+            "length": 5,
+            "slots": [
+              null,
+              null,
+              "g",
+              null,
+              null
+            ],
+            "tiles": [
+              "m",
+              "t",
+              "r",
+              "u",
+              "s",
+              "a"
+            ]
+          }
+        ],
+        "players": [
+          {
+            "userId": "ua",
+            "nickname": "Mầm 1111"
+          },
+          {
+            "userId": "ub",
+            "nickname": "Mầm 2222"
+          }
+        ],
+        "roundIndex": 0,
+        "phase": "open",
+        "openedAt": 4000,
+        "phaseEndsAt": 34000,
+        "rounds": [
+          {
+            "submissions": [
+              {
+                "actionId": "s1",
+                "letters": [
+                  "l",
+                  "e",
+                  "m",
+                  "o"
+                ],
+                "correct": true,
+                "ms": 700
+              },
+              null
+            ],
+            "hints": [
+              [],
+              [
+                {
+                  "actionId": "h1",
+                  "position": 0,
+                  "letter": "l"
+                }
+              ]
+            ]
+          },
+          {
+            "submissions": [
+              null,
+              null
+            ],
+            "hints": [
+              [],
+              []
+            ]
+          },
+          {
+            "submissions": [
+              null,
+              null
+            ],
+            "hints": [
+              [],
+              []
+            ]
+          }
+        ],
+        "hintsLeft": [
+          2,
+          1
+        ],
+        "winnerSeat": null,
+        "endReason": null,
+        "forfeitedSeat": null,
+        "startedAt": 1000,
+        "endedAt": null
+      },
+      "version": 9,
+      "expiresAt": 601000
+    }
+  },
+  "reveal": {
+    "now": 4800,
+    "room": {
+      "roomId": "r1",
+      "code": "K7M2QX",
+      "settings": {
+        "topic": null,
+        "size": 10
+      },
+      "status": "in_match",
+      "ownerSeat": 0,
+      "players": [
+        {
+          "userId": "ua",
+          "nickname": "Mầm 1111",
+          "ready": false,
+          "rematch": false,
+          "connected": true,
+          "disconnectedAt": null
+        },
+        {
+          "userId": "ub",
+          "nickname": "Mầm 2222",
+          "ready": true,
+          "rematch": false,
+          "connected": true,
+          "disconnectedAt": null
+        }
+      ],
+      "match": {
+        "matchId": "m1",
+        "status": "in_progress",
+        "puzzles": [
+          {
+            "wordId": "w0",
+            "word": "lemon",
+            "pos": "",
+            "topic": "",
+            "exampleEn": "",
+            "maxHints": 2,
+            "meaningVi": "quả chanh",
+            "length": 5,
+            "slots": [
+              null,
+              null,
+              null,
+              null,
+              "n"
+            ],
+            "tiles": [
+              "z",
+              "l",
+              "m",
+              "e",
+              "h",
+              "o"
+            ]
+          },
+          {
+            "wordId": "w1",
+            "word": "bread",
+            "pos": "",
+            "topic": "",
+            "exampleEn": "",
+            "maxHints": 2,
+            "meaningVi": "bánh mì",
+            "length": 5,
+            "slots": [
+              null,
+              null,
+              "e",
+              null,
+              null
+            ],
+            "tiles": [
+              "q",
+              "w",
+              "b",
+              "d",
+              "r",
+              "a"
+            ]
+          },
+          {
+            "wordId": "w2",
+            "word": "sugar",
+            "pos": "",
+            "topic": "",
+            "exampleEn": "",
+            "maxHints": 2,
+            "meaningVi": "đường",
+            "length": 5,
+            "slots": [
+              null,
+              null,
+              "g",
+              null,
+              null
+            ],
+            "tiles": [
+              "m",
+              "t",
+              "r",
+              "u",
+              "s",
+              "a"
+            ]
+          }
+        ],
+        "players": [
+          {
+            "userId": "ua",
+            "nickname": "Mầm 1111"
+          },
+          {
+            "userId": "ub",
+            "nickname": "Mầm 2222"
+          }
+        ],
+        "roundIndex": 0,
+        "phase": "reveal",
+        "openedAt": 4000,
+        "phaseEndsAt": 7800,
+        "rounds": [
+          {
+            "submissions": [
+              {
+                "actionId": "s1",
+                "letters": [
+                  "l",
+                  "e",
+                  "m",
+                  "o"
+                ],
+                "correct": true,
+                "ms": 700
+              },
+              {
+                "actionId": "s2",
+                "letters": [
+                  "z",
+                  "z",
+                  "z",
+                  "z"
+                ],
+                "correct": false,
+                "ms": 800
+              }
+            ],
+            "hints": [
+              [],
+              []
+            ]
+          },
+          {
+            "submissions": [
+              null,
+              null
+            ],
+            "hints": [
+              [],
+              []
+            ]
+          },
+          {
+            "submissions": [
+              null,
+              null
+            ],
+            "hints": [
+              [],
+              []
+            ]
+          }
+        ],
+        "hintsLeft": [
+          2,
+          2
+        ],
+        "winnerSeat": null,
+        "endReason": null,
+        "forfeitedSeat": null,
+        "startedAt": 1000,
+        "endedAt": null
+      },
+      "version": 9,
+      "expiresAt": 601000
+    }
+  },
+  "completed": {
+    "now": 7800,
+    "room": {
+      "roomId": "r1",
+      "code": "K7M2QX",
+      "settings": {
+        "topic": null,
+        "size": 10
+      },
+      "status": "waiting",
+      "ownerSeat": 0,
+      "players": [
+        {
+          "userId": "ua",
+          "nickname": "Mầm 1111",
+          "ready": false,
+          "rematch": false,
+          "connected": true,
+          "disconnectedAt": null
+        },
+        {
+          "userId": "ub",
+          "nickname": "Mầm 2222",
+          "ready": false,
+          "rematch": false,
+          "connected": true,
+          "disconnectedAt": null
+        }
+      ],
+      "match": {
+        "matchId": "m1",
+        "status": "completed",
+        "puzzles": [
+          {
+            "wordId": "w0",
+            "word": "lemon",
+            "pos": "",
+            "topic": "",
+            "exampleEn": "",
+            "maxHints": 2,
+            "meaningVi": "quả chanh",
+            "length": 5,
+            "slots": [
+              null,
+              null,
+              null,
+              null,
+              "n"
+            ],
+            "tiles": [
+              "z",
+              "l",
+              "m",
+              "e",
+              "h",
+              "o"
+            ]
+          }
+        ],
+        "players": [
+          {
+            "userId": "ua",
+            "nickname": "Mầm 1111"
+          },
+          {
+            "userId": "ub",
+            "nickname": "Mầm 2222"
+          }
+        ],
+        "roundIndex": 0,
+        "phase": "reveal",
+        "openedAt": 4000,
+        "phaseEndsAt": 7800,
+        "rounds": [
+          {
+            "submissions": [
+              {
+                "actionId": "s1",
+                "letters": [
+                  "l",
+                  "e",
+                  "m",
+                  "o"
+                ],
+                "correct": true,
+                "ms": 700
+              },
+              {
+                "actionId": "s2",
+                "letters": [
+                  "z",
+                  "z",
+                  "z",
+                  "z"
+                ],
+                "correct": false,
+                "ms": 800
+              }
+            ],
+            "hints": [
+              [],
+              []
+            ]
+          }
+        ],
+        "hintsLeft": [
+          2,
+          2
+        ],
+        "winnerSeat": 0,
+        "endReason": "finished",
+        "forfeitedSeat": null,
+        "startedAt": 1000,
+        "endedAt": 7800
+      },
+      "version": 10,
+      "expiresAt": 607800
+    }
+  }
+}

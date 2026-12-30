@@ -310,12 +310,16 @@ Tính năng **tắt sẵn**. Bật khi web và app đều đã lên bản có đ
 
 | Nơi | Biến | Giá trị | Ghi chú |
 | --- | --- | --- | --- |
-| Render (API) | `DUEL_ENABLED` | `true` để bật | Đặt `false` hoặc xóa để tắt ngay; chơi một mình không bị ảnh hưởng. |
+| Render (API) | `DUEL_ENABLED` | `true` để bật | Đặt `false` hoặc xóa để tắt ngay; chơi một mình không bị ảnh hưởng. Là công tắc tổng cho mọi game đấu. |
+| Render (API) | `DUEL_MEMORY_ENABLED` | `true` để bật Lật thẻ đấu | Mặc định tắt (FEAT-029). Cần cả `DUEL_ENABLED`. Trận đang chạy chơi nốt khi tắt. |
+| Render (API) | `DUEL_WORDSEARCH_ENABLED` | `true` để bật Tìm từ đấu | Mặc định tắt (FEAT-030). Như trên. |
 | Render (API) | `WEB_ORIGIN` | Địa chỉ web production | Đã có sẵn. Kết nối thời gian thực từ trang web khác địa chỉ này bị từ chối, nên **bản preview của Vercel không đấu được**. |
 | Vercel (web) | `NEXT_PUBLIC_REALTIME_URL` | Để trống | Chỉ điền khi máy chủ thời gian thực khác `NEXT_PUBLIC_API_URL`. |
 | EAS (app) | `EXPO_PUBLIC_WEB_URL` | Địa chỉ web production | Để tạo link mời. Để trống thì lời mời chỉ có mã phòng. |
 
-Migration `0011_duel` tự chạy khi API khởi động.
+Migration `0011_duel` và `0012_duel_game` tự chạy khi API khởi động.
+
+Trước khi rollback API về bản chỉ có Ghép chữ: tắt `DUEL_MEMORY_ENABLED`, `DUEL_WORDSEARCH_ENABLED` rồi chờ phòng của hai game đó hết hạn (10 phút), vì bản cũ coi mọi phòng là Ghép chữ. Cột `duel_matches.game` để nguyên, bản cũ không đọc nó.
 
 ### Lưu ý khi chạy
 - Chỉ chạy **một instance** API: vé kết nối, giới hạn tần suất và danh sách kết nối đang nằm trong bộ nhớ.

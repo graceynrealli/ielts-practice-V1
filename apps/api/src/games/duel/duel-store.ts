@@ -1,7 +1,8 @@
-import type { DuelRoom } from "@ielts/shared";
+import type { DuelGame, DuelRoomState } from "@ielts/shared";
 
 export type DuelMatchRecord = {
   matchId: string;
+  game: DuelGame;
   roomId: string;
   players: [string, string];
   winnerSeat: number | null;
@@ -15,15 +16,15 @@ export type DuelReportRecord = { reporterId: string; reportedId: string; matchId
 
 export type DuelStore = {
   /** False when the code is already used by an open room. */
-  createRoom(room: DuelRoom): Promise<boolean>;
-  getRoom(roomId: string): Promise<DuelRoom | null>;
+  createRoom(room: DuelRoomState): Promise<boolean>;
+  getRoom(roomId: string): Promise<DuelRoomState | null>;
   /** Only a room that is neither closed nor expired. */
-  findRoomByCode(code: string): Promise<DuelRoom | null>;
+  findRoomByCode(code: string): Promise<DuelRoomState | null>;
   /** The open room this player sits in, if any. */
-  roomOf(userId: string): Promise<DuelRoom | null>;
+  roomOf(userId: string): Promise<DuelRoomState | null>;
   openRoomIds(): Promise<string[]>;
   /** One transaction, one change per room at a time. When `change` throws, nothing is stored. Null: no such room. */
-  mutateRoom<T>(roomId: string, change: (room: DuelRoom) => { room: DuelRoom; result: T }): Promise<{ room: DuelRoom; result: T } | null>;
+  mutateRoom<T>(roomId: string, change: (room: DuelRoomState) => { room: DuelRoomState; result: T }): Promise<{ room: DuelRoomState; result: T } | null>;
   /** The stored nickname, or `candidate` kept as the new one. */
   nickname(userId: string, candidate: string): Promise<string>;
   block(blockerId: string, blockedId: string): Promise<void>;

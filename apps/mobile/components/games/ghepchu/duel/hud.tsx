@@ -3,15 +3,10 @@ import { StyleSheet, View } from "react-native";
 
 import { Text } from "../../../text";
 import { game } from "../../../theme";
+import { sidesOf } from "../../duel/parts";
 import { MockButton } from "../../word-search-ui";
 
 const ROUND_SECONDS = GHEPCHU_DUEL_RULES.roundMs / 1000;
-
-/** My side and the other one. The other player stays in the list after leaving, so the name is kept. */
-export const sidesOf = (view: DuelView) => ({
-  me: view.players.find((p) => p.seat === view.you),
-  other: view.players.find((p) => p.seat !== view.you),
-});
 
 /** Leave, score, word number and, while the word is open, the time left. */
 export function Hud({ view, secondsLeft, onLeave }: { view: DuelView; secondsLeft?: number; onLeave: () => void }) {

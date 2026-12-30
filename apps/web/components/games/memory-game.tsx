@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { readVibration, vibrate } from "../../lib/haptics";
 import { playSound, preloadSounds } from "../../lib/sound";
 import { Mascot, type MascotMood } from "../practice/mascot";
+import { DuelEntry } from "./duel/entry";
 import { MemoryBack, MemoryBoard } from "./memory-board";
 import { MemoryResult, MemorySheet } from "./memory-screens";
 import type { RoundApi } from "./round-runner";
@@ -144,6 +145,7 @@ export const MemoryGame = ({ round, finish }: RoundApi) => {
         <MemorySheet mood="cheer" title="Lật thẻ">
           <p>Nhìn thật nhanh, rồi lật từng đôi: một từ tiếng Anh, một nghĩa tiếng Việt.</p>
           <button type="button" className="mm-btn" onClick={() => { playSound("tap"); setStarted(true); }}>Bắt đầu</button>
+          <DuelEntry game="memory" />
         </MemorySheet>
       )}
       {paused && !over && (

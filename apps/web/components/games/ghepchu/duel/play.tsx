@@ -5,14 +5,15 @@ import {
   type DuelSession, type DuelSessionReply, type DuelView, type GhepChuBoard, type SoundEvent,
 } from "@ielts/shared";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { avatarText, duelAckText, roomSeats } from "../../../../lib/games/duel-client";
-import { builtWord, hintButton, hintProblem } from "../../../../lib/games/duel-match";
+import { avatarText, roomSeats } from "../../../../lib/games/duel-client";
+import { builtWord, ghepChuAckText, hintButton, hintProblem } from "../../../../lib/games/duel-match";
 import { playSound, preloadSounds } from "../../../../lib/sound";
 import { Confetti } from "../../../practice/confetti";
 import { Mascot } from "../../../practice/mascot";
-import { LostOverlay } from "./lost-overlay";
+import { LostOverlay } from "../../duel/lost-overlay";
 import { Reveal } from "./reveal";
-import { useNow } from "./use-now";
+import { LOST_NOTE } from "./lost-note";
+import { useNow } from "../../duel/use-now";
 
 const SOUNDS: readonly SoundEvent[] = ["tap", "correct", "wrong"];
 const POS_TEXT: Record<string, string> = { n: "danh từ", v: "động từ", adj: "tính từ", adv: "trạng từ" };
@@ -56,7 +57,7 @@ export const Play = ({ view, session, clockOffset, online, onExit, dialog }: Pla
     // Only the moment the answer arrives, not every new state that repeats it.
   }, [own !== null]);
 
-  const act = async (request: () => Promise<DuelSessionReply>, say = duelAckText): Promise<void> => {
+  const act = async (request: () => Promise<DuelSessionReply>, say = ghepChuAckText): Promise<void> => {
     setBusy(true);
     setProblem(null);
     setProblem(say(await request()));
@@ -139,7 +140,7 @@ export const Play = ({ view, session, clockOffset, online, onExit, dialog }: Pla
           <div className="gc-hill" aria-hidden="true" />
           <div className="gc-stage">
             {!online && <p className="gc-notice" role="alert">Mất kết nối. Đang nối lại… Đồng hồ vẫn chạy.</p>}
-            <LostOverlay view={view} clockOffset={clockOffset} />
+            <LostOverlay view={view} clockOffset={clockOffset} note={LOST_NOTE} />
             <div className="gc-board">
               <p className="gc-kind">{[VOCAB_TOPIC_LABELS[puzzle.topic], POS_TEXT[puzzle.pos], `${puzzle.length} chữ cái`].filter(Boolean).join(" · ")}</p>
               <div className="gc-slots" style={{ "--n": puzzle.length } as CSSProperties}>

@@ -1,12 +1,14 @@
 import { BadRequestException, ConflictException, HttpException, HttpStatus, Inject, Injectable, NotFoundException } from "@nestjs/common";
 import {
-  DUEL_CODE_ALPHABET, DUEL_CODE_LENGTH, GHEPCHU_DUEL_RULES as RULES, GHEPCHU_RULES, createDuelRoom,
-  duelCreateRoomSchema, duelJoinSchema, duelReportSchema, type DuelRoom, type DuelRoomRef,
+  DUEL_CODE_ALPHABET, DUEL_CODE_LENGTH, DUEL_RULES as RULES, createGameRoom, duelCreateRoomSchema, duelJoinSchema, duelReportSchema,
+  gameOf, supportedGames, type DuelGame, type DuelRoomRef, type DuelRoomState, type RoomSettings,
 } from "@ielts/shared";
 import { randomInt, randomUUID } from "node:crypto";
-import { GAMES_STORE, type GamesStore } from "../games-store";
+import { APP_CONFIG, type AppConfig } from "../../config";
+import { DealService } from "./deal.service";
 import { DUEL_CLOCK, type DuelClock } from "./duel-clock";
 import { DUEL_STORE, type DuelStore } from "./duel-store";
+import { isGameEnabled } from "./game-switch";
 import { KeyedQueue } from "./keyed-queue";
 import { MatchService } from "./match.service";
 
@@ -17,7 +19,7 @@ const conflict = (code: string): ConflictException => new ConflictException({ co
 const roomNotFound = (): NotFoundException => new NotFoundException({ code: "ROOM_NOT_FOUND", message: "ROOM_NOT_FOUND" });
 const newCode = (): string => Array.from({ length: DUEL_CODE_LENGTH }, () => DUEL_CODE_ALPHABET[randomInt(DUEL_CODE_ALPHABET.length)]).join("");
 const newNickname = (): string => `Mầm ${randomInt(1000, 10_000)}`;
-const refOf = ({ roomId, code }: DuelRoom): DuelRoomRef => ({ roomId, code });
+const refOf = (room: DuelRoomState): DuelRoomRef => ({ roomId: room.roomId, code: room.code, game: gameOf(room) });
 
 @Injectable()
 export class RoomsService {
@@ -28,7 +30,8 @@ export class RoomsService {
 
   constructor(
     @Inject(DUEL_STORE) private readonly duels: DuelStore,
-    @Inject(GAMES_STORE) private readonly games: GamesStore,
+    @Inject(APP_CONFIG) private readonly config: AppConfig,
+    private readonly dealer: DealService,
     @Inject(DUEL_CLOCK) private readonly clock: DuelClock,
     private readonly matches: MatchService,
   ) {}
@@ -36,16 +39,20 @@ export class RoomsService {
   async create(userId: string, body: unknown): Promise<DuelRoomRef> {
     const parsed = duelCreateRoomSchema.safeParse(body);
     if (!parsed.success) throw new BadRequestException("Invalid room");
-    const { size, topic = null } = parsed.data;
-    return this.perUser.run(userId, () => this.open(userId, size, topic));
+    const input = parsed.data;
+    const topic = input.topic ?? null;
+    // Ghép chữ alone has a number of words to choose.
+    const settings: RoomSettings = "size" in input ? { topic, size: input.size } : { topic };
+    return this.perUser.run(userId, () => this.open(userId, input.game ?? "ghepchu", settings));
   }
 
-  private async open(userId: string, size: DuelRoom["settings"]["size"], topic: string | null): Promise<DuelRoomRef> {
-    if ((await this.wordsFor(topic)) < GHEPCHU_RULES.minWords) throw conflict("NOT_ENOUGH_WORDS");
+  private async open(userId: string, game: DuelGame, settings: RoomSettings): Promise<DuelRoomRef> {
+    this.requireEnabled(game);
+    if (!(await this.dealer.canDeal(game, settings.topic))) throw conflict("NOT_ENOUGH_WORDS");
     await this.leaveWaitingRoom(userId);
     const nickname = await this.duels.nickname(userId, newNickname());
     for (let i = 0; i < CODE_TRIES; i += 1) {
-      const room = createDuelRoom({ roomId: randomUUID(), code: newCode(), topic, size, userId, nickname }, this.clock.now());
+      const room = createGameRoom({ game, roomId: randomUUID(), code: newCode(), settings, userId, nickname }, this.clock.now());
       if (await this.duels.createRoom(room)) {
         this.matches.track(room);
         return refOf(room);
@@ -66,11 +73,16 @@ export class RoomsService {
     if (!parsed.success) throw new BadRequestException("Invalid code");
     const found = await this.duels.findRoomByCode(parsed.data.code);
     const room = found ? (await this.matches.apply(found.roomId, { type: "tick" }))?.room : null;
-    if (!room || room.status === "closed" || room.status === "expired" || (await this.isBlockedIn(userId, room))) {
+    const miss = () => {
       this.misses.set(userId, [...recent, now]);
-      throw roomNotFound();
-    }
+      return roomNotFound();
+    };
+    if (!room || room.status === "closed" || room.status === "expired") throw miss();
+    // A client that cannot show this game is told there is no room, and it costs nothing: its player typed a real code.
+    if (!supportedGames(parsed.data.games).includes(gameOf(room))) throw roomNotFound();
+    if (await this.isBlockedIn(userId, room)) throw miss();
     if (room.players.some((p) => p?.userId === userId)) return refOf(room);
+    this.requireEnabled(gameOf(room));
     // Before leaving your own room: a code that cannot be joined must cost nothing.
     if (room.status === "in_match" || room.players.every((p) => p !== null)) throw conflict("ROOM_FULL");
     await this.leaveWaitingRoom(userId);
@@ -91,7 +103,7 @@ export class RoomsService {
     if (block) await this.duels.block(userId, other);
   }
 
-  private async isBlockedIn(userId: string, room: DuelRoom): Promise<boolean> {
+  private async isBlockedIn(userId: string, room: DuelRoomState): Promise<boolean> {
     for (const player of room.players) if (player && player.userId !== userId && (await this.duels.isBlocked(userId, player.userId))) return true;
     return false;
   }
@@ -107,8 +119,7 @@ export class RoomsService {
     await this.matches.apply(settled.roomId, { type: "leave", seat });
   }
 
-  private async wordsFor(topic: string | null): Promise<number> {
-    const words = await this.games.listPublishedWords();
-    return words.filter((w) => (!topic || w.topic === topic) && w.word.length >= GHEPCHU_RULES.minLength && w.word.length <= GHEPCHU_RULES.maxLength).length;
+  private requireEnabled(game: DuelGame): void {
+    if (!isGameEnabled(this.config, game)) throw conflict("GAME_DISABLED");
   }
 }

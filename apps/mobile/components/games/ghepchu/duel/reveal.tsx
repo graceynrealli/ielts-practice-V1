@@ -10,10 +10,11 @@ import { game } from "../../../theme";
 import { MockButton } from "../../word-search-ui";
 import { boardStyles } from "../board";
 import { speak } from "../ui";
+import { LostOverlay } from "../../duel/lost-overlay";
+import { duelStyles } from "../../duel/parts";
+import { useSecondsLeft } from "../../duel/use-seconds-left";
 import { Hud } from "./hud";
-import { LostOverlay } from "./lost-overlay";
-import { duelStyles } from "./parts";
-import { useSecondsLeft } from "./use-seconds-left";
+import { LOST_NOTE } from "./lost-note";
 
 type Props = { view: DuelView; clockOffset: number; onLeave: () => void };
 
@@ -43,7 +44,7 @@ export function Reveal({ view, clockOffset, onLeave }: Props) {
     <View style={styles.screen}>
       <Hud view={view} onLeave={onLeave} />
       <ScrollView contentContainerStyle={duelStyles.content}>
-        <LostOverlay view={view} clockOffset={clockOffset} />
+        <LostOverlay view={view} clockOffset={clockOffset} note={LOST_NOTE} />
         <View style={styles.answer}>
           <Mascot mood={right ? "cheer" : "sad"} size={72} decorative still />
           <Text style={styles.word} accessibilityRole="header" adjustsFontSizeToFit numberOfLines={1}>{word}</Text>

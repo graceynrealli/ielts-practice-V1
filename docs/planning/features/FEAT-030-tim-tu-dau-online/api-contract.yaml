@@ -1,0 +1,85 @@
+openapi: 3.0.3
+info:
+  title: FEAT-030 Tìm từ đấu online
+  version: 1.0.0
+  description: >
+    Không có endpoint HTTP mới. HTTP, handshake, sự kiện chung, công tắc, tương thích, BaseRoomView, BasePlayer,
+    BaseResult và Ack: xem ../FEAT-029-lat-the-dau-online/api-contract.yaml (Phần A). Tìm từ dùng
+    game=wordsearch, công tắc DUEL_WORDSEARCH_ENABLED. File này chỉ thêm trạng thái trận và sự kiện duel:claim.
+    Quyền: chỉ người đang ngồi trong phòng (Bearer cho HTTP, vé một lần cho socket).
+paths: {}
+components:
+  schemas:
+    Seat: { type: integer, enum: [0, 1] }
+    Cell:
+      type: array
+      description: "[hàng, cột], tính từ 0"
+      items: { type: integer, minimum: 0, maximum: 8 }
+      minItems: 2
+      maxItems: 2
+    WordClue:
+      type: object
+      required: [index, meaningVi, length, takenBy]
+      additionalProperties: false
+      description: >
+        Không bao giờ có exampleEn hay âm thanh. Client tự đọc (TTS) từ `word` khi đã có.
+      properties:
+        index: { type: integer }
+        meaningVi: { type: string }
+        length: { type: integer }
+        firstLetter: { type: string, description: "mức mid, từ chưa lấy" }
+        word: { type: string, description: "mức easy: luôn có. mức mid: chỉ khi đã lấy" }
+        takenBy: { $ref: "#/components/schemas/Seat", nullable: true }
+        start: { $ref: "#/components/schemas/Cell", description: chỉ khi đã lấy (đoạn người lấy đã khoanh) }
+        end: { $ref: "#/components/schemas/Cell", description: chỉ khi đã lấy }
+    WordSearchMatch:
+      type: object
+      required: [matchId, status, level, size, deadlineAt, cells, words, result]
+      additionalProperties: false
+      properties:
+        matchId: { type: string }
+        status: { type: string, enum: [countdown, in_progress, completed, cancelled] }
+        level: { type: string, enum: [easy, mid] }
+        size: { type: integer, enum: [8, 9] }
+        deadlineAt: { type: string, format: date-time, description: hết countdown hoặc hết 120 giây }
+        cells: { type: array, items: { type: array, items: { type: string } }, description: rỗng khi countdown }
+        words: { type: array, items: { $ref: "#/components/schemas/WordClue" }, description: rỗng khi countdown }
+        result:
+          type: object
+          nullable: true
+          description: BaseResult cộng `words` đủ vị trí
+          required: [winnerSeat, endReason, xpAwarded, dailyXpToday, dailyCap, words]
+          properties:
+            winnerSeat: { $ref: "#/components/schemas/Seat", nullable: true }
+            endReason: { type: string, enum: [finished, left, disconnect_timeout, cancelled] }
+            xpAwarded: { type: integer }
+            dailyXpToday: { type: integer }
+            dailyCap: { type: integer }
+            words:
+              type: array
+              items:
+                type: object
+                required: [word, meaningVi, takenBy, start, end]
+                properties:
+                  word: { type: string }
+                  meaningVi: { type: string }
+                  takenBy: { $ref: "#/components/schemas/Seat", nullable: true }
+                  start: { $ref: "#/components/schemas/Cell" }
+                  end: { $ref: "#/components/schemas/Cell" }
+x-socket:
+  namespace: /duel
+  clientEvents:
+    duel:claim: >
+      { actionId: uuid, matchId, start: Cell, end: Cell } -> Ack. Server đọc chữ trên đoạn thẳng, xuôi hoặc ngược,
+      và tính nếu trùng một từ chưa ai lấy. Cùng actionId đã được nhận thì trả ok, không đổi gì.
+      Từ chối, không đổi trạng thái: WRONG_ROUND (sai matchId, đang countdown), TOO_LATE (quá deadline + 1000 ms hoặc trận xong),
+      NO_WORD (không thẳng, ngoài bảng, không đúng từ nào), WORD_TAKEN, RATE_LIMITED (quá 2 lần gửi mỗi giây
+      mỗi tài khoản, chặn ở gateway), INVALID (body sai hoặc phòng game khác).
+x-wordsearch-rules:
+  note: "Con số ở WORDSEARCH_DUEL_RULES. Luật đầy đủ: spec mục Luật"
+  values: { countdownMs: 3000, matchMs: 120000, warnMs: 10000, lagMs: 1000, claimsPerSecond: 2, xpPerWord: 1, minWords: 3, graceMs: 30000 }
+  behavior:
+    - "Mức theo người cấp thấp hơn: A1 -> easy (8x8, 5 từ), A2 trở lên -> mid (9x9, 6 từ); tính lại mỗi trận"
+    - "Kết thúc: hết 120 giây (cộng ân hạn) hoặc mọi từ đã lấy"
+    - "Bằng số từ: người đạt số đó trước theo giờ server thắng; 0-0 hòa"
+    - "Rời hoặc quá hạn giữ chỗ khi chưa ai lấy từ nào: cancelled"

@@ -1,7 +1,7 @@
 import { ApiError } from "@ielts/shared";
 
-import { extractCode, inviteMessage } from "../components/games/ghepchu/duel/invite";
-import { ackMessage, httpMessage } from "../components/games/ghepchu/duel/messages";
+import { extractCode, inviteMessage } from "../components/games/duel/invite";
+import { ackMessage, httpMessage } from "../components/games/duel/messages";
 
 describe("duel messages", () => {
   it.each([

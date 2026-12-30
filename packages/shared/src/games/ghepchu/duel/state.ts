@@ -1,20 +1,11 @@
+import type { BaseMatch, DuelRoomState, Seat } from "../../duel/state";
 import type { GhepChuPuzzle } from "../puzzle";
 
+export { SEATS, isRunning, otherSeat } from "../../duel/state";
+export type { DuelEndReason, DuelMatchStatus, DuelPlayer, DuelRoomStatus, Seat } from "../../duel/state";
+
 /** Everything here is plain JSON: the server stores it between actions. Times are epoch milliseconds. */
-export type Seat = 0 | 1;
-export const SEATS: readonly Seat[] = [0, 1];
-export const otherSeat = (seat: Seat): Seat => (seat === 0 ? 1 : 0);
-
 export type DuelSettings = { topic: string | null; size: number };
-export type DuelRoomStatus = "waiting" | "ready" | "in_match" | "closed" | "expired";
-export type DuelMatchStatus = "countdown" | "in_progress" | "completed" | "cancelled";
-export type DuelEndReason = "finished" | "left" | "disconnect_timeout" | "cancelled";
-
-export type DuelPlayer = {
-  userId: string; nickname: string; ready: boolean; rematch: boolean; connected: boolean; disconnectedAt: number | null;
-  /** Gone because the server restarted, and not yet back: missing the grace period then costs nothing. */
-  droppedByServer?: boolean;
-};
 export type DuelSubmission = { actionId: string; letters: string[]; correct: boolean; ms: number };
 export type DuelHint = { actionId: string; position: number; letter: string };
 export type DuelRound = {
@@ -23,41 +14,17 @@ export type DuelRound = {
   wastedHints?: [string[], string[]];
 };
 
-export type DuelMatch = {
-  matchId: string;
-  status: DuelMatchStatus;
+export type DuelMatch = BaseMatch & {
   /** Server only: these carry the answers. */
   puzzles: GhepChuPuzzle[];
-  /** Who played, kept after a player leaves the room. */
-  players: [{ userId: string; nickname: string }, { userId: string; nickname: string }];
   roundIndex: number;
   phase: "open" | "reveal";
   openedAt: number;
-  phaseEndsAt: number;
   rounds: DuelRound[];
   hintsLeft: [number, number];
-  winnerSeat: Seat | null;
-  endReason: DuelEndReason | null;
-  /** Who walked out or stayed away: earns nothing. */
-  forfeitedSeat: Seat | null;
-  startedAt: number;
-  endedAt: number | null;
 };
 
-export type DuelRoom = {
-  roomId: string;
-  code: string;
-  settings: DuelSettings;
-  status: DuelRoomStatus;
-  ownerSeat: Seat;
-  players: [DuelPlayer | null, DuelPlayer | null];
-  match: DuelMatch | null;
-  version: number;
-  /** When a room that is not playing closes itself. */
-  expiresAt: number;
-};
-
-export const isRunning = (match: DuelMatch | null): match is DuelMatch => match !== null && (match.status === "countdown" || match.status === "in_progress");
+export type DuelRoom = DuelRoomState<DuelMatch, DuelSettings>;
 
 /** A word is closed once it was revealed: only then does it count and may be shown to both. */
 export const closedRounds = (match: DuelMatch): number => {

@@ -31,4 +31,17 @@ describe.skipIf(!process.env["DATABASE_URL"])("duel rewards (postgres)", () => {
     expect(both).toEqual([{ xpAwarded: 15, xpToday: 15 }, { xpAwarded: 15, xpToday: 15 }]);
     expect(await store.recordFinished(match(`${randomUUID()}:${userId}`, 15), since, award(15))).toEqual({ xpAwarded: 5, xpToday: 20 });
   });
+
+  it("counts the duels of every game under the one cap", async () => {
+    const other = randomUUID();
+    await db.user.create({ data: { id: other, googleSub: other, email: `${other}@example.com`, name: "Test" } });
+    const award = (xp: number) => (today: number) => applyDailyCap(xp, today);
+    const got: number[] = [];
+    for (const game of ["ghepchu-duel", "memory-duel", "wordsearch-duel"] as const) {
+      got.push((await store.recordFinished({ ...match(`${randomUUID()}:${other}`, 8), userId: other, game }, since, award(8))).xpAwarded);
+    }
+    expect(got).toEqual([8, 8, 4]);
+    expect(await store.getRound(other, "none")).toBeNull();
+    await db.user.delete({ where: { id: other } });
+  });
 });
