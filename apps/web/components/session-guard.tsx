@@ -2,14 +2,17 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { SESSION_EXPIRED_EVENT, isPublicPath, welcomeHref } from "../lib/gate";
+import { SESSION_EXPIRED_EVENT, SESSION_RECOVERED_EVENT, isPublicPath, welcomeHref } from "../lib/gate";
+import { PROGRESS_CHANGED_EVENT } from "../lib/merge-guest";
 import { fetchSession } from "../lib/session";
+import { createSessionRecovery } from "../lib/session-recovery";
 
 const toWelcome = () => window.location.replace(welcomeHref(window.location.pathname, window.location.search));
 
 /**
  * Second half of the login gate (T015-1). The middleware only sees that a marker cookie exists;
  * this checks the session once per page load and reacts when an API call reports it expired (AC4).
+ * While the server cannot answer it keeps asking, then tells the screens to load again.
  * Results waiting in the sync queue stay on the device, so nothing is lost.
  */
 export const SessionGuard = () => {
@@ -18,12 +21,24 @@ export const SessionGuard = () => {
 
   useEffect(() => {
     if (isPublic) return;
-    let alive = true;
-    fetchSession()
-      .then((me) => alive && !me && toWelcome())
-      .catch(() => undefined); // server unreachable: stay, offline results are queued
+    const recovery = createSessionRecovery({
+      check: fetchSession,
+      onRecovered: () => {
+        window.dispatchEvent(new Event(SESSION_RECOVERED_EVENT));
+        window.dispatchEvent(new Event(PROGRESS_CHANGED_EVENT)); // progress, XP and streak load again
+      },
+      onSignedOut: toWelcome,
+    });
+    const retry = () => {
+      if (document.visibilityState === "visible") void recovery.retry();
+    };
+    void recovery.run(); // meanwhile results waiting in the sync queue stay on the device
+    window.addEventListener("online", retry);
+    document.addEventListener("visibilitychange", retry);
     return () => {
-      alive = false;
+      recovery.stop();
+      window.removeEventListener("online", retry);
+      document.removeEventListener("visibilitychange", retry);
     };
   }, [isPublic]);
 

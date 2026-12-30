@@ -50,6 +50,21 @@ describe("cookies", () => {
 });
 
 describe("callWithSession", () => {
+  // The API has already revoked the old refresh token: dropping the new pair would sign the learner out.
+  it.each([
+    ["no access token", undefined],
+    ["an access token answered with 401", "old"],
+  ])("keeps the rotated cookies when the API drops the connection after a refresh (%s)", async (name, access) => {
+    const { deps } = fake((url, c) => {
+      if (url === "/auth/refresh") return reply(200, tokens(2));
+      if (c.auth === "Bearer old") return reply(401);
+      throw new Error("connection lost");
+    });
+    const r = await callWithSession(deps, { access, refresh: `rt-lost-${name}` }, { method: "GET", path: "/me" });
+    expect(r.status).toBe(503);
+    expect(r.ops.map((o) => (o.kind === "set" ? o.value : null))).toEqual(["at2", "rt2"]);
+  });
+
   it("attaches the access token and relays the answer without touching cookies", async () => {
     const { deps, calls } = fake(() => reply(200, [{ ok: 1 }]));
     const r = await callWithSession(deps, { access: "at1", refresh: "rt1" }, { method: "GET", path: "/me/progress" });
