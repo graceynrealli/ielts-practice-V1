@@ -10,6 +10,7 @@
 .gcm-side[data-turn="true"] .gcd-avatar { outline: 4px solid var(--sun-d); }
 .gcm-other { justify-content: flex-end; }
 .gcm-name { min-width: 0; line-height: 1.2; text-align: right; overflow-wrap: anywhere; }
+.gc .gcm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .gc .gcm-turn { align-self: center; padding: 6px 16px; text-align: center; background: var(--card); border-radius: 99px; }
 .gc .gcm-turn[data-mine="true"] { background: var(--sun); }
 .gc .gcm-help { padding: 10px; text-align: center; font-size: 14px; background: var(--deck); border-radius: 16px; }

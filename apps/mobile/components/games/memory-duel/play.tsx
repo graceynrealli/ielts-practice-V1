@@ -10,7 +10,7 @@ import type { DuelMatchProps } from "../duel/types";
 import { useSecondsLeft } from "../duel/use-seconds-left";
 import { MemoryTile } from "../memory-card";
 import { MockButton } from "../word-search-ui";
-import { LOST_NOTE, cardLabel, faceOf, helpText, memoryAckText, turnText } from "./text";
+import { LOST_NOTE, cardLabel, faceOf, faceUpKey, helpText, memoryAckText, turnText, turnedText } from "./text";
 
 const HURRY_SECONDS = 5;
 const CARD_COUNT = RULES.pairs * 2;
@@ -58,7 +58,17 @@ export function Play({ view, session, clockOffset, offline, onLeave }: DuelMatch
   const canFlip = (card: Card): boolean => myMove && card.state === "down" && !asked.includes(card.position) && showing < 2;
 
   const status = turnText({ mine, name, phase, hit: seen.hit, timeUp: left === 0, boardDone });
-  useEffect(() => AccessibilityInfo.announceForAccessibility(status), [status]);
+  /** What turned face up in the latest change of the board; nothing for what was already up on arrival. */
+  const faceUp = faceUpKey(cards);
+  const [turned, setTurned] = useState({ faceUp, text: "" });
+  if (turned.faceUp !== faceUp) setTurned({ faceUp, text: turnedText(cards, turned.faceUp) });
+  /** One announcement for both: a second call would cut the first one off. */
+  const said = useRef({ cards: "", status: "" });
+  useEffect(() => {
+    const news = [turned.text !== said.current.cards && turned.text, status !== said.current.status && status].filter(Boolean);
+    said.current = { cards: turned.text, status };
+    if (news.length) AccessibilityInfo.announceForAccessibility(news.join(". "));
+  }, [turned.text, status]);
 
   const flip = async (position: number): Promise<void> => {
     setProblem(null);

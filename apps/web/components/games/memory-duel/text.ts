@@ -35,3 +35,11 @@ export const cardLabel = (card: Card, you: number, name: string): string => {
 };
 
 export const faceOf = (card: Card): Face | null => (card.state === "down" ? null : { side: card.side, text: card.text });
+
+export const faceUpKey = (cards: readonly Card[]): string => cards.filter((card) => card.state !== "down").map((card) => card.position).join(",");
+
+/** The cards that were not face up in `before` (a `faceUpKey`), for a screen reader; "" when none was turned. */
+export const turnedText = (cards: readonly Card[], before: string): string => {
+  const were = new Set(before.split(","));
+  return cards.flatMap((card) => (card.state === "down" || were.has(String(card.position)) ? [] : [`Thẻ ${card.position + 1}: ${card.text}`])).join(". ");
+};

@@ -57,6 +57,22 @@ describe("the board of a running match", () => {
     expect(announce).toHaveBeenCalledWith("Lượt của bạn");
   });
 
+  it("reads out each card that turns face up, in one announcement with a turn change", async () => {
+    const screenNow = await show(view({ turnSeat: 1, cards: cards({ 0: taken(0, "lemon", 0) }) }));
+    const next = async (over: Partial<Match>) => {
+      announce.mockClear();
+      await screenNow.rerender(element(view({ turnSeat: 1, cards: cards({ 0: taken(0, "lemon", 0) }), ...over })));
+      return announce.mock.calls.map(([text]) => text);
+    };
+    expect(await next({ cards: cards({ 0: taken(0, "lemon", 0), 4: up(4, "apple") }) })).toEqual(["Thẻ 5: apple"]);
+    // A second call would cut the first one off, so both go in one.
+    expect(await next({ phase: "show", cards: cards({ 0: taken(0, "lemon", 0), 4: up(4, "apple"), 5: up(5, "milk") }) })).toEqual([
+      "Thẻ 6: milk. Lá 2222 chưa khớp. Nhớ chỗ nhé!",
+    ]);
+    expect(await next({ turn: 2, turnSeat: 0 })).toEqual(["Lượt của bạn"]);
+    expect(await next({ turn: 2, turnSeat: 0, cards: cards({ 0: taken(0, "lemon", 0), 4: up(4, "apple") }) })).toEqual(["Thẻ 5: apple"]);
+  });
+
   it("names the opponent on their turn", async () => {
     await show(view({ turnSeat: 1 }));
     expect(screen.getByText("Lượt của Lá 2222")).toBeTruthy();

@@ -85,6 +85,34 @@ describe("the board of a running match", () => {
     expect(screen.getByText("Còn 7 cặp")).toBeTruthy();
   });
 
+  it("reads out each card that turns face up, the opponent's too, apart from the turn line", () => {
+    const state = (over: Partial<Match>) => createElement(MatchScreen, props(view({ turnSeat: 1, ...over })));
+    const screenNow = show(view({ turnSeat: 1, cards: cards({ 0: taken(0, "lemon", 0) }) }));
+    const said = () => screenNow.container.querySelector('.gcm-sr[aria-live="polite"]')?.textContent;
+    // Nothing that was already face up on arrival.
+    expect(said()).toBe("");
+    screenNow.rerender(state({ cards: cards({ 0: taken(0, "lemon", 0), 4: up(4, "apple") }) }));
+    expect(said()).toBe("Thẻ 5: apple");
+    screenNow.rerender(state({ phase: "show", cards: cards({ 0: taken(0, "lemon", 0), 4: up(4, "apple"), 5: up(5, "milk") }) }));
+    expect(said()).toBe("Thẻ 6: milk");
+    screenNow.rerender(state({ turn: 2, turnSeat: 0, cards: cards({ 0: taken(0, "lemon", 0) }) }));
+    expect(said()).toBe("");
+    // A hit: the second card goes straight from down to taken.
+    screenNow.rerender(state({ turn: 3, cards: cards({ 0: taken(0, "lemon", 0), 4: taken(4, "apple", 1), 5: taken(5, "quả táo", 1) }) }));
+    expect(said()).toBe("Thẻ 5: apple. Thẻ 6: quả táo");
+  });
+
+  it("drops the text of a card that turned back down once it has turned", () => {
+    vi.useFakeTimers();
+    const screenNow = show(view({ cards: cards({ 4: up(4, "apple") }) }));
+    screenNow.rerender(createElement(MatchScreen, props(view({ turn: 2, turnSeat: 1 }))));
+    // Still there while the card turns.
+    expect(card(5).textContent).toBe("apple");
+    act(() => { vi.advanceTimersByTime(400); });
+    expect(screenNow.container.textContent).not.toContain("apple");
+    vi.useRealTimers();
+  });
+
   it("flips with a key that carries the turn", async () => {
     move.mockResolvedValue({ ok: true });
     show(view({ turn: 3 }));

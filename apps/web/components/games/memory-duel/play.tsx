@@ -1,21 +1,37 @@
 "use client";
 
 import { MEMORY_DUEL_RULES as RULES, secondsLeft, type MemoryDuelView } from "@ielts/shared";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { avatarText, roomSeats } from "../../../lib/games/duel-client";
 import { playSound, preloadSounds } from "../../../lib/sound";
 import { LostOverlay } from "../duel/lost-overlay";
 import type { DuelMatchProps } from "../duel/types";
 import { useNow } from "../duel/use-now";
 import { MemoryBack, MemoryBoard } from "../memory-board";
-import { LOST_NOTE, cardLabel, faceOf, helpText, memoryAckText, turnText } from "./text";
+import { LOST_NOTE, cardLabel, faceOf, faceUpKey, helpText, memoryAckText, turnText, turnedText } from "./text";
 
 const HURRY_SECONDS = 5;
 const CARD_COUNT = RULES.pairs * 2;
+/** As long as the flip in memory.css takes. */
+const FLIP_MS = 350;
 
 type Card = NonNullable<MemoryDuelView["match"]>["cards"][number];
 /** What is drawn during the countdown, when the server has sent no cards yet. */
 const BACKS: Card[] = Array.from({ length: CARD_COUNT }, (_, position) => ({ position, state: "down" }));
+
+/** The front of a card. It keeps its words while the card turns back down, then drops them from the page. */
+const Front = ({ face }: { face: ReturnType<typeof faceOf> }) => {
+  const [kept, setKept] = useState(face);
+  if (face && (kept?.text !== face.text || kept.side !== face.side)) setKept(face);
+  const down = face === null;
+  useEffect(() => {
+    if (!down) return;
+    const timer = setTimeout(() => setKept(null), FLIP_MS);
+    return () => clearTimeout(timer);
+  }, [down]);
+  const shown = face ?? kept;
+  return <span className={`mm-face mm-front mm-${shown?.side ?? "word"}`} lang={shown?.side === "meaning" ? "vi" : "en"}>{shown?.text}</span>;
+};
 
 /** The shared board of a running match. Keyed by match, so nothing carries over to a rematch. */
 export const Play = ({ view, session, clockOffset, online, onAskLeave, dialog }: DuelMatchProps<MemoryDuelView>) => {
@@ -33,8 +49,10 @@ export const Play = ({ view, session, clockOffset, online, onAskLeave, dialog }:
   /** Positions asked for in this turn that may not have come back face up yet. */
   const [pending, setPending] = useState<{ turn: number; positions: number[] }>({ turn, positions: [] });
   const [problem, setProblem] = useState<{ turn: number; text: string } | null>(null);
-  /** The last face of each card, so that one turning back down is not blank while it turns. */
-  const faces = useRef(new Map<number, NonNullable<ReturnType<typeof faceOf>>>());
+  /** What turned face up in the latest change of the board; nothing for what was already up on arrival. */
+  const faceUp = faceUpKey(cards);
+  const [turned, setTurned] = useState({ faceUp, text: "" });
+  if (turned.faceUp !== faceUp) setTurned({ faceUp, text: turnedText(cards, turned.faceUp) });
 
   const mine = turnSeat === view.you;
   // `now` can be older than the deadline that just arrived, until the next tick.
@@ -77,6 +95,8 @@ export const Play = ({ view, session, clockOffset, online, onAskLeave, dialog }:
           <b>{me?.score ?? 0} : {other?.score ?? 0}</b>
           <span className="gcm-side gcm-other" data-turn={!mine}><span className="gcm-name">{name}</span><span className="gcd-avatar" data-me="false">{avatarText(name)}</span></span>
         </div>
+        {/* Its own live region: polite ones are read one after another, so neither replaces the other. */}
+        <p className="gcm-sr" aria-live="polite">{turned.text}</p>
         <p className="gcm-turn" data-mine={mine} aria-live="polite">{turnText({ mine, name, phase, hit: seen.hit, timeUp: left === 0, boardDone })}</p>
         <div className="mm-stage">
           <MemoryBoard
@@ -85,8 +105,6 @@ export const Play = ({ view, session, clockOffset, online, onAskLeave, dialog }:
             cols={RULES.cols}
             renderCard={(card) => {
               const face = faceOf(card);
-              if (face) faces.current.set(card.position, face);
-              const last = faces.current.get(card.position);
               const owner = card.state === "taken" ? (card.takenBy === view.you ? "me" : "them") : undefined;
               return (
                 <div key={card.position} className="mm-cell" style={{ "--i": card.position } as CSSProperties}>
@@ -94,7 +112,7 @@ export const Play = ({ view, session, clockOffset, online, onAskLeave, dialog }:
                   <button type="button" className="mm-card" data-up={face !== null} data-owner={owner} aria-disabled={!canFlip(card)} aria-label={cardLabel(card, view.you, name)} onClick={() => canFlip(card) && void flip(card.position)}>
                     <span className="mm-in">
                       <MemoryBack style={match.style} />
-                      <span className={`mm-face mm-front mm-${last?.side ?? "word"}`} lang={last?.side === "meaning" ? "vi" : "en"}>{last?.text}</span>
+                      <Front face={face} />
                     </span>
                     {owner && <span className="gcm-owner" aria-hidden="true">{owner === "me" ? "Bạn" : "Bạn kia"}</span>}
                   </button>
