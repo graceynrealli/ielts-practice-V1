@@ -1,0 +1,1022 @@
+{
+ "deck": {
+  "id": "a1-nature",
+  "level": "A1",
+  "title": "Thiên nhiên, động vật",
+  "order": 12
+ },
+ "lessons": [
+  {
+   "order": 1,
+   "title": "Bài 1",
+   "cards": [
+    {
+     "word": "dog",
+     "pos": "noun",
+     "ipa": "dɔɡ",
+     "meaningVi": "con chó",
+     "examples": [
+      {
+       "en": "I love both cats and dogs.",
+       "vi": "Tôi thích cả chó lẫn mèo."
+      },
+      {
+       "en": "My dog is black.",
+       "vi": "Con chó của tôi màu đen."
+      }
+     ]
+    },
+    {
+     "word": "bee",
+     "pos": "noun",
+     "ipa": "bi",
+     "meaningVi": "con ong",
+     "noteVi": "Côn trùng biết bay và đốt.",
+     "examples": [
+      {
+       "en": "A bee is flying in the garden.",
+       "vi": "Một con ong đang bay trong vườn."
+      },
+      {
+       "en": "I got stung by a bee.",
+       "vi": "Tôi bị ong đốt."
+      }
+     ]
+    },
+    {
+     "word": "cold",
+     "pos": "adjective",
+     "ipa": "koʊld",
+     "meaningVi": "lạnh",
+     "noteVi": "Khác 'cool' (mát mẻ).",
+     "examples": [
+      {
+       "en": "It's a little cold today.",
+       "vi": "Hôm nay trời hơi lạnh."
+      },
+      {
+       "en": "I am cold.",
+       "vi": "Tôi thấy lạnh."
+      }
+     ]
+    },
+    {
+     "word": "rain",
+     "pos": "noun",
+     "ipa": "reɪn",
+     "meaningVi": "mưa",
+     "noteVi": "\"The rain stopped\" nghĩa là mưa đã tạnh.",
+     "examples": [
+      {
+       "en": "The rain stopped at noon.",
+       "vi": "Mưa đã tạnh vào buổi trưa."
+      },
+      {
+       "en": "There is a lot of rain here.",
+       "vi": "Ở đây có rất nhiều mưa."
+      }
+     ]
+    },
+    {
+     "word": "rain",
+     "pos": "verb",
+     "ipa": "reɪn",
+     "meaningVi": "mưa",
+     "noteVi": "Động từ, chỉ dùng với \"it\": it rains; quá khứ là rained.",
+     "examples": [
+      {
+       "en": "I stayed indoors because it rained.",
+       "vi": "Tôi ở trong nhà vì trời mưa."
+      },
+      {
+       "en": "It is going to rain soon.",
+       "vi": "Có lẽ là trời sắp mưa."
+      }
+     ]
+    },
+    {
+     "word": "fire",
+     "pos": "noun",
+     "ipa": "ˈfaɪɝ",
+     "meaningVi": "lửa; đám cháy",
+     "noteVi": "A fire là một đám cháy.",
+     "examples": [
+      {
+       "en": "She warmed herself by the fire.",
+       "vi": "Cô ấy tự sưởi ấm bằng lửa."
+      },
+      {
+       "en": "I'm going to build a fire.",
+       "vi": "Tôi chuẩn bị nhóm lửa."
+      }
+     ]
+    },
+    {
+     "word": "tree",
+     "pos": "noun",
+     "ipa": "tri",
+     "meaningVi": "cây",
+     "examples": [
+      {
+       "en": "The old tree has many branches.",
+       "vi": "Cây cổ thụ có nhiều cành."
+      },
+      {
+       "en": "Don't cut down those trees.",
+       "vi": "Đừng chặt những cây đó."
+      }
+     ]
+    },
+    {
+     "word": "flower",
+     "pos": "noun",
+     "ipa": "ˈflaʊɝ",
+     "meaningVi": "bông hoa",
+     "noteVi": "Số nhiều: flowers.",
+     "examples": [
+      {
+       "en": "How beautiful this flower is!",
+       "vi": "Bông hoa này thật đẹp!"
+      },
+      {
+       "en": "There are many flowers in spring.",
+       "vi": "Có nhiều hoa vào mùa xuân."
+      }
+     ]
+    },
+    {
+     "word": "snow",
+     "pos": "noun",
+     "ipa": "snoʊ",
+     "meaningVi": "tuyết",
+     "examples": [
+      {
+       "en": "The ground is covered with snow.",
+       "vi": "Mặt đất phủ đầy tuyết."
+      },
+      {
+       "en": "Snow is not normal in summer.",
+       "vi": "Tuyết là không bình thường vào mùa hè."
+      }
+     ]
+    },
+    {
+     "word": "summer",
+     "pos": "noun",
+     "ipa": "ˈsʌmɝ",
+     "meaningVi": "mùa hè",
+     "noteVi": "Nói in summer (vào mùa hè).",
+     "examples": [
+      {
+       "en": "Summer begins early in my country.",
+       "vi": "Mùa hè bắt đầu sớm hơn ở đất nước tôi."
+      },
+      {
+       "en": "Where will you go next summer?",
+       "vi": "Mùa hè năm sau bạn sẽ đi đâu?"
+      }
+     ]
+    },
+    {
+     "word": "grow",
+     "pos": "verb",
+     "ipa": "ɡroʊ",
+     "meaningVi": "lớn lên; mọc; trồng",
+     "noteVi": "Dùng cho người lớn lên, cây mọc hoặc trồng cây.",
+     "examples": [
+      {
+       "en": "In the garden, onions are growing.",
+       "vi": "Trong vườn, hành tây đang phát triển."
+      },
+      {
+       "en": "Plants grow in the sun",
+       "vi": "Cây phát triển dưới ánh nắng."
+      }
+     ]
+    },
+    {
+     "word": "star",
+     "pos": "noun",
+     "ipa": "stɑr",
+     "meaningVi": "ngôi sao",
+     "noteVi": "Ngôi sao trên bầu trời ban đêm.",
+     "examples": [
+      {
+       "en": "This is a book about stars.",
+       "vi": "Đây là quyển sách về những vì sao."
+      },
+      {
+       "en": "Stars can be seen at night.",
+       "vi": "Những ngôi sao có thể nhìn thấy vào buổi tối."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "title": "Bài 2",
+   "cards": [
+    {
+     "word": "weather",
+     "pos": "noun",
+     "ipa": "ˈwɛðɝ",
+     "meaningVi": "thời tiết",
+     "examples": [
+      {
+       "en": "The weather here is very bad.",
+       "vi": "Thời tiết ở đây rất xấu."
+      },
+      {
+       "en": "People often complain about the weather.",
+       "vi": "Mọi người thường phàn nàn về thời tiết."
+      }
+     ]
+    },
+    {
+     "word": "horse",
+     "pos": "noun",
+     "ipa": "hɔrs",
+     "meaningVi": "con ngựa",
+     "noteVi": "Hay gặp với \"ride a horse\" (cưỡi ngựa).",
+     "examples": [
+      {
+       "en": "I can ride a horse.",
+       "vi": "Tôi có thể cưỡi ngựa."
+      },
+      {
+       "en": "Where did the horse go?",
+       "vi": "Con ngựa đi đâu rồi?"
+      }
+     ]
+    },
+    {
+     "word": "umbrella",
+     "pos": "noun",
+     "ipa": "ˈʌmˌbrɛlə",
+     "meaningVi": "cái ô; cây dù",
+     "examples": [
+      {
+       "en": "Bring your umbrella because it's raining.",
+       "vi": "Hãy mang theo dù của bạn vì trời đang mưa đấy."
+      },
+      {
+       "en": "Can I borrow your umbrella?",
+       "vi": "Tôi mượn cái ô của bạn có được không?"
+      }
+     ]
+    },
+    {
+     "word": "fly",
+     "pos": "noun",
+     "ipa": "flaɪ",
+     "meaningVi": "con ruồi",
+     "noteVi": "Chỉ con ruồi; fly là động từ có nghĩa khác.",
+     "examples": [
+      {
+       "en": "A fly is on the table.",
+       "vi": "Có một con ruồi trên bàn."
+      },
+      {
+       "en": "I see a fly.",
+       "vi": "Tôi thấy một con ruồi."
+      }
+     ]
+    },
+    {
+     "word": "fly",
+     "pos": "verb",
+     "ipa": "flaɪ",
+     "meaningVi": "bay",
+     "noteVi": "Quá khứ là flew.",
+     "examples": [
+      {
+       "en": "Some kinds of birds can't fly.",
+       "vi": "Có một số loài chim không biết bay."
+      },
+      {
+       "en": "Birds fly south in the winter.",
+       "vi": "Chim bay về phía nam vào mùa đông."
+      }
+     ]
+    },
+    {
+     "word": "river",
+     "pos": "noun",
+     "ipa": "ˈrɪvɝ",
+     "meaningVi": "sông",
+     "examples": [
+      {
+       "en": "I like to fish in the river.",
+       "vi": "Tôi thích câu cá ở sông."
+      },
+      {
+       "en": "I often go fishing in that river.",
+       "vi": "Tôi thường đến câu cá ở dòng sông đó."
+      }
+     ]
+    },
+    {
+     "word": "bird",
+     "pos": "noun",
+     "ipa": "bɝd",
+     "meaningVi": "con chim",
+     "noteVi": "\"Bird\" dùng cho mọi loài chim; số nhiều là \"birds\".",
+     "examples": [
+      {
+       "en": "What a beautiful bird it is!",
+       "vi": "Thật là một chú chim xinh đẹp!"
+      },
+      {
+       "en": "Some kinds of birds can't fly.",
+       "vi": "Có một số loài chim không biết bay."
+      }
+     ]
+    },
+    {
+     "word": "ice",
+     "pos": "noun",
+     "ipa": "aɪs",
+     "meaningVi": "băng; đá",
+     "noteVi": "Ice là đá băng; ice cream là kem.",
+     "examples": [
+      {
+       "en": "It's as cold as ice.",
+       "vi": "Lạnh như băng vậy."
+      },
+      {
+       "en": "Please add ice to my drink.",
+       "vi": "Làm ơn cho thêm đá vào đồ uống của tôi."
+      }
+     ]
+    },
+    {
+     "word": "animal",
+     "pos": "noun",
+     "ipa": "ˈænəməl",
+     "meaningVi": "động vật",
+     "noteVi": "Gồm cả động vật hoang dã và nuôi.",
+     "examples": [
+      {
+       "en": "Visitors may not feed the animals.",
+       "vi": "Khách tham quan không được cho động vật ăn."
+      },
+      {
+       "en": "An elephant is an enormous animal.",
+       "vi": "Voi là một loài động vật to khổng lồ."
+      }
+     ]
+    },
+    {
+     "word": "winter",
+     "pos": "noun",
+     "ipa": "ˈwɪntɝ",
+     "meaningVi": "mùa đông",
+     "noteVi": "Thường dùng với in winter (vào mùa đông).",
+     "examples": [
+      {
+       "en": "It is cold in winter.",
+       "vi": "Mùa đông trời lạnh."
+      },
+      {
+       "en": "I like winter.",
+       "vi": "Tôi thích mùa đông."
+      }
+     ]
+    },
+    {
+     "word": "sun",
+     "pos": "noun",
+     "ipa": "sʌn",
+     "meaningVi": "mặt trời",
+     "noteVi": "Nói the sun (mặt trời).",
+     "examples": [
+      {
+       "en": "The sun hid behind the clouds.",
+       "vi": "Mặt trời bị đám mây che khuất."
+      },
+      {
+       "en": "The sun gives us light and heat.",
+       "vi": "Mặt trời cho chúng ta ánh sáng và sức nóng."
+      }
+     ]
+    },
+    {
+     "word": "mountain",
+     "pos": "noun",
+     "ipa": "ˈmaʊntən",
+     "meaningVi": "ngọn núi",
+     "noteVi": "Số nhiều mountains là nhiều ngọn núi, hoặc dãy núi.",
+     "examples": [
+      {
+       "en": "Look at this high mountain.",
+       "vi": "Hãy nhìn ngọn núi cao này đi."
+      },
+      {
+       "en": "Snow falls on the mountains.",
+       "vi": "Tuyết rơi trên những ngọn núi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "title": "Bài 3",
+   "cards": [
+    {
+     "word": "sky",
+     "pos": "noun",
+     "ipa": "skaɪ",
+     "meaningVi": "bầu trời",
+     "examples": [
+      {
+       "en": "The bird is in the sky.",
+       "vi": "Chú chim lượn trên bầu trời."
+      },
+      {
+       "en": "Birds are flying in the sky.",
+       "vi": "Những con chim đang bay trên bầu trời."
+      }
+     ]
+    },
+    {
+     "word": "bear",
+     "pos": "noun",
+     "ipa": "bɛr",
+     "meaningVi": "con gấu",
+     "noteVi": "bear là danh từ chỉ con gấu. Động từ bear nghĩa là chịu đựng.",
+     "examples": [
+      {
+       "en": "I'm afraid of bears.",
+       "vi": "Tôi sợ gấu."
+      },
+      {
+       "en": "A bear is in the forest.",
+       "vi": "Có một con gấu trong rừng."
+      }
+     ]
+    },
+    {
+     "word": "spring",
+     "pos": "noun",
+     "ipa": "sprɪŋ",
+     "meaningVi": "mùa xuân",
+     "noteVi": "Nói in the spring (vào mùa xuân).",
+     "examples": [
+      {
+       "en": "Many plants bloom in the spring.",
+       "vi": "Rất nhiều loài cây nở hoa vào mùa xuân."
+      },
+      {
+       "en": "It's going to be spring soon.",
+       "vi": "Sắp đến xuân rồi."
+      }
+     ]
+    },
+    {
+     "word": "wind",
+     "pos": "noun",
+     "ipa": "wɪnd",
+     "meaningVi": "gió",
+     "noteVi": "Danh từ “gió” đọc /wɪnd/; động từ “wind” (vặn, uốn lượn) đọc /waɪnd/.",
+     "examples": [
+      {
+       "en": "The wind is strong today.",
+       "vi": "Hôm nay gió mạnh."
+      },
+      {
+       "en": "I feel the cold wind.",
+       "vi": "Tôi cảm thấy gió lạnh."
+      }
+     ]
+    },
+    {
+     "word": "sea",
+     "pos": "noun",
+     "ipa": "si",
+     "meaningVi": "biển",
+     "examples": [
+      {
+       "en": "I swim every morning in the sea.",
+       "vi": "Sáng nào tôi cũng bơi ở biển."
+      },
+      {
+       "en": "There are a lot of fish in the sea.",
+       "vi": "Có rất nhiều cá ở biển."
+      }
+     ]
+    },
+    {
+     "word": "moon",
+     "pos": "noun",
+     "ipa": "mun",
+     "meaningVi": "mặt trăng",
+     "noteVi": "Dùng the moon khi nói về mặt trăng.",
+     "examples": [
+      {
+       "en": "There's no grass on the moon.",
+       "vi": "Không có cỏ trên mặt trăng."
+      },
+      {
+       "en": "The full moon is so beautiful.",
+       "vi": "Trăng tròn đẹp quá."
+      }
+     ]
+    },
+    {
+     "word": "rose",
+     "pos": "noun",
+     "ipa": "roʊz",
+     "meaningVi": "hoa hồng",
+     "noteVi": "\"Rose\" còn là quá khứ của \"rise\" (dậy, mọc lên).",
+     "examples": [
+      {
+       "en": "This rose is beautiful.",
+       "vi": "Hoa hồng này đẹp quá."
+      },
+      {
+       "en": "These are roses.",
+       "vi": "Đây là những bông hoa hồng."
+      }
+     ]
+    },
+    {
+     "word": "farm",
+     "pos": "noun",
+     "ipa": "fɑrm",
+     "meaningVi": "trang trại",
+     "noteVi": "Nơi trồng trọt và chăn nuôi.",
+     "examples": [
+      {
+       "en": "I'm going to the farm.",
+       "vi": "Tôi sẽ ra nông trại."
+      },
+      {
+       "en": "This farm raises cows and chickens.",
+       "vi": "Trang trại này chăn nuôi bò và gà."
+      }
+     ]
+    },
+    {
+     "word": "ground",
+     "pos": "noun",
+     "ipa": "ɡraʊnd",
+     "meaningVi": "mặt đất",
+     "noteVi": "\"Ground floor\" là tầng trệt.",
+     "examples": [
+      {
+       "en": "The ground is covered with snow.",
+       "vi": "Mặt đất phủ đầy tuyết."
+      },
+      {
+       "en": "The restaurant is on the ground floor.",
+       "vi": "Nhà hàng đó ở tầng trệt."
+      }
+     ]
+    },
+    {
+     "word": "island",
+     "pos": "noun",
+     "ipa": "ˈaɪlənd",
+     "meaningVi": "hòn đảo",
+     "noteVi": "S trong island không được phát âm.",
+     "examples": [
+      {
+       "en": "There are islands in the sea.",
+       "vi": "Trên biển có những hòn đảo."
+      }
+     ]
+    },
+    {
+     "word": "cloud",
+     "pos": "noun",
+     "ipa": "klaʊd",
+     "meaningVi": "đám mây",
+     "noteVi": "Tính từ là 'cloudy' (nhiều mây).",
+     "examples": [
+      {
+       "en": "The sky is full of clouds.",
+       "vi": "Bầu trời đầy mây."
+      },
+      {
+       "en": "There is a cloud in the sky.",
+       "vi": "Có một đám mây trên bầu trời."
+      }
+     ]
+    },
+    {
+     "word": "stone",
+     "pos": "noun",
+     "ipa": "stoʊn",
+     "meaningVi": "hòn đá",
+     "noteVi": "Nói made of stone (làm bằng đá).",
+     "examples": [
+      {
+       "en": "The bridge is made of stone.",
+       "vi": "Cây cầu được làm bằng đá."
+      },
+      {
+       "en": "What kind of stone is this?",
+       "vi": "Đây là loại đá gì?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "title": "Bài 4",
+   "cards": [
+    {
+     "word": "cow",
+     "pos": "noun",
+     "ipa": "kaʊ",
+     "meaningVi": "con bò",
+     "noteVi": "Con bò đực là 'bull', bò con là 'calf'.",
+     "examples": [
+      {
+       "en": "Cows like to eat grass.",
+       "vi": "Bò thích ăn cỏ."
+      },
+      {
+       "en": "This farm raises cows and chickens.",
+       "vi": "Trang trại này nuôi bò và gà."
+      }
+     ]
+    },
+    {
+     "word": "snake",
+     "pos": "noun",
+     "ipa": "sneɪk",
+     "meaningVi": "con rắn",
+     "examples": [
+      {
+       "en": "She has a great fear of snakes.",
+       "vi": "Cô ấy rất sợ rắn."
+      },
+      {
+       "en": "The snake is long.",
+       "vi": "Con rắn này dài."
+      }
+     ]
+    },
+    {
+     "word": "hill",
+     "pos": "noun",
+     "ipa": "hɪl",
+     "meaningVi": "đồi",
+     "noteVi": "Thấp hơn núi (mountain).",
+     "examples": [
+      {
+       "en": "Our country doesn't have any mountains, only hills.",
+       "vi": "Đất nước của chúng tôi không có núi, chỉ có đồi."
+      },
+      {
+       "en": "Tom drove his truck up the hill.",
+       "vi": "Tom lái xe tải của anh ấy lên đồi."
+      }
+     ]
+    },
+    {
+     "word": "mouse",
+     "pos": "noun",
+     "ipa": "maʊs",
+     "meaningVi": "con chuột",
+     "noteVi": "Số nhiều là mice. Mouse cũng dùng để chỉ chuột máy tính.",
+     "examples": [
+      {
+       "en": "There is a mouse under the table.",
+       "vi": "Có con chuột dưới bàn."
+      },
+      {
+       "en": "That mouse is grey.",
+       "vi": "Con chuột này màu xám."
+      }
+     ]
+    },
+    {
+     "word": "autumn",
+     "pos": "noun",
+     "ipa": "ˈɔtəm",
+     "meaningVi": "mùa thu",
+     "noteVi": "Người Mỹ thường nói fall cho mùa thu.",
+     "examples": [
+      {
+       "en": "I like to wear a sweater in autumn.",
+       "vi": "Tôi thích mặc áo len vào mùa thu."
+      },
+      {
+       "en": "When summer ends, autumn comes.",
+       "vi": "Khi mùa hè qua, mùa thu đến."
+      }
+     ]
+    },
+    {
+     "word": "rabbit",
+     "pos": "noun",
+     "ipa": "ˈræbət",
+     "meaningVi": "con thỏ",
+     "noteVi": "Số nhiều là rabbits; \"carrot\" là cà rốt.",
+     "examples": [
+      {
+       "en": "Why do rabbits have long ears?",
+       "vi": "Tại sao thỏ lại có đôi tai dài?"
+      },
+      {
+       "en": "Rabbits love carrots.",
+       "vi": "Thỏ thích cà rốt."
+      }
+     ]
+    },
+    {
+     "word": "grass",
+     "pos": "noun",
+     "ipa": "ɡræs",
+     "meaningVi": "cỏ; bãi cỏ",
+     "noteVi": "Thường không đếm được: some grass.",
+     "examples": [
+      {
+       "en": "Cows like to eat grass.",
+       "vi": "Bò thích ăn cỏ."
+      },
+      {
+       "en": "The grass is wet.",
+       "vi": "Cỏ ướt rồi."
+      }
+     ]
+    },
+    {
+     "word": "pig",
+     "pos": "noun",
+     "ipa": "pɪɡ",
+     "meaningVi": "con lợn, heo",
+     "noteVi": "Số nhiều là \"pigs\"; là con vật nuôi ở trang trại.",
+     "examples": [
+      {
+       "en": "The pig is really fat.",
+       "vi": "Con heo béo thật đấy."
+      },
+      {
+       "en": "The pig is in the mud.",
+       "vi": "Con lợn đang ở trong bùn."
+      }
+     ]
+    },
+    {
+     "word": "monkey",
+     "pos": "noun",
+     "ipa": "ˈmʌŋki",
+     "meaningVi": "con khỉ",
+     "noteVi": "Dùng cho con khỉ.",
+     "examples": [
+      {
+       "en": "The monkey climbed higher.",
+       "vi": "Con khỉ trèo cao hơn."
+      },
+      {
+       "en": "I saw a monkey.",
+       "vi": "Tôi đã thấy một con khỉ."
+      }
+     ]
+    },
+    {
+     "word": "sheep",
+     "pos": "noun",
+     "ipa": "ʃip",
+     "meaningVi": "con cừu",
+     "examples": [
+      {
+       "en": "The sheep are in the field.",
+       "vi": "Những con cừu ở trên cánh đồng."
+      },
+      {
+       "en": "What sound does a sheep make?",
+       "vi": "Con cừu kêu thế nào?"
+      }
+     ]
+    },
+    {
+     "word": "rat",
+     "pos": "noun",
+     "ipa": "ræt",
+     "meaningVi": "con chuột cống",
+     "noteVi": "Lớn hơn \"mouse\" (chuột nhắt).",
+     "examples": [
+      {
+       "en": "The cat ran after the rat.",
+       "vi": "Con mèo đã đuổi sau con chuột."
+      },
+      {
+       "en": "A rat ran across the road.",
+       "vi": "Một con chuột chạy qua đường."
+      }
+     ]
+    },
+    {
+     "word": "lion",
+     "pos": "noun",
+     "ipa": "ˈlaɪən",
+     "meaningVi": "sư tử",
+     "examples": [
+      {
+       "en": "The lion eats the meat.",
+       "vi": "Sư tử ăn thịt."
+      },
+      {
+       "en": "I love going to the zoo to see lions.",
+       "vi": "Tôi rất thích đi sở thú để xem sư tử."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "title": "Bài 5",
+   "cards": [
+    {
+     "word": "sunny",
+     "pos": "adjective",
+     "ipa": "ˈsʌni",
+     "meaningVi": "có nắng",
+     "noteVi": "Nói a sunny day (một ngày nắng).",
+     "examples": [
+      {
+       "en": "The weather is sunny and nice today.",
+       "vi": "Hôm nay thời tiết nắng đẹp."
+      },
+      {
+       "en": "I think it will be sunny.",
+       "vi": "Tôi nghĩ trời sẽ nắng."
+      }
+     ]
+    },
+    {
+     "word": "rainy",
+     "pos": "adjective",
+     "ipa": "ˈreɪni",
+     "meaningVi": "có mưa (tính từ)",
+     "noteVi": "\"A rainy day\" là ngày mưa; cũng nghĩa là lúc khó khăn.",
+     "examples": [
+      {
+       "en": "I'm afraid it will be rainy.",
+       "vi": "Tôi e rằng trời sẽ mưa."
+      },
+      {
+       "en": "Keep something for a rainy day.",
+       "vi": "Để dành thứ gì đó cho lúc khó khăn."
+      }
+     ]
+    },
+    {
+     "word": "butterfly",
+     "pos": "noun",
+     "ipa": "ˈbʌtɝˌflaɪ",
+     "meaningVi": "con bướm",
+     "noteVi": "\"Have butterflies in your stomach\" là bồn chồn, hồi hộp.",
+     "examples": [
+      {
+       "en": "I saw a butterfly.",
+       "vi": "Tôi đã thấy một con bướm."
+      },
+      {
+       "en": "Butterflies are pretty.",
+       "vi": "Những con bướm rất đẹp."
+      }
+     ]
+    },
+    {
+     "word": "cloudy",
+     "pos": "adjective",
+     "ipa": "ˈklaʊdi",
+     "meaningVi": "nhiều mây, u ám",
+     "examples": [
+      {
+       "en": "This morning the weather is cloudy.",
+       "vi": "Sáng nay trời nhiều mây."
+      },
+      {
+       "en": "It won't rain. It's just cloudy today.",
+       "vi": "Trời không mưa đâu, chỉ âm u hôm nay thôi."
+      }
+     ]
+    },
+    {
+     "word": "frog",
+     "pos": "noun",
+     "ipa": "frɑɡ",
+     "meaningVi": "con ếch",
+     "noteVi": "Số nhiều: frogs.",
+     "examples": [
+      {
+       "en": "I have a frog.",
+       "vi": "Tôi có một con ếch."
+      },
+      {
+       "en": "The frog can jump.",
+       "vi": "Con ếch có thể nhảy."
+      }
+     ]
+    },
+    {
+     "word": "tiger",
+     "pos": "noun",
+     "ipa": "ˈtaɪɡɝ",
+     "meaningVi": "con hổ",
+     "examples": [
+      {
+       "en": "Tigers are bigger and stronger than cats.",
+       "vi": "Hổ lớn hơn và khỏe hơn mèo."
+      },
+      {
+       "en": "This is not a tiger.",
+       "vi": "Đó không phải là một con hổ."
+      }
+     ]
+    },
+    {
+     "word": "sunshine",
+     "pos": "noun",
+     "ipa": "ˈsʌnˌʃaɪn",
+     "meaningVi": "ánh nắng",
+     "noteVi": "Không đếm được.",
+     "examples": [
+      {
+       "en": "People like sunshine more than rain.",
+       "vi": "Mọi người thích nắng hơn mưa."
+      },
+      {
+       "en": "This room doesn't get much sunshine.",
+       "vi": "Căn phòng này không được nhiều ánh nắng."
+      }
+     ]
+    },
+    {
+     "word": "leaf",
+     "pos": "noun",
+     "ipa": "lif",
+     "meaningVi": "lá cây",
+     "noteVi": "Số nhiều là leaves.",
+     "examples": [
+      {
+       "en": "A leaf fell from the tree.",
+       "vi": "Một chiếc lá rơi từ cây xuống."
+      }
+     ]
+    },
+    {
+     "word": "foggy",
+     "pos": "adjective",
+     "ipa": "ˈfɑɡi",
+     "meaningVi": "có sương mù",
+     "noteVi": "Foggy là trời có sương mù.",
+     "examples": [
+      {
+       "en": "Foggy weather makes it hard to see ahead.",
+       "vi": "Thời tiết sương mù khiến khó mà nhìn thấy phía trước."
+      },
+      {
+       "en": "It is foggy today.",
+       "vi": "Hôm nay trời có sương mù."
+      }
+     ]
+    },
+    {
+     "word": "lily",
+     "pos": "noun",
+     "ipa": "ˈlɪli",
+     "meaningVi": "hoa loa kèn",
+     "noteVi": "Lily cũng là tên người.",
+     "examples": [
+      {
+       "en": "I like roses more than lilies.",
+       "vi": "Tôi thích hoa hồng hơn hoa loa kèn."
+      },
+      {
+       "en": "A lily grows in the garden.",
+       "vi": "Một bông loa kèn mọc trong vườn."
+      }
+     ]
+    },
+    {
+     "word": "pollution",
+     "pos": "noun",
+     "ipa": "pəˈluʃən",
+     "meaningVi": "sự ô nhiễm",
+     "noteVi": "Ví dụ: air pollution (ô nhiễm không khí), water pollution (ô nhiễm nước).",
+     "examples": [
+      {
+       "en": "Air pollution is a major problem.",
+       "vi": "Ô nhiễm không khí là một vấn đề lớn."
+      },
+      {
+       "en": "Water pollution is a problem worldwide.",
+       "vi": "Ô nhiễm nước là một vấn đề toàn cầu."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

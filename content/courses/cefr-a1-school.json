@@ -1,0 +1,679 @@
+{
+ "deck": {
+  "id": "a1-school",
+  "level": "A1",
+  "title": "Trường học",
+  "order": 6
+ },
+ "lessons": [
+  {
+   "order": 1,
+   "title": "Bài 1",
+   "cards": [
+    {
+     "word": "school",
+     "pos": "noun",
+     "ipa": "skul",
+     "meaningVi": "trường học",
+     "examples": [
+      {
+       "en": "Are you going to school tomorrow?",
+       "vi": "Ngày mai bạn có định đến trường không?"
+      },
+      {
+       "en": "We go to school by bus.",
+       "vi": "Chúng tôi đi xe buýt đến trường."
+      }
+     ]
+    },
+    {
+     "word": "teach",
+     "pos": "verb",
+     "ipa": "titʃ",
+     "meaningVi": "dạy",
+     "noteVi": "Dạy ai đó: teach someone (dạy ai).",
+     "examples": [
+      {
+       "en": "She teaches English.",
+       "vi": "Cô ấy dạy tiếng Anh."
+      },
+      {
+       "en": "She teaches at our local school.",
+       "vi": "Cô ta dạy học ở trường địa phương chúng tôi."
+      }
+     ]
+    },
+    {
+     "word": "answer",
+     "pos": "noun",
+     "ipa": "ˈænsɝ",
+     "meaningVi": "câu trả lời",
+     "noteVi": "Danh từ: câu trả lời. Động từ là answer.",
+     "examples": [
+      {
+       "en": "What is your answer?",
+       "vi": "Câu trả lời của bạn là gì?"
+      },
+      {
+       "en": "The answer is three.",
+       "vi": "Câu trả lời là ba."
+      }
+     ]
+    },
+    {
+     "word": "answer",
+     "pos": "verb",
+     "ipa": "ˈænsɝ",
+     "meaningVi": "trả lời",
+     "noteVi": "Không dùng to sau answer: answer the question.",
+     "examples": [
+      {
+       "en": "I could answer all the questions.",
+       "vi": "Tôi có thể trả lời tất cả những câu hỏi này."
+      },
+      {
+       "en": "Let's try to answer these questions.",
+       "vi": "Hãy thử trả lời những câu hỏi này."
+      }
+     ]
+    },
+    {
+     "word": "learn",
+     "pos": "verb",
+     "ipa": "lɝn",
+     "meaningVi": "học",
+     "examples": [
+      {
+       "en": "You must learn from your mistakes.",
+       "vi": "Bạn cần phải học hỏi từ sai lầm của bản thân."
+      },
+      {
+       "en": "I learned a lot from you.",
+       "vi": "Tôi đã học được rất nhiều từ bạn."
+      }
+     ]
+    },
+    {
+     "word": "study",
+     "pos": "verb",
+     "ipa": "ˈstʌdi",
+     "meaningVi": "học",
+     "noteVi": "Nói study English (học tiếng Anh).",
+     "examples": [
+      {
+       "en": "I study from eight to eleven.",
+       "vi": "Tôi học từ lúc tám giờ đến mười một giờ."
+      },
+      {
+       "en": "She studies English every day.",
+       "vi": "Cô ấy học tiếng Anh mỗi ngày."
+      }
+     ]
+    },
+    {
+     "word": "class",
+     "pos": "noun",
+     "ipa": "klæs",
+     "meaningVi": "lớp học; giờ học",
+     "noteVi": "\"A class\" là một tiết học.",
+     "examples": [
+      {
+       "en": "Class doesn't begin until eight-thirty.",
+       "vi": "Lớp không bắt đầu cho đến 8 rưỡi"
+      },
+      {
+       "en": "Everyone in her class likes her.",
+       "vi": "Ai trong lớp cũng thích cô ấy."
+      }
+     ]
+    },
+    {
+     "word": "reading",
+     "pos": "noun",
+     "ipa": "ˈridɪŋ",
+     "meaningVi": "việc đọc",
+     "noteVi": "Danh từ chỉ việc đọc; \"reading\" là dạng -ing của \"read\".",
+     "examples": [
+      {
+       "en": "Reading is my favorite hobby.",
+       "vi": "Đọc sách là sở thích của tôi."
+      },
+      {
+       "en": "I do my reading at night.",
+       "vi": "Tôi đọc sách vào buổi tối."
+      }
+     ]
+    },
+    {
+     "word": "language",
+     "pos": "noun",
+     "ipa": "ˈlæŋɡwədʒ",
+     "meaningVi": "ngôn ngữ; tiếng",
+     "examples": [
+      {
+       "en": "Which language is the most difficult?",
+       "vi": "Ngôn ngữ nào khó nhất?"
+      },
+      {
+       "en": "I can understand your language.",
+       "vi": "Tôi có thể hiểu ngôn ngữ của bạn."
+      }
+     ]
+    },
+    {
+     "word": "homework",
+     "pos": "noun",
+     "ipa": "ˈhoʊmˌwɝk",
+     "meaningVi": "bài tập về nhà",
+     "noteVi": "Không đếm được: homework.",
+     "examples": [
+      {
+       "en": "I have a lot of homework.",
+       "vi": "Tôi có nhiều bài tập."
+      },
+      {
+       "en": "I have to finish my homework.",
+       "vi": "Tôi phải làm xong bài tập."
+      }
+     ]
+    },
+    {
+     "word": "test",
+     "pos": "noun",
+     "ipa": "tɛst",
+     "meaningVi": "bài kiểm tra",
+     "noteVi": "Nói have a test (có bài kiểm tra).",
+     "examples": [
+      {
+       "en": "We have a maths test tomorrow.",
+       "vi": "Ngày mai chúng ta có bài kiểm tra toán."
+      },
+      {
+       "en": "He has a math test at school tomorrow.",
+       "vi": "Anh ấy có một bài kiểm tra toán ở trường vào ngày mai."
+      }
+     ]
+    },
+    {
+     "word": "sentence",
+     "pos": "noun",
+     "ipa": "ˈsɛntəns",
+     "meaningVi": "câu (ngữ pháp)",
+     "examples": [
+      {
+       "en": "Please explain this sentence to me.",
+       "vi": "Làm ơn giải thích câu này cho tôi."
+      },
+      {
+       "en": "I don't understand that last sentence.",
+       "vi": "Tôi không hiểu câu cuối cùng đó."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "title": "Bài 2",
+   "cards": [
+    {
+     "word": "library",
+     "pos": "noun",
+     "ipa": "ˈlaɪbrɛˌri",
+     "meaningVi": "thư viện",
+     "examples": [
+      {
+       "en": "There are students in the library.",
+       "vi": "Có nhiều sinh viên trong thư viện."
+      },
+      {
+       "en": "I'm not going to the library.",
+       "vi": "Tôi sẽ không đi đến thư viện đâu."
+      }
+     ]
+    },
+    {
+     "word": "paper",
+     "pos": "noun",
+     "ipa": "ˈpeɪpɝ",
+     "meaningVi": "giấy; tờ báo",
+     "noteVi": "\"A piece of paper\" là một tờ giấy; \"paper\" còn nghĩa là tờ báo.",
+     "examples": [
+      {
+       "en": "I need a piece of paper.",
+       "vi": "Tôi cần một tờ giấy."
+      },
+      {
+       "en": "I've not read today's paper yet.",
+       "vi": "Tôi vẫn chưa đọc báo của ngày hôm nay."
+      }
+     ]
+    },
+    {
+     "word": "college",
+     "pos": "noun",
+     "ipa": "ˈkɑlɪdʒ",
+     "meaningVi": "cao đẳng; đại học (Mỹ)",
+     "noteVi": "Ở Mỹ 'college' thường là đại học; trường cấp ba là 'high school'.",
+     "examples": [
+      {
+       "en": "She studies science at college.",
+       "vi": "Cô ấy học khoa học ở trường đại học."
+      },
+      {
+       "en": "Tom finished college last year.",
+       "vi": "Tom đã học xong đại học vào năm ngoái."
+      }
+     ]
+    },
+    {
+     "word": "pen",
+     "pos": "noun",
+     "ipa": "pɛn",
+     "meaningVi": "bút bi, bút mực",
+     "noteVi": "Ở Mỹ \"pen\" là bút bi hoặc bút mực, khác với bút chì (pencil).",
+     "examples": [
+      {
+       "en": "Is there a pen on the desk?",
+       "vi": "Có một chiếc bút trên bàn phải không?"
+      },
+      {
+       "en": "Can I borrow your pen?",
+       "vi": "Tôi có thể mượn bút của bạn được không?"
+      }
+     ]
+    },
+    {
+     "word": "result",
+     "pos": "noun",
+     "ipa": "riˈzʌlt",
+     "meaningVi": "kết quả",
+     "examples": [
+      {
+       "en": "We don't yet know the results.",
+       "vi": "Chúng ta chưa biết kết quả."
+      },
+      {
+       "en": "My test result is good.",
+       "vi": "Kết quả kiểm tra của tôi tốt."
+      }
+     ]
+    },
+    {
+     "word": "course",
+     "pos": "noun",
+     "ipa": "kɔrs",
+     "meaningVi": "khóa học",
+     "noteVi": "Không nhầm với 'of course' (tất nhiên).",
+     "examples": [
+      {
+       "en": "Do you have a course for beginners?",
+       "vi": "Bạn có khoá học nào cho người mới bắt đầu không?"
+      },
+      {
+       "en": "I take an English course.",
+       "vi": "Tôi học một khóa tiếng Anh."
+      }
+     ]
+    },
+    {
+     "word": "math",
+     "pos": "noun",
+     "ipa": "mæθ",
+     "meaningVi": "môn toán",
+     "noteVi": "Người Mỹ viết math. Người Anh viết maths.",
+     "examples": [
+      {
+       "en": "He is terrible at math.",
+       "vi": "Anh ấy học toán rất kém."
+      },
+      {
+       "en": "I have a math test tomorrow.",
+       "vi": "Ngày mai tôi có bài kiểm tra toán."
+      }
+     ]
+    },
+    {
+     "word": "lesson",
+     "pos": "noun",
+     "ipa": "ˈlɛsən",
+     "meaningVi": "bài học; giờ học",
+     "examples": [
+      {
+       "en": "You should prepare for tomorrow's lessons.",
+       "vi": "Bạn nên chuẩn bị cho giờ học ngày mai đi."
+      },
+      {
+       "en": "The second lesson is very simple.",
+       "vi": "Bài thứ hai thì rất đơn giản."
+      }
+     ]
+    },
+    {
+     "word": "dictionary",
+     "pos": "noun",
+     "ipa": "ˈdɪkʃəˌnɛri",
+     "meaningVi": "từ điển",
+     "noteVi": "Tra từ là 'look up a word'.",
+     "examples": [
+      {
+       "en": "May I borrow your dictionary?",
+       "vi": "Tôi mượn cuốn từ điển của bạn có được không?"
+      },
+      {
+       "en": "Do you know how to use a dictionary?",
+       "vi": "Bạn có biết cách dùng từ điển không?"
+      }
+     ]
+    },
+    {
+     "word": "pencil",
+     "pos": "noun",
+     "ipa": "ˈpɛnsəl",
+     "meaningVi": "bút chì",
+     "noteVi": "Khác với \"pen\" (bút bi, bút mực).",
+     "examples": [
+      {
+       "en": "Would you lend me a pencil?",
+       "vi": "Bạn cho tôi mượn một cái bút chì có được không?"
+      },
+      {
+       "en": "I write with a pencil.",
+       "vi": "Tôi viết bằng bút chì."
+      }
+     ]
+    },
+    {
+     "word": "note",
+     "pos": "noun",
+     "ipa": "noʊt",
+     "meaningVi": "ghi chú; lời nhắn",
+     "noteVi": "Take notes là ghi chú. Write a note là viết lời nhắn.",
+     "examples": [
+      {
+       "en": "Write him a note.",
+       "vi": "Viết lời nhắn cho anh ấy."
+      },
+      {
+       "en": "Take notes in class.",
+       "vi": "Hãy ghi chú trong lớp."
+      }
+     ]
+    },
+    {
+     "word": "speech",
+     "pos": "noun",
+     "ipa": "spitʃ",
+     "meaningVi": "bài phát biểu",
+     "noteVi": "Dùng khi nói trước nhiều người: give a speech.",
+     "examples": [
+      {
+       "en": "The speech lasted thirty minutes.",
+       "vi": "Bài phát biểu đã kéo dài mất ba mươi phút."
+      },
+      {
+       "en": "He gave a speech.",
+       "vi": "Anh ấy đã phát biểu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "title": "Bài 3",
+   "cards": [
+    {
+     "word": "page",
+     "pos": "noun",
+     "ipa": "peɪdʒ",
+     "meaningVi": "trang (sách, giấy)",
+     "noteVi": "Đếm bằng số: page 10, twenty pages; số nhiều thêm -s.",
+     "examples": [
+      {
+       "en": "Look at the notes on page 10.",
+       "vi": "Hãy nhìn vào phần chú thích ở trang 10."
+      },
+      {
+       "en": "I read twenty pages today.",
+       "vi": "Hôm nay tôi đọc hai mươi trang."
+      }
+     ]
+    },
+    {
+     "word": "subject",
+     "pos": "noun",
+     "ipa": "ˈsʌbdʒɪkt",
+     "meaningVi": "môn học; chủ đề",
+     "noteVi": "Khi nói về trường học, subject là môn học.",
+     "examples": [
+      {
+       "en": "Which subject do you like the most?",
+       "vi": "Bạn thích môn học nào nhất?"
+      },
+      {
+       "en": "What subjects are you studying at school?",
+       "vi": "Bạn đang học những môn gì trên trường?"
+      }
+     ]
+    },
+    {
+     "word": "poem",
+     "pos": "noun",
+     "ipa": "ˈpoʊəm",
+     "meaningVi": "bài thơ",
+     "noteVi": "\"Learn by heart\" là học thuộc lòng.",
+     "examples": [
+      {
+       "en": "Can you make sense of this poem?",
+       "vi": "Bạn có thể giải thích nghĩa của bài thơ này không?"
+      },
+      {
+       "en": "The students learned many poems by heart.",
+       "vi": "Học sinh đã học thuộc lòng nhiều bài thơ."
+      }
+     ]
+    },
+    {
+     "word": "board",
+     "pos": "noun",
+     "ipa": "bɔrd",
+     "meaningVi": "tấm bảng; cái thớt",
+     "noteVi": "Ở lớp học là bảng để viết; \"cutting board\" là cái thớt.",
+     "examples": [
+      {
+       "en": "The teacher wrote a math problem on the board.",
+       "vi": "Giáo viên đã viết một bài toán lên bảng."
+      },
+      {
+       "en": "We use cutting boards to slice food on.",
+       "vi": "Chúng ta thái thức ăn lên thớt."
+      }
+     ]
+    },
+    {
+     "word": "history",
+     "pos": "noun",
+     "ipa": "ˈhɪstɝi",
+     "meaningVi": "lịch sử; môn lịch sử",
+     "noteVi": "Vừa là lịch sử vừa là tên môn học.",
+     "examples": [
+      {
+       "en": "I am interested in history.",
+       "vi": "Tôi có hứng thú với lịch sử."
+      },
+      {
+       "en": "He has a lot of books on history.",
+       "vi": "Anh ấy có nhiều sách về lịch sử."
+      }
+     ]
+    },
+    {
+     "word": "science",
+     "pos": "noun",
+     "ipa": "ˈsaɪəns",
+     "meaningVi": "khoa học (môn học)",
+     "examples": [
+      {
+       "en": "She studies science at college.",
+       "vi": "Cô ấy học khoa học ở trường đại học."
+      },
+      {
+       "en": "Science is very exciting.",
+       "vi": "Khoa học rất thú vị."
+      }
+     ]
+    },
+    {
+     "word": "notebook",
+     "pos": "noun",
+     "ipa": "ˈnoʊtˌbʊk",
+     "meaningVi": "vở; sổ",
+     "noteVi": "Đếm được. Dùng take out your notebook là lấy vở ra.",
+     "examples": [
+      {
+       "en": "Get out your notebooks and pens.",
+       "vi": "Lấy vở và bút ra."
+      }
+     ]
+    },
+    {
+     "word": "classroom",
+     "pos": "noun",
+     "ipa": "ˈklæsˌrum",
+     "meaningVi": "phòng học",
+     "noteVi": "Khác với \"class\" (lớp học).",
+     "examples": [
+      {
+       "en": "Don't talk in the classroom.",
+       "vi": "Không được nói chuyện trong lớp học."
+      },
+      {
+       "en": "The classroom is very big.",
+       "vi": "Phòng học này rất lớn."
+      }
+     ]
+    },
+    {
+     "word": "grade",
+     "pos": "noun",
+     "ipa": "ɡreɪd",
+     "meaningVi": "điểm số; lớp học",
+     "noteVi": "Chỉ điểm số hoặc năm học: what grade are you in?",
+     "examples": [
+      {
+       "en": "What grade is your sister in?",
+       "vi": "Em gái bạn học lớp mấy?"
+      },
+      {
+       "en": "Your grades are better than mine.",
+       "vi": "Điểm của bạn tốt hơn điểm của tôi."
+      }
+     ]
+    },
+    {
+     "word": "bell",
+     "pos": "noun",
+     "ipa": "bɛl",
+     "meaningVi": "cái chuông",
+     "noteVi": "bell là chuông nhỏ hoặc chuông nhà thờ, trường học.",
+     "examples": [
+      {
+       "en": "I heard the school bell ring.",
+       "vi": "Tôi nghe thấy tiếng chuông trường reo."
+      },
+      {
+       "en": "All the church bells started ringing together.",
+       "vi": "Tất cả chiếc chuông nhà thờ đồng loạt bắt đầu vang lên."
+      }
+     ]
+    },
+    {
+     "word": "classmate",
+     "pos": "noun",
+     "ipa": "ˈklæsˌmeɪt",
+     "meaningVi": "bạn cùng lớp",
+     "noteVi": "Khác với \"friend\" (bạn nói chung).",
+     "examples": [
+      {
+       "en": "I get on pretty well with my new classmates.",
+       "vi": "Tôi khá hòa hợp với những người bạn cùng lớp mới."
+      },
+      {
+       "en": "Tom and Mary are my classmates.",
+       "vi": "Tom và Mary là các bạn cùng lớp với tôi."
+      }
+     ]
+    },
+    {
+     "word": "grammar",
+     "pos": "noun",
+     "ipa": "ˈɡræmɝ",
+     "meaningVi": "ngữ pháp",
+     "noteVi": "Luật sắp xếp từ và câu trong một ngôn ngữ.",
+     "examples": [
+      {
+       "en": "Grammar is very hard.",
+       "vi": "Ngữ pháp rất khó."
+      },
+      {
+       "en": "I study English grammar",
+       "vi": "Tôi học ngữ pháp tiếng Anh."
+      }
+     ]
+    },
+    {
+     "word": "reader",
+     "pos": "noun",
+     "ipa": "ˈridɝ",
+     "meaningVi": "người đọc",
+     "noteVi": "\"A fast reader\" là người đọc nhanh; động từ là \"read\".",
+     "examples": [
+      {
+       "en": "I'm a bit of a reader myself.",
+       "vi": "Bản thân tôi cũng là người thích đọc sách."
+      },
+      {
+       "en": "She is a fast reader.",
+       "vi": "Cô ấy là người đọc nhanh."
+      }
+     ]
+    },
+    {
+     "word": "ruler",
+     "pos": "noun",
+     "ipa": "ˈrulɝ",
+     "meaningVi": "thước kẻ",
+     "noteVi": "Dùng để vẽ đường thẳng và đo độ dài.",
+     "examples": [
+      {
+       "en": "Draw a line with a ruler.",
+       "vi": "Vẽ một đường bằng thước kẻ."
+      },
+      {
+       "en": "The ruler is thirty centimeters long.",
+       "vi": "Cái thước này dài ba mươi xăng-ti-mét."
+      }
+     ]
+    },
+    {
+     "word": "paragraph",
+     "pos": "noun",
+     "ipa": "ˈpærəˌɡræf",
+     "meaningVi": "đoạn văn",
+     "noteVi": "Gồm nhiều câu cùng nói về một ý chính.",
+     "examples": [
+      {
+       "en": "I like to write short paragraphs.",
+       "vi": "Tôi thích viết những đoạn văn ngắn."
+      },
+      {
+       "en": "This paragraph doesn't need much explanation.",
+       "vi": "Đoạn văn này không cần giải thích nhiều."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

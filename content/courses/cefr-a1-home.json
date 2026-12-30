@@ -1,0 +1,794 @@
+{
+ "deck": {
+  "id": "a1-home",
+  "level": "A1",
+  "title": "Nhà cửa, đồ dùng",
+  "order": 4
+ },
+ "lessons": [
+  {
+   "order": 1,
+   "title": "Bài 1",
+   "cards": [
+    {
+     "word": "home",
+     "pos": "noun",
+     "ipa": "hoʊm",
+     "meaningVi": "nhà",
+     "noteVi": "Nơi ở của mình; \"at home\" là ở nhà, không dùng \"the\".",
+     "examples": [
+      {
+       "en": "Everything is all right at home.",
+       "vi": "Ở nhà thì mọi chuyện vẫn ổn."
+      },
+      {
+       "en": "Remind him to come home early.",
+       "vi": "Nhắc anh ấy về nhà sớm nhé."
+      }
+     ]
+    },
+    {
+     "word": "live",
+     "pos": "verb",
+     "ipa": "lɪv",
+     "meaningVi": "sống; ở",
+     "noteVi": "Live in là sống ở.",
+     "examples": [
+      {
+       "en": "I can't live without a TV.",
+       "vi": "Tôi không thể sống thiếu ti vi"
+      },
+      {
+       "en": "We live in a small city.",
+       "vi": "Chúng tôi sống ở một thành phố nhỏ."
+      }
+     ]
+    },
+    {
+     "word": "house",
+     "pos": "noun",
+     "ipa": "haʊs",
+     "meaningVi": "ngôi nhà",
+     "noteVi": "Tòa nhà để ở; \"home\" thân mật hơn.",
+     "examples": [
+      {
+       "en": "His house is near the subway.",
+       "vi": "Nhà anh ta ở gần ga tàu điện ngầm."
+      },
+      {
+       "en": "I'll stay in the house today.",
+       "vi": "Hôm nay tôi sẽ ở trong nhà."
+      }
+     ]
+    },
+    {
+     "word": "room",
+     "pos": "noun",
+     "ipa": "rum",
+     "meaningVi": "phòng",
+     "examples": [
+      {
+       "en": "Can I eat in my room?",
+       "vi": "Tôi ăn trong phòng mình có được không?"
+      },
+      {
+       "en": "This house has six rooms.",
+       "vi": "Căn nhà này có sáu phòng."
+      }
+     ]
+    },
+    {
+     "word": "door",
+     "pos": "noun",
+     "ipa": "dɔr",
+     "meaningVi": "cửa",
+     "noteVi": "'Close' hoặc 'shut' đều nghĩa là đóng cửa.",
+     "examples": [
+      {
+       "en": "Will you please shut the door?",
+       "vi": "Bạn làm ơn đóng cửa giúp tôi được không?"
+      },
+      {
+       "en": "I made him open the door.",
+       "vi": "Tôi buộc anh ấy mở cửa."
+      }
+     ]
+    },
+    {
+     "word": "cat",
+     "pos": "noun",
+     "ipa": "kæt",
+     "meaningVi": "con mèo",
+     "noteVi": "Thú cưng phổ biến; số nhiều là \"cats\".",
+     "examples": [
+      {
+       "en": "I do not have a cat.",
+       "vi": "Tôi không có mèo."
+      },
+      {
+       "en": "The cat ran after the rat.",
+       "vi": "Con mèo đuổi theo con chuột."
+      }
+     ]
+    },
+    {
+     "word": "bed",
+     "pos": "noun",
+     "ipa": "bɛd",
+     "meaningVi": "cái giường",
+     "noteVi": "go to bed: đi ngủ.",
+     "examples": [
+      {
+       "en": "I have to go to bed.",
+       "vi": "tôi phải đi ngủ"
+      },
+      {
+       "en": "Who is sleeping in my bed?",
+       "vi": "Ai đang ngủ trên giường tôi vậy?"
+      }
+     ]
+    },
+    {
+     "word": "window",
+     "pos": "noun",
+     "ipa": "ˈwɪndoʊ",
+     "meaningVi": "cửa sổ",
+     "examples": [
+      {
+       "en": "Open the window, please.",
+       "vi": "Làm ơn mở cửa sổ."
+      },
+      {
+       "en": "The window is open.",
+       "vi": "Cửa sổ đang mở."
+      }
+     ]
+    },
+    {
+     "word": "clean",
+     "pos": "verb",
+     "ipa": "klin",
+     "meaningVi": "dọn dẹp, làm sạch",
+     "noteVi": "Khi là tính từ, clean nghĩa là sạch.",
+     "examples": [
+      {
+       "en": "I clean my room every day.",
+       "vi": "Tôi dọn phòng của mình mỗi ngày."
+      },
+      {
+       "en": "Please clean your desk.",
+       "vi": "Làm ơn lau dọn bàn học của bạn."
+      }
+     ]
+    },
+    {
+     "word": "key",
+     "pos": "noun",
+     "ipa": "ki",
+     "meaningVi": "chìa khóa",
+     "noteVi": "Đếm được: a key, two keys.",
+     "examples": [
+      {
+       "en": "I have lost the key.",
+       "vi": "Tôi đã mất chìa khóa."
+      },
+      {
+       "en": "Did you find your keys?",
+       "vi": "Bạn tìm thấy chìa khóa chưa?"
+      }
+     ]
+    },
+    {
+     "word": "table",
+     "pos": "noun",
+     "ipa": "ˈteɪbəl",
+     "meaningVi": "cái bàn",
+     "noteVi": "Nói at the table (ở bàn).",
+     "examples": [
+      {
+       "en": "He is sitting at the table.",
+       "vi": "Anh ta ngồi ở bàn."
+      },
+      {
+       "en": "The table is made of wood.",
+       "vi": "Cái bàn được làm bằng gỗ."
+      }
+     ]
+    },
+    {
+     "word": "paint",
+     "pos": "noun",
+     "ipa": "peɪnt",
+     "meaningVi": "sơn (chất liệu)",
+     "noteVi": "Danh từ chỉ chất sơn; hành động sơn là động từ \"paint\".",
+     "examples": [
+      {
+       "en": "Be careful, the paint is wet.",
+       "vi": "Cẩn thận, sơn còn ướt đấy."
+      },
+      {
+       "en": "This paint is white.",
+       "vi": "Loại sơn này màu trắng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "title": "Bài 2",
+   "cards": [
+    {
+     "word": "box",
+     "pos": "noun",
+     "ipa": "bɑks",
+     "meaningVi": "cái hộp, cái thùng",
+     "noteVi": "\"A box of chocolates\" là một hộp sô-cô-la.",
+     "examples": [
+      {
+       "en": "She put it in the box.",
+       "vi": "Cô ấy đặt nó vào cái hộp."
+      },
+      {
+       "en": "He ate a box of chocolates.",
+       "vi": "Anh ấy đã ăn một hộp sôcôla."
+      }
+     ]
+    },
+    {
+     "word": "garden",
+     "pos": "noun",
+     "ipa": "ˈɡɑrdən",
+     "meaningVi": "khu vườn",
+     "noteVi": "Khu vườn quanh nhà, có thể trồng hoa hoặc rau.",
+     "examples": [
+      {
+       "en": "Let's pick flowers from the garden.",
+       "vi": "Hãy đi hái hoa trong vườn nào."
+      },
+      {
+       "en": "I'm going to the garden.",
+       "vi": "Tôi sẽ đi ra vườn."
+      }
+     ]
+    },
+    {
+     "word": "cup",
+     "pos": "noun",
+     "ipa": "kʌp",
+     "meaningVi": "cái tách, cái cốc",
+     "noteVi": "Đếm: 'a cup of tea' (một tách trà).",
+     "examples": [
+      {
+       "en": "I want a cup of tea.",
+       "vi": "Tôi muốn một tách trà."
+      },
+      {
+       "en": "How about a cup of coffee?",
+       "vi": "Uống một tách cà phê nhé?"
+      }
+     ]
+    },
+    {
+     "word": "seat",
+     "pos": "noun",
+     "ipa": "sit",
+     "meaningVi": "chỗ ngồi; ghế",
+     "examples": [
+      {
+       "en": "Would you please have a seat?",
+       "vi": "Bạn vui lòng ngồi xuống được không?"
+      },
+      {
+       "en": "There's an empty seat over there.",
+       "vi": "Ở kia còn chỗ ngồi kìa."
+      }
+     ]
+    },
+    {
+     "word": "desk",
+     "pos": "noun",
+     "ipa": "dɛsk",
+     "meaningVi": "cái bàn (làm việc, học)",
+     "noteVi": "'Table' là bàn nói chung.",
+     "examples": [
+      {
+       "en": "Is there a pen on the desk?",
+       "vi": "Có một chiếc bút trên bàn phải không?"
+      },
+      {
+       "en": "This is a desk.",
+       "vi": "Đây là một cái bàn."
+      }
+     ]
+    },
+    {
+     "word": "kitchen",
+     "pos": "noun",
+     "ipa": "ˈkɪtʃən",
+     "meaningVi": "nhà bếp",
+     "examples": [
+      {
+       "en": "My mom is cooking in the kitchen.",
+       "vi": "Mẹ tôi đang nấu ăn trong bếp."
+      },
+      {
+       "en": "We often eat breakfast in the kitchen.",
+       "vi": "Chúng tôi thường hay ăn sáng trong bếp."
+      }
+     ]
+    },
+    {
+     "word": "chair",
+     "pos": "noun",
+     "ipa": "tʃɛr",
+     "meaningVi": "cái ghế",
+     "noteVi": "Ghế cho một người ngồi.",
+     "examples": [
+      {
+       "en": "The cat is on the chair.",
+       "vi": "Con mèo ở trên ghế."
+      },
+      {
+       "en": "There's just one chair left.",
+       "vi": "Chỉ có một cái ghế còn lại."
+      }
+     ]
+    },
+    {
+     "word": "dish",
+     "pos": "noun",
+     "ipa": "dɪʃ",
+     "meaningVi": "cái đĩa; món ăn",
+     "noteVi": "'Dishes' là bát đĩa nói chung; 'dish' cũng là món ăn.",
+     "examples": [
+      {
+       "en": "Put the dishes in the sink.",
+       "vi": "Hãy đặt bát đĩa vào bồn rửa."
+      },
+      {
+       "en": "I watched TV after I washed the dishes.",
+       "vi": "Tôi xem TV sau khi tôi rửa bát."
+      }
+     ]
+    },
+    {
+     "word": "floor",
+     "pos": "noun",
+     "ipa": "flɔr",
+     "meaningVi": "sàn nhà; tầng",
+     "noteVi": "Tầng 1 ở Mỹ gọi là first floor.",
+     "examples": [
+      {
+       "en": "Your glasses fell on the floor.",
+       "vi": "Kính của bạn đã rơi xuống sàn."
+      },
+      {
+       "en": "My office is on the third floor.",
+       "vi": "Văn phòng của tôi ở tầng ba."
+      }
+     ]
+    },
+    {
+     "word": "bath",
+     "pos": "noun",
+     "ipa": "bæθ",
+     "meaningVi": "bồn tắm; việc tắm",
+     "noteVi": "take a bath: đi tắm.",
+     "examples": [
+      {
+       "en": "I feel clean after taking a bath.",
+       "vi": "Tôi cảm thấy sạch sẽ sau khi tắm xong."
+      },
+      {
+       "en": "Is the bath clean?",
+       "vi": "Bồn tắm sạch không?"
+      }
+     ]
+    },
+    {
+     "word": "shower",
+     "pos": "noun",
+     "ipa": "ˈʃaʊɝ",
+     "meaningVi": "vòi hoa sen; sự tắm",
+     "examples": [
+      {
+       "en": "I need to take a shower.",
+       "vi": "Tôi cần đi tắm."
+      },
+      {
+       "en": "Where are the showers?",
+       "vi": "Phòng tắm ở đâu?"
+      }
+     ]
+    },
+    {
+     "word": "wall",
+     "pos": "noun",
+     "ipa": "wɔl",
+     "meaningVi": "tường",
+     "examples": [
+      {
+       "en": "The map is on the wall.",
+       "vi": "Bản đồ ở trên tường."
+      },
+      {
+       "en": "He fixed the bookshelf to the wall.",
+       "vi": "Cậu ấy gắn kệ sách vào tường."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "title": "Bài 3",
+   "cards": [
+    {
+     "word": "cover",
+     "pos": "noun",
+     "ipa": "ˈkʌvɝ",
+     "meaningVi": "bìa, lớp phủ",
+     "examples": [
+      {
+       "en": "The book has a red cover.",
+       "vi": "Quyển sách có bìa màu đỏ."
+      },
+      {
+       "en": "Put a cover on the bed.",
+       "vi": "Đặt một tấm phủ lên giường."
+      }
+     ]
+    },
+    {
+     "word": "towel",
+     "pos": "noun",
+     "ipa": "ˈtaʊəl",
+     "meaningVi": "khăn",
+     "examples": [
+      {
+       "en": "Dry your face with a towel.",
+       "vi": "Hãy dùng khăn lau khô mặt đi."
+      },
+      {
+       "en": "Tom dried himself with a bath towel.",
+       "vi": "Tom đã lau người bằng khăn tắm."
+      }
+     ]
+    },
+    {
+     "word": "bedroom",
+     "pos": "noun",
+     "ipa": "ˈbɛˌdrum",
+     "meaningVi": "phòng ngủ",
+     "noteVi": "Phòng để ngủ.",
+     "examples": [
+      {
+       "en": "My bedroom is quiet and comfortable.",
+       "vi": "Phòng ngủ của tôi yên tĩnh và thoải mái."
+      },
+      {
+       "en": "The door opens into the bedroom.",
+       "vi": "Cánh cửa mở vào phòng ngủ."
+      }
+     ]
+    },
+    {
+     "word": "machine",
+     "pos": "noun",
+     "ipa": "məˈʃin",
+     "meaningVi": "máy móc",
+     "examples": [
+      {
+       "en": "What does this machine do exactly?",
+       "vi": "Chính xác là cái máy này làm được việc gì?"
+      },
+      {
+       "en": "My mom uses a washing machine.",
+       "vi": "Mẹ tôi dùng máy giặt."
+      }
+     ]
+    },
+    {
+     "word": "radio",
+     "pos": "noun",
+     "ipa": "ˈreɪdiˌoʊ",
+     "meaningVi": "cái radio, đài phát thanh",
+     "noteVi": "\"On the radio\" là trên đài phát thanh.",
+     "examples": [
+      {
+       "en": "The radio is so noisy.",
+       "vi": "Cái Radio ồn ào quá."
+      },
+      {
+       "en": "Can you fix the broken radio?",
+       "vi": "Bạn có thể sửa cái radio hỏng này không?"
+      }
+     ]
+    },
+    {
+     "word": "bathroom",
+     "pos": "noun",
+     "ipa": "ˈbæˌθrum",
+     "meaningVi": "phòng tắm; nhà vệ sinh",
+     "noteVi": "Ở Mỹ bathroom thường có nghĩa là nhà vệ sinh.",
+     "examples": [
+      {
+       "en": "Where is the bathroom?",
+       "vi": "Nhà vệ sinh ở đâu vậy?"
+      },
+      {
+       "en": "It has only one bathroom.",
+       "vi": "Nó chỉ có một phòng tắm."
+      }
+     ]
+    },
+    {
+     "word": "brush",
+     "pos": "noun",
+     "ipa": "brʌʃ",
+     "meaningVi": "cái bàn chải",
+     "noteVi": "Dụng cụ chải tóc hoặc quét bụi; bàn chải đánh răng là \"toothbrush\".",
+     "examples": [
+      {
+       "en": "I gave my coat a brush.",
+       "vi": "Tôi chải nhanh cái áo khoác."
+      },
+      {
+       "en": "I need a new brush for my hair.",
+       "vi": "Tôi cần một cái bàn chải tóc mới."
+      }
+     ]
+    },
+    {
+     "word": "pet",
+     "pos": "noun",
+     "ipa": "pɛt",
+     "meaningVi": "thú cưng",
+     "noteVi": "Con vật được nuôi trong nhà, như chó, mèo, cá.",
+     "examples": [
+      {
+       "en": "My pet dog was seriously ill.",
+       "vi": "Con chó cưng của tôi bị ốm nặng."
+      },
+      {
+       "en": "Do you have a pet?",
+       "vi": "Bạn có thú cưng không?"
+      }
+     ]
+    },
+    {
+     "word": "toilet",
+     "pos": "noun",
+     "ipa": "ˈtɔɪlət",
+     "meaningVi": "nhà vệ sinh; bồn cầu",
+     "examples": [
+      {
+       "en": "Where is the toilet?",
+       "vi": "Nhà vệ sinh ở đâu?"
+      },
+      {
+       "en": "We're out of toilet paper.",
+       "vi": "Chúng ta hết giấy vệ sinh rồi."
+      }
+     ]
+    },
+    {
+     "word": "couch",
+     "pos": "noun",
+     "ipa": "kaʊtʃ",
+     "meaningVi": "ghế sô pha dài",
+     "noteVi": "Người Mỹ gọi là 'couch' hoặc 'sofa'.",
+     "examples": [
+      {
+       "en": "You can sleep on the couch.",
+       "vi": "Bạn có thể ngủ trên ghế sô pha."
+      },
+      {
+       "en": "The cat is on the couch.",
+       "vi": "Con mèo đang nằm trên ghế sô pha."
+      }
+     ]
+    },
+    {
+     "word": "button",
+     "pos": "noun",
+     "ipa": "ˈbʌtən",
+     "meaningVi": "nút bấm; cúc áo",
+     "noteVi": "Ấn nút: \"push a button\".",
+     "examples": [
+      {
+       "en": "I pushed the wrong button.",
+       "vi": "Tôi ấn nhầm nút."
+      },
+      {
+       "en": "Push the green button.",
+       "vi": "Ấn nút màu xanh lá đi."
+      }
+     ]
+    },
+    {
+     "word": "sofa",
+     "pos": "noun",
+     "ipa": "ˈsoʊfə",
+     "meaningVi": "ghế sô-pha",
+     "noteVi": "Ghế dài để nhiều người ngồi cùng, thường đặt trong phòng khách.",
+     "examples": [
+      {
+       "en": "There is a big sofa in the living room.",
+       "vi": "Có một chiếc ghế sofa lớn trong phòng khách."
+      },
+      {
+       "en": "I would like to buy a sofa.",
+       "vi": "Tôi muốn mua một chiếc ghế sô-pha."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "title": "Bài 4",
+   "cards": [
+    {
+     "word": "hall",
+     "pos": "noun",
+     "ipa": "hɔl",
+     "meaningVi": "hành lang; phòng lớn",
+     "noteVi": "Khoảng trống nối các phòng trong nhà.",
+     "examples": [
+      {
+       "en": "Leave your umbrella in the hall.",
+       "vi": "Để ô của bạn ở hành lang."
+      }
+     ]
+    },
+    {
+     "word": "shelf",
+     "pos": "noun",
+     "ipa": "ʃɛlf",
+     "meaningVi": "cái kệ",
+     "examples": [
+      {
+       "en": "The cup is on the shelf.",
+       "vi": "Cái cốc ở trên kệ."
+      },
+      {
+       "en": "He placed the book on the shelf.",
+       "vi": "Anh ấy đã đặt cuốn sách lên kệ."
+      }
+     ]
+    },
+    {
+     "word": "yard",
+     "pos": "noun",
+     "ipa": "jɑrd",
+     "meaningVi": "sân",
+     "noteVi": "Sân quanh nhà. Ở Mỹ, yard cũng là đơn vị đo (khoảng 0,9 m).",
+     "examples": [
+      {
+       "en": "The kids play in the yard.",
+       "vi": "Bọn trẻ chơi ở sân."
+      },
+      {
+       "en": "We have a big yard.",
+       "vi": "Nhà chúng tôi có sân lớn."
+      }
+     ]
+    },
+    {
+     "word": "garbage",
+     "pos": "noun",
+     "ipa": "ˈɡɑrbɪdʒ",
+     "meaningVi": "rác",
+     "noteVi": "Người Mỹ thường nói \"garbage\" hoặc \"trash\"; người Anh hay nói \"rubbish\".",
+     "examples": [
+      {
+       "en": "There is a lot of garbage around us.",
+       "vi": "Có rất nhiều rác xung quanh chúng ta."
+      },
+      {
+       "en": "I can't find any garbage bags.",
+       "vi": "Tôi không tìm thấy túi rác nào."
+      }
+     ]
+    },
+    {
+     "word": "vase",
+     "pos": "noun",
+     "ipa": "vɑz",
+     "meaningVi": "bình hoa",
+     "examples": [
+      {
+       "en": "This broken vase can't be repaired.",
+       "vi": "Cái bình hoa vỡ này không thể sửa được."
+      },
+      {
+       "en": "I filled a vase with water.",
+       "vi": "Tôi đổ đầy nước vào bình hoa."
+      }
+     ]
+    },
+    {
+     "word": "bucket",
+     "pos": "noun",
+     "ipa": "ˈbʌkət",
+     "meaningVi": "cái xô",
+     "noteVi": "\"A bucket of water\" là một xô nước.",
+     "examples": [
+      {
+       "en": "I'll get a bucket of water.",
+       "vi": "Tôi sẽ lấy một xô nước."
+      },
+      {
+       "en": "Tom filled both buckets with water.",
+       "vi": "Tom đổ đầy nước vào cả hai cái xô."
+      }
+     ]
+    },
+    {
+     "word": "poster",
+     "pos": "noun",
+     "ipa": "ˈpoʊstɝ",
+     "meaningVi": "áp phích",
+     "noteVi": "Tranh giấy dán tường để trang trí.",
+     "examples": [
+      {
+       "en": "There were posters on the walls.",
+       "vi": "Có các áp phích trên tường."
+      },
+      {
+       "en": "I put a poster on my wall.",
+       "vi": "Tôi dán một áp phích lên tường."
+      }
+     ]
+    },
+    {
+     "word": "dining room",
+     "pos": "noun",
+     "ipa": "ˈdaɪnɪŋ rum",
+     "meaningVi": "phòng ăn",
+     "examples": [
+      {
+       "en": "We eat in the dining room.",
+       "vi": "Chúng tôi ăn trong phòng ăn."
+      },
+      {
+       "en": "The dining room is big.",
+       "vi": "Phòng ăn rộng."
+      }
+     ]
+    },
+    {
+     "word": "living room",
+     "pos": "noun",
+     "ipa": "ˈlɪvɪŋ rum",
+     "meaningVi": "phòng khách",
+     "examples": [
+      {
+       "en": "We watch TV in the living room.",
+       "vi": "Chúng tôi xem ti vi ở phòng khách."
+      }
+     ]
+    },
+    {
+     "word": "mobile phone",
+     "pos": "noun",
+     "ipa": "ˈmoʊbəl foʊn",
+     "meaningVi": "điện thoại di động",
+     "noteVi": "Người Mỹ thường nói cell phone.",
+     "examples": [
+      {
+       "en": "This is my mobile phone.",
+       "vi": "Đây là điện thoại di động của tôi."
+      },
+      {
+       "en": "Turn off your mobile phone.",
+       "vi": "Hãy tắt điện thoại di động của bạn."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

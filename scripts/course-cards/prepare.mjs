@@ -9,7 +9,7 @@ import { CACHE, ROOT } from "./paths.mjs";
 const [level = "A1", size = "100"] = process.argv.slice(2);
 const TATOEBA = "https://downloads.tatoeba.org/exports/per_language";
 const SOURCES = {
-  "cefrj.zip": "http://cefr-j.org/data/CEFRJ_wordlist_ver1.6.zip",
+  "cefrj.zip": "https://cefr-j.org/data/CEFRJ_wordlist_ver1.6.zip",
   "en_US.txt": "https://raw.githubusercontent.com/open-dict-data/ipa-dict/master/data/en_US.txt",
   "eng.tsv.bz2": `${TATOEBA}/eng/eng_sentences_detailed.tsv.bz2`,
   "vie.tsv.bz2": `${TATOEBA}/vie/vie_sentences_detailed.tsv.bz2`,
@@ -62,7 +62,7 @@ const ipa = new Map(readFileSync(`${CACHE}/en_US.txt`, "utf8").split("\n").filte
 }));
 
 // Words already in hand-written decks are not made again.
-const generated = new RegExp(`^cefr-${level.toLowerCase()}-(?!basic)`);
+const generated = new RegExp(`^cefr-${level.toLowerCase()}-(?!basic\\.json$)`);
 const used = new Set(readdirSync(`${ROOT}content/courses`).filter((f) => f.endsWith(".json") && !generated.test(f)).flatMap((f) =>
   JSON.parse(readFileSync(`${ROOT}content/courses/${f}`, "utf8")).lessons.flatMap((l) => l.cards.map((c) => c.word.toLowerCase()))));
 

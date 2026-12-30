@@ -15,3 +15,8 @@ Mỗi việc một nhánh, một PR, viết test trước.
 - [ ] B2 `feat/feat-033-t2-credits`: màn "Nguồn dữ liệu" trên web và app (R5), danh sách tác giả sinh từ file của B1.
 - [ ] B3 `feat/feat-033-t3-a1-content`: nội dung A1 theo bộ chủ đề, mỗi bộ một file trong `content/courses/`, soát rồi mới nhập.
 - [ ] B4: A2, B1, B2, mỗi cấp một PR.
+
+Bổ sung khi thực thi:
+- Admin nhập được nhiều file bộ từ một lần (16 bộ A1).
+- Sửa tay nghĩa, phiên âm, câu ví dụ đặt ở `scripts/course-cards/overrides.<cấp>.json`; không sửa trực tiếp file trong `content/courses` vì chạy lại script sẽ ghi đè.
+- Phiên âm ipa-dict lấy biến thể đầu nên có từ sai; cấp sau cần soát các từ nhiều biến thể.

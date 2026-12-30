@@ -120,7 +120,18 @@ export const CourseImport = () => {
               className="btn btn-sun"
               disabled={busy || (changes === 0 && !canPublish)}
               onClick={() => void attempt(async () => {
-                for (const { name, file } of state.decks) await send(name, file, false);
+                const imported: string[] = [];
+                for (const { name, file } of state.decks) {
+                  try {
+                    await send(name, file, false);
+                  } catch (e) {
+                    // Earlier files are already drafts: say so, and drop the outdated preview.
+                    if (!imported.length) throw e;
+                    setState({ step: "pick" });
+                    throw new Error(`${(e as Error).message}\nĐã nhập thành bản nháp: ${imported.join(", ")}`);
+                  }
+                  imported.push(name);
+                }
                 setState({ step: "done", count: changes });
               })}
             >

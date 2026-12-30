@@ -4,7 +4,7 @@ export const TOPICS = {
   people: "Con người", body: "Cơ thể, sức khoẻ", home: "Nhà cửa, đồ dùng", food: "Đồ ăn, thức uống",
   school: "Trường học", work: "Công việc", town: "Phố phường, dịch vụ", travel: "Đi lại, du lịch",
   time: "Thời gian", numbers: "Số đếm, số lượng", nature: "Thiên nhiên, động vật", leisure: "Giải trí, sở thích",
-  feelings: "Cảm xúc, tính cách", actions: "Hành động thường ngày", describing: "Miêu tả sự vật", basics: "Từ cơ bản",
+  feelings: "Cảm xúc, tính cách", actions: "Hành động thường ngày", describing: "Miêu tả sự vật", basics: "Từ chức năng và từ thông dụng",
 };
 const FALLBACK_TOPIC = "basics";
 const LESSON_SIZE = 12;
@@ -50,7 +50,7 @@ const WEAK_WORDS = new Set(["a", "an", "the"]);
 
 /** ipa-dict (en_US) notation to the course's: no slashes, plain l and r, stressed schwa as ʌ. */
 export const normalizeIpa = (raw, word) => {
-  let ipa = raw.trim().replaceAll("/", "").replaceAll("ɫ", "l").replaceAll("ɹ", "r");
+  let ipa = raw.trim().replaceAll("/", "").replaceAll("ɫ", "l").replaceAll("ɹ", "r").replace(/^([ˈˌ]?)hw/, "$1w");
   const weak = WEAK_WORDS.has(word.toLowerCase());
   if (!weak) ipa = ipa.replace(/([ˈˌ][^aeiouɑɔɛɪʊʌəæɝɚˈˌ]*)ə/g, "$1ʌ");
   if ((ipa.match(VOWEL) ?? []).length === 1) {
@@ -58,6 +58,20 @@ export const normalizeIpa = (raw, word) => {
     if (!weak) ipa = ipa.replace("ə", "ʌ");
   }
   return ipa;
+};
+
+/** Hand corrections, keyed `word|pos`. A key that matches no card is a mistake, so it throws. */
+export const applyOverrides = (items, overrides) => {
+  const unused = new Set(Object.keys(overrides));
+  const result = items.map((item) => {
+    const key = `${item.card.word}|${item.card.pos}`;
+    if (!overrides[key]) return item;
+    unused.delete(key);
+    const card = Object.fromEntries(Object.entries({ ...item.card, ...overrides[key] }).filter(([, v]) => v !== ""));
+    return { ...item, card };
+  });
+  if (unused.size) throw new Error(`overrides match no card: ${[...unused].join(", ")}`);
+  return result;
 };
 
 /** `number|topic|flag|meaning|note|example|example`, or null when the line does not have that shape. */
@@ -69,17 +83,31 @@ export const parseModelLine = (line) => {
   return { n: Number(n), topic, rare: flag === "rare", meaningVi, noteVi, examples };
 };
 
-/** `#k`, `#k~translation` or `sentence~translation`. Credit is set only for text that came from Tatoeba. */
+/** `#k`, `#k~translation` or `sentence~translation`. */
 export const resolveExample = (spec, candidates) => {
   const [first = "", own = ""] = spec.split("~").map((p) => p.trim());
   const picked = /^#(\d+)$/.exec(first);
-  if (!picked) return first && own ? { en: first, vi: own, credit: null } : null;
+  if (!picked) return first && own ? { en: first, vi: own } : null;
   const candidate = candidates[Number(picked[1]) - 1];
   const vi = own || candidate?.vi?.text;
   if (!candidate || !vi) return null;
-  const credit = { en: { id: candidate.id, author: candidate.author } };
-  if (!own) credit.vi = { id: candidate.vi.id, author: candidate.vi.author };
-  return { en: candidate.en, vi, credit };
+  return { en: candidate.en, vi };
+};
+
+const plain = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+/**
+ * Finds the Tatoeba sentences behind the examples of the final cards. The model sometimes copies a candidate instead of
+ * naming it, so attribution goes by the text, not by how the line was written.
+ */
+export const creditsFor = (examples, candidates) => {
+  const english = new Map();
+  const vietnamese = new Map();
+  for (const c of candidates) {
+    english.set(plain(c.en), { id: c.id, author: c.author });
+    if (c.vi) vietnamese.set(plain(c.vi.text), { id: c.vi.id, author: c.vi.author });
+  }
+  return examples.flatMap(({ en, vi }) => [english.get(plain(en)), vietnamese.get(plain(vi))].filter(Boolean));
 };
 
 const chunk = (cards) => {

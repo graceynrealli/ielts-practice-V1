@@ -1,0 +1,2033 @@
+{
+ "deck": {
+  "id": "a1-describing",
+  "level": "A1",
+  "title": "Miêu tả sự vật",
+  "order": 16
+ },
+ "lessons": [
+  {
+   "order": 1,
+   "title": "Bài 1",
+   "cards": [
+    {
+     "word": "good",
+     "pos": "adjective",
+     "ipa": "ɡʊd",
+     "meaningVi": "tốt; ngon",
+     "noteVi": "Dùng để khen hoặc nói về chất lượng: good food, good job.",
+     "examples": [
+      {
+       "en": "Sport is good for your health.",
+       "vi": "Thể thao tốt cho sức khoẻ."
+      },
+      {
+       "en": "This food is very good",
+       "vi": "Món ăn này rất ngon."
+      }
+     ]
+    },
+    {
+     "word": "very",
+     "pos": "adverb",
+     "ipa": "ˈvɛri",
+     "meaningVi": "rất",
+     "examples": [
+      {
+       "en": "It was a very cold winter.",
+       "vi": "Đó là một mùa đông rất lạnh."
+      },
+      {
+       "en": "I find foreign languages very interesting.",
+       "vi": "Tôi thấy ngoại ngữ rất thú vị."
+      }
+     ]
+    },
+    {
+     "word": "still",
+     "pos": "adjective",
+     "ipa": "stɪl",
+     "meaningVi": "yên, không động đậy",
+     "noteVi": "Nghĩa \"vẫn\" là trạng từ, không phải tính từ.",
+     "examples": [
+      {
+       "en": "The water is still.",
+       "vi": "Mặt nước yên lặng."
+      },
+      {
+       "en": "Please keep still.",
+       "vi": "Làm ơn đứng yên."
+      }
+     ]
+    },
+    {
+     "word": "too",
+     "pos": "adverb",
+     "ipa": "tu",
+     "meaningVi": "quá (quá mức)",
+     "examples": [
+      {
+       "en": "It's too late to apologize now.",
+       "vi": "Bây giờ xin lỗi thì cũng đã quá muộn rồi."
+      },
+      {
+       "en": "This soup is too hot.",
+       "vi": "Canh này quá nóng."
+      }
+     ]
+    },
+    {
+     "word": "right",
+     "pos": "adjective",
+     "ipa": "raɪt",
+     "meaningVi": "đúng; đúng đắn",
+     "examples": [
+      {
+       "en": "Do what you believe is right.",
+       "vi": "Làm những gì bạn tin là đúng."
+      },
+      {
+       "en": "Is this the right bus?",
+       "vi": "Đây có phải xe buýt đúng không?"
+      }
+     ]
+    },
+    {
+     "word": "long",
+     "pos": "adjective",
+     "ipa": "lɔŋ",
+     "meaningVi": "dài",
+     "examples": [
+      {
+       "en": "This is as long as that.",
+       "vi": "Cái này dài bằng cái kia."
+      },
+      {
+       "en": "This road is very long.",
+       "vi": "Con đường này rất dài."
+      }
+     ]
+    },
+    {
+     "word": "sure",
+     "pos": "adjective",
+     "ipa": "ʃʊr",
+     "meaningVi": "chắc chắn; chắc",
+     "noteVi": "Nói be sure about/of (chắc về điều gì).",
+     "examples": [
+      {
+       "en": "I'm not sure about the answer.",
+       "vi": "Tôi không chắc về câu trả lời."
+      },
+      {
+       "en": "Are you sure?",
+       "vi": "Bạn có chắc không?"
+      }
+     ]
+    },
+    {
+     "word": "well",
+     "pos": "adverb",
+     "ipa": "wɛl",
+     "meaningVi": "tốt; giỏi",
+     "examples": [
+      {
+       "en": "He plays the piano very well.",
+       "vi": "Anh ấy chơi piano rất giỏi"
+      },
+      {
+       "en": "I don't play tennis that well.",
+       "vi": "Tôi không chơi tennis giỏi vậy đâu."
+      }
+     ]
+    },
+    {
+     "word": "better",
+     "pos": "adjective",
+     "ipa": "ˈbɛtɝ",
+     "meaningVi": "tốt hơn",
+     "noteVi": "Dạng so sánh của good; better than: tốt hơn cái gì.",
+     "examples": [
+      {
+       "en": "It's still better than nothing.",
+       "vi": "Vẫn tốt hơn là không có gì."
+      },
+      {
+       "en": "This one is better.",
+       "vi": "Cái này tốt hơn."
+      }
+     ]
+    },
+    {
+     "word": "left",
+     "pos": "adjective",
+     "ipa": "lɛft",
+     "meaningVi": "bên trái",
+     "examples": [
+      {
+       "en": "She got her left hand burned.",
+       "vi": "Cô ấy đã bị bỏng tay trái."
+      },
+      {
+       "en": "Use your left hand.",
+       "vi": "Hãy dùng tay trái của bạn."
+      }
+     ]
+    },
+    {
+     "word": "bad",
+     "pos": "adjective",
+     "ipa": "bæd",
+     "meaningVi": "xấu; tệ; có hại",
+     "noteVi": "bad for: có hại cho.",
+     "examples": [
+      {
+       "en": "Smoking is bad for your health.",
+       "vi": "Hút thuốc lá có hại cho sức khỏe của bạn."
+      },
+      {
+       "en": "Some of these apples are bad.",
+       "vi": "Một vài quả táo trong số này bị hỏng."
+      }
+     ]
+    },
+    {
+     "word": "hard",
+     "pos": "adjective",
+     "ipa": "hɑrd",
+     "meaningVi": "khó; cứng",
+     "noteVi": "Dùng \"hard to + động từ\": hard to change (khó thay đổi).",
+     "examples": [
+      {
+       "en": "Human nature is hard to change.",
+       "vi": "Bản chất con người khó thay đổi."
+      },
+      {
+       "en": "This test is hard",
+       "vi": "Bài kiểm tra này khó."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "title": "Bài 2",
+   "cards": [
+    {
+     "word": "busy",
+     "pos": "adjective",
+     "ipa": "ˈbɪzi",
+     "meaningVi": "bận",
+     "noteVi": "Trái nghĩa với \"free\" (rảnh).",
+     "examples": [
+      {
+       "en": "I've been very busy this week.",
+       "vi": "Tuần này tôi rất bận."
+      },
+      {
+       "en": "You don't seem very busy today.",
+       "vi": "Hôm nay bạn có vẻ không bận lắm."
+      }
+     ]
+    },
+    {
+     "word": "wrong",
+     "pos": "adjective",
+     "ipa": "rɔŋ",
+     "meaningVi": "sai; không đúng",
+     "noteVi": "Dùng cho câu trả lời sai hoặc điều không đúng.",
+     "examples": [
+      {
+       "en": "This answer is wrong.",
+       "vi": "Câu trả lời này sai."
+      },
+      {
+       "en": "I took the wrong bus.",
+       "vi": "Tôi đi nhầm xe buýt."
+      }
+     ]
+    },
+    {
+     "word": "little",
+     "pos": "adjective",
+     "ipa": "ˈlɪtəl",
+     "meaningVi": "nhỏ; bé",
+     "examples": [
+      {
+       "en": "My little brother is watching TV.",
+       "vi": "Em trai của tôi đang xem ti vi"
+      },
+      {
+       "en": "She has a little dog.",
+       "vi": "Cô ấy có một con chó nhỏ."
+      }
+     ]
+    },
+    {
+     "word": "same",
+     "pos": "adjective",
+     "ipa": "seɪm",
+     "meaningVi": "giống nhau; cùng",
+     "examples": [
+      {
+       "en": "They are the same age.",
+       "vi": "Họ cùng tuổi."
+      },
+      {
+       "en": "I have exactly the same dictionary.",
+       "vi": "Tôi có quyển từ điển giống y hệt."
+      }
+     ]
+    },
+    {
+     "word": "big",
+     "pos": "adjective",
+     "ipa": "bɪɡ",
+     "meaningVi": "to, lớn",
+     "noteVi": "Dùng cho kích cỡ; ngược nghĩa với \"small\" (nhỏ).",
+     "examples": [
+      {
+       "en": "She works for a big company.",
+       "vi": "Cô ấy làm việc cho một công ty lớn."
+      },
+      {
+       "en": "His big brother is very tall.",
+       "vi": "Anh trai anh ấy rất cao."
+      }
+     ]
+    },
+    {
+     "word": "pretty",
+     "pos": "adjective",
+     "ipa": "ˈprɪti",
+     "meaningVi": "xinh xắn, đẹp",
+     "noteVi": "Tính từ chỉ người hoặc vật dễ thương; \"pretty\" cũng nghĩa là khá.",
+     "examples": [
+      {
+       "en": "He married a pretty girl.",
+       "vi": "Anh ấy kết hôn với một cô gái xinh xắn."
+      },
+      {
+       "en": "Her dress is very pretty.",
+       "vi": "Chiếc váy của cô ấy rất đẹp."
+      }
+     ]
+    },
+    {
+     "word": "own",
+     "pos": "adjective",
+     "ipa": "oʊn",
+     "meaningVi": "của riêng, tự mình (tính từ)",
+     "noteVi": "\"My own\" nghĩa là của riêng tôi; \"own\" còn là động từ nghĩa là sở hữu.",
+     "examples": [
+      {
+       "en": "I have my own room.",
+       "vi": "Tôi có phòng riêng của mình."
+      },
+      {
+       "en": "I cook my own food.",
+       "vi": "Tôi tự nấu đồ ăn của mình."
+      }
+     ]
+    },
+    {
+     "word": "kind",
+     "pos": "noun",
+     "ipa": "kaɪnd",
+     "meaningVi": "loại; kiểu",
+     "noteVi": "Kind of là loại; this kind of là loại này.",
+     "examples": [
+      {
+       "en": "I like this kind of apple.",
+       "vi": "Tôi thích loại táo này."
+      },
+      {
+       "en": "I read all kinds of books.",
+       "vi": "Tôi đọc đủ các loại sách."
+      }
+     ]
+    },
+    {
+     "word": "best",
+     "pos": "adjective",
+     "ipa": "bɛst",
+     "meaningVi": "tốt nhất",
+     "noteVi": "Dạng cao nhất của good: the best.",
+     "examples": [
+      {
+       "en": "The dog is man's best friend.",
+       "vi": "Chó là người bạn thân thiết của con người."
+      },
+      {
+       "en": "This is my best friend.",
+       "vi": "Đây là bạn thân nhất của tôi."
+      }
+     ]
+    },
+    {
+     "word": "best",
+     "pos": "adverb",
+     "ipa": "bɛst",
+     "meaningVi": "nhất (trạng từ)",
+     "noteVi": "Đứng sau động từ: like best.",
+     "examples": [
+      {
+       "en": "She likes traveling best of all.",
+       "vi": "Cô ấy thích nhất là được đi du lịch."
+      },
+      {
+       "en": "Which one do you like best?",
+       "vi": "Bạn thích cái nào nhất?"
+      }
+     ]
+    },
+    {
+     "word": "close",
+     "pos": "adjective",
+     "ipa": "kloʊs",
+     "meaningVi": "gần; thân thiết",
+     "noteVi": "Tính từ 'close' đọc /kloʊs/ (s), động từ đọc /kloʊz/ (z).",
+     "examples": [
+      {
+       "en": "How many close friends do you have?",
+       "vi": "Bạn có bao nhiêu bạn thân?"
+      },
+      {
+       "en": "My house is close to school.",
+       "vi": "Nhà tôi gần trường."
+      }
+     ]
+    },
+    {
+     "word": "easy",
+     "pos": "adjective",
+     "ipa": "ˈizi",
+     "meaningVi": "dễ, dễ dàng",
+     "noteVi": "Trái nghĩa với hard (khó).",
+     "examples": [
+      {
+       "en": "That question is easy to answer.",
+       "vi": "Câu hỏi đó dễ trả lời thôi."
+      },
+      {
+       "en": "This test is easy.",
+       "vi": "Bài kiểm tra này dễ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "title": "Bài 3",
+   "cards": [
+    {
+     "word": "great",
+     "pos": "adjective",
+     "ipa": "ɡreɪt",
+     "meaningVi": "tuyệt vời; rất tốt",
+     "noteVi": "Dùng để khen điều rất tốt.",
+     "examples": [
+      {
+       "en": "I saw a great film yesterday.",
+       "vi": "Hôm qua tôi đã xem một bộ phim tuyệt vời."
+      },
+      {
+       "en": "I had a great night.",
+       "vi": "Tôi đã có một đêm tuyệt vời."
+      }
+     ]
+    },
+    {
+     "word": "beautiful",
+     "pos": "adjective",
+     "ipa": "ˈbjutəfəl",
+     "meaningVi": "đẹp",
+     "noteVi": "Dùng trước danh từ hoặc sau be.",
+     "examples": [
+      {
+       "en": "What a beautiful bird it is!",
+       "vi": "Thật là một chú chim xinh đẹp!"
+      },
+      {
+       "en": "You have such a beautiful home.",
+       "vi": "Bạn có một ngôi nhà thật đẹp."
+      }
+     ]
+    },
+    {
+     "word": "fast",
+     "pos": "adjective",
+     "ipa": "fæst",
+     "meaningVi": "nhanh",
+     "noteVi": "Trái nghĩa với slow (chậm).",
+     "examples": [
+      {
+       "en": "This train is fast.",
+       "vi": "Tàu này chạy nhanh."
+      },
+      {
+       "en": "He is a fast runner.",
+       "vi": "Anh ấy là người chạy nhanh."
+      }
+     ]
+    },
+    {
+     "word": "fast",
+     "pos": "adverb",
+     "ipa": "fæst",
+     "meaningVi": "nhanh (trạng từ)",
+     "noteVi": "Đứng sau động từ: run fast (chạy nhanh).",
+     "examples": [
+      {
+       "en": "The black cat is running fast.",
+       "vi": "Con mèo đen chạy nhanh thế."
+      },
+      {
+       "en": "All of them swim very fast.",
+       "vi": "Tất cả bọn họ đều bơi rất nhanh."
+      }
+     ]
+    },
+    {
+     "word": "true",
+     "pos": "adjective",
+     "ipa": "tru",
+     "meaningVi": "thật; đúng sự thật",
+     "examples": [
+      {
+       "en": "What he said is true.",
+       "vi": "Những điều anh ta nói đều là sự thật."
+      },
+      {
+       "en": "The movie is a true story.",
+       "vi": "Bộ phim là một câu chuyện có thật."
+      }
+     ]
+    },
+    {
+     "word": "important",
+     "pos": "adjective",
+     "ipa": "ɪmˈpɔrtənt",
+     "meaningVi": "quan trọng",
+     "noteVi": "Phát âm: im-POR-tant.",
+     "examples": [
+      {
+       "en": "This is really important to me.",
+       "vi": "Cái này rất quan trọng với tôi."
+      },
+      {
+       "en": "There's nothing more important than friendship.",
+       "vi": "Không có gì quan trọng hơn tình bạn."
+      }
+     ]
+    },
+    {
+     "word": "clean",
+     "pos": "adjective",
+     "ipa": "klin",
+     "meaningVi": "sạch",
+     "noteVi": "Trái nghĩa với \"dirty\" (bẩn).",
+     "examples": [
+      {
+       "en": "I don't have any clean socks.",
+       "vi": "Tôi không có nổi một đôi tất sạch."
+      },
+      {
+       "en": "I feel clean after taking a bath.",
+       "vi": "Tôi cảm thấy sạch sẽ sau khi tắm xong."
+      }
+     ]
+    },
+    {
+     "word": "difficult",
+     "pos": "adjective",
+     "ipa": "ˈdɪfəkəlt",
+     "meaningVi": "khó",
+     "noteVi": "Ngược với 'easy' (dễ).",
+     "examples": [
+      {
+       "en": "This word is difficult to pronounce.",
+       "vi": "Từ này khó phát âm."
+      },
+      {
+       "en": "The test is difficult.",
+       "vi": "Bài kiểm tra này khó."
+      }
+     ]
+    },
+    {
+     "word": "light",
+     "pos": "adjective",
+     "ipa": "laɪt",
+     "meaningVi": "nhẹ; nhạt màu",
+     "noteVi": "Light là nhẹ; cũng có nghĩa là sáng, nhạt màu.",
+     "examples": [
+      {
+       "en": "This bag is light.",
+       "vi": "Cái túi này nhẹ."
+      },
+      {
+       "en": "Light blue is my favorite color.",
+       "vi": "Xanh nhạt là màu yêu thích của tôi."
+      }
+     ]
+    },
+    {
+     "word": "hot",
+     "pos": "adjective",
+     "ipa": "hɑt",
+     "meaningVi": "nóng; cay",
+     "noteVi": "Ngược với \"cold\" (lạnh, nguội). Đồ ăn \"hot\" có thể là cay.",
+     "examples": [
+      {
+       "en": "It is very hot today.",
+       "vi": "Hôm nay rất nóng."
+      },
+      {
+       "en": "Who wants some hot chocolate?",
+       "vi": "Ai muốn uống sô cô la nóng không?"
+      }
+     ]
+    },
+    {
+     "word": "different",
+     "pos": "adjective",
+     "ipa": "ˈdɪfɝənt",
+     "meaningVi": "khác",
+     "noteVi": "'Different from' là khác với; người Mỹ dùng 'from'.",
+     "examples": [
+      {
+       "en": "I look different from my sister.",
+       "vi": "Tôi trông khác với chị tôi."
+      },
+      {
+       "en": "Let's try a different one.",
+       "vi": "Thử cái khác xem sao."
+      }
+     ]
+    },
+    {
+     "word": "fine",
+     "pos": "adjective",
+     "ipa": "faɪn",
+     "meaningVi": "ổn, khỏe, tốt",
+     "noteVi": "Trả lời How are you? bằng I'm fine.",
+     "examples": [
+      {
+       "en": "I'm fine, thank you.",
+       "vi": "Tôi ổn, cảm ơn bạn."
+      },
+      {
+       "en": "You're going to do just fine.",
+       "vi": "Bạn sẽ tốt thôi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "title": "Bài 4",
+   "cards": [
+    {
+     "word": "rich",
+     "pos": "adjective",
+     "ipa": "rɪtʃ",
+     "meaningVi": "giàu có",
+     "noteVi": "Dùng cho người có nhiều tiền.",
+     "examples": [
+      {
+       "en": "You must be pretty rich.",
+       "vi": "Chắc hẳn bạn rất giàu."
+      },
+      {
+       "en": "I heard that he was very rich.",
+       "vi": "Tôi nghe nói anh ấy rất giàu."
+      }
+     ]
+    },
+    {
+     "word": "free",
+     "pos": "adjective",
+     "ipa": "fri",
+     "meaningVi": "rảnh; miễn phí",
+     "noteVi": "Free có hai nghĩa: rảnh rỗi và miễn phí.",
+     "examples": [
+      {
+       "en": "I have very little free time.",
+       "vi": "Tôi có rất ít thời gian rảnh."
+      },
+      {
+       "en": "This app is free.",
+       "vi": "Ứng dụng này miễn phí."
+      }
+     ]
+    },
+    {
+     "word": "interesting",
+     "pos": "adjective",
+     "ipa": "ˈɪntɝəstɪŋ",
+     "meaningVi": "thú vị",
+     "noteVi": "Dùng -ing để nói về thứ gây thú vị: an interesting book.",
+     "examples": [
+      {
+       "en": "I find foreign languages very interesting.",
+       "vi": "Tôi thấy ngoại ngữ rất thú vị."
+      },
+      {
+       "en": "This book is very interesting.",
+       "vi": "Cuốn sách này rất thú vị."
+      }
+     ]
+    },
+    {
+     "word": "tall",
+     "pos": "adjective",
+     "ipa": "tɔl",
+     "meaningVi": "cao",
+     "noteVi": "Dùng cho người và vật.",
+     "examples": [
+      {
+       "en": "His big brother is very tall.",
+       "vi": "Anh trai của anh ấy rất cao."
+      },
+      {
+       "en": "You are as tall as I am.",
+       "vi": "Bạn cao bằng tôi."
+      }
+     ]
+    },
+    {
+     "word": "lucky",
+     "pos": "adjective",
+     "ipa": "ˈlʌki",
+     "meaningVi": "may mắn",
+     "examples": [
+      {
+       "en": "I've always considered myself lucky.",
+       "vi": "Tôi luôn nghĩ bản thân mình may mắn."
+      },
+      {
+       "en": "He's a very lucky man.",
+       "vi": "Anh ấy là một người rất may mắn."
+      }
+     ]
+    },
+    {
+     "word": "small",
+     "pos": "adjective",
+     "ipa": "smɔl",
+     "meaningVi": "nhỏ",
+     "examples": [
+      {
+       "en": "He brought her a small gift.",
+       "vi": "Anh ấy mang cho cô ấy một món quà nhỏ."
+      },
+      {
+       "en": "Compared with yours, my car is small.",
+       "vi": "So với xe của bạn, xe tôi nhỏ hơn."
+      }
+     ]
+    },
+    {
+     "word": "strong",
+     "pos": "adjective",
+     "ipa": "strɔŋ",
+     "meaningVi": "khỏe; mạnh",
+     "noteVi": "Dùng cho sức mạnh thể chất và tính cách.",
+     "examples": [
+      {
+       "en": "He has very strong arms.",
+       "vi": "Anh ấy có cánh tay rất khỏe."
+      },
+      {
+       "en": "There was a strong wind that day.",
+       "vi": "Hôm đó có gió mạnh."
+      }
+     ]
+    },
+    {
+     "word": "strange",
+     "pos": "adjective",
+     "ipa": "streɪndʒ",
+     "meaningVi": "lạ; kỳ lạ",
+     "noteVi": "Người lạ là a stranger.",
+     "examples": [
+      {
+       "en": "I saw a strange woman there.",
+       "vi": "Tôi đã trông thấy một người phụ nữ lạ mặt ở đó."
+      },
+      {
+       "en": "Doesn't it look a little strange?",
+       "vi": "Trông nó chẳng phải hơi lạ sao?"
+      }
+     ]
+    },
+    {
+     "word": "high",
+     "pos": "adjective",
+     "ipa": "haɪ",
+     "meaningVi": "cao",
+     "noteVi": "\"High school\" là trường cấp ba.",
+     "examples": [
+      {
+       "en": "Look at this high mountain.",
+       "vi": "Hãy nhìn ngọn núi cao này đi."
+      },
+      {
+       "en": "I'm still a high school student.",
+       "vi": "Tôi vẫn đang là học sinh cấp ba."
+      }
+     ]
+    },
+    {
+     "word": "careful",
+     "pos": "adjective",
+     "ipa": "ˈkɛrfəl",
+     "meaningVi": "cẩn thận",
+     "noteVi": "Trái nghĩa với \"careless\" (bất cẩn).",
+     "examples": [
+      {
+       "en": "Be careful! Don't jump — you'll fall!",
+       "vi": "Cẩn thận! Đừng nhảy, không là ngã đấy!"
+      },
+      {
+       "en": "You should be more careful.",
+       "vi": "Bạn nên cẩn thận hơn."
+      }
+     ]
+    },
+    {
+     "word": "short",
+     "pos": "adjective",
+     "ipa": "ʃɔrt",
+     "meaningVi": "ngắn; thấp",
+     "examples": [
+      {
+       "en": "He is short, but good at basketball.",
+       "vi": "Nó tuy lùn nhưng chơi bóng rổ rất giỏi."
+      },
+      {
+       "en": "I want to cut my hair short.",
+       "vi": "Tôi muốn cắt tóc ngắn."
+      }
+     ]
+    },
+    {
+     "word": "red",
+     "pos": "adjective",
+     "ipa": "rɛd",
+     "meaningVi": "màu đỏ",
+     "noteVi": "Tính từ chỉ màu, đứng trước danh từ: a red hat.",
+     "examples": [
+      {
+       "en": "The traffic light changed to red.",
+       "vi": "Đèn giao thông chuyển sang màu đỏ."
+      },
+      {
+       "en": "Your eyes are red. What happened?",
+       "vi": "Sao mắt bạn đỏ thế? Có chuyện gì vậy?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "title": "Bài 5",
+   "cards": [
+    {
+     "word": "smart",
+     "pos": "adjective",
+     "ipa": "smɑrt",
+     "meaningVi": "thông minh",
+     "examples": [
+      {
+       "en": "She's really smart, isn't she?",
+       "vi": "Cô ấy thông minh lắm phải không?"
+      },
+      {
+       "en": "That boy is very smart.",
+       "vi": "Cậu bé đó rất thông minh."
+      }
+     ]
+    },
+    {
+     "word": "favorite",
+     "pos": "adjective",
+     "ipa": "ˈfeɪvɝɪt",
+     "meaningVi": "yêu thích",
+     "noteVi": "American: favorite; British: favourite.",
+     "examples": [
+      {
+       "en": "What's your favorite class this year?",
+       "vi": "Lớp học yêu thích của bạn trong năm nay là gì?"
+      },
+      {
+       "en": "Pizza is my favorite food.",
+       "vi": "Pizza là món ăn tôi thích nhất."
+      }
+     ]
+    },
+    {
+     "word": "quiet",
+     "pos": "adjective",
+     "ipa": "ˈkwaɪət",
+     "meaningVi": "yên tĩnh, im lặng",
+     "noteVi": "\"Keep quiet\" là giữ im lặng; trạng từ là \"quietly\".",
+     "examples": [
+      {
+       "en": "Keep quiet. The baby is sleeping.",
+       "vi": "Im lặng. Em bé đang ngủ."
+      },
+      {
+       "en": "I want to go somewhere quiet.",
+       "vi": "Tôi muốn đi đến chỗ nào đó yên tĩnh."
+      }
+     ]
+    },
+    {
+     "word": "real",
+     "pos": "adjective",
+     "ipa": "ril",
+     "meaningVi": "thật, có thật",
+     "noteVi": "Tính từ; trạng từ tương ứng là \"really\".",
+     "examples": [
+      {
+       "en": "Is that a real diamond?",
+       "vi": "Cái đó có phải là kim cương thật không?"
+      },
+      {
+       "en": "The film is based on real events.",
+       "vi": "Bộ phim dựa trên những sự kiện có thật."
+      }
+     ]
+    },
+    {
+     "word": "funny",
+     "pos": "adjective",
+     "ipa": "ˈfʌni",
+     "meaningVi": "buồn cười, hài hước",
+     "noteVi": "Funny cũng có nghĩa là kỳ lạ.",
+     "examples": [
+      {
+       "en": "You look funny doing that.",
+       "vi": "Cậu làm vậy trông buồn cười ghê."
+      },
+      {
+       "en": "Why are you laughing? What's so funny about it?",
+       "vi": "Sao cậu lại cười? Có gì buồn cười?"
+      }
+     ]
+    },
+    {
+     "word": "full",
+     "pos": "adjective",
+     "ipa": "fʊl",
+     "meaningVi": "đầy, no",
+     "noteVi": "Full of: đầy.",
+     "examples": [
+      {
+       "en": "Our hearts are full of hope.",
+       "vi": "Những trái tim của chúng ta tràn đầy hi vọng."
+      },
+      {
+       "en": "I am full, thank you.",
+       "vi": "Tôi no rồi, cảm ơn."
+      }
+     ]
+    },
+    {
+     "word": "closed",
+     "pos": "adjective",
+     "ipa": "kloʊzd",
+     "meaningVi": "đã đóng, đóng kín",
+     "noteVi": "Thường dùng với 'is' để nói trạng thái đã đóng.",
+     "examples": [
+      {
+       "en": "The store is already closed.",
+       "vi": "Cửa hàng đã đóng cửa rồi."
+      },
+      {
+       "en": "Keep the door closed.",
+       "vi": "Giữ cửa đóng nhé."
+      }
+     ]
+    },
+    {
+     "word": "dark",
+     "pos": "adjective",
+     "ipa": "dɑrk",
+     "meaningVi": "tối, tối tăm",
+     "noteVi": "'The dark' là bóng tối (danh từ).",
+     "examples": [
+      {
+       "en": "It is dark outside.",
+       "vi": "Bên ngoài trời tối."
+      },
+      {
+       "en": "You've got dark circles under your eyes.",
+       "vi": "Bạn có quầng thâm dưới mắt đấy."
+      }
+     ]
+    },
+    {
+     "word": "expensive",
+     "pos": "adjective",
+     "ipa": "ɪkˈspɛnsɪv",
+     "meaningVi": "đắt tiền",
+     "noteVi": "Trái nghĩa với cheap (rẻ).",
+     "examples": [
+      {
+       "en": "The food here is too expensive.",
+       "vi": "Đồ ăn ở đây quá đắt."
+      },
+      {
+       "en": "This car is expensive.",
+       "vi": "Chiếc xe này đắt tiền."
+      }
+     ]
+    },
+    {
+     "word": "black",
+     "pos": "adjective",
+     "ipa": "blæk",
+     "meaningVi": "màu đen",
+     "noteVi": "Dùng trước danh từ, ví dụ \"a black cat\" (con mèo đen).",
+     "examples": [
+      {
+       "en": "She was wearing a black hat.",
+       "vi": "Cô ấy đội một chiếc mũ đen."
+      },
+      {
+       "en": "The black cat is running fast.",
+       "vi": "Con mèo đen chạy nhanh thế."
+      }
+     ]
+    },
+    {
+     "word": "blue",
+     "pos": "adjective",
+     "ipa": "blu",
+     "meaningVi": "màu xanh da trời; buồn",
+     "noteVi": "Nghĩa \"buồn\" (feel blue) là nghĩa bóng.",
+     "examples": [
+      {
+       "en": "Both girls have blue eyes.",
+       "vi": "Cả hai cô gái đều có đôi mắt xanh."
+      },
+      {
+       "en": "Why is the sky blue?",
+       "vi": "Tại sao bầu trời có màu xanh da trời?"
+      }
+     ]
+    },
+    {
+     "word": "blue",
+     "pos": "noun",
+     "ipa": "blu",
+     "meaningVi": "màu xanh da trời (danh từ)",
+     "noteVi": "Dùng như danh từ chỉ màu, ví dụ \"the blue of the sea\".",
+     "examples": [
+      {
+       "en": "Blue is my favorite color.",
+       "vi": "Màu xanh da trời là màu yêu thích của tôi."
+      },
+      {
+       "en": "I love the blue of the sea.",
+       "vi": "Tôi thích màu xanh của biển."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 6,
+   "title": "Bài 6",
+   "cards": [
+    {
+     "word": "warm",
+     "pos": "adjective",
+     "ipa": "wɔrm",
+     "meaningVi": "ấm; ấm áp",
+     "examples": [
+      {
+       "en": "The weather is warm in spring.",
+       "vi": "Thời tiết ấm áp vào mùa xuân."
+      },
+      {
+       "en": "It is pretty warm today.",
+       "vi": "Hôm nay trời khá ấm."
+      }
+     ]
+    },
+    {
+     "word": "broken",
+     "pos": "adjective",
+     "ipa": "ˈbroʊkən",
+     "meaningVi": "bị hỏng, bị vỡ",
+     "noteVi": "Đứng trước danh từ: \"a broken window\" (cửa sổ bị vỡ).",
+     "examples": [
+      {
+       "en": "This broken vase can't be repaired.",
+       "vi": "Cái bình hoa vỡ này không thể sửa được."
+      },
+      {
+       "en": "The broken doll is mine.",
+       "vi": "Con búp bê bị hỏng đó là của tôi."
+      }
+     ]
+    },
+    {
+     "word": "white",
+     "pos": "adjective",
+     "ipa": "waɪt",
+     "meaningVi": "trắng",
+     "noteVi": "Tính từ chỉ màu trắng, dùng cho vật.",
+     "examples": [
+      {
+       "en": "My shirt is white.",
+       "vi": "Áo của tôi màu trắng."
+      },
+      {
+       "en": "I like white flowers.",
+       "vi": "Tôi thích hoa trắng."
+      }
+     ]
+    },
+    {
+     "word": "poor",
+     "pos": "adjective",
+     "ipa": "pur",
+     "meaningVi": "nghèo; kém",
+     "noteVi": "\"Poor at\" nghĩa là kém về việc gì; \"poor\" còn nghĩa là nghèo.",
+     "examples": [
+      {
+       "en": "She is poor, but she is happy.",
+       "vi": "Cô ta nghèo, nhưng cô ấy rất hạnh phúc."
+      },
+      {
+       "en": "I am poor at math.",
+       "vi": "Tôi học toán rất kém."
+      }
+     ]
+    },
+    {
+     "word": "large",
+     "pos": "adjective",
+     "ipa": "lɑrdʒ",
+     "meaningVi": "lớn; to",
+     "noteVi": "Trang trọng hơn “big” một chút.",
+     "examples": [
+      {
+       "en": "Elephants have large ears.",
+       "vi": "Voi có đôi tai lớn."
+      },
+      {
+       "en": "We have a large house.",
+       "vi": "Chúng tôi có một ngôi nhà lớn."
+      }
+     ]
+    },
+    {
+     "word": "cool",
+     "pos": "adjective",
+     "ipa": "kul",
+     "meaningVi": "mát mẻ; ngầu, hay",
+     "noteVi": "Nghĩa 'mát' khác với 'cold' (lạnh).",
+     "examples": [
+      {
+       "en": "The weather's often windy and cool in autumn.",
+       "vi": "Trời thường có gió và mát vào mùa thu."
+      },
+      {
+       "en": "This one's pretty cool.",
+       "vi": "Cái này khá hay đấy."
+      }
+     ]
+    },
+    {
+     "word": "terrible",
+     "pos": "adjective",
+     "ipa": "ˈtɛrəbəl",
+     "meaningVi": "rất tệ; kinh khủng",
+     "noteVi": "Nói terrible at (rất kém về).",
+     "examples": [
+      {
+       "en": "He is terrible at math.",
+       "vi": "Anh ta học toán dở tệ."
+      },
+      {
+       "en": "A terrible day.",
+       "vi": "Một ngày tồi tệ."
+      }
+     ]
+    },
+    {
+     "word": "cute",
+     "pos": "adjective",
+     "ipa": "kjut",
+     "meaningVi": "dễ thương",
+     "examples": [
+      {
+       "en": "The mouse is cute.",
+       "vi": "Con chuột này dễ thương."
+      },
+      {
+       "en": "She is really cute.",
+       "vi": "Cô ấy rất dễ thương."
+      }
+     ]
+    },
+    {
+     "word": "heavy",
+     "pos": "adjective",
+     "ipa": "ˈhɛvi",
+     "meaningVi": "nặng",
+     "noteVi": "Ngược với \"light\" (nhẹ).",
+     "examples": [
+      {
+       "en": "This book is very heavy.",
+       "vi": "Quyển sách này rất nặng."
+      },
+      {
+       "en": "This bag is heavy",
+       "vi": "Cái túi này nặng."
+      }
+     ]
+    },
+    {
+     "word": "color",
+     "pos": "noun",
+     "ipa": "ˈkʌlɝ",
+     "meaningVi": "màu, màu sắc",
+     "noteVi": "Người Mỹ viết 'color'; người Anh viết 'colour'.",
+     "examples": [
+      {
+       "en": "Do you like this color?",
+       "vi": "Bạn có thích màu này không?"
+      },
+      {
+       "en": "What color is your bag?",
+       "vi": "Cái túi của bạn màu gì?"
+      }
+     ]
+    },
+    {
+     "word": "healthy",
+     "pos": "adjective",
+     "ipa": "ˈhɛlθi",
+     "meaningVi": "khỏe mạnh",
+     "noteVi": "Có sức khỏe tốt.",
+     "examples": [
+      {
+       "en": "My grandmother is old but healthy.",
+       "vi": "Bà tôi già nhưng khỏe mạnh."
+      },
+      {
+       "en": "Sleep is necessary to stay healthy.",
+       "vi": "Ngủ là cần thiết để giữ sức khỏe."
+      }
+     ]
+    },
+    {
+     "word": "correct",
+     "pos": "adjective",
+     "ipa": "kəˈrɛkt",
+     "meaningVi": "đúng, chính xác",
+     "noteVi": "Ngược lại là 'wrong' (sai).",
+     "examples": [
+      {
+       "en": "Is my answer correct?",
+       "vi": "Câu trả lời của tôi có đúng không?"
+      },
+      {
+       "en": "That answer is correct.",
+       "vi": "Câu trả lời đó đúng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 7,
+   "title": "Bài 7",
+   "cards": [
+    {
+     "word": "straight",
+     "pos": "adverb",
+     "ipa": "streɪt",
+     "meaningVi": "thẳng; liên tiếp",
+     "noteVi": "Đi thẳng (go straight), hoặc liên tiếp (three days straight).",
+     "examples": [
+      {
+       "en": "Keep walking straight ahead.",
+       "vi": "Cứ đi thẳng về phía trước."
+      },
+      {
+       "en": "It rained three days straight.",
+       "vi": "Trời mưa suốt ba ngày liền."
+      }
+     ]
+    },
+    {
+     "word": "slow",
+     "pos": "adjective",
+     "ipa": "sloʊ",
+     "meaningVi": "chậm",
+     "examples": [
+      {
+       "en": "Could you please speak slower?",
+       "vi": "Bạn có thể nói chậm hơn được không?"
+      },
+      {
+       "en": "The bus is slow today.",
+       "vi": "Hôm nay xe buýt chạy chậm."
+      }
+     ]
+    },
+    {
+     "word": "green",
+     "pos": "adjective",
+     "ipa": "ɡrin",
+     "meaningVi": "xanh lá; xanh",
+     "noteVi": "Màu xanh lá cây; cũng dùng cho đèn giao thông màu xanh.",
+     "examples": [
+      {
+       "en": "She is in a green dress.",
+       "vi": "Cô ấy đang mặc một cái váy màu xanh lục."
+      },
+      {
+       "en": "Are you drinking green tea?",
+       "vi": "Bạn đang uống trà xanh à?"
+      }
+     ]
+    },
+    {
+     "word": "sweet",
+     "pos": "adjective",
+     "ipa": "swit",
+     "meaningVi": "ngọt; dễ thương",
+     "noteVi": "Nghĩa \"ngọt\" dùng cho đồ ăn.",
+     "examples": [
+      {
+       "en": "This cake is very sweet.",
+       "vi": "Bánh này rất ngọt."
+      },
+      {
+       "en": "You have a sweet dog.",
+       "vi": "Bạn có một con chó ngoan đấy."
+      }
+     ]
+    },
+    {
+     "word": "dirty",
+     "pos": "adjective",
+     "ipa": "ˈdɝti",
+     "meaningVi": "bẩn",
+     "noteVi": "Ngược với 'clean' (sạch).",
+     "examples": [
+      {
+       "en": "My shirt is all dirty now.",
+       "vi": "Áo của tôi bẩn hết rồi."
+      },
+      {
+       "en": "Your car is really dirty.",
+       "vi": "Xe của bạn bẩn quá."
+      }
+     ]
+    },
+    {
+     "word": "carefully",
+     "pos": "adverb",
+     "ipa": "ˈkɛrfəli",
+     "meaningVi": "một cách cẩn thận",
+     "noteVi": "Thêm \"-ly\" vào \"careful\" để thành trạng từ.",
+     "examples": [
+      {
+       "en": "My mother carefully opened the door.",
+       "vi": "Mẹ tôi cẩn thận mở cửa."
+      },
+      {
+       "en": "Push the door carefully.",
+       "vi": "Đẩy cái cửa cẩn thận."
+      }
+     ]
+    },
+    {
+     "word": "special",
+     "pos": "adjective",
+     "ipa": "ˈspɛʃəl",
+     "meaningVi": "đặc biệt",
+     "noteVi": "Dùng để nói điều khác thường, quan trọng.",
+     "examples": [
+      {
+       "en": "She's a very special friend to me.",
+       "vi": "Cô ấy là một người bạn rất đặc biệt đối với tôi."
+      },
+      {
+       "en": "Today's your special day.",
+       "vi": "Hôm nay là ngày đặc biệt của bạn."
+      }
+     ]
+    },
+    {
+     "word": "famous",
+     "pos": "adjective",
+     "ipa": "ˈfeɪməs",
+     "meaningVi": "nổi tiếng",
+     "noteVi": "Famous for: nổi tiếng về điều gì.",
+     "examples": [
+      {
+       "en": "He is a famous composer.",
+       "vi": "Ông ấy là một nhà soạn nhạc nổi tiếng."
+      },
+      {
+       "en": "This city is famous for food.",
+       "vi": "Thành phố này nổi tiếng về đồ ăn."
+      }
+     ]
+    },
+    {
+     "word": "boring",
+     "pos": "adjective",
+     "ipa": "ˈbɔrɪŋ",
+     "meaningVi": "chán, tẻ nhạt",
+     "noteVi": "Dùng để tả thứ gây chán; cảm giác \"chán\" của người là \"bored\".",
+     "examples": [
+      {
+       "en": "Staying at home is boring.",
+       "vi": "Ở nhà chán lắm."
+      },
+      {
+       "en": "The movie was boring so I slept.",
+       "vi": "Bộ phim tẻ nhạt quá nên tôi đã ngủ thiếp đi."
+      }
+     ]
+    },
+    {
+     "word": "orange",
+     "pos": "adjective",
+     "ipa": "ˈɔrəndʒ",
+     "meaningVi": "màu cam",
+     "noteVi": "Tính từ chỉ màu; quả cam là danh từ \"orange\".",
+     "examples": [
+      {
+       "en": "Go through the orange door.",
+       "vi": "Đi qua cái cửa màu cam."
+      },
+      {
+       "en": "The door is orange.",
+       "vi": "Cánh cửa màu cam."
+      }
+     ]
+    },
+    {
+     "word": "fair",
+     "pos": "adjective",
+     "ipa": "fɛr",
+     "meaningVi": "công bằng",
+     "noteVi": "Trái nghĩa với unfair (không công bằng).",
+     "examples": [
+      {
+       "en": "This is really not fair.",
+       "vi": "Thật không công bằng."
+      },
+      {
+       "en": "Life's not fair.",
+       "vi": "Cuộc đời không công bằng."
+      }
+     ]
+    },
+    {
+     "word": "lazy",
+     "pos": "adjective",
+     "ipa": "ˈleɪzi",
+     "meaningVi": "lười biếng",
+     "examples": [
+      {
+       "en": "I'm feeling lazy.",
+       "vi": "Tôi thấy lười."
+      },
+      {
+       "en": "She is really lazy.",
+       "vi": "Cô ấy thật lười biếng"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 8,
+   "title": "Bài 8",
+   "cards": [
+    {
+     "word": "dry",
+     "pos": "adjective",
+     "ipa": "draɪ",
+     "meaningVi": "khô",
+     "noteVi": "Ngược lại là 'wet' (ướt).",
+     "examples": [
+      {
+       "en": "Wet dogs smell worse than dry ones.",
+       "vi": "Những con chó ướt có mùi hôi hơn những con chó khô."
+      },
+      {
+       "en": "The clothes are dry.",
+       "vi": "Quần áo đã khô."
+      }
+     ]
+    },
+    {
+     "word": "rude",
+     "pos": "adjective",
+     "ipa": "rud",
+     "meaningVi": "thô lỗ; bất lịch sự",
+     "examples": [
+      {
+       "en": "It is rude to point at people.",
+       "vi": "Chỉ vào người khác là bất lịch sự."
+      },
+      {
+       "en": "Tom was rude.",
+       "vi": "Tom thô lỗ."
+      }
+     ]
+    },
+    {
+     "word": "top",
+     "pos": "noun",
+     "ipa": "tɑp",
+     "meaningVi": "đỉnh; phần trên",
+     "examples": [
+      {
+       "en": "They stood on the top of the hill.",
+       "vi": "Họ đứng trên đỉnh đồi."
+      },
+      {
+       "en": "The top of the box is red.",
+       "vi": "Phần trên của hộp màu đỏ."
+      }
+     ]
+    },
+    {
+     "word": "handsome",
+     "pos": "adjective",
+     "ipa": "ˈhænsəm",
+     "meaningVi": "đẹp trai",
+     "noteVi": "Dùng để tả người nam có ngoại hình đẹp.",
+     "examples": [
+      {
+       "en": "He is a handsome young man.",
+       "vi": "Anh ấy là chàng trai trẻ đẹp trai."
+      },
+      {
+       "en": "She said that he was handsome.",
+       "vi": "Cô ấy nói anh ấy đẹp trai."
+      }
+     ]
+    },
+    {
+     "word": "bright",
+     "pos": "adjective",
+     "ipa": "braɪt",
+     "meaningVi": "sáng; thông minh",
+     "noteVi": "Chỉ ánh sáng hoặc màu sáng; cũng dùng để nói người thông minh.",
+     "examples": [
+      {
+       "en": "The room is very bright.",
+       "vi": "Căn phòng rất sáng."
+      },
+      {
+       "en": "Tom is a bright student.",
+       "vi": "Tom là một học sinh thông minh."
+      }
+     ]
+    },
+    {
+     "word": "ugly",
+     "pos": "adjective",
+     "ipa": "ˈʌɡli",
+     "meaningVi": "xấu; xấu xí",
+     "examples": [
+      {
+       "en": "This is an ugly hat.",
+       "vi": "Đây là một cái mũ xấu."
+      },
+      {
+       "en": "I'm not ugly. I'm pretty.",
+       "vi": "Tôi không xấu. Tôi đẹp."
+      }
+     ]
+    },
+    {
+     "word": "brown",
+     "pos": "adjective",
+     "ipa": "braʊn",
+     "meaningVi": "màu nâu",
+     "noteVi": "Dùng cho màu sắc, ví dụ \"brown eyes\" (mắt nâu).",
+     "examples": [
+      {
+       "en": "I have brown eyes.",
+       "vi": "Tôi có mắt nâu."
+      },
+      {
+       "en": "Her hair is brown.",
+       "vi": "Tóc cô ấy màu nâu."
+      }
+     ]
+    },
+    {
+     "word": "foreign",
+     "pos": "adjective",
+     "ipa": "ˈfɑrən",
+     "meaningVi": "thuộc nước ngoài",
+     "noteVi": "Foreign languages là ngoại ngữ.",
+     "examples": [
+      {
+       "en": "I'm learning two foreign languages.",
+       "vi": "Tôi đang học hai ngoại ngữ."
+      },
+      {
+       "en": "He has a foreign car.",
+       "vi": "Anh ấy có một cái ô tô nước ngoài."
+      }
+     ]
+    },
+    {
+     "word": "successful",
+     "pos": "adjective",
+     "ipa": "səkˈsɛsfəl",
+     "meaningVi": "thành công",
+     "noteVi": "Danh từ là success.",
+     "examples": [
+      {
+       "en": "He was successful.",
+       "vi": "Anh ấy đã thành công."
+      },
+      {
+       "en": "The party was successful.",
+       "vi": "Bữa tiệc đã thành công."
+      }
+     ]
+    },
+    {
+     "word": "size",
+     "pos": "noun",
+     "ipa": "saɪz",
+     "meaningVi": "kích cỡ; size",
+     "examples": [
+      {
+       "en": "Try this on. It's your size.",
+       "vi": "Thử cái này đi. Đây là size của bạn."
+      },
+      {
+       "en": "Do you have a larger size?",
+       "vi": "Bạn có cỡ lớn hơn không?"
+      }
+     ]
+    },
+    {
+     "word": "excellent",
+     "pos": "adjective",
+     "ipa": "ˈɛksələnt",
+     "meaningVi": "xuất sắc, tuyệt vời",
+     "noteVi": "Dùng để khen: The food is excellent (đồ ăn rất ngon).",
+     "examples": [
+      {
+       "en": "The food at that restaurant is excellent.",
+       "vi": "Đồ ăn ở nhà hàng đó ngon tuyệt."
+      },
+      {
+       "en": "The tea we had there was excellent.",
+       "vi": "Trà mà chúng tôi uống ở đó rất tuyệt vời."
+      }
+     ]
+    },
+    {
+     "word": "yellow",
+     "pos": "adjective",
+     "ipa": "ˈjɛloʊ",
+     "meaningVi": "vàng",
+     "examples": [
+      {
+       "en": "The banana is yellow.",
+       "vi": "Quả chuối màu vàng."
+      },
+      {
+       "en": "I have a yellow shirt.",
+       "vi": "Tôi có một cái áo vàng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 9,
+   "title": "Bài 9",
+   "cards": [
+    {
+     "word": "personal",
+     "pos": "adjective",
+     "ipa": "ˈpɝsɪnəl",
+     "meaningVi": "thuộc về cá nhân, riêng tư",
+     "noteVi": "Đứng trước danh từ: personal phone (điện thoại riêng).",
+     "examples": [
+      {
+       "en": "I had my personal computer repaired.",
+       "vi": "Tôi đã nhờ sửa máy tính cá nhân của mình."
+      },
+      {
+       "en": "This is my personal phone.",
+       "vi": "Đây là điện thoại riêng của tôi."
+      }
+     ]
+    },
+    {
+     "word": "lovely",
+     "pos": "adjective",
+     "ipa": "ˈlʌvli",
+     "meaningVi": "đáng yêu; đẹp",
+     "examples": [
+      {
+       "en": "The singer has a lovely voice.",
+       "vi": "Người ca sĩ có một giọng hát đáng yêu."
+      },
+      {
+       "en": "It's a lovely idea.",
+       "vi": "Đó là một ý tưởng tuyệt vời."
+      }
+     ]
+    },
+    {
+     "word": "tight",
+     "pos": "adjective",
+     "ipa": "taɪt",
+     "meaningVi": "chật; bó sát (quần áo, giày)",
+     "examples": [
+      {
+       "en": "She loves to wear tight clothes.",
+       "vi": "Cô ấy thích mặc quần áo bó sát."
+      },
+      {
+       "en": "These shoes are too tight.",
+       "vi": "Đôi giày này quá chật."
+      }
+     ]
+    },
+    {
+     "word": "gold",
+     "pos": "adjective",
+     "ipa": "ɡoʊld",
+     "meaningVi": "vàng; bằng vàng",
+     "noteVi": "Tính từ: có màu vàng hoặc làm bằng vàng.",
+     "examples": [
+      {
+       "en": "She has six gold rings.",
+       "vi": "Cô ấy có sáu cái nhẫn vàng."
+      },
+      {
+       "en": "My ring is gold",
+       "vi": "Chiếc nhẫn của tôi bằng vàng."
+      }
+     ]
+    },
+    {
+     "word": "thin",
+     "pos": "adjective",
+     "ipa": "θɪn",
+     "meaningVi": "gầy; mỏng",
+     "noteVi": "Nghĩa \"gầy\" khi nói về người.",
+     "examples": [
+      {
+       "en": "This book is very thin.",
+       "vi": "Quyển sách này rất mỏng."
+      },
+      {
+       "en": "She looks sick and thin.",
+       "vi": "Cô ấy trông ốm yếu và gầy gò."
+      }
+     ]
+    },
+    {
+     "word": "strict",
+     "pos": "adjective",
+     "ipa": "strɪkt",
+     "meaningVi": "nghiêm khắc",
+     "noteVi": "Nói be strict with (nghiêm khắc với ai).",
+     "examples": [
+      {
+       "en": "He was strict with his children.",
+       "vi": "Anh ấy nghiêm khắc với con mình."
+      },
+      {
+       "en": "I can be strict when necessary.",
+       "vi": "Khi cần thì tôi có thể nghiêm khắc."
+      }
+     ]
+    },
+    {
+     "word": "exciting",
+     "pos": "adjective",
+     "ipa": "ɪkˈsaɪtɪŋ",
+     "meaningVi": "thú vị, hấp dẫn",
+     "noteVi": "Dùng cho vật hoặc việc: an exciting game (trò chơi thú vị).",
+     "examples": [
+      {
+       "en": "That was an exciting book!",
+       "vi": "Đó là một cuốn sách thú vị."
+      },
+      {
+       "en": "Science is very exciting.",
+       "vi": "Khoa học rất thú vị."
+      }
+     ]
+    },
+    {
+     "word": "pants",
+     "pos": "noun",
+     "ipa": "pænts",
+     "meaningVi": "quần dài (tiếng Anh Mỹ)",
+     "noteVi": "Ở Mỹ \"pants\" là quần dài, không phải quần lót; thường dùng như số nhiều: these pants.",
+     "examples": [
+      {
+       "en": "Where did you take your pants off?",
+       "vi": "Cậu đã cởi quần ở đâu vậy?"
+      },
+      {
+       "en": "How much do these pants cost?",
+       "vi": "Những cái quần này giá bao nhiêu?"
+      }
+     ]
+    },
+    {
+     "word": "bottom",
+     "pos": "noun",
+     "ipa": "ˈbɑtəm",
+     "meaningVi": "đáy, phần dưới cùng",
+     "noteVi": "Trái nghĩa với \"top\" (phần trên cùng).",
+     "examples": [
+      {
+       "en": "Read the bottom of the page.",
+       "vi": "Hãy đọc phần cuối trang."
+      },
+      {
+       "en": "I live on the bottom floor.",
+       "vi": "Tôi sống ở tầng dưới cùng."
+      }
+     ]
+    },
+    {
+     "word": "gray",
+     "pos": "adjective",
+     "ipa": "ɡreɪ",
+     "meaningVi": "xám",
+     "noteVi": "Tính từ chỉ màu xám; người Anh viết \"grey\".",
+     "examples": [
+      {
+       "en": "The sky was gray all morning.",
+       "vi": "Bầu trời xám suốt buổi sáng."
+      },
+      {
+       "en": "There are many shades of gray.",
+       "vi": "Có nhiều sắc xám khác nhau."
+      }
+     ]
+    },
+    {
+     "word": "false",
+     "pos": "adjective",
+     "ipa": "fɔls",
+     "meaningVi": "sai, không đúng sự thật",
+     "noteVi": "Trái nghĩa với true (đúng).",
+     "examples": [
+      {
+       "en": "This information is false.",
+       "vi": "Thông tin này sai sự thật."
+      },
+      {
+       "en": "That is false.",
+       "vi": "Điều đó không đúng."
+      }
+     ]
+    },
+    {
+     "word": "trousers",
+     "pos": "noun",
+     "ipa": "ˈtraʊzɝz",
+     "meaningVi": "quần dài (quần tây)",
+     "noteVi": "Luôn dùng dạng số nhiều: a pair of trousers.",
+     "examples": [
+      {
+       "en": "These yellow trousers are very nice.",
+       "vi": "Những chiếc quần tây màu vàng này rất đẹp."
+      },
+      {
+       "en": "I like this pair of trousers.",
+       "vi": "Tôi thích chiếc quần tây dài này."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 10,
+   "title": "Bài 10",
+   "cards": [
+    {
+     "word": "thick",
+     "pos": "adjective",
+     "ipa": "θɪk",
+     "meaningVi": "dày; đặc",
+     "noteVi": "Dùng cho sách, sương mù.",
+     "examples": [
+      {
+       "en": "The thick fog makes it hard to see ahead.",
+       "vi": "Sương mù dày đặc khiến khó mà nhìn thấy phía trước."
+      },
+      {
+       "en": "Did you read that thick book?",
+       "vi": "Bạn đã đọc quyển sách dày đó chưa?"
+      }
+     ]
+    },
+    {
+     "word": "pink",
+     "pos": "adjective",
+     "ipa": "pɪŋk",
+     "meaningVi": "màu hồng",
+     "noteVi": "Tính từ chỉ màu, đứng trước danh từ: a pink dress.",
+     "examples": [
+      {
+       "en": "Pink is her favorite color.",
+       "vi": "Màu hồng là màu yêu thích của cô ấy."
+      },
+      {
+       "en": "I have a pink dress.",
+       "vi": "Tôi có một chiếc váy màu hồng."
+      }
+     ]
+    },
+    {
+     "word": "social",
+     "pos": "adjective",
+     "ipa": "ˈsoʊʃəl",
+     "meaningVi": "thuộc xã hội; hòa đồng",
+     "examples": [
+      {
+       "en": "Tom has no social skills.",
+       "vi": "Tom không có kỹ năng giao tiếp xã hội."
+      },
+      {
+       "en": "He enjoys a good social life.",
+       "vi": "Anh ấy có cuộc sống xã hội sôi động."
+      }
+     ]
+    },
+    {
+     "word": "ideal",
+     "pos": "adjective",
+     "ipa": "aɪˈdil",
+     "meaningVi": "lý tưởng; hoàn hảo",
+     "noteVi": "Ideal là tính từ, nghĩa là lý tưởng.",
+     "examples": [
+      {
+       "en": "It's ideal weather for a picnic.",
+       "vi": "Thời tiết này lý tưởng để đi picnic."
+      },
+      {
+       "en": "This room is ideal for me.",
+       "vi": "Căn phòng này lý tưởng với tôi."
+      }
+     ]
+    },
+    {
+     "word": "blank",
+     "pos": "adjective",
+     "ipa": "blæŋk",
+     "meaningVi": "trống, để trống",
+     "noteVi": "Dùng cho chỗ không có chữ hoặc đầu óc trống rỗng.",
+     "examples": [
+      {
+       "en": "My mind went blank.",
+       "vi": "Tâm trí tôi trống rỗng."
+      },
+      {
+       "en": "He left the last page blank.",
+       "vi": "Anh ấy để trống trang cuối cùng."
+      }
+     ]
+    },
+    {
+     "word": "everyday",
+     "pos": "adjective",
+     "ipa": "ˈɛvriˈdeɪ",
+     "meaningVi": "hằng ngày, thường ngày",
+     "noteVi": "Viết liền khi đứng trước danh từ; every day (hai từ) là trạng từ.",
+     "examples": [
+      {
+       "en": "Walking is my everyday exercise.",
+       "vi": "Đi bộ là bài tập hằng ngày của tôi."
+      },
+      {
+       "en": "This isn't suitable for everyday use.",
+       "vi": "Cái này không phù hợp để dùng hằng ngày."
+      }
+     ]
+    },
+    {
+     "word": "elementary",
+     "pos": "adjective",
+     "ipa": "ˌɛləˈmɛntɝri",
+     "meaningVi": "thuộc bậc tiểu học",
+     "noteVi": "Elementary school là trường tiểu học ở Mỹ.",
+     "examples": [
+      {
+       "en": "Are you still in elementary school?",
+       "vi": "Bạn vẫn còn học tiểu học à?"
+      },
+      {
+       "en": "I miss my elementary school teachers.",
+       "vi": "Tôi nhớ các cô giáo tiểu học của mình."
+      }
+     ]
+    },
+    {
+     "word": "snowy",
+     "pos": "adjective",
+     "ipa": "ˈsnoʊi",
+     "meaningVi": "có tuyết; đầy tuyết",
+     "examples": [
+      {
+       "en": "The winter was cold and snowy.",
+       "vi": "Mùa đông lạnh và có nhiều tuyết."
+      },
+      {
+       "en": "It was a cold snowy day.",
+       "vi": "Đó là một ngày lạnh có tuyết."
+      }
+     ]
+    },
+    {
+     "word": "T-shirt",
+     "pos": "noun",
+     "ipa": "ˈtiˌʃɝt",
+     "meaningVi": "áo thun",
+     "noteVi": "Viết là T-shirt, có dấu gạch ngang.",
+     "examples": [
+      {
+       "en": "I wear a red T-shirt.",
+       "vi": "Tôi mặc một chiếc áo thun đỏ."
+      },
+      {
+       "en": "This T-shirt is big.",
+       "vi": "Chiếc áo thun này rộng."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -10,7 +10,13 @@ const DataSourcesPage = () => (
       <section key={source.name}>
         <h2><a href={source.url} target="_blank" rel="noreferrer">{source.name}</a></h2>
         <p>{source.use}</p>
-        <p>Giấy phép: {source.license}.</p>
+        <p>Giấy phép: {source.licenseUrl ? <a href={source.licenseUrl} target="_blank" rel="noreferrer">{source.license}</a> : source.license}.</p>
+        {source.notice ? (
+          <details>
+            <summary>Nguyên văn giấy phép</summary>
+            <p style={{ whiteSpace: "pre-wrap" }}>{source.notice}</p>
+          </details>
+        ) : null}
       </section>
     ))}
     {TATOEBA_CREDITS.length ? (

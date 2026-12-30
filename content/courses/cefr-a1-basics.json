@@ -1,0 +1,3929 @@
+{
+ "deck": {
+  "id": "a1-basics",
+  "level": "A1",
+  "title": "Từ chức năng và từ thông dụng",
+  "order": 17
+ },
+ "lessons": [
+  {
+   "order": 1,
+   "title": "Bài 1",
+   "cards": [
+    {
+     "word": "I",
+     "pos": "pronoun",
+     "ipa": "aɪ",
+     "meaningVi": "tôi",
+     "noteVi": "Đại từ chỉ người nói, luôn viết hoa.",
+     "examples": [
+      {
+       "en": "I have to go to sleep.",
+       "vi": "Tôi phải đi ngủ."
+      },
+      {
+       "en": "I don't know what you mean.",
+       "vi": "Tôi không biết ý của bạn là gì."
+      }
+     ]
+    },
+    {
+     "word": "be",
+     "pos": "verb",
+     "ipa": "bi",
+     "meaningVi": "là; ở; bị",
+     "noteVi": "Đổi theo chủ ngữ: am, is, are.",
+     "examples": [
+      {
+       "en": "I want to be a doctor.",
+       "vi": "Tôi muốn trở thành bác sĩ."
+      },
+      {
+       "en": "They are my friends.",
+       "vi": "Họ là bạn của tôi."
+      }
+     ]
+    },
+    {
+     "word": "to",
+     "pos": "preposition",
+     "ipa": "tu",
+     "meaningVi": "đến; tới",
+     "examples": [
+      {
+       "en": "I walk to school.",
+       "vi": "Tôi đi bộ đến trường."
+      },
+      {
+       "en": "Give it to me.",
+       "vi": "Đưa nó cho tôi."
+      }
+     ]
+    },
+    {
+     "word": "you",
+     "pos": "pronoun",
+     "ipa": "ju",
+     "meaningVi": "bạn; anh; chị",
+     "noteVi": "Dùng cho cả một người và nhiều người.",
+     "examples": [
+      {
+       "en": "You are my friend.",
+       "vi": "Bạn là bạn của tôi."
+      },
+      {
+       "en": "Do you like music?",
+       "vi": "Bạn có thích nhạc không?"
+      }
+     ]
+    },
+    {
+     "word": "the",
+     "pos": "determiner",
+     "ipa": "ðə",
+     "meaningVi": "(mạo từ xác định) cái, con, người đó",
+     "noteVi": "Dùng với danh từ cụ thể, đã biết.",
+     "examples": [
+      {
+       "en": "He plays the piano very well.",
+       "vi": "Anh ấy chơi piano rất giỏi"
+      },
+      {
+       "en": "The sun is hot.",
+       "vi": "Mặt trời rất nóng."
+      }
+     ]
+    },
+    {
+     "word": "that",
+     "pos": "conjunction",
+     "ipa": "ðæt",
+     "meaningVi": "rằng (nối hai mệnh đề)",
+     "noteVi": "Trong nhiều câu có thể bỏ \"that\".",
+     "examples": [
+      {
+       "en": "I feel that I am free.",
+       "vi": "Tôi cảm thấy mình rất tự do."
+      },
+      {
+       "en": "I think that it is good.",
+       "vi": "Tôi nghĩ rằng nó tốt."
+      }
+     ]
+    },
+    {
+     "word": "that",
+     "pos": "determiner",
+     "ipa": "ðæt",
+     "meaningVi": "cái đó; đó (đứng trước danh từ)",
+     "noteVi": "Dùng trước danh từ đã biết.",
+     "examples": [
+      {
+       "en": "A friend told me that story.",
+       "vi": "Một người bạn đã kể cho tôi nghe câu chuyện đó."
+      },
+      {
+       "en": "That book is red.",
+       "vi": "Quyển sách đó màu đỏ."
+      }
+     ]
+    },
+    {
+     "word": "that",
+     "pos": "pronoun",
+     "ipa": "ðæt",
+     "meaningVi": "cái đó; điều đó",
+     "noteVi": "Đứng một mình thay cho danh từ.",
+     "examples": [
+      {
+       "en": "What is that?",
+       "vi": "Cái đó là gì?"
+      },
+      {
+       "en": "I would never have guessed that.",
+       "vi": "Tôi không bao giờ đoán được điều đó."
+      }
+     ]
+    },
+    {
+     "word": "a",
+     "pos": "determiner",
+     "ipa": "ə",
+     "meaningVi": "một, một cái (trước danh từ đếm được số ít)",
+     "noteVi": "Dùng trước từ bắt đầu bằng phụ âm: a book, a cat.",
+     "examples": [
+      {
+       "en": "Take a book and read it.",
+       "vi": "Hãy lấy một quyển sách và đọc nó."
+      },
+      {
+       "en": "This is such a sad story.",
+       "vi": "Đây là một câu chuyện buồn như vậy"
+      }
+     ]
+    },
+    {
+     "word": "he",
+     "pos": "pronoun",
+     "ipa": "hi",
+     "meaningVi": "anh ấy",
+     "noteVi": "Đại từ, người nam làm chủ ngữ.",
+     "examples": [
+      {
+       "en": "No, he's not my new boyfriend.",
+       "vi": "Không, anh ấy không phải bạn trai mới của tôi."
+      },
+      {
+       "en": "He is my brother",
+       "vi": "Anh ấy là anh trai tôi."
+      }
+     ]
+    },
+    {
+     "word": "is",
+     "pos": "verb",
+     "ipa": "ɪz",
+     "meaningVi": "là",
+     "noteVi": "Is dùng với he, she, it và danh từ số ít.",
+     "examples": [
+      {
+       "en": "This is such a sad story.",
+       "vi": "Đây là một câu chuyện buồn đến thế."
+      },
+      {
+       "en": "She is my friend.",
+       "vi": "Cô ấy là bạn tôi."
+      }
+     ]
+    },
+    {
+     "word": "have",
+     "pos": "verb",
+     "ipa": "hæv",
+     "meaningVi": "có; ăn (có bữa)",
+     "noteVi": "Dùng cho \"have lunch\" (ăn trưa).",
+     "examples": [
+      {
+       "en": "I have a big family",
+       "vi": "Tôi có một gia đình lớn."
+      },
+      {
+       "en": "I have lunch at twelve",
+       "vi": "Tôi ăn trưa lúc mười hai giờ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "title": "Bài 2",
+   "cards": [
+    {
+     "word": "it",
+     "pos": "pronoun",
+     "ipa": "ɪt",
+     "meaningVi": "nó; cái đó",
+     "noteVi": "It dùng cho vật, việc, con vật; không dùng cho người.",
+     "examples": [
+      {
+       "en": "Take a book and read it.",
+       "vi": "Hãy lấy một quyển sách và đọc nó."
+      },
+      {
+       "en": "It is very cold today.",
+       "vi": "Hôm nay trời rất lạnh."
+      }
+     ]
+    },
+    {
+     "word": "was",
+     "pos": "verb",
+     "ipa": "wɑz",
+     "meaningVi": "đã; là (quá khứ của is, am)",
+     "noteVi": "Dùng với I, he, she, it.",
+     "examples": [
+      {
+       "en": "I was too surprised to speak.",
+       "vi": "Tôi đã không thể nói nên lời vì quá ngạc nhiên."
+      },
+      {
+       "en": "My heart was filled with happiness.",
+       "vi": "Tim tôi tràn ngập hạnh phúc."
+      }
+     ]
+    },
+    {
+     "word": "she",
+     "pos": "pronoun",
+     "ipa": "ʃi",
+     "meaningVi": "cô ấy",
+     "examples": [
+      {
+       "en": "She was wearing a black hat.",
+       "vi": "Cô ấy đang đội một chiếc mũ đen."
+      },
+      {
+       "en": "She put it in the box.",
+       "vi": "Cô ấy đặt nó vào cái hộp."
+      }
+     ]
+    },
+    {
+     "word": "this",
+     "pos": "determiner",
+     "ipa": "ðɪs",
+     "meaningVi": "này (đứng trước danh từ)",
+     "noteVi": "Đứng trước danh từ: this book, this bag.",
+     "examples": [
+      {
+       "en": "I like this book.",
+       "vi": "Tôi thích cuốn sách này."
+      },
+      {
+       "en": "This bag is mine.",
+       "vi": "Cái túi này là của tôi."
+      }
+     ]
+    },
+    {
+     "word": "this",
+     "pos": "pronoun",
+     "ipa": "ðɪs",
+     "meaningVi": "này (đứng một mình, thay cho danh từ)",
+     "examples": [
+      {
+       "en": "This is my house.",
+       "vi": "Đây là nhà của tôi."
+      },
+      {
+       "en": "What is this?",
+       "vi": "Cái này là gì?"
+      }
+     ]
+    },
+    {
+     "word": "what",
+     "pos": "determiner",
+     "ipa": "wʌt",
+     "meaningVi": "nào; gì (đứng trước danh từ)",
+     "examples": [
+      {
+       "en": "What book is this?",
+       "vi": "Đây là cuốn sách gì?"
+      },
+      {
+       "en": "What color is it?",
+       "vi": "Nó màu gì?"
+      }
+     ]
+    },
+    {
+     "word": "what",
+     "pos": "pronoun",
+     "ipa": "wʌt",
+     "meaningVi": "cái gì; gì (hỏi)",
+     "noteVi": "Dùng để hỏi về vật, việc hoặc điều gì.",
+     "examples": [
+      {
+       "en": "What is your name?",
+       "vi": "Tên bạn là gì?"
+      },
+      {
+       "en": "What is this?",
+       "vi": "Cái này là gì?"
+      }
+     ]
+    },
+    {
+     "word": "an",
+     "pos": "determiner",
+     "ipa": "æn",
+     "meaningVi": "một (trước nguyên âm)",
+     "noteVi": "Dùng trước từ bắt đầu bằng nguyên âm: an apple, an egg.",
+     "examples": [
+      {
+       "en": "I eat an apple every day.",
+       "vi": "Tôi ăn một quả táo mỗi ngày."
+      },
+      {
+       "en": "It is an orange.",
+       "vi": "Đó là một quả cam."
+      }
+     ]
+    },
+    {
+     "word": "know",
+     "pos": "verb",
+     "ipa": "noʊ",
+     "meaningVi": "biết",
+     "examples": [
+      {
+       "en": "I don't know what you mean.",
+       "vi": "Tôi không biết ý của bạn là gì."
+      },
+      {
+       "en": "You don't know who I am.",
+       "vi": "Bạn không biết tôi là ai"
+      }
+     ]
+    },
+    {
+     "word": "in",
+     "pos": "preposition",
+     "ipa": "ɪn",
+     "meaningVi": "trong; ở trong; vào",
+     "noteVi": "In dùng cho nơi như hộp, phòng, và cho tháng, năm.",
+     "examples": [
+      {
+       "en": "She put it in the box.",
+       "vi": "Cô ấy đặt nó vào cái hộp."
+      },
+      {
+       "en": "I live in Vietnam.",
+       "vi": "Tôi sống ở Việt Nam."
+      }
+     ]
+    },
+    {
+     "word": "for",
+     "pos": "preposition",
+     "ipa": "fɔr",
+     "meaningVi": "cho, dành cho; trong (khoảng thời gian)",
+     "noteVi": "Đi với khoảng thời gian: for a while (một lúc).",
+     "examples": [
+      {
+       "en": "Please wait here for a while.",
+       "vi": "Xin đợi ở đây một chút."
+      },
+      {
+       "en": "This gift is for you.",
+       "vi": "Món quà này dành cho bạn."
+      }
+     ]
+    },
+    {
+     "word": "of",
+     "pos": "preposition",
+     "ipa": "ʌv",
+     "meaningVi": "của; (chỉ thuộc về, loại)",
+     "noteVi": "Giới từ rất hay gặp. Dùng a piece of, a lot of, tired of.",
+     "examples": [
+      {
+       "en": "I want a piece of candy.",
+       "vi": "Tôi muốn một miếng kẹo."
+      },
+      {
+       "en": "I'm tired of eating fast food.",
+       "vi": "Tôi ngán thức ăn nhanh quá rồi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "title": "Bài 3",
+   "cards": [
+    {
+     "word": "and",
+     "pos": "conjunction",
+     "ipa": "ænd",
+     "meaningVi": "và",
+     "noteVi": "Nối từ, cụm từ, câu.",
+     "examples": [
+      {
+       "en": "Take a book and read it.",
+       "vi": "Hãy lấy một quyển sách và đọc nó."
+      },
+      {
+       "en": "I love both cats and dogs.",
+       "vi": "Tôi thích cả chó lẫn mèo."
+      }
+     ]
+    },
+    {
+     "word": "are",
+     "pos": "verb",
+     "ipa": "ɑr",
+     "meaningVi": "là; đang (đi với you, we, they)",
+     "noteVi": "Đi với you, we, they dùng are. Đi với I dùng am.",
+     "examples": [
+      {
+       "en": "Who do you think you are?",
+       "vi": "Bạn nghĩ bạn là ai?"
+      },
+      {
+       "en": "We are friends.",
+       "vi": "Chúng tôi là bạn bè."
+      }
+     ]
+    },
+    {
+     "word": "like",
+     "pos": "preposition",
+     "ipa": "laɪk",
+     "meaningVi": "như; giống như",
+     "noteVi": "Like ở đây là giới từ: giống như.",
+     "examples": [
+      {
+       "en": "Someday I'll run like the wind.",
+       "vi": "Sẽ có một ngày tôi sẽ chạy nhanh như gió."
+      },
+      {
+       "en": "She looks like her mother.",
+       "vi": "Cô ấy giống mẹ của mình."
+      }
+     ]
+    },
+    {
+     "word": "did",
+     "pos": "verb",
+     "ipa": "dɪd",
+     "meaningVi": "trợ động từ quá khứ (của 'do')",
+     "noteVi": "'Did' dùng để hỏi và phủ định ở quá khứ.",
+     "examples": [
+      {
+       "en": "What did you do yesterday evening?",
+       "vi": "Tối hôm qua bạn làm gì?"
+      },
+      {
+       "en": "Did you pay for the book?",
+       "vi": "Bạn đã trả tiền quyển sách này à?"
+      }
+     ]
+    },
+    {
+     "word": "they",
+     "pos": "pronoun",
+     "ipa": "ðeɪ",
+     "meaningVi": "họ; chúng (chủ ngữ)",
+     "noteVi": "Đứng trước động từ.",
+     "examples": [
+      {
+       "en": "They work eight hours a day.",
+       "vi": "Họ làm việc tám giờ một ngày."
+      },
+      {
+       "en": "When will they give a concert?",
+       "vi": "Bao giờ họ tổ chức hòa nhạc nhỉ?"
+      }
+     ]
+    },
+    {
+     "word": "her",
+     "pos": "determiner",
+     "ipa": "hɝ",
+     "meaningVi": "của cô ấy",
+     "noteVi": "Đứng trước danh từ: her bag.",
+     "examples": [
+      {
+       "en": "Her bag is red",
+       "vi": "Túi của cô ấy màu đỏ."
+      },
+      {
+       "en": "I like her smile",
+       "vi": "Tôi thích nụ cười của cô ấy."
+      }
+     ]
+    },
+    {
+     "word": "her",
+     "pos": "pronoun",
+     "ipa": "hɝ",
+     "meaningVi": "cô ấy (tân ngữ)",
+     "noteVi": "Dùng khi \"her\" đứng sau động từ hoặc giới từ.",
+     "examples": [
+      {
+       "en": "I saw her at the party.",
+       "vi": "Tôi đã gặp cô ấy ở bữa tiệc."
+      },
+      {
+       "en": "I want to talk to her.",
+       "vi": "Tôi muốn nói chuyện với cô ấy."
+      }
+     ]
+    },
+    {
+     "word": "with",
+     "pos": "preposition",
+     "ipa": "wɪð",
+     "meaningVi": "với; cùng với; bằng",
+     "noteVi": "Nghĩa phụ thuộc ngữ cảnh: đi cùng ai hoặc dùng dụng cụ gì.",
+     "examples": [
+      {
+       "en": "I go to school with my friend.",
+       "vi": "Tôi đi học cùng bạn."
+      },
+      {
+       "en": "Cut the bread with a knife.",
+       "vi": "Cắt bánh mì bằng dao."
+      }
+     ]
+    },
+    {
+     "word": "not",
+     "pos": "adverb",
+     "ipa": "nɑt",
+     "meaningVi": "không",
+     "noteVi": "Dùng trước động từ phụ hoặc động từ thường để tạo câu phủ định, như is not hoặc do not.",
+     "examples": [
+      {
+       "en": "Please do not take photos here.",
+       "vi": "Đề nghị không chụp ảnh ở đây."
+      },
+      {
+       "en": "I am not tired.",
+       "vi": "Tôi không mệt."
+      }
+     ]
+    },
+    {
+     "word": "on",
+     "pos": "preposition",
+     "ipa": "ɑn",
+     "meaningVi": "trên; vào (giới từ)",
+     "noteVi": "Dùng on the floor, on time, on Monday.",
+     "examples": [
+      {
+       "en": "Your glasses fell on the floor.",
+       "vi": "Kính của bạn đã rơi trên sàn"
+      },
+      {
+       "en": "The train is always on time.",
+       "vi": "Chiếc xe lửa này luôn luôn đúng giờ."
+      }
+     ]
+    },
+    {
+     "word": "your",
+     "pos": "determiner",
+     "ipa": "jɔr",
+     "meaningVi": "của bạn",
+     "noteVi": "Đứng trước danh từ để chỉ đồ thuộc về bạn.",
+     "examples": [
+      {
+       "en": "Your bag is red.",
+       "vi": "Túi của bạn màu đỏ."
+      },
+      {
+       "en": "What is your name?",
+       "vi": "Tên của bạn là gì?"
+      }
+     ]
+    },
+    {
+     "word": "hi",
+     "pos": "exclamation",
+     "ipa": "haɪ",
+     "meaningVi": "chào",
+     "noteVi": "Lời chào thân mật, dùng với bạn bè.",
+     "examples": [
+      {
+       "en": "Hi, how are you?",
+       "vi": "Chào, bạn khỏe không?"
+      },
+      {
+       "en": "Hi, Tom",
+       "vi": "Chào Tom."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "title": "Bài 4",
+   "cards": [
+    {
+     "word": "his",
+     "pos": "determiner",
+     "ipa": "hɪz",
+     "meaningVi": "của anh ấy",
+     "noteVi": "Đứng trước danh từ: his book.",
+     "examples": [
+      {
+       "en": "He has already finished his homework.",
+       "vi": "Anh ấy đã làm xong bài tập về nhà."
+      },
+      {
+       "en": "His name is Tom",
+       "vi": "Tên anh ấy là Tom."
+      }
+     ]
+    },
+    {
+     "word": "his",
+     "pos": "pronoun",
+     "ipa": "hɪz",
+     "meaningVi": "của anh ấy (đứng một mình)",
+     "noteVi": "Dùng thay cho danh từ: It is his.",
+     "examples": [
+      {
+       "en": "This bag is his",
+       "vi": "Cái túi này là của anh ấy."
+      },
+      {
+       "en": "The car is his, not mine",
+       "vi": "Chiếc xe là của anh ấy, không phải của tôi."
+      }
+     ]
+    },
+    {
+     "word": "at",
+     "pos": "preposition",
+     "ipa": "æt",
+     "meaningVi": "ở; vào lúc",
+     "noteVi": "at + giờ: at ten o'clock. at + địa điểm: at school.",
+     "examples": [
+      {
+       "en": "The movie starts at ten o'clock.",
+       "vi": "Bộ phim bắt đầu lúc 10 giờ."
+      },
+      {
+       "en": "They sell meat at this store.",
+       "vi": "Cửa hàng này có bán thịt."
+      }
+     ]
+    },
+    {
+     "word": "can",
+     "pos": "modal",
+     "ipa": "kæn",
+     "meaningVi": "có thể; biết làm việc gì",
+     "noteVi": "Động từ theo sau không có \"to\": \"can swim\" (biết bơi).",
+     "examples": [
+      {
+       "en": "I can still hear your voice.",
+       "vi": "Tôi vẫn có thể nghe được giọng của bạn."
+      },
+      {
+       "en": "I can swim very well.",
+       "vi": "Tôi bơi rất giỏi."
+      }
+     ]
+    },
+    {
+     "word": "there",
+     "pos": "adverb",
+     "ipa": "ðɛr",
+     "meaningVi": "ở đó",
+     "noteVi": "Dùng khi chỉ nơi chốn.",
+     "examples": [
+      {
+       "en": "I saw a strange woman there.",
+       "vi": "Tôi đã trông thấy một người phụ nữ lạ mặt ở đó."
+      },
+      {
+       "en": "There is a book on the table.",
+       "vi": "Có một quyển sách trên bàn."
+      }
+     ]
+    },
+    {
+     "word": "here",
+     "pos": "adverb",
+     "ipa": "hir",
+     "meaningVi": "ở đây",
+     "noteVi": "Chỉ nơi gần người nói.",
+     "examples": [
+      {
+       "en": "Come here, please",
+       "vi": "Làm ơn lại đây."
+      },
+      {
+       "en": "Please wait here for a while.",
+       "vi": "Xin đợi ở đây một chút."
+      }
+     ]
+    },
+    {
+     "word": "him",
+     "pos": "pronoun",
+     "ipa": "hɪm",
+     "meaningVi": "anh ấy (tân ngữ)",
+     "noteVi": "Đứng sau động từ hoặc giới từ: meet him.",
+     "examples": [
+      {
+       "en": "I met him at the station.",
+       "vi": "Tôi đã gặp anh ấy ở nhà ga."
+      },
+      {
+       "en": "I advised him not to drive.",
+       "vi": "Tôi đã khuyên anh ấy đừng lái xe."
+      }
+     ]
+    },
+    {
+     "word": "about",
+     "pos": "adverb",
+     "ipa": "əˈbaʊt",
+     "meaningVi": "khoảng (chừng)",
+     "noteVi": "Đứng trước con số ước chừng: about ten.",
+     "examples": [
+      {
+       "en": "It takes about ten minutes.",
+       "vi": "Mất khoảng mười phút."
+      },
+      {
+       "en": "There were about twenty people.",
+       "vi": "Có khoảng hai mươi người."
+      }
+     ]
+    },
+    {
+     "word": "about",
+     "pos": "preposition",
+     "ipa": "əˈbaʊt",
+     "meaningVi": "về (chủ đề gì đó)",
+     "noteVi": "Nói về cái gì: a book about cats.",
+     "examples": [
+      {
+       "en": "May I ask about your family?",
+       "vi": "Tôi có thể hỏi về gia đình bạn được không?"
+      },
+      {
+       "en": "This is a book about stars.",
+       "vi": "Đây là quyển sách về những vì sao."
+      }
+     ]
+    },
+    {
+     "word": "has",
+     "pos": "verb",
+     "ipa": "hæz",
+     "meaningVi": "có (dùng với he, she, it)",
+     "noteVi": "Dạng của \"have\" với he, she, it.",
+     "examples": [
+      {
+       "en": "He has already finished his homework.",
+       "vi": "Anh ấy đã làm xong bài tập về nhà."
+      },
+      {
+       "en": "She has a new bike",
+       "vi": "Cô ấy có một chiếc xe đạp mới."
+      }
+     ]
+    },
+    {
+     "word": "how",
+     "pos": "adverb",
+     "ipa": "haʊ",
+     "meaningVi": "thế nào; bao nhiêu",
+     "noteVi": "Hỏi cách, mức độ, số lượng: how many, how much.",
+     "examples": [
+      {
+       "en": "How many children do you have?",
+       "vi": "Bạn có mấy người con?"
+      },
+      {
+       "en": "How much for this red hat?",
+       "vi": "Cái mũ đỏ này bao nhiêu tiền?"
+      }
+     ]
+    },
+    {
+     "word": "all",
+     "pos": "determiner",
+     "ipa": "ɔl",
+     "meaningVi": "tất cả (trước danh từ)",
+     "noteVi": "all the + danh từ: tất cả các ...",
+     "examples": [
+      {
+       "en": "I read all kinds of books.",
+       "vi": "Tôi đọc đủ các loại sách."
+      },
+      {
+       "en": "All the students are here.",
+       "vi": "Tất cả học sinh đều ở đây."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "title": "Bài 5",
+   "cards": [
+    {
+     "word": "all",
+     "pos": "pronoun",
+     "ipa": "ɔl",
+     "meaningVi": "tất cả; mọi thứ (đại từ)",
+     "noteVi": "Dùng một mình thay cho danh từ: all of it.",
+     "examples": [
+      {
+       "en": "This is all I can do.",
+       "vi": "Đó là tất cả những gì tôi có thể làm."
+      },
+      {
+       "en": "That's all, thanks.",
+       "vi": "Chỉ vậy thôi, cảm ơn."
+      }
+     ]
+    },
+    {
+     "word": "why",
+     "pos": "adverb",
+     "ipa": "waɪ",
+     "meaningVi": "tại sao",
+     "noteVi": "Dùng để hỏi lý do.",
+     "examples": [
+      {
+       "en": "Why are you sad?",
+       "vi": "Tại sao bạn buồn?"
+      },
+      {
+       "en": "Why do you learn English?",
+       "vi": "Tại sao bạn học tiếng Anh?"
+      }
+     ]
+    },
+    {
+     "word": "had",
+     "pos": "verb",
+     "ipa": "hæd",
+     "meaningVi": "đã có (quá khứ của have)",
+     "noteVi": "Quá khứ của \"have\".",
+     "examples": [
+      {
+       "en": "I had a dream about him.",
+       "vi": "Tôi đã mơ thấy anh ấy."
+      },
+      {
+       "en": "I had a good day",
+       "vi": "Tôi đã có một ngày tốt."
+      }
+     ]
+    },
+    {
+     "word": "should",
+     "pos": "modal",
+     "ipa": "ʃʊd",
+     "meaningVi": "nên",
+     "examples": [
+      {
+       "en": "You should follow the doctor's advice.",
+       "vi": "Bạn nên làm theo lời bác sĩ."
+      },
+      {
+       "en": "You should take the number 5 bus.",
+       "vi": "Bạn nên đi xe buýt số 5."
+      }
+     ]
+    },
+    {
+     "word": "were",
+     "pos": "verb",
+     "ipa": "wɝ",
+     "meaningVi": "đã; là (quá khứ của are)",
+     "noteVi": "Dùng với you, we, they.",
+     "examples": [
+      {
+       "en": "We were children at that time.",
+       "vi": "Lúc đó chúng tôi còn nhỏ."
+      },
+      {
+       "en": "The traffic lights were all red.",
+       "vi": "Tất cả đèn giao thông đều bật đỏ."
+      }
+     ]
+    },
+    {
+     "word": "up",
+     "pos": "preposition",
+     "ipa": "ʌp",
+     "meaningVi": "lên",
+     "examples": [
+      {
+       "en": "Walk up the stairs.",
+       "vi": "Đi lên cầu thang."
+      },
+      {
+       "en": "The cat climbed up the tree.",
+       "vi": "Con mèo trèo lên cây."
+      }
+     ]
+    },
+    {
+     "word": "would",
+     "pos": "modal",
+     "ipa": "wʊd",
+     "meaningVi": "sẽ (lịch sự)",
+     "noteVi": "Dùng để đề nghị lịch sự: Would you like...?",
+     "examples": [
+      {
+       "en": "Would you like some tea?",
+       "vi": "Bạn có muốn uống trà không?"
+      },
+      {
+       "en": "I would like a coffee.",
+       "vi": "Tôi muốn một ly cà phê."
+      }
+     ]
+    },
+    {
+     "word": "never",
+     "pos": "adverb",
+     "ipa": "ˈnɛvɝ",
+     "meaningVi": "không bao giờ",
+     "noteVi": "Đứng trước động từ thường, như I never eat meat.",
+     "examples": [
+      {
+       "en": "I'm never at home on Sundays.",
+       "vi": "Tôi không bao giờ ở nhà vào Chủ nhật."
+      },
+      {
+       "en": "I never eat meat.",
+       "vi": "Tôi không bao giờ ăn thịt."
+      }
+     ]
+    },
+    {
+     "word": "no",
+     "pos": "determiner",
+     "ipa": "noʊ",
+     "meaningVi": "không có (đứng trước danh từ)",
+     "noteVi": "Đứng trước danh từ, như no money là không có tiền.",
+     "examples": [
+      {
+       "en": "I have no money.",
+       "vi": "Tôi không có tiền."
+      },
+      {
+       "en": "There is no milk.",
+       "vi": "Không có sữa."
+      }
+     ]
+    },
+    {
+     "word": "could",
+     "pos": "modal",
+     "ipa": "kʊd",
+     "meaningVi": "có thể (cách hỏi lịch sự)",
+     "noteVi": "'Could you...?' là cách hỏi lịch sự hơn 'Can you...?'.",
+     "examples": [
+      {
+       "en": "Could you call again later, please?",
+       "vi": "Bạn có thể gọi lại sau được không?"
+      },
+      {
+       "en": "Could you give me some advice?",
+       "vi": "Bạn có thể cho tôi vài lời khuyên được không?"
+      }
+     ]
+    },
+    {
+     "word": "where",
+     "pos": "adverb",
+     "ipa": "wɛr",
+     "meaningVi": "ở đâu (hỏi địa điểm)",
+     "noteVi": "Dùng để hỏi nơi chốn.",
+     "examples": [
+      {
+       "en": "Where is my bag?",
+       "vi": "Cái túi của tôi ở đâu?"
+      },
+      {
+       "en": "Where do you live?",
+       "vi": "Bạn sống ở đâu?"
+      }
+     ]
+    },
+    {
+     "word": "if",
+     "pos": "conjunction",
+     "ipa": "ɪf",
+     "meaningVi": "nếu; liệu",
+     "noteVi": "If là nếu; khi đi sau know thì nghĩa là liệu.",
+     "examples": [
+      {
+       "en": "If it rains, I stay home.",
+       "vi": "Nếu trời mưa, tôi ở nhà."
+      },
+      {
+       "en": "Do you know if she is home?",
+       "vi": "Bạn có biết cô ấy có ở nhà không?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 6,
+   "title": "Bài 6",
+   "cards": [
+    {
+     "word": "them",
+     "pos": "pronoun",
+     "ipa": "ðɛm",
+     "meaningVi": "họ; chúng nó (tân ngữ)",
+     "noteVi": "Đứng sau động từ hoặc giới từ.",
+     "examples": [
+      {
+       "en": "I don't like any of them.",
+       "vi": "Tôi không thích bất kỳ ai trong số họ."
+      },
+      {
+       "en": "The company provides them with uniforms.",
+       "vi": "Công ty phát đồng phục cho họ."
+      }
+     ]
+    },
+    {
+     "word": "by",
+     "pos": "preposition",
+     "ipa": "baɪ",
+     "meaningVi": "bằng; bên cạnh",
+     "noteVi": "Chỉ phương tiện (\"by bus\") hoặc vị trí (\"by my side\").",
+     "examples": [
+      {
+       "en": "We go to school by bus.",
+       "vi": "Chúng tôi đi xe buýt đến trường."
+      },
+      {
+       "en": "He sat down by my side.",
+       "vi": "Anh ấy đã ngồi cạnh tôi."
+      }
+     ]
+    },
+    {
+     "word": "much",
+     "pos": "adverb",
+     "ipa": "mʌtʃ",
+     "meaningVi": "nhiều; rất",
+     "noteVi": "Hay đi với very, hoặc dùng trong câu hỏi và câu phủ định. Trong câu khẳng định thường dùng a lot.",
+     "examples": [
+      {
+       "en": "I like my job very much.",
+       "vi": "Tôi thích công việc của tôi rất nhiều"
+      },
+      {
+       "en": "You can't expect much of him.",
+       "vi": "Cậu không thể trông chờ gì nhiều ở cậu ta."
+      }
+     ]
+    },
+    {
+     "word": "much",
+     "pos": "determiner",
+     "ipa": "mʌtʃ",
+     "meaningVi": "nhiều",
+     "noteVi": "Đi trước danh từ không đếm được, như much time hoặc much money. Dùng chủ yếu trong câu phủ định và nghi vấn.",
+     "examples": [
+      {
+       "en": "We don't have much time.",
+       "vi": "Chúng tôi không có nhiều thời gian."
+      },
+      {
+       "en": "Do you have much money?",
+       "vi": "Bạn có nhiều tiền không?"
+      }
+     ]
+    },
+    {
+     "word": "something",
+     "pos": "pronoun",
+     "ipa": "ˈsʌmθɪŋ",
+     "meaningVi": "cái gì đó, điều gì đó",
+     "examples": [
+      {
+       "en": "Would you like something to drink?",
+       "vi": "Bạn có muốn thức uống gì không?"
+      },
+      {
+       "en": "I have something for you.",
+       "vi": "Tôi có cái này cho bạn."
+      }
+     ]
+    },
+    {
+     "word": "does",
+     "pos": "verb",
+     "ipa": "dʌz",
+     "meaningVi": "làm (dùng với he, she, it)",
+     "noteVi": "Dùng với he, she, it.",
+     "examples": [
+      {
+       "en": "She does her homework.",
+       "vi": "Cô ấy làm bài tập về nhà."
+      },
+      {
+       "en": "What does he do?",
+       "vi": "Anh ấy làm nghề gì?"
+      }
+     ]
+    },
+    {
+     "word": "back",
+     "pos": "adverb",
+     "ipa": "bæk",
+     "meaningVi": "quay lại",
+     "noteVi": "Đứng sau động từ: come back, go back.",
+     "examples": [
+      {
+       "en": "I'll be back within two hours.",
+       "vi": "Mình sẽ quay lại trong vòng 2 tiếng."
+      },
+      {
+       "en": "Do you want to go back?",
+       "vi": "Bạn có muốn quay trở lại không?"
+      }
+     ]
+    },
+    {
+     "word": "more",
+     "pos": "determiner",
+     "ipa": "mɔr",
+     "meaningVi": "nhiều hơn",
+     "noteVi": "Đứng trước danh từ, như more time hoặc more money.",
+     "examples": [
+      {
+       "en": "I wish we had more time.",
+       "vi": "Tôi ước gì chúng ta có thêm thời gian."
+      },
+      {
+       "en": "I'm going to save more money.",
+       "vi": "Tôi sẽ tiết kiệm thêm tiền."
+      }
+     ]
+    },
+    {
+     "word": "more",
+     "pos": "pronoun",
+     "ipa": "mɔr",
+     "meaningVi": "nhiều hơn (đứng một mình)",
+     "noteVi": "Dùng thay cho danh từ đã nhắc tới.",
+     "examples": [
+      {
+       "en": "Do you want more?",
+       "vi": "Bạn muốn thêm nữa không?"
+      },
+      {
+       "en": "I want one more.",
+       "vi": "Tôi muốn thêm một cái nữa."
+      }
+     ]
+    },
+    {
+     "word": "so",
+     "pos": "conjunction",
+     "ipa": "soʊ",
+     "meaningVi": "vậy nên; vì thế",
+     "noteVi": "Liên từ \"so\" nối hai ý: nguyên nhân rồi kết quả.",
+     "examples": [
+      {
+       "en": "It's important, so I'll do it.",
+       "vi": "Đó là một điều quan trọng, vậy nên tôi sẽ làm điều đó."
+      },
+      {
+       "en": "I was tired, so I went to bed.",
+       "vi": "Tôi mệt nên đi ngủ."
+      }
+     ]
+    },
+    {
+     "word": "than",
+     "pos": "conjunction",
+     "ipa": "ðæn",
+     "meaningVi": "hơn (so sánh)",
+     "noteVi": "Dùng trong so sánh: better than, more than.",
+     "examples": [
+      {
+       "en": "I like music better than sports.",
+       "vi": "Tôi thích âm nhạc hơn là thể thao."
+      },
+      {
+       "en": "There's nothing more expensive than love.",
+       "vi": "Không có gì đắt đỏ hơn tình yêu."
+      }
+     ]
+    },
+    {
+     "word": "than",
+     "pos": "preposition",
+     "ipa": "ðæn",
+     "meaningVi": "hơn (so sánh)",
+     "noteVi": "Đi với số đếm: more than ten (hơn mười).",
+     "examples": [
+      {
+       "en": "He was more than a king.",
+       "vi": "Anh ấy còn hơn cả vua."
+      },
+      {
+       "en": "I have more than ten books.",
+       "vi": "Tôi có hơn mười quyển sách."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 7,
+   "title": "Bài 7",
+   "cards": [
+    {
+     "word": "when",
+     "pos": "adverb",
+     "ipa": "wɛn",
+     "meaningVi": "khi nào (hỏi thời điểm)",
+     "noteVi": "Dùng để hỏi về thời gian: When...?",
+     "examples": [
+      {
+       "en": "When is the party?",
+       "vi": "Khi nào là bữa tiệc?"
+      },
+      {
+       "en": "When do you eat lunch?",
+       "vi": "Khi nào bạn ăn trưa?"
+      }
+     ]
+    },
+    {
+     "word": "when",
+     "pos": "conjunction",
+     "ipa": "wɛn",
+     "meaningVi": "khi; lúc",
+     "noteVi": "Nối hai vế câu để chỉ thời điểm.",
+     "examples": [
+      {
+       "en": "Call me when you are home.",
+       "vi": "Gọi tôi khi bạn về nhà."
+      },
+      {
+       "en": "I was happy when I saw you.",
+       "vi": "Tôi vui khi gặp bạn."
+      }
+     ]
+    },
+    {
+     "word": "anything",
+     "pos": "pronoun",
+     "ipa": "ˈɛniˌθɪŋ",
+     "meaningVi": "gì; thứ gì",
+     "noteVi": "Dùng trong câu hỏi, câu phủ định, hoặc câu khẳng định với nghĩa bất cứ thứ gì.",
+     "examples": [
+      {
+       "en": "Do you want anything to eat?",
+       "vi": "Bạn có muốn ăn gì không?"
+      },
+      {
+       "en": "I can eat anything but onions.",
+       "vi": "Tôi ăn gì cũng được, trừ hành tây ra."
+      }
+     ]
+    },
+    {
+     "word": "some",
+     "pos": "determiner",
+     "ipa": "sʌm",
+     "meaningVi": "một vài, một ít (đứng trước danh từ)",
+     "noteVi": "Dùng với danh từ không đếm được hoặc danh từ đếm được số nhiều.",
+     "examples": [
+      {
+       "en": "Could you give me some advice?",
+       "vi": "Bạn có thể cho tôi vài lời khuyên được không?"
+      },
+      {
+       "en": "I guess you'll need some help.",
+       "vi": "Tôi đoán là bạn sẽ cần giúp đỡ."
+      }
+     ]
+    },
+    {
+     "word": "some",
+     "pos": "pronoun",
+     "ipa": "sʌm",
+     "meaningVi": "một vài (thay cho danh từ)",
+     "noteVi": "Dùng khi không nhắc lại danh từ, ví dụ some of them.",
+     "examples": [
+      {
+       "en": "Some of them are bad.",
+       "vi": "Một vài cái trong số đó bị hỏng."
+      },
+      {
+       "en": "Can I have some?",
+       "vi": "Tôi lấy một ít được không?"
+      }
+     ]
+    },
+    {
+     "word": "right",
+     "pos": "adverb",
+     "ipa": "raɪt",
+     "meaningVi": "ngay; ngay lập tức",
+     "noteVi": "Trạng từ: \"right now\" là ngay bây giờ.",
+     "examples": [
+      {
+       "en": "He's in the hospital right now.",
+       "vi": "Hiện tại, anh ấy đang ở trong bệnh viện."
+      },
+      {
+       "en": "I'm going right now.",
+       "vi": "Tôi đi ngay bây giờ."
+      }
+     ]
+    },
+    {
+     "word": "as",
+     "pos": "preposition",
+     "ipa": "æz",
+     "meaningVi": "với vai trò; như",
+     "noteVi": "as + nghề: làm nghề gì.",
+     "examples": [
+      {
+       "en": "She works as a teacher.",
+       "vi": "Cô ấy làm giáo viên."
+      },
+      {
+       "en": "I worked as hard as possible.",
+       "vi": "Tôi đã làm việc chăm chỉ nhất có thể."
+      }
+     ]
+    },
+    {
+     "word": "thing",
+     "pos": "noun",
+     "ipa": "θɪŋ",
+     "meaningVi": "cái; điều; việc",
+     "noteVi": "Danh từ chung.",
+     "examples": [
+      {
+       "en": "I can't think of a thing.",
+       "vi": "Tôi không nghĩ ra được cái gì hết."
+      },
+      {
+       "en": "There are too many things to do!",
+       "vi": "Có nhiều thứ để làm quá!"
+      }
+     ]
+    },
+    {
+     "word": "any",
+     "pos": "determiner",
+     "ipa": "ˈɛni",
+     "meaningVi": "bất kỳ; nào",
+     "noteVi": "Thường dùng trong câu hỏi và câu phủ định.",
+     "examples": [
+      {
+       "en": "Do you have any further questions?",
+       "vi": "Bạn còn câu hỏi gì không?"
+      },
+      {
+       "en": "I do not want any money.",
+       "vi": "Tôi không cần tiền."
+      }
+     ]
+    },
+    {
+     "word": "any",
+     "pos": "pronoun",
+     "ipa": "ˈɛni",
+     "meaningVi": "cái nào; bất kỳ cái nào",
+     "noteVi": "Dùng thay cho danh từ đã nhắc.",
+     "examples": [
+      {
+       "en": "I don't like any of them.",
+       "vi": "Tôi không thích cái nào trong số chúng."
+      },
+      {
+       "en": "Do you want any?",
+       "vi": "Bạn có muốn cái nào không?"
+      }
+     ]
+    },
+    {
+     "word": "lot",
+     "pos": "adverb",
+     "ipa": "lɑt",
+     "meaningVi": "rất nhiều",
+     "noteVi": "A lot thường đứng cuối câu.",
+     "examples": [
+      {
+       "en": "I learned a lot from you.",
+       "vi": "Tôi đã học rất nhiều về bạn"
+      },
+      {
+       "en": "I like it a lot.",
+       "vi": "Tôi rất thích nó."
+      }
+     ]
+    },
+    {
+     "word": "lot",
+     "pos": "pronoun",
+     "ipa": "lɑt",
+     "meaningVi": "rất nhiều",
+     "examples": [
+      {
+       "en": "I know a lot.",
+       "vi": "Tôi biết rất nhiều."
+      },
+      {
+       "en": "Do you have a lot?",
+       "vi": "Bạn có nhiều không?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 8,
+   "title": "Bài 8",
+   "cards": [
+    {
+     "word": "again",
+     "pos": "adverb",
+     "ipa": "əˈɡeɪn",
+     "meaningVi": "lại; một lần nữa",
+     "noteVi": "Đặt sau động từ: see you again.",
+     "examples": [
+      {
+       "en": "I want to see you again.",
+       "vi": "Tôi muốn được gặp lại bạn thêm một lần nữa."
+      },
+      {
+       "en": "I don't want to move again.",
+       "vi": "Tớ không muốn chuyển chỗ nữa."
+      }
+     ]
+    },
+    {
+     "word": "way",
+     "pos": "noun",
+     "ipa": "weɪ",
+     "meaningVi": "cách; đường",
+     "examples": [
+      {
+       "en": "His way of speaking annoys me.",
+       "vi": "Cách anh ta nói chuyện khiến tôi cảm thấy khó chịu."
+      },
+      {
+       "en": "My team is on the way.",
+       "vi": "Đội của tôi đang trên đường đến."
+      }
+     ]
+    },
+    {
+     "word": "everything",
+     "pos": "pronoun",
+     "ipa": "ˈɛvriˌθɪŋ",
+     "meaningVi": "mọi thứ, tất cả",
+     "noteVi": "Luôn đi với động từ số ít: Everything is fine.",
+     "examples": [
+      {
+       "en": "Everything is all right at home.",
+       "vi": "Ở nhà thì mọi chuyện vẫn ổn."
+      },
+      {
+       "en": "I like everything here.",
+       "vi": "Tôi thích mọi thứ ở đây."
+      }
+     ]
+    },
+    {
+     "word": "money",
+     "pos": "noun",
+     "ipa": "ˈmʌni",
+     "meaningVi": "tiền",
+     "noteVi": "Không đếm được. Không nói a money.",
+     "examples": [
+      {
+       "en": "I'm going to save more money.",
+       "vi": "Tôi sẽ tiết kiệm thêm tiền."
+      },
+      {
+       "en": "I have no money with me.",
+       "vi": "Bây giờ tôi không mang theo tiền."
+      }
+     ]
+    },
+    {
+     "word": "only",
+     "pos": "adjective",
+     "ipa": "ˈoʊnli",
+     "meaningVi": "duy nhất",
+     "noteVi": "The only one là người hoặc vật duy nhất. Only đứng trước danh từ.",
+     "examples": [
+      {
+       "en": "She is the only child.",
+       "vi": "Cô ấy là con một."
+      },
+      {
+       "en": "He is my only friend.",
+       "vi": "Anh ấy là người bạn duy nhất của tôi."
+      }
+     ]
+    },
+    {
+     "word": "only",
+     "pos": "adverb",
+     "ipa": "ˈoʊnli",
+     "meaningVi": "chỉ",
+     "noteVi": "Đứng trước động từ hoặc trước cụm từ chỉ số lượng, như only once.",
+     "examples": [
+      {
+       "en": "I have only ten dollars.",
+       "vi": "Tôi chỉ có mười đô la."
+      },
+      {
+       "en": "I can only speak for myself.",
+       "vi": "Tôi chỉ có thể nói cho chính mình thôi."
+      }
+     ]
+    },
+    {
+     "word": "new",
+     "pos": "adjective",
+     "ipa": "nu",
+     "meaningVi": "mới",
+     "noteVi": "Đứng trước danh từ, không dùng a new.",
+     "examples": [
+      {
+       "en": "He showed off his new car.",
+       "vi": "Anh ấy đã khoe cái ô tô mới của mình."
+      },
+      {
+       "en": "You must be the new teacher.",
+       "vi": "Bạn hẳn là giáo viên mới."
+      }
+     ]
+    },
+    {
+     "word": "but",
+     "pos": "conjunction",
+     "ipa": "bʌt",
+     "meaningVi": "nhưng",
+     "noteVi": "Nối hai ý trái ngược; trong \"anything but onions\" nghĩa là \"trừ\".",
+     "examples": [
+      {
+       "en": "But it's almost half past eleven.",
+       "vi": "Nhưng mà bây giờ đã gần 11 giờ rưỡi rồi."
+      },
+      {
+       "en": "I can eat anything but onions.",
+       "vi": "Tôi ăn gì cũng được, trừ hành tây ra."
+      }
+     ]
+    },
+    {
+     "word": "off",
+     "pos": "adjective",
+     "ipa": "ɔf",
+     "meaningVi": "tắt; không hoạt động",
+     "noteVi": "Dùng cho đèn, máy, như The light is off.",
+     "examples": [
+      {
+       "en": "The TV is off.",
+       "vi": "Ti vi đang tắt."
+      },
+      {
+       "en": "Is the air conditioner off?",
+       "vi": "Máy lạnh có tắt không?"
+      }
+     ]
+    },
+    {
+     "word": "already",
+     "pos": "adverb",
+     "ipa": "ɔˈrɛdi",
+     "meaningVi": "đã... rồi",
+     "noteVi": "Đứng trước động từ chính: already done.",
+     "examples": [
+      {
+       "en": "He has already finished his homework.",
+       "vi": "Anh ấy đã làm xong bài tập về nhà."
+      },
+      {
+       "en": "I have already sold my car.",
+       "vi": "Tôi bán xe rồi."
+      }
+     ]
+    },
+    {
+     "word": "am",
+     "pos": "verb",
+     "ipa": "æm",
+     "meaningVi": "là; đang (đi với I)",
+     "noteVi": "I am = tôi là. Đi với I dùng am.",
+     "examples": [
+      {
+       "en": "You don't know who I am.",
+       "vi": "Bạn không biết tôi là ai"
+      },
+      {
+       "en": "I am disappointed in my son.",
+       "vi": "Tôi thất vọng về con trai tôi."
+      }
+     ]
+    },
+    {
+     "word": "start",
+     "pos": "noun",
+     "ipa": "stɑrt",
+     "meaningVi": "lúc bắt đầu; khởi đầu",
+     "noteVi": "Danh từ: the start (lúc bắt đầu).",
+     "examples": [
+      {
+       "en": "The start was slow.",
+       "vi": "Lúc bắt đầu thì chậm."
+      },
+      {
+       "en": "It was a good start.",
+       "vi": "Đó là một khởi đầu tốt."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 9,
+   "title": "Bài 9",
+   "cards": [
+    {
+     "word": "over",
+     "pos": "preposition",
+     "ipa": "ˈoʊvɝ",
+     "meaningVi": "qua; trên; hơn",
+     "noteVi": "\"Over 40\" nghĩa là hơn 40 tuổi; khi di chuyển, \"over\" nghĩa là qua.",
+     "examples": [
+      {
+       "en": "I think she's over 40 years old.",
+       "vi": "Tôi nghĩ là cô ấy đã ngoài 40 tuổi."
+      },
+      {
+       "en": "The bird flew over the house.",
+       "vi": "Con chim bay qua ngôi nhà."
+      }
+     ]
+    },
+    {
+     "word": "problem",
+     "pos": "noun",
+     "ipa": "ˈprɑbləm",
+     "meaningVi": "vấn đề, rắc rối",
+     "noteVi": "\"No problem\" nghĩa là không sao; \"have a problem\" là có vấn đề.",
+     "examples": [
+      {
+       "en": "The problem is far from easy.",
+       "vi": "Vấn đề đó hoàn toàn không hề đơn giản."
+      },
+      {
+       "en": "I understand you have a problem.",
+       "vi": "Tôi hiểu rằng bạn có một vấn đề."
+      }
+     ]
+    },
+    {
+     "word": "other",
+     "pos": "determiner",
+     "ipa": "ˈʌðɝ",
+     "meaningVi": "khác, còn lại",
+     "noteVi": "Đứng trước danh từ: other people (người khác), any other questions.",
+     "examples": [
+      {
+       "en": "Do you have any other questions?",
+       "vi": "Bạn còn câu hỏi nào khác không?"
+      },
+      {
+       "en": "Do you have other plans?",
+       "vi": "Bạn có kế hoạch khác không?"
+      }
+     ]
+    },
+    {
+     "word": "nothing",
+     "pos": "pronoun",
+     "ipa": "ˈnʌθɪŋ",
+     "meaningVi": "không có gì",
+     "noteVi": "Đại từ phủ định. Nothing else là không có gì khác.",
+     "examples": [
+      {
+       "en": "I have nothing better to do.",
+       "vi": "Tôi không có việc gì tốt hơn để làm."
+      },
+      {
+       "en": "I have nothing more to say.",
+       "vi": "Tôi không còn gì để nói nữa."
+      }
+     ]
+    },
+    {
+     "word": "change",
+     "pos": "noun",
+     "ipa": "tʃeɪndʒ",
+     "meaningVi": "sự thay đổi; tiền lẻ",
+     "noteVi": "\"Give change\" là đưa tiền lẻ khi trả tiền; \"change\" cũng là động từ.",
+     "examples": [
+      {
+       "en": "There was a big change in the city.",
+       "vi": "Thành phố đã có một sự thay đổi lớn."
+      },
+      {
+       "en": "Can you give me change for a dollar?",
+       "vi": "Bạn có thể đổi tiền lẻ cho tôi từ một đô la không?"
+      }
+     ]
+    },
+    {
+     "word": "down",
+     "pos": "adverb",
+     "ipa": "daʊn",
+     "meaningVi": "xuống",
+     "noteVi": "Ngược với 'up' (lên).",
+     "examples": [
+      {
+       "en": "I think you should sit down.",
+       "vi": "Tôi nghĩ bạn nên ngồi xuống."
+      },
+      {
+       "en": "The baby fell down and cried.",
+       "vi": "Đứa bé đã bị ngã xuống và khóc."
+      }
+     ]
+    },
+    {
+     "word": "both",
+     "pos": "adverb",
+     "ipa": "boʊθ",
+     "meaningVi": "cả hai (đứng trước động từ)",
+     "noteVi": "\"Both\" đứng sau chủ ngữ, trước động từ: \"They both work\".",
+     "examples": [
+      {
+       "en": "They both like pizza.",
+       "vi": "Cả hai họ đều thích pizza."
+      },
+      {
+       "en": "We both love music.",
+       "vi": "Cả hai chúng tôi đều yêu âm nhạc."
+      }
+     ]
+    },
+    {
+     "word": "both",
+     "pos": "determiner",
+     "ipa": "boʊθ",
+     "meaningVi": "cả hai (đi với danh từ số nhiều)",
+     "noteVi": "Đứng trước danh từ số nhiều: \"both girls\" (cả hai cô gái).",
+     "examples": [
+      {
+       "en": "Both girls have blue eyes.",
+       "vi": "Cả hai cô gái đều có đôi mắt xanh."
+      },
+      {
+       "en": "I love both cats and dogs.",
+       "vi": "Tôi thích cả chó lẫn mèo."
+      }
+     ]
+    },
+    {
+     "word": "both",
+     "pos": "pronoun",
+     "ipa": "boʊθ",
+     "meaningVi": "cả hai (người hoặc vật)",
+     "noteVi": "Dùng thay cho hai người hoặc hai vật đã nhắc tới.",
+     "examples": [
+      {
+       "en": "Both of them are very cute.",
+       "vi": "Cả hai đều rất dễ thương."
+      },
+      {
+       "en": "Both are good.",
+       "vi": "Cả hai đều tốt."
+      }
+     ]
+    },
+    {
+     "word": "every",
+     "pos": "determiner",
+     "ipa": "ˈɛvɝi",
+     "meaningVi": "mỗi",
+     "noteVi": "Every + danh từ số ít: every day (mỗi ngày).",
+     "examples": [
+      {
+       "en": "Do you come here every day?",
+       "vi": "Mỗi ngày bạn đều đến chỗ này à?"
+      },
+      {
+       "en": "My family goes skiing every winter.",
+       "vi": "Mùa đông nào gia đình tôi cũng đi trượt tuyết."
+      }
+     ]
+    },
+    {
+     "word": "these",
+     "pos": "determiner",
+     "ipa": "ðiz",
+     "meaningVi": "những... này (đứng trước danh từ)",
+     "noteVi": "Số nhiều của this.",
+     "examples": [
+      {
+       "en": "Let's try to answer these questions.",
+       "vi": "Hãy thử trả lời những câu hỏi này."
+      },
+      {
+       "en": "Why are these girls so mean?",
+       "vi": "Sao mấy cô gái này xấu tính vậy?"
+      }
+     ]
+    },
+    {
+     "word": "these",
+     "pos": "pronoun",
+     "ipa": "ðiz",
+     "meaningVi": "những cái này",
+     "noteVi": "Đứng một mình thay cho danh từ.",
+     "examples": [
+      {
+       "en": "Who did you make these for?",
+       "vi": "Bạn làm những cái này cho ai vậy?"
+      },
+      {
+       "en": "I like these.",
+       "vi": "Tôi thích những cái này."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 10,
+   "title": "Bài 10",
+   "cards": [
+    {
+     "word": "may",
+     "pos": "modal",
+     "ipa": "meɪ",
+     "meaningVi": "có thể; được phép",
+     "noteVi": "Động từ khuyết thiếu, không thêm -s. Dùng để xin phép lịch sự hoặc nói khả năng.",
+     "examples": [
+      {
+       "en": "May I ask about your family?",
+       "vi": "Tôi có thể hỏi về gia đình bạn được không?"
+      },
+      {
+       "en": "Visitors may not feed the animals.",
+       "vi": "Khách tham quan không được cho động vật ăn."
+      }
+     ]
+    },
+    {
+     "word": "must",
+     "pos": "modal",
+     "ipa": "mʌst",
+     "meaningVi": "phải; không được (phủ định)",
+     "noteVi": "Động từ khuyết thiếu, không thêm -s và không có to. Must not là cấm, không được.",
+     "examples": [
+      {
+       "en": "I must finish this work first.",
+       "vi": "Tôi phải làm xong công việc này trước."
+      },
+      {
+       "en": "You must not do it now.",
+       "vi": "Bạn không được làm điều đó bây giờ."
+      }
+     ]
+    },
+    {
+     "word": "open",
+     "pos": "adjective",
+     "ipa": "ˈoʊpən",
+     "meaningVi": "mở; đang mở",
+     "noteVi": "Tính từ, như the door is open là cửa đang mở.",
+     "examples": [
+      {
+       "en": "The store is open.",
+       "vi": "Cửa hàng đang mở cửa."
+      },
+      {
+       "en": "Try to keep your eyes open.",
+       "vi": "Cố mở mắt nhé."
+      }
+     ]
+    },
+    {
+     "word": "life",
+     "pos": "noun",
+     "ipa": "laɪf",
+     "meaningVi": "cuộc sống",
+     "examples": [
+      {
+       "en": "You can succeed in your life.",
+       "vi": "Bạn có thể thành công trong cuộc sống."
+      },
+      {
+       "en": "Life is good.",
+       "vi": "Cuộc sống thật tốt."
+      }
+     ]
+    },
+    {
+     "word": "else",
+     "pos": "adverb",
+     "ipa": "ɛls",
+     "meaningVi": "khác, nữa",
+     "noteVi": "Thường đi với what, who, nothing: What else? (Còn gì nữa?).",
+     "examples": [
+      {
+       "en": "What else do you want?",
+       "vi": "Bạn còn cần gì nữa?"
+      },
+      {
+       "en": "Nothing else, thanks.",
+       "vi": "Không cần gì khác, cảm ơn."
+      }
+     ]
+    },
+    {
+     "word": "remember",
+     "pos": "verb",
+     "ipa": "rɪˈmɛmbɝ",
+     "meaningVi": "nhớ, nhớ ra",
+     "noteVi": "\"Remember to + động từ\" là nhớ làm việc gì; \"remember + -ing\" là nhớ đã làm gì.",
+     "examples": [
+      {
+       "en": "Perhaps she doesn't remember my birthday.",
+       "vi": "Có lẽ cô ấy không nhớ sinh nhật tôi."
+      },
+      {
+       "en": "I don't remember what happened anymore.",
+       "vi": "Chuyện gì đã xảy ra, bây giờ tôi đã không còn nhớ được nữa rồi."
+      }
+     ]
+    },
+    {
+     "word": "often",
+     "pos": "adverb",
+     "ipa": "ˈɔfən",
+     "meaningVi": "thường xuyên",
+     "noteVi": "Đứng trước động từ thường, hoặc sau be. Very often là rất thường xuyên.",
+     "examples": [
+      {
+       "en": "People often complain about the weather.",
+       "vi": "Mọi người thường phàn nàn về thời tiết."
+      },
+      {
+       "en": "Teenagers often argue with their parents.",
+       "vi": "Thanh thiếu niên thường cãi nhau với cha mẹ."
+      }
+     ]
+    },
+    {
+     "word": "ready",
+     "pos": "adjective",
+     "ipa": "ˈrɛdi",
+     "meaningVi": "sẵn sàng",
+     "noteVi": "\"Get ready\" là chuẩn bị.",
+     "examples": [
+      {
+       "en": "I'll call you when dinner's ready.",
+       "vi": "Tôi sẽ gọi bạn khi bữa tối chuẩn bị xong."
+      },
+      {
+       "en": "Let's get ready for Saturday.",
+       "vi": "Chuẩn bị cho ngày thứ bảy nào."
+      }
+     ]
+    },
+    {
+     "word": "question",
+     "pos": "noun",
+     "ipa": "ˈkwɛstʃən",
+     "meaningVi": "câu hỏi",
+     "noteVi": "\"Ask a question\" là hỏi một câu hỏi.",
+     "examples": [
+      {
+       "en": "That question is easy to answer.",
+       "vi": "Câu hỏi đó dễ trả lời thôi."
+      },
+      {
+       "en": "I have a question.",
+       "vi": "Tôi có một câu hỏi."
+      }
+     ]
+    },
+    {
+     "word": "first",
+     "pos": "adjective",
+     "ipa": "fɝst",
+     "meaningVi": "đầu tiên, thứ nhất",
+     "noteVi": "Đứng trước danh từ: the first day (ngày đầu tiên).",
+     "examples": [
+      {
+       "en": "This is my first day.",
+       "vi": "Đây là ngày đầu tiên của tôi."
+      },
+      {
+       "en": "It was love at first sight.",
+       "vi": "Đó là tình yêu sét đánh."
+      }
+     ]
+    },
+    {
+     "word": "first",
+     "pos": "adverb",
+     "ipa": "fɝst",
+     "meaningVi": "trước tiên, đầu tiên",
+     "noteVi": "Dùng để nói thứ tự: First, ... (Trước tiên, ...).",
+     "examples": [
+      {
+       "en": "I must finish this work first.",
+       "vi": "Tôi phải làm xong công việc này trước."
+      },
+      {
+       "en": "First, wash your hands.",
+       "vi": "Trước tiên, hãy rửa tay."
+      }
+     ]
+    },
+    {
+     "word": "idea",
+     "pos": "noun",
+     "ipa": "aɪˈdiə",
+     "meaningVi": "ý tưởng; ý kiến",
+     "noteVi": "Idea là ý tưởng, đừng nhầm với ideal (lý tưởng).",
+     "examples": [
+      {
+       "en": "Your idea sounds like a good one.",
+       "vi": "Ý kiến của bạn nghe hay đấy."
+      },
+      {
+       "en": "I have a good idea.",
+       "vi": "Tôi có một ý tưởng hay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 11,
+   "title": "Bài 11",
+   "cards": [
+    {
+     "word": "or",
+     "pos": "conjunction",
+     "ipa": "ɔr",
+     "meaningVi": "hoặc, hay (nối hai lựa chọn)",
+     "noteVi": "Dùng để nối hai lựa chọn; câu hỏi thường có dạng \"A or B?\".",
+     "examples": [
+      {
+       "en": "Do you prefer tea or coffee?",
+       "vi": "Bạn thích trà hay cà phê hơn?"
+      },
+      {
+       "en": "I can stay or go.",
+       "vi": "Tôi có thể ở lại hoặc đi."
+      }
+     ]
+    },
+    {
+     "word": "mean",
+     "pos": "verb",
+     "ipa": "min",
+     "meaningVi": "có nghĩa là; ý là",
+     "noteVi": "Động từ dùng để hỏi và giải thích ý. Nghĩa xấu tính là tính từ, khác với nghĩa này.",
+     "examples": [
+      {
+       "en": "I don't know what you mean.",
+       "vi": "Tôi không biết ý của bạn là gì."
+      },
+      {
+       "en": "Do you see what I mean?",
+       "vi": "Bạn có hiểu ý của tôi không?"
+      }
+     ]
+    },
+    {
+     "word": "around",
+     "pos": "preposition",
+     "ipa": "əˈraʊnd",
+     "meaningVi": "quanh; khoảng (thời gian)",
+     "noteVi": "around + thời điểm: khoảng lúc nào đó.",
+     "examples": [
+      {
+       "en": "I'll be home around eight tonight.",
+       "vi": "Tôi sẽ về nhà vào khoảng tám giờ tối nay."
+      },
+      {
+       "en": "We sat around the table.",
+       "vi": "Chúng tôi ngồi quanh cái bàn."
+      }
+     ]
+    },
+    {
+     "word": "place",
+     "pos": "noun",
+     "ipa": "pleɪs",
+     "meaningVi": "nơi, chỗ",
+     "noteVi": "\"Take place\" là diễn ra; \"take the place of\" là thay thế.",
+     "examples": [
+      {
+       "en": "This is a nice place.",
+       "vi": "Đây là một nơi đẹp."
+      },
+      {
+       "en": "Cars took the place of bicycles.",
+       "vi": "Xe hơi đã thay thế xe đạp."
+      }
+     ]
+    },
+    {
+     "word": "those",
+     "pos": "determiner",
+     "ipa": "ðoʊz",
+     "meaningVi": "những... đó, kia (đứng trước danh từ số nhiều)",
+     "noteVi": "Dùng với danh từ số nhiều: those books.",
+     "examples": [
+      {
+       "en": "I like those shoes.",
+       "vi": "Tôi thích đôi giày đó."
+      },
+      {
+       "en": "Those cats are big.",
+       "vi": "Những con mèo kia to lắm."
+      }
+     ]
+    },
+    {
+     "word": "those",
+     "pos": "pronoun",
+     "ipa": "ðoʊz",
+     "meaningVi": "những cái đó, những cái kia (thay cho danh từ số nhiều)",
+     "examples": [
+      {
+       "en": "Are those yours?",
+       "vi": "Những cái kia là của bạn à?"
+      },
+      {
+       "en": "I want those, please.",
+       "vi": "Làm ơn cho tôi những cái đó."
+      }
+     ]
+    },
+    {
+     "word": "another",
+     "pos": "determiner",
+     "ipa": "əˈnʌðɝ",
+     "meaningVi": "một cái khác; thêm một",
+     "noteVi": "another + danh từ số ít: another day.",
+     "examples": [
+      {
+       "en": "Could you show me another one?",
+       "vi": "Bạn có thể cho tôi xem cái khác được không?"
+      },
+      {
+       "en": "I can't take another day off.",
+       "vi": "Tôi không thể nghỉ thêm một ngày nữa."
+      }
+     ]
+    },
+    {
+     "word": "almost",
+     "pos": "adverb",
+     "ipa": "ˈɔlˌmoʊst",
+     "meaningVi": "gần như; suýt",
+     "noteVi": "Đứng trước động từ hoặc số: almost done.",
+     "examples": [
+      {
+       "en": "But it's almost half past eleven.",
+       "vi": "Nhưng mà bây giờ đã gần 11 giờ rưỡi rồi."
+      },
+      {
+       "en": "Smile! The weekend is almost here.",
+       "vi": "Cười lên nào! Gần đến cuối tuần rồi."
+      }
+     ]
+    },
+    {
+     "word": "phone",
+     "pos": "noun",
+     "ipa": "foʊn",
+     "meaningVi": "điện thoại",
+     "noteVi": "Ở Mỹ thường nói \"phone\" hoặc \"cell phone\".",
+     "examples": [
+      {
+       "en": "May I have your phone number?",
+       "vi": "tôi có thể có số điện thoại của bạn không?"
+      },
+      {
+       "en": "I am looking for my phone.",
+       "vi": "Tôi đang tìm điện thoại của tôi."
+      }
+     ]
+    },
+    {
+     "word": "each",
+     "pos": "determiner",
+     "ipa": "itʃ",
+     "meaningVi": "mỗi",
+     "noteVi": "'Each other' nghĩa là nhau: 'We know each other.'",
+     "examples": [
+      {
+       "en": "Each student has a book.",
+       "vi": "Mỗi học sinh có một quyển sách."
+      },
+      {
+       "en": "Each day I walk to school.",
+       "vi": "Mỗi ngày tôi đi bộ đến trường."
+      }
+     ]
+    },
+    {
+     "word": "each",
+     "pos": "pronoun",
+     "ipa": "itʃ",
+     "meaningVi": "mỗi, mỗi người, mỗi cái",
+     "noteVi": "Each + danh từ số ít: each day (mỗi ngày).",
+     "examples": [
+      {
+       "en": "Each child gets one apple.",
+       "vi": "Mỗi đứa trẻ được một quả táo."
+      },
+      {
+       "en": "Each of us has a book.",
+       "vi": "Mỗi người trong chúng tôi có một quyển sách."
+      }
+     ]
+    },
+    {
+     "word": "word",
+     "pos": "noun",
+     "ipa": "wɝd",
+     "meaningVi": "từ",
+     "examples": [
+      {
+       "en": "What is this word?",
+       "vi": "Từ này là gì?"
+      },
+      {
+       "en": "I learn a new word.",
+       "vi": "Tôi học một từ mới."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 12,
+   "title": "Bài 12",
+   "cards": [
+    {
+     "word": "yourself",
+     "pos": "pronoun",
+     "ipa": "jɔrˈsɛlf",
+     "meaningVi": "chính bạn; tự bạn",
+     "examples": [
+      {
+       "en": "Do it yourself.",
+       "vi": "Tự làm đi."
+      },
+      {
+       "en": "Take care of yourself.",
+       "vi": "Hãy chăm sóc bản thân."
+      }
+     ]
+    },
+    {
+     "word": "hat",
+     "pos": "noun",
+     "ipa": "hæt",
+     "meaningVi": "cái mũ",
+     "noteVi": "Đội mũ là \"wear a hat\".",
+     "examples": [
+      {
+       "en": "She was wearing a black hat.",
+       "vi": "Cô ấy đang đội một chiếc mũ đen."
+      },
+      {
+       "en": "How much for this red hat?",
+       "vi": "Cái mũ đỏ này bao nhiêu tiền?"
+      }
+     ]
+    },
+    {
+     "word": "which",
+     "pos": "determiner",
+     "ipa": "wɪtʃ",
+     "meaningVi": "nào (trong các lựa chọn)",
+     "noteVi": "Đứng trước danh từ khi có nhiều lựa chọn.",
+     "examples": [
+      {
+       "en": "Which bus goes to the park?",
+       "vi": "Xe buýt nào đi công viên?"
+      },
+      {
+       "en": "Which color do you like?",
+       "vi": "Bạn thích màu nào?"
+      }
+     ]
+    },
+    {
+     "word": "which",
+     "pos": "pronoun",
+     "ipa": "wɪtʃ",
+     "meaningVi": "cái nào (trong các lựa chọn)",
+     "noteVi": "Dùng khi hỏi chọn một trong vài thứ.",
+     "examples": [
+      {
+       "en": "Which is your bag?",
+       "vi": "Cái nào là túi của bạn?"
+      },
+      {
+       "en": "Which do you want, tea or coffee?",
+       "vi": "Bạn muốn cái nào, trà hay cà phê?"
+      }
+     ]
+    },
+    {
+     "word": "maybe",
+     "pos": "adverb",
+     "ipa": "ˈmeɪbi",
+     "meaningVi": "có lẽ",
+     "noteVi": "Dùng để nói điều chưa chắc chắn. Maybe là một từ. May be là hai từ và là động từ.",
+     "examples": [
+      {
+       "en": "Maybe you should ask him.",
+       "vi": "Có lẽ bạn nên hỏi anh ấy."
+      },
+      {
+       "en": "Maybe I just need some time alone.",
+       "vi": "Có lẽ tôi chỉ cần ở một mình một lúc."
+      }
+     ]
+    },
+    {
+     "word": "letter",
+     "pos": "noun",
+     "ipa": "ˈlɛtɝ",
+     "meaningVi": "bức thư; chữ cái",
+     "noteVi": "Letter cũng là chữ cái: a, b, c.",
+     "examples": [
+      {
+       "en": "I have to write a letter.",
+       "vi": "Tôi phải viết một bức thư."
+      },
+      {
+       "en": "He wrote me a love letter.",
+       "vi": "Anh ấy viết cho tôi một bức thư tình."
+      }
+     ]
+    },
+    {
+     "word": "OK",
+     "pos": "adjective",
+     "ipa": "ˈoʊˈkeɪ",
+     "meaningVi": "ổn; được",
+     "noteVi": "Dùng khi đồng ý hoặc nói tình trạng ổn. Có thể viết OK hoặc okay.",
+     "examples": [
+      {
+       "en": "She seems OK now.",
+       "vi": "Bây giờ cô ấy có vẻ ổn."
+      },
+      {
+       "en": "Are you OK?",
+       "vi": "Bạn ổn không?"
+      }
+     ]
+    },
+    {
+     "word": "most",
+     "pos": "determiner",
+     "ipa": "moʊst",
+     "meaningVi": "nhất; hầu hết",
+     "noteVi": "Dùng the most với tính từ dài để chỉ mức cao nhất. Most people là hầu hết mọi người.",
+     "examples": [
+      {
+       "en": "Which language is the most difficult?",
+       "vi": "Ngôn ngữ nào khó nhất?"
+      },
+      {
+       "en": "What is the most important difference?",
+       "vi": "Sự khác biệt quan trọng nhất là gì?"
+      }
+     ]
+    },
+    {
+     "word": "once",
+     "pos": "adverb",
+     "ipa": "wʌns",
+     "meaningVi": "một lần",
+     "noteVi": "Once a year là mỗi năm một lần. At once là ngay lập tức, khác nghĩa.",
+     "examples": [
+      {
+       "en": "We get together once a year.",
+       "vi": "Chúng tôi gặp nhau mỗi năm một lần."
+      },
+      {
+       "en": "They must come here at once.",
+       "vi": "Họ phải đến đây ngay."
+      }
+     ]
+    },
+    {
+     "word": "matter",
+     "pos": "noun",
+     "ipa": "ˈmætɝ",
+     "meaningVi": "vấn đề; chuyện",
+     "noteVi": "Hỏi “có chuyện gì?” bằng What's the matter? Động từ “matter” nghĩa là quan trọng.",
+     "examples": [
+      {
+       "en": "Let's discuss the matter here.",
+       "vi": "Chúng ta hãy cùng thảo luận vấn đề ở đây."
+      },
+      {
+       "en": "What's the matter?",
+       "vi": "Có chuyện gì vậy?"
+      }
+     ]
+    },
+    {
+     "word": "shoe",
+     "pos": "noun",
+     "ipa": "ʃu",
+     "meaningVi": "giày",
+     "examples": [
+      {
+       "en": "I bought a pair of shoes.",
+       "vi": "Tôi đã mua một đôi giày."
+      },
+      {
+       "en": "The shoes are worn out.",
+       "vi": "Đôi giày đã sờn cũ."
+      }
+     ]
+    },
+    {
+     "word": "light",
+     "pos": "noun",
+     "ipa": "laɪt",
+     "meaningVi": "ánh sáng; đèn",
+     "examples": [
+      {
+       "en": "We saw a light far away.",
+       "vi": "Chúng tôi đã nhìn thấy ánh sáng ở cách xa."
+      },
+      {
+       "en": "The traffic light changed to red.",
+       "vi": "Đèn giao thông chuyển sang màu đỏ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 13,
+   "title": "Bài 13",
+   "cards": [
+    {
+     "word": "behind",
+     "pos": "adverb",
+     "ipa": "bɪˈhaɪnd",
+     "meaningVi": "phía sau",
+     "noteVi": "Đứng một mình, không có danh từ theo sau.",
+     "examples": [
+      {
+       "en": "It's probably best you stay behind.",
+       "vi": "Có lẽ tốt nhất là bạn nên ở lại."
+      },
+      {
+       "en": "I heard my name called from behind.",
+       "vi": "Tôi nghe thấy tên mình được gọi từ phía sau."
+      }
+     ]
+    },
+    {
+     "word": "behind",
+     "pos": "preposition",
+     "ipa": "bɪˈhaɪnd",
+     "meaningVi": "đằng sau",
+     "noteVi": "behind + danh từ.",
+     "examples": [
+      {
+       "en": "Her house is behind my house.",
+       "vi": "Nhà cô ấy ở đằng sau nhà tôi."
+      },
+      {
+       "en": "The sun hid behind the clouds.",
+       "vi": "Mặt trời bị đám mây che khuất."
+      }
+     ]
+    },
+    {
+     "word": "because",
+     "pos": "conjunction",
+     "ipa": "bɪˈkɑz",
+     "meaningVi": "bởi vì",
+     "noteVi": "Nối hai vế của câu.",
+     "examples": [
+      {
+       "en": "I stayed indoors because it rained.",
+       "vi": "Tôi ở trong nhà vì trời mưa."
+      },
+      {
+       "en": "My head hurts because I'm sick.",
+       "vi": "Đầu tôi nhức vì tôi bị ốm."
+      }
+     ]
+    },
+    {
+     "word": "reason",
+     "pos": "noun",
+     "ipa": "ˈrizən",
+     "meaningVi": "lý do",
+     "noteVi": "\"For that reason\" nghĩa là vì lý do đó.",
+     "examples": [
+      {
+       "en": "You have no reason to complain.",
+       "vi": "Bạn không có lý do gì để phàn nàn cả."
+      },
+      {
+       "en": "For that reason, she lost her job.",
+       "vi": "Vì lí do đó, cô ấy mất việc."
+      }
+     ]
+    },
+    {
+     "word": "dress",
+     "pos": "noun",
+     "ipa": "drɛs",
+     "meaningVi": "váy, đầm",
+     "noteVi": "'Skirt' là chân váy.",
+     "examples": [
+      {
+       "en": "She is in a green dress.",
+       "vi": "Cô ấy đang mặc một cái váy màu xanh lục."
+      },
+      {
+       "en": "I'd like to try this dress on.",
+       "vi": "Tôi muốn mặc thử chiếc váy này."
+      }
+     ]
+    },
+    {
+     "word": "smoke",
+     "pos": "noun",
+     "ipa": "smoʊk",
+     "meaningVi": "khói",
+     "noteVi": "Động từ \"smoke\" là hút thuốc.",
+     "examples": [
+      {
+       "en": "There is smoke in the kitchen.",
+       "vi": "Có khói trong bếp."
+      },
+      {
+       "en": "Smoke is bad for your lungs.",
+       "vi": "Khói có hại cho phổi."
+      }
+     ]
+    },
+    {
+     "word": "cloth",
+     "pos": "noun",
+     "ipa": "klɔθ",
+     "meaningVi": "vải (chất liệu)",
+     "noteVi": "Không nhầm với 'clothes' (quần áo).",
+     "examples": [
+      {
+       "en": "I bought many types of cloth.",
+       "vi": "Tôi đã mua nhiều loại vải."
+      },
+      {
+       "en": "This shirt is made of cloth.",
+       "vi": "Cái áo sơ mi này làm bằng vải."
+      }
+     ]
+    },
+    {
+     "word": "become",
+     "pos": "verb",
+     "ipa": "bɪˈkʌm",
+     "meaningVi": "trở thành",
+     "noteVi": "become + danh từ hoặc tính từ.",
+     "examples": [
+      {
+       "en": "I've decided to become a teacher.",
+       "vi": "Tôi đã quyết định trở thành một giáo viên."
+      },
+      {
+       "en": "Now everything has become clear.",
+       "vi": "Giờ thì mọi thứ đã trở nên rõ ràng."
+      }
+     ]
+    },
+    {
+     "word": "clothes",
+     "pos": "noun",
+     "ipa": "kloʊðz",
+     "meaningVi": "quần áo",
+     "noteVi": "Chỉ dùng dạng số nhiều 'clothes'; 'cloth' là vải.",
+     "examples": [
+      {
+       "en": "Where do you buy clothes?",
+       "vi": "Bạn mua quần áo ở đâu?"
+      },
+      {
+       "en": "This market sells very cheap clothes.",
+       "vi": "Chợ này bán quần áo rất rẻ."
+      }
+     ]
+    },
+    {
+     "word": "news",
+     "pos": "noun",
+     "ipa": "nuz",
+     "meaningVi": "tin tức",
+     "noteVi": "Không đếm được. Không nói a news. Muốn nói một tin dùng a piece of news.",
+     "examples": [
+      {
+       "en": "Does anybody have any good news?",
+       "vi": "Ai có tin gì tốt không?"
+      },
+      {
+       "en": "The news made him happy.",
+       "vi": "Tin đó khiến anh ấy vui."
+      }
+     ]
+    },
+    {
+     "word": "under",
+     "pos": "preposition",
+     "ipa": "ˈʌndɝ",
+     "meaningVi": "dưới",
+     "examples": [
+      {
+       "en": "There's a cat under the desk.",
+       "vi": "Có con mèo dưới gầm bàn."
+      },
+      {
+       "en": "The ball rolled under the sofa.",
+       "vi": "Quả bóng lăn xuống gầm cái ghế sofa."
+      }
+     ]
+    },
+    {
+     "word": "inside",
+     "pos": "preposition",
+     "ipa": "ˈɪnˌsaɪd",
+     "meaningVi": "bên trong; ở trong",
+     "noteVi": "Inside là bên trong.",
+     "examples": [
+      {
+       "en": "Don't wear your shoes inside the house.",
+       "vi": "Đừng mang giày vào trong nhà."
+      },
+      {
+       "en": "The cat is inside the box.",
+       "vi": "Con mèo ở bên trong cái hộp."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 14,
+   "title": "Bài 14",
+   "cards": [
+    {
+     "word": "point",
+     "pos": "noun",
+     "ipa": "pɔɪnt",
+     "meaningVi": "điểm; ý chính; mục đích",
+     "noteVi": "\"What's the point?\" nghĩa là để làm gì?",
+     "examples": [
+      {
+       "en": "What's the point of studying?",
+       "vi": "Học hành để làm gì?"
+      },
+      {
+       "en": "That's a good point.",
+       "vi": "Đó là một ý hay."
+      }
+     ]
+    },
+    {
+     "word": "bag",
+     "pos": "noun",
+     "ipa": "bæɡ",
+     "meaningVi": "cái túi; cái cặp",
+     "examples": [
+      {
+       "en": "She filled her bag with apples.",
+       "vi": "Cô ấy cho đầy táo vào túi."
+      },
+      {
+       "en": "One person is holding a bag.",
+       "vi": "Một người đang cầm một chiếc túi."
+      }
+     ]
+    },
+    {
+     "word": "either",
+     "pos": "adverb",
+     "ipa": "ˈaɪðɝ",
+     "meaningVi": "cũng không (dùng trong câu phủ định)",
+     "noteVi": "Đặt ở cuối câu phủ định, giống too trong câu khẳng định.",
+     "examples": [
+      {
+       "en": "I can't explain it either.",
+       "vi": "Tôi cũng không giải thích được."
+      },
+      {
+       "en": "I don't like it either.",
+       "vi": "Tôi cũng không thích nó."
+      }
+     ]
+    },
+    {
+     "word": "also",
+     "pos": "adverb",
+     "ipa": "ˈɔlsoʊ",
+     "meaningVi": "cũng",
+     "noteVi": "Đứng trước động từ thường: also have.",
+     "examples": [
+      {
+       "en": "I also have a black dog.",
+       "vi": "Tôi cũng có một con chó đen."
+      },
+      {
+       "en": "Are you also afraid of getting sick?",
+       "vi": "Bạn cũng sợ bị bệnh à?"
+      }
+     ]
+    },
+    {
+     "word": "rule",
+     "pos": "noun",
+     "ipa": "rul",
+     "meaningVi": "quy tắc; luật",
+     "examples": [
+      {
+       "en": "Follow the rules.",
+       "vi": "Làm theo các quy tắc."
+      },
+      {
+       "en": "He broke the rules.",
+       "vi": "Anh ta đã phạm luật."
+      }
+     ]
+    },
+    {
+     "word": "yours",
+     "pos": "pronoun",
+     "ipa": "jɔrz",
+     "meaningVi": "của bạn",
+     "noteVi": "Đứng một mình, thay cho danh từ đã nói.",
+     "examples": [
+      {
+       "en": "This pen is yours.",
+       "vi": "Cây bút này là của bạn."
+      },
+      {
+       "en": "Is this bag yours?",
+       "vi": "Cái túi này là của bạn à?"
+      }
+     ]
+    },
+    {
+     "word": "glasses",
+     "pos": "noun",
+     "ipa": "ˈɡlæsəz",
+     "meaningVi": "kính mắt",
+     "noteVi": "Luôn ở dạng số nhiều: glasses.",
+     "examples": [
+      {
+       "en": "I need my glasses to read",
+       "vi": "Tôi cần kính để đọc."
+      },
+      {
+       "en": "I can't see well without my glasses.",
+       "vi": "Tôi không thể nhìn rõ nếu không có kính."
+      }
+     ]
+    },
+    {
+     "word": "message",
+     "pos": "noun",
+     "ipa": "ˈmɛsədʒ",
+     "meaningVi": "tin nhắn; lời nhắn",
+     "noteVi": "Dùng cho tin nhắn điện tử hoặc lời nhắn nói. Gửi tin: send a message.",
+     "examples": [
+      {
+       "en": "Send me a private message.",
+       "vi": "Gửi tin nhắn riêng cho tôi."
+      },
+      {
+       "en": "Tom left a message, but Mary didn't call back.",
+       "vi": "Tom đã để lại lời nhắn nhưng Mary vẫn không gọi lại."
+      }
+     ]
+    },
+    {
+     "word": "dollar",
+     "pos": "noun",
+     "ipa": "ˈdɑlɝ",
+     "meaningVi": "đô la",
+     "noteVi": "Viết tắt là $; sau số lớn hơn một dùng 'dollars'.",
+     "examples": [
+      {
+       "en": "I paid him five dollars.",
+       "vi": "Tôi thanh toán cho anh ấy năm đô la."
+      },
+      {
+       "en": "This book costs five dollars.",
+       "vi": "Quyển sách này giá năm đô la."
+      }
+     ]
+    },
+    {
+     "word": "coat",
+     "pos": "noun",
+     "ipa": "koʊt",
+     "meaningVi": "áo khoác",
+     "examples": [
+      {
+       "en": "Tom was wearing a blue coat.",
+       "vi": "Tom đang mặc một chiếc áo khoác màu xanh dương."
+      },
+      {
+       "en": "I need a warm coat.",
+       "vi": "Tôi cần một cái áo khoác ấm."
+      }
+     ]
+    },
+    {
+     "word": "yes",
+     "pos": "adverb",
+     "ipa": "jɛs",
+     "meaningVi": "vâng; có; đúng",
+     "noteVi": "Dùng để trả lời đồng ý.",
+     "examples": [
+      {
+       "en": "Yes, I can.",
+       "vi": "Vâng, tôi làm được."
+      },
+      {
+       "en": "Do you like tea? Yes.",
+       "vi": "Bạn có thích trà không? Có."
+      }
+     ]
+    },
+    {
+     "word": "shirt",
+     "pos": "noun",
+     "ipa": "ʃɝt",
+     "meaningVi": "áo sơ mi; áo",
+     "noteVi": "\"Shirt\" là áo nói chung, không chỉ áo phông.",
+     "examples": [
+      {
+       "en": "I'm going to change my shirt.",
+       "vi": "Tôi sẽ thay áo khác."
+      },
+      {
+       "en": "My shirt is all dirty now.",
+       "vi": "Áo của tôi bẩn hết rồi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 15,
+   "title": "Bài 15",
+   "cards": [
+    {
+     "word": "side",
+     "pos": "noun",
+     "ipa": "saɪd",
+     "meaningVi": "bên; phía; cạnh",
+     "examples": [
+      {
+       "en": "He sat down by my side.",
+       "vi": "Anh ấy đã ngồi cạnh tôi."
+      },
+      {
+       "en": "Don't pretend that you're on my side.",
+       "vi": "Đừng giả vờ như bạn đứng về phía tôi."
+      }
+     ]
+    },
+    {
+     "word": "smell",
+     "pos": "noun",
+     "ipa": "smɛl",
+     "meaningVi": "mùi",
+     "examples": [
+      {
+       "en": "This fruit has an unpleasant smell.",
+       "vi": "Loại trái cây này có mùi khó ngửi."
+      },
+      {
+       "en": "It has a strong smell.",
+       "vi": "Nó có mùi nồng."
+      }
+     ]
+    },
+    {
+     "word": "list",
+     "pos": "noun",
+     "ipa": "lɪst",
+     "meaningVi": "danh sách",
+     "examples": [
+      {
+       "en": "Help me make a list.",
+       "vi": "Hãy giúp tôi tạo một danh sách."
+      },
+      {
+       "en": "The list is short.",
+       "vi": "Danh sách này ngắn."
+      }
+     ]
+    },
+    {
+     "word": "smoking",
+     "pos": "noun",
+     "ipa": "ˈsmoʊkɪŋ",
+     "meaningVi": "việc hút thuốc",
+     "examples": [
+      {
+       "en": "Smoking is harmful for your health.",
+       "vi": "Hút thuốc có hại cho sức khỏe."
+      },
+      {
+       "en": "You should give up smoking.",
+       "vi": "Bạn nên bỏ hút thuốc đi."
+      }
+     ]
+    },
+    {
+     "word": "card",
+     "pos": "noun",
+     "ipa": "kɑrd",
+     "meaningVi": "thẻ; quân bài",
+     "noteVi": "Thẻ tín dụng là \"credit card\"; bài chơi là \"cards\".",
+     "examples": [
+      {
+       "en": "Do you like to play cards?",
+       "vi": "Bạn có thích chơi bài không?"
+      },
+      {
+       "en": "Give me your credit card.",
+       "vi": "Đưa tôi thẻ tín dụng của bạn."
+      }
+     ]
+    },
+    {
+     "word": "line",
+     "pos": "noun",
+     "ipa": "laɪn",
+     "meaningVi": "hàng; dòng",
+     "examples": [
+      {
+       "en": "Many people were waiting in line.",
+       "vi": "Nhiều người đang xếp hàng chờ."
+      },
+      {
+       "en": "Please stand in line.",
+       "vi": "Xin hãy đứng vào hàng."
+      }
+     ]
+    },
+    {
+     "word": "price",
+     "pos": "noun",
+     "ipa": "praɪs",
+     "meaningVi": "giá",
+     "noteVi": "\"What's the price?\" nghĩa là giá bao nhiêu? Số nhiều là prices.",
+     "examples": [
+      {
+       "en": "Prices are going up.",
+       "vi": "Vật giá đang tăng."
+      },
+      {
+       "en": "That's a good price.",
+       "vi": "Giá tốt đấy."
+      }
+     ]
+    },
+    {
+     "word": "between",
+     "pos": "preposition",
+     "ipa": "bɪˈtwin",
+     "meaningVi": "giữa (hai người hoặc hai vật)",
+     "noteVi": "Dùng cho hai người hoặc hai vật; từ ba trở lên dùng \"among\".",
+     "examples": [
+      {
+       "en": "What's the difference between these two words?",
+       "vi": "Hai từ này khác nhau ở đâu?"
+      },
+      {
+       "en": "Please choose between this one and that one.",
+       "vi": "Hãy chọn giữa cái này và cái kia."
+      }
+     ]
+    },
+    {
+     "word": "sign",
+     "pos": "noun",
+     "ipa": "saɪn",
+     "meaningVi": "biển báo; dấu hiệu",
+     "examples": [
+      {
+       "en": "What does this road sign mean?",
+       "vi": "Biển báo giao thông này có ý nghĩa gì?"
+      },
+      {
+       "en": "Didn't you read the sign?",
+       "vi": "Bạn không đọc biển báo à?"
+      }
+     ]
+    },
+    {
+     "word": "noise",
+     "pos": "noun",
+     "ipa": "nɔɪz",
+     "meaningVi": "tiếng ồn",
+     "noteVi": "Không đếm được. Make noise là làm ồn.",
+     "examples": [
+      {
+       "en": "We can't sleep because of the noise.",
+       "vi": "Chúng tôi không ngủ được vì ồn quá."
+      },
+      {
+       "en": "Don't make noise.",
+       "vi": "Đừng làm ồn."
+      }
+     ]
+    },
+    {
+     "word": "awake",
+     "pos": "adjective",
+     "ipa": "əˈweɪk",
+     "meaningVi": "tỉnh; chưa ngủ",
+     "noteVi": "Dùng với be: is awake.",
+     "examples": [
+      {
+       "en": "I was awake most of last night.",
+       "vi": "Tôi gần như thức trắng cả đêm qua."
+      },
+      {
+       "en": "Is Tom awake yet?",
+       "vi": "Tom dậy chưa?"
+      }
+     ]
+    },
+    {
+     "word": "difference",
+     "pos": "noun",
+     "ipa": "ˈdɪfɝəns",
+     "meaningVi": "sự khác nhau",
+     "noteVi": "Đi với 'between' (giữa).",
+     "examples": [
+      {
+       "en": "What's the difference between these two words?",
+       "vi": "Hai từ này khác nhau ở đâu?"
+      },
+      {
+       "en": "There is a big difference.",
+       "vi": "Có một sự khác biệt lớn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 16,
+   "title": "Bài 16",
+   "cards": [
+    {
+     "word": "case",
+     "pos": "noun",
+     "ipa": "keɪs",
+     "meaningVi": "trường hợp; vụ án",
+     "noteVi": "\"In case\" là \"phòng khi\" (liên từ), khác nghĩa danh từ này.",
+     "examples": [
+      {
+       "en": "I'm working on another case.",
+       "vi": "Tôi đang điều tra vụ án khác."
+      },
+      {
+       "en": "In this case, I agree with you.",
+       "vi": "Trong trường hợp này, tôi đồng ý với bạn."
+      }
+     ]
+    },
+    {
+     "word": "piece",
+     "pos": "noun",
+     "ipa": "pis",
+     "meaningVi": "miếng, mẩu, tờ",
+     "noteVi": "Dùng \"a piece of\" với danh từ không đếm được: a piece of cake, a piece of paper.",
+     "examples": [
+      {
+       "en": "I want a piece of candy.",
+       "vi": "Tôi muốn một miếng kẹo."
+      },
+      {
+       "en": "Does anyone want another piece of cake?",
+       "vi": "Có ai muốn một miếng bánh khác không?"
+      }
+     ]
+    },
+    {
+     "word": "information",
+     "pos": "noun",
+     "ipa": "ˌɪnfɝˈmeɪʃən",
+     "meaningVi": "thông tin",
+     "noteVi": "Không đếm được: nói some information, không nói an information.",
+     "examples": [
+      {
+       "en": "Is this information true?",
+       "vi": "Thông tin này có đúng không?"
+      },
+      {
+       "en": "I need more information.",
+       "vi": "Tôi cần thêm thông tin."
+      }
+     ]
+    },
+    {
+     "word": "address",
+     "pos": "noun",
+     "ipa": "ˈæˌdrɛs",
+     "meaningVi": "địa chỉ",
+     "examples": [
+      {
+       "en": "Fill in your name and address.",
+       "vi": "Điền tên và địa chỉ của bạn vào."
+      },
+      {
+       "en": "I changed my address last month.",
+       "vi": "Tôi đã thay đổi địa chỉ của tôi vào tháng trước."
+      }
+     ]
+    },
+    {
+     "word": "newspaper",
+     "pos": "noun",
+     "ipa": "ˈnuzˌpeɪpɝ",
+     "meaningVi": "tờ báo",
+     "noteVi": "Đếm được: a newspaper, two newspapers.",
+     "examples": [
+      {
+       "en": "I read the newspaper every day.",
+       "vi": "Tôi đọc báo mỗi ngày."
+      },
+      {
+       "en": "I'm reading a big newspaper.",
+       "vi": "Tôi đang đọc một tờ báo lớn."
+      }
+     ]
+    },
+    {
+     "word": "jacket",
+     "pos": "noun",
+     "ipa": "ˈdʒækət",
+     "meaningVi": "áo khoác",
+     "examples": [
+      {
+       "en": "I haven't put on the jacket yet.",
+       "vi": "Tôi chưa mặc áo khoác vào."
+      },
+      {
+       "en": "This jacket is warm.",
+       "vi": "Chiếc áo khoác này rất ấm."
+      }
+     ]
+    },
+    {
+     "word": "pocket",
+     "pos": "noun",
+     "ipa": "ˈpɑkət",
+     "meaningVi": "túi (quần áo)",
+     "noteVi": "\"Pocket money\" là tiền tiêu vặt.",
+     "examples": [
+      {
+       "en": "Tom fished through his pockets for his keys.",
+       "vi": "Tom lục trong các túi để tìm chìa khóa."
+      },
+      {
+       "en": "Put your phone in your pocket.",
+       "vi": "Hãy cất điện thoại vào túi."
+      }
+     ]
+    },
+    {
+     "word": "pair",
+     "pos": "noun",
+     "ipa": "pɛr",
+     "meaningVi": "đôi, cặp",
+     "noteVi": "\"A pair of shoes\" là một đôi giày; dùng cho giày, găng tay, quần.",
+     "examples": [
+      {
+       "en": "I bought a pair of shoes.",
+       "vi": "Tôi đã mua một đôi giày."
+      },
+      {
+       "en": "I bought a new pair of gloves.",
+       "vi": "Tôi đã mua một đôi găng tay mới."
+      }
+     ]
+    },
+    {
+     "word": "type",
+     "pos": "noun",
+     "ipa": "taɪp",
+     "meaningVi": "loại",
+     "examples": [
+      {
+       "en": "It's a type of apple.",
+       "vi": "Nó là một loại táo."
+      },
+      {
+       "en": "I bought many types of cloth.",
+       "vi": "Tôi đã mua nhiều loại vải."
+      }
+     ]
+    },
+    {
+     "word": "ghost",
+     "pos": "noun",
+     "ipa": "ɡoʊst",
+     "meaningVi": "ma; hồn ma",
+     "noteVi": "Danh từ đếm được: a ghost, ghosts.",
+     "examples": [
+      {
+       "en": "I don't believe that ghosts exist.",
+       "vi": "Tôi không tin là có ma."
+      },
+      {
+       "en": "Please tell me a ghost story.",
+       "vi": "Hãy kể cho tôi nghe một câu chuyện ma."
+      }
+     ]
+    },
+    {
+     "word": "its",
+     "pos": "determiner",
+     "ipa": "ɪts",
+     "meaningVi": "của nó",
+     "noteVi": "Viết its không có dấu nháy, khác it's là it is.",
+     "examples": [
+      {
+       "en": "Our team lost all its matches.",
+       "vi": "Đội chúng tôi đã thua hết mọi trận."
+      },
+      {
+       "en": "The cat drinks its milk.",
+       "vi": "Con mèo uống sữa của nó."
+      }
+     ]
+    },
+    {
+     "word": "telephone",
+     "pos": "noun",
+     "ipa": "ˈtɛləˌfoʊn",
+     "meaningVi": "điện thoại",
+     "noteVi": "Nói tắt là phone.",
+     "examples": [
+      {
+       "en": "I forget your telephone number.",
+       "vi": "Tôi đã quên mất số điện thoại của bạn rồi."
+      },
+      {
+       "en": "Can I use your telephone?",
+       "vi": "Cho tôi mượn cái điện thoại của bạn có được không?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 17,
+   "title": "Bài 17",
+   "cards": [
+    {
+     "word": "following",
+     "pos": "adjective",
+     "ipa": "ˈfɑloʊɪŋ",
+     "meaningVi": "sau đây, tiếp theo",
+     "noteVi": "Đứng trước danh từ: the following day (ngày hôm sau).",
+     "examples": [
+      {
+       "en": "Look at the following example.",
+       "vi": "Hãy nhìn vào ví dụ sau."
+      },
+      {
+       "en": "Read the following words.",
+       "vi": "Hãy đọc các từ sau đây."
+      }
+     ]
+    },
+    {
+     "word": "everywhere",
+     "pos": "adverb",
+     "ipa": "ˈɛvriˌwɛr",
+     "meaningVi": "khắp nơi, mọi nơi",
+     "noteVi": "Thường đứng cuối câu: look everywhere (tìm khắp nơi).",
+     "examples": [
+      {
+       "en": "In winter, there is snow and ice everywhere.",
+       "vi": "Vào mùa đông, có tuyết và băng ở khắp mọi nơi."
+      },
+      {
+       "en": "I look everywhere.",
+       "vi": "Tôi tìm khắp nơi."
+      }
+     ]
+    },
+    {
+     "word": "spot",
+     "pos": "noun",
+     "ipa": "spɑt",
+     "meaningVi": "đốm; vết; chỗ",
+     "noteVi": "Có thể là vết nhỏ trên da hoặc trên vật.",
+     "examples": [
+      {
+       "en": "Tom has red spots all over his body.",
+       "vi": "Tom nổi những đốm đỏ khắp người."
+      },
+      {
+       "en": "There is a spot on my shirt.",
+       "vi": "Có một vết bẩn trên áo tôi."
+      }
+     ]
+    },
+    {
+     "word": "sight",
+     "pos": "noun",
+     "ipa": "saɪt",
+     "meaningVi": "tầm nhìn; cảnh tượng",
+     "examples": [
+      {
+       "en": "His car soon went out of sight.",
+       "vi": "Chiếc ô tô của anh ấy nhanh chóng đi khuất tầm nhìn."
+      },
+      {
+       "en": "I believe in love at first sight.",
+       "vi": "Tôi tin vào tình yêu sét đánh."
+      }
+     ]
+    },
+    {
+     "word": "above",
+     "pos": "adverb",
+     "ipa": "əˈbʌv",
+     "meaningVi": "ở trên (phía trên)",
+     "noteVi": "Đứng một mình, không có danh từ theo sau: from above.",
+     "examples": [
+      {
+       "en": "We heard a cry from above.",
+       "vi": "Chúng tôi nghe thấy tiếng kêu từ phía trên."
+      },
+      {
+       "en": "The bird flew above.",
+       "vi": "Con chim bay ở phía trên."
+      }
+     ]
+    },
+    {
+     "word": "above",
+     "pos": "preposition",
+     "ipa": "əˈbʌv",
+     "meaningVi": "ở trên (cao hơn cái gì)",
+     "noteVi": "Đứng trước danh từ: above the table.",
+     "examples": [
+      {
+       "en": "The lamp is above the table.",
+       "vi": "Cái đèn ở trên cái bàn."
+      },
+      {
+       "en": "The bird flew above the house.",
+       "vi": "Con chim bay trên ngôi nhà."
+      }
+     ]
+    },
+    {
+     "word": "example",
+     "pos": "noun",
+     "ipa": "ɪɡˈzæmpəl",
+     "meaningVi": "ví dụ",
+     "noteVi": "For example: ví dụ như (viết tắt là e.g.).",
+     "examples": [
+      {
+       "en": "Can you give me an example?",
+       "vi": "Bạn có thể cho tôi một ví dụ không?"
+      },
+      {
+       "en": "This is the perfect example.",
+       "vi": "Đây là ví dụ hoàn hảo."
+      }
+     ]
+    },
+    {
+     "word": "middle",
+     "pos": "adjective",
+     "ipa": "ˈmɪdəl",
+     "meaningVi": "ở giữa",
+     "noteVi": "Đứng trước danh từ, như middle school (trường trung học). Cũng dùng để chỉ phần giữa.",
+     "examples": [
+      {
+       "en": "The middle one is mine.",
+       "vi": "Cái ở giữa là của tôi."
+      },
+      {
+       "en": "I sit in the middle row.",
+       "vi": "Tôi ngồi ở hàng giữa."
+      }
+     ]
+    },
+    {
+     "word": "hole",
+     "pos": "noun",
+     "ipa": "hoʊl",
+     "meaningVi": "lỗ; hố",
+     "noteVi": "Lỗ hoặc hố trên bề mặt.",
+     "examples": [
+      {
+       "en": "The dog was digging a hole.",
+       "vi": "Con chó đang đào một cái hố."
+      },
+      {
+       "en": "There's a hole in this sock.",
+       "vi": "Có một cái lỗ trên chiếc tất này."
+      }
+     ]
+    },
+    {
+     "word": "beside",
+     "pos": "preposition",
+     "ipa": "bɪˈsaɪd",
+     "meaningVi": "bên cạnh",
+     "noteVi": "beside + danh từ. Khác với besides (ngoài ra).",
+     "examples": [
+      {
+       "en": "The cat likes to sleep beside me.",
+       "vi": "Con mèo đó thích ngủ bên cạnh tôi."
+      },
+      {
+       "en": "The queen stood beside the king.",
+       "vi": "Hoàng hậu đứng bên cạnh vua."
+      }
+     ]
+    },
+    {
+     "word": "Internet",
+     "pos": "noun",
+     "ipa": "ˈɪntɝˌnɛt",
+     "meaningVi": "mạng internet",
+     "noteVi": "Thường đi với the: on the internet.",
+     "examples": [
+      {
+       "en": "I like shopping on the internet.",
+       "vi": "Tôi thích mua sắm trên mạng."
+      },
+      {
+       "en": "I use the internet every day.",
+       "vi": "Tôi dùng internet mỗi ngày."
+      }
+     ]
+    },
+    {
+     "word": "skirt",
+     "pos": "noun",
+     "ipa": "skɝt",
+     "meaningVi": "chân váy; váy",
+     "examples": [
+      {
+       "en": "She likes to wear skirts.",
+       "vi": "Cô ấy thích mặc váy."
+      },
+      {
+       "en": "I prefer wearing jeans to skirts.",
+       "vi": "Tôi thích mặc quần jean hơn váy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 18,
+   "title": "Bài 18",
+   "cards": [
+    {
+     "word": "topic",
+     "pos": "noun",
+     "ipa": "ˈtɑpɪk",
+     "meaningVi": "chủ đề",
+     "examples": [
+      {
+       "en": "That is a good topic.",
+       "vi": "Đó là một chủ đề hay."
+      },
+      {
+       "en": "What's your favorite topic?",
+       "vi": "Chủ đề yêu thích của bạn là gì?"
+      }
+     ]
+    },
+    {
+     "word": "jeans",
+     "pos": "noun",
+     "ipa": "dʒinz",
+     "meaningVi": "quần jean",
+     "noteVi": "Luôn ở số nhiều: a pair of jeans.",
+     "examples": [
+      {
+       "en": "I prefer wearing jeans to skirts.",
+       "vi": "Tôi thích mặc quần jean hơn váy."
+      },
+      {
+       "en": "I wear a pair of jeans.",
+       "vi": "Tôi mặc một chiếc quần jean."
+      }
+     ]
+    },
+    {
+     "word": "row",
+     "pos": "noun",
+     "ipa": "roʊ",
+     "meaningVi": "hàng; dãy",
+     "noteVi": "Dùng với \"in a row\" là liên tiếp.",
+     "examples": [
+      {
+       "en": "We sat in the front row.",
+       "vi": "Chúng tôi ngồi ở hàng ghế đầu."
+      },
+      {
+       "en": "Please line up in a row.",
+       "vi": "Làm ơn xếp thành một hàng."
+      }
+     ]
+    },
+    {
+     "word": "cap",
+     "pos": "noun",
+     "ipa": "kæp",
+     "meaningVi": "mũ lưỡi trai; nắp chai",
+     "noteVi": "\"Cap\" là mũ có lưỡi, khác \"hat\" (mũ nói chung).",
+     "examples": [
+      {
+       "en": "He wore a cap on his head.",
+       "vi": "Anh ấy đã đội một chiếc mũ lưỡi trai trên đầu."
+      },
+      {
+       "en": "The bottle cap keeps the water in.",
+       "vi": "Chiếc nắp chai giữ cho nước ở bên trong."
+      }
+     ]
+    },
+    {
+     "word": "flag",
+     "pos": "noun",
+     "ipa": "flæɡ",
+     "meaningVi": "lá cờ, quốc kỳ",
+     "noteVi": "Quốc kỳ là cờ của một nước.",
+     "examples": [
+      {
+       "en": "They are flying their national flag.",
+       "vi": "Họ đang treo quốc kỳ của họ."
+      },
+      {
+       "en": "Every country has its national flag.",
+       "vi": "Mỗi nước đều có quốc kỳ riêng."
+      }
+     ]
+    },
+    {
+     "word": "hers",
+     "pos": "pronoun",
+     "ipa": "hɝz",
+     "meaningVi": "của cô ấy (đứng một mình)",
+     "noteVi": "Dùng thay cho danh từ: It is hers.",
+     "examples": [
+      {
+       "en": "It is hers, is it not?",
+       "vi": "Nó là của cô ấy, đúng không?"
+      },
+      {
+       "en": "Is this ball yours or hers?",
+       "vi": "Quả bóng này là của bạn hay của cô ấy?"
+      }
+     ]
+    },
+    {
+     "word": "circle",
+     "pos": "noun",
+     "ipa": "ˈsɝkəl",
+     "meaningVi": "hình tròn; vòng tròn",
+     "noteVi": "\"Dark circles\" là quầng thâm dưới mắt.",
+     "examples": [
+      {
+       "en": "You've got dark circles under your eyes.",
+       "vi": "Bạn có quầng thâm dưới mắt đấy."
+      },
+      {
+       "en": "Make a circle and hold hands.",
+       "vi": "Hãy xếp thành vòng tròn và nắm tay nhau."
+      }
+     ]
+    },
+    {
+     "word": "code",
+     "pos": "noun",
+     "ipa": "koʊd",
+     "meaningVi": "mã số, mật mã",
+     "noteVi": "Ngoài nghĩa mật mã, còn là mã lệnh trong lập trình.",
+     "examples": [
+      {
+       "en": "I can't remember the secret code.",
+       "vi": "Tôi không nhớ được mật mã."
+      },
+      {
+       "en": "What is the code?",
+       "vi": "Mã số là gì?"
+      }
+     ]
+    },
+    {
+     "word": "jewelry",
+     "pos": "noun",
+     "ipa": "ˈdʒuəlri",
+     "meaningVi": "đồ trang sức",
+     "noteVi": "Người Mỹ viết jewelry; Anh Anh viết jewellery.",
+     "examples": [
+      {
+       "en": "Do you like to wear jewelry?",
+       "vi": "Bạn có muốn đeo đồ trang sức không?"
+      },
+      {
+       "en": "She wears gold jewelry.",
+       "vi": "Cô ấy đeo đồ trang sức bằng vàng."
+      }
+     ]
+    },
+    {
+     "word": "item",
+     "pos": "noun",
+     "ipa": "ˈaɪtəm",
+     "meaningVi": "món đồ; mục",
+     "noteVi": "Item dùng cho món hàng hoặc một mục trong danh sách.",
+     "examples": [
+      {
+       "en": "What's your favorite item of clothing?",
+       "vi": "Bạn thích món quần áo nào nhất?"
+      },
+      {
+       "en": "This item is on sale.",
+       "vi": "Món hàng này đang giảm giá."
+      }
+     ]
+    },
+    {
+     "word": "below",
+     "pos": "adverb",
+     "ipa": "bɪˈloʊ",
+     "meaningVi": "bên dưới; phía dưới",
+     "noteVi": "Đứng một mình: the floor below.",
+     "examples": [
+      {
+       "en": "Who lives in the room below?",
+       "vi": "Ai sống ở phòng bên dưới?"
+      },
+      {
+       "en": "They live on the floor below.",
+       "vi": "Họ sống ở tầng bên dưới."
+      }
+     ]
+    },
+    {
+     "word": "below",
+     "pos": "preposition",
+     "ipa": "bɪˈloʊ",
+     "meaningVi": "dưới",
+     "noteVi": "below + danh từ.",
+     "examples": [
+      {
+       "en": "The cat is below the table.",
+       "vi": "Con mèo ở dưới cái bàn."
+      },
+      {
+       "en": "Temperatures fell below zero.",
+       "vi": "Nhiệt độ xuống dưới không độ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 19,
+   "title": "Bài 19",
+   "cards": [
+    {
+     "word": "technology",
+     "pos": "noun",
+     "ipa": "tɛkˈnɑlədʒi",
+     "meaningVi": "công nghệ",
+     "noteVi": "Danh từ không đếm được.",
+     "examples": [
+      {
+       "en": "He does not understand modern technology.",
+       "vi": "Anh ấy không hiểu công nghệ hiện đại."
+      },
+      {
+       "en": "Modern technology gives us many things.",
+       "vi": "Công nghệ hiện đại mang lại cho chúng ta nhiều thứ."
+      }
+     ]
+    },
+    {
+     "word": "tube",
+     "pos": "noun",
+     "ipa": "tub",
+     "meaningVi": "ống; tuýp",
+     "examples": [
+      {
+       "en": "This tube is empty.",
+       "vi": "Cái tuýp này trống rồi."
+      },
+      {
+       "en": "Put the lid on the tube.",
+       "vi": "Đậy nắp tuýp lại."
+      }
+     ]
+    },
+    {
+     "word": "all right",
+     "pos": "adjective",
+     "ipa": "ɔl raɪt",
+     "meaningVi": "ổn; được",
+     "noteVi": "Viết tách hai từ all right.",
+     "examples": [
+      {
+       "en": "Are you all right?",
+       "vi": "Bạn có ổn không?"
+      },
+      {
+       "en": "It's all right with me.",
+       "vi": "Tôi thấy ổn."
+      }
+     ]
+    },
+    {
+     "word": "all right",
+     "pos": "adverb",
+     "ipa": "ɔl raɪt",
+     "meaningVi": "khá ổn; tạm được",
+     "noteVi": "Đứng sau động từ: works all right.",
+     "examples": [
+      {
+       "en": "The phone works all right.",
+       "vi": "Điện thoại vẫn chạy ổn."
+      },
+      {
+       "en": "I'm doing all right, thanks.",
+       "vi": "Tôi vẫn ổn, cảm ơn."
+      }
+     ]
+    },
+    {
+     "word": "credit card",
+     "pos": "noun",
+     "ipa": "ˈkrɛdət kɑrd",
+     "meaningVi": "thẻ tín dụng",
+     "noteVi": "Thẻ ghi nợ là 'debit card'.",
+     "examples": [
+      {
+       "en": "Can I pay by credit card?",
+       "vi": "Tôi có thể trả bằng thẻ tín dụng không?"
+      },
+      {
+       "en": "I don't have a credit card.",
+       "vi": "Tôi không có thẻ tín dụng."
+      }
+     ]
+    },
+    {
+     "word": "each other",
+     "pos": "pronoun",
+     "ipa": "itʃ ˈʌðɝ",
+     "meaningVi": "nhau, lẫn nhau",
+     "noteVi": "Dùng khi hai người làm cùng một việc cho nhau.",
+     "examples": [
+      {
+       "en": "We help each other.",
+       "vi": "Chúng tôi giúp đỡ lẫn nhau."
+      },
+      {
+       "en": "They love each other.",
+       "vi": "Họ yêu nhau."
+      }
+     ]
+    },
+    {
+     "word": "good afternoon",
+     "pos": "exclamation",
+     "ipa": "ɡʊd ˌæftɝˈnun",
+     "meaningVi": "chào buổi chiều",
+     "noteVi": "Dùng từ trưa đến khoảng chiều tối.",
+     "examples": [
+      {
+       "en": "Good afternoon, my friend",
+       "vi": "Chào buổi chiều, bạn của tôi."
+      },
+      {
+       "en": "Good afternoon, teacher",
+       "vi": "Chào buổi chiều, thưa cô giáo."
+      }
+     ]
+    },
+    {
+     "word": "good morning",
+     "pos": "exclamation",
+     "ipa": "ɡʊd ˈmɔrnɪŋ",
+     "meaningVi": "chào buổi sáng",
+     "noteVi": "Dùng vào buổi sáng, thường đến trưa.",
+     "examples": [
+      {
+       "en": "Good morning, everyone",
+       "vi": "Chào buổi sáng, mọi người."
+      },
+      {
+       "en": "Good morning, Mom",
+       "vi": "Chào buổi sáng, mẹ."
+      }
+     ]
+    },
+    {
+     "word": "good night",
+     "pos": "exclamation",
+     "ipa": "ɡʊd naɪt",
+     "meaningVi": "chúc ngủ ngon; chào tạm biệt buổi tối",
+     "noteVi": "Dùng khi chia tay buổi tối hoặc trước khi đi ngủ, không dùng để chào khi gặp.",
+     "examples": [
+      {
+       "en": "Good night, sleep well",
+       "vi": "Chúc ngủ ngon nhé."
+      },
+      {
+       "en": "Good night, see you tomorrow",
+       "vi": "Chúc ngủ ngon, mai gặp lại nhé."
+      }
+     ]
+    },
+    {
+     "word": "have to",
+     "pos": "modal",
+     "ipa": "hæv tu",
+     "meaningVi": "phải (+ động từ)",
+     "noteVi": "Đi với động từ nguyên mẫu: have to go, have to work.",
+     "examples": [
+      {
+       "en": "I have to work tomorrow",
+       "vi": "Ngày mai tôi phải đi làm."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
