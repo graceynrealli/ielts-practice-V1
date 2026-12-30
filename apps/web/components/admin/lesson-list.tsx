@@ -69,7 +69,12 @@ export const LessonList = () => {
     <div>
       <div className="adm-bar">
         <h1>Bài học</h1>
-        {canEdit && <Link href="/admin/lessons/new" className="btn">+ Tạo bài mới</Link>}
+        {canEdit && (
+          <div className="adm-actions">
+            <Link href="/admin/lessons/import" className="btn btn-secondary">Nhập từ file</Link>
+            <Link href="/admin/lessons/new" className="btn">+ Tạo bài mới</Link>
+          </div>
+        )}
       </div>
       <div className="adm-filters">
         <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Tìm theo tên hoặc mã bài…" aria-label="Tìm bài" />
