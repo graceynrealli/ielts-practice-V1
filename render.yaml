@@ -31,10 +31,10 @@ services:
       # Address of the web app, without a trailing slash.
       - key: WEB_ORIGIN
         sync: false
-      # "true" turns the online Ghép chữ duel on (FEAT-024); off otherwise. See docs/deploy.md, part 8.
+      # Online duels (FEAT-024) are on unless this is "false". See docs/deploy.md, part 8.
       - key: DUEL_ENABLED
         sync: false
-      # "true" turns on the Lật thẻ / Tìm từ duel (FEAT-029, FEAT-030); each also needs DUEL_ENABLED.
+      # The Lật thẻ / Tìm từ duels (FEAT-029, FEAT-030) are on unless "false"; each also needs DUEL_ENABLED.
       - key: DUEL_MEMORY_ENABLED
         sync: false
       - key: DUEL_WORDSEARCH_ENABLED

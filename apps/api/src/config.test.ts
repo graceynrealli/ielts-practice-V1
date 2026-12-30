@@ -51,8 +51,15 @@ describe("loadConfig admin login", () => {
 describe("loadConfig duel switches", () => {
   const env = { ...base, GOOGLE_CLIENT_ID: "a" };
 
-  it("keeps the new games off unless exactly 'true'", () => {
-    expect(loadConfig(env)).toMatchObject({ duelMemoryEnabled: false, duelWordsearchEnabled: false });
-    expect(loadConfig({ ...env, DUEL_MEMORY_ENABLED: "1", DUEL_WORDSEARCH_ENABLED: "true" })).toMatchObject({ duelMemoryEnabled: false, duelWordsearchEnabled: true });
+  it("leaves every duel open when nothing is set", () => {
+    expect(loadConfig(env)).toMatchObject({ duelEnabled: true, duelMemoryEnabled: true, duelWordsearchEnabled: true });
+  });
+
+  it("closes a duel only with exactly 'false'", () => {
+    expect(loadConfig({ ...env, DUEL_ENABLED: "false", DUEL_MEMORY_ENABLED: "false", DUEL_WORDSEARCH_ENABLED: "0" })).toMatchObject({
+      duelEnabled: false,
+      duelMemoryEnabled: false,
+      duelWordsearchEnabled: true,
+    });
   });
 });
