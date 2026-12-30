@@ -1,0 +1,149 @@
+import "reflect-metadata";
+import { join } from "node:path";
+import type { INestApplication } from "@nestjs/common";
+import { Test } from "@nestjs/testing";
+import { buildCourseQuiz, type CourseCard, type CourseLesson, type CourseQuestion, type Permission } from "@ielts/shared";
+import request from "supertest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { AppModule } from "../app.module";
+import { GOOGLE_VERIFIER } from "../auth/google-verifier";
+import { CMS_STORE } from "../cms/cms-store";
+import { MemoryCmsStore } from "../cms/memory-cms-store";
+import { MemoryStore } from "../store/memory-store";
+import { STORE } from "../store/store";
+import { COURSE_STORE } from "./course-store";
+import { MemoryCourseStore } from "./memory-course-store";
+
+const profiles: Record<string, { sub: string; email: string; name: string }> = {
+  linh: { sub: "g-linh", email: "linh@example.com", name: "Linh" },
+  minh: { sub: "g-minh", email: "minh@example.com", name: "Minh" },
+};
+const fakeGoogle = { verify: async (token: string) => profiles[token] ?? null };
+
+const card = (word: string): CourseCard => ({ word, pos: "noun", ipa: "kæt", meaningVi: `nghĩa ${word}`, examples: [{ en: word, vi: word }] });
+const cards = ["cat", "dog", "hen", "pig"].map(card);
+const file = (title = "Bài 1") => ({
+  deck: { id: "a1", level: "A1", title: "Từ vựng A1", order: 1 },
+  lessons: [{ order: 1, title, cards }],
+});
+const right = (q: CourseQuestion) => (q.kind === "type_word" ? (q.answers[0] ?? "") : q.answer);
+
+describe("vocabulary course api", () => {
+  let app: INestApplication;
+  let store: MemoryStore;
+  let cms: MemoryCmsStore;
+
+  beforeEach(async () => {
+    process.env["JWT_SECRET"] = "test-secret-test-secret-test-secret-123";
+    process.env["GOOGLE_CLIENT_ID"] = "test-client";
+    process.env["LESSONS_DIR"] = join(__dirname, "../../../../content/lessons");
+    store = new MemoryStore();
+    cms = new MemoryCmsStore(store);
+    const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
+      .overrideProvider(STORE).useValue(store)
+      .overrideProvider(CMS_STORE).useValue(cms)
+      .overrideProvider(COURSE_STORE).useValue(new MemoryCourseStore())
+      .overrideProvider(GOOGLE_VERIFIER).useValue(fakeGoogle)
+      .compile();
+    app = moduleRef.createNestApplication();
+    await app.init();
+  });
+
+  afterEach(async () => {
+    await app.close();
+  });
+
+  const http = () => request(app.getHttpServer());
+  const signIn = async (who: string, ...permissions: Permission[]): Promise<string> => {
+    const res = await http().post("/auth/google").send({ idToken: who });
+    if (permissions.length) {
+      const user = [...store.users.values()].find((u) => u.email === profiles[who]?.email);
+      const role = await cms.createRole({ name: `role-${who}`, permissions });
+      await cms.setUserRoles(user?.id ?? "", [role.id]);
+    }
+    return (res.body as { accessToken: string }).accessToken;
+  };
+  const get = (path: string, token = "") => http().get(path).set("Authorization", `Bearer ${token}`);
+  const post = (path: string, token: string, body: object = {}) => http().post(path).set("Authorization", `Bearer ${token}`).send(body);
+  const admin = () => signIn("linh", "vocab.read", "vocab.edit", "vocab.publish");
+  const publish = async () => {
+    const token = await admin();
+    await post("/admin/course/import", token, { file: file(), dryRun: false });
+    await post("/admin/course/decks/a1/publish", token);
+    return token;
+  };
+
+  it("refuses the admin routes without the right permission", async () => {
+    expect((await get("/admin/course")).status).toBe(401);
+    const token = await signIn("minh", "vocab.read");
+    expect((await post("/admin/course/import", token, { file: file(), dryRun: true })).status).toBe(403);
+    expect((await post("/admin/course/decks/a1/publish", token)).status).toBe(403);
+  });
+
+  it("imports as a draft that learners cannot see until it is published", async () => {
+    const token = await admin();
+    const dry = await post("/admin/course/import", token, { file: file(), dryRun: true });
+    expect(dry.body.lessons).toEqual([{ id: "a1-1", title: "Bài 1", cardCount: 4, action: "create" }]);
+    expect((await get("/admin/course", token)).body).toEqual([]);
+
+    await post("/admin/course/import", token, { file: file(), dryRun: false });
+    expect((await get("/course/decks")).body).toEqual([]);
+    expect((await get("/course/lessons/a1-1")).status).toBe(404);
+
+    expect((await post("/admin/course/decks/a1/publish", token)).body).toEqual({ published: 1 });
+    expect((await get("/course/decks")).body).toEqual([expect.objectContaining({ id: "a1", lessonCount: 1, cardCount: 4 })]);
+    expect((await get("/course/lessons/a1-1")).body).toMatchObject({ version: 1, title: "Bài 1" });
+  });
+
+  it("keeps the published lesson while a new draft waits, and hides on request", async () => {
+    const token = await publish();
+    const same = await post("/admin/course/import", token, { file: file(), dryRun: false });
+    expect(same.body.lessons[0].action).toBe("unchanged");
+
+    await post("/admin/course/import", token, { file: file("Bài mới"), dryRun: false });
+    expect((await get("/course/lessons/a1-1")).body.title).toBe("Bài 1");
+    const [deck] = (await get("/admin/course", token)).body;
+    expect(deck.lessons[0]).toMatchObject({ status: "published_with_draft", title: "Bài mới" });
+    expect((await get("/admin/course/decks/a1/export", token)).body.lessons[0].title).toBe("Bài mới");
+
+    const { rowVersion } = deck.lessons[0];
+    expect((await post("/admin/course/lessons/a1-1/hide", token, { rowVersion: rowVersion - 1 })).status).toBe(409);
+    expect((await post("/admin/course/lessons/a1-1/hide", token, { rowVersion })).body.status).toBe("hidden");
+    expect((await get("/course/lessons/a1-1")).status).toBe(404);
+  });
+
+  it("reports every problem of a bad file", async () => {
+    const token = await admin();
+    const res = await post("/admin/course/import", token, { file: { ...file(), lessons: [{ order: 1, title: "x", cards: [] }] }, dryRun: true });
+    expect(res.status).toBe(400);
+    expect(res.body.errors[0].path).toBe("lessons.0.cards");
+  });
+
+  it("gives XP once for the cards and once per difficulty, and grades the quiz itself", async () => {
+    await publish();
+    const token = await signIn("minh");
+    const lesson = (await get("/course/lessons/a1-1")).body as CourseLesson;
+    const quiz = buildCourseQuiz(lesson.cards, "medium", 5);
+    const submit = { version: 1, difficulty: "medium", seed: 5, answers: quiz.map(right) };
+
+    expect((await post("/me/course/a1-1/quiz", token, submit)).status).toBe(409);
+    expect((await post("/me/course/a1-1/cards", token, { version: 1 })).body).toEqual({ xpAwarded: 10, totalXp: 10 });
+    expect((await post("/me/course/a1-1/cards", token, { version: 1 })).body).toEqual({ xpAwarded: 0, totalXp: 10 });
+
+    const failed = await post("/me/course/a1-1/quiz", token, { ...submit, answers: quiz.map(() => null) });
+    expect(failed.body).toMatchObject({ passed: false, score: 0, xpAwarded: 0 });
+    expect((await post("/me/course/a1-1/quiz", token, submit)).body).toMatchObject({ passed: true, score: 100, xpAwarded: 20, totalXp: 30 });
+    expect((await post("/me/course/a1-1/quiz", token, submit)).body).toMatchObject({ xpAwarded: 0, totalXp: 30 });
+    expect((await get("/me/course", token)).body).toEqual([{ lessonId: "a1-1", cardsDone: true, passed: ["medium"] }]);
+    expect((await get("/me/stats", token)).body.totalXp).toBe(30);
+  });
+
+  it("refuses a result for another version or with the wrong number of answers", async () => {
+    await publish();
+    const token = await signIn("minh");
+    expect((await post("/me/course/a1-1/cards", token, { version: 2 })).status).toBe(409);
+    await post("/me/course/a1-1/cards", token, { version: 1 });
+    const res = await post("/me/course/a1-1/quiz", token, { version: 1, difficulty: "easy", seed: 1, answers: [true] });
+    expect(res.status).toBe(400);
+  });
+});

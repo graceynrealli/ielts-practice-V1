@@ -16,6 +16,7 @@ import type {
   PasswordCredentialRecord,
   AttemptCreatedRecord,
   AttemptRecord,
+  CourseMode,
   ListAttemptsOptions,
   ProgressExtras,
   ProgressPutRecord,
@@ -54,6 +55,8 @@ const readXpTotals = async (db: Db, userId: string): Promise<XpTotals> => {
     const difficulty = toDifficulty(row.difficulty);
     if (difficulty) xpByDifficulty[difficulty] = row._sum.xpAwarded ?? 0;
   }
+  const course = await db.courseProgress.groupBy({ by: ["mode"], where: { userId }, _sum: { xpAwarded: true } });
+  for (const row of course) xpByDifficulty[toDifficulty(row.mode) ?? "easy"] += row._sum.xpAwarded ?? 0;
   return { totalXp: xpByDifficulty.easy + xpByDifficulty.medium + xpByDifficulty.hard, xpByDifficulty };
 };
 
@@ -290,6 +293,21 @@ export class PrismaStore implements Store, OnModuleDestroy {
 
   async xpTotals(userId: string): Promise<XpTotals> {
     return readXpTotals(this.db, userId);
+  }
+
+  async listCourseProgress(userId: string): Promise<{ lessonId: string; mode: CourseMode }[]> {
+    const rows = await this.db.courseProgress.findMany({ where: { userId }, select: { lessonId: true, mode: true } });
+    return rows.map((row) => ({ lessonId: row.lessonId, mode: toDifficulty(row.mode) ?? "cards" }));
+  }
+
+  async awardCourse(userId: string, lessonId: string, mode: CourseMode): Promise<{ xpAwarded: number; totalXp: number }> {
+    return this.db.$transaction(async (tx) => {
+      const config = await readXpConfig(tx);
+      const xp = config[mode === "cards" ? "easy" : mode];
+      // ON CONFLICT DO NOTHING on the primary key: of two requests at once only one inserts, so XP is given once.
+      const { count } = await tx.courseProgress.createMany({ data: [{ userId, lessonId, mode, xpAwarded: xp }], skipDuplicates: true });
+      return { xpAwarded: count === 1 ? xp : 0, totalXp: (await readXpTotals(tx, userId)).totalXp };
+    });
   }
 
   async getXpConfig(): Promise<XpConfigRecord> {

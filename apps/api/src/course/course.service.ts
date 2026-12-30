@@ -1,0 +1,222 @@
+import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, NotFoundException } from "@nestjs/common";
+import {
+  buildCourseQuiz,
+  courseCardsDoneSchema,
+  courseImportSchema,
+  courseLessonId,
+  courseQuizSubmitSchema,
+  gradeCourseQuiz,
+  hasPermission,
+  parseCourseFile,
+  vocabRowVersionSchema,
+  type AdminCourseDeck,
+  type AdminCourseLesson,
+  type AdminCourseLessonRow,
+  type CourseAward,
+  type CourseDeck,
+  type CourseDeckSummary,
+  type CourseImportAction,
+  type CourseImportResult,
+  type CourseLesson,
+  type CourseLessonStatus,
+  type CourseProgress,
+  type CourseQuizResult,
+  difficultySchema,
+} from "@ielts/shared";
+import type { ZodTypeAny, z } from "zod";
+import { CMS_STORE, type CmsStore } from "../cms/cms-store";
+import { STORE, type CourseMode, type Store } from "../store/store";
+import { COURSE_STORE, type CourseDeckRows, type CourseDraft, type CourseMove, type CourseRow, type CourseStore } from "./course-store";
+
+const parse = <S extends ZodTypeAny>(schema: S, input: unknown): z.output<S> => {
+  const parsed = schema.safeParse(input);
+  if (!parsed.success) {
+    throw new BadRequestException({ errors: parsed.error.issues.map((i) => ({ path: i.path.join("."), message: i.message })) });
+  }
+  return parsed.data;
+};
+
+const isLive = (row: CourseRow): boolean => row.publishedCards !== null && !row.hidden;
+
+const statusOf = (row: CourseRow): CourseLessonStatus => {
+  if (row.hidden) return "hidden";
+  if (row.publishedCards === null) return "draft";
+  return row.draftCards === null ? "published" : "published_with_draft";
+};
+
+const toAdminRow = (row: CourseRow): AdminCourseLessonRow => ({
+  id: row.id,
+  order: row.order,
+  title: row.draftTitle ?? row.publishedTitle ?? "",
+  cardCount: row.draftCards ?? row.publishedCards ?? 0,
+  status: statusOf(row),
+  rowVersion: row.rowVersion,
+});
+
+const toSummary = ({ lessons, ...deck }: CourseDeckRows): CourseDeckSummary => {
+  const live = lessons.filter(isLive);
+  return { ...deck, lessonCount: live.length, cardCount: live.reduce((sum, l) => sum + (l.publishedCards ?? 0), 0) };
+};
+
+@Injectable()
+export class CourseService {
+  constructor(
+    @Inject(COURSE_STORE) private readonly course: CourseStore,
+    @Inject(STORE) private readonly store: Store,
+    @Inject(CMS_STORE) private readonly cms: CmsStore,
+  ) {}
+
+  // ---- Learner ------------------------------------------------------------------------------------
+
+  async decks(): Promise<CourseDeckSummary[]> {
+    return (await this.course.listDecks()).map(toSummary).filter((deck) => deck.lessonCount > 0);
+  }
+
+  async deck(deckId: string): Promise<CourseDeck> {
+    const found = await this.course.getDeck(deckId);
+    const summary = found ? toSummary(found) : null;
+    if (!found || !summary || summary.lessonCount === 0) throw new NotFoundException();
+    const lessons = found.lessons.filter(isLive).map((l) => ({ id: l.id, order: l.order, title: l.publishedTitle ?? "", cardCount: l.publishedCards ?? 0 }));
+    return { ...summary, lessons };
+  }
+
+  async lesson(id: string): Promise<CourseLesson> {
+    const row = await this.course.getLesson(id);
+    if (!row || !row.published || row.hidden) throw new NotFoundException();
+    const deck = await this.course.getDeck(row.deckId);
+    return {
+      id: row.id,
+      deckId: row.deckId,
+      deckTitle: deck?.title ?? "",
+      order: row.order,
+      title: row.published.title,
+      version: row.version,
+      cards: row.published.cards,
+    };
+  }
+
+  async progress(userId: string): Promise<CourseProgress[]> {
+    const byLesson = new Map<string, CourseProgress>();
+    for (const { lessonId, mode } of await this.store.listCourseProgress(userId)) {
+      const entry = byLesson.get(lessonId) ?? { lessonId, cardsDone: false, passed: [] };
+      if (mode === "cards") entry.cardsDone = true;
+      else entry.passed.push(difficultySchema.parse(mode));
+      byLesson.set(lessonId, entry);
+    }
+    return [...byLesson.values()];
+  }
+
+  async cardsDone(userId: string, lessonId: string, body: unknown): Promise<CourseAward> {
+    const { version } = parse(courseCardsDoneSchema, body);
+    await this.current(lessonId, version);
+    return this.store.awardCourse(userId, lessonId, "cards");
+  }
+
+  /** The quiz is rebuilt from the seed and graded here: the client's score is never taken. */
+  async quiz(userId: string, lessonId: string, body: unknown): Promise<CourseQuizResult> {
+    const { version, difficulty, seed, answers } = parse(courseQuizSubmitSchema, body);
+    const lesson = await this.current(lessonId, version);
+    const done = await this.store.listCourseProgress(userId);
+    if (!done.some((p) => p.lessonId === lessonId && p.mode === "cards")) {
+      throw new ConflictException({ reason: "cards_not_done", message: "Học hết thẻ trước khi làm bài tập." });
+    }
+    const questions = buildCourseQuiz(lesson.cards, difficulty, seed);
+    if (answers.length !== questions.length) throw new BadRequestException("answers does not match the quiz");
+    const grade = gradeCourseQuiz(questions, answers);
+    const award = grade.passed ? await this.store.awardCourse(userId, lessonId, difficulty satisfies CourseMode) : await this.noAward(userId);
+    return { ...grade, ...award };
+  }
+
+  private async noAward(userId: string): Promise<CourseAward> {
+    return { xpAwarded: 0, totalXp: (await this.store.xpTotals(userId)).totalXp };
+  }
+
+  private async current(lessonId: string, version: number): Promise<CourseLesson> {
+    const lesson = await this.lesson(lessonId);
+    if (lesson.version !== version) throw new ConflictException({ reason: "stale", message: "Bài này vừa được cập nhật, hãy tải lại." });
+    return lesson;
+  }
+
+  // ---- Admin ----------------------------------------------------------------------------------------
+
+  async adminDecks(): Promise<AdminCourseDeck[]> {
+    return (await this.course.listDecks()).map(({ lessons, ...deck }) => ({ ...deck, lessons: lessons.map(toAdminRow) }));
+  }
+
+  async adminLesson(id: string): Promise<AdminCourseLesson> {
+    const row = await this.course.getLesson(id);
+    if (!row) throw new NotFoundException();
+    return { ...toAdminRow(row), deckId: row.deckId, draft: row.draft, published: row.published };
+  }
+
+  /** A file of the import format with the newest content of every lesson. */
+  async exportDeck(deckId: string) {
+    const found = await this.course.getDeck(deckId);
+    if (!found) throw new NotFoundException();
+    const { lessons, ...deck } = found;
+    const full = await Promise.all(lessons.map((l) => this.course.getLesson(l.id)));
+    return {
+      deck,
+      lessons: full.flatMap((row) => {
+        const content = row?.draft ?? row?.published;
+        return row && content ? [{ order: row.order, ...content }] : [];
+      }),
+    };
+  }
+
+  async import(actorId: string, body: unknown): Promise<CourseImportResult> {
+    const { file, dryRun } = parse(courseImportSchema, body);
+    const parsed = parseCourseFile(file);
+    if ("errors" in parsed) throw new BadRequestException({ errors: parsed.errors });
+    const { deck, lessons } = parsed.file;
+
+    const changed: CourseDraft[] = [];
+    const report: CourseImportResult["lessons"] = [];
+    for (const { order, ...content } of lessons) {
+      const id = courseLessonId(deck.id, order);
+      const row = await this.course.getLesson(id);
+      const newest = row?.draft ?? row?.published ?? null;
+      // Both sides went through the same schema, so equal content serialises the same way.
+      const action: CourseImportAction = !row ? "create" : sameContent(newest, content) ? "unchanged" : "update";
+      if (action !== "unchanged") changed.push({ id, order, content });
+      report.push({ id, title: content.title, cardCount: content.cards.length, action });
+    }
+    if (!dryRun) {
+      // The deck's name and place are visible at once, so changing them needs the publish right.
+      const updateMeta = hasPermission(await this.cms.permissionsOf(actorId), "vocab.publish");
+      await this.course.saveDrafts(deck, updateMeta, changed, actorId);
+    }
+    return { deck, lessons: report };
+  }
+
+  async move(actorId: string, id: string, move: CourseMove, body: unknown): Promise<AdminCourseLessonRow> {
+    const { rowVersion } = parse(vocabRowVersionSchema, body);
+    const current = await this.course.getLesson(id);
+    if (!current) throw new NotFoundException();
+    if (move === "hide" && !isLive(current)) throw new ConflictException({ message: "Bài này chưa đăng nên không ẩn được." });
+    const row = await this.course.change(id, rowVersion, move, actorId);
+    if (!row) throw new ConflictException({ message: "Bài này vừa được người khác sửa." });
+    return toAdminRow(row);
+  }
+
+  /** Publishes every waiting draft of the deck. */
+  async publishDeck(actorId: string, deckId: string): Promise<{ published: number }> {
+    if (!hasPermission(await this.cms.permissionsOf(actorId), "vocab.publish")) throw new ForbiddenException();
+    const deck = await this.course.getDeck(deckId);
+    if (!deck) throw new NotFoundException();
+    let published = 0;
+    for (const row of deck.lessons.filter((l) => l.draftCards !== null)) {
+      if (await this.course.change(row.id, row.rowVersion, "publish", actorId)) published += 1;
+    }
+    return { published };
+  }
+}
+
+/** Key order can differ after a trip through jsonb, so keys are sorted before comparing. */
+const canonical = (value: unknown): string =>
+  JSON.stringify(value, (_key, v: unknown) =>
+    v && typeof v === "object" && !Array.isArray(v)
+      ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b)))
+      : v,
+  );
+const sameContent = (a: unknown, b: unknown): boolean => canonical(a) === canonical(b);
