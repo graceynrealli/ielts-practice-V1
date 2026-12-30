@@ -5,6 +5,9 @@ import { catalogIssues, type CatalogEntry, type ContentIssue } from "./content-r
 
 export const EXPORT_MAX_IDS = 200;
 
+/** Largest request body the admin API and the web proxy accept: one lesson with its JSON envelope. */
+export const ADMIN_BODY_MAX_BYTES = 2 * 1024 * 1024;
+
 export const exportSourceSchema = z.enum(["published", "latest"]);
 export type ExportSource = z.infer<typeof exportSourceSchema>;
 

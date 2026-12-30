@@ -6,7 +6,7 @@ import { MAX_ADMIN_BODY_BYTES } from "./bff";
 
 /** The proxy refuses a larger request body. */
 export const IMPORT_MAX_BYTES = MAX_ADMIN_BODY_BYTES;
-export const TOO_LARGE_TEXT = "Bài lớn hơn 512 KB.";
+export const TOO_LARGE_TEXT = "Bài lớn hơn 2 MB.";
 
 export type ParsedFile = { ok: true; lessons: unknown[] } | { ok: false; error: string };
 
