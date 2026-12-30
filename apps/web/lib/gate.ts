@@ -13,6 +13,8 @@ export const PUBLIC_PATHS: readonly string[] = ["/welcome", "/privacy", "/admin/
 
 /** Fired on window when an API call answered 401 and the session is over. */
 export const SESSION_EXPIRED_EVENT = "ielts:session-expired";
+/** Fired on window when the session answers after the server had failed to (it was asleep). */
+export const SESSION_RECOVERED_EVENT = "ielts:session-recovered";
 
 export const WELCOME_PATH = "/welcome";
 /** Admin sign-in (Google or username + password); a signed-out visitor to /admin lands here, not on the learner welcome. */

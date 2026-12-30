@@ -7,6 +7,7 @@ import { PROGRESS_CHANGED_EVENT, claimQueue } from "../lib/merge-guest";
 import { guestMarkStarted, guestRecordResult, readGuest, type GuestResult } from "../lib/local-store";
 import { flushQueue, enqueue, readQueue, type SyncJob } from "../lib/sync-queue";
 import { fetchSession, isSignedIn, loadProgress, markStartedOnline, sendSyncJob } from "../lib/session";
+import { onSessionRecovered } from "../lib/session-recovery";
 import { progressByLesson } from "../lib/tracks";
 import type { XpReceipt } from "../lib/xp-line";
 import { currentXpConfig } from "../lib/xp-config";
@@ -123,7 +124,16 @@ export const ProgressProvider = ({ children }: { children: ReactNode }) => {
       await flush(); // AC16: try again when the app is opened
     };
     void start();
+    // The server was asleep at start-up: claim and merge what this device holds, then send what waited.
+    const unsubscribe = onSessionRecovered(async () => {
+      const me = await fetchSession().catch(() => null);
+      if (!me || !alive.current) return;
+      claimQueue(window.localStorage, me.id);
+      await syncAccount(me);
+      await flush();
+    });
     return () => {
+      unsubscribe();
       alive.current = false;
       if (listening) {
         window.removeEventListener("online", onOnline);

@@ -195,12 +195,13 @@ export const callWithSession = async (deps: BffDeps, session: SessionCookies, re
 
   const send = () => callApi(deps, req.path, { method: req.method, accessToken: access, body: req.body, contentType: req.contentType });
   let res = await send();
-  if (!res) return UNAVAILABLE;
+  // `ops` goes along even on failure: after a refresh the old token is dead, so the new pair must be kept.
+  if (!res) return { ...UNAVAILABLE, ops };
   if (res.status === 401 && ops.length === 0) {
     const failed = await refresh();
     if (failed) return failed;
     res = await send();
-    if (!res) return UNAVAILABLE;
+    if (!res) return { ...UNAVAILABLE, ops };
   }
   // Still 401 with a freshly rotated token: the session is over, drop the cookies.
   if (res.status === 401 && ops.length > 0) return SESSION_EXPIRED(deps.secure);

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { syncAccount } from "../lib/account-sync";
 import { mergeNotice } from "../lib/merge-guest";
 import { fetchSession } from "../lib/session";
+import { onSessionRecovered } from "../lib/session-recovery";
 import { LogoutControl } from "./logout-control";
 
 /**
@@ -23,15 +24,20 @@ export const AuthMenu = () => {
 
   useEffect(() => {
     let alive = true;
-    fetchSession()
-      .then((me) => {
-        if (!alive) return;
-        setUser(me);
-        if (me) void merge(me);
-      })
-      .catch(() => undefined);
+    const load = () => {
+      fetchSession()
+        .then((me) => {
+          if (!alive) return;
+          setUser(me);
+          if (me) void merge(me);
+        })
+        .catch(() => undefined); // SessionGuard keeps asking and reports the recovery
+    };
+    load();
+    const unsubscribe = onSessionRecovered(load);
     return () => {
       alive = false;
+      unsubscribe();
     };
   }, [merge]);
 

@@ -3,6 +3,7 @@
 import type { Me } from "@ielts/shared";
 import { useEffect, useState } from "react";
 import { fetchSession } from "../lib/session";
+import { onSessionRecovered } from "../lib/session-recovery";
 import { LogoutControl } from "./logout-control";
 
 /** Account card of the settings page: who is signed in and the "Đăng xuất" button. */
@@ -27,13 +28,18 @@ export const AccountSection = () => {
 
   useEffect(() => {
     let alive = true;
-    fetchSession()
-      .then((me) => {
-        if (alive) setUser(me);
-      })
-      .catch(() => undefined);
+    const load = () => {
+      fetchSession()
+        .then((me) => {
+          if (alive) setUser(me);
+        })
+        .catch(() => undefined);
+    };
+    load();
+    const unsubscribe = onSessionRecovered(load);
     return () => {
       alive = false;
+      unsubscribe();
     };
   }, []);
 
