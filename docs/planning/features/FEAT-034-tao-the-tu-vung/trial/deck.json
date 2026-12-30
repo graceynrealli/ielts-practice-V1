@@ -1,0 +1,872 @@
+{
+ "deck": {
+  "id": "trial-a1",
+  "level": "A1",
+  "title": "Bản thử A1",
+  "order": 99
+ },
+ "lessons": [
+  {
+   "order": 1,
+   "title": "Thử 1",
+   "cards": [
+    {
+     "word": "wake",
+     "pos": "noun",
+     "ipa": "weɪk",
+     "meaningVi": "vệt sóng phía sau tàu thuyền",
+     "examples": [
+      {
+       "en": "The boat left a big wake.",
+       "vi": "Chiếc thuyền để lại một vệt sóng lớn."
+      },
+      {
+       "en": "We watched the wake of the boat.",
+       "vi": "Chúng tôi nhìn vệt sóng sau thuyền."
+      }
+     ],
+     "noteVi": "Danh từ này hiếm. Thường gặp hơn là động từ \"wake up\" (thức dậy)."
+    },
+    {
+     "word": "egg",
+     "pos": "noun",
+     "ipa": "ɛɡ",
+     "meaningVi": "quả trứng",
+     "examples": [
+      {
+       "en": "They sell eggs at the supermarket.",
+       "vi": "Trứng được bán trong siêu thị."
+      },
+      {
+       "en": "I eat an egg every day.",
+       "vi": "Tôi ăn một quả trứng mỗi ngày."
+      }
+     ],
+     "noteVi": "Đếm được: an egg (một quả), eggs (nhiều quả)."
+    },
+    {
+     "word": "guitar",
+     "pos": "noun",
+     "ipa": "ɡɪˈtɑr",
+     "meaningVi": "đàn ghi-ta",
+     "examples": [
+      {
+       "en": "He can play the guitar.",
+       "vi": "Anh ấy biết chơi ghi-ta."
+      },
+      {
+       "en": "I have an electric guitar.",
+       "vi": "Tôi có một cây ghita điện."
+      }
+     ],
+     "noteVi": "Nói: play the guitar (chơi ghi-ta)."
+    },
+    {
+     "word": "juice",
+     "pos": "noun",
+     "ipa": "dʒus",
+     "meaningVi": "nước ép trái cây",
+     "examples": [
+      {
+       "en": "I would like fruit juice.",
+       "vi": "Tôi muốn nước trái cây."
+      },
+      {
+       "en": "I want a glass of orange juice.",
+       "vi": "Tôi muốn một ly nước cam."
+      }
+     ],
+     "noteVi": "Không đếm được. Nói: a glass of juice (một ly nước ép)."
+    },
+    {
+     "word": "smoking",
+     "pos": "noun",
+     "ipa": "ˈsmoʊkɪŋ",
+     "meaningVi": "việc hút thuốc",
+     "examples": [
+      {
+       "en": "No smoking here.",
+       "vi": "Cấm hút thuốc ở đây."
+      },
+      {
+       "en": "Smoking is bad for your health.",
+       "vi": "Hút thuốc có hại cho sức khỏe."
+      }
+     ],
+     "noteVi": "Thường gặp trên biển No smoking (cấm hút thuốc)."
+    },
+    {
+     "word": "tiger",
+     "pos": "noun",
+     "ipa": "ˈtaɪɡɝ",
+     "meaningVi": "con hổ",
+     "examples": [
+      {
+       "en": "I see a tiger.",
+       "vi": "Tôi thấy một con hổ."
+      },
+      {
+       "en": "A tiger is very big.",
+       "vi": "Con hổ rất to."
+      }
+     ],
+     "noteVi": "Đếm được: a tiger (một con), tigers (nhiều con)."
+    },
+    {
+     "word": "theater",
+     "pos": "noun",
+     "ipa": "ˈθiətɝ",
+     "meaningVi": "rạp chiếu phim; nhà hát",
+     "examples": [
+      {
+       "en": "We go to the movie theater.",
+       "vi": "Chúng tôi đi đến rạp chiếu phim."
+      },
+      {
+       "en": "The movie theater is near my house.",
+       "vi": "Rạp chiếu phim gần nhà tôi."
+      }
+     ],
+     "noteVi": "Người Mỹ viết \"theater\". Rạp chiếu phim thường gọi là \"movie theater\"."
+    },
+    {
+     "word": "feed",
+     "pos": "noun",
+     "ipa": "fid",
+     "meaningVi": "thức ăn cho vật nuôi",
+     "examples": [
+      {
+       "en": "Buy dog feed at the store.",
+       "vi": "Mua thức ăn cho chó ở cửa hàng."
+      },
+      {
+       "en": "The farm sells feed for cows.",
+       "vi": "Trang trại bán thức ăn cho bò."
+      }
+     ],
+     "noteVi": "Danh từ. Động từ \"feed\" là cho ăn."
+    },
+    {
+     "word": "subway",
+     "pos": "noun",
+     "ipa": "ˈsəbˌweɪ",
+     "meaningVi": "tàu điện ngầm",
+     "examples": [
+      {
+       "en": "His house is near the subway.",
+       "vi": "Nhà anh ấy ở gần tàu điện ngầm."
+      },
+      {
+       "en": "I take the subway to work.",
+       "vi": "Tôi đi làm bằng tàu điện ngầm."
+      }
+     ],
+     "noteVi": "Người Mỹ dùng \"subway\". Đi bằng: by subway hoặc take the subway."
+    },
+    {
+     "word": "memory",
+     "pos": "noun",
+     "ipa": "ˈmɛmɝi",
+     "meaningVi": "trí nhớ; kỷ niệm",
+     "examples": [
+      {
+       "en": "My brother has a good memory.",
+       "vi": "Anh trai tôi có trí nhớ tốt."
+      },
+      {
+       "en": "This is a happy memory.",
+       "vi": "Đây là một kỷ niệm vui."
+      }
+     ],
+     "noteVi": "Nghĩa \"kỷ niệm\" đếm được: a memory, memories."
+    },
+    {
+     "word": "snow",
+     "pos": "noun",
+     "ipa": "snoʊ",
+     "meaningVi": "tuyết",
+     "examples": [
+      {
+       "en": "There is snow in winter.",
+       "vi": "Mùa đông có tuyết."
+      },
+      {
+       "en": "There is snow on the ground.",
+       "vi": "Trên mặt đất có tuyết."
+      }
+     ],
+     "noteVi": "Không đếm được."
+    },
+    {
+     "word": "saw",
+     "pos": "noun",
+     "ipa": "sɔ",
+     "meaningVi": "cái cưa",
+     "examples": [
+      {
+       "en": "I need a saw to cut wood.",
+       "vi": "Tôi cần cái cưa để cắt gỗ."
+      },
+      {
+       "en": "This saw is sharp.",
+       "vi": "Cái cưa này sắc."
+      }
+     ],
+     "noteVi": "Đừng nhầm: \"saw\" còn là quá khứ của \"see\" (đã nhìn thấy)."
+    },
+    {
+     "word": "kid",
+     "pos": "noun",
+     "ipa": "kɪd",
+     "meaningVi": "đứa trẻ; con (thân mật)",
+     "examples": [
+      {
+       "en": "How many kids do you have?",
+       "vi": "Bạn có mấy người con?"
+      },
+      {
+       "en": "The kids play in the park.",
+       "vi": "Bọn trẻ chơi ở công viên."
+      }
+     ],
+     "noteVi": "Từ thân mật. Trang trọng hơn dùng \"child\"."
+    },
+    {
+     "word": "business",
+     "pos": "noun",
+     "ipa": "ˈbɪznəs",
+     "meaningVi": "việc kinh doanh; doanh nghiệp",
+     "examples": [
+      {
+       "en": "My father works in the food business.",
+       "vi": "Cha tôi làm việc trong ngành kinh doanh thực phẩm."
+      },
+      {
+       "en": "She has her own business.",
+       "vi": "Cô ấy có một doanh nghiệp riêng."
+      }
+     ],
+     "noteVi": "\"A business\" là một doanh nghiệp. Hay gặp: in business (đang kinh doanh)."
+    },
+    {
+     "word": "lion",
+     "pos": "noun",
+     "ipa": "ˈlaɪən",
+     "meaningVi": "con sư tử",
+     "examples": [
+      {
+       "en": "The lion eats the meat.",
+       "vi": "Sư tử ăn thịt."
+      },
+      {
+       "en": "I see a lion at the zoo.",
+       "vi": "Tôi thấy sư tử ở sở thú."
+      }
+     ],
+     "noteVi": "Đếm được: a lion, lions."
+    },
+    {
+     "word": "problem",
+     "pos": "noun",
+     "ipa": "ˈprɑbləm",
+     "meaningVi": "vấn đề; rắc rối",
+     "examples": [
+      {
+       "en": "Let's help them solve their problems.",
+       "vi": "Chúng ta hãy giúp họ giải quyết vấn đề."
+      },
+      {
+       "en": "I have a problem.",
+       "vi": "Tôi có một vấn đề."
+      }
+     ],
+     "noteVi": "Hỏi: \"What's the problem?\" (Có chuyện gì vậy?)."
+    },
+    {
+     "word": "mail",
+     "pos": "noun",
+     "ipa": "meɪl",
+     "meaningVi": "thư; thư từ bưu điện",
+     "examples": [
+      {
+       "en": "Will you send it by mail?",
+       "vi": "Bạn sẽ gửi nó qua bưu điện chứ?"
+      },
+      {
+       "en": "I check my mail every day.",
+       "vi": "Tôi kiểm tra thư mỗi ngày."
+      }
+     ],
+     "noteVi": "Gửi bằng bưu điện: send it by mail."
+    },
+    {
+     "word": "taxi",
+     "pos": "noun",
+     "ipa": "ˈtæksi",
+     "meaningVi": "xe taxi",
+     "examples": [
+      {
+       "en": "Can I catch a taxi here?",
+       "vi": "Tôi có thể bắt taxi ở đây không?"
+      },
+      {
+       "en": "My father is a taxi driver.",
+       "vi": "Bố tôi là tài xế taxi."
+      }
+     ],
+     "noteVi": "Nói: take a taxi (đi taxi) hoặc catch a taxi (bắt taxi)."
+    },
+    {
+     "word": "station",
+     "pos": "noun",
+     "ipa": "ˈsteɪʃən",
+     "meaningVi": "nhà ga; bến xe",
+     "examples": [
+      {
+       "en": "We hurried to the train station.",
+       "vi": "Chúng tôi chạy nhanh đến ga tàu."
+      },
+      {
+       "en": "The bus station is near my house.",
+       "vi": "Bến xe buýt ở gần nhà tôi."
+      }
+     ],
+     "noteVi": "Hay gặp: train station (ga tàu), bus station (bến xe buýt)."
+    },
+    {
+     "word": "bone",
+     "pos": "noun",
+     "ipa": "boʊn",
+     "meaningVi": "xương",
+     "examples": [
+      {
+       "en": "He gave the dog a bone.",
+       "vi": "Anh ấy cho con chó một cái xương."
+      },
+      {
+       "en": "My dog likes bones.",
+       "vi": "Chó của tôi thích xương."
+      }
+     ],
+     "noteVi": "Đếm được: a bone, bones."
+    },
+    {
+     "word": "restaurant",
+     "pos": "noun",
+     "ipa": "ˈrɛsˌtrɑnt",
+     "meaningVi": "nhà hàng",
+     "examples": [
+      {
+       "en": "I know a very good restaurant.",
+       "vi": "Tôi biết một nhà hàng rất ngon."
+      },
+      {
+       "en": "The restaurant is open today.",
+       "vi": "Nhà hàng mở cửa hôm nay."
+      }
+     ],
+     "noteVi": "Nói: eat at a restaurant (ăn ở nhà hàng)."
+    },
+    {
+     "word": "kick",
+     "pos": "noun",
+     "ipa": "kɪk",
+     "meaningVi": "cú đá",
+     "examples": [
+      {
+       "en": "He gave the ball a kick.",
+       "vi": "Anh ấy đá quả bóng một cú."
+      },
+      {
+       "en": "That was a good kick.",
+       "vi": "Đó là một cú đá hay."
+      }
+     ],
+     "noteVi": "Danh từ. Động từ \"kick\" là đá."
+    },
+    {
+     "word": "meeting",
+     "pos": "noun",
+     "ipa": "ˈmitɪŋ",
+     "meaningVi": "cuộc họp; cuộc gặp",
+     "examples": [
+      {
+       "en": "We have a meeting at nine.",
+       "vi": "Chúng tôi có một cuộc họp lúc 9 giờ."
+      },
+      {
+       "en": "The meeting is on Friday.",
+       "vi": "Cuộc họp vào thứ Sáu."
+      }
+     ],
+     "noteVi": "Hay đi với: have a meeting (có cuộc họp)."
+    },
+    {
+     "word": "turkey",
+     "pos": "noun",
+     "ipa": "ˈtɝki",
+     "meaningVi": "gà tây; Thổ Nhĩ Kỳ (Turkey, viết hoa)",
+     "examples": [
+      {
+       "en": "Where do you live in Turkey?",
+       "vi": "Bạn sống ở đâu tại Thổ Nhĩ Kỳ?"
+      },
+      {
+       "en": "I eat turkey for dinner.",
+       "vi": "Tôi ăn thịt gà tây cho bữa tối."
+      }
+     ],
+     "noteVi": "Viết thường \"turkey\" là gà tây. Viết hoa \"Turkey\" là tên nước."
+    },
+    {
+     "word": "heart",
+     "pos": "noun",
+     "ipa": "hɑrt",
+     "meaningVi": "trái tim; tim",
+     "examples": [
+      {
+       "en": "The heart pumps blood.",
+       "vi": "Tim bơm máu đi khắp cơ thể."
+      },
+      {
+       "en": "My heart is happy today.",
+       "vi": "Hôm nay lòng tôi rất vui."
+      }
+     ],
+     "noteVi": "Nghĩa bóng: lòng, tình cảm."
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "title": "Thử 2",
+   "cards": [
+    {
+     "word": "cook",
+     "pos": "verb",
+     "ipa": "kʊk",
+     "meaningVi": "nấu (ăn)",
+     "examples": [
+      {
+       "en": "Do you know how to cook?",
+       "vi": "Bạn có biết cách nấu không?"
+      },
+      {
+       "en": "I cook rice every day.",
+       "vi": "Tôi nấu cơm mỗi ngày."
+      }
+     ],
+     "noteVi": "Danh từ \"a cook\" là người nấu ăn."
+    },
+    {
+     "word": "break",
+     "pos": "verb",
+     "ipa": "breɪk",
+     "meaningVi": "làm vỡ; làm hỏng",
+     "examples": [
+      {
+       "en": "Don't break the glass.",
+       "vi": "Đừng làm vỡ cái ly."
+      },
+      {
+       "en": "Don't break my toy.",
+       "vi": "Đừng làm hỏng đồ chơi của tôi."
+      }
+     ],
+     "noteVi": "Nghĩa \"nghỉ giải lao\" là danh từ: take a break."
+    },
+    {
+     "word": "like",
+     "pos": "verb",
+     "ipa": "laɪk",
+     "meaningVi": "thích",
+     "examples": [
+      {
+       "en": "I like cats.",
+       "vi": "Tôi thích mèo."
+      },
+      {
+       "en": "Do you like coffee?",
+       "vi": "Bạn có thích cà phê không?"
+      }
+     ],
+     "noteVi": "\"Would you like...?\" là cách mời lịch sự (bạn có muốn...?)."
+    },
+    {
+     "word": "jump",
+     "pos": "verb",
+     "ipa": "dʒəmp",
+     "meaningVi": "nhảy",
+     "examples": [
+      {
+       "en": "I can jump high.",
+       "vi": "Tôi có thể nhảy cao."
+      },
+      {
+       "en": "Don't jump!",
+       "vi": "Đừng nhảy!"
+      }
+     ],
+     "noteVi": "Hay đi với: jump into (nhảy vào), jump up (nhảy lên)."
+    },
+    {
+     "word": "go",
+     "pos": "verb",
+     "ipa": "ɡoʊ",
+     "meaningVi": "đi",
+     "examples": [
+      {
+       "en": "I have to go to bed.",
+       "vi": "tôi phải đi ngủ"
+      },
+      {
+       "en": "Let's go to the park.",
+       "vi": "Chúng ta đi công viên nhé."
+      }
+     ],
+     "noteVi": "Hay gặp: go to school (đi học), go to bed (đi ngủ)."
+    },
+    {
+     "word": "bring",
+     "pos": "verb",
+     "ipa": "brɪŋ",
+     "meaningVi": "mang; đem theo",
+     "examples": [
+      {
+       "en": "Don't forget to bring a camera.",
+       "vi": "Đừng quên đem theo máy ảnh."
+      },
+      {
+       "en": "Please bring your book.",
+       "vi": "Làm ơn mang sách của bạn."
+      }
+     ],
+     "noteVi": "Bring: đem đến chỗ người nói. Take: mang đi chỗ khác."
+    },
+    {
+     "word": "phone",
+     "pos": "verb",
+     "ipa": "foʊn",
+     "meaningVi": "gọi điện (cho ai)",
+     "examples": [
+      {
+       "en": "I will phone you tonight.",
+       "vi": "Tối nay tôi sẽ gọi cho bạn."
+      },
+      {
+       "en": "Please phone me.",
+       "vi": "Làm ơn gọi cho tôi."
+      }
+     ],
+     "noteVi": "Người Mỹ thường dùng \"call\" hơn \"phone\"."
+    },
+    {
+     "word": "cut",
+     "pos": "verb",
+     "ipa": "kət",
+     "meaningVi": "cắt",
+     "examples": [
+      {
+       "en": "I want to cut my hair short.",
+       "vi": "Tôi muốn cắt tóc ngắn."
+      },
+      {
+       "en": "Cut the bread with a knife.",
+       "vi": "Cắt bánh mì bằng dao."
+      }
+     ],
+     "noteVi": "Cắt bằng dao kéo. Cũng có \"cut off\" (cắt điện, nước)."
+    },
+    {
+     "word": "listen",
+     "pos": "verb",
+     "ipa": "ˈlɪsən",
+     "meaningVi": "nghe; lắng nghe",
+     "examples": [
+      {
+       "en": "When do you listen to music?",
+       "vi": "Bạn hay nghe nhạc khi nào?"
+      },
+      {
+       "en": "Please listen to me.",
+       "vi": "Làm ơn nghe tôi nói."
+      }
+     ],
+     "noteVi": "Luôn đi với \"to\": listen to music (nghe nhạc)."
+    },
+    {
+     "word": "having",
+     "pos": "verb",
+     "ipa": "ˈhævɪŋ",
+     "meaningVi": "đang ăn, đang có (dạng -ing của have)",
+     "examples": [
+      {
+       "en": "I'm having lunch with Tom tomorrow.",
+       "vi": "Ngày mai tôi sẽ ăn trưa với Tom."
+      },
+      {
+       "en": "We are having dinner now.",
+       "vi": "Chúng tôi đang ăn tối."
+      }
+     ],
+     "noteVi": "Hay gặp: having lunch (ăn trưa), having dinner (ăn tối)."
+    },
+    {
+     "word": "tall",
+     "pos": "adjective",
+     "ipa": "tɔl",
+     "meaningVi": "cao",
+     "examples": [
+      {
+       "en": "His big brother is very tall.",
+       "vi": "Anh trai của anh ấy rất cao."
+      },
+      {
+       "en": "My father is tall.",
+       "vi": "Bố tôi cao."
+      }
+     ],
+     "noteVi": "Dùng cho người, cây và tòa nhà."
+    },
+    {
+     "word": "hot",
+     "pos": "adjective",
+     "ipa": "hɑt",
+     "meaningVi": "nóng",
+     "examples": [
+      {
+       "en": "It is very hot today.",
+       "vi": "Hôm nay rất nóng."
+      },
+      {
+       "en": "I like hot tea.",
+       "vi": "Tôi thích trà nóng."
+      }
+     ],
+     "noteVi": "Dùng cho thời tiết, đồ ăn và đồ uống."
+    },
+    {
+     "word": "little",
+     "pos": "adjective",
+     "ipa": "ˈlɪtəl",
+     "meaningVi": "nhỏ, bé; ít",
+     "examples": [
+      {
+       "en": "My little brother is watching TV.",
+       "vi": "Em trai của tôi đang xem ti vi"
+      },
+      {
+       "en": "I have a little money.",
+       "vi": "Tôi có một ít tiền."
+      }
+     ],
+     "noteVi": "\"A little\" + danh từ không đếm được nghĩa là một ít."
+    },
+    {
+     "word": "angry",
+     "pos": "adjective",
+     "ipa": "ˈæŋɡri",
+     "meaningVi": "giận; tức giận",
+     "examples": [
+      {
+       "en": "He is angry.",
+       "vi": "Anh ấy đang giận."
+      },
+      {
+       "en": "Don't be angry with me.",
+       "vi": "Đừng giận tôi."
+      }
+     ],
+     "noteVi": "Hay đi với \"with\" (giận ai)."
+    },
+    {
+     "word": "off",
+     "pos": "adjective",
+     "ipa": "ɔf",
+     "meaningVi": "tắt; không hoạt động",
+     "examples": [
+      {
+       "en": "The TV is off.",
+       "vi": "Ti vi đã tắt."
+      },
+      {
+       "en": "I am off today.",
+       "vi": "Hôm nay tôi nghỉ."
+      }
+     ],
+     "noteVi": "Hay gặp: turn off (tắt). Tính từ \"off\" còn nghĩa là nghỉ, không làm việc."
+    },
+    {
+     "word": "thin",
+     "pos": "adjective",
+     "ipa": "θɪn",
+     "meaningVi": "gầy; mỏng",
+     "examples": [
+      {
+       "en": "This paper is thin.",
+       "vi": "Tờ giấy này mỏng."
+      },
+      {
+       "en": "My cat is very thin.",
+       "vi": "Con mèo của tôi rất gầy."
+      }
+     ],
+     "noteVi": "Dùng cho người gầy hoặc vật mỏng. Trái nghĩa: thick (dày)."
+    },
+    {
+     "word": "late",
+     "pos": "adjective",
+     "ipa": "leɪt",
+     "meaningVi": "muộn, trễ",
+     "examples": [
+      {
+       "en": "I am late for school.",
+       "vi": "Tôi đi học muộn."
+      },
+      {
+       "en": "Sorry, I am late.",
+       "vi": "Xin lỗi, tôi đến muộn."
+      }
+     ],
+     "noteVi": "Trái nghĩa: early (sớm)."
+    },
+    {
+     "word": "wonderful",
+     "pos": "adjective",
+     "ipa": "ˈwəndɝfəl",
+     "meaningVi": "tuyệt vời",
+     "examples": [
+      {
+       "en": "This food is wonderful.",
+       "vi": "Món ăn này tuyệt vời."
+      },
+      {
+       "en": "You are wonderful!",
+       "vi": "Bạn thật tuyệt vời!"
+      }
+     ],
+     "noteVi": "Dùng để khen."
+    },
+    {
+     "word": "pretty",
+     "pos": "adjective",
+     "ipa": "ˈprɪti",
+     "meaningVi": "xinh xắn; đẹp",
+     "examples": [
+      {
+       "en": "She is pretty.",
+       "vi": "Cô ấy xinh xắn."
+      },
+      {
+       "en": "The flower is pretty.",
+       "vi": "Bông hoa này đẹp."
+      }
+     ],
+     "noteVi": "Đi với tính từ khác, \"pretty\" nghĩa là khá (pretty hot: khá nóng)."
+    },
+    {
+     "word": "poor",
+     "pos": "adjective",
+     "ipa": "pur",
+     "meaningVi": "nghèo; kém",
+     "examples": [
+      {
+       "en": "I am poor at swimming.",
+       "vi": "Tôi bơi kém."
+      },
+      {
+       "en": "She is poor, but happy.",
+       "vi": "Cô ấy nghèo nhưng hạnh phúc."
+      }
+     ],
+     "noteVi": "\"Poor at\" nghĩa là kém (về việc gì)."
+    },
+    {
+     "word": "down",
+     "pos": "adverb",
+     "ipa": "daʊn",
+     "meaningVi": "xuống",
+     "examples": [
+      {
+       "en": "Sit down, please.",
+       "vi": "Mời bạn ngồi xuống."
+      },
+      {
+       "en": "I go down the stairs.",
+       "vi": "Tôi đi xuống cầu thang."
+      }
+     ],
+     "noteVi": "Ngược với \"up\" (lên)."
+    },
+    {
+     "word": "thirty",
+     "pos": "number",
+     "ipa": "ˈθɝˌdi",
+     "meaningVi": "ba mươi (30)",
+     "examples": [
+      {
+       "en": "Class will start at eight thirty.",
+       "vi": "Lớp học sẽ bắt đầu vào lúc tám giờ ba mươi."
+      },
+      {
+       "en": "I am thirty years old.",
+       "vi": "Tôi ba mươi tuổi."
+      }
+     ],
+     "noteVi": "Dễ nhầm với \"thirteen\" (13)."
+    },
+    {
+     "word": "back",
+     "pos": "adverb",
+     "ipa": "bæk",
+     "meaningVi": "trở lại; quay lại",
+     "examples": [
+      {
+       "en": "Do you want to go back?",
+       "vi": "Bạn có muốn quay trở lại không?"
+      },
+      {
+       "en": "Come back soon.",
+       "vi": "Hãy quay lại sớm nhé."
+      }
+     ],
+     "noteVi": "Chỉ việc quay về chỗ cũ. Hay đi với go, come, get."
+    },
+    {
+     "word": "all",
+     "pos": "determiner",
+     "ipa": "ɔl",
+     "meaningVi": "tất cả; mọi",
+     "examples": [
+      {
+       "en": "I eat all the rice.",
+       "vi": "Tôi ăn hết cơm."
+      },
+      {
+       "en": "All my friends are here.",
+       "vi": "Tất cả bạn bè tôi đều ở đây."
+      }
+     ],
+     "noteVi": "All + danh từ số nhiều (all friends). All the + danh từ (all the rice)."
+    },
+    {
+     "word": "like",
+     "pos": "preposition",
+     "ipa": "laɪk",
+     "meaningVi": "giống như",
+     "examples": [
+      {
+       "en": "She looks like her mother.",
+       "vi": "Cô ấy trông giống mẹ."
+      },
+      {
+       "en": "It is like a big ball.",
+       "vi": "Nó giống như một quả bóng lớn."
+      }
+     ],
+     "noteVi": "Giới từ, đứng trước danh từ. Khác \"like\" động từ (thích)."
+    }
+   ]
+  }
+ ]
+}
