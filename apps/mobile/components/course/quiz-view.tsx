@@ -93,7 +93,7 @@ export function QuizView({ lesson, difficulty, seed, deps, onAgain, onExit }: {
           <Text style={course.title}>{grade.passed ? "Hoàn thành bài tập" : "Chưa đạt, thử lại nhé"}</Text>
           <Text style={course.word}>{grade.score}%</Text>
           <Text style={course.sub}>{grade.right}/{grade.total} câu đúng · đạt từ {COURSE_PASS_PERCENT}%</Text>
-          <SaveLine save={save} onRetry={() => void send()} />
+          {(grade.passed || save.status === "failed") && <SaveLine save={save} onRetry={() => void send()} />}
         </GameCard>
         <GameButton label="Về bài học" onPress={onExit} />
         <GameButton label="Làm lại" tone="plain" onPress={onAgain} />
