@@ -15,6 +15,8 @@ type State =
 
 export const CourseImport = () => {
   const canEdit = useCan("vocab.edit");
+  // The deck's own name, level and order are changed by someone who can publish.
+  const canPublish = useCan("vocab.publish");
   const [state, setState] = useState<State>({ step: "pick" });
   const [errors, setErrors] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
@@ -71,6 +73,7 @@ export const CourseImport = () => {
       {state.step === "review" ? (
         <>
           <h2>{state.result.deck.title} · {state.result.deck.level}</h2>
+          {canPublish ? null : <p className="muted">Tên, cấp và thứ tự của bộ đã có chỉ đổi khi người có quyền xuất bản nhập file.</p>}
           <div className="table-scroll">
             <table className="adm-table">
               <thead><tr><th>Bài</th><th>Số thẻ</th><th>Kết quả</th></tr></thead>
@@ -89,13 +92,13 @@ export const CourseImport = () => {
             <button
               type="button"
               className="btn btn-sun"
-              disabled={busy || changes === 0}
+              disabled={busy || (changes === 0 && !canPublish)}
               onClick={() => void attempt(async () => {
                 await adminApi.courseImport(state.file, false);
                 setState({ step: "done", count: changes });
               })}
             >
-              Nhập {changes} bài
+              {changes === 0 ? "Cập nhật thông tin bộ" : `Nhập ${changes} bài`}
             </button>{" "}
             <button type="button" className="btn" disabled={busy} onClick={() => setState({ step: "pick" })}>Chọn file khác</button>
           </div>
