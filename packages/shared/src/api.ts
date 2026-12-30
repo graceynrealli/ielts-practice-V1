@@ -128,5 +128,7 @@ export const statsSchema = z.object({
   xpByDifficulty: z
     .object({ easy: z.number().int().min(0), medium: z.number().int().min(0), hard: z.number().int().min(0) })
     .optional(),
+  /** XP from games, part of totalXp (FEAT-032). Absent from an older server. */
+  gameXp: z.number().int().min(0).optional(),
 });
 export type Stats = z.infer<typeof statsSchema>;

@@ -5,7 +5,7 @@ export type DuelErrorCode =
   | "INCOMPLETE" | "NO_HINTS" | "WORD_LIMIT" | "INVALID" | "GAME_DISABLED" | "NOT_YOUR_TURN" | "CARD_UNAVAILABLE" | "NO_WORD" | "WORD_TAKEN";
 export type DuelAck = { ok: true } | { ok: false; code: DuelErrorCode };
 
-export type DuelXp = { xpAwarded: number; dailyXpToday: number; dailyCap: number };
+export type DuelXp = { xpAwarded: number; dailyXpToday: number; dailyCap: number; xpBonus?: number; capReached?: boolean };
 export type DuelFinish = { endReason: DuelEndReason; winnerSeat: Seat | null };
 
 /** What a finished match leaves behind: the history, and per seat the score and the words met and learned. */

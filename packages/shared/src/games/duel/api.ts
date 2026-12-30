@@ -86,6 +86,8 @@ export const duelBaseResultShape = {
   dailyXpToday: duelCountSchema,
   /** 0 while the server has not written the XP yet. */
   dailyCap: duelCountSchema,
+  xpBonus: duelCountSchema.optional(),
+  capReached: z.boolean().optional(),
 };
 
 export type DuelBaseResult = z.infer<z.ZodObject<typeof duelBaseResultShape>>;

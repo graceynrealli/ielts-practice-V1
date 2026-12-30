@@ -108,6 +108,9 @@ export type RoundResult = {
   xpAwarded: number;
   dailyXpToday: number;
   dailyCap: number;
+  /** First-ván bonus added now, on top of xpAwarded. */
+  xpBonus?: number;
+  capReached?: boolean;
   /** Set when the result was not counted, e.g. "too_fast". */
   reason?: "too_fast" | "incomplete";
   /** Ghép chữ only. */
@@ -133,6 +136,8 @@ export const roundResultSchema = z.object({
   xpAwarded: z.number(),
   dailyXpToday: z.number(),
   dailyCap: z.number(),
+  xpBonus: z.number().optional(),
+  capReached: z.boolean().optional(),
   reason: z.enum(["too_fast", "incomplete"]).optional(),
   ghepchu: ghepChuSummarySchema.optional(),
 });
