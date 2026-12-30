@@ -39,6 +39,7 @@ import {
   type BanChuResult,
   type BanChuRound,
 } from "./games/ban-chu/api";
+import { firstWinSchema, type FirstWin } from "./games/xp-config";
 import type { WordSearchLevel } from "./games/wordsearch/levels";
 import {
   ghepChuCheckResultSchema,
@@ -244,6 +245,9 @@ export const createApiClient = (options: ApiClientOptions) => {
 
     completeRound: (roundId: string, result: RoundComplete): Promise<RoundResult> =>
       getJson(`/games/rounds/${encodeURIComponent(roundId)}/complete`, roundResultSchema, { method: "POST", body: result, auth: true }),
+
+    /** Today's first-ván bonus. Answers 404 on an API from before FEAT-032. */
+    getFirstWin: (): Promise<FirstWin> => getJson("/games/first-win", firstWinSchema, { auth: true }),
 
     /** Public: whether Bắn chữ is switched on. */
     getBanChuConfig: (): Promise<BanChuConfig> => getJson("/games/ban-chu/config", banChuConfigSchema),

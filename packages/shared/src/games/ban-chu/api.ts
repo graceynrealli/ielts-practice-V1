@@ -27,6 +27,8 @@ export const banChuCompleteSchema = z.object({
   correctWordIds: idList,
   seenWordIds: idList,
   tzOffsetMinutes: z.number().int().min(-720).max(840).default(420),
+  /** Sent by clients that read XP above 8 (FEAT-032); the server caps the response for the others. */
+  supportsConfiguredXp: z.boolean().optional(),
 });
 export type BanChuComplete = z.infer<typeof banChuCompleteSchema>;
 
@@ -35,8 +37,10 @@ const count = z.number().int().min(0);
 export const banChuResultSchema = z.object({
   roundId: z.string(),
   wordsCounted: count,
-  xpEarned: count.max(BAN_CHU.xp.maxPerRound),
-  xpAwarded: count.max(BAN_CHU.xp.maxPerRound),
+  xpEarned: count,
+  xpAwarded: count,
+  xpBonus: count.optional(),
+  capReached: z.boolean().optional(),
   xpMaxPerRound: z.number().int(),
   dailyXpToday: count,
   dailyCap: z.number().int(),

@@ -4,6 +4,7 @@ export * from "./memory";
 export * from "./ghepchu";
 export * from "./wordsearch";
 export * from "./classic-xp";
+export * from "./xp-config";
 export * from "./classic-api";
 export * from "./ban-chu";
 export * from "./duel";
