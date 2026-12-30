@@ -144,6 +144,18 @@ describe("ghép chữ API", () => {
     await solve(r);
     expect(await complete(r)).toMatchObject({ xpEarned: 8, xpAwarded: 7, dailyXpToday: 7, dailyCap: 7 });
   });
+  it("gives the first-ván bonus only with a word the learner solved", async () => {
+    const shown = await deal();
+    for (const i of shown.puzzles.keys()) {
+      await fail(shown, i, 2);
+      await post(`/rounds/${shown.roundId}/reveal`, { index: i });
+    }
+    expect(await complete(shown)).toMatchObject({ completed: true, wordsDone: 0, xpBonus: 0 });
+    const solved = await deal();
+    await solve(solved);
+    expect(await complete(solved)).toMatchObject({ xpAwarded: 10, xpBonus: 5 });
+    expect(await complete(solved)).toMatchObject({ xpBonus: 5 });
+  });
   it("gives no XP or bonus to a ván finished too fast", async () => {
     const r = await deal();
     await solve(r);
@@ -202,7 +214,7 @@ describe("ghép chữ API", () => {
   it("leaves a ván the old API already finished untouched", async () => {
     const r = await deal();
     const userId = (JSON.parse(Buffer.from(auth.Authorization.split(".")[1]!, "base64url").toString()) as { sub: string }).sub;
-    await games.completeRound(userId, r.roundId, { wordsDone: 3, moves: null, durationMs: 9000, xpEarned: 3, reason: null, completedAt: new Date() }, new Date(0), () => 3);
+    await games.completeRound(userId, r.roundId, { wordsDone: 3, moves: null, durationMs: 9000, xpEarned: 3, reason: null, completedAt: new Date() }, { since: new Date(0), bonusDay: "2000-01-01" }, () => ({ xpAwarded: 3, xpBonus: 0, bonusInCap: false, claimsBonus: false }));
     expect(await complete(r)).toMatchObject({ wordsDone: 3, xpAwarded: 3, dailyXpToday: 3 });
     expect(await complete(r)).not.toHaveProperty("reason");
   });

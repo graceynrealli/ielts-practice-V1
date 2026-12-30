@@ -2,7 +2,7 @@ import { Injectable, OnModuleDestroy } from "@nestjs/common";
 import { Prisma, PrismaClient } from "@prisma/client";
 import { BAN_CHU_GAME, DUEL_STORED_GAME, GHEPCHU_RULES, gameKindSchema, vocabLevelSchema, type GameWord } from "@ielts/shared";
 import { z } from "zod";
-import type { FinishedRound, GamesStore, HintWallet, NewRound, RoundCompletion, RoundContext, RoundMutation, RoundRow } from "./games-store";
+import type { FinishedRound, GamesStore, HintWallet, NewRound, RoundCompletion, RoundContext, RoundMutation, RoundRow, XpContext, XpDay, XpGrant } from "./games-store";
 
 const idsSchema = z.array(z.string());
 const storedGameSchema = z.union([gameKindSchema, z.literal(BAN_CHU_GAME), z.nativeEnum(DUEL_STORED_GAME)]);
@@ -12,6 +12,8 @@ const WORD_SELECT = { id: true, word: true, meaningVi: true, level: true, topicK
 const toWord = (r: { id: string; word: string; meaningVi: string; level: string; topicKey: string; exampleEn: string; pos: string }): GameWord => ({
   id: r.id, word: r.word, meaningVi: r.meaningVi, level: vocabLevelSchema.parse(r.level), topic: r.topicKey, exampleEn: r.exampleEn, pos: r.pos,
 });
+
+const xpColumns = ({ xpAwarded, xpBonus, bonusInCap, claimsBonus }: XpGrant, day: XpDay) => ({ xpAwarded, xpBonus, bonusInCap, bonusDay: claimsBonus ? day.bonusDay : null });
 
 @Injectable()
 export class PrismaGamesStore implements GamesStore, OnModuleDestroy {
@@ -53,34 +55,52 @@ export class PrismaGamesStore implements GamesStore, OnModuleDestroy {
     return row ? this.toRow(row) : null;
   }
 
-  async completeRound(userId: string, roundId: string, completion: RoundCompletion, since: Date, award: (xpToday: number) => number): Promise<{ round: RoundRow; xpToday: number } | null> {
+  async completeRound(userId: string, roundId: string, completion: RoundCompletion, day: XpDay, grant: (context: XpContext) => XpGrant): Promise<{ round: RoundRow; xpToday: number } | null> {
     return this.db.$transaction(async (tx) => {
-      // Lock the user's rounds so two requests cannot both pass the daily cap.
+      // Lock the user's rounds so two requests cannot both pass the daily cap or take the bonus.
       await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId} FOR UPDATE`;
       const row = await tx.gameRound.findFirst({ where: { id: roundId, userId } });
       if (!row) return null;
-      const todayOf = async (): Promise<number> => (await tx.gameRound.aggregate({ where: { userId, completedAt: { gte: since } }, _sum: { xpAwarded: true } }))._sum.xpAwarded ?? 0;
-      if (row.status === "completed") return { round: this.toRow(row), xpToday: await todayOf() };
-      const granted = award(await todayOf());
+      if (row.status === "completed") return { round: this.toRow(row), xpToday: await this.cappedSince(tx, userId, day.since) };
+      const granted = grant(await this.xpContext(tx, userId, day));
       const saved = await tx.gameRound.update({
         where: { id: roundId },
-        data: { status: "completed", wordsDone: completion.wordsDone, moves: completion.moves, durationMs: completion.durationMs, xpEarned: completion.xpEarned, xpAwarded: granted, reason: completion.reason, completedAt: completion.completedAt },
+        data: { status: "completed", wordsDone: completion.wordsDone, moves: completion.moves, durationMs: completion.durationMs, xpEarned: completion.xpEarned, ...xpColumns(granted, day), reason: completion.reason, completedAt: completion.completedAt },
       });
-      return { round: this.toRow(saved), xpToday: await todayOf() };
+      return { round: this.toRow(saved), xpToday: await this.cappedSince(tx, userId, day.since) };
     });
   }
 
-  async recordFinished({ completedAt, ...row }: FinishedRound, since: Date, award: (xpToday: number) => number): Promise<{ xpAwarded: number; xpToday: number }> {
+  async recordFinished({ completedAt, ...row }: FinishedRound, day: XpDay, grant: (context: XpContext) => XpGrant): Promise<{ xpAwarded: number; xpBonus: number; xpToday: number }> {
     return this.db.$transaction(async (tx) => {
       // The same lock as the other games, so the daily cap holds across all of them.
       await tx.$queryRaw`SELECT id FROM users WHERE id = ${row.userId} FOR UPDATE`;
-      const todayOf = async (): Promise<number> => (await tx.gameRound.aggregate({ where: { userId: row.userId, completedAt: { gte: since } }, _sum: { xpAwarded: true } }))._sum.xpAwarded ?? 0;
       const before = await tx.gameRound.findUnique({ where: { id: row.id } });
-      if (before) return { xpAwarded: before.xpAwarded, xpToday: await todayOf() };
-      const xpAwarded = award(await todayOf());
-      await tx.gameRound.create({ data: { ...row, seed: 0, status: "completed", xpAwarded, completedAt } });
-      return { xpAwarded, xpToday: await todayOf() };
+      if (before) return { xpAwarded: before.xpAwarded, xpBonus: before.xpBonus, xpToday: await this.cappedSince(tx, row.userId, day.since) };
+      const columns = xpColumns(grant(await this.xpContext(tx, row.userId, day)), day);
+      await tx.gameRound.create({ data: { ...row, seed: 0, status: "completed", ...columns, completedAt } });
+      return { xpAwarded: columns.xpAwarded, xpBonus: columns.xpBonus, xpToday: await this.cappedSince(tx, row.userId, day.since) };
     });
+  }
+
+  async hasBonusOn(userId: string, bonusDay: string): Promise<boolean> {
+    return this.claimed(this.db, userId, bonusDay);
+  }
+
+  private async claimed(db: Prisma.TransactionClient, userId: string, bonusDay: string): Promise<boolean> {
+    return (await db.gameRound.findFirst({ where: { userId, bonusDay }, select: { id: true } })) !== null;
+  }
+
+  /** XP that counts toward the cap: every ván's XP and the bonuses given inside the cap. */
+  private async cappedSince(db: Prisma.TransactionClient, userId: string, since: Date): Promise<number> {
+    const where = { userId, completedAt: { gte: since } };
+    const awarded = await db.gameRound.aggregate({ where, _sum: { xpAwarded: true } });
+    const bonus = await db.gameRound.aggregate({ where: { ...where, bonusInCap: true }, _sum: { xpBonus: true } });
+    return (awarded._sum.xpAwarded ?? 0) + (bonus._sum.xpBonus ?? 0);
+  }
+
+  private async xpContext(db: Prisma.TransactionClient, userId: string, day: XpDay): Promise<XpContext> {
+    return { cappedToday: await this.cappedSince(db, userId, day.since), bonusClaimed: await this.claimed(db, userId, day.bonusDay) };
   }
 
   async markLearned(userId: string, wordIds: readonly string[]): Promise<void> {
@@ -91,26 +111,25 @@ export class PrismaGamesStore implements GamesStore, OnModuleDestroy {
     return this.walletOf(this.db, userId);
   }
 
-  async mutateRound<T>(userId: string, roundId: string, since: Date, change: (context: RoundContext) => RoundMutation<T>): Promise<{ result: T; xpToday: number } | null> {
+  async mutateRound<T>(userId: string, roundId: string, day: XpDay, change: (context: RoundContext) => RoundMutation<T>): Promise<{ result: T; xpToday: number } | null> {
     return this.db.$transaction(async (tx) => {
       // One request per learner at a time: hints cannot be spent twice, nor the daily cap passed.
       await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId} FOR UPDATE`;
       const row = await tx.gameRound.findFirst({ where: { id: roundId, userId } });
       if (!row) return null;
-      const todayOf = async (): Promise<number> => (await tx.gameRound.aggregate({ where: { userId, completedAt: { gte: since } }, _sum: { xpAwarded: true } }))._sum.xpAwarded ?? 0;
       const wallet = await this.walletOf(tx, userId);
       const root = (row.state as { reviewOf?: string | null } | null)?.reviewOf;
       const paid = root
         ? await tx.gameRound.findFirst({ where: { userId, game: "ghepchu", AND: [{ state: { path: ["reviewOf"], equals: root } }, { state: { path: ["reviewPaid"], equals: true } }] }, select: { id: true } })
         : null;
-      const mutation = change({ round: this.toRow(row), balance: wallet.balance, reviewRewarded: paid !== null, xpToday: await todayOf() });
+      const mutation = change({ round: this.toRow(row), balance: wallet.balance, reviewRewarded: paid !== null, ...(await this.xpContext(tx, userId, day)) });
       await tx.gameRound.update({
         where: { id: roundId },
         data: {
           state: mutation.state as Prisma.InputJsonValue,
           ...(mutation.completion ? {
             status: "completed", wordsDone: mutation.completion.wordsDone, moves: mutation.completion.moves, durationMs: mutation.completion.durationMs,
-            xpEarned: mutation.completion.xpEarned, xpAwarded: mutation.completion.xpAwarded, reason: mutation.completion.reason, completedAt: mutation.completion.completedAt,
+            xpEarned: mutation.completion.xpEarned, ...xpColumns(mutation.completion, day), reason: mutation.completion.reason, completedAt: mutation.completion.completedAt,
           } : {}),
         },
       });
@@ -125,7 +144,7 @@ export class PrismaGamesStore implements GamesStore, OnModuleDestroy {
         if (!before) await tx.gameTopicStars.create({ data: { userId, topicKey: topic, stars } });
         else if (before.stars < stars) await tx.gameTopicStars.update({ where: key, data: { stars } });
       }
-      return { result: mutation.result, xpToday: await todayOf() };
+      return { result: mutation.result, xpToday: await this.cappedSince(tx, userId, day.since) };
     });
   }
 
@@ -154,10 +173,10 @@ export class PrismaGamesStore implements GamesStore, OnModuleDestroy {
     return { balance: row.balance, lastGift: row.lastGiftAt && row.lastGiftDay !== null ? { at: row.lastGiftAt, day: row.lastGiftDay } : null };
   }
 
-  private toRow(row: { id: string; userId: string; game: string; wordIds: unknown; seed: number; status: string; wordsDone: number; xpEarned: number; xpAwarded: number; reason: string | null; createdAt: Date; completedAt: Date | null; state: unknown }): RoundRow {
+  private toRow(row: { id: string; userId: string; game: string; wordIds: unknown; seed: number; status: string; wordsDone: number; xpEarned: number; xpAwarded: number; xpBonus: number; reason: string | null; createdAt: Date; completedAt: Date | null; state: unknown }): RoundRow {
     return {
       id: row.id, userId: row.userId, game: storedGameSchema.parse(row.game), wordIds: idsSchema.parse(row.wordIds), seed: row.seed,
-      status: row.status === "completed" ? "completed" : "started", wordsDone: row.wordsDone, xpEarned: row.xpEarned, xpAwarded: row.xpAwarded,
+      status: row.status === "completed" ? "completed" : "started", wordsDone: row.wordsDone, xpEarned: row.xpEarned, xpAwarded: row.xpAwarded, xpBonus: row.xpBonus,
       reason: row.reason, createdAt: row.createdAt, completedAt: row.completedAt, state: row.state,
     };
   }

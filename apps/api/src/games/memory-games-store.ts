@@ -1,5 +1,5 @@
 import { GHEPCHU_RULES, type GameWord } from "@ielts/shared";
-import type { GamesStore, HintWallet, NewRound, RoundCompletion, RoundContext, RoundMutation, RoundRow, FinishedRound } from "./games-store";
+import type { GamesStore, HintWallet, NewRound, RoundCompletion, RoundContext, RoundMutation, RoundRow, FinishedRound, XpContext, XpDay, XpGrant } from "./games-store";
 
 /** In-memory store for tests. */
 export class MemoryGamesStore implements GamesStore {
@@ -38,12 +38,30 @@ export class MemoryGamesStore implements GamesStore {
     this.seen.set(userId, map);
   }
 
-  async recordFinished(row: FinishedRound, since: Date, award: (xpToday: number) => number): Promise<{ xpAwarded: number; xpToday: number }> {
+  /** Rounds whose bonus counts toward the cap, and "user:day" of every bonus used. */
+  private readonly bonusInCap = new Set<string>();
+  private readonly bonusDays = new Set<string>();
+
+  async recordFinished(row: FinishedRound, day: XpDay, grant: (context: XpContext) => XpGrant): Promise<{ xpAwarded: number; xpBonus: number; xpToday: number }> {
     const before = this.rounds.get(row.id);
-    if (before) return { xpAwarded: before.xpAwarded, xpToday: this.xpSince(row.userId, since) };
-    const xpAwarded = award(this.xpSince(row.userId, since));
-    this.rounds.set(row.id, { id: row.id, userId: row.userId, game: row.game, wordIds: row.wordIds, seed: 0, status: "completed", wordsDone: row.wordsDone, xpEarned: row.xpEarned, xpAwarded, reason: row.reason, createdAt: row.completedAt, completedAt: row.completedAt });
-    return { xpAwarded, xpToday: this.xpSince(row.userId, since) };
+    if (before) return { xpAwarded: before.xpAwarded, xpBonus: before.xpBonus, xpToday: this.xpSince(row.userId, day.since) };
+    const granted = grant(this.xpContext(row.userId, day));
+    this.rounds.set(row.id, { id: row.id, userId: row.userId, game: row.game, wordIds: row.wordIds, seed: 0, status: "completed", wordsDone: row.wordsDone, xpEarned: row.xpEarned, xpAwarded: granted.xpAwarded, xpBonus: granted.xpBonus, reason: row.reason, createdAt: row.completedAt, completedAt: row.completedAt });
+    this.keepBonus(row.id, row.userId, granted, day);
+    return { xpAwarded: granted.xpAwarded, xpBonus: granted.xpBonus, xpToday: this.xpSince(row.userId, day.since) };
+  }
+
+  async hasBonusOn(userId: string, bonusDay: string): Promise<boolean> {
+    return this.bonusDays.has(`${userId}:${bonusDay}`);
+  }
+
+  private xpContext(userId: string, day: XpDay): XpContext {
+    return { cappedToday: this.xpSince(userId, day.since), bonusClaimed: this.bonusDays.has(`${userId}:${day.bonusDay}`) };
+  }
+
+  private keepBonus(roundId: string, userId: string, { bonusInCap, claimsBonus }: XpGrant, day: XpDay): void {
+    if (bonusInCap) this.bonusInCap.add(roundId);
+    if (claimsBonus) this.bonusDays.add(`${userId}:${day.bonusDay}`);
   }
 
   async markLearned(userId: string, wordIds: readonly string[]): Promise<void> {
@@ -57,11 +75,11 @@ export class MemoryGamesStore implements GamesStore {
 
   /** For tests: XP the learner already won in another game. */
   giveXp(userId: string, xp: number, at: Date): void {
-    this.rounds.set(`given-${userId}`, { id: `given-${userId}`, userId, game: "memory", wordIds: [], seed: 0, status: "completed", wordsDone: 0, xpEarned: xp, xpAwarded: xp, reason: null, createdAt: at, completedAt: at });
+    this.rounds.set(`given-${userId}`, { id: `given-${userId}`, userId, game: "memory", wordIds: [], seed: 0, status: "completed", wordsDone: 0, xpEarned: xp, xpAwarded: xp, xpBonus: 0, reason: null, createdAt: at, completedAt: at });
   }
 
   async createRound(row: NewRound): Promise<void> {
-    this.rounds.set(row.id, { ...row, status: "started", wordsDone: 0, xpEarned: 0, xpAwarded: 0, reason: null, createdAt: new Date(), completedAt: null });
+    this.rounds.set(row.id, { ...row, status: "started", wordsDone: 0, xpEarned: 0, xpAwarded: 0, xpBonus: 0, reason: null, createdAt: new Date(), completedAt: null });
   }
 
   async getRound(userId: string, roundId: string): Promise<RoundRow | null> {
@@ -69,26 +87,26 @@ export class MemoryGamesStore implements GamesStore {
     return round && round.userId === userId ? { ...round } : null;
   }
 
-  async completeRound(userId: string, roundId: string, completion: RoundCompletion, since: Date, award: (xpToday: number) => number): Promise<{ round: RoundRow; xpToday: number } | null> {
+  async completeRound(userId: string, roundId: string, completion: RoundCompletion, day: XpDay, grant: (context: XpContext) => XpGrant): Promise<{ round: RoundRow; xpToday: number } | null> {
     const round = this.rounds.get(roundId);
     if (!round || round.userId !== userId) return null;
-    const xpOf = (): number => this.xpSince(userId, since);
-    if (round.status === "completed") return { round: { ...round }, xpToday: xpOf() };
-    const granted = award(xpOf());
-    Object.assign(round, { status: "completed", wordsDone: completion.wordsDone, xpEarned: completion.xpEarned, xpAwarded: granted, reason: completion.reason, completedAt: completion.completedAt });
-    return { round: { ...round }, xpToday: xpOf() };
+    if (round.status === "completed") return { round: { ...round }, xpToday: this.xpSince(userId, day.since) };
+    const granted = grant(this.xpContext(userId, day));
+    Object.assign(round, { status: "completed", wordsDone: completion.wordsDone, xpEarned: completion.xpEarned, xpAwarded: granted.xpAwarded, xpBonus: granted.xpBonus, reason: completion.reason, completedAt: completion.completedAt });
+    this.keepBonus(roundId, userId, granted, day);
+    return { round: { ...round }, xpToday: this.xpSince(userId, day.since) };
   }
 
   async hintWallet(userId: string): Promise<HintWallet> {
     return this.wallets.get(userId) ?? { balance: GHEPCHU_RULES.hintStart, lastGift: null };
   }
 
-  async mutateRound<T>(userId: string, roundId: string, since: Date, change: (context: RoundContext) => RoundMutation<T>): Promise<{ result: T; xpToday: number } | null> {
+  async mutateRound<T>(userId: string, roundId: string, day: XpDay, change: (context: RoundContext) => RoundMutation<T>): Promise<{ result: T; xpToday: number } | null> {
     const round = this.rounds.get(roundId);
     if (!round || round.userId !== userId) return null;
     const wallet = this.wallets.get(userId) ?? { balance: GHEPCHU_RULES.hintStart, lastGift: null };
     // No await between reading and writing: that is what makes this a transaction here.
-    const mutation = change({ round: structuredClone(round), balance: wallet.balance, reviewRewarded: this.reviewRewarded(userId, round), xpToday: this.xpSince(userId, since) });
+    const mutation = change({ round: structuredClone(round), balance: wallet.balance, reviewRewarded: this.reviewRewarded(userId, round), ...this.xpContext(userId, day) });
     round.state = structuredClone(mutation.state);
     if (mutation.balance !== undefined) this.wallets.set(userId, { ...wallet, balance: mutation.balance });
     if (mutation.learnedWordIds?.length) this.learned.set(userId, new Set([...(this.learned.get(userId) ?? []), ...mutation.learnedWordIds]));
@@ -98,10 +116,11 @@ export class MemoryGamesStore implements GamesStore {
       this.stars.set(userId, { ...mine, [topic]: Math.max(mine[topic] ?? 0, stars) });
     }
     if (mutation.completion) {
-      const { wordsDone, xpEarned, xpAwarded, reason, completedAt } = mutation.completion;
-      Object.assign(round, { status: "completed", wordsDone, xpEarned, xpAwarded, reason, completedAt });
+      const { wordsDone, xpEarned, xpAwarded, xpBonus, reason, completedAt } = mutation.completion;
+      Object.assign(round, { status: "completed", wordsDone, xpEarned, xpAwarded, xpBonus, reason, completedAt });
+      this.keepBonus(roundId, userId, mutation.completion, day);
     }
-    return { result: mutation.result, xpToday: this.xpSince(userId, since) };
+    return { result: mutation.result, xpToday: this.xpSince(userId, day.since) };
   }
 
   async claimGift(userId: string, claim: (wallet: HintWallet) => HintWallet | null): Promise<HintWallet | null> {
@@ -119,7 +138,7 @@ export class MemoryGamesStore implements GamesStore {
   }
 
   private xpSince(userId: string, since: Date): number {
-    return [...this.rounds.values()].filter((r) => r.userId === userId && r.completedAt && r.completedAt >= since).reduce((sum, r) => sum + r.xpAwarded, 0);
+    return [...this.rounds.values()].filter((r) => r.userId === userId && r.completedAt && r.completedAt >= since).reduce((sum, r) => sum + r.xpAwarded + (this.bonusInCap.has(r.id) ? r.xpBonus : 0), 0);
   }
 
   private reviewRewarded(userId: string, round: RoundRow): boolean {

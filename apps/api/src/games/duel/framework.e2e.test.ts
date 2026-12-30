@@ -190,7 +190,7 @@ describe("one player, several games", () => {
     const { a, b } = await playing("new", "new");
     const userId = userIdOf(a);
     const earlier = { userId, wordIds: [], wordsDone: 19, xpEarned: 19, reason: "finished", durationMs: 1, completedAt: new Date(clock.now()) };
-    await games.recordFinished({ ...earlier, id: "m0", game: "memory-duel" }, new Date(0), () => 19);
+    await games.recordFinished({ ...earlier, id: "m0", game: "memory-duel" }, { since: new Date(0), bonusDay: "2000-01-01" }, () => ({ xpAwarded: 19, xpBonus: 0, bonusInCap: false, claimsBonus: false }));
     for (let i = 0; i < WORDS.length; i += 1) await playWord(a, b);
     await see(a, (v) => v.match?.result);
     expect(last(a).match!.result).toMatchObject({ xpAwarded: 1, dailyXpToday: 20 });
@@ -198,7 +198,7 @@ describe("one player, several games", () => {
 
   it.each(["memory-duel", "wordsearch-duel", "ghepchu-duel"] as const)("never lets a client hand in a %s round", async (game) => {
     const a = await login("a");
-    await games.recordFinished({ id: "r-duel", userId: userIdOf({ auth: a }), game, wordIds: [], wordsDone: 0, xpEarned: 0, reason: null, durationMs: 1, completedAt: new Date() }, new Date(0), () => 0);
+    await games.recordFinished({ id: "r-duel", userId: userIdOf({ auth: a }), game, wordIds: [], wordsDone: 0, xpEarned: 0, reason: null, durationMs: 1, completedAt: new Date() }, { since: new Date(0), bonusDay: "2000-01-01" }, () => ({ xpAwarded: 0, xpBonus: 0, bonusInCap: false, claimsBonus: false }));
     const res = await http().post("/games/rounds/r-duel/complete").set(a).send({ durationMs: 60_000, tzOffsetMinutes: 420 });
     expect(res.status).toBe(404);
   });

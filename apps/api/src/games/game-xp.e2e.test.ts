@@ -186,4 +186,59 @@ describe("configurable game XP", () => {
       expect(await playBanChu(12, { supportsConfiguredXp: true })).toMatchObject({ xpEarned: 12, xpAwarded: 12, xpMaxPerRound: 1000, dailyXpToday: 24 });
     });
   });
+
+  describe("the first ván of the day", () => {
+    const firstWin = async () => (await http().get("/games/first-win").set(learner)).body as { xp: number; claimed: boolean };
+
+    it("needs a login and says what is left to win", async () => {
+      expect((await http().get("/games/first-win")).status).toBe(401);
+      expect(await firstWin()).toEqual({ xp: 5, claimed: false });
+    });
+
+    it("pays a bonus once a day across games, and a resend says the same", async () => {
+      const first = await playSearch();
+      expect(first.result).toMatchObject({ xpAwarded: 5, xpBonus: 5, dailyXpToday: 5, capReached: false });
+      expect(await firstWin()).toEqual({ xp: 5, claimed: true });
+      expect(await playMemory(6)).toMatchObject({ xpBonus: 0 });
+      expect((await playBanChu(6)).xpBonus).toBe(0);
+      expect(await complete(first.round.roundId, { foundWords: first.round.grid.words })).toMatchObject({ xpAwarded: 5, xpBonus: 5 });
+    });
+
+    it("is not used up by a ván that does not qualify, and ignores what the client claims", async () => {
+      expect(await playMemory(3)).toMatchObject({ xpBonus: 0, reason: "incomplete" });
+      expect((await playSearch("easy", { durationMs: 200 })).result).toMatchObject({ xpBonus: 0, reason: "too_fast" });
+      expect((await playBanChu(4)).xpBonus).toBe(0);
+      expect(await firstWin()).toMatchObject({ claimed: false });
+      expect((await playBanChu(5, { xpBonus: 999 })).xpBonus).toBe(5);
+    });
+
+    it("comes back at midnight in Vietnam, whatever time zone the client sends", async () => {
+      vi.setSystemTime(new Date("2026-12-24T16:30:00Z"));
+      learner = await login("learner");
+      await playSearch();
+      expect((await playSearch("easy", { tzOffsetMinutes: -600 })).result).toMatchObject({ xpBonus: 0 });
+      vi.setSystemTime(new Date("2026-12-24T17:00:00Z"));
+      learner = await login("learner");
+      expect((await playSearch()).result).toMatchObject({ xpBonus: 5 });
+    });
+
+    it("is paid outside a full cap by default", async () => {
+      await save(configWith({ dailyCap: 0 }));
+      expect((await playSearch()).result).toMatchObject({ xpAwarded: 0, xpBonus: 5, dailyXpToday: 0, capReached: true });
+    });
+
+    it("can count toward the cap, cut to what is left", async () => {
+      await save(configWith({ dailyCap: 7, firstWin: { xp: 5, countsTowardCap: true } }));
+      expect((await playSearch()).result).toMatchObject({ xpAwarded: 5, xpBonus: 2, dailyXpToday: 7, capReached: true });
+      expect((await playSearch()).result).toMatchObject({ xpAwarded: 0, xpBonus: 0, dailyXpToday: 7 });
+    });
+
+    it("pays nothing while set to 0, and pays the next ván once switched on", async () => {
+      await save(configWith({ firstWin: { xp: 0, countsTowardCap: false } }));
+      expect((await playSearch()).result).toMatchObject({ xpBonus: 0 });
+      expect(await firstWin()).toEqual({ xp: 0, claimed: false });
+      await save(DEFAULT_GAME_XP_CONFIG);
+      expect((await playSearch()).result).toMatchObject({ xpBonus: 5 });
+    });
+  });
 });

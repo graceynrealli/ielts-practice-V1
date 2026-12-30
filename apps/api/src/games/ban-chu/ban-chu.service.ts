@@ -1,14 +1,14 @@
 import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { randomUUID } from "node:crypto";
 import {
-  BAN_CHU, BAN_CHU_GAME, ROUND_MAX_DURATION_MS, applyDailyCap, banChuCompleteSchema, createRng, dealBanChuWords, scoreBanChuRound, roundXp,
+  BAN_CHU, BAN_CHU_GAME, ROUND_MAX_DURATION_MS, banChuCompleteSchema, createRng, dealBanChuWords, scoreBanChuRound, roundXp, settleGameXp,
   type BanChuResult, type BanChuRound,
 } from "@ielts/shared";
 import { GameXpConfigService } from "../../xp/game-xp-config.service";
 import { LessonsService } from "../../lessons/lessons.service";
 import { STORE, type Store } from "../../store/store";
 import { GAMES_STORE, type GamesStore } from "../games-store";
-import { localDayStart } from "../local-day";
+import { localDayStart, vietnamDay } from "../local-day";
 import { learnerLevelOf } from "../learner-level";
 
 /** Bắn chữ remembers fewer words than the board games: its batch is large and the word bank small (spec Q2). */
@@ -48,16 +48,17 @@ export class BanChuService {
     const now = new Date();
     const elapsedMs = now.getTime() - round.createdAt.getTime();
     const score = scoreBanChuRound({ claimedIds: correctWordIds, batchIds: round.wordIds, elapsedMs });
-    const { dailyCap, games } = await this.xp.current();
+    const { dailyCap, firstWin, games } = await this.xp.current();
     const rule = games.banchu.solo;
-    const earned = roundXp(rule, { correct: score.wordsCounted, eligible: score.wordsCounted >= BAN_CHU.xp.minWordsForRound });
+    const eligible = score.wordsCounted >= BAN_CHU.xp.minWordsForRound;
+    const earned = roundXp(rule, { correct: score.wordsCounted, eligible });
     const result = await this.games.completeRound(
       userId, roundId,
       {
         wordsDone: score.wordsCounted, moves: null, durationMs: Math.min(elapsedMs, ROUND_MAX_DURATION_MS),
         xpEarned: earned, reason: score.reason ?? null, completedAt: now,
       },
-      localDayStart(now, tzOffsetMinutes), (xpToday) => applyDailyCap(earned, xpToday, { dailyCap }),
+      { since: localDayStart(now, tzOffsetMinutes), bonusDay: vietnamDay(now) }, (day) => settleGameXp({ earned, eligible, dailyCap, firstWin, ...day }),
     );
     if (!result) throw new NotFoundException();
     if (round.status === "started") {
@@ -71,7 +72,7 @@ export class BanChuService {
     return {
       roundId, wordsCounted: saved.wordsDone, xpEarned: readable(saved.xpEarned), xpAwarded: readable(saved.xpAwarded),
       xpMaxPerRound: supportsConfiguredXp ? maxPerRound : BAN_CHU.xp.maxPerRound,
-      dailyXpToday: Math.min(result.xpToday, dailyCap), dailyCap, ...(saved.reason === "too_fast" ? { reason: "too_fast" as const } : {}),
+      xpBonus: saved.xpBonus, dailyXpToday: Math.min(result.xpToday, dailyCap), dailyCap, capReached: result.xpToday >= dailyCap, ...(saved.reason === "too_fast" ? { reason: "too_fast" as const } : {}),
     };
   }
 }
