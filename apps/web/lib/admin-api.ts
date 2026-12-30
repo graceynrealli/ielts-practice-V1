@@ -1,6 +1,6 @@
 "use client";
 
-import { ApiError, exportResultSchema, importPreviewSchema, xpConfigAdminSchema, type ExportSource, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
+import { ApiError, exportResultSchema, importPreviewSchema, xpConfigAdminSchema, type AdminVocabPage, type ExportSource, type VocabBulkAction, type VocabBulkResult, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
 import { sharedCall } from "./shared-call";
 
 /** Browser side of the admin calls; they go through the same-origin /api/admin proxy so no token is visible here. */
@@ -108,6 +108,8 @@ export const adminApi = {
   createRole: async (name: string, permissions: Permission[]) => (await send("POST", "roles", { name, permissions })) as AdminRole,
   updateRole: async (id: string, name: string, permissions: Permission[]) =>
     (await send("PUT", `roles/${encodeURIComponent(id)}`, { name, permissions })) as AdminRole,
+  vocab: async (query: string) => (await send("GET", `vocab${query}`)) as AdminVocabPage,
+  vocabBulk: async (action: VocabBulkAction, items: { id: string; rowVersion: number }[]) => (await send("POST", "vocab/bulk", { action, items })) as VocabBulkResult,
   memoryConfig: async () => (await send("GET", "game-config/memory")) as MemoryGameConfigAdmin,
   saveMemoryConfig: async (style: MemoryStyle) => (await send("PUT", "game-config/memory", { style })) as MemoryGameConfigAdmin,
   xpConfig: async () => xpConfigAdminSchema.parse(await send("GET", "xp-config")),
