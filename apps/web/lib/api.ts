@@ -1,4 +1,4 @@
-import { lessonSchema, type Lesson, type Roadmap, type Track } from "@ielts/shared";
+import { courseDeckSchema, courseDeckSummarySchema, courseLessonSchema, lessonSchema, type CourseDeck, type CourseDeckSummary, type CourseLesson, type Lesson, type Roadmap, type Track } from "@ielts/shared";
 import { withDifficulty } from "./lesson-compat";
 
 /** Server components call the API directly; the browser uses the public URL. */
@@ -35,3 +35,27 @@ export const fetchLesson = async (slug: string): Promise<Lesson | null> => {
     throw error;
   }
 };
+
+/** Empty when the API cannot answer, so the CEFR tab falls back to its lessons (FEAT-031 R4). */
+export const fetchCourseDecks = async (): Promise<CourseDeckSummary[]> => {
+  try {
+    return courseDeckSummarySchema.array().parse(await getJson("/course/decks"));
+  } catch {
+    return [];
+  }
+};
+
+const orNull = async <T>(path: string, parse: (data: unknown) => T): Promise<T | null> => {
+  try {
+    return parse(await getJson(path));
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
+  }
+};
+
+export const fetchCourseDeck = (id: string): Promise<CourseDeck | null> =>
+  orNull(`/course/decks/${encodeURIComponent(id)}`, (data) => courseDeckSchema.parse(data));
+
+export const fetchCourseLesson = (id: string): Promise<CourseLesson | null> =>
+  orNull(`/course/lessons/${encodeURIComponent(id)}`, (data) => courseLessonSchema.parse(data));
