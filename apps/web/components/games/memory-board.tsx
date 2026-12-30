@@ -18,7 +18,7 @@ export const MemoryBack = ({ style }: { style: MemoryStyle }) => (
 );
 
 /** Lays the cards out in the chosen style; rows matter only for the honeycomb. */
-export const MemoryBoard = ({ style, cards, cols, renderCard }: { style: MemoryStyle; cards: readonly MemoryCard[]; cols: number; renderCard: (card: MemoryCard, index: number) => ReactNode }) => {
+export const MemoryBoard = <T = MemoryCard,>({ style, cards, cols, renderCard }: { style: MemoryStyle; cards: readonly T[]; cols: number; renderCard: (card: T, index: number) => ReactNode }) => {
   const rows = Array.from({ length: Math.ceil(cards.length / cols) }, (_, r) => cards.slice(r * cols, (r + 1) * cols));
   return (
     <div className="mm-board" data-style={style} data-cols={cols} style={{ "--cols": cols, "--rows": rows.length, "--ratio": MEMORY_CELL_RATIO[style] } as CSSProperties}>
