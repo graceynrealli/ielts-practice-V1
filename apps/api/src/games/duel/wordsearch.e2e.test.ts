@@ -181,6 +181,21 @@ describe("a whole Tìm từ match", () => {
     expect(matchOf(b).result).toMatchObject({ winnerSeat: 1, endReason: "disconnect_timeout", xpAwarded: 0 });
   });
 
+  it("scores the match when the time ends while the one who dropped is still within the grace (AC8)", async () => {
+    const { a, b, roomId, words } = await started();
+    expect(await claim(b, words[0]!.start, words[0]!.end)).toEqual({ ok: true });
+    await seeTaken(a, 0);
+    await clock.advance(RULES.matchMs - RULES.graceMs + 500);
+    b.socket.close();
+    await see(a, (v) => v.players[1]?.connected === false);
+    // The grace ends half a second after the 120 seconds, before the late-claim second is over.
+    await clock.advance(RULES.graceMs);
+    expect((await stored(roomId)).status).toBe("in_progress");
+    await clock.advance(RULES.lagMs - 500);
+    await see(a, (v) => v.match?.result);
+    expect(matchOf(a).result).toMatchObject({ winnerSeat: 1, endReason: "finished" });
+  });
+
   it("carries on after the API restarts", async () => {
     const { a, b, roomId, words } = await started();
     expect(await claim(a, words[0]!.start, words[0]!.end)).toEqual({ ok: true });

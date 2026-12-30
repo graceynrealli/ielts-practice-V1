@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DUEL_GAME_RULES } from "../../duel/registry";
+import { DUEL_GAME_RULES, nextRoomDeadline } from "../../duel/registry";
 import { WORDSEARCH_DUEL_RULES as RULES } from "./config";
 import { Story, WHERE, dealOf } from "./test-fixtures";
 
@@ -154,6 +154,29 @@ describe("leaving (AC8)", () => {
     s.do({ type: "disconnect", seat: 1 });
     s.do({ type: "tick" }, RULES.graceMs);
     expect(match(s)).toMatchObject({ endReason: "disconnect_timeout", winnerSeat: 0 });
+  });
+
+  // Grace runs out after the 120 seconds but before the extra second for late claims is over.
+  it.each([1, 500, RULES.lagMs - 1, RULES.lagMs, 5_000])("leaves the match to the clock when the grace ends %i ms after the deadline", (after) => {
+    const s = new Story().started();
+    const deadline = match(s).phaseEndsAt;
+    s.claim(1, "bread");
+    s.do({ type: "disconnect", seat: 1 }, deadline + after - RULES.graceMs - s.now);
+    expect(nextRoomDeadline(s.room)).toBe(deadline + RULES.lagMs);
+    s.do({ type: "tick" }, deadline + after - s.now);
+    // The timer may also run late, after both moments have passed.
+    s.do({ type: "tick" }, Math.max(0, deadline + RULES.lagMs - s.now));
+    expect(match(s)).toMatchObject({ status: "completed", endReason: "finished", winnerSeat: 1, forfeitedSeat: null });
+  });
+
+  it("still gives up a grace that ran out before the deadline, however late the timer is", () => {
+    const s = new Story().started();
+    const deadline = match(s).phaseEndsAt;
+    s.claim(1, "bread");
+    s.do({ type: "disconnect", seat: 1 }, deadline - 1 - RULES.graceMs - s.now);
+    expect(nextRoomDeadline(s.room)).toBe(deadline - 1);
+    s.do({ type: "tick" }, deadline + 5_000 - s.now);
+    expect(match(s)).toMatchObject({ endReason: "disconnect_timeout", winnerSeat: 0, forfeitedSeat: 1 });
   });
 
   it("scores the match normally when time ends within the grace", () => {

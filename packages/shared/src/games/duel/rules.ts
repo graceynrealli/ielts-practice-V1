@@ -33,6 +33,11 @@ export type DuelGameRules<M extends BaseMatch = BaseMatch, D = unknown, A = unkn
   /** Only while in_progress. */
   tick(match: M, now: number): DuelFinish | "changed" | null;
   nextDeadline(match: M): number;
+  /**
+   * For a match that runs against one clock: when its time is up. A grace period still running then costs no seat;
+   * the match is scored as usual. Without this, whoever's grace runs out while the match is open forfeits it.
+   */
+  clockEndsAt?(match: M): number;
   /** False and someone leaves: the match is cancelled instead of lost. */
   hasPlay(match: M): boolean;
   /** Before a match is given to the player who stayed. */

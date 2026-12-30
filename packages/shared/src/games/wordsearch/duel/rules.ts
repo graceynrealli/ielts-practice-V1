@@ -50,6 +50,8 @@ export const wordSearchDuelRules: DuelGameRules<WordSearchDuelMatch, WordSearchD
   act: claim,
   tick: (match, now) => (now < closesAt(match) ? null : finish(match)),
   nextDeadline: closesAt,
+  // The extra second is for late claims only: a grace period still running at the deadline is not lost in it.
+  clockEndsAt: (match) => match.phaseEndsAt,
   hasPlay: (match) => match.claims.length > 0,
   scoreOf: wordSearchScoreOf,
   view: wordSearchMatchView,
