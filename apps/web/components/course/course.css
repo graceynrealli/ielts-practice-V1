@@ -1,0 +1,19 @@
+/* Vocabulary course (FEAT-031). */
+.course-page { display: grid; gap: 14px; width: 100%; max-width: 560px; margin: 0 auto; justify-items: stretch; }
+.course-page > .back, .course-page > .chip { justify-self: start; }
+.course-list { list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; }
+.course-row { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; color: var(--ink); text-decoration: none; }
+.course-row > span { display: grid; }
+.course-badge { display: grid; place-items: center; width: 56px; height: 56px; font-size: 1.25rem; font-weight: 900; background: var(--sky-soft); border-radius: var(--radius-md); }
+.course-locked { opacity: .55; }
+.course-lock { font-weight: 800; color: var(--muted); }
+.course-card { justify-items: center; text-align: center; min-height: 300px; align-content: center; }
+.course-word { font-size: 2rem; font-weight: 900; }
+.course-examples { list-style: none; display: grid; gap: 10px; width: 100%; margin: 0; padding: 12px; background: var(--sun-soft); border-radius: var(--radius-md); }
+.course-examples li { display: grid; }
+.course-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.course-options, .course-type { display: grid; gap: 10px; }
+.course-type input { min-height: var(--min-tap); padding: 0 14px; font: inherit; font-size: 1.1rem; border: 2px solid var(--line); border-radius: var(--radius-md); }
+.course-right, .course-wrong { padding: 10px 14px; font-weight: 800; border-radius: var(--radius-md); }
+.course-right { color: var(--green-ink); background: var(--mint-soft); }
+.course-wrong { color: var(--red-ink); background: var(--red-soft); }

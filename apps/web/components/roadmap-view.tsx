@@ -1,6 +1,6 @@
 "use client";
 
-import { nextLesson, VN_TZ_OFFSET_MINUTES, type Roadmap, type Track } from "@ielts/shared";
+import { nextLesson, VN_TZ_OFFSET_MINUTES, type CourseDeckSummary, type Roadmap, type Track } from "@ielts/shared";
 import Link from "next/link";
 import { useEffect, useMemo, useRef } from "react";
 import { scrollToCurrentNode } from "../lib/scroll-to-current";
@@ -8,6 +8,7 @@ import { countToday } from "../lib/week";
 import { DEFAULT_TRACK, nodeState, pathOffset, TRACK_HINTS, TRACK_LABELS, TRACK_ORDER } from "../lib/tracks";
 import { useActivity } from "../lib/use-activity";
 import { ContinueButton } from "./continue-button";
+import { DeckList } from "./course/deck-list";
 import { SpeakerIcon } from "./icons";
 import { LessonRow } from "./lesson-row";
 import { LevelHeading } from "./level-heading";
@@ -45,18 +46,20 @@ const Rail = ({ roadmap }: { roadmap: Roadmap }) => {
   );
 };
 
-export const RoadmapView = ({ roadmap, track }: { roadmap: Roadmap; track: Track }) => {
+export const RoadmapView = ({ roadmap, track, decks = [] }: { roadmap: Roadmap; track: Track; decks?: readonly CourseDeckSummary[] }) => {
   const { ready, byLesson } = useProgress();
   const next = ready ? nextLesson(roadmap, [...byLesson.values()]) : null;
   const nextId = next && next.kind !== "done" ? next.lesson.id : null;
+  // Published vocabulary decks take the place of the lesson path on the tab that has them (FEAT-031 R4).
+  const hasDecks = decks.length > 0;
   const empty = roadmap.levels.length === 0;
 
   const scrolled = useRef(false);
   useEffect(() => {
-    if (scrolled.current || !nextId) return;
+    if (hasDecks || scrolled.current || !nextId) return;
     scrolled.current = true;
     scrollToCurrentNode({ document, window });
-  }, [nextId]);
+  }, [hasDecks, nextId]);
 
   return (
     <div className="wmain">
@@ -70,13 +73,15 @@ export const RoadmapView = ({ roadmap, track }: { roadmap: Roadmap; track: Track
           ))}
         </nav>
         <p className="muted">{TRACK_HINTS[track]}</p>
-        {empty ? null : <div className="only-mobile"><ContinueButton roadmap={roadmap} /></div>}
+        {empty || hasDecks ? null : <div className="only-mobile"><ContinueButton roadmap={roadmap} /></div>}
         <Link href="/phat-am" className="card ipa-entry">
           <strong><SpeakerIcon />Phát âm</strong>
           <span className="muted">Bảng IPA: nghe 41 âm và xem cách đặt miệng</span>
         </Link>
 
-        {empty ? (
+        {hasDecks ? (
+          <DeckList decks={decks} />
+        ) : empty ? (
           <div className="empty">
             <p>Lộ trình {TRACK_LABELS[track]} đang được soạn. Bạn quay lại sau nhé.</p>
             {track === DEFAULT_TRACK ? null : (
@@ -112,7 +117,7 @@ export const RoadmapView = ({ roadmap, track }: { roadmap: Roadmap; track: Track
           ))
         )}
       </div>
-      {empty ? null : <Rail roadmap={roadmap} />}
+      {empty || hasDecks ? null : <Rail roadmap={roadmap} />}
     </div>
   );
 };
