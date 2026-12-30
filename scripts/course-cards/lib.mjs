@@ -4,7 +4,7 @@ export const TOPICS = {
   people: "Con người", body: "Cơ thể, sức khoẻ", home: "Nhà cửa, đồ dùng", food: "Đồ ăn, thức uống",
   school: "Trường học", work: "Công việc", town: "Phố phường, dịch vụ", travel: "Đi lại, du lịch",
   time: "Thời gian", numbers: "Số đếm, số lượng", nature: "Thiên nhiên, động vật", leisure: "Giải trí, sở thích",
-  feelings: "Cảm xúc, tính cách", actions: "Hành động thường ngày", describing: "Miêu tả sự vật", basics: "Từ cơ bản",
+  feelings: "Cảm xúc, tính cách", actions: "Hành động thường ngày", describing: "Miêu tả sự vật", basics: "Từ chức năng và từ thông dụng",
 };
 const FALLBACK_TOPIC = "basics";
 const LESSON_SIZE = 12;
