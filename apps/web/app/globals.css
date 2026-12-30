@@ -136,6 +136,8 @@ a.ipa-entry svg { width: 22px; height: 22px; margin-right: 8px; vertical-align: 
 .unit h2 { font-size: 1.05rem; }
 .unit .level-count { display: block; font-size: .88rem; font-weight: 700; }
 .path { list-style: none; display: grid; gap: 40px; justify-items: center; margin: 0; padding: 40px 0 20px; }
+/* The path connectors are wider than a small phone. Clipped at the page edge, so long lesson names are not cut. */
+.page:has(.path) { overflow-x: clip; }
 .node-wrap { position: relative; display: grid; justify-items: center; transform: translateX(var(--dx, 0)); }
 .lnode { display: grid; place-items: center; width: 82px; height: 76px; color: var(--muted); text-decoration: none; background: var(--line); border-radius: 50%; box-shadow: 0 7px 0 var(--line-dark); transition: transform .08s, box-shadow .08s, background-color .2s, color .2s; }
 .node-wrap:active .lnode { transform: translateY(5px); box-shadow: 0 2px 0 var(--line-dark); }
@@ -172,7 +174,7 @@ a.ipa-entry svg { width: 22px; height: 22px; margin-right: 8px; vertical-align: 
 .les-head { display: flex; align-items: center; gap: 14px; }
 .les-head > div { display: grid; gap: 6px; justify-items: start; }
 .les-head h1 { font-size: 1.5rem; }
-.segs { list-style: none; display: flex; gap: 8px; margin: 0; padding: 2px 2px 6px; overflow-x: auto; }
+.segs { list-style: none; display: flex; gap: 8px; margin: 0; padding: 2px 2px 6px; overflow-x: auto; position: relative; }
 .seg { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; min-width: 48px; justify-content: center; padding: 6px 14px 4px; font: inherit; font-weight: 800; color: var(--muted); white-space: nowrap; background: var(--card); border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 999px; cursor: pointer; }
 .seg > span:not(.sr-only) { max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
 .seg i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; font-style: normal; font-size: .85rem; background: var(--line); border-radius: 50%; }
