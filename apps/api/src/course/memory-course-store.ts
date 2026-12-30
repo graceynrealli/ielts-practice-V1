@@ -1,7 +1,10 @@
 import type { CourseDeckMeta } from "@ielts/shared";
 import type { CourseDeckRows, CourseDraft, CourseMove, CourseRow, CourseRowFull, CourseStore } from "./course-store";
 
-const toRow = ({ draft: _draft, published: _published, ...row }: CourseRowFull): CourseRow => row;
+const toRow = (r: CourseRowFull): CourseRow => ({
+  id: r.id, deckId: r.deckId, order: r.order, draftTitle: r.draftTitle, draftCards: r.draftCards,
+  publishedTitle: r.publishedTitle, publishedCards: r.publishedCards, hidden: r.hidden, version: r.version, rowVersion: r.rowVersion,
+});
 
 /** In-memory CourseStore for tests. */
 export class MemoryCourseStore implements CourseStore {

@@ -12,7 +12,10 @@ const content = (value: Prisma.JsonValue): CourseLessonContent | null => (value 
 
 const toDeck = (deck: DeckRecord & { lessons: CourseRow[] }): CourseDeckRows => ({ ...deck, level: levelSchema.parse(deck.level) });
 
-const toRow = ({ draft: _draft, published: _published, updatedAt: _updatedAt, ...row }: LessonRecord): CourseRow => row;
+const toRow = (r: LessonRecord): CourseRow => ({
+  id: r.id, deckId: r.deckId, order: r.order, draftTitle: r.draftTitle, draftCards: r.draftCards,
+  publishedTitle: r.publishedTitle, publishedCards: r.publishedCards, hidden: r.hidden, version: r.version, rowVersion: r.rowVersion,
+});
 
 const withLessons = { lessons: { select: rowSelect, orderBy: { order: "asc" } } } satisfies Prisma.CourseDeckInclude;
 
