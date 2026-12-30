@@ -9,7 +9,7 @@ describe.skipIf(!process.env["DATABASE_URL"])("Ghép chữ store (postgres)", ()
   let db: PrismaClient;
   let store: PrismaGamesStore;
   const userId = randomUUID();
-  const since = new Date(0);
+  const since = { since: new Date(0), bonusDay: "2000-01-01" };
 
   beforeAll(async () => {
     db = new PrismaClient();

@@ -116,8 +116,8 @@ describe("a whole Tìm từ match", () => {
     }
     await clock.advance(0);
     for (const p of [a, b]) await see(p, (v) => v.match?.status === "completed");
-    expect(matchOf(a).result).toMatchObject({ winnerSeat: 0, endReason: "finished", xpAwarded: 3, dailyXpToday: 3, dailyCap: 20 });
-    expect(matchOf(b).result).toMatchObject({ winnerSeat: 0, xpAwarded: 2 });
+    expect(matchOf(a).result).toMatchObject({ winnerSeat: 0, endReason: "finished", xpAwarded: 3, xpBonus: 5, dailyXpToday: 3, dailyCap: 20 });
+    expect(matchOf(b).result).toMatchObject({ winnerSeat: 0, xpAwarded: 2, xpBonus: 5 });
     expect(viewOf(b).players.map((p) => p.score)).toEqual([3, 2]);
     expect(matchOf(a).result!.words.map((w) => w.takenBy)).toEqual([0, 1, 0, 1, 0]);
     expectNoLeak(a);
@@ -183,7 +183,7 @@ describe("a whole Tìm từ match", () => {
     expect(matchOf(a).status).toBe("in_progress");
     await clock.advance(RULES.lagMs);
     for (const p of [a, b]) await see(p, (v) => v.match?.status === "completed");
-    expect(matchOf(a).result).toMatchObject({ winnerSeat: null, endReason: "finished", xpAwarded: 0 });
+    expect(matchOf(a).result).toMatchObject({ winnerSeat: null, endReason: "finished", xpAwarded: 0, xpBonus: 0 });
     expect(matchOf(a).result!.words).toHaveLength(words.length);
     expect(await claim(b, words[0]!.start, words[0]!.end)).toEqual({ ok: false, code: "TOO_LATE" });
   });
@@ -208,7 +208,7 @@ describe("a whole Tìm từ match", () => {
     await see(b, (v) => v.players[0]?.connected === false);
     await clock.advance(RULES.graceMs);
     await see(b, (v) => v.match?.result);
-    expect(matchOf(b).result).toMatchObject({ winnerSeat: 1, endReason: "disconnect_timeout", xpAwarded: 0 });
+    expect(matchOf(b).result).toMatchObject({ winnerSeat: 1, endReason: "disconnect_timeout", xpAwarded: 0, xpBonus: 0 });
   });
 
   it("scores the match when the time ends while the one who dropped is still within the grace (AC8)", async () => {
@@ -238,7 +238,7 @@ describe("a whole Tìm từ match", () => {
     expect(await claim(other, words[1]!.start, words[1]!.end)).toEqual({ ok: true });
     await clock.advance(RULES.matchMs + RULES.lagMs);
     await see(again, (v) => v.match?.result);
-    expect(matchOf(again).result).toMatchObject({ winnerSeat: 0, endReason: "finished", xpAwarded: 1 });
+    expect(matchOf(again).result).toMatchObject({ winnerSeat: 0, endReason: "finished", xpAwarded: 1, xpBonus: 5 });
   });
 
   it("deals a new board when both ask for a rematch", async () => {

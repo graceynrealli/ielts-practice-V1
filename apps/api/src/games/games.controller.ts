@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Param, Post, Query, Req, UseGuards } from "@nestjs/common";
-import type { GhepChuGiftResult, GhepChuHintResult, GhepChuProgress, RoundCheckResult, RoundCreated, RoundResult, TopicsResult } from "@ielts/shared";
+import type { FirstWin, GhepChuGiftResult, GhepChuHintResult, GhepChuProgress, RoundCheckResult, RoundCreated, RoundResult, TopicsResult } from "@ielts/shared";
 import { JwtAuthGuard, type AuthedRequest } from "../auth/jwt-auth.guard";
 import { GamesService } from "./games.service";
 import { GhepChuService } from "./ghepchu/service";
@@ -21,6 +21,11 @@ export class GamesController {
   @Get("topics")
   topics(): Promise<TopicsResult> {
     return this.games.topics();
+  }
+
+  @Get("first-win")
+  firstWin(@Req() request: AuthedRequest): Promise<FirstWin> {
+    return this.games.firstWin(requireUserId(request));
   }
 
   /** Deals a new ván: the server picks the words (different from the learner's recent ones). */

@@ -1,9 +1,9 @@
 import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { randomUUID } from "node:crypto";
 import {
-  BAN_CHU_GAME, MEMORY_WORD_COUNT, applyDailyCap, buildMemoryBoards, buildWordSearch, createRng, isDuelStoredGame,
-  memoryStage, memoryWordsShown, pickWords, rememberRecent, roundCompleteSchema, roundStartSchema, roundXp, wordSearchLevelSchema, WORD_SEARCH_LEVELS,
-  type GameWord, type MemoryStyle, type RoundCreated, type RoundResult, type TopicsResult, type WordSearchLevel, type WordSearchRound,
+  BAN_CHU_GAME, MEMORY_WORD_COUNT, buildMemoryBoards, buildWordSearch, createRng, isDuelStoredGame,
+  memoryStage, memoryWordsShown, pickWords, rememberRecent, roundCompleteSchema, roundStartSchema, roundXp, settleGameXp, wordSearchLevelSchema, WORD_SEARCH_LEVELS,
+  type FirstWin, type GameWord, type MemoryStyle, type RoundCreated, type RoundResult, type TopicsResult, type WordSearchLevel, type WordSearchRound,
 } from "@ielts/shared";
 import { LessonsService } from "../lessons/lessons.service";
 import { STORE, type Store } from "../store/store";
@@ -12,7 +12,7 @@ import { GameConfigService } from "./game-config.service";
 import { GAMES_STORE, type GamesStore, type RoundRow } from "./games-store";
 import { GhepChuService } from "./ghepchu/service";
 import { learnerLevelOf } from "./learner-level";
-import { localDayStart } from "./local-day";
+import { localDayStart, vietnamDay } from "./local-day";
 import { pickSearchWords } from "./word-search-deal";
 
 /** Lật thẻ; Tìm từ takes its word count and lengths from its level instead, Ghép chữ has its own service. */
@@ -77,6 +77,12 @@ export class GamesService {
     return { topics: [...counts].map(([key, count]) => ({ key, count })).sort((a, b) => a.key.localeCompare(b.key)) };
   }
 
+  /** Whether today's first-ván bonus is still to be won, and how much it is. */
+  async firstWin(userId: string): Promise<FirstWin> {
+    const [{ firstWin }, claimed] = await Promise.all([this.xp.current(), this.games.hasBonusOn(userId, vietnamDay(new Date()))]);
+    return { xp: firstWin.xp, claimed };
+  }
+
   async complete(userId: string, roundId: string, body: unknown): Promise<RoundResult> {
     const parsed = roundCompleteSchema.safeParse(body);
     if (!parsed.success) throw new BadRequestException("Invalid result");
@@ -94,23 +100,24 @@ export class GamesService {
     const completed = isCompleted(round.game, wordsDone, total);
     // Lật thẻ ends on a clock, so only the pairs really matched need to be plausible.
     const tooFast = input.durationMs < (round.game === "memory" ? wordsDone : total) * MIN_MS_PER_WORD;
-    const { dailyCap, games } = await this.xp.current();
+    const { dailyCap, firstWin, games } = await this.xp.current();
     // A ván from before FEAT-032 has no level stored and counts as easy.
     const dealtLevel = wordSearchLevelSchema.safeParse((round.state as { level?: unknown } | null | undefined)?.level).data;
     const counts = completed && !tooFast;
-    const earned = counts ? roundXp(games[game].solo, { correct: wordsDone, eligible: wordsDone > 0, level: dealtLevel }) : 0;
+    const eligible = counts && wordsDone > 0;
+    const earned = counts ? roundXp(games[game].solo, { correct: wordsDone, eligible, level: dealtLevel }) : 0;
     const reason = !completed ? "incomplete" : tooFast ? "too_fast" : null;
     const result = await this.games.completeRound(
       userId, roundId,
       { wordsDone, moves: input.moves ?? null, durationMs: input.durationMs, xpEarned: earned, reason, completedAt: now },
-      since, (xpToday) => applyDailyCap(earned, xpToday, { dailyCap }),
+      { since, bonusDay: vietnamDay(now) }, (day) => settleGameXp({ earned, eligible, dailyCap, firstWin, ...day }),
     );
     if (!result) throw new NotFoundException();
     const saved = result.round;
     if (round.game === "memory") await this.markSeen(userId, round.wordIds.slice(0, memoryWordsShown(saved.wordsDone, round.wordIds.length)));
     return {
       roundId, completed: isCompleted(round.game, saved.wordsDone, total), wordsDone: saved.wordsDone, wordsTotal: total,
-      xpEarned: saved.xpEarned, xpAwarded: saved.xpAwarded, dailyXpToday: Math.min(result.xpToday, dailyCap), dailyCap,
+      xpEarned: saved.xpEarned, xpAwarded: saved.xpAwarded, xpBonus: saved.xpBonus, dailyXpToday: Math.min(result.xpToday, dailyCap), dailyCap, capReached: result.xpToday >= dailyCap,
       ...(saved.reason === "too_fast" || saved.reason === "incomplete" ? { reason: saved.reason } : {}),
     };
   }

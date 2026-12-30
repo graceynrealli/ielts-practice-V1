@@ -238,6 +238,12 @@ model GameRound {
   durationMs  Int?      @map("duration_ms")
   xpAwarded   Int       @default(0) @map("xp_awarded")
   xpEarned    Int       @default(0) @map("xp_earned")
+  /// First-ván bonus on top of xpAwarded.
+  xpBonus     Int       @default(0) @map("xp_bonus")
+  /// Whether xpBonus counts toward the daily cap.
+  bonusInCap  Boolean   @default(false) @map("bonus_in_cap")
+  /// Vietnam day whose bonus this ván used; unique per learner (partial index of migration 0014).
+  bonusDay    String?   @map("bonus_day")
   reason      String?
   createdAt   DateTime  @default(now()) @map("created_at")
   completedAt DateTime? @map("completed_at")

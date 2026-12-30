@@ -13,6 +13,7 @@ export type RoundRow = {
   wordsDone: number;
   xpEarned: number;
   xpAwarded: number;
+  xpBonus: number;
   reason: string | null;
   createdAt: Date;
   completedAt: Date | null;
@@ -22,6 +23,15 @@ export type RoundRow = {
 
 export type NewRound = Pick<RoundRow, "id" | "userId" | "game" | "wordIds" | "seed" | "state">;
 
+/** The day XP is given on: `since` starts the capped day, `bonusDay` names the Vietnam day of the bonus. */
+export type XpDay = { since: Date; bonusDay: string };
+
+/** What the learner already has that day. */
+export type XpContext = { cappedToday: number; bonusClaimed: boolean };
+
+/** What one ván gives; `settleGameXp` of packages/shared makes it. */
+export type XpGrant = { xpAwarded: number; xpBonus: number; bonusInCap: boolean; claimsBonus: boolean };
+
 export type HintWallet = { balance: number; lastGift: LastGift | null };
 
 export type RoundContext = {
@@ -29,8 +39,7 @@ export type RoundContext = {
   balance: number;
   /** The review chain this ván belongs to has already paid its review bonus. */
   reviewRewarded: boolean;
-  xpToday: number;
-};
+} & XpContext;
 
 export type RoundMutation<T> = {
   result: T;
@@ -39,7 +48,7 @@ export type RoundMutation<T> = {
   learnedWordIds?: readonly string[];
   /** Kept only when higher than what the learner already has. */
   topicStars?: { topic: string; stars: number };
-  completion?: RoundCompletion & { xpAwarded: number };
+  completion?: RoundCompletion & XpGrant;
 };
 
 export type RoundCompletion = {
@@ -56,10 +65,11 @@ export type FinishedRound = Pick<RoundRow, "id" | "userId" | "game" | "wordIds" 
 
 export type GamesStore = {
   /**
-   * One transaction: stores the ván once, `award` deciding the XP from what was given since `since`.
-   * A later call with the same id changes nothing.
+   * One transaction: stores the ván once, `grant` deciding the XP from what was given that day.
+   * A later call with the same id changes nothing. `xpToday` is what counts toward the cap.
    */
-  recordFinished(row: FinishedRound, since: Date, award: (xpToday: number) => number): Promise<{ xpAwarded: number; xpToday: number }>;
+  recordFinished(row: FinishedRound, day: XpDay, grant: (context: XpContext) => XpGrant): Promise<{ xpAwarded: number; xpBonus: number; xpToday: number }>;
+  hasBonusOn(userId: string, bonusDay: string): Promise<boolean>;
   markLearned(userId: string, wordIds: readonly string[]): Promise<void>;
   /** Only `published` words. */
   listPublishedWords(): Promise<GameWord[]>;
@@ -70,17 +80,17 @@ export type GamesStore = {
   createRound(row: NewRound): Promise<void>;
   getRound(userId: string, roundId: string): Promise<RoundRow | null>;
   /**
-   * One transaction: the first call completes the round, reads the XP already given today from `since`,
-   * lets `award` decide how much is granted, and stores it. A later call returns the stored row unchanged.
+   * One transaction: the first call completes the round, reads what was already given that day,
+   * lets `grant` decide the XP, and stores it. A later call returns the stored row unchanged.
    */
-  completeRound(userId: string, roundId: string, completion: RoundCompletion, since: Date, award: (xpToday: number) => number): Promise<{ round: RoundRow; xpToday: number } | null>;
+  completeRound(userId: string, roundId: string, completion: RoundCompletion, day: XpDay, grant: (context: XpContext) => XpGrant): Promise<{ round: RoundRow; xpToday: number } | null>;
   /** A new learner's wallet holds the starting hints. */
   hintWallet(userId: string): Promise<HintWallet>;
   /**
    * One transaction, one request per learner at a time: `change` sees the ván and the wallet and returns what to store.
    * When it throws, nothing is stored. Null when the ván is not this learner's.
    */
-  mutateRound<T>(userId: string, roundId: string, since: Date, change: (context: RoundContext) => RoundMutation<T>): Promise<{ result: T; xpToday: number } | null>;
+  mutateRound<T>(userId: string, roundId: string, day: XpDay, change: (context: RoundContext) => RoundMutation<T>): Promise<{ result: T; xpToday: number } | null>;
   /** One transaction: `claim` gets the wallet and returns the new one, or null to refuse. */
   claimGift(userId: string, claim: (wallet: HintWallet) => HintWallet | null): Promise<HintWallet | null>;
   topicStars(userId: string): Promise<Record<string, number>>;

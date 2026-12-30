@@ -1,7 +1,7 @@
 import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { randomUUID } from "node:crypto";
 import {
-  GHEPCHU_ERRORS, GHEPCHU_RULES, addHints, applyDailyCap, buildGhepChu, cleanStreak, createRng, ghepChuGiftSchema, ghepChuHintSchema, roundXp,
+  GHEPCHU_ERRORS, GHEPCHU_RULES, addHints, buildGhepChu, cleanStreak, createRng, ghepChuGiftSchema, ghepChuHintSchema, roundXp, settleGameXp,
   ghepChuRevealSchema, ghepChuStars, giftAvailable, giftDay, hintTarget, isGhepChuSolved, learnerLevelFrom, outcomeOf, pickWords, rememberRecent,
   roundBonus, roundCheckSchema, type GameWord, type GhepChuGiftResult, type GhepChuHintResult, type GhepChuProgress, type GhepChuPuzzle,
   type GhepChuSummary, type Outcome, type RoundCheckResult, type RoundComplete, type RoundCreated, type RoundResult, type RoundStart,
@@ -9,7 +9,7 @@ import {
 import { LessonsService } from "../../lessons/lessons.service";
 import { STORE, type Store } from "../../store/store";
 import { GAMES_STORE, type GamesStore, type RoundContext, type RoundMutation, type RoundRow } from "../games-store";
-import { localDayStart } from "../local-day";
+import { localDayStart, vietnamDay } from "../local-day";
 import { freshState, outcomes, parseState, type GhepChuRoundState, type GhepChuWordState } from "./state";
 import { GameXpConfigService } from "../../xp/game-xp-config.service";
 
@@ -121,8 +121,8 @@ export class GhepChuService {
   async complete(userId: string, round: RoundRow, input: RoundComplete): Promise<RoundResult> {
     const now = new Date();
     const total = round.wordIds.length;
-    const { dailyCap, games } = await this.xp.current();
-    const done = await this.games.mutateRound(userId, round.id, localDayStart(now, input.tzOffsetMinutes), (context): RoundMutation<{ row: Pick<RoundRow, "wordsDone" | "xpEarned" | "xpAwarded" | "reason">; summary: GhepChuSummary; completed: boolean }> => {
+    const { dailyCap, firstWin, games } = await this.xp.current();
+    const done = await this.games.mutateRound(userId, round.id, { since: localDayStart(now, input.tzOffsetMinutes), bonusDay: vietnamDay(now) }, (context): RoundMutation<{ row: Pick<RoundRow, "wordsDone" | "xpEarned" | "xpAwarded" | "xpBonus" | "reason">; summary: GhepChuSummary; completed: boolean }> => {
       const state = parseState(context.round.state, total);
       const results = outcomes(state);
       const completed = results.every((o) => o !== null);
@@ -144,7 +144,8 @@ export class GhepChuService {
       state.reviewPaid = isReview && bonus > 0;
       const xpEarned = counts ? roundXp(games.ghepchu.solo, { correct: wordsDone, eligible: wordsDone > 0 }) : 0;
       const reason = !completed ? "incomplete" : tooFast ? "too_fast" : null;
-      const completion = { wordsDone, moves: null, durationMs: input.durationMs, xpEarned, xpAwarded: applyDailyCap(xpEarned, context.xpToday, { dailyCap }), reason, completedAt: now };
+      const completion = { wordsDone, moves: null, durationMs: input.durationMs, xpEarned, ...settleGameXp({ earned: xpEarned, eligible: counts && wordsDone > 0, dailyCap, firstWin, cappedToday: context.cappedToday, bonusClaimed: context.bonusClaimed }),
+        reason, completedAt: now };
       return {
         state, balance, completion,
         // A mixed or review ván has no topic of its own to put stars on.
@@ -156,7 +157,7 @@ export class GhepChuService {
     const { row, summary, completed } = done.result;
     return {
       roundId: round.id, completed, wordsDone: row.wordsDone, wordsTotal: total, xpEarned: row.xpEarned, xpAwarded: row.xpAwarded,
-      dailyXpToday: Math.min(done.xpToday, dailyCap), dailyCap, ghepchu: summary,
+      xpBonus: row.xpBonus, dailyXpToday: Math.min(done.xpToday, dailyCap), dailyCap, capReached: done.xpToday >= dailyCap, ghepchu: summary,
       ...(row.reason === "too_fast" || row.reason === "incomplete" ? { reason: row.reason } : {}),
     };
   }
@@ -236,7 +237,9 @@ export class GhepChuService {
   }
 
   private async mutate<T>(userId: string, roundId: string, index: number, change: (turn: WordTurn) => RoundMutation<T>): Promise<T> {
-    const done = await this.games.mutateRound(userId, roundId, new Date(), (context) => {
+    const now = new Date();
+    // Nothing is paid here; the day only fills the context the ván is changed with.
+    const done = await this.games.mutateRound(userId, roundId, { since: now, bonusDay: vietnamDay(now) }, (context) => {
       const state = parseState(context.round.state, context.round.wordIds.length);
       const word = state.words[index];
       if (!word) throw new NotFoundException();

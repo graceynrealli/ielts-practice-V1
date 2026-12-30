@@ -1,16 +1,13 @@
 import { Inject, Injectable } from "@nestjs/common";
 import {
-  DUEL_STORED_GAME, SEATS, applyDailyCap, duelRulesOf, gameOf, rememberRecent, roundXp,
+  DUEL_STORED_GAME, SEATS, duelRulesOf, gameOf, rememberRecent, roundXp, settleGameXp,
   type BaseMatch, type DuelGame, type GameXpConfig, type DuelRoomState, type DuelSeatRecord, type DuelXp, type Seat,
 } from "@ielts/shared";
 import { DUEL_CLOCK, type DuelClock } from "./duel-clock";
 import { DUEL_STORE, type DuelStore } from "./duel-store";
 import { GAMES_STORE, type GamesStore } from "../games-store";
-import { localDayStart } from "../local-day";
+import { VIETNAM_OFFSET_MINUTES, localDayStart, vietnamDay } from "../local-day";
 import { GameXpConfigService } from "../../xp/game-xp-config.service";
-
-/** The daily cap turns over at midnight in Vietnam: the socket does not carry the player's time zone. */
-const TZ_OFFSET_MINUTES = 420;
 
 /** What a finished match leaves behind: the record, XP and the words each player met. */
 @Injectable()
@@ -61,18 +58,20 @@ export class MatchRecordService {
     return Promise.all(SEATS.map((seat) => this.reward(game, config, match, seat, seats[seat], now)));
   }
 
-  private async reward(game: DuelGame, { dailyCap, games }: GameXpConfig, match: BaseMatch, seat: Seat, { score, seen, learned }: DuelSeatRecord, now: Date): Promise<DuelXp> {
+  private async reward(game: DuelGame, { dailyCap, firstWin, games }: GameXpConfig, match: BaseMatch, seat: Seat, { score, seen, learned }: DuelSeatRecord, now: Date): Promise<DuelXp> {
     const { userId } = match.players[seat];
     const counts = match.status !== "cancelled" && match.forfeitedSeat !== seat;
-    const earned = counts ? roundXp(games[game].duel, { correct: score, eligible: score > 0 }) : 0;
-    const { xpAwarded, xpToday } = await this.games.recordFinished(
+    const eligible = counts && score > 0;
+    const earned = counts ? roundXp(games[game].duel, { correct: score, eligible }) : 0;
+    const { xpAwarded, xpBonus, xpToday } = await this.games.recordFinished(
       { id: `${match.matchId}:${userId}`, userId, game: DUEL_STORED_GAME[game], wordIds: seen, wordsDone: score, xpEarned: earned, reason: match.endReason, durationMs: now.getTime() - match.startedAt, completedAt: now },
-      localDayStart(now, TZ_OFFSET_MINUTES),
-      (today) => applyDailyCap(earned, today, { dailyCap }),
+      // The socket does not carry the player's time zone, so a duel is capped by Vietnam days.
+      { since: localDayStart(now, VIETNAM_OFFSET_MINUTES), bonusDay: vietnamDay(now) },
+      (day) => settleGameXp({ earned, eligible, dailyCap, firstWin, ...day }),
     );
     if (seen.length) await this.games.markSeen(userId, rememberRecent([], seen, seen.length), now);
     if (learned.length) await this.games.markLearned(userId, learned);
     // Clients read a cap of 0 as "XP not written yet".
-    return { xpAwarded, dailyXpToday: Math.min(xpToday, dailyCap), dailyCap: Math.max(dailyCap, 1) };
+    return { xpAwarded, xpBonus, dailyXpToday: Math.min(xpToday, dailyCap), dailyCap: Math.max(dailyCap, 1), capReached: xpToday >= dailyCap };
   }
 }
