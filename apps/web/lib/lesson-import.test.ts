@@ -27,6 +27,10 @@ describe("parseImportFile", () => {
 });
 
 describe("tooLarge", () => {
+  it("accepts the largest lessons of the course", () => {
+    expect(tooLarge({ body: "a".repeat(900 * 1024) })).toBe(false);
+  });
+
   it("counts bytes, not characters", () => {
     expect(tooLarge({ body: "a".repeat(1000) })).toBe(false);
     expect(tooLarge({ body: "ạ".repeat(IMPORT_MAX_BYTES / 2) })).toBe(true);
@@ -75,7 +79,7 @@ describe("withRateLimit", () => {
 describe("failureText", () => {
   it("explains each way a request can fail", () => {
     expect(failureText(new ApiError(401, "x"))).toBe("Phiên đăng nhập đã hết. Đăng nhập lại rồi thử tiếp.");
-    expect(failureText(new ApiError(413, "x"))).toBe("Bài lớn hơn 512 KB.");
+    expect(failureText(new ApiError(413, "x"))).toBe("Bài lớn hơn 2 MB.");
     expect(failureText(new ValidationFailed([{ path: "title", message: "Thiếu" }]))).toBe("Tiêu đề: Thiếu");
     expect(failureText(new ApiError(403, "x"))).toBe("Bạn không còn quyền nhập bài.");
     expect(failureText(new ApiError(429, "x"))).toBe("Gửi quá nhiều yêu cầu. Đợi một phút rồi thử lại.");

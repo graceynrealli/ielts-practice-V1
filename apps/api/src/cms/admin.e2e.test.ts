@@ -2,11 +2,13 @@ import "reflect-metadata";
 import { join } from "node:path";
 import { readdirSync, readFileSync } from "node:fs";
 import type { INestApplication } from "@nestjs/common";
+import type { NestExpressApplication } from "@nestjs/platform-express";
 import { Test } from "@nestjs/testing";
 import { ALL_PERMISSIONS, difficultySplit, lessonSchema } from "@ielts/shared";
 import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppModule } from "../app.module";
+import { configureBodyParser } from "../body-parser";
 import { GOOGLE_VERIFIER } from "../auth/google-verifier";
 import { MemoryStore } from "../store/memory-store";
 import { STORE } from "../store/store";
@@ -43,7 +45,9 @@ describe("admin CMS api", () => {
       .overrideProvider(CMS_STORE).useValue(cms)
       .overrideProvider(GOOGLE_VERIFIER).useValue(fakeGoogle)
       .compile();
-    app = moduleRef.createNestApplication();
+    const nest = moduleRef.createNestApplication<NestExpressApplication>({ bodyParser: false });
+    configureBodyParser(nest);
+    app = nest;
     await app.init();
   });
 
@@ -435,6 +439,15 @@ describe("admin CMS api", () => {
       const boss = await login("boss");
       expect((await http().post("/admin/lessons/import/preview").set(as(boss)).send({})).status).toBe(400);
       expect((await http().post("/admin/lessons/import").set(as(boss)).send({ content: fresh })).status).toBe(400);
+    });
+
+    it("takes a lesson up to 2 MB, and only on admin routes", async () => {
+      const boss = await login("boss");
+      const sized = (kb: number) => ({ ...fresh, sections: [{ type: "text", title: "Lý thuyết", body: "a".repeat(kb * 1024) }] });
+      const big = await importLesson(boss, sized(900), null);
+      expect(big.status).toBe(201);
+      expect((await preview(boss, sized(2100))).status).toBe(413);
+      expect((await http().post("/auth/google").send({ idToken: "a".repeat(600 * 1024) })).status).toBe(413);
     });
 
     it("previews every kind of lesson without writing anything", async () => {

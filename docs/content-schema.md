@@ -4,7 +4,7 @@
 ## Nhập và xuất ở trang quản trị (FEAT-028)
 
 - **Xuất:** ở `/admin` chọn bài rồi "Tải JSON" (bản đang xuất bản hoặc bản mới nhất), hoặc bấm "Tải JSON" ở trang soạn bài. Cần quyền `lesson.read_draft`.
-- **Nhập:** `/admin/lessons/import`, cần quyền `lesson.edit`. File là một bài (object) hoặc nhiều bài (mảng), mỗi bài tối đa 512 KB (hiện `c1-39` và `c2-40` lớn hơn mức này nên xuất được nhưng chưa nhập lại được). Có "Tải file mẫu" trên màn đó.
+- **Nhập:** `/admin/lessons/import`, cần quyền `lesson.edit`. File là một bài (object) hoặc nhiều bài (mảng), mỗi bài tối đa 2 MB. Có "Tải file mẫu" trên màn đó.
 - Nhập chỉ tạo **bản nháp**; gửi duyệt và xuất bản như bình thường. Bài đang có nháp, đã lưu trữ hoặc giống hệt bản mới nhất thì bị bỏ qua.
 - So sánh theo nội dung, không theo số `version`. Trường lạ được cảnh báo và không được lưu.
 

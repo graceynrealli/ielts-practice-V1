@@ -27,7 +27,7 @@ RBAC theo quyền (9 quyền). Mọi `/admin/*` qua `JwtAuthGuard` + `Permission
 |---|---|
 | Kiểm đầu vào bằng zod ở mọi biên | Có |
 | Giới hạn tần suất toàn cục; `/auth/*` 10/phút/IP | Có |
-| Giới hạn thân JSON 512 KB, `answers` 64 KB | Có |
+| Giới hạn thân JSON 512 KB (2 MB riêng cho `/admin`), `answers` 64 KB | Có |
 | CORS chỉ cho `WEB_ORIGIN` | Có |
 | Server tự kiểm lại "đạt" và XP, không tin client | Có |
 | Idempotency `clientAttemptId` | Có |

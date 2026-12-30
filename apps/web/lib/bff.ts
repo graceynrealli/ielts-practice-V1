@@ -1,5 +1,5 @@
 import { PRESENCE_COOKIE } from "./gate";
-import { authTokensSchema, googleLoginSchema, passwordLoginSchema, meSchema, type AuthTokens, type Me } from "@ielts/shared";
+import { ADMIN_BODY_MAX_BYTES, authTokensSchema, googleLoginSchema, passwordLoginSchema, meSchema, type AuthTokens, type Me } from "@ielts/shared";
 
 /**
  * Pure logic of the thin backend-for-frontend (FEAT-005, AC5-AC8). The browser talks to Next's /api/...;
@@ -299,7 +299,7 @@ export const adminProxyPath = (segments: readonly string[], search: string): str
 export const MAX_BODY_BYTES = 64 * 1024;
 
 /** Lesson content is bigger than a progress update, so the admin proxy allows more. */
-export const MAX_ADMIN_BODY_BYTES = 512 * 1024;
+export const MAX_ADMIN_BODY_BYTES = ADMIN_BODY_MAX_BYTES;
 
 /**
  * Cookie-authenticated mutations must come from our own origin. A missing Origin header (same-site or

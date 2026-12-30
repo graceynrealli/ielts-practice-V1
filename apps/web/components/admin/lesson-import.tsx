@@ -179,7 +179,7 @@ export const LessonImport = () => {
             <button type="button" className="btn" onClick={() => input.current?.click()}>Chọn file</button>
             <input ref={input} type="file" accept=".json,application/json" hidden
               onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; void read(file); }} />
-            <p className="muted">Một bài hoặc một mảng bài. Mỗi bài tối đa 512 KB. Nhập chỉ tạo bản nháp.</p>
+            <p className="muted">Một bài hoặc một mảng bài. Mỗi bài tối đa 2 MB. Nhập chỉ tạo bản nháp.</p>
             <button type="button" className="btn btn-secondary btn-small" onClick={() => downloadText("bai-mau.json", sampleLessonText())}>Tải file mẫu</button>
           </div>
         </>
