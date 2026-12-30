@@ -148,7 +148,7 @@
     {
      "word": "a",
      "pos": "determiner",
-     "ipa": "eɪ",
+     "ipa": "ə",
      "meaningVi": "một, một cái (trước danh từ đếm được số ít)",
      "noteVi": "Dùng trước từ bắt đầu bằng phụ âm: a book, a cat.",
      "examples": [
@@ -305,7 +305,7 @@
     {
      "word": "what",
      "pos": "determiner",
-     "ipa": "hwʌt",
+     "ipa": "wʌt",
      "meaningVi": "nào; gì (đứng trước danh từ)",
      "examples": [
       {
@@ -321,7 +321,7 @@
     {
      "word": "what",
      "pos": "pronoun",
-     "ipa": "hwʌt",
+     "ipa": "wʌt",
      "meaningVi": "cái gì; gì (hỏi)",
      "noteVi": "Dùng để hỏi về vật, việc hoặc điều gì.",
      "examples": [
@@ -865,7 +865,7 @@
     {
      "word": "why",
      "pos": "adverb",
-     "ipa": "hwaɪ",
+     "ipa": "waɪ",
      "meaningVi": "tại sao",
      "noteVi": "Dùng để hỏi lý do.",
      "examples": [
@@ -1016,7 +1016,7 @@
     {
      "word": "where",
      "pos": "adverb",
-     "ipa": "hwɛr",
+     "ipa": "wɛr",
      "meaningVi": "ở đâu (hỏi địa điểm)",
      "noteVi": "Dùng để hỏi nơi chốn.",
      "examples": [
@@ -1092,7 +1092,7 @@
      "pos": "adverb",
      "ipa": "mʌtʃ",
      "meaningVi": "nhiều; rất",
-     "noteVi": "Đi với very hoặc trong câu hỏi và câu phủ định. Trong câu khẳng định thường dùng a lot.",
+     "noteVi": "Hay đi với very, hoặc dùng trong câu hỏi và câu phủ định. Trong câu khẳng định thường dùng a lot.",
      "examples": [
       {
        "en": "I like my job very much.",
@@ -1265,7 +1265,7 @@
     {
      "word": "when",
      "pos": "adverb",
-     "ipa": "hwɛn",
+     "ipa": "wɛn",
      "meaningVi": "khi nào (hỏi thời điểm)",
      "noteVi": "Dùng để hỏi về thời gian: When...?",
      "examples": [
@@ -1282,7 +1282,7 @@
     {
      "word": "when",
      "pos": "conjunction",
-     "ipa": "hwɛn",
+     "ipa": "wɛn",
      "meaningVi": "khi; lúc",
      "noteVi": "Nối hai vế câu để chỉ thời điểm.",
      "examples": [
@@ -2343,7 +2343,7 @@
     {
      "word": "which",
      "pos": "determiner",
-     "ipa": "hwɪtʃ",
+     "ipa": "wɪtʃ",
      "meaningVi": "nào (trong các lựa chọn)",
      "noteVi": "Đứng trước danh từ khi có nhiều lựa chọn.",
      "examples": [
@@ -2360,7 +2360,7 @@
     {
      "word": "which",
      "pos": "pronoun",
-     "ipa": "hwɪtʃ",
+     "ipa": "wɪtʃ",
      "meaningVi": "cái nào (trong các lựa chọn)",
      "noteVi": "Dùng khi hỏi chọn một trong vài thứ.",
      "examples": [
@@ -2428,7 +2428,7 @@
     {
      "word": "most",
      "pos": "determiner",
-     "ipa": "moʊs",
+     "ipa": "moʊst",
      "meaningVi": "nhất; hầu hết",
      "noteVi": "Dùng the most với tính từ dài để chỉ mức cao nhất. Most people là hầu hết mọi người.",
      "examples": [
@@ -2464,7 +2464,7 @@
      "pos": "noun",
      "ipa": "ˈmætɝ",
      "meaningVi": "vấn đề; chuyện",
-     "noteVi": "Hỏi có chuyện gì bằng What's the matter? Matter là động từ nghĩa là quan trọng, khác với danh từ này.",
+     "noteVi": "Hỏi “có chuyện gì?” bằng What's the matter? Động từ “matter” nghĩa là quan trọng.",
      "examples": [
       {
        "en": "Let's discuss the matter here.",
@@ -2911,7 +2911,7 @@
      "word": "shirt",
      "pos": "noun",
      "ipa": "ʃɝt",
-     "meaningVi": "áo",
+     "meaningVi": "áo sơ mi; áo",
      "noteVi": "\"Shirt\" là áo nói chung, không chỉ áo phông.",
      "examples": [
       {

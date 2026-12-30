@@ -528,7 +528,7 @@
     {
      "word": "use",
      "pos": "verb",
-     "ipa": "jus",
+     "ipa": "juz",
      "meaningVi": "dùng",
      "examples": [
       {
@@ -612,9 +612,9 @@
     {
      "word": "read",
      "pos": "verb",
-     "ipa": "rɛd",
+     "ipa": "rid",
      "meaningVi": "đọc",
-     "noteVi": "Quá khứ và phân từ cũng viết \"read\" nhưng đọc là /red/.",
+     "noteVi": "Quá khứ và phân từ cũng viết “read” nhưng đọc là /rɛd/.",
      "examples": [
       {
        "en": "Take a book and read it.",
@@ -1003,7 +1003,7 @@
     {
      "word": "close",
      "pos": "verb",
-     "ipa": "kloʊs",
+     "ipa": "kloʊz",
      "meaningVi": "đóng, đóng lại",
      "noteVi": "Đọc /kloʊz/ (z). Nghĩa ngược với 'open' (mở).",
      "examples": [
@@ -1458,7 +1458,7 @@
      "pos": "noun",
      "ipa": "raɪd",
      "meaningVi": "chuyến đi (bằng xe)",
-     "noteVi": "Danh từ: một lần đi bằng xe. Động từ \"ride\" ở dòng sau.",
+     "noteVi": "Danh từ: một lần đi bằng xe. “Ride” cũng là động từ.",
      "examples": [
       {
        "en": "Let's go for a bike ride.",
@@ -1888,7 +1888,7 @@
     {
      "word": "imagine",
      "pos": "verb",
-     "ipa": "ˌɪˈmædʒən",
+     "ipa": "ɪˈmædʒən",
      "meaningVi": "tưởng tượng",
      "noteVi": "Imagine là hình dung ra hình ảnh trong đầu.",
      "examples": [
@@ -2058,7 +2058,7 @@
     {
      "word": "describe",
      "pos": "verb",
-     "ipa": "dɪsˈkraɪb",
+     "ipa": "dɪˈskraɪb",
      "meaningVi": "mô tả",
      "noteVi": "Không nói 'describe about'; chỉ nói 'describe' + người hoặc vật.",
      "examples": [

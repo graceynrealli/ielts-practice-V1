@@ -509,7 +509,7 @@
     {
      "word": "important",
      "pos": "adjective",
-     "ipa": "ˌɪmˈpɔrtənt",
+     "ipa": "ɪmˈpɔrtənt",
      "meaningVi": "quan trọng",
      "noteVi": "Phát âm: im-POR-tant.",
      "examples": [
@@ -1083,7 +1083,7 @@
     {
      "word": "white",
      "pos": "adjective",
-     "ipa": "hwaɪt",
+     "ipa": "waɪt",
      "meaningVi": "trắng",
      "noteVi": "Tính từ chỉ màu trắng, dùng cho vật.",
      "examples": [
@@ -1119,11 +1119,11 @@
      "pos": "adjective",
      "ipa": "lɑrdʒ",
      "meaningVi": "lớn; to",
-     "noteVi": "Thân mật hơn dùng big.",
+     "noteVi": "Trang trọng hơn “big” một chút.",
      "examples": [
       {
-       "en": "Elephants have large ears and long nose.",
-       "vi": "Voi có tai lớn và vòi dài."
+       "en": "Elephants have large ears.",
+       "vi": "Voi có đôi tai lớn."
       },
       {
        "en": "We have a large house.",
@@ -1742,8 +1742,8 @@
      "noteVi": "Nghĩa \"gầy\" khi nói về người.",
      "examples": [
       {
-       "en": "They are short and thin.",
-       "vi": "Chúng ngắn và mỏng."
+       "en": "This book is very thin.",
+       "vi": "Quyển sách này rất mỏng."
       },
       {
        "en": "She looks sick and thin.",
