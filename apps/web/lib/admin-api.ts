@@ -1,6 +1,6 @@
 "use client";
 
-import { ApiError, exportResultSchema, importPreviewSchema, xpConfigAdminSchema, type AdminVocabPage, type AdminVocabWord, type VocabEdit, type VocabNewWord, type ExportSource, type VocabBulkAction, type VocabBulkResult, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
+import { ApiError, type AdminCourseDeck, type AdminCourseLesson, type AdminCourseLessonRow, type CourseImportResult, exportResultSchema, importPreviewSchema, xpConfigAdminSchema, type AdminVocabPage, type AdminVocabWord, type VocabEdit, type VocabNewWord, type ExportSource, type VocabBulkAction, type VocabBulkResult, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
 import { sharedCall } from "./shared-call";
 
 /** Browser side of the admin calls; they go through the same-origin /api/admin proxy so no token is visible here. */
@@ -115,6 +115,13 @@ export const adminApi = {
   saveVocab: async (id: string, edit: VocabEdit) => (await send("PUT", `vocab/${encodeURIComponent(id)}`, edit)) as AdminVocabWord,
   moveVocab: async (id: string, move: "submit" | "publish" | "hide", rowVersion: number) =>
     (await send("POST", `vocab/${encodeURIComponent(id)}/${move}`, { rowVersion })) as AdminVocabWord,
+  courseDecks: async () => (await send("GET", "course")) as AdminCourseDeck[],
+  courseLesson: async (id: string) => (await send("GET", `course/lessons/${encodeURIComponent(id)}`)) as AdminCourseLesson,
+  courseExport: async (deckId: string): Promise<unknown> => send("GET", `course/decks/${encodeURIComponent(deckId)}/export`),
+  courseImport: async (file: unknown, dryRun: boolean) => (await send("POST", "course/import", { file, dryRun })) as CourseImportResult,
+  publishCourseDeck: async (deckId: string) => (await send("POST", `course/decks/${encodeURIComponent(deckId)}/publish`)) as { published: number },
+  moveCourseLesson: async (id: string, move: "publish" | "hide", rowVersion: number) =>
+    (await send("POST", `course/lessons/${encodeURIComponent(id)}/${move}`, { rowVersion })) as AdminCourseLessonRow,
   memoryConfig: async () => (await send("GET", "game-config/memory")) as MemoryGameConfigAdmin,
   saveMemoryConfig: async (style: MemoryStyle) => (await send("PUT", "game-config/memory", { style })) as MemoryGameConfigAdmin,
   xpConfig: async () => xpConfigAdminSchema.parse(await send("GET", "xp-config")),
