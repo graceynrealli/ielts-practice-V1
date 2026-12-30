@@ -16,6 +16,8 @@ export default function DataSourcesScreen() {
           <Text style={styles.name} accessibilityRole="header">{source.name}</Text>
           <Text style={styles.body}>{source.use}</Text>
           <Text style={styles.muted}>Giấy phép: {source.license}.</Text>
+          {source.notice ? <Text style={styles.muted} selectable>{source.notice}</Text> : null}
+          {source.licenseUrl ? <GameButton label="Xem giấy phép" tone="plain" small onPress={() => { void Linking.openURL(source.licenseUrl!); }} /> : null}
           <GameButton label="Mở trang nguồn" tone="plain" small onPress={() => { void Linking.openURL(source.url); }} />
         </GameCard>
       ))}

@@ -9,6 +9,8 @@ describe("data sources page", () => {
     const html = renderToStaticMarkup(<DataSourcesPage />);
     for (const source of DATA_SOURCES) expect(html).toContain(source.name);
     expect(html).toContain("CC BY 2.0 FR");
+    expect(html).toContain("creativecommons.org/licenses/by/2.0/fr");
+    expect(html).toContain("Copyright (c) 2016 dohliam");
     expect(isPublicPath("/data-sources")).toBe(true);
   });
 });
