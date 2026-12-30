@@ -105,8 +105,11 @@ export class CourseService {
 
   async progress(userId: string): Promise<CourseProgress[]> {
     const byLesson = new Map<string, CourseProgress>();
-    for (const { lessonId, mode } of await this.store.listCourseProgress(userId)) {
+    for (const { lessonId, mode, passedAt } of await this.store.listCourseProgress(userId)) {
       const entry = byLesson.get(lessonId) ?? { lessonId, cardsDone: false, passed: [] };
+      const at = passedAt.toISOString();
+      // ISO times in UTC compare correctly as text.
+      if (!entry.updatedAt || at > entry.updatedAt) entry.updatedAt = at;
       if (mode === "cards") entry.cardsDone = true;
       else entry.passed.push(difficultySchema.parse(mode));
       byLesson.set(lessonId, entry);

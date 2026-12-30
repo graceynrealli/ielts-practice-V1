@@ -38,6 +38,8 @@ describe.skipIf(!process.env["DATABASE_URL"])("vocabulary course (postgres)", ()
     expect(awards.map((a) => a.xpAwarded).sort((a, b) => a - b)).toEqual([0, 10]);
     await store.awardCourse(user.id, id, "hard");
     expect((await store.xpTotals(user.id)).totalXp).toBe(40);
-    expect(await store.listCourseProgress(user.id)).toHaveLength(2);
+    const rows = await store.listCourseProgress(user.id);
+    expect(rows).toHaveLength(2);
+    expect(rows.every((r) => r.passedAt instanceof Date)).toBe(true);
   });
 });

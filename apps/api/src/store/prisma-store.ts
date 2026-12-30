@@ -17,6 +17,7 @@ import type {
   AttemptCreatedRecord,
   AttemptRecord,
   CourseMode,
+  CoursePass,
   ListAttemptsOptions,
   ProgressExtras,
   ProgressPutRecord,
@@ -295,9 +296,9 @@ export class PrismaStore implements Store, OnModuleDestroy {
     return readXpTotals(this.db, userId);
   }
 
-  async listCourseProgress(userId: string): Promise<{ lessonId: string; mode: CourseMode }[]> {
-    const rows = await this.db.courseProgress.findMany({ where: { userId }, select: { lessonId: true, mode: true } });
-    return rows.map((row) => ({ lessonId: row.lessonId, mode: toDifficulty(row.mode) ?? "cards" }));
+  async listCourseProgress(userId: string): Promise<CoursePass[]> {
+    const rows = await this.db.courseProgress.findMany({ where: { userId }, select: { lessonId: true, mode: true, passedAt: true } });
+    return rows.map((row) => ({ lessonId: row.lessonId, mode: toDifficulty(row.mode) ?? "cards", passedAt: row.passedAt }));
   }
 
   async awardCourse(userId: string, lessonId: string, mode: CourseMode): Promise<{ xpAwarded: number; totalXp: number }> {
