@@ -1,21 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { adminApi } from "../../lib/admin-api";
-import { onSessionRecovered } from "../../lib/session-recovery";
+import { useIsAdmin } from "../../lib/use-is-admin";
 
-/** A header link to the admin area, shown only to a signed-in user who has at least one permission. */
+/** A header link to the admin area (desktop; phones have it under Của tôi). */
 export const AdminLink = ({ active = false }: { active?: boolean }) => {
-  const [allowed, setAllowed] = useState(false);
-  useEffect(() => {
-    const load = () => {
-      adminApi.permissions().then((p) => setAllowed(p.length > 0)).catch(() => setAllowed(false));
-    };
-    load();
-    return onSessionRecovered(load);
-  }, []);
+  const allowed = useIsAdmin();
   return allowed ? (
-    <a href="/admin" className={active ? "pillnav on" : "pillnav"} aria-current={active ? "page" : undefined}>
+    <a href="/admin" className={active ? "pillnav pillnav-admin on" : "pillnav pillnav-admin"} aria-current={active ? "page" : undefined}>
       Quản trị
     </a>
   ) : null;

@@ -69,3 +69,17 @@ export const SpeakerIcon = () => (
     <path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" fill="none" />
   </svg>
 );
+
+const Stroke = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <path d={d} />
+  </svg>
+);
+
+export const ChartIcon = () => <Stroke d="M5 20v-7M12 20V5M19 20v-10" />;
+export const ClockIcon = () => <Stroke d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7v5l3 2" />;
+export const BoltIcon = () => <Stroke d="M13 3 5 14h6l-1 7 9-11h-6z" />;
+export const SoundIcon = () => <Stroke d="M4 10h4l5-4v12l-5-4H4zM17 9a4 4 0 0 1 0 6" />;
+export const GridIcon = () => <Stroke d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />;
+export const LogoutIcon = () => <Stroke d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9" />;
+export const BackIcon = () => <Stroke d="M15 5l-7 7 7 7" />;

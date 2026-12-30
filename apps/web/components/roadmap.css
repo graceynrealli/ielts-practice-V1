@@ -63,15 +63,10 @@
 
 /* ---- Của tôi ---- */
 .wmain .me-main > h1 { font-size: 1.75rem; font-weight: 800; }
-.wmain .bigstat { padding: 18px; gap: 12px; }
-.wmain .bigstat-icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; background: #ffdf9e; border-radius: 14px; }
-.wmain .bigstat-icon.ok { color: #fff; background: #22b573; }
-.wmain .bigstat strong { font-weight: 800; }
 .wmain .me-card { padding: 20px; }
 .wmain .me-card h2 { font-size: 1.2rem; font-weight: 800; }
 .wmain .me-levels .thick { height: 14px; }
 .wmain .hist-list li + li { border-top-width: 1px; border-color: #d8e6da; }
-@media (max-width: 639px) { .wmain .bigstat-icon { width: 40px; height: 40px; } }
 
 /* ---- lesson ---- */
 .les-page { gap: 20px; }
