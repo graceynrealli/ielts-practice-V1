@@ -48,7 +48,8 @@ export function Play({ view, session, clockOffset, offline, onLeave, news }: Due
   };
 
   const message = (): string => {
-    if (left === 0) return "Hết giờ! Đang tính kết quả...";
+    // Taking the last word also brings the deadline to now: that is not time running out.
+    if (left === 0 && taken.length < match.words.length) return "Hết giờ! Đang tính kết quả...";
     if (picking) return picking.toUpperCase();
     if (problem) return problem;
     if (news) return newsText(news, view.you, name);

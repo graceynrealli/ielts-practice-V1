@@ -132,6 +132,12 @@ describe("claiming", () => {
     expect(screen.getByText(/Hết giờ/)).toBeTruthy();
   });
 
+  it("does not say time is up when the last word was taken early", async () => {
+    // The server moves the deadline to now on the last claim, just before it sends the result.
+    await show(view({ words: [takenLemon, takenRice], deadlineAt: inSeconds(0) }));
+    expect(screen.queryByText(/Hết giờ/)).toBeNull();
+  });
+
   it.each([
     ["NO_WORD", /không phải từ/],
     ["WORD_TAKEN", /có người lấy/],

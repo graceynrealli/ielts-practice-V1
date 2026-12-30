@@ -18,15 +18,26 @@ const hidden = ({ id, word, meaningVi }: GameWord, placements: readonly Placemen
   return { wordId: id, word, meaningVi, start: [placement.row, placement.col], end: endOf(placement) };
 };
 
+/**
+ * Words that can always be hidden together on either board, the longest first so that a short one does not shut out
+ * the longer ones it hides in. It does not depend on the order of the pool.
+ */
+const surestWords = (pool: readonly GameWord[]): GameWord[] =>
+  dropOverlapping(
+    pool
+      .filter(({ word }) => word.length >= MIN_LENGTH && word.length <= WORD_SEARCH_LEVELS.easy.size)
+      .sort((a, b) => b.word.length - a.word.length || a.word.localeCompare(b.word)),
+  );
+
 export const wordSearchDealer = {
-  // The level is not known yet, so the words must fit the smaller board.
-  canDeal: (pool: readonly GameWord[]): boolean =>
-    dropOverlapping(pool.filter(({ word }) => word.length >= MIN_LENGTH && word.length <= WORD_SEARCH_LEVELS.easy.size)).length >= WORDSEARCH_DUEL_RULES.minWords,
+  canDeal: (pool: readonly GameWord[]): boolean => surestWords(pool).length >= WORDSEARCH_DUEL_RULES.minWords,
   deal: ({ pool, levels, recentIds, seed }: DealInput): WordSearchDeal => {
     const learnerLevel = lowerLevel(levels);
     const level = learnerLevel === "A1" ? "easy" : "mid";
     const { size, count, directions } = WORD_SEARCH_LEVELS[level];
-    const words = pickSearchWords({ pool, recentIds, learnerLevel, count, maxLength: size, rng: createRng(seed) });
+    const picked = pickSearchWords({ pool, recentIds, learnerLevel, count, maxLength: size, rng: createRng(seed) });
+    // A random pick can start with a word that shuts the others out; a room that was opened must still get a board.
+    const words = picked.length >= WORDSEARCH_DUEL_RULES.minWords ? picked : surestWords(pool).slice(0, count);
     if (words.length < WORDSEARCH_DUEL_RULES.minWords) throw new ConflictException("Not enough words for this game yet");
     const rng = createRng(seed + 1);
     for (let attempt = 0; attempt < GRID_BUILD_ATTEMPTS; attempt += 1) {

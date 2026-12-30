@@ -49,6 +49,19 @@ describe("dealing Tìm từ", () => {
     expect(() => wordSearchDealer.deal(input({ pool: words(["bread", "apple"]) }))).toThrow("Not enough words");
   });
 
+  it("deals every topic it opens a room for, however the pick goes", () => {
+    // "ear" hides inside all the others: picked first it leaves room for nothing else.
+    const pool = words(["bear", "near", "pear", "ear"]);
+    expect(wordSearchDealer.canDeal(pool)).toBe(true);
+    for (let seed = 0; seed < 100; seed += 1) {
+      for (const levels of [["A1", "A1"], ["A2", "A2"]] as const) {
+        const dealt = wordSearchDealer.deal(input({ pool, seed, levels })).words.map((w) => w.word);
+        expect(dealt.sort()).toEqual(["bear", "near", "pear"]);
+      }
+    }
+    expect(wordSearchDealer.canDeal([...pool].reverse())).toBe(true);
+  });
+
   it("opens a room only when three words can be hidden on either board", () => {
     expect(wordSearchDealer.canDeal(words(["bread", "apple", "lemon"]))).toBe(true);
     expect(wordSearchDealer.canDeal(words(["bread", "apple"]))).toBe(false);

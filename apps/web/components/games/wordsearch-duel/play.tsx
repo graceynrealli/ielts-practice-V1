@@ -32,6 +32,9 @@ export const Play = ({ view, session, clockOffset, online, onAskLeave, dialog, n
   const [problem, setProblem] = useState<string | null>(null);
   const taken = match.words.filter((clue) => clue.takenBy !== null);
 
+  // Taking the last word also brings the deadline to now: that is not time running out.
+  const timeUp = left === 0 && taken.length < match.words.length;
+
   useEffect(() => preloadSounds(SOUNDS), []);
   useEffect(() => {
     if (!news) return;
@@ -52,7 +55,7 @@ export const Play = ({ view, session, clockOffset, online, onAskLeave, dialog, n
   const lines = taken.map((clue) => ({ from: clue.start as Cell, to: clue.end as Cell, color: sideOf(clue.takenBy!, view.you).color }));
 
   const pill = () => {
-    if (left === 0) return <p className="wsd-pill" role="status">Hết giờ! Đang tính kết quả…</p>;
+    if (timeUp) return <p className="wsd-pill" role="status">Hết giờ! Đang tính kết quả…</p>;
     if (board.preview) return <p className="wsd-pill wsd-live" lang="en">{spell(match.cells, board.preview)}</p>;
     if (problem) return <p className="wsd-pill wsd-problem" role="alert">{problem}</p>;
     return (
