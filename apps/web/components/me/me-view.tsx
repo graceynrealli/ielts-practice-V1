@@ -47,7 +47,7 @@ export const MeView = ({ roadmap }: { roadmap: Roadmap | null }) => {
           attempts={activity.attemptsCount}
           totalXp={activity.ready ? activity.totalXp : null}
         />
-        <XpByDifficulty xp={activity.xpByDifficulty} />
+        <XpByDifficulty xp={activity.xpByDifficulty} gameXp={activity.gameXp} />
 
         {!roadmap || progress.status === "error" ? (
           <BlockError onRetry={reload} />

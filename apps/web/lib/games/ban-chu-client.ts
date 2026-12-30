@@ -17,7 +17,7 @@ export const completeBanChu = (roundId: string, correctWordIds: string[], seenWo
     // The result still arrives when the learner leaves the page while it is being sent.
     keepalive: true,
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ correctWordIds, seenWordIds, tzOffsetMinutes: -new Date().getTimezoneOffset() }),
+    body: JSON.stringify({ correctWordIds, seenWordIds, tzOffsetMinutes: -new Date().getTimezoneOffset(), supportsConfiguredXp: true }),
   });
 
 /** What the learner reads when a ván cannot start. */

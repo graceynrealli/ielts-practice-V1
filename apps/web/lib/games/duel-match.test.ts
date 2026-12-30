@@ -51,6 +51,14 @@ describe("xpText", () => {
   it("explains the daily cap", () => {
     expect(xpText(result({ xpAwarded: 1, dailyXpToday: 20 }), 3, false)).toContain("trần");
   });
+  it("trusts capReached over the score, since XP is not always 1 for each word", () => {
+    expect(xpText(result({ xpAwarded: 1, capReached: false, dailyXpToday: 1 }), 3, false)).toBe("+1 XP");
+    expect(xpText(result({ xpAwarded: 1, capReached: false, dailyXpToday: 20 }), 3, false)).toBe("+1 XP");
+    expect(xpText(result({ xpAwarded: 9, capReached: true, dailyXpToday: 20 }), 3, false)).toBe("+9 XP. Hôm nay bạn đã đạt trần 20 XP từ game.");
+  });
+  it("names no number when the cap is 0, sent as 1", () => {
+    expect(xpText(result({ xpAwarded: 0, capReached: true, dailyXpToday: 0, dailyCap: 1 }), 3, false)).toBe("+0 XP. Hôm nay bạn đã đạt trần XP từ game.");
+  });
   it("gives nothing for a cancelled match", () => {
     expect(xpText(result({ xpAwarded: 0, dailyCap: 0 }), 2, true)).toBe("Trận này không tính XP.");
   });

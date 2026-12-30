@@ -4,6 +4,7 @@ import { BAN_CHU, BAN_CHU_TEXT, banChuInDanger, banChuRecord, isPermanentSendErr
 import { useCallback, useEffect, useRef, useState } from "react";
 import { preloadSounds } from "../../../lib/sound";
 import { banChuStartError, completeBanChu, startBanChu } from "../../../lib/games/ban-chu-client";
+import { refreshActivity } from "../../../lib/use-activity";
 import { Mascot, type MascotMood } from "../../practice/mascot";
 import { Court } from "./court";
 import { EndScreen, ErrorScreen, Sheet, StartScreen, type Saving } from "./screens";
@@ -37,6 +38,7 @@ const Play = ({ round, onAgain }: { round: BanChuRound; onAgain: () => void }) =
     setSaving({ kind: "sending" });
     try {
       setSaving({ kind: "saved", result: await completeBanChu(round.roundId, end.correctWordIds, end.seenWordIds) });
+      refreshActivity();
     } catch (error) {
       // Sending the same ván twice is safe: the API counts it once.
       setSaving(isPermanentSendError(error) ? { kind: "failed" } : { kind: "failed", retry: () => void send(end) });

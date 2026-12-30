@@ -21,6 +21,8 @@ export interface Activity {
   totalXp: number | null;
   /** XP received per difficulty; null when unknown. */
   xpByDifficulty: XpValues | null;
+  /** XP from games, part of totalXp; absent for a guest or an API that does not send it. */
+  gameXp?: number | undefined;
 }
 
 const EMPTY: Activity = { ready: false, signedIn: false, streak: null, attemptsCount: null, attemptDates: null, totalXp: null, xpByDifficulty: null };
@@ -49,6 +51,7 @@ const load = async (): Promise<Activity> => {
   return {
     totalXp: stats ? stats.totalXp : readCachedTotalXp(window.localStorage), // stats answered without XP (old API): unknown
     xpByDifficulty: stats ? stats.xpByDifficulty ?? null : null,
+    gameXp: stats?.gameXp,
     ready: true,
     signedIn: true,
     streak: stats ? stats.currentStreakDays : null,
