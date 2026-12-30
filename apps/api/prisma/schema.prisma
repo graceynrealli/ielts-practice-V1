@@ -20,6 +20,7 @@ model User {
   roles         UserRole[]
   levelProgress LevelProgress[]
   passwordCredential PasswordCredential?
+  courseProgress CourseProgress[]
 
   @@map("users")
 }
@@ -352,4 +353,53 @@ model GameWordLearned {
 
   @@id([userId, wordId])
   @@map("game_words_learned")
+}
+
+/// Vocabulary course (FEAT-031): deck -> lesson -> cards, separate from the word games.
+model CourseDeck {
+  id    String @id
+  level String
+  title String
+  order Int
+
+  lessons CourseLesson[]
+
+  @@map("course_decks")
+}
+
+/// `draft` is what was imported, `published` what learners see. Titles and counts avoid loading the cards for lists.
+model CourseLesson {
+  id             String   @id
+  deckId         String   @map("deck_id")
+  order          Int
+  draft          Json?
+  published      Json?
+  draftTitle     String?  @map("draft_title")
+  draftCards     Int?     @map("draft_cards")
+  publishedTitle String?  @map("published_title")
+  publishedCards Int?     @map("published_cards")
+  hidden         Boolean  @default(false)
+  /// +1 on every publish.
+  version        Int      @default(0)
+  rowVersion     Int      @default(1) @map("row_version")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  deck CourseDeck @relation(fields: [deckId], references: [id], onDelete: Cascade)
+
+  @@unique([deckId, order])
+  @@map("course_lessons")
+}
+
+/// A passed mode of a lesson (cards | easy | medium | hard). The primary key makes XP a one-time award.
+model CourseProgress {
+  userId    String   @map("user_id")
+  lessonId  String   @map("lesson_id")
+  mode      String
+  xpAwarded Int      @default(0) @map("xp_awarded")
+  passedAt  DateTime @default(now()) @map("passed_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, lessonId, mode])
+  @@map("course_progress")
 }

@@ -5,6 +5,7 @@ import type {
   PasswordCredentialRecord,
   AttemptCreatedRecord,
   AttemptRecord,
+  CourseMode,
   ListAttemptsOptions,
   ProgressExtras,
   ProgressPutRecord,
@@ -44,6 +45,7 @@ export class MemoryStore implements Store {
   private readonly progress = new Map<string, StoredProgress>();
   /** Key `userId:lessonId:difficulty`. */
   private readonly levels = new Map<string, StoredLevel>();
+  private readonly course = new Map<string, { userId: string; lessonId: string; mode: CourseMode; xpAwarded: number }>();
 
   async upsertUserByGoogle(googleSub: string, email: string, name: string): Promise<UserRecord> {
     const existing = [...this.users.values()].find((u) => u.googleSub === googleSub);
@@ -197,7 +199,21 @@ export class MemoryStore implements Store {
         if (key.startsWith(`${userId}:`) && difficultySchema.parse(key.split(":").pop()) === difficulty) xpByDifficulty[difficulty] += level.xpAwarded;
       }
     }
+    for (const row of this.course.values()) {
+      if (row.userId === userId) xpByDifficulty[row.mode === "cards" ? "easy" : row.mode] += row.xpAwarded;
+    }
     return { totalXp: xpByDifficulty.easy + xpByDifficulty.medium + xpByDifficulty.hard, xpByDifficulty };
+  }
+
+  async listCourseProgress(userId: string): Promise<{ lessonId: string; mode: CourseMode }[]> {
+    return [...this.course.values()].filter((r) => r.userId === userId).map(({ lessonId, mode }) => ({ lessonId, mode }));
+  }
+
+  async awardCourse(userId: string, lessonId: string, mode: CourseMode): Promise<{ xpAwarded: number; totalXp: number }> {
+    const key = `${userId}:${lessonId}:${mode}`;
+    const xpAwarded = this.course.has(key) ? 0 : this.xpConfig[mode === "cards" ? "easy" : mode];
+    if (!this.course.has(key)) this.course.set(key, { userId, lessonId, mode, xpAwarded });
+    return { xpAwarded, totalXp: (await this.xpTotals(userId)).totalXp };
   }
 
   async getXpConfig(): Promise<XpConfigRecord> {

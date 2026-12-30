@@ -1,0 +1,16 @@
+openapi: 3.0.3
+info: { title: FEAT-031 vocab course, version: "1.0.0" }
+paths:
+  /course/decks: { get: { summary: "Bộ có ít nhất một bài đã đăng", responses: { "200": { description: "CourseDeckSummary[]" } } } }
+  /course/decks/{deckId}: { get: { summary: "Bộ và các bài đã đăng", responses: { "200": { description: CourseDeck }, "404": { description: none } } } }
+  /course/lessons/{lessonId}: { get: { summary: "Thẻ của một bài đã đăng", responses: { "200": { description: CourseLesson }, "404": { description: none } } } }
+  /me/course: { get: { summary: "Tiến độ khoá của tôi", responses: { "200": { description: "CourseProgress[]" } } } }
+  /me/course/{lessonId}/cards: { post: { summary: "Đã học hết thẻ. Body {version}", responses: { "200": { description: CourseAward }, "404": { description: none }, "409": { description: "bài đã đổi" } } } }
+  /me/course/{lessonId}/quiz: { post: { summary: "Nộp bài. Body {version, difficulty, seed, answers[]}", responses: { "200": { description: CourseQuizResult }, "400": { description: "sai số câu" }, "409": { description: "bài đã đổi hoặc chưa học thẻ" } } } }
+  /admin/course: { get: { summary: "vocab.read: mọi bộ và bài kèm trạng thái" } }
+  /admin/course/lessons/{lessonId}: { get: { summary: "vocab.read: thẻ nháp và thẻ đang đăng" } }
+  /admin/course/import: { post: { summary: "vocab.edit. Body {file, dryRun}. 400 kèm errors[{path,message}]" } }
+  /admin/course/decks/{deckId}/export: { get: { summary: "vocab.read: file đúng khuôn nhập" } }
+  /admin/course/decks/{deckId}/publish: { post: { summary: "vocab.publish: đăng mọi bản nháp của bộ" } }
+  /admin/course/lessons/{lessonId}/publish: { post: { summary: "vocab.publish. Body {rowVersion}" } }
+  /admin/course/lessons/{lessonId}/hide: { post: { summary: "vocab.publish. Body {rowVersion}" } }

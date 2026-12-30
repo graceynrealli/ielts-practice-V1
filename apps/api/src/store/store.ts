@@ -67,6 +67,9 @@ export type ProgressExtras = {
   availableDifficulties: readonly Difficulty[];
 };
 
+/** What can be passed once in a course lesson (FEAT-031). */
+export type CourseMode = "cards" | Difficulty;
+
 export type ProgressPutRecord = ProgressRecord & { xpAwarded: number };
 
 export type Store = {
@@ -112,6 +115,12 @@ export type Store = {
   /** Sum of the XP kept in `level_progress`, in total and per difficulty. */
   xpTotals(userId: string): Promise<XpTotals>;
   getXpConfig(): Promise<XpConfigRecord>;
+  listCourseProgress(userId: string): Promise<{ lessonId: string; mode: CourseMode }[]>;
+  /**
+   * Records the pass and gives its XP, once per (user, lesson, mode): the cards give the easy XP, a quiz the
+   * XP of its difficulty. A repeat changes nothing and gives 0.
+   */
+  awardCourse(userId: string, lessonId: string, mode: CourseMode): Promise<{ xpAwarded: number; totalXp: number }>;
 };
 
 export const STORE = Symbol("STORE");

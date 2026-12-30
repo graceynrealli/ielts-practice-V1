@@ -72,6 +72,11 @@ export class ApiError extends Error {
 
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 
+import {
+  courseAwardSchema, courseDeckSchema, courseDeckSummarySchema, courseLessonSchema, courseProgressSchema, courseQuizResultSchema,
+  type CourseAward, type CourseDeck, type CourseDeckSummary, type CourseLesson, type CourseProgress, type CourseQuizResult, type CourseQuizSubmit,
+} from "./course/schema";
+
 export type ApiClientOptions = {
   baseUrl: string;
   /** Defaults to the global fetch (web, React Native, Node 18+). */
@@ -248,6 +253,16 @@ export const createApiClient = (options: ApiClientOptions) => {
 
     completeBanChuRound: (roundId: string, result: BanChuComplete): Promise<BanChuResult> =>
       getJson(`/games/ban-chu/rounds/${encodeURIComponent(roundId)}/complete`, banChuResultSchema, { method: "POST", body: result, auth: true }),
+
+    /** Vocabulary course (FEAT-031). */
+    getCourseDecks: (): Promise<CourseDeckSummary[]> => getJson("/course/decks", z.array(courseDeckSummarySchema)),
+    getCourseDeck: (deckId: string): Promise<CourseDeck> => getJson(`/course/decks/${encodeURIComponent(deckId)}`, courseDeckSchema),
+    getCourseLesson: (lessonId: string): Promise<CourseLesson> => getJson(`/course/lessons/${encodeURIComponent(lessonId)}`, courseLessonSchema),
+    getCourseProgress: (): Promise<CourseProgress[]> => getJson("/me/course", z.array(courseProgressSchema), { auth: true }),
+    completeCourseCards: (lessonId: string, version: number): Promise<CourseAward> =>
+      getJson(`/me/course/${encodeURIComponent(lessonId)}/cards`, courseAwardSchema, { method: "POST", body: { version }, auth: true }),
+    submitCourseQuiz: (lessonId: string, submit: CourseQuizSubmit): Promise<CourseQuizResult> =>
+      getJson(`/me/course/${encodeURIComponent(lessonId)}/quiz`, courseQuizResultSchema, { method: "POST", body: submit, auth: true }),
 
     getAttempts: (params: { lessonId?: string; limit?: number } = {}): Promise<AttemptSummary[]> =>
       getJson(`/me/attempts${query(params)}`, z.array(attemptSummarySchema), { auth: true }),

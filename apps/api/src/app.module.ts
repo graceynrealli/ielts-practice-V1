@@ -29,6 +29,10 @@ import { GAMES_STORE } from "./games/games-store";
 import { GamesService } from "./games/games.service";
 import { GhepChuService } from "./games/ghepchu/service";
 import { PrismaGamesStore } from "./games/prisma-games-store";
+import { AdminCourseController, CourseController, MeCourseController } from "./course/course.controller";
+import { CourseService } from "./course/course.service";
+import { COURSE_STORE } from "./course/course-store";
+import { PrismaCourseStore } from "./course/prisma-course-store";
 import { HealthController } from "./health.controller";
 import { LessonsController } from "./lessons/lessons.controller";
 import { LessonsService } from "./lessons/lessons.service";
@@ -54,7 +58,7 @@ import { STORE } from "./store/store";
       }),
     }),
   ],
-  controllers: [HealthController, AuthController, LessonsController, MeController, AdminController, XpController, GamesController, BanChuController, DuelController, VocabController],
+  controllers: [HealthController, AuthController, LessonsController, MeController, AdminController, XpController, GamesController, BanChuController, DuelController, VocabController, CourseController, MeCourseController, AdminCourseController],
   providers: [
     AuthService,
     LessonsService,
@@ -65,6 +69,7 @@ import { STORE } from "./store/store";
     BanChuService,
     GhepChuService,
     VocabService,
+    CourseService,
     RoomsService,
     MatchService,
     MatchRecordService,
@@ -82,6 +87,7 @@ import { STORE } from "./store/store";
     { provide: GAMES_STORE, useClass: PrismaGamesStore },
     { provide: DUEL_STORE, useClass: PrismaDuelStore },
     { provide: VOCAB_STORE, useClass: PrismaVocabStore },
+    { provide: COURSE_STORE, useClass: PrismaCourseStore },
     {
       provide: GOOGLE_VERIFIER,
       inject: [APP_CONFIG],
