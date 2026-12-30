@@ -1,6 +1,6 @@
 "use client";
 
-import { ApiError, type AdminCourseDeck, type AdminCourseLesson, type AdminCourseLessonRow, type CourseImportResult, exportResultSchema, importPreviewSchema, xpConfigAdminSchema, type AdminVocabPage, type AdminVocabWord, type VocabEdit, type VocabNewWord, type ExportSource, type VocabBulkAction, type VocabBulkResult, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
+import { ApiError, type AdminCourseDeck, type AdminCourseLesson, type AdminCourseLessonRow, type CourseImportResult, exportResultSchema, importPreviewSchema, xpConfigAdminSchema, gameXpConfigAdminSchema, type GameXpConfig, type GameXpConfigAdmin, type AdminVocabPage, type AdminVocabWord, type VocabEdit, type VocabNewWord, type ExportSource, type VocabBulkAction, type VocabBulkResult, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
 import { sharedCall } from "./shared-call";
 
 /** Browser side of the admin calls; they go through the same-origin /api/admin proxy so no token is visible here. */
@@ -46,6 +46,12 @@ export class UnexpectedResponse extends Error {
 /** The newer XP config out of a 409, or null when the body is not one. */
 export const xpConflictConfig = (error: Conflict): XpConfigAdmin | null => {
   const parsed = xpConfigAdminSchema.safeParse(error.body);
+  return parsed.success ? parsed.data : null;
+};
+
+/** The newer game XP config out of a 409, or null when the body is not one. */
+export const gameXpConflictConfig = (error: Conflict): GameXpConfigAdmin | null => {
+  const parsed = gameXpConfigAdminSchema.safeParse(error.body);
   return parsed.success ? parsed.data : null;
 };
 
@@ -127,6 +133,12 @@ export const adminApi = {
   xpConfig: async () => xpConfigAdminSchema.parse(await send("GET", "xp-config")),
   saveXpConfig: async (update: XpConfigUpdate): Promise<XpConfigAdmin> => {
     const parsed = xpConfigAdminSchema.safeParse(await send("PUT", "xp-config", update));
+    if (!parsed.success) throw new UnexpectedResponse();
+    return parsed.data;
+  },
+  gameXpConfig: async () => gameXpConfigAdminSchema.parse(await send("GET", "game-xp-config")),
+  saveGameXpConfig: async (update: { config: GameXpConfig; rowVersion: number }): Promise<GameXpConfigAdmin> => {
+    const parsed = gameXpConfigAdminSchema.safeParse(await send("PUT", "game-xp-config", update));
     if (!parsed.success) throw new UnexpectedResponse();
     return parsed.data;
   },
