@@ -7,6 +7,8 @@ import {
   lessonSchema,
   publishIssues,
   type ContentIssue,
+  type ExportResult,
+  type ExportSource,
   type Lesson,
   type Permission,
   type RoleInput,
@@ -112,6 +114,28 @@ export class CmsService implements OnModuleInit {
 
   async getVersion(lessonId: string, number: number): Promise<VersionDto> {
     return toDto(await this.requireVersion(lessonId, number));
+  }
+
+  /** Lesson contents for download; a draft that no longer passes the schema is still returned as it is. */
+  async exportLessons(ids: string[], source: ExportSource, actorId: string): Promise<ExportResult> {
+    const result: ExportResult = { lessons: [], skipped: [] };
+    for (const id of ids) {
+      const lesson = await this.store.getLesson(id);
+      const version = lesson && (await this.versionToExport(lesson, source));
+      if (!version) {
+        const reason = lesson && source === "published" ? "never_published" : "not_found";
+        result.skipped.push({ id, reason });
+        continue;
+      }
+      result.lessons.push(fillDifficulty(version.content).content);
+      await this.audit(actorId, "lesson.export", "lesson", id);
+    }
+    return result;
+  }
+
+  private async versionToExport(lesson: LessonRow, source: ExportSource): Promise<VersionRow | null> {
+    if (source === "latest") return (await this.store.listVersions(lesson.id)).at(-1) ?? null;
+    return lesson.publishedNumber === null ? null : this.store.getVersion(lesson.id, lesson.publishedNumber);
   }
 
   async createLesson(content: unknown, actorId: string): Promise<VersionDto> {
