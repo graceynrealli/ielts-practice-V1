@@ -8,6 +8,9 @@ import { DuelPage } from "../../duel/duel-page";
 
 /** What happens when the player taps: the whole page against a fake server and socket. */
 
+// This file is about Ghép chữ alone, whatever packages the other games have.
+vi.mock("../../memory-duel", () => ({ memoryDuelUi: null }));
+vi.mock("../../wordsearch-duel", () => ({ wordSearchDuelUi: null }));
 vi.mock("../../../../lib/sound", () => ({ playSound: vi.fn(), preloadSounds: vi.fn() }));
 vi.mock("../../../../lib/speak", () => ({ speak: vi.fn() }));
 

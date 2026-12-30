@@ -10,6 +10,9 @@ import DuelRoute from "../app/games/ghep-chu-duel";
 const mockRouter = { back: jest.fn(), replace: jest.fn(), push: jest.fn(), canGoBack: () => true };
 const mockScreenOptions = jest.fn();
 jest.mock("expo-router", () => ({ useRouter: () => mockRouter, Stack: { Screen: ({ options }: { options: object }) => { mockScreenOptions(options); return null; } } }));
+// This file is about Ghép chữ alone, whatever packages the other games have.
+jest.mock("../components/games/memory-duel", () => ({ memoryDuelUi: null }));
+jest.mock("../components/games/wordsearch-duel", () => ({ wordSearchDuelUi: null }));
 jest.mock("expo-speech", () => ({ speak: jest.fn(), stop: jest.fn() }));
 
 const mockDuelApi = { enabled: jest.fn(), ticket: jest.fn(), createRoom: jest.fn(), joinRoom: jest.fn(), report: jest.fn() };

@@ -5,6 +5,7 @@ import { createElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { gateRedirect, returnPath } from "../../../lib/gate";
 import { duelAckText, duelErrorText, invitePath } from "../../../lib/games/duel-client";
+import { ghepChuAckText, hintProblem } from "../../../lib/games/duel-match";
 import { GameApiError } from "../../../lib/games/client";
 import { DuelPage } from "./duel-page";
 import { DuelEntry } from "./entry";
@@ -15,7 +16,8 @@ import { SHOWABLE_GAMES, showableGames } from "./registry";
 vi.mock("../../../lib/sound", () => ({ playSound: vi.fn(), preloadSounds: vi.fn() }));
 vi.mock("../../../lib/speak", () => ({ speak: vi.fn() }));
 
-/** Lật thẻ gets a stand-in package here; Tìm từ stays without one, like this build. */
+/** Both packages are stand-ins, whatever the game folders hold: Lật thẻ has one here and Tìm từ has none. */
+vi.mock("../wordsearch-duel", () => ({ wordSearchDuelUi: null }));
 vi.mock("../memory-duel", async () => {
   const { createElement: h } = await import("react");
   return {
@@ -177,5 +179,15 @@ describe("links and sentences", () => {
     expect(texts).not.toContain(fallback);
     expect(new Set(texts).size).toBe(texts.length);
     expect(duelErrorText(new GameApiError(409, "x", "GAME_DISABLED"))).toContain("tạm đóng");
+  });
+
+  it("speaks of no particular game, while Ghép chữ keeps its own words", () => {
+    for (const code of ["TOO_LATE", "WRONG_ROUND"] as const) {
+      expect(duelAckText({ ok: false, code })).not.toMatch(/(^|\s)từ(\s|\.|$)/);
+      expect(duelAckText({ ok: false, code }, { [code]: "câu riêng" })).toBe("câu riêng");
+    }
+    expect(ghepChuAckText({ ok: false, code: "TOO_LATE" })).toBe("Hết giờ từ này rồi.");
+    expect(ghepChuAckText({ ok: false, code: "WRONG_ROUND" })).toBe("Trận đã sang từ khác.");
+    expect(hintProblem({ ok: false, code: "TOO_LATE" }, { opened: 0, maxHints: 1 })).toBe("Hết giờ từ này rồi.");
   });
 });

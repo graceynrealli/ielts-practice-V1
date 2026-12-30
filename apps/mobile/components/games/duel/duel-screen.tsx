@@ -65,7 +65,7 @@ export function DuelScreen({ game: screenGame }: { game: DuelGame }) {
     }
     if (room && room.userId === userId) return <Room key={room.roomId} game={room.game} roomId={room.roomId} onExit={toLobby} />;
     // A switched-off game still offers the way back: whoever is seated may return.
-    const open = availability.kind === "on" && DUEL_UIS[game] !== null && (availability.games[game] || saved !== null);
+    const open = availability.kind === "on" && DUEL_UIS[game] !== null && (availability.games[game] || saved?.game === game);
     if (open) return <Lobby key={game} game={game} saved={saved} onExit={exit} onRoom={(ref) => enter(ref, userId)} />;
     return (
       <ScrollView contentContainerStyle={duelStyles.content}>

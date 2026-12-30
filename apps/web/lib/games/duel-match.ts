@@ -64,6 +64,10 @@ export const hintButton = ({ hintsLeft, opened, maxHints }: { hintsLeft: number;
   return { disabled: false, note: `Còn ${hintsLeft} lượt cả trận` };
 };
 
+/** Ghép chữ speaks of words. */
+export const ghepChuAckText = (reply: DuelSessionReply): string | null =>
+  duelAckText(reply, { TOO_LATE: "Hết giờ từ này rồi.", WRONG_ROUND: "Trận đã sang từ khác." });
+
 /**
  * What to say after asking for a hint; null when a letter opened. WORD_LIMIT has two meanings: the word already had all
  * its hints (free), or at most one blank is still wrong or empty, which the server charges for without opening a letter.
@@ -72,4 +76,4 @@ export const hintButton = ({ hintsLeft, opened, maxHints }: { hintsLeft: number;
 export const hintProblem = (reply: DuelSessionReply, { opened, maxHints }: { opened: number; maxHints: number }): string | null =>
   !reply.ok && reply.code === "WORD_LIMIT" && opened < maxHints
     ? "Chỉ còn nhiều nhất 1 chữ sai hoặc thiếu, bạn tự kiểm tra nhé. Đã tính 1 lượt gợi ý."
-    : duelAckText(reply);
+    : ghepChuAckText(reply);

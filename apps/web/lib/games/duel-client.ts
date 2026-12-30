@@ -101,12 +101,12 @@ const ACK_TEXT: Partial<Record<string, string>> = {
   OFFLINE: "Chưa gửi được. Bạn kiểm tra mạng rồi bấm lại nhé.",
   NOT_READY: "Chưa bắt đầu được. Bạn kia cần đang kết nối và bấm Sẵn sàng.",
   RATE_LIMITED: "Bạn bấm nhanh quá. Chờ vài giây rồi thử lại.",
-  TOO_LATE: "Hết giờ từ này rồi.",
+  TOO_LATE: "Hết giờ rồi.",
   NO_HINTS: "Bạn đã hết gợi ý của trận này.",
   WORD_LIMIT: "Từ này không mở thêm được. Phần còn lại bạn tự ghép nhé.",
   ALREADY_SUBMITTED: "Bạn đã nộp từ này rồi.",
   INCOMPLETE: "Bạn điền đủ các ô rồi mới nộp được.",
-  WRONG_ROUND: "Trận đã sang từ khác.",
+  WRONG_ROUND: "Lượt này đã qua rồi.",
   GAME_DISABLED: "Game đấu này đang tạm đóng nên chưa bắt đầu được.",
   NOT_YOUR_TURN: "Chưa đến lượt của bạn.",
   CARD_UNAVAILABLE: "Thẻ này chưa lật được.",
@@ -114,10 +114,13 @@ const ACK_TEXT: Partial<Record<string, string>> = {
   WORD_TAKEN: "Từ này vừa có người lấy rồi.",
 };
 
-/** What to tell the player when the server refused an action; null when it went through. */
-export const duelAckText = (reply: DuelSessionReply): string | null => {
+/**
+ * What to tell the player when the server refused an action; null when it went through. `own` holds the sentences a game
+ * words its own way.
+ */
+export const duelAckText = (reply: DuelSessionReply, own: Partial<Record<string, string>> = {}): string | null => {
   if (reply.ok) return null;
-  return ACK_TEXT[reply.code] ?? "Chưa làm được. Bạn thử lại nhé.";
+  return own[reply.code] ?? ACK_TEXT[reply.code] ?? "Chưa làm được. Bạn thử lại nhé.";
 };
 
 export type DuelStage = "connecting" | "offline" | "gone" | "replaced" | "left" | "off" | "closed" | "waiting" | "countdown" | "match";

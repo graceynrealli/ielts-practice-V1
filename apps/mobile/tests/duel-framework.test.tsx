@@ -5,6 +5,7 @@ import MemoryDuelRoute from "../app/games/memory-duel";
 import DuelRoute from "../app/games/ghep-chu-duel";
 import WordSearchDuelRoute from "../app/games/tim-tu-duel";
 import { DuelEntry } from "../components/games/duel/entry";
+import { ghepChuAckMessage } from "../components/games/ghepchu/duel/ack";
 import { inviteMessage } from "../components/games/duel/invite";
 import { ackMessage, httpMessage } from "../components/games/duel/messages";
 import { SHOWABLE_GAMES, showableGames } from "../components/games/duel/registry";
@@ -15,7 +16,8 @@ const mockRouter = { back: jest.fn(), replace: jest.fn(), push: jest.fn(), canGo
 jest.mock("expo-router", () => ({ useRouter: () => mockRouter, Stack: { Screen: () => null } }));
 jest.mock("expo-speech", () => ({ speak: jest.fn(), stop: jest.fn() }));
 
-/** Lật thẻ gets a stand-in package here; Tìm từ stays without one, like this build. */
+/** Both packages are stand-ins, whatever the game folders hold: Lật thẻ has one here and Tìm từ has none. */
+jest.mock("../components/games/wordsearch-duel", () => ({ wordSearchDuelUi: null }));
 jest.mock("../components/games/memory-duel", () => ({
   memoryDuelUi: {
     title: "Đấu Lật thẻ", tagline: "Lật theo lượt", loadTopics: async () => [], Options: null, defaultOptions: null,
@@ -102,6 +104,23 @@ describe("rooms of the other games", () => {
     expect(screen.getByText("Đấu online đang tạm tắt.")).toBeTruthy();
   });
 
+  it("does not open a switched-off game's lobby for the saved room of another game", async () => {
+    mockDuelApi.enabled.mockResolvedValue(flags(false));
+    rememberRoom("u1", { roomId: "r1", code: "K7M2QX", game: "ghepchu" });
+    await render(<MemoryDuelRoute />);
+    await wait();
+    expect(screen.getByText("Đấu online đang tạm tắt.")).toBeTruthy();
+    expect(screen.queryByLabelText("Tạo phòng")).toBeNull();
+  });
+
+  it("offers the way back to a saved room of the switched-off game itself", async () => {
+    mockDuelApi.enabled.mockResolvedValue(flags(false));
+    rememberRoom("u1", { roomId: "r1", code: "K7M2QX", game: "memory" });
+    await render(<MemoryDuelRoute />);
+    await wait();
+    expect(screen.getByLabelText("Quay lại phòng K7M2QX")).toBeTruthy();
+  });
+
   it("remembers the game of the room", async () => {
     rememberRoom("u1", { roomId: "r1", code: "K7M2QX", game: "memory" });
     await wait();
@@ -148,5 +167,14 @@ describe("invites and refusals", () => {
     expect(texts).not.toContain(fallback);
     expect(new Set(texts).size).toBe(texts.length);
     expect(httpMessage(new ApiError(409, "x", "GAME_DISABLED"))).toContain("tạm đóng");
+  });
+
+  it("speaks of no particular game, while Ghép chữ keeps its own words", () => {
+    for (const code of ["TOO_LATE", "WRONG_ROUND"] as const) {
+      expect(ackMessage({ ok: false, code })).not.toMatch(/(^|\s)[Tt]ừ(\s|\.|$)/);
+      expect(ackMessage({ ok: false, code }, { [code]: "câu riêng" })).toBe("câu riêng");
+    }
+    expect(ghepChuAckMessage({ ok: false, code: "TOO_LATE" })).toBe("Hết giờ rồi, không kịp nữa.");
+    expect(ghepChuAckMessage({ ok: false, code: "WRONG_ROUND" })).toBe("Từ này đã qua rồi.");
   });
 });

@@ -5,8 +5,8 @@ import {
   type DuelSession, type DuelSessionReply, type DuelView, type GhepChuBoard, type SoundEvent,
 } from "@ielts/shared";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { avatarText, duelAckText, roomSeats } from "../../../../lib/games/duel-client";
-import { builtWord, hintButton, hintProblem } from "../../../../lib/games/duel-match";
+import { avatarText, roomSeats } from "../../../../lib/games/duel-client";
+import { builtWord, ghepChuAckText, hintButton, hintProblem } from "../../../../lib/games/duel-match";
 import { playSound, preloadSounds } from "../../../../lib/sound";
 import { Confetti } from "../../../practice/confetti";
 import { Mascot } from "../../../practice/mascot";
@@ -57,7 +57,7 @@ export const Play = ({ view, session, clockOffset, online, onExit, dialog }: Pla
     // Only the moment the answer arrives, not every new state that repeats it.
   }, [own !== null]);
 
-  const act = async (request: () => Promise<DuelSessionReply>, say = duelAckText): Promise<void> => {
+  const act = async (request: () => Promise<DuelSessionReply>, say = ghepChuAckText): Promise<void> => {
     setBusy(true);
     setProblem(null);
     setProblem(say(await request()));

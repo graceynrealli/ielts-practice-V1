@@ -35,7 +35,7 @@ const restart = async (switches: boolean): Promise<void> => {
 const create = (auth: Auth, body: object = { size: 10 }) => http().post("/games/duel/rooms").set(auth).send(body);
 const join = (auth: Auth, code: string, more: object = {}) => http().post("/games/duel/rooms/join").set(auth).send({ code, ...more });
 
-/** A room of a game whose rules are not written yet, put straight into the store. */
+/** A room with no match, put straight into the store, so that nothing here depends on a game's own dealer or rules. */
 const storedRoom = async (game: DuelGame, owner: Auth, code = "MEMMEM"): Promise<DuelRoomRef> => {
   const roomId = randomUUID();
   await duels.createRoom(createGameRoom({ game, roomId, code, settings: { topic: null }, userId: userIdOf({ auth: owner }), nickname: "Mầm 1" }, clock.now()));
@@ -113,6 +113,7 @@ describe("config and switches", () => {
   });
 
   it("says there are not enough words while a dealer cannot deal", async () => {
+    vi.spyOn(DUEL_DEALERS.wordsearch, "canDeal").mockReturnValue(false);
     const a = await login("a");
     const res = await create(a, { game: "wordsearch" });
     expect([res.status, res.body.code]).toEqual([409, "NOT_ENOUGH_WORDS"]);

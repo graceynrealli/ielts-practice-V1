@@ -91,7 +91,8 @@ export const createRoomSession = <V extends SessionView>({ roomId, games, getTic
       if (mine === attempt) listener(payload);
     };
     socket.on("duel:state", current((payload) => {
-      const view = payload as V;
+      // A server of before the other duels names no game: it only has Ghép chữ.
+      const view = { game: "ghepchu", ...(payload as object) } as unknown as V;
       failures = 0;
       set({ status: "online", view: newerView(state.view, view), clockOffset: clockOffset(view.serverNow, now()) });
     }));

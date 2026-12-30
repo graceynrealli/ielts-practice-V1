@@ -7,12 +7,13 @@ import { Text } from "../../../text";
 import { game } from "../../../theme";
 import { Slots, Tray, boardStyles, kindLine } from "../board";
 import { Button } from "../ui";
+import { ghepChuAckMessage } from "./ack";
 import { LostOverlay } from "../../duel/lost-overlay";
 import { sidesOf } from "../../duel/parts";
 import { useSecondsLeft } from "../../duel/use-seconds-left";
 import { Hud } from "./hud";
 import { LOST_NOTE } from "./lost-note";
-import { WASTED_HINT_MESSAGE, ackMessage } from "../../duel/messages";
+import { WASTED_HINT_MESSAGE } from "../../duel/messages";
 
 type Props = { view: DuelView; session: DuelSession; clockOffset: number; offline: boolean; onLeave: () => void };
 
@@ -49,7 +50,7 @@ export function Play({ view, session, clockOffset, offline, onLeave }: Props) {
     return puzzle.slots[position] !== null || board.locked[position] ? boardStyles.fixed : undefined;
   };
 
-  const send = async (action: () => Promise<DuelSessionReply>, explain = ackMessage): Promise<void> => {
+  const send = async (action: () => Promise<DuelSessionReply>, explain = ghepChuAckMessage): Promise<void> => {
     if (sending.current) return;
     sending.current = true;
     setBusy(true);
@@ -63,7 +64,7 @@ export function Play({ view, session, clockOffset, offline, onLeave }: Props) {
   // The server answers WORD_LIMIT both when the word has had all its hints (free) and when there was nothing
   // safe to open (charged). The state it sends first tells them apart.
   const hintRefusal = (reply: DuelSessionReply): string | null =>
-    !reply.ok && reply.code === "WORD_LIMIT" && !openedOut.current ? WASTED_HINT_MESSAGE : ackMessage(reply);
+    !reply.ok && reply.code === "WORD_LIMIT" && !openedOut.current ? WASTED_HINT_MESSAGE : ghepChuAckMessage(reply);
 
   return (
     <View style={styles.screen}>

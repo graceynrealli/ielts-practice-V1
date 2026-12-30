@@ -43,6 +43,14 @@ describe("duel session for any game", () => {
     expect(socket.auth).toEqual({ ticket: "t", roomId: "r1", games: ["ghepchu", "memory"] });
   });
 
+  it("reads a view from a server of before, which names no game, as Ghép chữ", async () => {
+    const session = await online();
+    // `view` carries no `game`, like the previous API's.
+    expect(session.view()).toMatchObject({ game: "ghepchu" });
+    socket.fire("duel:state", { ...view("m1"), version: 2, game: "memory" });
+    expect(session.view()).toMatchObject({ game: "memory" });
+  });
+
   it("adds the match and one actionId per key to a move, keeping it for a resend", async () => {
     const session = await online();
     socket.reply = async () => { throw new Error("timeout"); };
