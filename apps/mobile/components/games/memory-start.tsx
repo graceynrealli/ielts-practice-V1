@@ -4,6 +4,7 @@ import { StyleSheet, View } from "react-native";
 
 import { Text } from "../text";
 import { game } from "../theme";
+import { FirstWinPill } from "./start/first-win-pill";
 import { Pill, SoloButton, StartShell } from "./start/start-screen";
 
 /** A pair face up among cards face down: what the game is, before it starts. */
@@ -15,6 +16,7 @@ export function MemoryStart({ onStart, onExit, duel }: { onStart: () => void; on
       <SoloButton onPress={onStart} />
       {duel}
       <Pill text={GAME_START_TEXT.reward} />
+      <FirstWinPill />
       <View style={styles.samples} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {SAMPLES.map((text, i) => (
           <View key={i} style={[styles.card, text === null && styles.down, { transform: [{ rotate: i % 2 ? "4deg" : "-4deg" }] }]}>

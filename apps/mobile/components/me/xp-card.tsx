@@ -10,7 +10,7 @@ export const XP_EMPTY_TEXT = "Hoàn thành một mức trong bài luyện tập 
 export const XP_UNKNOWN_TEXT = "Chưa có dữ liệu XP.";
 export const XP_GUEST_TEXT = "XP đang lưu trên máy này. Đăng nhập để giữ XP trên mọi thiết bị.";
 
-/** Total XP and the XP received at each difficulty (AC44). `guest` adds the sign-in hint. */
+/** Total XP, the XP received at each difficulty (AC44) and from games (FEAT-032 AC30). `guest` adds the sign-in hint. */
 export function XpCard({ xp, guest }: { xp: XpSummary; guest: boolean }) {
   if (xp.total === null) {
     return (
@@ -19,12 +19,13 @@ export function XpCard({ xp, guest }: { xp: XpSummary; guest: boolean }) {
       </Card>
     );
   }
+  const gameXp = xp.gameXp ?? 0;
   return (
     <Card title="Điểm XP">
       <View accessible accessibilityLabel={xpChipLabel(xp.total)}>
         <Text style={styles.total}>{xpChipText(xp.total)}</Text>
       </View>
-      {xp.total === 0 ? (
+      {xp.total === 0 && gameXp === 0 ? (
         <Text style={cardStyles.muted}>{XP_EMPTY_TEXT}</Text>
       ) : (
         <View style={styles.row}>
@@ -34,6 +35,12 @@ export function XpCard({ xp, guest }: { xp: XpSummary; guest: boolean }) {
               <Text style={styles.caption}>{DIFFICULTY_LABEL[d]}</Text>
             </View>
           ))}
+          {gameXp > 0 ? (
+            <View style={styles.cell} accessible accessibilityLabel={`Game: ${gameXp} điểm XP`}>
+              <Text style={styles.value}>{gameXp}</Text>
+              <Text style={styles.caption}>Game</Text>
+            </View>
+          ) : null}
         </View>
       )}
       {guest ? <Text style={cardStyles.muted}>{XP_GUEST_TEXT}</Text> : null}

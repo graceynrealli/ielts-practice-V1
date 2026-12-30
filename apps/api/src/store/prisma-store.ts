@@ -58,7 +58,9 @@ const readXpTotals = async (db: Db, userId: string): Promise<XpTotals> => {
   }
   const course = await db.courseProgress.groupBy({ by: ["mode"], where: { userId }, _sum: { xpAwarded: true } });
   for (const row of course) xpByDifficulty[toDifficulty(row.mode) ?? "easy"] += row._sum.xpAwarded ?? 0;
-  return { totalXp: xpByDifficulty.easy + xpByDifficulty.medium + xpByDifficulty.hard, xpByDifficulty };
+  const games = await db.gameRound.aggregate({ where: { userId }, _sum: { xpAwarded: true, xpBonus: true } });
+  const gameXp = (games._sum.xpAwarded ?? 0) + (games._sum.xpBonus ?? 0);
+  return { totalXp: xpByDifficulty.easy + xpByDifficulty.medium + xpByDifficulty.hard + gameXp, gameXp, xpByDifficulty };
 };
 
 /**

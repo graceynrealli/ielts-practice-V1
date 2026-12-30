@@ -1,6 +1,7 @@
 import { BAN_CHU, BAN_CHU_TEXT, GAME_START_TEXT, banChuSummary, banChuXpText, type banChuRecord, type BanChuResult, type BanChuState } from "@ielts/shared";
 import { useEffect, useState, type ReactNode } from "react";
 import { Mascot, type MascotMood } from "../../practice/mascot";
+import { BonusLine } from "../bonus-line";
 import { Reward, SoloButton, StartShell } from "../start/start-screen";
 
 export const Sheet = ({ mood, title, children }: { mood: MascotMood; title: string; children: ReactNode }) => (
@@ -62,7 +63,8 @@ export const EndScreen = ({ state, saving, record, onAgain }: { state: BanChuSta
       {saving.kind === "saved" && (
         <>
           <p>{banChuXpText(saving.result)}</p>
-          <progress className="bc-xp" max={saving.result.dailyCap} value={saving.result.dailyXpToday} aria-label="XP game hôm nay" />
+          <BonusLine xpBonus={saving.result.xpBonus} />
+          <progress className="bc-xp" max={Math.max(saving.result.dailyCap, 1)} value={saving.result.dailyXpToday} aria-label="XP game hôm nay" />
         </>
       )}
       {saving.kind === "failed" && (

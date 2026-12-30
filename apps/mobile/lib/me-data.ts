@@ -58,6 +58,8 @@ export interface XpSummary {
   total: number | null;
   /** XP received per difficulty. */
   byDifficulty: XpValues;
+  /** XP from games, part of the total; absent while the API does not send it. */
+  gameXp?: number;
   /** Account the numbers were read for (null for a guest); lets a screen ignore a stale answer after the user changed. */
   owner?: string | null;
 }
@@ -72,10 +74,10 @@ const readXpCache = async (store: KeyValueStore, userId: string): Promise<XpSumm
   try {
     const raw = await store.getItem(XP_CACHE_KEY);
     if (!raw) return null;
-    const o = JSON.parse(raw) as { userId?: unknown; total?: unknown; byDifficulty?: Partial<Record<keyof XpValues, unknown>> };
+    const o = JSON.parse(raw) as { userId?: unknown; total?: unknown; gameXp?: unknown; byDifficulty?: Partial<Record<keyof XpValues, unknown>> };
     if (o.userId !== userId) return null;
     const n = (x: unknown): number => (typeof x === "number" && Number.isFinite(x) && x >= 0 ? Math.floor(x) : 0);
-    return { total: n(o.total), byDifficulty: { easy: n(o.byDifficulty?.easy), medium: n(o.byDifficulty?.medium), hard: n(o.byDifficulty?.hard) }, owner: userId };
+    return { total: n(o.total), byDifficulty: { easy: n(o.byDifficulty?.easy), medium: n(o.byDifficulty?.medium), hard: n(o.byDifficulty?.hard) }, ...(o.gameXp === undefined ? {} : { gameXp: n(o.gameXp) }), owner: userId };
   } catch {
     return null;
   }
@@ -94,10 +96,10 @@ export const loadXp = async (source: DataSource, store: KeyValueStore, api: MeAp
   try {
     const stats = await api.getStats({ tzOffsetMinutes: VN_TZ_OFFSET_MINUTES });
     if (stats.totalXp === undefined) return { total: null, byDifficulty: stats.xpByDifficulty ?? ZERO_XP, owner: userId ?? null };
-    const summary: XpSummary = { total: stats.totalXp, byDifficulty: stats.xpByDifficulty ?? ZERO_XP, owner: userId ?? null };
+    const summary: XpSummary = { total: stats.totalXp, byDifficulty: stats.xpByDifficulty ?? ZERO_XP, ...(stats.gameXp === undefined ? {} : { gameXp: stats.gameXp }), owner: userId ?? null };
     if (userId) {
       try {
-        await store.setItem(XP_CACHE_KEY, JSON.stringify({ userId, total: summary.total, byDifficulty: summary.byDifficulty }));
+        await store.setItem(XP_CACHE_KEY, JSON.stringify({ userId, total: summary.total, byDifficulty: summary.byDifficulty, gameXp: summary.gameXp }));
       } catch {
         // Not remembered.
       }

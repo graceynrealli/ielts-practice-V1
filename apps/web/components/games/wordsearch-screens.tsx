@@ -5,6 +5,7 @@ import {
 import { formatClock } from "../../lib/games/wordsearch-state";
 import { speak } from "../../lib/speak";
 import { Mascot } from "../practice/mascot";
+import { BonusLine } from "./bonus-line";
 import { DuelEntry } from "./duel/entry";
 import type { RunnerStatus } from "./round-runner";
 import { Reward, SoloButton, StartShell, TopicPath } from "./start/start-screen";
@@ -88,6 +89,7 @@ export const WordSearchResult = ({ level, entries, helped, seconds, result, onAg
         <h1>Tìm đủ {entries.length} từ</h1>
         <p className="ws-sub">{`${LEVEL_TEXT[level].name} · ${formatClock(seconds)} · ${helped.length ? `${helped.length} lần gợi ý` : "không cần gợi ý"}`}</p>
         <p className="ws-sub">{xpText(result)}</p>
+        <BonusLine xpBonus={result.xpBonus} className="ws-sub" />
       </div>
       <ul className="ws-list">
         {entries.map((e) => (

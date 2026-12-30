@@ -1,4 +1,5 @@
-import type { GameKind, GameTopic, GhepChuGiftResult, GhepChuHint, GhepChuHintResult, GhepChuProgress, RoundCheckResult, RoundCreated, RoundResult, RoundStart, TopicsResult } from "@ielts/shared";
+import { firstWinSchema } from "@ielts/shared";
+import type { FirstWin, GameKind, GameTopic, GhepChuGiftResult, GhepChuHint, GhepChuHintResult, GhepChuProgress, RoundCheckResult, RoundCreated, RoundResult, RoundStart, TopicsResult } from "@ielts/shared";
 import { SESSION_EXPIRED_EVENT } from "../gate";
 
 export class GameApiError extends Error {
@@ -33,6 +34,8 @@ export const startRound = async (game: GameKind, options: RoundOptions = {}): Pr
   if (round.game === "ghepchu" && typeof round.puzzles[0]?.word !== "string") throw new OutdatedApiError("ghép chữ round without words");
   return round;
 };
+/** The first-ván bonus of today; throws when the API cannot say (an older one answers 404). */
+export const getFirstWin = async (): Promise<FirstWin> => firstWinSchema.parse(await gameCall("first-win"));
 export const getTopics = async (): Promise<GameTopic[]> => (await gameCall<TopicsResult>("topics")).topics;
 export const checkWord = (roundId: string, index: number, letters: string[], attempt: number): Promise<RoundCheckResult> => gamePost(`rounds/${roundId}/check`, { index, letters, attempt });
 export const takeWordHint = (roundId: string, hint: GhepChuHint): Promise<GhepChuHintResult> => gamePost(`rounds/${roundId}/hint`, hint);

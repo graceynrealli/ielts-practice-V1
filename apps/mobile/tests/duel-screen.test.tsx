@@ -19,11 +19,11 @@ const mockDuelApi = { enabled: jest.fn(), ticket: jest.fn(), createRoom: jest.fn
 jest.mock("../lib/duel-api", () => ({ duelApi: new Proxy({}, { get: (_t, name: string) => (...args: unknown[]) => (mockDuelApi as Record<string, jest.Mock>)[name]!(...args) }) }));
 
 const mockProgress = jest.fn();
-jest.mock("../lib/api", () => ({ API_URL: "http://api.test", api: { getGhepChuProgress: (tz: number) => mockProgress(tz) } }));
+jest.mock("../lib/api", () => ({ API_URL: "http://api.test", api: { getGhepChuProgress: (tz: number) => mockProgress(tz), getFirstWin: async () => ({ xp: 0, claimed: false }) } }));
 
 let mockUser: { id: string } | null = { id: "u1" };
 jest.mock("../lib/session", () => ({
-  useSession: () => ({ ready: true, user: mockUser, error: null, busy: false, googleConfigured: false, mockEnabled: false, saveStatus: "idle", pending: 0 }),
+  useSession: () => ({ ready: true, user: mockUser, error: null, busy: false, googleConfigured: false, mockEnabled: false, saveStatus: "idle", pending: 0, savedCount: 0, refreshXp: () => undefined }),
 }));
 
 type FakeSocket = { url: string; options: { auth: unknown }; fire: (event: string, payload?: unknown) => void; sent: [string, unknown][]; closed: boolean; reply: unknown };

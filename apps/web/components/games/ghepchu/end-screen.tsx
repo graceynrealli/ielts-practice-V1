@@ -2,6 +2,7 @@ import { GHEPCHU_RULES, type GhepChuPuzzle, type RoundResult } from "@ielts/shar
 import { speak } from "../../../lib/speak";
 import { Confetti } from "../../practice/confetti";
 import { Mascot } from "../../practice/mascot";
+import { BonusLine } from "../bonus-line";
 
 type EndScreenProps = {
   result: RoundResult;
@@ -27,6 +28,7 @@ export const EndScreen = ({ result, puzzles, isReview, onExit, onReview, onNewRo
         <p className="gc-big" aria-label={`${stars} sao`}>{"★".repeat(stars)}{"☆".repeat(3 - stars)}</p>
         <div className="gc-card">
           <p>Ghép được {solved}/{words.length} từ · +{result.xpAwarded} XP</p>
+          <BonusLine xpBonus={result.xpBonus} />
           <p>Gợi ý nhận thêm: +{summary?.added ?? 0} 💡 (đang có {summary?.hints ?? 0})</p>
           {summary?.hints === GHEPCHU_RULES.hintCap && <p>Kho gợi ý đã đầy.</p>}
           {result.reason === "too_fast" && <p>Ván này quá nhanh nên chưa được tính XP.</p>}

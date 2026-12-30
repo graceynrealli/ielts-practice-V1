@@ -5,8 +5,10 @@ import { useEffect, useState, type ReactNode } from "react";
 import { duelAckText, roomSeats } from "../../../lib/games/duel-client";
 import { duelOutcome, opponentGone, xpText } from "../../../lib/games/duel-match";
 import { playSound, preloadSounds } from "../../../lib/sound";
+import { refreshActivity } from "../../../lib/use-activity";
 import { Confetti } from "../../practice/confetti";
 import { Mascot } from "../../practice/mascot";
+import { BonusLine } from "../bonus-line";
 import { DUEL_INFO } from "./info";
 import { ReportSheet } from "./report-sheet";
 
@@ -39,6 +41,11 @@ export const ResultShell = ({ view, session, online, onLeave, onWaitingRoom, tie
   const [reported, setReported] = useState<"sent" | "blocked" | null>(null);
   const won = !cancelled && result.winnerSeat === view.you;
 
+  // The server sends a cap of 0 until it has written the XP; only then are the totals worth reloading (AC29).
+  const xpWritten = !cancelled && result.dailyCap > 0;
+  useEffect(() => {
+    if (xpWritten) refreshActivity();
+  }, [xpWritten]);
   useEffect(() => preloadSounds(SOUNDS), []);
   useEffect(() => {
     if (won) playSound("levelPass");
@@ -69,6 +76,7 @@ export const ResultShell = ({ view, session, online, onLeave, onWaitingRoom, tie
             </p>
           )}
           <p>{xpText(result, me?.score ?? 0, cancelled)}</p>
+          {!cancelled && <BonusLine xpBonus={result.xpBonus} />}
         </div>
         {problem && <p className="gc-notice" role="alert">{problem}</p>}
         {gone ? (

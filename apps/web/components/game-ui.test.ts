@@ -98,6 +98,17 @@ describe("WeekDots", () => {
 });
 
 describe("XP in the UI (AC43, AC44, AC48)", () => {
+  it("XpByDifficulty adds the game XP, so the numbers add up to the total", () => {
+    const split = { easy: 0, medium: 0, hard: 0 };
+    const html = renderToStaticMarkup(createElement(XpByDifficulty, { xp: split, gameXp: 7 }));
+    expect(html).toContain("Game");
+    expect(html).toContain("7 XP");
+    for (const gameXp of [0, null, undefined]) {
+      expect(renderToStaticMarkup(createElement(XpByDifficulty, { xp: split, gameXp }))).toBe("");
+      expect(renderToStaticMarkup(createElement(XpByDifficulty, { xp: { ...split, easy: 1 }, gameXp }))).not.toContain("Game");
+    }
+  });
+
   it("XpByDifficulty lists each level and hides when there is no XP or no split", () => {
     const html = renderToStaticMarkup(createElement(XpByDifficulty, { xp: { easy: 10, medium: 20, hard: 0 } }));
     expect(html).toContain("Cấp Dễ: 10 điểm XP");

@@ -1,8 +1,9 @@
-import { type DuelBaseResult, type DuelRoomView, type DuelSession } from "@ielts/shared";
-import { useState, type ReactNode } from "react";
+import { bonusLine, type DuelBaseResult, type DuelRoomView, type DuelSession } from "@ielts/shared";
+import { useEffect, useState, type ReactNode } from "react";
 import { ScrollView, Share, StyleSheet, View } from "react-native";
 
 import { useReduceMotion } from "../../../lib/use-reduce-motion";
+import { useSession } from "../../../lib/session";
 import { Confetti } from "../../practice/confetti";
 import { Mascot } from "../../practice/mascot";
 import { Text } from "../../text";
@@ -60,7 +61,15 @@ export function ResultShell({ view, session, offline, onLeave, cancelledText, fi
   // The server holds a seat (graceEndsAt) only for someone who may come back.
   const gone = !other || (!other.connected && other.graceEndsAt === null);
   const away = !gone && other?.connected === false;
-  const capped = result.dailyCap > 0 && result.dailyXpToday >= result.dailyCap;
+  // A cap of 0 means the server could not write the match yet; it sends the XP when it has.
+  const written = result.dailyCap > 0;
+  // An API without capReached only sends the numbers.
+  const capped = written && (result.capReached ?? result.dailyXpToday >= result.dailyCap);
+  const bonus = bonusLine(result.xpBonus);
+  const { refreshXp } = useSession();
+  useEffect(() => {
+    if (written) refreshXp();
+  }, [written, match.matchId, refreshXp]);
 
   const rematch = async (): Promise<void> => {
     setError(null);
@@ -108,8 +117,8 @@ export function ResultShell({ view, session, offline, onLeave, cancelledText, fi
           <View style={[duelStyles.card, styles.center]}>
             <Text style={duelStyles.note}>{`Bạn · ${name}`}</Text>
             <Text style={styles.score}>{`${me?.score ?? 0} : ${other?.score ?? 0}`}</Text>
-            {/* A cap of 0 means the server could not write the match yet; it sends the XP when it has. */}
-            <Text style={duelStyles.body}>{result.dailyCap === 0 ? "Đang tính XP..." : `+${result.xpAwarded} XP`}</Text>
+            <Text style={duelStyles.body}>{written ? `+${result.xpAwarded} XP` : "Đang tính XP..."}</Text>
+            {bonus ? <Text style={duelStyles.body}>{bonus}</Text> : null}
             {capped && <Text style={duelStyles.note}>Hôm nay bạn đã đạt trần XP từ game.</Text>}
           </View>
         )}
