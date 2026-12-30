@@ -49,4 +49,21 @@ describe("sendWithWakeRetry", () => {
       vi.useRealTimers();
     }
   });
+
+  it("stops retrying once the login is cancelled", async () => {
+    const controller = new AbortController();
+    const send = vi.fn(async () => reply(503));
+    const sleep = async () => controller.abort();
+    await expect(sendWithWakeRetry(send, { sleep, signal: controller.signal })).rejects.toThrow();
+    expect(send).toHaveBeenCalledTimes(1);
+  });
+
+  it("drops an answer that arrives after the login is cancelled", async () => {
+    const controller = new AbortController();
+    const send = async () => {
+      controller.abort();
+      return reply(200);
+    };
+    await expect(sendWithWakeRetry(send, { signal: controller.signal })).rejects.toThrow();
+  });
 });

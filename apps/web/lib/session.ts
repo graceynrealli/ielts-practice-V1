@@ -15,7 +15,7 @@ import {
 } from "@ielts/shared";
 import { SESSION_EXPIRED_EVENT } from "./gate";
 import { forgetAdminPermissions } from "./admin-api";
-import { sendWithWakeRetry } from "./login-retry";
+import { sendWithWakeRetry, type WakeRetryOptions } from "./login-retry";
 import { sharedCall } from "./shared-call";
 import type { SyncJob } from "./sync-queue";
 import { XP_TOTAL_KEY } from "./xp-total";
@@ -102,9 +102,12 @@ const forgetSession = (): void => {
 /** The signed-in user, or null for a guest. Throws only when the server cannot be reached. One request serves every caller for 30 s. */
 export const fetchSession = (): Promise<Me | null> => sharedSession();
 
+type LoginWaitOptions = Pick<WakeRetryOptions, "onWaking" | "signal">;
+
 /** Exchange a Google ID token for a session cookie (T005-4 calls this). Returns the user or null when rejected. */
-export const loginWithGoogle = async (idToken: string, onWaking?: () => void): Promise<Me | null> => {
-  const res = await sendWithWakeRetry(() => fetch("/api/auth/login", { ...jsonInit("POST", { idToken }), credentials: "same-origin" }), { onWaking });
+export const loginWithGoogle = async (idToken: string, { onWaking, signal }: LoginWaitOptions = {}): Promise<Me | null> => {
+  const send = () => fetch("/api/auth/login", { ...jsonInit("POST", { idToken }), credentials: "same-origin", signal: signal ?? null });
+  const res = await sendWithWakeRetry(send, { onWaking, signal });
   if (!res.ok) return null;
   writeHint(true);
   return ((await res.json()) as { user: Me }).user;
@@ -113,9 +116,9 @@ export const loginWithGoogle = async (idToken: string, onWaking?: () => void): P
 export type PasswordLoginResult = "ok" | "rejected" | "too-many" | "error";
 
 /** Admin sign-in. The answer for every wrong name or password is the same on purpose ("rejected"). */
-export const loginWithPassword = async (username: string, password: string, onWaking?: () => void): Promise<PasswordLoginResult> => {
-  const send = () => fetch("/api/auth/login", { ...jsonInit("POST", { username, password }), credentials: "same-origin" });
-  const res = await sendWithWakeRetry(send, { onWaking });
+export const loginWithPassword = async (username: string, password: string, { onWaking, signal }: LoginWaitOptions = {}): Promise<PasswordLoginResult> => {
+  const send = () => fetch("/api/auth/login", { ...jsonInit("POST", { username, password }), credentials: "same-origin", signal: signal ?? null });
+  const res = await sendWithWakeRetry(send, { onWaking, signal });
   if (res.ok) {
     writeHint(true);
     return "ok";

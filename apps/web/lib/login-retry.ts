@@ -13,11 +13,13 @@ export interface WakeRetryOptions {
   /** Called at most once, when the API turns out to be slow or not ready. */
   onWaking?: (() => void) | undefined;
   sleep?: (ms: number) => Promise<void>;
+  /** Cancels the login: no more retries, and a late answer is dropped. */
+  signal?: AbortSignal | undefined;
 }
 
 const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
-export const sendWithWakeRetry = async (send: () => Promise<Response>, { onWaking, sleep = wait }: WakeRetryOptions = {}): Promise<Response> => {
+export const sendWithWakeRetry = async (send: () => Promise<Response>, { onWaking, sleep = wait, signal }: WakeRetryOptions = {}): Promise<Response> => {
   let notified = false;
   const notify = (): void => {
     if (notified) return;
@@ -26,11 +28,17 @@ export const sendWithWakeRetry = async (send: () => Promise<Response>, { onWakin
   };
   const slowTimer = setTimeout(notify, LOGIN_SLOW_AFTER_MS);
   try {
-    let res = await send();
+    const attempt = async (): Promise<Response> => {
+      signal?.throwIfAborted();
+      const answer = await send();
+      signal?.throwIfAborted();
+      return answer;
+    };
+    let res = await attempt();
     for (let retry = 0; retry < LOGIN_MAX_RETRIES && WAKING_STATUSES.has(res.status); retry++) {
       notify();
       await sleep(LOGIN_RETRY_DELAY_MS);
-      res = await send();
+      res = await attempt();
     }
     return res;
   } finally {
