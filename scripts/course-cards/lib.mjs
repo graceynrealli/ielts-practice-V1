@@ -83,17 +83,31 @@ export const parseModelLine = (line) => {
   return { n: Number(n), topic, rare: flag === "rare", meaningVi, noteVi, examples };
 };
 
-/** `#k`, `#k~translation` or `sentence~translation`. Credit is set only for text that came from Tatoeba. */
+/** `#k`, `#k~translation` or `sentence~translation`. */
 export const resolveExample = (spec, candidates) => {
   const [first = "", own = ""] = spec.split("~").map((p) => p.trim());
   const picked = /^#(\d+)$/.exec(first);
-  if (!picked) return first && own ? { en: first, vi: own, credit: null } : null;
+  if (!picked) return first && own ? { en: first, vi: own } : null;
   const candidate = candidates[Number(picked[1]) - 1];
   const vi = own || candidate?.vi?.text;
   if (!candidate || !vi) return null;
-  const credit = { en: { id: candidate.id, author: candidate.author } };
-  if (!own) credit.vi = { id: candidate.vi.id, author: candidate.vi.author };
-  return { en: candidate.en, vi, credit };
+  return { en: candidate.en, vi };
+};
+
+const plain = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+/**
+ * Finds the Tatoeba sentences behind the examples of the final cards. The model sometimes copies a candidate instead of
+ * naming it, so attribution goes by the text, not by how the line was written.
+ */
+export const creditsFor = (examples, candidates) => {
+  const english = new Map();
+  const vietnamese = new Map();
+  for (const c of candidates) {
+    english.set(plain(c.en), { id: c.id, author: c.author });
+    if (c.vi) vietnamese.set(plain(c.vi.text), { id: c.vi.id, author: c.vi.author });
+  }
+  return examples.flatMap(({ en, vi }) => [english.get(plain(en)), vietnamese.get(plain(vi))].filter(Boolean));
 };
 
 const chunk = (cards) => {

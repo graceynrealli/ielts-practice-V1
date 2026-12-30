@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { applyOverrides, buildDecks, forms, hasHeadword, normalizeIpa, parseModelLine, resolveExample } from "./lib.mjs";
+import { applyOverrides, buildDecks, creditsFor, forms, hasHeadword, normalizeIpa, parseModelLine, resolveExample } from "./lib.mjs";
 
 test("IPA is written the way lesson 1 writes it", () => {
   assert.equal(normalizeIpa("/həˈɫoʊ/", "hello"), "həˈloʊ");
@@ -31,10 +31,10 @@ test("a model line has seven fields and a known topic", () => {
 test("an example either picks a candidate or brings its own sentence", () => {
   const cands = [{ id: 7, en: "I see a dog.", author: "a", vi: { id: 9, text: "Tôi thấy chó.", author: "b" } }];
   assert.deepEqual(resolveExample("#1", cands), {
-    en: "I see a dog.", vi: "Tôi thấy chó.", credit: { en: { id: 7, author: "a" }, vi: { id: 9, author: "b" } },
+    en: "I see a dog.", vi: "Tôi thấy chó.",
   });
-  assert.deepEqual(resolveExample("#1~Tôi thấy một con chó.", cands).credit, { en: { id: 7, author: "a" } });
-  assert.deepEqual(resolveExample("A dog.~Một con chó.", cands), { en: "A dog.", vi: "Một con chó.", credit: null });
+  assert.deepEqual(resolveExample("#1~Tôi thấy một con chó.", cands), { en: "I see a dog.", vi: "Tôi thấy một con chó." });
+  assert.deepEqual(resolveExample("A dog.~Một con chó.", cands), { en: "A dog.", vi: "Một con chó." });
   assert.equal(resolveExample("#2", cands), null);
   assert.equal(resolveExample("A dog.", cands), null);
 });
@@ -60,4 +60,10 @@ test("hand corrections replace card fields and must all be used", () => {
   const items = [{ topic: "basics", card: { word: "wind", pos: "noun", ipa: "waɪnd", noteVi: "x" } }];
   assert.deepEqual(applyOverrides(items, { "wind|noun": { ipa: "wɪnd", noteVi: "" } })[0].card, { word: "wind", pos: "noun", ipa: "wɪnd" });
   assert.throws(() => applyOverrides(items, { "wind|verb": { ipa: "waɪnd" } }), /wind\|verb/);
+});
+
+test("a copied Tatoeba sentence or translation is still credited", () => {
+  const candidates = [{ id: 1, en: "I run home.", author: "a", vi: { id: 2, text: "Tôi chạy về nhà.", author: "b" } }];
+  assert.deepEqual(creditsFor([{ en: "I run home", vi: "Tôi chạy về nhà!" }], candidates), [{ id: 1, author: "a" }, { id: 2, author: "b" }]);
+  assert.deepEqual(creditsFor([{ en: "I walk.", vi: "Tôi đi bộ." }], candidates), []);
 });
