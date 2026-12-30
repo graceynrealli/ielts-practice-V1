@@ -1,6 +1,6 @@
 "use client";
 
-import { ApiError, xpConfigAdminSchema, type AdminVocabPage, type VocabBulkAction, type VocabBulkResult, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
+import { ApiError, exportResultSchema, importPreviewSchema, xpConfigAdminSchema, type AdminVocabPage, type ExportSource, type VocabBulkAction, type VocabBulkResult, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
 import { sharedCall } from "./shared-call";
 
 /** Browser side of the admin calls; they go through the same-origin /api/admin proxy so no token is visible here. */
@@ -88,6 +88,11 @@ export const adminApi = {
   permissions: (): Promise<Permission[]> => sharedPermissions(),
   lessons: async () => (await send("GET", "lessons")) as LessonSummary[],
   versions: async (id: string) => (await send("GET", `${lessonPath(id)}/versions`)) as VersionDto[],
+  exportLessons: async (ids: readonly string[], source: ExportSource) =>
+    exportResultSchema.parse(await send("GET", `lessons/export?${new URLSearchParams({ ids: ids.join(","), source })}`)),
+  previewImport: async (content: unknown) => importPreviewSchema.parse(await send("POST", "lessons/import/preview", { content })),
+  importLesson: async (content: unknown, expectedLatest: number | null) =>
+    (await send("POST", "lessons/import", { content, expectedLatest })) as VersionDto,
   create: async (content: unknown) => (await send("POST", "lessons", { content })) as VersionDto,
   newDraft: async (id: string) => (await send("POST", `${lessonPath(id)}/versions`)) as VersionDto,
   save: async (id: string, number: number, content: unknown, rowVersion: number) =>

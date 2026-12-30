@@ -1,6 +1,6 @@
 "use client";
 
-import { difficultySummary, DIFFICULTY_LABEL, exercisesForDifficulty, lessonSchema, type Difficulty, type Exercise, type Lesson } from "@ielts/shared";
+import { difficultySummary, DIFFICULTY_LABEL, exercisesForDifficulty, lessonSchema, type Difficulty, type Exercise, type ExportSource, type Lesson } from "@ielts/shared";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -9,11 +9,13 @@ import {
   LEVELS, TRACKS, blankExercise, blankLesson, difficultyGroups, draftIssues, isPublishBlocked, move, prefillDifficulty, PUBLISH_BLOCKED_TEXT,
   removeAt, replaceAt, EXERCISE_TYPES, previewLevels, unconfirmedBlockText, unconfirmedLevels, publishState,
 } from "../../lib/lesson-draft";
+import { editorExportSource } from "../../lib/lesson-transfer";
 import { SectionView } from "../lesson-sections";
 import { PracticeShell } from "../practice/practice-shell";
 import { useCan } from "./admin-shell";
 import { ExerciseEditor } from "./exercise-editor";
 import { Field, FieldErrors, Issues, IssuesProvider, NumberField, SelectField } from "./fields";
+import { downloadLessons } from "./lesson-download";
 import { STATUS_LABEL } from "./lesson-list";
 import { SectionsEditor } from "./section-editor";
 
@@ -80,6 +82,7 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
   const canSubmit = useCan("lesson.submit");
   const canPublish = useCan("lesson.publish");
   const canArchive = useCan("lesson.archive");
+  const canExport = useCan("lesson.read_draft");
 
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [draft, setDraft] = useState<Lesson>(blankLesson);
@@ -134,6 +137,14 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
   const issues = useMemo(() => [...draftIssues(draft), ...serverIssues], [draft, serverIssues]);
   const status = loaded?.current.status;
   const publishing = status === "draft" || status === "in_review" ? publishState(status, unsaved) : null;
+
+  const exportSource = loaded ? editorExportSource(loaded.versions, loaded.current) : null;
+  const download = async (id: string, source: ExportSource) => {
+    setBusy(true);
+    setNotice(null);
+    setNotice(await downloadLessons([id], source));
+    setBusy(false);
+  };
 
   const change = (next: Lesson) => {
     setDraft(next);
@@ -242,6 +253,10 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
         <div className="adm-actions">
           {status && <span className={`adm-status adm-${status}`}>{STATUS_LABEL[status]} v{loaded?.current.number}</span>}
           {unsaved && <span className="muted">Chưa lưu</span>}
+          {lessonId !== null && exportSource && canExport && (
+            <button type="button" className="btn btn-secondary" disabled={busy || unsaved} title={unsaved ? "Lưu trước khi tải" : undefined}
+              onClick={() => void download(lessonId, exportSource)}>Tải JSON</button>
+          )}
           {editable && <button type="button" className="btn" disabled={busy || (!unsaved && lessonId !== null)} onClick={() => void save()}>Lưu</button>}
           {editable && status === "draft" && canSubmit && (
             <button type="button" className="btn btn-secondary" disabled={busy || issues.length > 0} onClick={() => { if (!blockedByUnconfirmed("submit")) void withSaved(adminApi.submit, "Đã gửi duyệt.")(); }}>Gửi duyệt</button>
