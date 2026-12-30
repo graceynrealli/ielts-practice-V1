@@ -3,7 +3,7 @@ info:
   title: FEAT-028 lesson import and export
   version: 0.1.0
 # All endpoints are new and sit behind JwtAuthGuard + PermissionGuard (apps/api/src/cms/admin.controller.ts).
-# The web reaches them through the existing /api/admin proxy (apps/web/app/api/admin/[...path]/route.ts, 512 KB body limit).
+# The web reaches them through the existing /api/admin proxy (apps/web/app/api/admin/[...path]/route.ts, 2 MB body limit; the API accepts 2 MB on /admin only).
 paths:
   /admin/lessons/export:
     get:
@@ -52,7 +52,7 @@ paths:
         "400": { description: Body is not the expected shape (an invalid lesson is a 200 with status invalid) }
         "401": { description: Not signed in }
         "403": { description: Missing permission }
-        "413": { description: Lesson larger than 512 KB }
+        "413": { description: Lesson larger than 2 MB }
   /admin/lessons/import:
     post:
       summary: Create a draft from one lesson (lesson.edit); audit row "lesson.import"
@@ -77,7 +77,7 @@ paths:
         "401": { description: Not signed in }
         "403": { description: Missing permission }
         "409": { description: "The lesson changed since preview, is archived, has an open draft, or has identical content; message says which" }
-        "413": { description: Lesson larger than 512 KB }
+        "413": { description: Lesson larger than 2 MB }
 components:
   schemas:
     Preview:

@@ -51,7 +51,7 @@ Không thêm quyền mới, không đổi database.
 - AC8: Lỗi hiển thị theo vị trí người đọc hiểu được (ví dụ "Cấp 2, câu 1"), không phải đường dẫn kỹ thuật.
 - AC9: Người khác mở nháp sau khi xem trước: bài đó báo "Chưa tạo" kèm liên kết tới nháp, các bài còn lại vẫn nhập.
 - AC10: Bản nháp nhập vào đi được hết luồng gửi duyệt, xuất bản.
-- AC11: File không phải JSON, hoặc bài lớn hơn giới hạn 512 KB, được báo rõ; nội dung file không bị mất khỏi màn hình khi mạng lỗi.
+- AC11: File không phải JSON, hoặc bài lớn hơn giới hạn 2 MB (đổi từ 512 KB vì `c1-39` và `c2-40` lớn hơn mức đó), được báo rõ; nội dung file không bị mất khỏi màn hình khi mạng lỗi.
 - AC12: File có trường lạ: xem trước hiện cảnh báo nêu vị trí; vẫn nhập được, trường đó không được lưu.
 - AC13: Bài đã lưu trữ xuất được; nhập lại thì là "Đã lưu trữ" và bị bỏ qua.
 
