@@ -1,0 +1,297 @@
+[
+ {
+  "word": "egg",
+  "en": {
+   "id": 325220,
+   "author": "CK"
+  },
+  "vi": {
+   "id": 9022477,
+   "author": "dotheduyet1999"
+  }
+ },
+ {
+  "word": "guitar",
+  "en": {
+   "id": 1173652,
+   "author": "CK"
+  },
+  "vi": null
+ },
+ {
+  "word": "guitar",
+  "en": {
+   "id": 1342132,
+   "author": "CK"
+  },
+  "vi": {
+   "id": 1577519,
+   "author": "trieuho"
+  }
+ },
+ {
+  "word": "juice",
+  "en": {
+   "id": 455795,
+   "author": "lukaszpp"
+  },
+  "vi": {
+   "id": 9009608,
+   "author": "Kenbi93"
+  }
+ },
+ {
+  "word": "subway",
+  "en": {
+   "id": 68126,
+   "author": "CK"
+  },
+  "vi": null
+ },
+ {
+  "word": "memory",
+  "en": {
+   "id": 528511,
+   "author": "fanty"
+  },
+  "vi": {
+   "id": 8978303,
+   "author": "dotheduyet1999"
+  }
+ },
+ {
+  "word": "kid",
+  "en": {
+   "id": 245942,
+   "author": "CK"
+  },
+  "vi": {
+   "id": 9734396,
+   "author": "dotheduyet1999"
+  }
+ },
+ {
+  "word": "business",
+  "en": {
+   "id": 11314548,
+   "author": "chaule3"
+  },
+  "vi": {
+   "id": 11314549,
+   "author": "chaule3"
+  }
+ },
+ {
+  "word": "lion",
+  "en": {
+   "id": 4297292,
+   "author": "thegui"
+  },
+  "vi": {
+   "id": 4297330,
+   "author": "trieuho"
+  }
+ },
+ {
+  "word": "problem",
+  "en": {
+   "id": 2663073,
+   "author": "CK"
+  },
+  "vi": {
+   "id": 5767773,
+   "author": "yippe"
+  }
+ },
+ {
+  "word": "mail",
+  "en": {
+   "id": 41749,
+   "author": "CK"
+  },
+  "vi": null
+ },
+ {
+  "word": "taxi",
+  "en": {
+   "id": 61996,
+   "author": "CK"
+  },
+  "vi": {
+   "id": 9039853,
+   "author": "dotheduyet1999"
+  }
+ },
+ {
+  "word": "station",
+  "en": {
+   "id": 395890,
+   "author": "aeriph"
+  },
+  "vi": {
+   "id": 13173472,
+   "author": "leucammieuvu"
+  }
+ },
+ {
+  "word": "bone",
+  "en": {
+   "id": 295969,
+   "author": "CK"
+  },
+  "vi": null
+ },
+ {
+  "word": "restaurant",
+  "en": {
+   "id": 11377507,
+   "author": "chaule3"
+  },
+  "vi": {
+   "id": 11377509,
+   "author": "chaule3"
+  }
+ },
+ {
+  "word": "turkey",
+  "en": {
+   "id": 1113030,
+   "author": "Eldad"
+  },
+  "vi": null
+ },
+ {
+  "word": "cook",
+  "en": {
+   "id": 13246115,
+   "author": "Lumi"
+  },
+  "vi": {
+   "id": 13351003,
+   "author": "leucammieuvu"
+  }
+ },
+ {
+  "word": "go",
+  "en": {
+   "id": 1395,
+   "author": "brauliobezerra"
+  },
+  "vi": {
+   "id": 9555143,
+   "author": "Alex_do"
+  }
+ },
+ {
+  "word": "bring",
+  "en": {
+   "id": 4784344,
+   "author": "garborg"
+  },
+  "vi": {
+   "id": 4785960,
+   "author": "tucm"
+  }
+ },
+ {
+  "word": "cut",
+  "en": {
+   "id": 11302792,
+   "author": "chaule3"
+  },
+  "vi": null
+ },
+ {
+  "word": "listen",
+  "en": {
+   "id": 13502150,
+   "author": "CK"
+  },
+  "vi": {
+   "id": 13503058,
+   "author": "leucammieuvu"
+  }
+ },
+ {
+  "word": "having",
+  "en": {
+   "id": 13628397,
+   "author": "Ergulis"
+  },
+  "vi": {
+   "id": 13628413,
+   "author": "leucammieuvu"
+  }
+ },
+ {
+  "word": "tall",
+  "en": {
+   "id": 13480463,
+   "author": "epiphany"
+  },
+  "vi": {
+   "id": 13480597,
+   "author": "leucammieuvu"
+  }
+ },
+ {
+  "word": "hot",
+  "en": {
+   "id": 1689,
+   "author": "blay_paul"
+  },
+  "vi": {
+   "id": 9565224,
+   "author": "Alex_do"
+  }
+ },
+ {
+  "word": "little",
+  "en": {
+   "id": 1900,
+   "author": "Swift"
+  },
+  "vi": {
+   "id": 12562844,
+   "author": "thanhcona40"
+  }
+ },
+ {
+  "word": "poor",
+  "en": {
+   "id": 258904,
+   "author": "CC"
+  },
+  "vi": null
+ },
+ {
+  "word": "poor",
+  "en": {
+   "id": 486246,
+   "author": "minshirui"
+  },
+  "vi": null
+ },
+ {
+  "word": "thirty",
+  "en": {
+   "id": 12540219,
+   "author": "laetitiamg"
+  },
+  "vi": {
+   "id": 12540449,
+   "author": "leucammieuvu"
+  }
+ },
+ {
+  "word": "back",
+  "en": {
+   "id": 2951799,
+   "author": "CK"
+  },
+  "vi": {
+   "id": 11418841,
+   "author": "chaule3"
+  }
+ }
+]
