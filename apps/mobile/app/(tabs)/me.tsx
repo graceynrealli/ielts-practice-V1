@@ -1,4 +1,5 @@
 import { buildHistory, levelProgress, nextLesson } from "@ielts/shared";
+import { router } from "expo-router";
 import { useCallback, useMemo } from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import { Text } from "../../components/text";
@@ -7,6 +8,7 @@ import { Block } from "../../components/me/block";
 import { ContinueCard } from "../../components/me/continue-card";
 import { HistoryList } from "../../components/me/history-list";
 import { LevelProgressList } from "../../components/me/level-progress-list";
+import { GameButton } from "../../components/practice/game-button";
 import { StatCards } from "../../components/me/stat-cards";
 import { WeekCard } from "../../components/me/week-card";
 import { XpCard } from "../../components/me/xp-card";
@@ -58,6 +60,7 @@ export default function MeScreen() {
           return <HistoryList items={buildHistory(items, rm, now)} startSlug={first.kind === "done" ? null : first.lesson.slug} />;
         }}
       </Block>
+      <GameButton label="Nguồn dữ liệu" tone="plain" small onPress={() => router.push("/data-sources")} />
     </ScrollView>
   );
 }
