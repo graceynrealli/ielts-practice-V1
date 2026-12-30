@@ -1,10 +1,13 @@
 "use client";
 
-import type { VersionStatus } from "@ielts/shared";
+import { EXPORT_MAX_IDS, type ExportSource, type VersionStatus } from "@ielts/shared";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { adminApi, type LessonSummary } from "../../lib/admin-api";
+import { neverPublished } from "../../lib/lesson-transfer";
 import { useCan } from "./admin-shell";
+import { ExportDialog } from "./export-dialog";
+import { downloadLessons } from "./lesson-download";
 
 export const STATUS_LABEL: Record<VersionStatus, string> = {
   draft: "Bản nháp",
@@ -27,6 +30,11 @@ export const LessonList = () => {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const canEdit = useCan("lesson.edit");
+  const canExport = useCan("lesson.read_draft");
+  const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
+  const [asking, setAsking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
 
   useEffect(() => {
     adminApi.lessons().then(setLessons).catch(() => setFailed(true));
@@ -37,6 +45,23 @@ export const LessonList = () => {
     return (lessons ?? []).filter((l) => matches(l, filter) && (q === "" || l.title.toLowerCase().includes(q) || l.id.includes(q)));
   }, [lessons, query, filter]);
 
+  const toggle = (ids: readonly string[], on: boolean) => {
+    const next = new Set(chosen);
+    for (const id of ids) {
+      if (on) next.add(id);
+      else next.delete(id);
+    }
+    setChosen(next);
+  };
+
+  const download = async (source: ExportSource) => {
+    setBusy(true);
+    setNotice(null);
+    setNotice(await downloadLessons([...chosen], source));
+    setBusy(false);
+    setAsking(false);
+  };
+
   if (failed) return <p className="empty">Không tải được danh sách bài.</p>;
   if (!lessons) return <p className="empty">Đang tải…</p>;
 
@@ -44,7 +69,12 @@ export const LessonList = () => {
     <div>
       <div className="adm-bar">
         <h1>Bài học</h1>
-        {canEdit && <Link href="/admin/lessons/new" className="btn">+ Tạo bài mới</Link>}
+        {canEdit && (
+          <div className="adm-actions">
+            <Link href="/admin/lessons/import" className="btn btn-secondary">Nhập từ file</Link>
+            <Link href="/admin/lessons/new" className="btn">+ Tạo bài mới</Link>
+          </div>
+        )}
       </div>
       <div className="adm-filters">
         <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Tìm theo tên hoặc mã bài…" aria-label="Tìm bài" />
@@ -59,10 +89,12 @@ export const LessonList = () => {
       ) : (
         <div className="table-scroll">
           <table className="adm-table">
-            <thead><tr><th>Mã</th><th>Tên bài</th><th>Cấp</th><th>Trạng thái</th><th>Bản</th></tr></thead>
+            <thead><tr>{canExport && <th><input type="checkbox" aria-label="Chọn tất cả bài đang hiện"
+              checked={shown.every((l) => chosen.has(l.id))} onChange={(e) => toggle(shown.map((l) => l.id), e.target.checked)} /></th>}<th>Mã</th><th>Tên bài</th><th>Cấp</th><th>Trạng thái</th><th>Bản</th></tr></thead>
             <tbody>
               {shown.map((l) => (
                 <tr key={l.id}>
+                  {canExport && <td><input type="checkbox" aria-label={`Chọn ${l.id}`} checked={chosen.has(l.id)} onChange={(e) => toggle([l.id], e.target.checked)} /></td>}
                   <td>{l.id}</td>
                   <td><Link href={`/admin/lessons/${encodeURIComponent(l.id)}`}>{l.title}</Link>{l.archived && <em> (đã lưu trữ)</em>}</td>
                   <td>{l.level}</td>
@@ -74,6 +106,25 @@ export const LessonList = () => {
             </tbody>
           </table>
         </div>
+      )}
+      {canExport && (chosen.size > 0 || notice) && (
+        <div className="adm-selection">
+          {/* Next to the button that was pressed: the list is long and a message above it would be out of sight. */}
+          {notice && <p role={notice.kind === "error" ? "alert" : "status"} className={notice.kind === "error" ? "adm-error" : "adm-ok"}>{notice.text}</p>}
+          {chosen.size > 0 && (
+            <div className="adm-card adm-selection-bar" role="region" aria-label="Bài đã chọn">
+              <span>Đã chọn <strong>{chosen.size}</strong> bài{chosen.size > EXPORT_MAX_IDS && ` (tối đa ${EXPORT_MAX_IDS} bài mỗi lần)`}</span>
+              <div className="adm-actions">
+                <button type="button" className="btn btn-secondary" onClick={() => { setChosen(new Set()); setNotice(null); }}>Bỏ chọn</button>
+                <button type="button" className="btn" disabled={busy || chosen.size > EXPORT_MAX_IDS} onClick={() => setAsking(true)}>Tải JSON</button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+      {asking && (
+        <ExportDialog count={chosen.size} unpublished={neverPublished(lessons, chosen)} busy={busy}
+          onCancel={() => setAsking(false)} onConfirm={(source) => void download(source)} />
       )}
     </div>
   );
