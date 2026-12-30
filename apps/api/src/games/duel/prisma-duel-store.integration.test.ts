@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { PrismaClient } from "@prisma/client";
-import { applyDuel, createDuelRoom } from "@ielts/shared";
+import { applyRoomAction, createDuelRoom } from "@ielts/shared";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { PrismaDuelStore } from "./prisma-duel-store";
 
@@ -35,7 +35,7 @@ describe.skipIf(!process.env["DATABASE_URL"])("duel store (postgres)", () => {
     expect(await store.createRoom(first)).toBe(true);
     expect(await store.createRoom(room("AAAAAA"))).toBe(false);
     expect((await store.findRoomByCode("AAAAAA"))?.roomId).toBe(first.roomId);
-    await store.mutateRoom(first.roomId, (current) => ({ room: applyDuel(current, { type: "leave", seat: 0 }, Date.now()).room, result: null }));
+    await store.mutateRoom(first.roomId, (current) => ({ room: applyRoomAction(current, { type: "leave", seat: 0 }, Date.now()).room, result: null }));
     expect(await store.findRoomByCode("AAAAAA")).toBeNull();
     expect(await store.createRoom(room("AAAAAA"))).toBe(true);
   });
@@ -63,10 +63,15 @@ describe.skipIf(!process.env["DATABASE_URL"])("duel store (postgres)", () => {
     await store.block(a, b);
     expect(await store.isBlocked(b, a)).toBe(true);
     const matchId = randomUUID();
-    const match = { matchId, roomId: "r", players: [a, b] as [string, string], winnerSeat: null, endReason: "cancelled", words: [], startedAt: new Date(), endedAt: new Date() };
+    const match = { matchId, game: "memory" as const, roomId: "r", players: [a, b] as [string, string], winnerSeat: null, endReason: "cancelled", words: [], startedAt: new Date(), endedAt: new Date() };
     await store.saveMatch(match);
     await store.saveMatch(match);
     expect(await store.matchPlayers(matchId)).toEqual([a, b]);
+    expect(await db.duelMatch.findUnique({ where: { matchId }, select: { game: true } })).toEqual({ game: "memory" });
+    // Rows written by the code before there were several games, as during a rolling deploy.
+    const oldId = randomUUID();
+    await db.$executeRaw`INSERT INTO duel_matches (match_id, room_id, player_a, player_b, end_reason, words, started_at, ended_at) VALUES (${oldId}, 'r', ${a}, ${b}, 'finished', '[]', now(), now())`;
+    expect(await db.duelMatch.findUnique({ where: { matchId: oldId }, select: { game: true } })).toEqual({ game: "ghepchu" });
     await store.report({ reporterId: a, reportedId: b, matchId, reason: null });
   });
 });

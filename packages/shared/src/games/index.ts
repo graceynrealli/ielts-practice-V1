@@ -6,3 +6,4 @@ export * from "./wordsearch";
 export * from "./classic-xp";
 export * from "./classic-api";
 export * from "./ban-chu";
+export * from "./duel";

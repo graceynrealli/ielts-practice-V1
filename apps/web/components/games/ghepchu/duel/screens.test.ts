@@ -27,7 +27,7 @@ const match = (over: Partial<Match> = {}): Match => ({
   matchId: "m1", status: "in_progress", roundIndex: 1, total: 10, phase: "open", deadlineAt: inSeconds(20), puzzle, yourResult: null, openedHints: [], reveal: null, result: null, ...over,
 });
 const view = (over: Partial<DuelView> = {}): DuelView => ({
-  version: 1, serverNow: new Date().toISOString(), you: 0, roomId: "r1", code: "K7M2QX", roomStatus: "waiting",
+  game: "ghepchu", version: 1, serverNow: new Date().toISOString(), you: 0, roomId: "r1", code: "K7M2QX", roomStatus: "waiting",
   settings: { topic: null, size: 10 }, players: [player(0), player(1)], match: null, ...over,
 });
 

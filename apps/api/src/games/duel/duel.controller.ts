@@ -1,7 +1,8 @@
 import { Body, CanActivate, Controller, Get, HttpCode, Inject, Injectable, NotFoundException, Post, Req, UseGuards } from "@nestjs/common";
-import type { DuelRoomRef, DuelTicket } from "@ielts/shared";
+import type { DuelConfig, DuelRoomRef, DuelTicket } from "@ielts/shared";
 import { JwtAuthGuard, type AuthedRequest } from "../../auth/jwt-auth.guard";
 import { APP_CONFIG, type AppConfig } from "../../config";
+import { isGameEnabled } from "./game-switch";
 import { RoomsService } from "./rooms.service";
 import { TicketService } from "./ticket.service";
 
@@ -31,8 +32,9 @@ export class DuelController {
   ) {}
 
   @Get("config")
-  settings(): { enabled: boolean } {
-    return { enabled: this.config.duelEnabled };
+  settings(): DuelConfig {
+    const on = (game: keyof DuelConfig["games"]) => isGameEnabled(this.config, game);
+    return { enabled: this.config.duelEnabled, games: { ghepchu: on("ghepchu"), memory: on("memory"), wordsearch: on("wordsearch") } };
   }
 
   @Post("ticket")

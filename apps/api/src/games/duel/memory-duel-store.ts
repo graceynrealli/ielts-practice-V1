@@ -1,35 +1,35 @@
-import type { DuelRoom } from "@ielts/shared";
+import type { DuelRoomState } from "@ielts/shared";
 import type { DuelMatchRecord, DuelReportRecord, DuelStore } from "./duel-store";
 
 const copy = <T>(value: T): T => structuredClone(value);
-const isOpen = (room: DuelRoom): boolean => room.status !== "closed" && room.status !== "expired";
+const isOpen = (room: DuelRoomState): boolean => room.status !== "closed" && room.status !== "expired";
 
 /** In-memory DuelStore for tests. */
 export class MemoryDuelStore implements DuelStore {
-  private readonly rooms = new Map<string, DuelRoom>();
+  private readonly rooms = new Map<string, DuelRoomState>();
   private readonly nicknames = new Map<string, string>();
   private readonly blocks = new Set<string>();
   private readonly matches = new Map<string, DuelMatchRecord>();
   readonly reports: DuelReportRecord[] = [];
   private queue: Promise<unknown> = Promise.resolve();
 
-  async createRoom(room: DuelRoom): Promise<boolean> {
+  async createRoom(room: DuelRoomState): Promise<boolean> {
     if (await this.findRoomByCode(room.code)) return false;
     this.rooms.set(room.roomId, copy(room));
     return true;
   }
 
-  async getRoom(roomId: string): Promise<DuelRoom | null> {
+  async getRoom(roomId: string): Promise<DuelRoomState | null> {
     const room = this.rooms.get(roomId);
     return room ? copy(room) : null;
   }
 
-  async findRoomByCode(code: string): Promise<DuelRoom | null> {
+  async findRoomByCode(code: string): Promise<DuelRoomState | null> {
     const room = [...this.rooms.values()].find((r) => r.code === code && isOpen(r));
     return room ? copy(room) : null;
   }
 
-  async roomOf(userId: string): Promise<DuelRoom | null> {
+  async roomOf(userId: string): Promise<DuelRoomState | null> {
     const room = [...this.rooms.values()].find((r) => isOpen(r) && r.players.some((p) => p?.userId === userId));
     return room ? copy(room) : null;
   }
@@ -38,7 +38,7 @@ export class MemoryDuelStore implements DuelStore {
     return [...this.rooms.values()].filter(isOpen).map((r) => r.roomId);
   }
 
-  mutateRoom<T>(roomId: string, change: (room: DuelRoom) => { room: DuelRoom; result: T }): Promise<{ room: DuelRoom; result: T } | null> {
+  mutateRoom<T>(roomId: string, change: (room: DuelRoomState) => { room: DuelRoomState; result: T }): Promise<{ room: DuelRoomState; result: T } | null> {
     const run = async () => {
       const current = await this.getRoom(roomId);
       if (!current) return null;

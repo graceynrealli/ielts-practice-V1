@@ -17,8 +17,8 @@ beforeEach(() => {
 
 describe("duel HTTP calls", () => {
   it("sends the Bearer token and reads the room", async () => {
-    fetchMock.mockResolvedValue(reply(201, { roomId: "r1", code: "ABCDEF" }));
-    await expect(duelApi.createRoom({ size: 15, topic: "food" })).resolves.toEqual({ roomId: "r1", code: "ABCDEF" });
+    fetchMock.mockResolvedValue(reply(201, { roomId: "r1", code: "ABCDEF", game: "ghepchu" }));
+    await expect(duelApi.createRoom({ size: 15, topic: "food" })).resolves.toEqual({ roomId: "r1", code: "ABCDEF", game: "ghepchu" });
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe("http://api.test/games/duel/rooms");
     expect(init).toMatchObject({ method: "POST", body: JSON.stringify({ size: 15, topic: "food" }) });

@@ -298,6 +298,8 @@ model DuelRoom {
 /// A finished or cancelled duel.
 model DuelMatch {
   matchId    String   @id @map("match_id")
+  /// ghepchu | memory | wordsearch (FEAT-029).
+  game       String   @default("ghepchu")
   roomId     String   @map("room_id")
   playerA    String   @map("player_a")
   playerB    String   @map("player_b")

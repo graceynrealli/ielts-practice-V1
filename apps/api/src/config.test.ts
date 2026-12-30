@@ -47,3 +47,12 @@ describe("loadConfig admin login", () => {
     expect(() => loadConfig({ ...env, ADMIN_USERNAME: "admin", ADMIN_PASSWORD_HASH: "plain-text-password" })).toThrow(/not a hash/);
   });
 });
+
+describe("loadConfig duel switches", () => {
+  const env = { ...base, GOOGLE_CLIENT_ID: "a" };
+
+  it("keeps the new games off unless exactly 'true'", () => {
+    expect(loadConfig(env)).toMatchObject({ duelMemoryEnabled: false, duelWordsearchEnabled: false });
+    expect(loadConfig({ ...env, DUEL_MEMORY_ENABLED: "1", DUEL_WORDSEARCH_ENABLED: "true" })).toMatchObject({ duelMemoryEnabled: false, duelWordsearchEnabled: true });
+  });
+});

@@ -1,11 +1,11 @@
 import { Injectable, OnModuleDestroy } from "@nestjs/common";
 import { Prisma, PrismaClient } from "@prisma/client";
-import { BAN_CHU_GAME, GHEPCHU_DUEL_GAME, GHEPCHU_RULES, gameKindSchema, vocabLevelSchema, type GameWord } from "@ielts/shared";
+import { BAN_CHU_GAME, DUEL_STORED_GAME, GHEPCHU_RULES, gameKindSchema, vocabLevelSchema, type GameWord } from "@ielts/shared";
 import { z } from "zod";
 import type { FinishedRound, GamesStore, HintWallet, NewRound, RoundCompletion, RoundContext, RoundMutation, RoundRow } from "./games-store";
 
 const idsSchema = z.array(z.string());
-const storedGameSchema = z.union([gameKindSchema, z.literal(BAN_CHU_GAME), z.literal(GHEPCHU_DUEL_GAME)]);
+const storedGameSchema = z.union([gameKindSchema, z.literal(BAN_CHU_GAME), z.nativeEnum(DUEL_STORED_GAME)]);
 
 const WORD_SELECT = { id: true, word: true, meaningVi: true, level: true, topicKey: true, exampleEn: true, pos: true } as const;
 

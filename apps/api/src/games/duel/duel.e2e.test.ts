@@ -63,7 +63,7 @@ describe("duel rooms", () => {
     expect(created.status).toBe(201);
     const { code, roomId } = created.body as DuelRoomRef;
     expect(code).toMatch(/^[A-HJ-NP-Z2-9]{6}$/);
-    expect((await join(b, code.toLowerCase())).body).toEqual({ roomId, code });
+    expect((await join(b, code.toLowerCase())).body).toEqual({ roomId, code, game: "ghepchu" });
     const third = await join(c, code);
     expect(third.status).toBe(409);
     expect(third.body).toMatchObject({ code: "ROOM_FULL" });
@@ -141,7 +141,7 @@ describe("duel reports", () => {
     await join(b, ref.code);
     const players = (await store.getRoom(ref.roomId))!.players.map((p) => p!.userId) as [string, string];
     const matchId = randomUUID();
-    await store.saveMatch({ matchId, roomId: ref.roomId, players, winnerSeat: 0, endReason: "finished", words: [], startedAt: new Date(), endedAt: new Date() });
+    await store.saveMatch({ matchId, game: "ghepchu", roomId: ref.roomId, players, winnerSeat: 0, endReason: "finished", words: [], startedAt: new Date(), endedAt: new Date() });
     return { a, b, matchId };
   };
 
@@ -164,7 +164,7 @@ describe("duel switched off", () => {
   it("says so and hides every other endpoint", async () => {
     await boot(false);
     const a = await login("a");
-    expect((await http().get("/games/duel/config").set(a)).body).toEqual({ enabled: false });
+    expect((await http().get("/games/duel/config").set(a)).body).toEqual({ enabled: false, games: { ghepchu: false, memory: false, wordsearch: false } });
     expect((await create(a)).status).toBe(404);
     expect((await http().post("/games/duel/ticket").set(a)).status).toBe(404);
   });

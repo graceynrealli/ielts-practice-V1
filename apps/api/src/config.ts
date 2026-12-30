@@ -15,6 +15,9 @@ export type AppConfig = {
   webOrigin: string;
   /** Online Ghép chữ duel (FEAT-024); off unless DUEL_ENABLED=true. */
   duelEnabled: boolean;
+  /** Lật thẻ and Tìm từ duels (FEAT-029, FEAT-030); each needs DUEL_ENABLED too. */
+  duelMemoryEnabled: boolean;
+  duelWordsearchEnabled: boolean;
   accessTtlSeconds: number;
   refreshTtlSeconds: number;
 };
@@ -74,6 +77,8 @@ export const loadConfig = (env: Env = process.env): AppConfig => {
     lessonsDir: resolveLessonsDir(env),
     webOrigin: env["WEB_ORIGIN"] ?? "http://localhost:3000",
     duelEnabled: env["DUEL_ENABLED"] === "true",
+    duelMemoryEnabled: env["DUEL_MEMORY_ENABLED"] === "true",
+    duelWordsearchEnabled: env["DUEL_WORDSEARCH_ENABLED"] === "true",
     accessTtlSeconds: 15 * 60,
     refreshTtlSeconds: 30 * 24 * 60 * 60,
   };

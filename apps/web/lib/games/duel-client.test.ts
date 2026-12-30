@@ -88,8 +88,8 @@ describe("HTTP calls through the BFF", () => {
     await expect(getDuelEnabled()).rejects.toThrow();
   });
   it("creates and joins a room", async () => {
-    answer({ roomId: "r", code: "K7M2QX" }, 201);
-    await expect(createRoom({ size: 10, topic: "food" })).resolves.toEqual({ roomId: "r", code: "K7M2QX" });
+    answer({ roomId: "r", code: "K7M2QX", game: "ghepchu" }, 201);
+    await expect(createRoom({ size: 10, topic: "food" })).resolves.toEqual({ roomId: "r", code: "K7M2QX", game: "ghepchu" });
     expect(vi.mocked(fetch).mock.calls[0]?.[1]?.body).toBe(JSON.stringify({ size: 10, topic: "food" }));
     answer({ roomId: "r", code: "K7M2QX" });
     await joinRoom("K7M2QX");
@@ -130,7 +130,7 @@ const player = (seat: 0 | 1, extra: Partial<DuelView["players"][number]> = {}): 
   seat, nickname: seat === 0 ? "Mầm 1111" : "Mầm 2222", owner: seat === 0, ready: false, connected: true, graceEndsAt: null, score: 0, submitted: false, hintsLeft: 2, ...extra,
 });
 const view = (extra: Partial<DuelView> = {}): DuelView => ({
-  version: 1, serverNow: "2026-01-01T00:00:00.000Z", you: 0, roomId: "r", code: "K7M2QX", roomStatus: "waiting",
+  game: "ghepchu", version: 1, serverNow: "2026-01-01T00:00:00.000Z", you: 0, roomId: "r", code: "K7M2QX", roomStatus: "waiting",
   settings: { topic: null, size: 10 }, players: [player(0)], match: null, ...extra,
 });
 const match = (status: NonNullable<DuelView["match"]>["status"]): NonNullable<DuelView["match"]> => ({

@@ -50,7 +50,7 @@ const player = (seat: 0 | 1, over: Partial<Player> = {}): Player => ({
 const inSeconds = (seconds: number) => new Date(Date.now() + seconds * 1000).toISOString();
 let version = 0;
 const view = (over: Partial<DuelView> = {}): DuelView => ({
-  version: ++version, serverNow: new Date().toISOString(), you: 0, roomId: ROOM.roomId, code: ROOM.code, roomStatus: "waiting",
+  game: "ghepchu", version: ++version, serverNow: new Date().toISOString(), you: 0, roomId: ROOM.roomId, code: ROOM.code, roomStatus: "waiting",
   settings: { topic: null, size: 10 }, players: [player(0), player(1)], match: null, ...over,
 });
 const match = (over: Partial<Match> = {}): Match => ({

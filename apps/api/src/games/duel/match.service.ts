@@ -1,14 +1,18 @@
 import { Inject, Injectable, Logger, OnApplicationBootstrap, OnModuleDestroy } from "@nestjs/common";
-import { applyDuel, isRunning, nextDeadline, seatOf, viewFor, type DuelAck, type DuelAction, type DuelMatch, type DuelRoom, type DuelView, type DuelXp } from "@ielts/shared";
+import {
+  applyRoomAction, gameOf, isRunning, nextRoomDeadline, roomViewFor, seatOf,
+  type BaseMatch, type BaseRoomView, type DuelAck, type DuelRoomAction, type DuelRoomState, type DuelXp,
+} from "@ielts/shared";
 import { randomUUID } from "node:crypto";
 import { APP_CONFIG, type AppConfig } from "../../config";
 import { retryDelay } from "./backoff";
 import { DealService } from "./deal.service";
 import { DUEL_CLOCK, type DuelClock } from "./duel-clock";
 import { DUEL_STORE, type DuelStore } from "./duel-store";
+import { isGameEnabled } from "./game-switch";
 import { MatchRecordService } from "./match-record.service";
 
-export type DuelChange = { room: DuelRoom; ack: DuelAck };
+export type DuelChange = { room: DuelRoomState; ack: DuelAck };
 
 /** The one way a room changes on the server: apply, store, set the next timer, tell whoever listens. */
 @Injectable()
@@ -18,7 +22,7 @@ export class MatchService implements OnApplicationBootstrap, OnModuleDestroy {
   /** Newest version each open room's timer was set from. */
   private readonly tracked = new Map<string, number>();
   private readonly retries = new Set<() => void>();
-  private listener: (room: DuelRoom) => Promise<void> = async () => undefined;
+  private listener: (room: DuelRoomState) => Promise<void> = async () => undefined;
   private closing = false;
 
   constructor(
@@ -69,16 +73,16 @@ export class MatchService implements OnApplicationBootstrap, OnModuleDestroy {
     this.retries.clear();
   }
 
-  onChange(listener: (room: DuelRoom) => Promise<void>): void {
+  onChange(listener: (room: DuelRoomState) => Promise<void>): void {
     this.listener = listener;
   }
 
-  async apply(roomId: string, action: DuelAction): Promise<DuelChange | null> {
+  async apply(roomId: string, action: DuelRoomAction): Promise<DuelChange | null> {
     const done = await this.duels.mutateRoom(roomId, (current) => {
       const now = this.clock.now();
       // Whatever time has made due happens first; not on recover, which decides that itself.
-      const due = action.type === "recover" ? current : applyDuel(current, { type: "tick" }, now).room;
-      const step = applyDuel(due, action, now);
+      const due = action.type === "recover" ? current : applyRoomAction(current, { type: "tick" }, now).room;
+      const step = applyRoomAction(due, action, now);
       return { room: step.room, result: step.ack };
     });
     if (!done) return null;
@@ -92,18 +96,20 @@ export class MatchService implements OnApplicationBootstrap, OnModuleDestroy {
     const room = await this.duels.getRoom(roomId);
     const seat = room ? seatOf(room, userId) : null;
     if (!room || seat === null) return { ok: false, code: "NOT_IN_ROOM" };
+    // A switched-off game starts no new match; the running one plays on.
+    if (!isGameEnabled(this.config, gameOf(room))) return { ok: false, code: "GAME_DISABLED" };
     const [a, b] = room.players;
     if (seat !== room.ownerSeat) return { ok: false, code: "NOT_OWNER" };
     if (!a || !b) return { ok: false, code: "NOT_READY" };
     // A block made in this room after they met also ends rematches.
     if (await this.duels.isBlocked(a.userId, b.userId)) return { ok: false, code: "NOT_READY" };
-    const puzzles = await this.dealer.deal(room.settings, [a.userId, b.userId]);
-    const done = await this.apply(roomId, { type: "start", seat, matchId: randomUUID(), puzzles });
+    const deal = await this.dealer.deal(room.settings, [a.userId, b.userId], gameOf(room));
+    const done = await this.apply(roomId, { type: "start", seat, matchId: randomUUID(), deal });
     return done?.ack ?? { ok: false, code: "NOT_IN_ROOM" };
   }
 
   /** What one seat is sent. XP is added once the match is over and written. */
-  async views(room: DuelRoom): Promise<(userId: string) => DuelView | null> {
+  async views(room: DuelRoomState): Promise<(userId: string) => BaseRoomView | null> {
     const match = room.match;
     let xp: DuelXp[] | null = null;
     // A failed write must not hide the result; `publish` keeps trying and sends the XP when it has it.
@@ -111,16 +117,16 @@ export class MatchService implements OnApplicationBootstrap, OnModuleDestroy {
     const now = this.clock.now();
     return (userId) => {
       const seat = seatOf(room, userId);
-      return seat === null ? null : viewFor(room, seat, now, xp?.[seat]);
+      return seat === null ? null : roomViewFor(room, seat, now, xp?.[seat]);
     };
   }
 
   /** Sets the timer for the next thing that happens by itself. A state older than the last one is ignored. */
-  track(room: DuelRoom): void {
+  track(room: DuelRoomState): void {
     if ((this.tracked.get(room.roomId) ?? 0) > room.version) return;
     this.timers.get(room.roomId)?.();
     this.timers.delete(room.roomId);
-    const at = nextDeadline(room);
+    const at = nextRoomDeadline(room);
     if (at === null || this.closing) {
       this.tracked.delete(room.roomId);
       return;
@@ -144,7 +150,7 @@ export class MatchService implements OnApplicationBootstrap, OnModuleDestroy {
     );
   }
 
-  private async publish(room: DuelRoom): Promise<void> {
+  private async publish(room: DuelRoomState): Promise<void> {
     const match = room.match;
     if (match && !isRunning(match)) {
       // Settle even when nobody is connected to be told.
@@ -157,7 +163,7 @@ export class MatchService implements OnApplicationBootstrap, OnModuleDestroy {
     if (room.status === "closed" || room.status === "expired") this.records.forget(room.roomId);
   }
 
-  private async settleLater(room: DuelRoom, match: DuelMatch): Promise<void> {
+  private async settleLater(room: DuelRoomState, match: BaseMatch): Promise<void> {
     let first = true;
     await this.retrying(async () => {
       // The attempt in `publish` has only just failed: wait before the next one.
@@ -171,7 +177,7 @@ export class MatchService implements OnApplicationBootstrap, OnModuleDestroy {
     });
   }
 
-  private async tell(room: DuelRoom): Promise<void> {
+  private async tell(room: DuelRoomState): Promise<void> {
     try {
       await this.listener(room);
     } catch (error) {

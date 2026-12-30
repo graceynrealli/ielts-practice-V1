@@ -44,7 +44,7 @@ jest.mock("socket.io-client", () => ({
 const player = (seat: 0 | 1, over: object = {}) => ({ seat, nickname: seat ? "Lá 1234" : "Mầm 4821", owner: seat === 0, ready: false, connected: true, graceEndsAt: null, score: 0, submitted: false, hintsLeft: 2, ...over });
 let version = 0;
 const view = (over: Partial<DuelView> = {}): DuelView => ({
-  version: ++version, serverNow: new Date().toISOString(), you: 0, roomId: "r1", code: "K7M2QX", roomStatus: "waiting",
+  game: "ghepchu", version: ++version, serverNow: new Date().toISOString(), you: 0, roomId: "r1", code: "K7M2QX", roomStatus: "waiting",
   settings: { topic: "food", size: 10 }, players: [player(0)], match: null, ...over,
 });
 const match = (status: "countdown" | "in_progress", deadlineAt: string): DuelView["match"] => ({

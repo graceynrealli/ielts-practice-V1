@@ -2,10 +2,16 @@ import { Inject, Logger, type OnModuleDestroy } from "@nestjs/common";
 import {
   ConnectedSocket, MessageBody, OnGatewayConnection, OnGatewayDisconnect, OnGatewayInit, SubscribeMessage, WebSocketGateway,
 } from "@nestjs/websockets";
-import { duelHandshakeSchema, duelHintSchema, duelReadySchema, duelSubmitSchema, seatOf, type DuelAction, type DuelReply, type DuelRoom, type Seat } from "@ielts/shared";
+import {
+  WORDSEARCH_DUEL_RULES, duelHandshakeSchema, duelHintSchema, duelReadySchema, duelSubmitSchema, gameOf, memoryFlipSchema, seatOf,
+  supportedGames, wordSearchClaimSchema,
+  type DuelGame, type DuelReply, type DuelRoomAction, type DuelRoomState, type Seat,
+} from "@ielts/shared";
 import type { Namespace, Socket } from "socket.io";
 import { APP_CONFIG, type AppConfig } from "../../config";
+import { DUEL_CLOCK, type DuelClock } from "./duel-clock";
 import { DUEL_STORE, type DuelStore } from "./duel-store";
+import { isGameEnabled } from "./game-switch";
 import { KeyedQueue } from "./keyed-queue";
 import { MatchService } from "./match.service";
 import { TicketService } from "./ticket.service";
@@ -17,8 +23,11 @@ const PING_INTERVAL_MS = 8_000;
 const PING_TIMEOUT_MS = 8_000;
 /** How often the sockets held here are checked against the stored room; well inside the grace period. */
 const SEAT_CHECK_MS = 5_000;
+/** The window `claimsPerSecond` is counted over. */
+const CLAIM_WINDOW_MS = 1_000;
 
-type Session = { userId: string; roomId: string; recent: number[]; seated?: boolean };
+/** `game` is kept here because a room never changes it. */
+type Session = { userId: string; roomId: string; game: DuelGame; recent: number[]; seated?: boolean };
 
 const sessionOf = (socket: Socket): Session => socket.data as Session;
 const INVALID: DuelReply = { ok: false, code: "INVALID" };
@@ -42,6 +51,8 @@ export class DuelGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
   private readonly sockets = new Map<string, Socket>();
   /** Connects and disconnects of one player are applied in the order they happened. */
   private readonly presence = new KeyedQueue();
+  /** Times of each account's recent claims. Per account, so that reconnecting does not reset the limit. */
+  private readonly claims = new Map<string, number[]>();
   private seatCheck?: ReturnType<typeof setInterval>;
 
   constructor(
@@ -49,6 +60,7 @@ export class DuelGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
     @Inject(DUEL_STORE) private readonly duels: DuelStore,
     private readonly tickets: TicketService,
     private readonly matches: MatchService,
+    @Inject(DUEL_CLOCK) private readonly clock: DuelClock,
   ) {}
 
   afterInit(namespace: Namespace): void {
@@ -72,6 +84,7 @@ export class DuelGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
    * are stored as away without knowing it: cut them off, so that they reconnect to the instance now in charge.
    */
   private async dropStrays(): Promise<void> {
+    for (const userId of this.claims.keys()) if (this.recentClaims(userId).length === 0) this.claims.delete(userId);
     for (const [userId, socket] of this.sockets) {
       await this.presence
         .run(userId, async () => {
@@ -134,13 +147,29 @@ export class DuelGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
   @SubscribeMessage("duel:submit")
   submit(@ConnectedSocket() socket: Socket, @MessageBody() body: unknown): Promise<DuelReply> {
     const parsed = duelSubmitSchema.safeParse(body);
-    return this.handle(socket, parsed.success ? (seat) => ({ type: "submit", seat, ...parsed.data }) : null);
+    return this.move(socket, "ghepchu", parsed.success ? { type: "submit", ...parsed.data } : null);
   }
 
   @SubscribeMessage("duel:hint")
   hint(@ConnectedSocket() socket: Socket, @MessageBody() body: unknown): Promise<DuelReply> {
     const parsed = duelHintSchema.safeParse(body);
-    return this.handle(socket, parsed.success ? (seat) => ({ type: "hint", seat, ...parsed.data }) : null);
+    return this.move(socket, "ghepchu", parsed.success ? { type: "hint", ...parsed.data } : null);
+  }
+
+  @SubscribeMessage("duel:flip")
+  flip(@ConnectedSocket() socket: Socket, @MessageBody() body: unknown): Promise<DuelReply> {
+    const parsed = memoryFlipSchema.safeParse(body);
+    return this.move(socket, "memory", parsed.success ? parsed.data : null);
+  }
+
+  @SubscribeMessage("duel:claim")
+  claim(@ConnectedSocket() socket: Socket, @MessageBody() body: unknown): Promise<DuelReply> {
+    const parsed = wordSearchClaimSchema.safeParse(body);
+    const { userId } = sessionOf(socket);
+    const recent = this.recentClaims(userId);
+    if (recent.length >= WORDSEARCH_DUEL_RULES.claimsPerSecond) return Promise.resolve({ ok: false, code: "RATE_LIMITED" });
+    this.claims.set(userId, [...recent, this.clock.now()]);
+    return this.move(socket, "wordsearch", parsed.success ? parsed.data : null);
   }
 
   @SubscribeMessage("duel:leave")
@@ -159,6 +188,8 @@ export class DuelGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
   @SubscribeMessage("duel:rematch")
   async rematch(@ConnectedSocket() socket: Socket): Promise<DuelReply> {
     return this.limited(socket, async () => {
+      // Refused before anything is noted: a switched-off game starts no new match.
+      if (!isGameEnabled(this.config, sessionOf(socket).game)) return { ok: false, code: "GAME_DISABLED" };
       const done = await this.act(socket, (seat) => ({ type: "rematch", seat }));
       if (!done) return NOT_IN_ROOM;
       const [a, b] = done.room.players;
@@ -174,21 +205,31 @@ export class DuelGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
     const userId = parsed.success ? this.tickets.redeem(parsed.data.ticket) : null;
     if (!parsed.success || !userId) return "UNAUTHORIZED";
     const room = await this.duels.getRoom(parsed.data.roomId);
-    if (!room || seatOf(room, userId) === null) return "NOT_IN_ROOM";
-    socket.data = { userId, roomId: room.roomId, recent: [] } satisfies Session;
+    if (!room || seatOf(room, userId) === null || !supportedGames(parsed.data.games).includes(gameOf(room))) return "NOT_IN_ROOM";
+    socket.data = { userId, roomId: room.roomId, game: gameOf(room), recent: [] } satisfies Session;
     return null;
   }
 
   /** Applies an action for the seat this socket's player holds now. */
-  private async act(socket: Socket, action: (seat: Seat) => DuelAction) {
+  private async act(socket: Socket, action: (seat: Seat) => DuelRoomAction) {
     const { userId, roomId } = sessionOf(socket);
     const room = await this.duels.getRoom(roomId);
     const seat = room ? seatOf(room, userId) : null;
     return seat === null ? null : this.matches.apply(roomId, action(seat));
   }
 
-  private handle(socket: Socket, action: ((seat: Seat) => DuelAction) | null): Promise<DuelReply> {
+  private handle(socket: Socket, action: ((seat: Seat) => DuelRoomAction) | null): Promise<DuelReply> {
     return this.limited(socket, async () => (action ? ((await this.act(socket, action))?.ack ?? NOT_IN_ROOM) : INVALID));
+  }
+
+  /** A move of one game: refused as INVALID in a room of another. */
+  private move(socket: Socket, game: DuelGame, move: object | null): Promise<DuelReply> {
+    return this.handle(socket, move && sessionOf(socket).game === game ? (seat) => ({ type: "act", seat, action: move }) : null);
+  }
+
+  private recentClaims(userId: string): number[] {
+    const now = this.clock.now();
+    return (this.claims.get(userId) ?? []).filter((at) => now - at < CLAIM_WINDOW_MS);
   }
 
   private async limited(socket: Socket, work: () => Promise<DuelReply>): Promise<DuelReply> {
@@ -208,12 +249,12 @@ export class DuelGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
     }
   }
 
-  private async send(socket: Socket, room: DuelRoom): Promise<void> {
+  private async send(socket: Socket, room: DuelRoomState): Promise<void> {
     const view = (await this.matches.views(room))(sessionOf(socket).userId);
     if (view) socket.emit("duel:state", view);
   }
 
-  private async broadcast(room: DuelRoom): Promise<void> {
+  private async broadcast(room: DuelRoomState): Promise<void> {
     const viewOf = await this.matches.views(room);
     for (const player of room.players) {
       const socket = player ? this.sockets.get(player.userId) : undefined;

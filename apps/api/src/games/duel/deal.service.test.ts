@@ -1,5 +1,6 @@
 import type { GameWord, VocabLevel } from "@ielts/shared";
 import { describe, expect, it } from "vitest";
+import type { GameConfigService } from "../game-config.service";
 import type { LessonsService } from "../../lessons/lessons.service";
 import type { Store } from "../../store/store";
 import { MemoryGamesStore } from "../memory-games-store";
@@ -15,6 +16,7 @@ const dealWith = (games: MemoryGamesStore, opened: Record<string, VocabLevel[]>)
     games,
     { listProgress: async (userId: string) => (opened[userId] ?? []).map((level) => ({ lessonId: level })) } as unknown as Store,
     { findById: (id: string) => ({ level: id }) } as unknown as LessonsService,
+    { memoryStyle: async () => "cards" } as unknown as GameConfigService,
   );
 
 const SETTINGS = { topic: null, size: 10 } as const;
