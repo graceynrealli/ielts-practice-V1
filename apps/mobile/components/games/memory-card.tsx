@@ -18,6 +18,9 @@ const FRONT: Record<"word" | "meaning" | "matched" | "miss", Tone> = {
   miss: { fill: game.redSoft, edge: game.redDark },
 };
 
+/** Who took a pair in a duel. */
+const OWNER: Record<"mine" | "theirs", Tone> = { mine: { fill: "#ffd65c", edge: "#b98500" }, theirs: { fill: "#8cc8ff", edge: game.skyDark } };
+
 /** Two leaves on a stem, drawn with Views. */
 function Leaf({ size }: { size: number }) {
   return (
@@ -95,8 +98,10 @@ function Front({ look, size, tone, card }: { look: MemoryStyle; size: Size; tone
 }
 
 /** Turns by squeezing to nothing and back: rotateY with a hidden back face is unreliable on Android. */
-export function MemoryTile({ look, size, card, index, up, matched, miss, onPress }: {
+export function MemoryTile({ look, size, card, index, up, matched, miss, onPress, label, owner, mark, inactive }: {
   look: MemoryStyle; size: Size; card: MemoryCard; index: number; up: boolean; matched: boolean; miss: boolean; onPress: () => void;
+  /** The duel says what a screen reader hears, colours and names the taker, and says when a card cannot be turned. */
+  label?: string; owner?: "mine" | "theirs"; mark?: string; inactive?: boolean;
 }) {
   const reduce = useReduceMotion();
   const [shown, setShown] = useState(up);
@@ -118,11 +123,17 @@ export function MemoryTile({ look, size, card, index, up, matched, miss, onPress
     <Animated.View style={[size, { transform: [{ rotate: tilt }, { scaleX: scale }] }]}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={matched ? `${card.text}, đã ghép` : up ? card.text : `Thẻ úp số ${index + 1}`}
+        accessibilityLabel={label ?? (matched ? `${card.text}, đã ghép` : up ? card.text : `Thẻ úp số ${index + 1}`)}
+        {...(inactive === undefined ? {} : { accessibilityState: { disabled: inactive } })}
         onPress={onPress}
         style={[styles.fill, matched && styles.faded]}
       >
-        {shown ? <Front look={look} size={size} card={card} tone={FRONT[matched ? "matched" : miss ? "miss" : card.side]} /> : <Back look={look} size={size} />}
+        {shown ? <Front look={look} size={size} card={card} tone={owner ? OWNER[owner] : FRONT[matched ? "matched" : miss ? "miss" : card.side]} /> : <Back look={look} size={size} />}
+        {mark && (
+          <View style={styles.markRow} pointerEvents="none">
+            <Text style={styles.mark} allowFontScaling={false}>{mark}</Text>
+          </View>
+        )}
       </Pressable>
     </Animated.View>
   );
@@ -131,6 +142,8 @@ export function MemoryTile({ look, size, card, index, up, matched, miss, onPress
 const styles = StyleSheet.create({
   fill: { width: "100%", height: "100%", alignItems: "center", justifyContent: "center" },
   faded: { opacity: 0.35 },
+  markRow: { position: "absolute", left: 0, right: 0, bottom: 7, alignItems: "center" },
+  mark: { paddingHorizontal: 5, fontSize: 11, lineHeight: 16, fontWeight: "900", color: game.ink, backgroundColor: game.card, borderWidth: 1, borderColor: game.ink, borderRadius: 8, overflow: "hidden" },
   front: { borderWidth: 2, borderBottomWidth: 5, borderRadius: 12, padding: 2 },
   text: { fontWeight: "900", color: game.ink, textAlign: "center" },
   stem: { position: "absolute", backgroundColor: "#ffffff", borderRadius: 3 },

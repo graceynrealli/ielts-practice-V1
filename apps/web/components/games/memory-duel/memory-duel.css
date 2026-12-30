@@ -1,0 +1,36 @@
+/* Lật thẻ duel: the solo board (memory.css) inside the duel frame (ghepchu.css, duel.css). */
+.gc.gcm-play .gc-column { gap: 8px; padding: 0 12px max(12px, env(safe-area-inset-bottom)); }
+.gcm-play .gc-hud { padding: 12px 0 0; }
+.gcm-chip { padding: 8px 14px; text-align: center; background: var(--card); border-radius: 99px; font-variant-numeric: tabular-nums; }
+.gcm-time { min-width: 76px; background: var(--sun); }
+.gcm-time[data-hurry="true"] { color: #fff; background: #c8382d; }
+.gcm-scores { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px; background: rgba(255, 255, 255, .75); border-radius: 99px; }
+.gcm-scores b { flex: none; font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.gcm-side { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; }
+.gcm-side[data-turn="true"] .gcd-avatar { outline: 4px solid var(--sun-d); }
+.gcm-other { justify-content: flex-end; }
+.gcm-name { min-width: 0; line-height: 1.2; text-align: right; overflow-wrap: anywhere; }
+.gc .gcm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gc .gcm-turn { align-self: center; padding: 6px 16px; text-align: center; background: var(--card); border-radius: 99px; }
+.gc .gcm-turn[data-mine="true"] { background: var(--sun); }
+.gc .gcm-help { padding: 10px; text-align: center; font-size: 14px; background: var(--deck); border-radius: 16px; }
+/* The frame styles every button as a raised pill; a card is not one. */
+.gc button.mm-card, .gc button.mm-card:active:not(:disabled) { min-height: 0; padding: 0; background: none; border-radius: 16px; box-shadow: none; transform: none; }
+.gc button.mm-card[aria-disabled="true"] { cursor: default; }
+.gcm-play .mm-card[data-owner="me"] .mm-front { background: #ffd65c; border-color: #b98500; }
+.gcm-play .mm-card[data-owner="them"] .mm-front { background: #8cc8ff; border-color: #1c72c4; }
+.gcm-owner { position: absolute; bottom: 7px; left: 50%; translate: -50% 0; padding: 0 6px; font-size: 11px; line-height: 16px; white-space: nowrap; background: #fff; border: 1px solid #1e2b25; border-radius: 99px; pointer-events: none; }
+html[data-motion="off"] .gcm-play *, html[data-motion="off"] .gcm-play *::before { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"]) .gcm-play *, html:not([data-motion="on"]) .gcm-play *::before { animation: none !important; transition: none !important; }
+}
+/* The result. */
+.gc ul.gcm-pairs { gap: 8px; width: 100%; padding: 14px; text-align: left; }
+.gcm-pairs li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gcm-pairs b { font-weight: 900; }
+.gcm-pairs small { font-size: 13px; color: var(--muted); }
+.gcm-who { flex: none; max-width: 45%; padding: 3px 10px; overflow: hidden; font-size: 14px; white-space: nowrap; text-overflow: ellipsis; background: #fff; border: 1px solid var(--line); border-radius: 99px; }
+.gcm-who[data-owner="me"] { background: #ffd65c; }
+.gcm-who[data-owner="them"] { background: #8cc8ff; }
+/* The way in from the solo start sheet: as wide as its other button. */
+.mm-sheet a.duel-entry { width: 100%; min-height: 54px; }
