@@ -132,7 +132,7 @@ describe("the way in (AC-K9)", () => {
   it("opens the game's duel while its switch is on", async () => {
     await render(<DuelEntry game="memory" />);
     await wait();
-    await fireEvent.press(screen.getByLabelText(/Đấu với bạn/));
+    await fireEvent.press(screen.getByLabelText(/Rủ bạn so tài/));
     expect(mockRouter.push).toHaveBeenCalledWith("/games/memory-duel");
   });
 
@@ -140,13 +140,13 @@ describe("the way in (AC-K9)", () => {
     mockDuelApi.enabled.mockResolvedValue(flags(false));
     await render(<DuelEntry game="memory" />);
     await wait();
-    expect(screen.queryByLabelText(/Đấu với bạn/)).toBeNull();
+    expect(screen.queryByLabelText(/Rủ bạn so tài/)).toBeNull();
   });
 
   it("is hidden for a game without a screen, without asking", async () => {
     await render(<DuelEntry game="wordsearch" />);
     await wait();
-    expect(screen.queryByLabelText(/Đấu với bạn/)).toBeNull();
+    expect(screen.queryByLabelText(/Rủ bạn so tài/)).toBeNull();
     expect(mockDuelApi.enabled).not.toHaveBeenCalled();
   });
 });

@@ -1,6 +1,7 @@
-import { BAN_CHU_TEXT, banChuSummary, banChuXpText, type banChuRecord, type BanChuResult, type BanChuState } from "@ielts/shared";
-import type { ReactNode } from "react";
+import { BAN_CHU, BAN_CHU_TEXT, GAME_START_TEXT, banChuSummary, banChuXpText, type banChuRecord, type BanChuResult, type BanChuState } from "@ielts/shared";
+import { useEffect, useState, type ReactNode } from "react";
 import { Mascot, type MascotMood } from "../../practice/mascot";
+import { Reward, SoloButton, StartShell } from "../start/start-screen";
 
 export const Sheet = ({ mood, title, children }: { mood: MascotMood; title: string; children: ReactNode }) => (
   <div className="bc-sheet" role="dialog" aria-label={title}>
@@ -12,13 +13,30 @@ export const Sheet = ({ mood, title, children }: { mood: MascotMood; title: stri
 
 const BackToGames = () => <a className="bc-btn bc-btn-alt" href="/games">Về danh sách game</a>;
 
-export const StartScreen = ({ busy, onStart }: { busy: boolean; onStart: () => void }) => (
-  <Sheet mood="cheer" title={BAN_CHU_TEXT.title}>
-    <ul className="bc-rules">{BAN_CHU_TEXT.rules.map((rule) => <li key={rule}>{rule}</li>)}</ul>
-    <button type="button" className="bc-btn" disabled={busy} onClick={onStart}>{busy ? "Đang chia từ…" : "Bắt đầu"}</button>
-    <BackToGames />
-  </Sheet>
-);
+/** One picture per rule after the first, which is the tagline. */
+const RULE_ICONS = ["🎯", "💣", "❤️"];
+
+/** This device's best score; 0 before the first ván or when storage is blocked. */
+const useRecord = (): number => {
+  const [best, setBest] = useState(0);
+  useEffect(() => {
+    try { setBest(Number(window.localStorage.getItem(BAN_CHU.recordKey)) || 0); } catch { /* no record line */ }
+  }, []);
+  return best;
+};
+
+export const StartScreen = ({ busy, onStart }: { busy: boolean; onStart: () => void }) => {
+  const best = useRecord();
+  return (
+    <StartShell title={BAN_CHU_TEXT.title} tagline={BAN_CHU_TEXT.rules[0] ?? ""}>
+      <SoloButton busy={busy} onClick={onStart} />
+      <Reward text={best > 0 ? `${GAME_START_TEXT.record(best)} · ${GAME_START_TEXT.xpReward}` : GAME_START_TEXT.xpReward} />
+      <ul className="gc-rules">
+        {BAN_CHU_TEXT.rules.slice(1).map((rule, i) => <li key={rule}><span aria-hidden="true">{RULE_ICONS[i]}</span>{rule}</li>)}
+      </ul>
+    </StartShell>
+  );
+};
 
 export const ErrorScreen = ({ text, onRetry }: { text: string; onRetry?: (() => void) | undefined }) => (
   <Sheet mood="sad" title={BAN_CHU_TEXT.title}>

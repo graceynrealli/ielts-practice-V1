@@ -1,6 +1,6 @@
 "use client";
 
-import type { DuelGame } from "@ielts/shared";
+import { GAME_START_TEXT, type DuelGame } from "@ielts/shared";
 import { useEffect, useState } from "react";
 import { getDuelGames } from "../../../lib/games/duel-client";
 import { DUEL_INFO } from "./info";
@@ -15,7 +15,7 @@ const EntryLink = ({ game }: { game: DuelGame }) => {
     void getDuelGames().then((games) => setOn(games[game]), () => undefined);
   }, [game]);
 
-  return on ? <a className={game === "ghepchu" ? "gc-primary gcd-entry" : "duel-entry"} href={DUEL_INFO[game].path}>⚔️ Đấu 2 người</a> : null;
+  return on ? <a className="gc-duel" href={DUEL_INFO[game].path}>{GAME_START_TEXT.duel}</a> : null;
 };
 
 /** The way into a game's duel: there while its switch is on and this build has its screens. */

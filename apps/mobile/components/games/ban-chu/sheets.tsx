@@ -1,11 +1,13 @@
-import { BAN_CHU_TEXT, banChuSummary, banChuXpText, type banChuRecord, type BanChuResult, type BanChuState } from "@ielts/shared";
-import type { ReactNode } from "react";
+import { BAN_CHU, BAN_CHU_TEXT, GAME_START_TEXT, banChuSummary, banChuXpText, type banChuRecord, type BanChuResult, type BanChuState } from "@ielts/shared";
+import { useEffect, useState, type ReactNode } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 
 import { GameButton } from "../../practice/game-button";
 import { Mascot, type Mood } from "../../practice/mascot";
 import { Text } from "../../text";
 import { game } from "../../theme";
+import { deviceStore } from "../../../lib/storage";
+import { Pill, SoloButton, StartShell } from "../start/start-screen";
 
 /** A full screen over the court: it hides the board, so a pause gives no extra thinking time (AC37). */
 function Sheet({ mood, title, children }: { mood: Mood; title: string; children: ReactNode }) {
@@ -20,15 +22,31 @@ function Sheet({ mood, title, children }: { mood: Mood; title: string; children:
   );
 }
 
+/** One picture per rule after the first, which is the tagline. */
+const RULE_ICONS = ["🎯", "💣", "❤️"];
+
+/** This device's best score; 0 before the first ván or when storage fails. */
+const useRecord = (): number => {
+  const [best, setBest] = useState(0);
+  useEffect(() => {
+    void deviceStore.getItem(BAN_CHU.recordKey).then((stored) => setBest(Number(stored) || 0)).catch(() => undefined);
+  }, []);
+  return best;
+};
+
 export function StartSheet({ busy, onStart, onExit }: { busy: boolean; onStart: () => void; onExit: () => void }) {
+  const best = useRecord();
   return (
-    <Sheet mood="cheer" title={BAN_CHU_TEXT.title}>
-      {BAN_CHU_TEXT.rules.map((rule) => <Text key={rule} style={styles.rule}>{rule}</Text>)}
-      <View style={styles.full}>
-        <GameButton label={busy ? "Đang chia từ..." : "Bắt đầu"} disabled={busy} onPress={onStart} />
-        <GameButton label="Để sau" tone="plain" onPress={onExit} />
-      </View>
-    </Sheet>
+    <StartShell title={BAN_CHU_TEXT.title} tagline={BAN_CHU_TEXT.rules[0] ?? ""} onClose={onExit}>
+      <SoloButton busy={busy} onPress={onStart} />
+      <Pill text={best > 0 ? `${GAME_START_TEXT.record(best)} · ${GAME_START_TEXT.xpReward}` : GAME_START_TEXT.xpReward} />
+      {BAN_CHU_TEXT.rules.slice(1).map((rule, i) => (
+        <View key={rule} style={styles.card}>
+          <Text style={styles.cardIcon}>{RULE_ICONS[i]}</Text>
+          <Text style={styles.cardText}>{rule}</Text>
+        </View>
+      ))}
+    </StartShell>
   );
 }
 
@@ -84,4 +102,7 @@ const styles = StyleSheet.create({
   fill: { height: 12, backgroundColor: game.mint },
   missed: { fontSize: 15, fontWeight: "800", color: game.redInk, backgroundColor: game.redSoft, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 10, overflow: "hidden" },
   full: { alignSelf: "stretch", gap: 10 },
+  card: { flexDirection: "row", alignItems: "center", gap: 12, padding: 10, backgroundColor: game.card, borderRadius: 18, boxShadow: `0px 4px 0px ${game.line}` },
+  cardIcon: { fontSize: 24 },
+  cardText: { flex: 1, fontSize: 15, fontWeight: "800", color: game.ink },
 });

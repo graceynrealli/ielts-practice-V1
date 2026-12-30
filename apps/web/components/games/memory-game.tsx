@@ -8,9 +8,9 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { readVibration, vibrate } from "../../lib/haptics";
 import { playSound, preloadSounds } from "../../lib/sound";
 import { Mascot, type MascotMood } from "../practice/mascot";
-import { DuelEntry } from "./duel/entry";
 import { MemoryBack, MemoryBoard } from "./memory-board";
 import { MemoryResult, MemorySheet } from "./memory-screens";
+import { MemoryStart } from "./memory-start";
 import type { RoundApi } from "./round-runner";
 
 const TICK_MS = 100;
@@ -66,7 +66,7 @@ export const MemoryGame = ({ round, finish }: RoundApi) => {
     return () => window.clearInterval(timer);
   }, [started, paused, apply]);
 
-  // Before "Bắt đầu" there is nothing to pause.
+  // Before the ván starts there is nothing to pause.
   useEffect(() => {
     if (!started) return;
     const onHide = (): void => {
@@ -92,7 +92,9 @@ export const MemoryGame = ({ round, finish }: RoundApi) => {
   const { cols } = memoryStage(state.board);
   const { mood, text } = buddy(state);
   const seconds = Math.ceil(state.timeMs / 1000);
-  const banner = state.phase === "cleared" ? `Sạch bàn! +${MEMORY_RULES.boardBonus}` : started && state.phase === "peek" ? String(Math.ceil(state.phaseMs / 1000)) : null;
+  const banner = state.phase === "cleared" ? `Sạch bàn! +${MEMORY_RULES.boardBonus}` : state.phase === "peek" ? String(Math.ceil(state.phaseMs / 1000)) : null;
+
+  if (!started) return <MemoryStart onStart={() => { playSound("tap"); setStarted(true); }} />;
 
   return (
     <div className="mm">
@@ -103,7 +105,7 @@ export const MemoryGame = ({ round, finish }: RoundApi) => {
           <b>{seconds}</b>
         </div>
         <strong className="mm-score">{state.score}</strong>
-        <button type="button" className="mm-icon" aria-label="Tạm dừng" disabled={!started || over} onClick={() => setPaused(true)}>❚❚</button>
+        <button type="button" className="mm-icon" aria-label="Tạm dừng" disabled={over} onClick={() => setPaused(true)}>❚❚</button>
       </div>
       <div className="mm-buddy">
         <Mascot mood={mood} size={60} />
@@ -113,7 +115,7 @@ export const MemoryGame = ({ round, finish }: RoundApi) => {
       <div key={state.board} className="mm-stage">
         <MemoryBoard
           style={style}
-          cards={started ? cards : []}
+          cards={cards}
           cols={cols}
           renderCard={(card, i) => {
             const matched = state.matched.includes(card.wordId);
@@ -141,13 +143,6 @@ export const MemoryGame = ({ round, finish }: RoundApi) => {
       </div>
       <p className="mm-foot"><span>Bàn {state.board + 1}</span><span>Đã ghép {state.matched.length} cặp</span></p>
       {banner && <div className="mm-banner"><span>{banner}</span></div>}
-      {!started && (
-        <MemorySheet mood="cheer" title="Lật thẻ">
-          <p>Nhìn thật nhanh, rồi lật từng đôi: một từ tiếng Anh, một nghĩa tiếng Việt.</p>
-          <button type="button" className="mm-btn" onClick={() => { playSound("tap"); setStarted(true); }}>Bắt đầu</button>
-          <DuelEntry game="memory" />
-        </MemorySheet>
-      )}
       {paused && !over && (
         <MemorySheet mood="happy" title="Tạm dừng">
           <button type="button" className="mm-btn" onClick={() => setPaused(false)}>Chơi tiếp</button>

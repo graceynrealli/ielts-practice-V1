@@ -278,10 +278,10 @@ describe("the way in from the Ghép chữ map", () => {
 
   it("shows only while the duel is on", async () => {
     await map();
-    expect(screen.getByText(/Đấu 2 người/).getAttribute("href")).toBe("/games/ghepchu/duel");
+    expect(screen.getByText(/Rủ bạn so tài/).getAttribute("href")).toBe("/games/ghepchu/duel");
     cleanup();
     routes["duel/config"] = { body: { enabled: false } };
     await map();
-    expect(screen.queryByText(/Đấu 2 người/)).toBeNull();
+    expect(screen.queryByText(/Rủ bạn so tài/)).toBeNull();
   });
 });

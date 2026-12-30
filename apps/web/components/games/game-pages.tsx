@@ -12,7 +12,6 @@ export const MemoryPage = () => <RoundRunner game="memory" title="Lật thẻ" r
 
 export const WordSearchPage = () => {
   const [level, setLevel] = useState<WordSearchLevel>("easy");
-  const [topic, setTopic] = useState<string | null>(null);
   const [topics, setTopics] = useState<GameTopic[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
   /** Set while a ván is on screen; null shows the chooser. */
@@ -33,15 +32,10 @@ export const WordSearchPage = () => {
     return (
       <WordSearchChooser
         level={level}
-        topic={topic}
         topics={topics}
         notice={notice}
         onLevel={setLevel}
-        onTopic={(next) => {
-          setTopic(next);
-          setNotice(null);
-        }}
-        onStart={() => {
+        onStart={(topic) => {
           setNotice(null);
           setDealt(topic ? { level, topic } : { level });
         }}

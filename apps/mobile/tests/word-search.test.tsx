@@ -61,7 +61,7 @@ const press = (label: string) => fireEvent.press(screen.getByLabelText(label));
 const start = async (): Promise<void> => {
   await render(<WordSearchRoute />);
   await wait(0);
-  await press("Bắt đầu chơi");
+  await press("▶ Oánh solo");
   await wait(0);
 };
 const findAll = async (): Promise<void> => {
@@ -93,17 +93,21 @@ describe("Tìm từ", () => {
     mockUser = null;
     await render(<WordSearchRoute />);
     expect(screen.getByText("Đăng nhập để chơi và nhận XP.")).toBeTruthy();
-    expect(screen.queryByLabelText("Bắt đầu chơi")).toBeNull();
+    expect(screen.queryByLabelText("▶ Oánh solo")).toBeNull();
     expect(mockApi.getGameTopics).not.toHaveBeenCalled();
+  });
+
+  it("starts a mixed ván from the solo button", async () => {
+    await start();
+    expect(mockApi.startWordSearchRound).toHaveBeenCalledWith({ level: "easy", topic: null });
   });
 
   it("starts a ván with the chosen level and topic, showing the topics from the API", async () => {
     await render(<WordSearchRoute />);
     await wait(0);
-    expect(screen.getByLabelText("Trộn tất cả, 20 từ")).toBeTruthy();
+    expect(screen.getByText("🌈 Trộn tất cả · 20 từ")).toBeTruthy();
     await press("Vừa · 6 từ, Đọc nghĩa, biết chữ đầu. Có thêm đường chéo.");
     await press("Đồ ăn, 12 từ");
-    await press("Bắt đầu chơi");
     await wait(0);
     expect(mockApi.startWordSearchRound).toHaveBeenCalledWith({ level: "mid", topic: "food" });
   });
@@ -191,7 +195,7 @@ describe("Tìm từ", () => {
     await start();
     expect(screen.getByText("Chủ đề này chưa đủ từ để chơi.")).toBeTruthy();
     await press("Chọn chủ đề khác");
-    expect(screen.getByLabelText("Bắt đầu chơi")).toBeTruthy();
+    expect(screen.getByLabelText("▶ Oánh solo")).toBeTruthy();
   });
 
   it("can load the topics again after a failure", async () => {
@@ -200,6 +204,6 @@ describe("Tìm từ", () => {
     await wait(0);
     await press("Thử lại");
     await wait(0);
-    expect(screen.getByLabelText("Bắt đầu chơi")).toBeTruthy();
+    expect(screen.getByLabelText("▶ Oánh solo")).toBeTruthy();
   });
 });

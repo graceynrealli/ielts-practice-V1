@@ -139,7 +139,7 @@ describe("the way in (AC-K9)", () => {
   const entry = async (game: "ghepchu" | "memory" | "wordsearch") => {
     render(createElement(DuelEntry, { game }));
     await flush();
-    return screen.queryByRole("link", { name: /Đấu 2 người/ });
+    return screen.queryByRole("link", { name: /Rủ bạn so tài/ });
   };
 
   it("links to the game's duel while its switch is on", async () => {
