@@ -63,6 +63,7 @@ export const normalizeIpa = (raw, word) => {
 /** `number|topic|flag|meaning|note|example|example`, or null when the line does not have that shape. */
 export const parseModelLine = (line) => {
   const parts = line.split("|").map((p) => p.trim());
+  if (parts.length === 8 && !parts[4] && !parts[5]) parts.splice(5, 1);
   const [n, topic, flag, meaningVi, noteVi, ...examples] = parts;
   if (parts.length !== 7 || !/^\d+$/.test(n) || !(topic in TOPICS) || !meaningVi) return null;
   return { n: Number(n), topic, rare: flag === "rare", meaningVi, noteVi, examples };

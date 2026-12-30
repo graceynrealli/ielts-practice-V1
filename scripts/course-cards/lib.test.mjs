@@ -20,6 +20,9 @@ test("a model line has seven fields and a known topic", () => {
   assert.deepEqual(parseModelLine("2|food||quả trứng|Ghi chú.|#1|I eat an egg.~Tôi ăn trứng."), {
     n: 2, topic: "food", rare: false, meaningVi: "quả trứng", noteVi: "Ghi chú.", examples: ["#1", "I eat an egg.~Tôi ăn trứng."],
   });
+  // The model writes one pipe too many when it has no note.
+  assert.deepEqual(parseModelLine("3|work||đầu bếp|||#2|#4").examples, ["#2", "#4"]);
+  assert.equal(parseModelLine("3|work||đầu bếp|Ghi chú.||#2|#4"), null);
   assert.equal(parseModelLine("2|cars||x||#1|#2"), null);
   assert.equal(parseModelLine("2|food||x|#1"), null);
 });
