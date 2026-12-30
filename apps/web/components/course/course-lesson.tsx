@@ -10,6 +10,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { loadCourseProgress, saveCourseCards, saveCourseQuiz } from "../../lib/course-client";
 import { speak } from "../../lib/speak";
+import { reportTotalXp } from "../../lib/use-activity";
 import "./course.css";
 
 type View = { name: "menu" } | { name: "cards" } | { name: "quiz"; difficulty: Difficulty; seed: number };
@@ -134,6 +135,8 @@ const Quiz = ({ lesson, difficulty, seed, onAgain, onExit }: {
   const send = useCallback(async () => {
     setSave({ status: "saving" });
     const result = await saveCourseQuiz(lesson.id, { version: lesson.version, difficulty, seed, answers: [...session.answers] });
+    // The header chip shows the new total at once.
+    if (result.status === "ok") reportTotalXp(result.data.totalXp);
     setSave(result.status === "ok" ? { status: "saved", xp: result.data.xpAwarded } : { status: result.status });
   }, [lesson, difficulty, seed, session.answers]);
 
@@ -148,7 +151,8 @@ const Quiz = ({ lesson, difficulty, seed, onAgain, onExit }: {
         <h2>{grade.passed ? "Hoàn thành bài tập" : "Chưa đạt, thử lại nhé"}</h2>
         <p className="course-word">{grade.score}%</p>
         <p className="sub">{grade.right}/{grade.total} câu đúng · đạt từ {COURSE_PASS_PERCENT}%</p>
-        <SaveLine save={save} onRetry={() => void send()} />
+        {/* A failed run has nothing to report beyond a save that did not go through. */}
+        {grade.passed || save.status !== "saved" ? <SaveLine save={save} onRetry={() => void send()} /> : null}
         <button type="button" className="btn btn-block" onClick={onExit}>Về bài học</button>
         <button type="button" className="btn btn-secondary btn-block" onClick={onAgain}>Làm lại</button>
       </section>
@@ -192,6 +196,7 @@ export const CourseLessonScreen = ({ lesson }: { lesson: CourseLesson }) => {
     const result = await saveCourseCards(lesson.id, lesson.version);
     // Signed out nothing is stored, but the quiz still opens for this visit.
     if (result.status !== "failed") setProgress((p) => ({ ...p, cardsDone: true }));
+    if (result.status === "ok") reportTotalXp(result.data.totalXp);
     setCardsSave(result.status === "ok" ? { status: "saved", xp: result.data.xpAwarded } : { status: result.status });
   };
 
