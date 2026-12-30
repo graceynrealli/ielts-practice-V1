@@ -15,8 +15,8 @@ const round: RoundCreated = {
 describe("Tìm từ screens", () => {
   it("offers the three levels and only topics with enough words", () => {
     const html = renderToStaticMarkup(createElement(WordSearchChooser, {
-      level: "easy", topic: null, topics: [{ key: "food", count: 12 }, { key: "colors", count: 2 }], notice: null,
-      onLevel: () => undefined, onTopic: () => undefined, onStart: () => undefined,
+      level: "easy", topics: [{ key: "food", count: 12 }, { key: "colors", count: 2 }], notice: null,
+      onLevel: () => undefined, onStart: () => undefined,
     }));
     expect(html).toContain("Dễ · 5 từ");
     expect(html).toContain("Khó · 8 từ");

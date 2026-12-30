@@ -26,9 +26,7 @@
 .gcd-versus b { padding: 2px 12px; font-size: 30px; background: var(--sun); border-radius: 12px; }
 .gcd-number { font-size: clamp(96px, 30vw, 160px); font-weight: 900; line-height: 1; color: #0f3d27; font-variant-numeric: tabular-nums; }
 .gc a.gcd-back { display: flex; align-items: center; justify-content: center; min-height: 48px; color: var(--ink); }
-.gc a.gcd-entry { display: flex; flex: none; align-items: center; justify-content: center; border-radius: 16px; text-decoration: none; color: #04233f; background: var(--blue); box-shadow: 0 5px 0 var(--blue-d); }
 
-.gc a.duel-entry, a.duel-entry { display: flex; flex: none; align-items: center; justify-content: center; min-height: 52px; padding: 0 16px; font-weight: 900; border-radius: 16px; text-decoration: none; color: #04233f; background: var(--blue, #8cc8ff); }
 
 /* Match and result. */
 .gcd-lost { position: relative; z-index: 1; flex: none; padding: 8px 12px; text-align: center; background: var(--sun-s); border: 2px solid var(--sun-d); border-radius: 14px; }

@@ -574,7 +574,7 @@ describe("entry from the Ghép chữ map", () => {
 
   it("opens the duel when it is switched on", async () => {
     await openMap();
-    await press("Đấu với bạn");
+    await press("⚔️ Rủ bạn so tài");
     expect(mockRouter.push).toHaveBeenCalledWith("/games/ghep-chu-duel");
   });
 
@@ -582,9 +582,9 @@ describe("entry from the Ghép chữ map", () => {
     jest.useFakeTimers();
     mockDuelApi.enabled.mockRejectedValueOnce(new TypeError("offline"));
     await openMap();
-    expect(screen.queryByLabelText("Đấu với bạn")).toBeNull();
+    expect(screen.queryByLabelText("⚔️ Rủ bạn so tài")).toBeNull();
     await act(async () => { await jest.advanceTimersByTimeAsync(30_000); });
-    expect(screen.getByLabelText("Đấu với bạn")).toBeTruthy();
+    expect(screen.getByLabelText("⚔️ Rủ bạn so tài")).toBeTruthy();
     jest.useRealTimers();
   });
 
@@ -592,7 +592,7 @@ describe("entry from the Ghép chữ map", () => {
     if (answer === false) mockDuelApi.enabled.mockResolvedValue({ ghepchu: false, memory: false, wordsearch: false });
     else mockDuelApi.enabled.mockRejectedValue(answer);
     await openMap();
-    expect(screen.getByLabelText("Trộn tất cả")).toBeTruthy();
-    expect(screen.queryByLabelText("Đấu với bạn")).toBeNull();
+    expect(screen.getByLabelText("▶ Oánh solo")).toBeTruthy();
+    expect(screen.queryByLabelText("⚔️ Rủ bạn so tài")).toBeNull();
   });
 });

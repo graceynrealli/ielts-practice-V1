@@ -6,6 +6,7 @@ import { GameButton } from "../practice/game-button";
 import { Mascot, type Mood } from "../practice/mascot";
 import { Text } from "../text";
 import { MemoryTile } from "./memory-card";
+import { MemoryStart } from "./memory-start";
 import { MIN_TAP, game, radius } from "../theme";
 
 /** Lets the last animation play before the result is sent. */
@@ -51,18 +52,7 @@ export function MemoryGame({ boards, look = DEFAULT_MEMORY_STYLE, onFinish, onEx
   const banner = state.phase === "cleared" ? `Sạch bàn! +${MEMORY_RULES.boardBonus}` : started && state.phase === "peek" ? String(Math.ceil(state.phaseMs / 1000)) : null;
 
   if (!started) {
-    return (
-      <View style={styles.center}>
-        <Mascot mood="cheer" size={128} decorative />
-        <Text style={styles.title}>Lật thẻ</Text>
-        <Text style={styles.lead}>Nhìn thật nhanh, rồi lật từng đôi: một từ tiếng Anh, một nghĩa tiếng Việt.</Text>
-        <View style={styles.full}>
-          <GameButton label="Bắt đầu" onPress={start} />
-          {duel}
-          <GameButton label="Để sau" tone="plain" onPress={onExit} />
-        </View>
-      </View>
-    );
+    return <MemoryStart onStart={start} onExit={onExit} duel={duel} />;
   }
 
   return (

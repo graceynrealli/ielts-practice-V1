@@ -32,5 +32,3 @@ html[data-motion="off"] .gcm-play *, html[data-motion="off"] .gcm-play *::before
 .gcm-who { flex: none; max-width: 45%; padding: 3px 10px; overflow: hidden; font-size: 14px; white-space: nowrap; text-overflow: ellipsis; background: #fff; border: 1px solid var(--line); border-radius: 99px; }
 .gcm-who[data-owner="me"] { background: #ffd65c; }
 .gcm-who[data-owner="them"] { background: #8cc8ff; }
-/* The way in from the solo start sheet: as wide as its other button. */
-.mm-sheet a.duel-entry { width: 100%; min-height: 54px; }

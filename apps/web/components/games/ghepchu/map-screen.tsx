@@ -1,19 +1,12 @@
 "use client";
 
-import { GHEPCHU_RULES, VOCAB_TOPIC_LABELS, type GhepChuProgress } from "@ielts/shared";
+import { GAME_START_TEXT, GHEPCHU_RULES, VOCAB_TOPIC_LABELS, type GhepChuProgress } from "@ielts/shared";
 import { useCallback, useEffect, useState } from "react";
 import { GameApiError, claimGhepChuGift, getGhepChuProgress, type RoundOptions } from "../../../lib/games/client";
 import { playSound } from "../../../lib/sound";
-import { Mascot } from "../../practice/mascot";
 import { DuelEntry } from "../duel/entry";
+import { Reward, SoloButton, StartShell, TopicPath } from "../start/start-screen";
 import { HintSheet } from "./hint-sheet";
-
-const TOPIC_ICONS: Record<string, string> = {
-  family: "👪", food: "🍎", home: "🏠", animals: "🐱", colors: "🎨", body: "✋", nature: "🌳", school: "🎒",
-  daily: "⏰", feelings: "😊", travel: "✈️", clothes: "👕", jobs: "🧑‍⚕️", time: "📅", actions: "🏃",
-};
-/** Sideways step of the path between two topics, in pixels. */
-const SWAY = 80;
 
 type Size = (typeof GHEPCHU_RULES.sizes)[number];
 type MapScreenProps = { notice: string | null; onStart: (options: RoundOptions) => void };
@@ -51,62 +44,52 @@ export const MapScreen = ({ notice, onStart }: MapScreenProps) => {
   const mixedLearned = topics.reduce((sum, t) => sum + t.learned, 0);
 
   return (
-    <div className="gc">
-      <div className="gc-column">
-        <div className="gc-hud">
-          <button type="button" className="gc-pill" onClick={() => setSheet(true)} disabled={!progress} aria-label="Kho gợi ý">💡 {progress?.hints ?? "…"} ＋</button>
-          <span className="gc-grow" />
-          <a className="gc-pill gc-close" href="/games" aria-label="Đóng game">✕</a>
+    <StartShell
+      title="Ghép chữ"
+      tagline="Đọc nghĩa, ghép từ, trồng cả khu vườn."
+      hud={<button type="button" className="gc-pill" onClick={() => setSheet(true)} disabled={!progress} aria-label="Kho gợi ý">💡 {progress?.hints ?? "…"} ＋</button>}
+    >
+      {notice && <p className="gc-notice" role="alert">{notice}</p>}
+      {toast && <p className="gc-notice" role="status">{toast}</p>}
+      {failed && (
+        <div className="gc-center">
+          <p>{failed}</p>
+          <button type="button" className="gc-primary" onClick={load}>Thử lại</button>
         </div>
-        <div className="gc-title">
-          <Mascot mood="happy" size={88} />
-          <h1>Ghép chữ</h1>
-          <p>Đọc nghĩa, ghép từ, trồng cả khu vườn.</p>
-        </div>
-        <DuelEntry game="ghepchu" />
-        {notice && <p className="gc-notice" role="alert">{notice}</p>}
-        {toast && <p className="gc-notice" role="status">{toast}</p>}
-        {failed && (
-          <div className="gc-center">
-            <p>{failed}</p>
-            <button type="button" className="gc-primary" onClick={load}>Thử lại</button>
+      )}
+      {!progress && !failed && <p className="gc-center">Đang mở bản đồ…</p>}
+      {progress?.giftAvailable && (
+        <button type="button" className="gc-gift" onClick={() => void claim()}>🎁 Quà hôm nay: +{GHEPCHU_RULES.giftBonus} 💡</button>
+      )}
+      {progress && (
+        <>
+          <div className="gc-sizes" role="group" aria-label="Số từ mỗi ván">
+            {GHEPCHU_RULES.sizes.map((value) => (
+              <button key={value} type="button" aria-pressed={size === value} onClick={() => setSize(value)}>{value} từ</button>
+            ))}
           </div>
-        )}
-        {!progress && !failed && <p className="gc-center">Đang mở bản đồ…</p>}
-        {progress && (
-          <>
-            {progress.giftAvailable && (
-              <button type="button" className="gc-gift" onClick={() => void claim()}>🎁 Quà hôm nay: +{GHEPCHU_RULES.giftBonus} 💡</button>
-            )}
-            <div className="gc-sizes" role="group" aria-label="Số từ mỗi ván">
-              {GHEPCHU_RULES.sizes.map((value) => (
-                <button key={value} type="button" aria-pressed={size === value} onClick={() => setSize(value)}>{value} từ</button>
-              ))}
-            </div>
-            <button type="button" className="gc-primary" onClick={() => onStart({ size })}>🌈 Trộn tất cả · {mixedLearned}/{mixedTotal} từ</button>
-            <div className="gc-path">
-              {topics.map((topic, i) => (
-                <button
-                  key={topic.key}
-                  type="button"
-                  className="gc-node"
-                  style={{ transform: `translateX(${Math.round(Math.sin(i * 1.1) * SWAY)}px)` }}
-                  disabled={topic.total < GHEPCHU_RULES.minWords}
-                  onClick={() => onStart({ size, topic: topic.key })}
-                >
-                  <span className="gc-disc" aria-hidden="true">{TOPIC_ICONS[topic.key] ?? "🌱"}</span>
-                  <span className="gc-name">{VOCAB_TOPIC_LABELS[topic.key] ?? topic.key}</span>
-                  <span className="gc-stars" aria-label={`${topic.stars} sao`}>{"★".repeat(topic.stars)}<i>{"★".repeat(3 - topic.stars)}</i></span>
-                  <small>{topic.learned}/{topic.total} từ</small>
-                </button>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
+          <SoloButton note={`${GAME_START_TEXT.mixed} · ${mixedLearned}/${mixedTotal} từ`} onClick={() => onStart({ size })} />
+        </>
+      )}
+      <DuelEntry game="ghepchu" />
+      {progress && (
+        <>
+          <Reward />
+          <TopicPath
+            nodes={topics.map((topic) => ({
+              key: topic.key,
+              name: VOCAB_TOPIC_LABELS[topic.key] ?? topic.key,
+              small: `${topic.learned}/${topic.total} từ`,
+              disabled: topic.total < GHEPCHU_RULES.minWords,
+              extra: <span className="gc-stars" aria-label={`${topic.stars} sao`}>{"★".repeat(topic.stars)}<i>{"★".repeat(3 - topic.stars)}</i></span>,
+            }))}
+            onPick={(topic) => onStart({ size, topic })}
+          />
+        </>
+      )}
       {sheet && progress && (
         <HintSheet hints={progress.hints} giftAvailable={progress.giftAvailable} onGift={() => { setSheet(false); void claim(); }} onClose={() => setSheet(false)} />
       )}
-    </div>
+    </StartShell>
   );
 };

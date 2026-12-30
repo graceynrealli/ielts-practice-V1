@@ -1,5 +1,5 @@
 import {
-  VOCAB_TOPIC_LABELS, WORD_SEARCH_LEVELS, wordSearchStars,
+  GAME_START_TEXT, VOCAB_TOPIC_LABELS, WORD_SEARCH_LEVELS, wordSearchStars,
   type GameTopic, type RoundResult, type WordSearchEntry, type WordSearchLevel,
 } from "@ielts/shared";
 import { formatClock } from "../../lib/games/wordsearch-state";
@@ -7,6 +7,7 @@ import { speak } from "../../lib/speak";
 import { Mascot } from "../practice/mascot";
 import { DuelEntry } from "./duel/entry";
 import type { RunnerStatus } from "./round-runner";
+import { Reward, SoloButton, StartShell, TopicPath } from "./start/start-screen";
 import "./wordsearch.css";
 
 /** The fewest words a ván can be dealt with (AC2). */
@@ -20,52 +21,34 @@ const LEVEL_TEXT: Record<WordSearchLevel, { name: string; text: string }> = {
 
 type ChooserProps = {
   level: WordSearchLevel;
-  topic: string | null;
   topics: readonly GameTopic[];
   notice: string | null;
   onLevel: (level: WordSearchLevel) => void;
-  onTopic: (topic: string | null) => void;
-  onStart: () => void;
+  /** null mixes every topic. */
+  onStart: (topic: string | null) => void;
 };
 
-export const WordSearchChooser = ({ level, topic, topics, notice, onLevel, onTopic, onStart }: ChooserProps) => {
+export const WordSearchChooser = ({ level, topics, notice, onLevel, onStart }: ChooserProps) => {
   const total = topics.reduce((sum, t) => sum + t.count, 0);
-  const choice = (key: string | null, name: string, count: number) => (
-    <button key={key ?? "all"} type="button" className="ws-opt" aria-pressed={topic === key} onClick={() => onTopic(key)}>
-      {name}
-      {count > 0 && <small>{count} từ</small>}
-    </button>
-  );
+  const playable = topics.filter((t) => t.count >= MIN_TOPIC_WORDS);
   return (
-    <div className="ws">
-      <div className="ws-hero">
-        <Mascot mood="happy" size={84} />
-        <div>
-          <h1>Tìm từ</h1>
-          <p className="ws-sub">Đọc nghĩa, khoanh từ tiếng Anh trong bảng chữ.</p>
-        </div>
-        <a className="ws-close" href="/games" aria-label="Đóng game">✕</a>
-      </div>
-      <DuelEntry game="wordsearch" />
-      {notice && <p className="ws-notice" role="alert">{notice}</p>}
-      <h2 id="ws-level">Độ khó</h2>
-      <div className="ws-levels" role="group" aria-labelledby="ws-level">
+    <StartShell title="Tìm từ" tagline="Đọc nghĩa, khoanh từ trong bảng chữ.">
+      {notice && <p className="gc-notice" role="alert">{notice}</p>}
+      <div className="gc-sizes" role="group" aria-label="Độ khó">
         {(Object.keys(LEVEL_TEXT) as WordSearchLevel[]).map((key) => (
-          <button key={key} type="button" className="ws-opt" aria-pressed={level === key} onClick={() => onLevel(key)}>
+          <button key={key} type="button" aria-pressed={level === key} onClick={() => onLevel(key)}>
             {`${LEVEL_TEXT[key].name} · ${WORD_SEARCH_LEVELS[key].count} từ`}
-            <small>{LEVEL_TEXT[key].text}</small>
           </button>
         ))}
       </div>
-      <h2 id="ws-topic">Chủ đề</h2>
-      <div className="ws-topics" role="group" aria-labelledby="ws-topic">
-        {choice(null, "Trộn tất cả", total)}
-        {topics.filter((t) => t.count >= MIN_TOPIC_WORDS).map((t) => choice(t.key, VOCAB_TOPIC_LABELS[t.key] ?? t.key, t.count))}
-      </div>
-      <div className="ws-sticky">
-        <button type="button" className="ws-primary" onClick={onStart}>Bắt đầu chơi</button>
-      </div>
-    </div>
+      <p className="gc-pick" aria-live="polite">{LEVEL_TEXT[level].text}</p>
+      <SoloButton note={total > 0 ? `${GAME_START_TEXT.mixed} · ${total} từ` : GAME_START_TEXT.mixed} onClick={() => onStart(null)} />
+      <DuelEntry game="wordsearch" />
+      <Reward />
+      {playable.length > 0 && (
+        <TopicPath nodes={playable.map((t) => ({ key: t.key, name: VOCAB_TOPIC_LABELS[t.key] ?? t.key, small: `${t.count} từ` }))} onPick={onStart} />
+      )}
+    </StartShell>
   );
 };
 

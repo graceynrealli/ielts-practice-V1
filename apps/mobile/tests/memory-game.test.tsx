@@ -13,7 +13,7 @@ afterEach(() => jest.useRealTimers());
 it("peeks, hides the cards, scores pairs and finishes when the last board is cleared", async () => {
   const onFinish = jest.fn();
   await render(<MemoryGame boards={boards} onFinish={onFinish} onExit={() => undefined} />);
-  await fireEvent.press(screen.getByLabelText("Bắt đầu"));
+  await fireEvent.press(screen.getByLabelText("▶ Oánh solo"));
   expect(screen.getByText("Nhớ vị trí nhé!")).toBeTruthy();
   await wait(3200);
   expect(screen.getAllByLabelText(/Thẻ úp số/)).toHaveLength(8);
@@ -32,13 +32,13 @@ it("does not start a ván paused when the app left the screen on the intro", asy
   const listen = jest.spyOn(AppState, "addEventListener");
   await render(<MemoryGame boards={boards} onFinish={() => undefined} onExit={() => undefined} />);
   await act(async () => { listen.mock.calls.forEach(([, onChange]) => onChange("background")); });
-  await fireEvent.press(screen.getByLabelText("Bắt đầu"));
+  await fireEvent.press(screen.getByLabelText("▶ Oánh solo"));
   expect(screen.queryByText("Tạm dừng")).toBeNull();
 });
 
 it.each(MEMORY_STYLES)("deals the %s board with every card face down after the peek", async (look) => {
   await render(<MemoryGame boards={boards} look={look} onFinish={() => undefined} onExit={() => undefined} />);
-  await fireEvent.press(screen.getByLabelText("Bắt đầu"));
+  await fireEvent.press(screen.getByLabelText("▶ Oánh solo"));
   await wait(3200);
   expect(screen.getAllByLabelText(/Thẻ úp số/)).toHaveLength(8);
 });

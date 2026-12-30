@@ -35,7 +35,7 @@ const wait = () => act(async () => { await Promise.resolve(); });
 const press = async (label: string) => { await fireEvent.press(screen.getAllByLabelText(label)[0]!); await wait(); };
 const spell = async (letters: string) => { for (const letter of letters) await press(`Chọn chữ ${letter}`); };
 const open = async () => { await render(<GhepChuRoute />); await wait(); };
-const start = async () => { await open(); await press("Trộn tất cả"); };
+const start = async () => { await open(); await press("▶ Oánh solo"); };
 
 beforeEach(() => {
   mockUser = { id: "u1" };
@@ -166,7 +166,7 @@ describe("ghép chữ screen", () => {
   it("goes back to the map after a sign-out mid-game, or for another learner", async () => {
     await start();
     await signOutAndIn("u1");
-    expect(screen.getByLabelText("Trộn tất cả")).toBeTruthy();
+    expect(screen.getByLabelText("▶ Oánh solo")).toBeTruthy();
     await signOutAndIn("u2");
     expect(mockApi.getGhepChuProgress).toHaveBeenCalledTimes(3);
   });
@@ -200,7 +200,7 @@ describe("ghép chữ screen", () => {
     mockApi.startGhepChuRound.mockRejectedValue(new ApiError(404, "gone"));
     await start();
     await press("Về bản đồ");
-    expect(screen.getByLabelText("Trộn tất cả")).toBeTruthy();
+    expect(screen.getByLabelText("▶ Oánh solo")).toBeTruthy();
   });
 
   it("puts the letters on top and the meaning just above the helpers", async () => {

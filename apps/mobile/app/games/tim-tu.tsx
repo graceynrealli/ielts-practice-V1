@@ -50,17 +50,17 @@ export default function WordSearchRoute() {
 
   // Only the newest deal may show: a late answer must not replace what the learner moved on to.
   const deal = useRef(0);
-  const start = async (): Promise<void> => {
+  const start = async (chosen: string | null = topic): Promise<void> => {
     const mine = ++deal.current;
     setPhase({ kind: "loading", label: "Đang chia từ..." });
     try {
-      const round = await api.startWordSearchRound({ level, topic });
+      const round = await api.startWordSearchRound({ level, topic: chosen });
       if (mine === deal.current) setPhase({ kind: "playing", round });
     } catch (error) {
       if (mine !== deal.current) return;
       setPhase((error as { status?: unknown } | null)?.status === NOT_ENOUGH_WORDS
         ? { kind: "error", text: "Chủ đề này chưa đủ từ để chơi.", retry: goHome, label: "Chọn chủ đề khác" }
-        : { kind: "error", text: "Không tải được ván chơi. Kiểm tra mạng và đăng nhập rồi thử lại.", retry: () => void start() });
+        : { kind: "error", text: "Không tải được ván chơi. Kiểm tra mạng và đăng nhập rồi thử lại.", retry: () => void start(chosen) });
     }
   };
 
@@ -99,7 +99,19 @@ export default function WordSearchRoute() {
       return <WordSearchResult round={phase.round.grid} summary={phase.summary} result={phase.result} onAgain={() => void start()} onChange={goHome} />;
     }
     if (phase.kind === "home" && topics) {
-      return <WordSearchHome topics={topics} level={level} topic={topic} onLevel={setLevel} onTopic={setTopic} onStart={() => void start()} duel={<DuelEntry game="wordsearch" />} />;
+      return (
+        <WordSearchHome
+          topics={topics}
+          level={level}
+          onLevel={setLevel}
+          onStart={(chosen) => {
+            setTopic(chosen);
+            void start(chosen);
+          }}
+          onClose={exit}
+          duel={<DuelEntry game="wordsearch" />}
+        />
+      );
     }
     return (
       <ScrollView contentContainerStyle={styles.content}>
