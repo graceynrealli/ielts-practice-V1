@@ -1,0 +1,350 @@
+openapi: 3.0.3
+info:
+  title: FEAT-032. Cấu hình XP game và thưởng ván đầu ngày
+  version: "1.0.0"
+  description: |
+    Chỉ thay đổi CỘNG THÊM: không xóa, không đổi tên trường cũ. Client cũ (zod không strict ở các
+    response này) bỏ qua trường lạ.
+
+    Mốc code: nhánh docs/feat-032-game-xp-config (30b4146). FEAT-031 (khóa từ vựng) thêm XP khóa học vào
+    totalXp; phải rebase lên origin/main có FEAT-031 trước khi làm T6.
+
+    Công thức tính (server quyết, client không gửi được số XP hay cờ thưởng):
+    - earned = XP ván theo cấu hình; không đủ điều kiện được tính XP thì 0.
+      per_word: floor(đúng / every) * xp, không quá max (max = null: không giới hạn).
+      per_round: xp, chỉ khi ván đủ điều kiện nhận thưởng (bảng dưới).
+      per_level: Lật thẻ cộng boards[i] cho từng bàn i đã vượt (bàn dở không tính);
+      Tìm từ lấy levels[độ khó server lưu lúc chia ván] khi tìm đủ.
+    - Điều kiện được tính XP theo per_word giữ như hiện nay. Trận hủy, người bỏ trận: 0.
+    - Điều kiện thưởng: ghepchu đi hết ván, không quá nhanh, >= 1 từ tự ghép; memory >= 4 cặp,
+      không quá nhanh; wordsearch tìm đủ, không quá nhanh; banchu >= 5 từ server tính được (thua vẫn tính);
+      đấu: không hủy, không bỏ trận, >= 1 điểm.
+    - remaining = max(0, dailyCap - cappedToday); xpAwarded = min(earned, remaining).
+    - cappedToday = tổng xpAwarded + xpBonus của các dòng bonus_in_cap, từ đầu ngày
+      (solo: tzOffsetMinutes client gửi như hiện nay; đấu: UTC+7).
+    - Thưởng: chỉ khi đủ điều kiện, amount > 0, chưa có dòng nào của user có bonus_day = ngày UTC+7 hiện tại.
+      countsTowardCap=false: xpBonus = amount. true: xpBonus = min(amount, remaining - xpAwarded), có thể 0;
+      vẫn coi là đã dùng lượt.
+    - dailyXpToday trả về = min(dailyCap, cappedToday sau ván); thưởng ngoài trần không nằm trong đó.
+    - Gửi lại cùng ván: trả xpAwarded, xpBonus đã lưu, không cộng thêm.
+    - Cấu hình đọc khi kết thúc ván / mở màn trước ván / mở admin; cache trong tiến trình tối đa 30 giây,
+      xóa cache khi lưu. Không có tác vụ định kỳ.
+servers:
+  - url: /
+security:
+  - bearer: []
+
+paths:
+  /admin/game-xp-config:
+    get:
+      summary: "[MỚI] Đọc cấu hình XP game"
+      x-permission: xp.manage
+      x-status: new
+      responses:
+        "200":
+          description: Cấu hình hiện tại; chưa lưu lần nào thì trả mặc định với rowVersion 0.
+          content: { application/json: { schema: { $ref: "#/components/schemas/GameXpConfigAdmin" } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    put:
+      summary: "[MỚI] Lưu toàn bộ cấu hình XP game"
+      description: |
+        Schema strict (trường lạ: 400). Khóa lạc quan theo rowVersion, giống PUT /admin/xp-config
+        (apps/api/src/xp/xp-config.service.ts:28). Giá trị không đổi: 200, không tăng rowVersion,
+        không ghi nhật ký (kể cả khi rowVersion cũ). Có đổi: một dòng nhật ký
+        action game_xp.config.update, entity game_xp_config, entityId "1", detail {old,new}, cùng transaction.
+      x-permission: xp.manage
+      x-status: new
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [config, rowVersion]
+              properties:
+                config: { $ref: "#/components/schemas/GameXpConfig" }
+                rowVersion: { type: integer, minimum: 0 }
+      responses:
+        "200":
+          description: Đã lưu.
+          content: { application/json: { schema: { $ref: "#/components/schemas/GameXpConfigAdmin" } } }
+        "400":
+          description: Sai giá trị hoặc chế độ không hợp lệ cho game; không lưu gì.
+          content: { application/json: { schema: { $ref: "#/components/schemas/FieldErrors" } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409":
+          description: Người khác đã lưu; body là cấu hình mới nhất.
+          content: { application/json: { schema: { $ref: "#/components/schemas/GameXpConfigAdmin" } } }
+
+  /games/first-win:
+    get:
+      summary: "[MỚI] Trạng thái thưởng ván đầu ngày (ngày UTC+7)"
+      x-permission: đã đăng nhập
+      x-status: new
+      description: |
+        Web gọi qua BFF /api/games/first-win (proxy chung, không cần route mới). Client gặp 404 (API cũ)
+        hoặc lỗi thì giữ dòng chữ hiện nay, không đoán số.
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [xp, claimed]
+                properties:
+                  xp: { type: integer, minimum: 0, maximum: 1000, description: "0 = đang tắt" }
+                  claimed: { type: boolean, description: "Đã dùng lượt hôm nay (kể cả bị trần cắt còn 0)" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /games/rounds:
+    post:
+      summary: "[ĐÃ CÓ, không đổi hình dạng] apps/api/src/games/games.controller.ts:27"
+      description: Server lưu thêm độ khó Tìm từ vào game_rounds.state.
+      x-permission: đã đăng nhập
+      responses:
+        "201": { description: Như hiện nay }
+
+  /games/rounds/{id}/complete:
+    post:
+      summary: "[ĐỔI] Kết thúc ván Ghép chữ, Lật thẻ, Tìm từ. apps/api/src/games/games.controller.ts:59"
+      x-permission: đã đăng nhập, ván của mình
+      parameters: [{ $ref: "#/components/parameters/RoundId" }]
+      requestBody:
+        description: Không đổi (roundCompleteSchema).
+        content: { application/json: { schema: { type: object } } }
+      responses:
+        "201":
+          description: RoundResult hiện nay (packages/shared/src/games/classic-api.ts:127) thêm trường.
+          content: { application/json: { schema: { $ref: "#/components/schemas/XpOutcome" } } }
+        "400": { description: Body sai (như hiện nay) }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { description: Không phải ván của mình (như hiện nay) }
+
+  /games/ban-chu/rounds/{id}/complete:
+    post:
+      summary: "[ĐỔI] Kết thúc ván Bắn chữ. apps/api/src/games/ban-chu/ban-chu.controller.ts:27"
+      x-permission: đã đăng nhập, ván của mình
+      parameters: [{ $ref: "#/components/parameters/RoundId" }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: banChuCompleteSchema hiện nay thêm một trường tùy chọn.
+              properties:
+                supportsConfiguredXp:
+                  type: boolean
+                  description: |
+                    Bản mới gửi true. Vắng mặt = bản cũ: banChuResultSchema cũ chặn xpEarned/xpAwarded > 8
+                    (packages/shared/src/games/ban-chu/api.ts:38-39), nên RIÊNG response này cắt hai trường
+                    về tối đa 8 và xpMaxPerRound = 8. XP lưu trong DB và tổng XP vẫn là số đủ.
+      responses:
+        "201":
+          description: |
+            BanChuResult hiện nay thêm trường của XpOutcome. Schema mới bỏ .max(8).
+            xpMaxPerRound = max của per_word (null thì 1000) hoặc xp của per_round.
+          content: { application/json: { schema: { $ref: "#/components/schemas/XpOutcome" } } }
+        "400": { description: Body sai }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { description: Không phải ván của mình }
+
+  /me/stats:
+    get:
+      summary: "[ĐỔI] Tổng XP gồm XP game. apps/api/src/me/me.controller.ts:124"
+      x-permission: đã đăng nhập
+      parameters:
+        - { name: tzOffsetMinutes, in: query, schema: { type: integer, minimum: -720, maximum: 840, default: 420 } }
+      responses:
+        "200":
+          description: |
+            Như hiện nay; totalXp = XP bài học + XP khóa từ vựng (FEAT-031) + tổng (xpAwarded + xpBonus)
+            của mọi game_rounds, gồm ván cũ. Thêm gameXp. xpByDifficulty không đổi nghĩa (không gồm game).
+            Luôn đúng: easy + medium + hard + gameXp = totalXp.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalXp: { type: integer, minimum: 0 }
+                  gameXp: { type: integer, minimum: 0 }
+                  xpByDifficulty:
+                    type: object
+                    properties: { easy: { type: integer }, medium: { type: integer }, hard: { type: integer } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /me/attempts:
+    post:
+      summary: "[ĐỔI nghĩa] totalXp trong response gồm XP game. apps/api/src/me/me.controller.ts:93"
+      x-permission: đã đăng nhập
+      responses:
+        "201": { description: Hình dạng không đổi }
+
+  /me/course/{lessonId}/cards:
+    post:
+      summary: "[ĐỔI nghĩa, code FEAT-031] totalXp gồm XP game. apps/api/src/course/course.controller.ts:38"
+      x-permission: đã đăng nhập
+      parameters: [{ name: lessonId, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: Hình dạng không đổi }
+  /me/course/{lessonId}/quiz:
+    post:
+      summary: "[ĐỔI nghĩa, code FEAT-031] totalXp gồm XP game. apps/api/src/course/course.controller.ts:44"
+      x-permission: đã đăng nhập
+      parameters: [{ name: lessonId, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: Hình dạng không đổi }
+
+x-socket-events:
+  "duel:state (namespace /duel)":
+    change: |
+      CHỈ thêm trong match.result (duelBaseResultShape, packages/shared/src/games/duel/api.ts:82):
+      xpBonus (optional int >= 0), capReached (optional boolean). Không thêm trường nào ở match, cards,
+      words: các object đó strict (memory/duel/api.ts:23-37, wordsearch/duel/api.ts:29-45). result không strict.
+      dailyCap gửi max(cấu hình, 1) vì client cũ hiểu 0 là "đang tính XP"
+      (apps/web/lib/games/duel-match.ts:46, apps/mobile/components/games/duel/result-shell.tsx:112).
+      dailyCap = 0 vẫn chỉ có nghĩa "chưa ghi được XP".
+
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  parameters:
+    RoundId: { name: id, in: path, required: true, schema: { type: string } }
+  responses:
+    Unauthorized: { description: Thiếu hoặc sai token }
+    Forbidden: { description: Không có quyền xp.manage }
+  schemas:
+    Count1000: { type: integer, minimum: 0, maximum: 1000 }
+    PerWordRule:
+      type: object
+      additionalProperties: false
+      required: [mode, xp, every, max]
+      properties:
+        mode: { type: string, enum: [per_word] }
+        xp: { $ref: "#/components/schemas/Count1000" }
+        every: { type: integer, minimum: 1, maximum: 1000 }
+        max: { type: integer, minimum: 0, maximum: 1000, nullable: true }
+    PerRoundRule:
+      type: object
+      additionalProperties: false
+      required: [mode, xp]
+      properties:
+        mode: { type: string, enum: [per_round] }
+        xp: { $ref: "#/components/schemas/Count1000" }
+    MemoryLevelRule:
+      type: object
+      additionalProperties: false
+      required: [mode, boards]
+      properties:
+        mode: { type: string, enum: [per_level] }
+        boards: { type: array, minItems: 5, maxItems: 5, items: { $ref: "#/components/schemas/Count1000" } }
+    WordSearchLevelRule:
+      type: object
+      additionalProperties: false
+      required: [mode, levels]
+      properties:
+        mode: { type: string, enum: [per_level] }
+        levels:
+          type: object
+          additionalProperties: false
+          required: [easy, mid, hard]
+          properties:
+            easy: { $ref: "#/components/schemas/Count1000" }
+            mid: { $ref: "#/components/schemas/Count1000" }
+            hard: { $ref: "#/components/schemas/Count1000" }
+    BasicRule:
+      oneOf:
+        - { $ref: "#/components/schemas/PerWordRule" }
+        - { $ref: "#/components/schemas/PerRoundRule" }
+    GameXpConfig:
+      type: object
+      additionalProperties: false
+      required: [dailyCap, firstWin, games]
+      properties:
+        dailyCap: { $ref: "#/components/schemas/Count1000" }
+        firstWin:
+          type: object
+          additionalProperties: false
+          required: [xp, countsTowardCap]
+          properties:
+            xp: { $ref: "#/components/schemas/Count1000" }
+            countsTowardCap: { type: boolean }
+        games:
+          type: object
+          additionalProperties: false
+          required: [ghepchu, memory, wordsearch, banchu]
+          properties:
+            ghepchu:
+              type: object
+              additionalProperties: false
+              required: [solo, duel]
+              properties:
+                solo: { $ref: "#/components/schemas/BasicRule" }
+                duel: { $ref: "#/components/schemas/BasicRule" }
+            memory:
+              type: object
+              additionalProperties: false
+              required: [solo, duel]
+              properties:
+                solo:
+                  oneOf:
+                    - { $ref: "#/components/schemas/PerWordRule" }
+                    - { $ref: "#/components/schemas/PerRoundRule" }
+                    - { $ref: "#/components/schemas/MemoryLevelRule" }
+                duel: { $ref: "#/components/schemas/BasicRule" }
+            wordsearch:
+              type: object
+              additionalProperties: false
+              required: [solo, duel]
+              properties:
+                solo:
+                  oneOf:
+                    - { $ref: "#/components/schemas/PerWordRule" }
+                    - { $ref: "#/components/schemas/PerRoundRule" }
+                    - { $ref: "#/components/schemas/WordSearchLevelRule" }
+                duel: { $ref: "#/components/schemas/BasicRule" }
+            banchu:
+              type: object
+              additionalProperties: false
+              required: [solo]
+              properties:
+                solo: { $ref: "#/components/schemas/BasicRule" }
+      example:
+        dailyCap: 20
+        firstWin: { xp: 5, countsTowardCap: false }
+        games:
+          ghepchu: { solo: { mode: per_word, xp: 1, every: 1, max: null }, duel: { mode: per_word, xp: 1, every: 1, max: null } }
+          memory: { solo: { mode: per_word, xp: 1, every: 3, max: 6 }, duel: { mode: per_word, xp: 1, every: 1, max: null } }
+          wordsearch: { solo: { mode: per_word, xp: 1, every: 1, max: null }, duel: { mode: per_word, xp: 1, every: 1, max: null } }
+          banchu: { solo: { mode: per_word, xp: 1, every: 1, max: 8 } }
+    GameXpConfigAdmin:
+      type: object
+      required: [config, rowVersion, updatedBy, updatedAt]
+      properties:
+        config: { $ref: "#/components/schemas/GameXpConfig" }
+        rowVersion: { type: integer, minimum: 0 }
+        updatedBy: { type: string, nullable: true }
+        updatedAt: { type: string, format: date-time, nullable: true }
+    XpOutcome:
+      type: object
+      description: Phần XP của kết quả ván; các trường khác của response giữ nguyên.
+      properties:
+        xpEarned: { type: integer, minimum: 0, description: "XP ván trước trần, không gồm thưởng" }
+        xpAwarded: { type: integer, minimum: 0, description: "XP ván thực cộng, không gồm thưởng" }
+        xpBonus: { type: integer, minimum: 0, description: "[MỚI] Thưởng ván đầu ngày thực cộng; 0 thì không hiện dòng thưởng" }
+        dailyXpToday: { type: integer, minimum: 0, description: "Không bao giờ lớn hơn dailyCap" }
+        dailyCap: { type: integer, minimum: 0, maximum: 1000, description: "Theo cấu hình (solo)" }
+        capReached: { type: boolean, description: "[MỚI] dailyXpToday >= dailyCap" }
+    FieldErrors:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              path: { type: string, example: config.games.memory.solo.every }
+              message: { type: string }
