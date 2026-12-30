@@ -1,4 +1,4 @@
-import { BAN_CHU, BAN_CHU_TEXT, GAME_START_TEXT, banChuSummary, banChuXpText, type banChuRecord, type BanChuResult, type BanChuState } from "@ielts/shared";
+import { BAN_CHU, BAN_CHU_TEXT, GAME_START_TEXT, banChuSummary, banChuXpText, bonusLine, type banChuRecord, type BanChuResult, type BanChuState } from "@ielts/shared";
 import { useEffect, useState, type ReactNode } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 
@@ -7,6 +7,7 @@ import { Mascot, type Mood } from "../../practice/mascot";
 import { Text } from "../../text";
 import { game } from "../../theme";
 import { deviceStore } from "../../../lib/storage";
+import { FirstWinPill } from "../start/first-win-pill";
 import { Pill, SoloButton, StartShell } from "../start/start-screen";
 
 /** A full screen over the court: it hides the board, so a pause gives no extra thinking time (AC37). */
@@ -40,6 +41,7 @@ export function StartSheet({ busy, onStart, onExit }: { busy: boolean; onStart: 
     <StartShell title={BAN_CHU_TEXT.title} tagline={BAN_CHU_TEXT.rules[0] ?? ""} onClose={onExit}>
       <SoloButton busy={busy} onPress={onStart} />
       <Pill text={best > 0 ? `${GAME_START_TEXT.record(best)} · ${GAME_START_TEXT.xpReward}` : GAME_START_TEXT.xpReward} />
+      <FirstWinPill />
       {BAN_CHU_TEXT.rules.slice(1).map((rule, i) => (
         <View key={rule} style={styles.card}>
           <Text style={styles.cardIcon}>{RULE_ICONS[i]}</Text>
@@ -66,6 +68,7 @@ export type Saving = { kind: "sending" } | { kind: "saved"; result: BanChuResult
 
 export function ResultSheet({ state, saving, record, onAgain, onExit, children }: { state: BanChuState; saving: Saving; record?: ReturnType<typeof banChuRecord> | undefined; onAgain: () => void; onExit: () => void; children?: ReactNode }) {
   const { score, hits, shots, bestCombo, missed } = banChuSummary(state);
+  const bonus = saving.kind === "saved" ? bonusLine(saving.result.xpBonus) : null;
   return (
     <Sheet mood={record?.isNew || state.lives ? "cheer" : "sad"} title={BAN_CHU_TEXT.overTitle(state.lives)}>
       <Text style={styles.big}>{score}</Text>
@@ -75,9 +78,12 @@ export function ResultSheet({ state, saving, record, onAgain, onExit, children }
       {saving.kind === "saved" ? (
         <>
           <Text style={styles.rule}>{banChuXpText(saving.result)}</Text>
-          <View style={styles.track}>
-            <View style={[styles.fill, { width: `${Math.min(100, (saving.result.dailyXpToday / saving.result.dailyCap) * 100)}%` }]} />
-          </View>
+          {bonus ? <Text style={styles.rule}>{bonus}</Text> : null}
+          {saving.result.dailyCap > 0 ? (
+            <View testID="daily-xp-bar" style={styles.track}>
+              <View style={[styles.fill, { width: `${Math.min(100, (saving.result.dailyXpToday / saving.result.dailyCap) * 100)}%` }]} />
+            </View>
+          ) : null}
         </>
       ) : null}
       {saving.kind === "failed" ? <Text style={styles.rule}>Chưa lưu được XP.</Text> : null}

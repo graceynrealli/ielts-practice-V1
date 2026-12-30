@@ -25,7 +25,7 @@ const NOT_ENOUGH_WORDS = 409;
 
 export default function WordSearchRoute() {
   const router = useRouter();
-  const { ready, user } = useSession();
+  const { ready, user, refreshXp } = useSession();
   const signedIn = user !== null;
   const [phase, setPhase] = useState<Phase>({ kind: "loading", label: "Đang tải chủ đề..." });
   const [topics, setTopics] = useState<GameTopic[] | null>(null);
@@ -71,6 +71,7 @@ export default function WordSearchRoute() {
       setPhase({ kind: "loading", label: "Đang gửi kết quả..." });
       try {
         setPhase({ kind: "result", round, summary, result: await api.completeRound(round.roundId, body) });
+        refreshXp();
       } catch (error) {
         setPhase(isPermanentSendError(error)
           ? { kind: "error", text: "Ván này không gửi được nên không tính XP.", retry: () => void start(), label: "Chơi ván mới" }

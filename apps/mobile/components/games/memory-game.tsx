@@ -1,4 +1,4 @@
-import { DEFAULT_MEMORY_STYLE, MEMORY_RULES, memoryCellSize, memoryReview, memoryStage, memoryStars, type MemoryCard, type MemoryGameState, type MemoryStyle, type RoundResult } from "@ielts/shared";
+import { DEFAULT_MEMORY_STYLE, MEMORY_RULES, bonusLine, memoryCellSize, memoryReview, memoryStage, memoryStars, type MemoryCard, type MemoryGameState, type MemoryStyle, type RoundResult } from "@ielts/shared";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import { useMemoryGame } from "../../lib/use-memory-game";
@@ -132,6 +132,7 @@ const xpText = (result: RoundResult): string => {
 export function MemoryResult({ end, result, onAgain, onExit }: { end: MemoryGameState; result: RoundResult; onAgain: () => void; onExit: () => void }) {
   const pairs = end.matched.length;
   const stars = memoryStars(pairs);
+  const bonus = bonusLine(result.xpBonus);
   const stats = [[end.score, "điểm"], [pairs, "cặp đã ghép"], [end.bestStreak, "chuỗi dài nhất"]] as const;
   return (
     <ScrollView contentContainerStyle={styles.result}>
@@ -149,6 +150,7 @@ export function MemoryResult({ end, result, onAgain, onExit }: { end: MemoryGame
         ))}
       </View>
       <Text style={styles.lead}>{xpText(result)}</Text>
+      {bonus ? <Text style={styles.lead}>{bonus}</Text> : null}
       <View style={styles.full}>
         <GameButton label="Chơi ván mới" onPress={onAgain} />
         <GameButton label="Về danh sách game" tone="plain" onPress={onExit} />

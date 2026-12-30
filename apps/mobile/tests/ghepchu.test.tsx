@@ -9,14 +9,16 @@ jest.mock("expo-router", () => ({ useRouter: () => ({ back: jest.fn(), replace: 
 const mockApi = {
   getGhepChuProgress: jest.fn(), claimGhepChuGift: jest.fn(), startGhepChuRound: jest.fn(), checkGhepChuWord: jest.fn(),
   takeGhepChuHint: jest.fn(), revealGhepChuWord: jest.fn(), completeRound: jest.fn(),
+  getFirstWin: jest.fn(),
 };
+const mockRefreshXp = jest.fn();
 jest.mock("../lib/api", () => ({
   api: new Proxy({}, { get: (_t, name: string) => (...args: unknown[]) => (mockApi as Record<string, jest.Mock>)[name]!(...args) }),
 }));
 
 let mockUser: { id: string } | null = { id: "u1" };
 jest.mock("../lib/session", () => ({
-  useSession: () => ({ ready: true, user: mockUser, error: null, busy: false, googleConfigured: false, mockEnabled: false, saveStatus: "idle", pending: 0 }),
+  useSession: () => ({ ready: true, user: mockUser, error: null, busy: false, googleConfigured: false, mockEnabled: false, saveStatus: "idle", pending: 0, savedCount: 0, refreshXp: mockRefreshXp }),
 }));
 
 const puzzle = (word: string, meaningVi: string): GhepChuPuzzle => ({
@@ -40,6 +42,8 @@ const start = async () => { await open(); await press("▶ Oánh solo"); };
 beforeEach(() => {
   mockUser = { id: "u1" };
   for (const mock of Object.values(mockApi)) mock.mockReset();
+  mockRefreshXp.mockReset();
+  mockApi.getFirstWin.mockResolvedValue({ xp: 0, claimed: false });
   mockApi.getGhepChuProgress.mockResolvedValue(progress);
   mockApi.startGhepChuRound.mockResolvedValue(round);
   mockApi.checkGhepChuWord.mockResolvedValue(checked());
@@ -132,6 +136,7 @@ describe("ghép chữ screen", () => {
     await press("Xem khu vườn");
     expect(mockApi.completeRound).toHaveBeenCalledWith("r1", expect.objectContaining({ durationMs: expect.any(Number) }));
     expect(screen.getByLabelText("2 sao")).toBeTruthy();
+    expect(mockRefreshXp).toHaveBeenCalledTimes(1);
     await press("Ôn 1 từ");
     expect(mockApi.startGhepChuRound).toHaveBeenLastCalledWith({ reviewOf: "r1" });
   });
@@ -161,6 +166,7 @@ describe("ghép chữ screen", () => {
     await signOutAndIn("u1");
     await press("Thử lại");
     expect(screen.getByLabelText("2 sao")).toBeTruthy();
+    expect(mockRefreshXp).toHaveBeenCalledTimes(1);
   });
 
   it("goes back to the map after a sign-out mid-game, or for another learner", async () => {

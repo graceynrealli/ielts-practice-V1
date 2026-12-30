@@ -52,6 +52,8 @@ export interface Session {
   saveResult: (input: FinishInput) => Promise<XpReceipt>;
   /** Counts up on every save: lets the XP chip reload at once, even when the save status did not change. */
   savedCount: number;
+  /** A game result was counted: reload the XP on screen. */
+  refreshXp: () => void;
   retrySync: () => Promise<void>;
 }
 
@@ -61,7 +63,7 @@ const noop = async (): Promise<void> => {};
 const GUEST_SESSION: Session = {
   ready: true, user: null, notice: null, dismissNotice: () => {}, error: null, busy: false,
   googleConfigured: false, mockEnabled: false, signInGoogle: () => {}, signInMock: () => {}, signOut: () => {},
-  saveStatus: "idle", pending: 0, markStarted: noop, saveResult: async () => ({ kind: "unknown" }), savedCount: 0, retrySync: noop,
+  saveStatus: "idle", pending: 0, markStarted: noop, saveResult: async () => ({ kind: "unknown" }), savedCount: 0, refreshXp: () => {}, retrySync: noop,
 };
 
 const SessionContext = createContext<Session>(GUEST_SESSION);
@@ -241,6 +243,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     return receipt;
   }, [deps]);
 
+  const refreshXp = useCallback(() => setSavedCount((n) => n + 1), []);
+
   const retrySync = useCallback(async (): Promise<void> => {
     const me = userRef.current;
     if (!me) return;
@@ -253,8 +257,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<Session>(() => ({
     ready, user, notice, dismissNotice: () => setNotice(null), error, busy, googleConfigured, mockEnabled: MOCK_ENABLED,
-    signInGoogle, signInMock, signOut, saveStatus, pending, markStarted, saveResult, savedCount, retrySync,
-  }), [ready, user, notice, error, busy, googleConfigured, signInGoogle, signInMock, signOut, saveStatus, pending, markStarted, saveResult, savedCount, retrySync]);
+    signInGoogle, signInMock, signOut, saveStatus, pending, markStarted, saveResult, savedCount, refreshXp, retrySync,
+  }), [ready, user, notice, error, busy, googleConfigured, signInGoogle, signInMock, signOut, saveStatus, pending, markStarted, saveResult, savedCount, refreshXp, retrySync]);
 
   return (
     <SessionContext.Provider value={value}>

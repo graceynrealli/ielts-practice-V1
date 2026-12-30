@@ -41,6 +41,8 @@ export class MemoryStore implements Store {
   readonly attempts: StoredAttempt[] = [];
   /** The single XP config row; MemoryCmsStore edits this same object when it is built with this store. */
   xpConfig: XpConfigRecord = { ...DEFAULT_XP_CONFIG, rowVersion: 0, updatedBy: null, updatedAt: new Date() };
+  /** The database sums `game_rounds`; here the games live in their own store, so a test wires it in. */
+  gameXpOf: (userId: string) => number = () => 0;
   private readonly tokens = new Map<string, TokenRow>();
   private readonly progress = new Map<string, StoredProgress>();
   /** Key `userId:lessonId:difficulty`. */
@@ -202,7 +204,8 @@ export class MemoryStore implements Store {
     for (const row of this.course.values()) {
       if (row.userId === userId) xpByDifficulty[row.mode === "cards" ? "easy" : row.mode] += row.xpAwarded;
     }
-    return { totalXp: xpByDifficulty.easy + xpByDifficulty.medium + xpByDifficulty.hard, xpByDifficulty };
+    const gameXp = this.gameXpOf(userId);
+    return { totalXp: xpByDifficulty.easy + xpByDifficulty.medium + xpByDifficulty.hard + gameXp, gameXp, xpByDifficulty };
   }
 
   async listCourseProgress(userId: string): Promise<{ lessonId: string; mode: CourseMode }[]> {

@@ -1,7 +1,8 @@
-import { GAME_START_TEXT, TOPIC_PATH_SWAY, VOCAB_TOPIC_FALLBACK_ICON, VOCAB_TOPIC_ICONS } from "@ielts/shared";
+import { firstWinLine, GAME_START_TEXT, TOPIC_PATH_SWAY, VOCAB_TOPIC_FALLBACK_ICON, VOCAB_TOPIC_ICONS } from "@ielts/shared";
 import type { ReactNode } from "react";
 import { Mascot } from "../../practice/mascot";
 import "../ghepchu/ghepchu.css";
+import { useFirstWin } from "./use-first-win";
 
 type StartShellProps = {
   title: string;
@@ -38,7 +39,16 @@ export const SoloButton = ({ note, busy = false, onClick }: { note?: string; bus
   </button>
 );
 
-export const Reward = ({ text = GAME_START_TEXT.reward }: { text?: string }) => <p className="gc-reward">{text}</p>;
+/** What playing earns, and under it today's first-ván bonus when the API can say (AC21). */
+export const Reward = ({ text = GAME_START_TEXT.reward }: { text?: string }) => {
+  const bonus = firstWinLine(useFirstWin());
+  return (
+    <>
+      <p className="gc-reward">{text}</p>
+      {bonus && <p className="gc-reward">{bonus}</p>}
+    </>
+  );
+};
 
 export type TopicNode = { key: string; name: string; small: string; disabled?: boolean; extra?: ReactNode };
 

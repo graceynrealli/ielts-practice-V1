@@ -12,7 +12,7 @@ const GAMES = [
 const GamesHub = () => (
   <section className="gh">
     <h1>Game từ vựng</h1>
-    <p className="muted">Chơi vài phút để ôn từ. Mỗi ván có từ mới; hoàn thành ván được thêm XP (tối đa 20 XP mỗi ngày từ game).</p>
+    <p className="muted">Chơi vài phút để ôn từ. Mỗi ván có từ mới; hoàn thành ván được thêm XP (XP từ game có giới hạn mỗi ngày).</p>
     <ul className="gh-grid">
       {GAMES.map((g) => (
         <li key={g.href}>
