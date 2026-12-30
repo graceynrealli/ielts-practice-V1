@@ -20,7 +20,7 @@ export const BAN_CHU = {
   effects: { introMs: 600, popMs: 350, fallMs: 700, floatMs: 900, heartLostMs: 1700 },
   keys: { slowDeg: 2, fastDeg: 10 },
   words: { batch: 80, minBatch: 50, minLength: 3, maxLength: 8, levelsAbove: 1 },
-  xp: { perWord: 1, maxPerRound: 8, msPerWord: 1_000 },
+  xp: { perWord: 1, maxPerRound: 8, msPerWord: 1_000, minWordsForRound: 5 },
   font: { base: 15, long: 13, longest: 12, longFrom: 6, longestFrom: 7, minCssPx: 11 },
   missedShown: 6,
   mobilePlatforms: ["ios"],

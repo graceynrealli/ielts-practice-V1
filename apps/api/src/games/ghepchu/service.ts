@@ -1,7 +1,7 @@
 import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { randomUUID } from "node:crypto";
 import {
-  DEFAULT_GAME_XP, GHEPCHU_ERRORS, GHEPCHU_RULES, addHints, applyDailyCap, buildGhepChu, cleanStreak, createRng, ghepChuGiftSchema, ghepChuHintSchema,
+  GHEPCHU_ERRORS, GHEPCHU_RULES, addHints, applyDailyCap, buildGhepChu, cleanStreak, createRng, ghepChuGiftSchema, ghepChuHintSchema, roundXp,
   ghepChuRevealSchema, ghepChuStars, giftAvailable, giftDay, hintTarget, isGhepChuSolved, learnerLevelFrom, outcomeOf, pickWords, rememberRecent,
   roundBonus, roundCheckSchema, type GameWord, type GhepChuGiftResult, type GhepChuHintResult, type GhepChuProgress, type GhepChuPuzzle,
   type GhepChuSummary, type Outcome, type RoundCheckResult, type RoundComplete, type RoundCreated, type RoundResult, type RoundStart,
@@ -11,6 +11,7 @@ import { STORE, type Store } from "../../store/store";
 import { GAMES_STORE, type GamesStore, type RoundContext, type RoundMutation, type RoundRow } from "../games-store";
 import { localDayStart } from "../local-day";
 import { freshState, outcomes, parseState, type GhepChuRoundState, type GhepChuWordState } from "./state";
+import { GameXpConfigService } from "../../xp/game-xp-config.service";
 
 const DEFAULT_SIZE = GHEPCHU_RULES.sizes[0];
 /** Recently played words skipped by the next ván: four of the biggest. */
@@ -34,6 +35,7 @@ export class GhepChuService {
     @Inject(GAMES_STORE) private readonly games: GamesStore,
     @Inject(STORE) private readonly store: Store,
     private readonly lessons: LessonsService,
+    private readonly xp: GameXpConfigService,
   ) {}
 
   async start(userId: string, { topic, size = DEFAULT_SIZE, reviewOf }: RoundStart): Promise<RoundCreated> {
@@ -119,6 +121,7 @@ export class GhepChuService {
   async complete(userId: string, round: RoundRow, input: RoundComplete): Promise<RoundResult> {
     const now = new Date();
     const total = round.wordIds.length;
+    const { dailyCap, games } = await this.xp.current();
     const done = await this.games.mutateRound(userId, round.id, localDayStart(now, input.tzOffsetMinutes), (context): RoundMutation<{ row: Pick<RoundRow, "wordsDone" | "xpEarned" | "xpAwarded" | "reason">; summary: GhepChuSummary; completed: boolean }> => {
       const state = parseState(context.round.state, total);
       const results = outcomes(state);
@@ -139,9 +142,9 @@ export class GhepChuService {
       const summary: GhepChuSummary = { stars, hints: balance, added, words: round.wordIds.map((wordId, i) => ({ wordId, outcome: finished[i] ?? "revealed" })) };
       state.summary = summary;
       state.reviewPaid = isReview && bonus > 0;
-      const xpEarned = counts ? wordsDone : 0;
+      const xpEarned = counts ? roundXp(games.ghepchu.solo, { correct: wordsDone, eligible: wordsDone > 0 }) : 0;
       const reason = !completed ? "incomplete" : tooFast ? "too_fast" : null;
-      const completion = { wordsDone, moves: null, durationMs: input.durationMs, xpEarned, xpAwarded: applyDailyCap(xpEarned, context.xpToday), reason, completedAt: now };
+      const completion = { wordsDone, moves: null, durationMs: input.durationMs, xpEarned, xpAwarded: applyDailyCap(xpEarned, context.xpToday, { dailyCap }), reason, completedAt: now };
       return {
         state, balance, completion,
         // A mixed or review ván has no topic of its own to put stars on.
@@ -153,7 +156,7 @@ export class GhepChuService {
     const { row, summary, completed } = done.result;
     return {
       roundId: round.id, completed, wordsDone: row.wordsDone, wordsTotal: total, xpEarned: row.xpEarned, xpAwarded: row.xpAwarded,
-      dailyXpToday: done.xpToday, dailyCap: DEFAULT_GAME_XP.dailyCap, ghepchu: summary,
+      dailyXpToday: Math.min(done.xpToday, dailyCap), dailyCap, ghepchu: summary,
       ...(row.reason === "too_fast" || row.reason === "incomplete" ? { reason: row.reason } : {}),
     };
   }

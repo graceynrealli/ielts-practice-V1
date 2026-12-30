@@ -1,12 +1,13 @@
 import { Inject, Injectable } from "@nestjs/common";
 import {
-  DEFAULT_GAME_XP, DUEL_STORED_GAME, SEATS, applyDailyCap, duelRulesOf, gameOf, rememberRecent,
-  type BaseMatch, type DuelGame, type DuelRoomState, type DuelSeatRecord, type DuelXp, type Seat,
+  DUEL_STORED_GAME, SEATS, applyDailyCap, duelRulesOf, gameOf, rememberRecent, roundXp,
+  type BaseMatch, type DuelGame, type GameXpConfig, type DuelRoomState, type DuelSeatRecord, type DuelXp, type Seat,
 } from "@ielts/shared";
 import { DUEL_CLOCK, type DuelClock } from "./duel-clock";
 import { DUEL_STORE, type DuelStore } from "./duel-store";
 import { GAMES_STORE, type GamesStore } from "../games-store";
 import { localDayStart } from "../local-day";
+import { GameXpConfigService } from "../../xp/game-xp-config.service";
 
 /** The daily cap turns over at midnight in Vietnam: the socket does not carry the player's time zone. */
 const TZ_OFFSET_MINUTES = 420;
@@ -21,6 +22,7 @@ export class MatchRecordService {
     @Inject(DUEL_STORE) private readonly duels: DuelStore,
     @Inject(GAMES_STORE) private readonly games: GamesStore,
     @Inject(DUEL_CLOCK) private readonly clock: DuelClock,
+    private readonly gameXp: GameXpConfigService,
   ) {}
 
   /** XP of each seat. Safe to run again after a failure or a restart. */
@@ -55,19 +57,22 @@ export class MatchRecordService {
       startedAt: new Date(match.startedAt),
       endedAt: now,
     });
-    return Promise.all(SEATS.map((seat) => this.reward(game, rules.xpPerPoint, match, seat, seats[seat], now)));
+    const config = await this.gameXp.current();
+    return Promise.all(SEATS.map((seat) => this.reward(game, config, match, seat, seats[seat], now)));
   }
 
-  private async reward(game: DuelGame, xpPerPoint: number, match: BaseMatch, seat: Seat, { score, seen, learned }: DuelSeatRecord, now: Date): Promise<DuelXp> {
+  private async reward(game: DuelGame, { dailyCap, games }: GameXpConfig, match: BaseMatch, seat: Seat, { score, seen, learned }: DuelSeatRecord, now: Date): Promise<DuelXp> {
     const { userId } = match.players[seat];
-    const earned = match.status === "cancelled" || match.forfeitedSeat === seat ? 0 : score * xpPerPoint;
+    const counts = match.status !== "cancelled" && match.forfeitedSeat !== seat;
+    const earned = counts ? roundXp(games[game].duel, { correct: score, eligible: score > 0 }) : 0;
     const { xpAwarded, xpToday } = await this.games.recordFinished(
       { id: `${match.matchId}:${userId}`, userId, game: DUEL_STORED_GAME[game], wordIds: seen, wordsDone: score, xpEarned: earned, reason: match.endReason, durationMs: now.getTime() - match.startedAt, completedAt: now },
       localDayStart(now, TZ_OFFSET_MINUTES),
-      (today) => applyDailyCap(earned, today),
+      (today) => applyDailyCap(earned, today, { dailyCap }),
     );
     if (seen.length) await this.games.markSeen(userId, rememberRecent([], seen, seen.length), now);
     if (learned.length) await this.games.markLearned(userId, learned);
-    return { xpAwarded, dailyXpToday: xpToday, dailyCap: DEFAULT_GAME_XP.dailyCap };
+    // Clients read a cap of 0 as "XP not written yet".
+    return { xpAwarded, dailyXpToday: Math.min(xpToday, dailyCap), dailyCap: Math.max(dailyCap, 1) };
   }
 }

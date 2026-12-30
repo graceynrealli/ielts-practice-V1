@@ -39,6 +39,7 @@ import { LessonsService } from "./lessons/lessons.service";
 import { MeController } from "./me/me.controller";
 import { GameConfigService } from "./games/game-config.service";
 import { XpConfigService } from "./xp/xp-config.service";
+import { GameXpConfigService } from "./xp/game-xp-config.service";
 import { XpController } from "./xp/xp.controller";
 import { PrismaStore } from "./store/prisma-store";
 import { PrismaVocabStore } from "./vocab/prisma-vocab-store";
@@ -64,6 +65,7 @@ import { STORE } from "./store/store";
     LessonsService,
     CmsService,
     XpConfigService,
+    GameXpConfigService,
     GameConfigService,
     GamesService,
     BanChuService,

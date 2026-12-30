@@ -1,4 +1,4 @@
-import type { Permission, VersionStatus, XpValues } from "@ielts/shared";
+import type { Permission, VersionStatus, XpValues, GameXpConfig } from "@ielts/shared";
 
 export type LessonRow = {
   id: string;
@@ -35,6 +35,8 @@ export type AuditRow = { id: string; actorId: string | null; action: string; ent
 
 /** The single XP table row. */
 export type XpConfigRow = XpValues & { rowVersion: number; updatedBy: string | null; updatedAt: Date };
+
+export type GameXpConfigRow = { config: unknown; rowVersion: number; updatedBy: string | null; updatedAt: Date };
 
 export type VersionPatch = Partial<Pick<VersionRow, "status" | "content" | "publishedAt">>;
 
@@ -81,6 +83,10 @@ export type CmsStore = {
 
   appendAudit(entry: AuditInput): Promise<void>;
   getXpConfig(): Promise<XpConfigRow>;
+  /** Null until an admin first saves. */
+  getGameXpConfig(): Promise<GameXpConfigRow | null>;
+  /** Saves only while rowVersion is still `expected` (0: no row yet), with the audit line; null otherwise. */
+  updateGameXpConfig(expected: number, config: GameXpConfig, actorId: string, audit: AuditInput): Promise<GameXpConfigRow | null>;
   /**
    * Compare-and-set: applies `values` and bumps `rowVersion` only if it still equals `expected`, and writes the
    * audit entry in the same transaction (both or neither). Returns the new row, or null when the version differs.

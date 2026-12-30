@@ -1,7 +1,7 @@
 import { Injectable, OnModuleDestroy } from "@nestjs/common";
 import { Prisma, PrismaClient } from "@prisma/client";
-import { permissionSchema, versionStatusSchema, type Permission, type XpValues } from "@ielts/shared";
-import type { AdminUserRow, AuditInput, AuditRow, CmsStore, GameConfigRow, LessonRow, RoleRow, VersionPatch, VersionRow, XpConfigRow } from "./cms-store";
+import { permissionSchema, versionStatusSchema, type Permission, type XpValues, type GameXpConfig } from "@ielts/shared";
+import type { AdminUserRow, AuditInput, AuditRow, CmsStore, GameConfigRow, LessonRow, RoleRow, GameXpConfigRow, VersionPatch, VersionRow, XpConfigRow } from "./cms-store";
 
 type LessonDb = { id: string; slug: string; level: string; order: number; tracks: string[]; publishedNumber: number | null; archivedAt: Date | null };
 type VersionDb = { lessonId: string; number: number; status: string; content: Prisma.JsonValue; rowVersion: number; authorId: string | null; updatedAt: Date; publishedAt: Date | null };
@@ -192,6 +192,25 @@ export class PrismaCmsStore implements CmsStore, OnModuleDestroy {
       await tx.auditLog.create({ data: auditData(audit) });
       return toXpConfig(await tx.xpConfig.findUniqueOrThrow({ where: { id: 1 } }));
     });
+  }
+
+  async getGameXpConfig(): Promise<GameXpConfigRow | null> {
+    const row = await this.db.gameXpConfig.findUnique({ where: { id: 1 } });
+    return row && { config: row.config, rowVersion: row.rowVersion, updatedBy: row.updatedBy, updatedAt: row.updatedAt };
+  }
+
+  async updateGameXpConfig(expected: number, config: GameXpConfig, actorId: string, audit: AuditInput): Promise<GameXpConfigRow | null> {
+    const data = { config, rowVersion: expected + 1, updatedBy: actorId, updatedAt: new Date() };
+    const written = await this.db.$transaction(async (tx) => {
+      // The first save creates the row; of two racing first saves one inserts nothing.
+      const { count } = expected === 0
+        ? await tx.gameXpConfig.createMany({ data: { id: 1, ...data }, skipDuplicates: true })
+        : await tx.gameXpConfig.updateMany({ where: { id: 1, rowVersion: expected }, data });
+      if (count === 0) return false;
+      await tx.auditLog.create({ data: auditData(audit) });
+      return true;
+    });
+    return written ? this.getGameXpConfig() : null;
   }
 
   async listAudit(limit: number, before?: Date): Promise<AuditRow[]> {
