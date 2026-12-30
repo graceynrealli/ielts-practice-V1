@@ -45,11 +45,15 @@ const pathItems = (roadmaps: readonly Roadmap[], progress: readonly ProgressEntr
     .sort((a, b) => b.lastAt - a.lastAt);
 
   const covered: Set<string>[] = [];
+  const offered = new Set<string>();
   return started.flatMap(({ roadmap, studied, lastAt }) => {
     if (covered.some((ids) => studied.every((id) => ids.has(id)))) return [];
     covered.push(new Set(lessonIds(roadmap)));
     const item = pathItem(roadmap, progress, lastAt);
-    return item ? [{ ...item, started: true }] : [];
+    // Tracks that only partly overlap can still have the same next lesson.
+    if (item?.kind !== "path" || offered.has(item.lesson.id)) return [];
+    offered.add(item.lesson.id);
+    return [{ ...item, started: true }];
   });
 };
 

@@ -54,6 +54,14 @@ describe("continueItems", () => {
     expect(keys(run([p("g1", 1), p("c2", 2)]))).toEqual(["cefr", "grammar"]);
   });
 
+  it("does not offer the same next lesson twice when two tracks only partly overlap", () => {
+    const two = [road("grammar", ["s1", "s2"]), road("cefr", ["s1", "s2", "c3"])];
+    const items = continueItems({ roadmaps: two, progress: [p("c3", 1, "completed"), p("s1", 2, "completed")], decks: [], course: [] });
+    // Both tracks have s2 as their next lesson.
+    const next = items.map((i) => (i.kind === "path" ? i.lesson.id : ""));
+    expect(new Set(next).size).toBe(next.length);
+  });
+
   it("points at the next lesson of a path after one is completed", () => {
     expect(run([p("g1", 1, "completed")])).toMatchObject([{ track: "grammar", started: true, lesson: { id: "g2" } }]);
   });

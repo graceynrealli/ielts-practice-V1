@@ -3,6 +3,7 @@
 import type { CourseProgress } from "@ielts/shared";
 import { useEffect, useState } from "react";
 import { loadCourseProgress } from "../../lib/course-client";
+import { PROGRESS_CHANGED_EVENT } from "../../lib/merge-guest";
 
 /**
  * Vocabulary course progress for "Học tiếp"; null while loading. A guest has none, and a failed load
@@ -18,11 +19,16 @@ export const useCourseProgress = (source: "server" | "local" | null): CourseProg
       return;
     }
     let alive = true;
-    void loadCourseProgress().then((result) => {
-      if (alive) setCourse(result.status === "ok" ? result.data : []);
-    });
+    const load = () => {
+      void loadCourseProgress().then((result) => {
+        if (alive) setCourse(result.status === "ok" ? result.data : []);
+      });
+    };
+    load();
+    window.addEventListener(PROGRESS_CHANGED_EVENT, load);
     return () => {
       alive = false;
+      window.removeEventListener(PROGRESS_CHANGED_EVENT, load);
     };
   }, [source]);
 
