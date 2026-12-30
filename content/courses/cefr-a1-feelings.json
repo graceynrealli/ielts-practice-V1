@@ -1,0 +1,661 @@
+{
+ "deck": {
+  "id": "a1-feelings",
+  "level": "A1",
+  "title": "Cảm xúc, tính cách",
+  "order": 14
+ },
+ "lessons": [
+  {
+   "order": 1,
+   "title": "Bài 1",
+   "cards": [
+    {
+     "word": "want",
+     "pos": "verb",
+     "ipa": "wɑnt",
+     "meaningVi": "muốn",
+     "examples": [
+      {
+       "en": "I want a piece of candy.",
+       "vi": "Tôi muốn 1 miếng kẹo"
+      },
+      {
+       "en": "I want to see you again.",
+       "vi": "Tôi muốn được gặp lại bạn thêm một lần nữa."
+      }
+     ]
+    },
+    {
+     "word": "like",
+     "pos": "verb",
+     "ipa": "laɪk",
+     "meaningVi": "thích",
+     "examples": [
+      {
+       "en": "Would you like something to drink?",
+       "vi": "Bạn có muốn thức uống gì không?"
+      },
+      {
+       "en": "I like coffee.",
+       "vi": "Tôi thích cà phê."
+      }
+     ]
+    },
+    {
+     "word": "really",
+     "pos": "adverb",
+     "ipa": "ˈrili",
+     "meaningVi": "thật sự, rất",
+     "noteVi": "Trạng từ nhấn mạnh, đứng trước động từ hoặc tính từ.",
+     "examples": [
+      {
+       "en": "I really want to go home.",
+       "vi": "Tôi thật sự muốn về nhà."
+      },
+      {
+       "en": "She really likes cats a lot.",
+       "vi": "Quả thật bà ấy rất yêu mèo."
+      }
+     ]
+    },
+    {
+     "word": "feel",
+     "pos": "verb",
+     "ipa": "fil",
+     "meaningVi": "cảm thấy",
+     "noteVi": "Feel + tính từ: feel happy (cảm thấy vui).",
+     "examples": [
+      {
+       "en": "How does that make you feel?",
+       "vi": "Cái đó làm bạn thấy thế nào?"
+      },
+      {
+       "en": "I don't feel sick or anything.",
+       "vi": "Tôi không cảm thấy ốm hay gì đâu."
+      }
+     ]
+    },
+    {
+     "word": "love",
+     "pos": "noun",
+     "ipa": "lʌv",
+     "meaningVi": "tình yêu",
+     "examples": [
+      {
+       "en": "It was love at first sight.",
+       "vi": "Đó là tình yêu sét đánh."
+      },
+      {
+       "en": "He fell in love with her.",
+       "vi": "Anh ấy đem lòng yêu cô ấy."
+      }
+     ]
+    },
+    {
+     "word": "love",
+     "pos": "verb",
+     "ipa": "lʌv",
+     "meaningVi": "yêu; rất thích",
+     "examples": [
+      {
+       "en": "I love my family.",
+       "vi": "Tôi yêu gia đình mình."
+      },
+      {
+       "en": "I love pizza.",
+       "vi": "Tôi rất thích pizza."
+      }
+     ]
+    },
+    {
+     "word": "hope",
+     "pos": "noun",
+     "ipa": "hoʊp",
+     "meaningVi": "hy vọng",
+     "noteVi": "Danh từ; động từ \"hope\" thường đi với \"hope to\".",
+     "examples": [
+      {
+       "en": "I have hope for the future",
+       "vi": "Tôi có hy vọng về tương lai."
+      },
+      {
+       "en": "There is still hope",
+       "vi": "Vẫn còn hy vọng."
+      }
+     ]
+    },
+    {
+     "word": "well",
+     "pos": "adjective",
+     "ipa": "wɛl",
+     "meaningVi": "khỏe (nói về sức khỏe)",
+     "examples": [
+      {
+       "en": "I am not well today.",
+       "vi": "Hôm nay tôi không khỏe."
+      },
+      {
+       "en": "I'm well, thank you.",
+       "vi": "Tôi khỏe, cảm ơn bạn."
+      }
+     ]
+    },
+    {
+     "word": "happy",
+     "pos": "adjective",
+     "ipa": "ˈhæpi",
+     "meaningVi": "vui; hạnh phúc",
+     "noteVi": "Hay đi với \"happy with\" hoặc \"happy about\".",
+     "examples": [
+      {
+       "en": "I don't think she is happy.",
+       "vi": "Tôi không nghĩ cô ấy vui."
+      },
+      {
+       "en": "I'm happy for all of you.",
+       "vi": "Tôi mừng cho tất cả các bạn."
+      }
+     ]
+    },
+    {
+     "word": "believe",
+     "pos": "verb",
+     "ipa": "bɪˈliv",
+     "meaningVi": "tin; cho rằng",
+     "noteVi": "believe that + câu: tin rằng.",
+     "examples": [
+      {
+       "en": "I don't believe that ghosts exist.",
+       "vi": "Tôi không tin là có ma."
+      },
+      {
+       "en": "Do what you believe is right.",
+       "vi": "Làm những gì bạn tin là đúng."
+      }
+     ]
+    },
+    {
+     "word": "care",
+     "pos": "noun",
+     "ipa": "kɛr",
+     "meaningVi": "sự chăm sóc; sự quan tâm",
+     "noteVi": "\"Take care of\" là chăm lo cho ai hoặc việc gì.",
+     "examples": [
+      {
+       "en": "I'm taking good care of them.",
+       "vi": "Tôi sẽ chăm sóc tốt cho chúng."
+      },
+      {
+       "en": "I'll take care of this myself.",
+       "vi": "Tôi sẽ tự lo việc này."
+      }
+     ]
+    },
+    {
+     "word": "afraid",
+     "pos": "adjective",
+     "ipa": "əˈfreɪd",
+     "meaningVi": "sợ; e rằng",
+     "noteVi": "afraid of + danh từ: sợ cái gì. I'm afraid = tôi e rằng.",
+     "examples": [
+      {
+       "en": "No, I'm not afraid of ghosts.",
+       "vi": "Không, tôi không sợ ma."
+      },
+      {
+       "en": "She was afraid of travelling alone.",
+       "vi": "Cô ấy sợ đi du lịch một mình."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "title": "Bài 2",
+   "cards": [
+    {
+     "word": "tired",
+     "pos": "adjective",
+     "ipa": "ˈtaɪɝd",
+     "meaningVi": "mệt; chán (tired of)",
+     "examples": [
+      {
+       "en": "It's too hot and I'm very tired.",
+       "vi": "Trời quá nóng và tôi thấy rất mệt."
+      },
+      {
+       "en": "I'm tired after work.",
+       "vi": "Tôi mệt sau giờ làm."
+      }
+     ]
+    },
+    {
+     "word": "wish",
+     "pos": "noun",
+     "ipa": "wɪʃ",
+     "meaningVi": "điều ước; mong ước",
+     "noteVi": "Dùng trong cụm make a wish (ước một điều).",
+     "examples": [
+      {
+       "en": "Please make a wish.",
+       "vi": "Hãy ước một điều đi."
+      },
+      {
+       "en": "I have a wish.",
+       "vi": "Tôi có một mong ước."
+      }
+     ]
+    },
+    {
+     "word": "mind",
+     "pos": "noun",
+     "ipa": "maɪnd",
+     "meaningVi": "ý kiến; đầu óc",
+     "noteVi": "Dùng change your mind là đổi ý. Would you mind là cụm lịch sự để hỏi có phiền không, khác nghĩa.",
+     "examples": [
+      {
+       "en": "What made you change your mind?",
+       "vi": "Điều gì khiến bạn đổi ý?"
+      },
+      {
+       "en": "I've changed my mind.",
+       "vi": "Tôi đã đổi ý rồi."
+      }
+     ]
+    },
+    {
+     "word": "surprise",
+     "pos": "noun",
+     "ipa": "səˈpraɪz",
+     "meaningVi": "sự ngạc nhiên; điều bất ngờ",
+     "noteVi": "Tính từ tương ứng là surprised.",
+     "examples": [
+      {
+       "en": "What a surprise!",
+       "vi": "Thật bất ngờ!"
+      },
+      {
+       "en": "It was a big surprise.",
+       "vi": "Đó là một bất ngờ lớn."
+      }
+     ]
+    },
+    {
+     "word": "sorry",
+     "pos": "adjective",
+     "ipa": "ˈsɑri",
+     "meaningVi": "xin lỗi; tiếc",
+     "noteVi": "Nói I'm sorry để xin lỗi.",
+     "examples": [
+      {
+       "en": "I'm sorry, I can't stay long.",
+       "vi": "Tôi xin lỗi , tôi không thể ở lại lâu"
+      },
+      {
+       "en": "I'm sorry, but I don't understand.",
+       "vi": "Xin lỗi, nhưng tôi không hiểu."
+      }
+     ]
+    },
+    {
+     "word": "angry",
+     "pos": "adjective",
+     "ipa": "ˈæŋɡri",
+     "meaningVi": "giận; tức giận",
+     "noteVi": "angry with + người: giận ai.",
+     "examples": [
+      {
+       "en": "The king was very angry.",
+       "vi": "Nhà vua đã rất tức giận."
+      },
+      {
+       "en": "What is he angry about?",
+       "vi": "Anh ấy tức giận về chuyện gì vậy?"
+      }
+     ]
+    },
+    {
+     "word": "kiss",
+     "pos": "noun",
+     "ipa": "kɪs",
+     "meaningVi": "nụ hôn",
+     "examples": [
+      {
+       "en": "She gave him a kiss.",
+       "vi": "Cô ấy hôn anh ấy một cái."
+      },
+      {
+       "en": "Mom gave me a kiss.",
+       "vi": "Mẹ hôn tôi một cái."
+      }
+     ]
+    },
+    {
+     "word": "hungry",
+     "pos": "adjective",
+     "ipa": "ˈhʌŋɡri",
+     "meaningVi": "đói",
+     "noteVi": "Hay đi với \"I'm hungry\" (tôi đói).",
+     "examples": [
+      {
+       "en": "I'm feeling a bit hungry.",
+       "vi": "Tôi cảm thấy hơi đói."
+      },
+      {
+       "en": "Are you hungry?",
+       "vi": "Bạn có đói không?"
+      }
+     ]
+    },
+    {
+     "word": "laugh",
+     "pos": "verb",
+     "ipa": "læf",
+     "meaningVi": "cười",
+     "examples": [
+      {
+       "en": "Hey, what are you laughing at?",
+       "vi": "Này, bạn đang cười gì vậy?"
+      },
+      {
+       "en": "Don't laugh at a person in trouble.",
+       "vi": "Đừng cười khi người khác gặp nạn."
+      }
+     ]
+    },
+    {
+     "word": "glad",
+     "pos": "adjective",
+     "ipa": "ɡlæd",
+     "meaningVi": "vui; mừng",
+     "noteVi": "Hay đi với \"glad that\" hoặc \"glad to\".",
+     "examples": [
+      {
+       "en": "I'm so glad that you're here.",
+       "vi": "Tôi rất vui vì bạn đã ở đây."
+      },
+      {
+       "en": "I'm glad I could help.",
+       "vi": "Tôi rất vui vì có thể giúp được bạn."
+      }
+     ]
+    },
+    {
+     "word": "feeling",
+     "pos": "noun",
+     "ipa": "ˈfilɪŋ",
+     "meaningVi": "cảm xúc, cảm giác",
+     "noteVi": "Số nhiều feelings: cảm xúc.",
+     "examples": [
+      {
+       "en": "Love is the most beautiful feeling.",
+       "vi": "Tình yêu là cảm xúc đẹp đẽ nhất."
+      },
+      {
+       "en": "I have a good feeling.",
+       "vi": "Tôi có cảm giác tốt."
+      }
+     ]
+    },
+    {
+     "word": "interested",
+     "pos": "adjective",
+     "ipa": "ˈɪntɝəstəd",
+     "meaningVi": "quan tâm; có hứng thú",
+     "noteVi": "Dùng -ed để nói cảm xúc của người: be interested in.",
+     "examples": [
+      {
+       "en": "I'm interested in a lot of things.",
+       "vi": "Tôi hứng thú với rất nhiều thứ."
+      },
+      {
+       "en": "I am interested in music.",
+       "vi": "Tôi có hứng thú với âm nhạc."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "title": "Bài 3",
+   "cards": [
+    {
+     "word": "dream",
+     "pos": "noun",
+     "ipa": "drim",
+     "meaningVi": "giấc mơ; ước mơ",
+     "noteVi": "Vừa là giấc mơ khi ngủ, vừa là ước mơ.",
+     "examples": [
+      {
+       "en": "I had a dream about him.",
+       "vi": "Tôi đã mơ thấy anh ấy."
+      },
+      {
+       "en": "I have a dream.",
+       "vi": "Tôi có một ước mơ."
+      }
+     ]
+    },
+    {
+     "word": "smile",
+     "pos": "noun",
+     "ipa": "smaɪl",
+     "meaningVi": "nụ cười",
+     "examples": [
+      {
+       "en": "She gave me a shy smile.",
+       "vi": "Cô ấy mỉm cười với tôi một cách e thẹn."
+      },
+      {
+       "en": "His smile made me feel welcome.",
+       "vi": "Nụ cười của anh làm tôi cảm thấy được chào đón."
+      }
+     ]
+    },
+    {
+     "word": "sad",
+     "pos": "adjective",
+     "ipa": "sæd",
+     "meaningVi": "buồn",
+     "examples": [
+      {
+       "en": "She's sad. She needs a hug.",
+       "vi": "Cô ấy đang buồn.Cô ấy cần một cái ôm."
+      },
+      {
+       "en": "Sad movies always make me cry.",
+       "vi": "Những bộ phim buồn luôn khiến tôi khóc."
+      }
+     ]
+    },
+    {
+     "word": "lonely",
+     "pos": "adjective",
+     "ipa": "ˈloʊnli",
+     "meaningVi": "cô đơn",
+     "examples": [
+      {
+       "en": "I feel lonely.",
+       "vi": "Tôi cảm thấy cô đơn."
+      },
+      {
+       "en": "I felt a bit lonely.",
+       "vi": "Tôi thấy hơi cô đơn."
+      }
+     ]
+    },
+    {
+     "word": "excited",
+     "pos": "adjective",
+     "ipa": "ɪkˈsaɪtəd",
+     "meaningVi": "phấn khích, háo hức",
+     "noteVi": "Excited là cảm thấy phấn khích; exciting là thú vị.",
+     "examples": [
+      {
+       "en": "We're all excited.",
+       "vi": "Chúng tôi đều rất hứng thú."
+      },
+      {
+       "en": "I am excited about my trip.",
+       "vi": "Tôi rất háo hức về chuyến đi."
+      }
+     ]
+    },
+    {
+     "word": "shy",
+     "pos": "adjective",
+     "ipa": "ʃaɪ",
+     "meaningVi": "nhút nhát; ngại ngùng",
+     "examples": [
+      {
+       "en": "She gave me a shy smile.",
+       "vi": "Cô ấy nhìn tôi và cười ngượng ngịu."
+      },
+      {
+       "en": "Don't be shy.",
+       "vi": "Đừng ngại."
+      }
+     ]
+    },
+    {
+     "word": "wonderful",
+     "pos": "adjective",
+     "ipa": "ˈwʌndɝfəl",
+     "meaningVi": "tuyệt vời",
+     "noteVi": "Dùng để khen điều gì rất tốt.",
+     "examples": [
+      {
+       "en": "What a wonderful day!",
+       "vi": "Thật là một ngày tuyệt vời!"
+      },
+      {
+       "en": "The food is wonderful.",
+       "vi": "Món ăn rất tuyệt."
+      }
+     ]
+    },
+    {
+     "word": "luck",
+     "pos": "noun",
+     "ipa": "lʌk",
+     "meaningVi": "may mắn",
+     "examples": [
+      {
+       "en": "Good luck to you.",
+       "vi": "Chúc may mắn nha."
+      },
+      {
+       "en": "I hope luck knocks on my door.",
+       "vi": "Tôi hi vọng vận may sẽ gõ cửa."
+      }
+     ]
+    },
+    {
+     "word": "peace",
+     "pos": "noun",
+     "ipa": "pis",
+     "meaningVi": "hòa bình; yên bình",
+     "noteVi": "Chỉ trạng thái không có chiến tranh, yên tĩnh và thanh bình.",
+     "examples": [
+      {
+       "en": "We could live in peace here.",
+       "vi": "Chúng ta có thể sống yên bình ở đây."
+      },
+      {
+       "en": "I want peace and quiet.",
+       "vi": "Tôi muốn sự yên tĩnh và bình yên."
+      }
+     ]
+    },
+    {
+     "word": "pray",
+     "pos": "verb",
+     "ipa": "preɪ",
+     "meaningVi": "cầu nguyện",
+     "noteVi": "\"Pray for\" là cầu nguyện cho ai hoặc điều gì.",
+     "examples": [
+      {
+       "en": "Let us pray!",
+       "vi": "Chúng ta hãy cầu nguyện!"
+      },
+      {
+       "en": "He prays several times a day.",
+       "vi": "Anh ấy cầu nguyện vài lần mỗi ngày."
+      }
+     ]
+    },
+    {
+     "word": "memory",
+     "pos": "noun",
+     "ipa": "ˈmɛmɝi",
+     "meaningVi": "trí nhớ; kỷ niệm",
+     "noteVi": "Nghĩa là khả năng nhớ, hoặc một kỷ niệm. Khi nói về kỷ niệm thường dùng số nhiều memories.",
+     "examples": [
+      {
+       "en": "My brother has a good memory.",
+       "vi": "Anh trai tôi có trí nhớ tốt."
+      },
+      {
+       "en": "I have good memories of my childhood.",
+       "vi": "Tôi có nhiều kỷ niệm đẹp về tuổi thơ."
+      }
+     ]
+    },
+    {
+     "word": "pleasure",
+     "pos": "noun",
+     "ipa": "ˈplɛʒɝ",
+     "meaningVi": "niềm vui; sự hân hạnh",
+     "noteVi": "\"It's a pleasure to meet you\" nghĩa là rất vui được gặp bạn.",
+     "examples": [
+      {
+       "en": "It was a pleasure to work with Tom.",
+       "vi": "Rất vui vì đã được làm việc với Tom."
+      },
+      {
+       "en": "It's my pleasure.",
+       "vi": "Không có gì, tôi rất vui."
+      }
+     ]
+    },
+    {
+     "word": "dear",
+     "pos": "adjective",
+     "ipa": "dɪr",
+     "meaningVi": "thân mến, yêu quý",
+     "noteVi": "Dùng 'Dear ...' ở đầu thư để chào trang trọng.",
+     "examples": [
+      {
+       "en": "She is very dear to me.",
+       "vi": "Cô ấy rất quý tôi."
+      },
+      {
+       "en": "It's time to wake up, dear.",
+       "vi": "Đến giờ dậy rồi con yêu."
+      }
+     ]
+    },
+    {
+     "word": "merry",
+     "pos": "adjective",
+     "ipa": "ˈmɛri",
+     "meaningVi": "vui vẻ",
+     "noteVi": "Thường gặp trong cụm Merry Christmas.",
+     "examples": [
+      {
+       "en": "Merry Christmas!",
+       "vi": "Giáng sinh vui vẻ!"
+      },
+      {
+       "en": "We had a merry party.",
+       "vi": "Chúng tôi đã có một bữa tiệc vui vẻ."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

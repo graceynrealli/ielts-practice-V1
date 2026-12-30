@@ -1,0 +1,1273 @@
+{
+ "deck": {
+  "id": "a1-leisure",
+  "level": "A1",
+  "title": "Giải trí, sở thích",
+  "order": 13
+ },
+ "lessons": [
+  {
+   "order": 1,
+   "title": "Bài 1",
+   "cards": [
+    {
+     "word": "play",
+     "pos": "verb",
+     "ipa": "pleɪ",
+     "meaningVi": "chơi (trò chơi, nhạc cụ, thể thao)",
+     "noteVi": "Chơi nhạc cụ: play the piano; chơi thể thao: play tennis.",
+     "examples": [
+      {
+       "en": "He plays the piano very well.",
+       "vi": "Anh ấy chơi piano rất giỏi"
+      },
+      {
+       "en": "Which game shall we play next?",
+       "vi": "Chúng ta sẽ chơi trò gì kế tiếp?"
+      }
+     ]
+    },
+    {
+     "word": "book",
+     "pos": "noun",
+     "ipa": "bʊk",
+     "meaningVi": "quyển sách",
+     "noteVi": "Đọc sách: \"read a book\" (đọc một quyển sách).",
+     "examples": [
+      {
+       "en": "Take a book and read it.",
+       "vi": "Hãy lấy 1 quyển sách và đọc nó"
+      },
+      {
+       "en": "This is a book about stars.",
+       "vi": "Đây là quyển sách về những vì sao."
+      }
+     ]
+    },
+    {
+     "word": "swim",
+     "pos": "noun",
+     "ipa": "swɪm",
+     "meaningVi": "lần bơi",
+     "noteVi": "Đi bơi: go for a swim.",
+     "examples": [
+      {
+       "en": "Let's go for a swim.",
+       "vi": "Chúng ta đi bơi nào."
+      },
+      {
+       "en": "We went for a swim.",
+       "vi": "Chúng tôi đã đi bơi một lúc."
+      }
+     ]
+    },
+    {
+     "word": "enjoy",
+     "pos": "verb",
+     "ipa": "ˌɛnˈdʒɔɪ",
+     "meaningVi": "thích, tận hưởng",
+     "noteVi": "Enjoy + danh từ hoặc V-ing: enjoy music (thích âm nhạc).",
+     "examples": [
+      {
+       "en": "I enjoy walking in the park.",
+       "vi": "Tôi thích đi bộ trong công viên."
+      },
+      {
+       "en": "I enjoy music.",
+       "vi": "Tôi thích âm nhạc."
+      }
+     ]
+    },
+    {
+     "word": "sing",
+     "pos": "verb",
+     "ipa": "sɪŋ",
+     "meaningVi": "hát",
+     "examples": [
+      {
+       "en": "Can you sing us a song?",
+       "vi": "Cậu hát cho bọn tớ nghe một bài được không?"
+      },
+      {
+       "en": "They were singing in the rain.",
+       "vi": "Họ đang hát trong mưa."
+      }
+     ]
+    },
+    {
+     "word": "party",
+     "pos": "noun",
+     "ipa": "ˈpɑrti",
+     "meaningVi": "bữa tiệc",
+     "noteVi": "\"Have a party\" là tổ chức tiệc; \"at the party\" là ở bữa tiệc.",
+     "examples": [
+      {
+       "en": "I saw her at the party.",
+       "vi": "Tôi đã gặp cô ta tại bữa tiệc."
+      },
+      {
+       "en": "What time does the party start?",
+       "vi": "Buổi tiệc bắt đầu lúc mấy giờ?"
+      }
+     ]
+    },
+    {
+     "word": "fun",
+     "pos": "adjective",
+     "ipa": "fʌn",
+     "meaningVi": "vui, thú vị",
+     "noteVi": "Fun là tính từ: a fun game (trò chơi vui).",
+     "examples": [
+      {
+       "en": "It's fun to play with others.",
+       "vi": "Thật vui khi chơi với những người khác."
+      },
+      {
+       "en": "This is a fun game.",
+       "vi": "Đây là một trò chơi vui."
+      }
+     ]
+    },
+    {
+     "word": "fun",
+     "pos": "noun",
+     "ipa": "fʌn",
+     "meaningVi": "niềm vui, sự vui vẻ",
+     "noteVi": "Have fun: vui vẻ.",
+     "examples": [
+      {
+       "en": "I'm going to have some fun.",
+       "vi": "Tôi sẽ vui vẻ một chút."
+      },
+      {
+       "en": "Have fun at the party!",
+       "vi": "Chúc bạn vui vẻ ở bữa tiệc!"
+      }
+     ]
+    },
+    {
+     "word": "picture",
+     "pos": "noun",
+     "ipa": "ˈpɪktʃɝ",
+     "meaningVi": "bức ảnh; bức tranh",
+     "noteVi": "\"Take a picture\" là chụp ảnh; cũng dùng cho tranh vẽ.",
+     "examples": [
+      {
+       "en": "Did you take this picture yourself?",
+       "vi": "Bạn tự chụp bức ảnh này à?"
+      },
+      {
+       "en": "Is it a recent picture?",
+       "vi": "Tấm hình này có mới không?"
+      }
+     ]
+    },
+    {
+     "word": "movie",
+     "pos": "noun",
+     "ipa": "ˈmuvi",
+     "meaningVi": "bộ phim",
+     "noteVi": "Người Mỹ dùng movie. Go to the movies là đi xem phim.",
+     "examples": [
+      {
+       "en": "The movie starts at ten o'clock.",
+       "vi": "Bộ phim bắt đầu lúc 10 giờ."
+      },
+      {
+       "en": "Sad movies always make me cry.",
+       "vi": "Những bộ phim buồn luôn khiến tôi khóc."
+      }
+     ]
+    },
+    {
+     "word": "dance",
+     "pos": "noun",
+     "ipa": "dæns",
+     "meaningVi": "điệu nhảy; buổi khiêu vũ",
+     "examples": [
+      {
+       "en": "I do not know that dance.",
+       "vi": "Tôi không biết điệu nhảy đó."
+      },
+      {
+       "en": "There is a dance tonight.",
+       "vi": "Tối nay có một buổi khiêu vũ."
+      }
+     ]
+    },
+    {
+     "word": "dance",
+     "pos": "verb",
+     "ipa": "dæns",
+     "meaningVi": "nhảy, khiêu vũ",
+     "examples": [
+      {
+       "en": "Would you like to dance with me?",
+       "vi": "Bạn có muốn nhảy cùng tôi không?"
+      },
+      {
+       "en": "They are dancing in the rain.",
+       "vi": "Họ đang nhảy múa trong mưa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "title": "Bài 2",
+   "cards": [
+    {
+     "word": "game",
+     "pos": "noun",
+     "ipa": "ɡeɪm",
+     "meaningVi": "trò chơi; trận đấu",
+     "noteVi": "Dùng cho trò chơi, môn chơi hoặc một trận đấu.",
+     "examples": [
+      {
+       "en": "Which game shall we play next?",
+       "vi": "Chúng ta sẽ chơi trò gì kế tiếp?"
+      },
+      {
+       "en": "So far, we've lost three games.",
+       "vi": "Chúng ta đã thua 3 trận cho đến thời điểm hiện tại."
+      }
+     ]
+    },
+    {
+     "word": "story",
+     "pos": "noun",
+     "ipa": "ˈstɔri",
+     "meaningVi": "câu chuyện",
+     "noteVi": "Nói a story (một câu chuyện).",
+     "examples": [
+      {
+       "en": "This is such a sad story.",
+       "vi": "Đây là một câu chuyện buồn như vậy"
+      },
+      {
+       "en": "A friend told me that story.",
+       "vi": "Một người bạn đã kể cho tôi nghe câu chuyện đó."
+      }
+     ]
+    },
+    {
+     "word": "TV",
+     "pos": "noun",
+     "ipa": "ˈtiˈvi",
+     "meaningVi": "ti vi",
+     "examples": [
+      {
+       "en": "My little brother is watching TV.",
+       "vi": "Em trai của tôi đang xem ti vi"
+      },
+      {
+       "en": "I enjoy watching soccer on TV.",
+       "vi": "Tôi thích xem đá bóng trên ti vi."
+      }
+     ]
+    },
+    {
+     "word": "music",
+     "pos": "noun",
+     "ipa": "ˈmjuzɪk",
+     "meaningVi": "âm nhạc",
+     "noteVi": "Không đếm được: listen to music, play music.",
+     "examples": [
+      {
+       "en": "I like music better than sports.",
+       "vi": "Tôi thích âm nhạc hơn là thể thao."
+      },
+      {
+       "en": "When do you listen to music?",
+       "vi": "Bạn hay nghe nhạc khi nào?"
+      }
+     ]
+    },
+    {
+     "word": "song",
+     "pos": "noun",
+     "ipa": "sɔŋ",
+     "meaningVi": "bài hát",
+     "noteVi": "Nói a song (một bài hát).",
+     "examples": [
+      {
+       "en": "Can you sing us a song?",
+       "vi": "Cậu hát cho bọn tớ nghe một bài được không?"
+      },
+      {
+       "en": "I like this song.",
+       "vi": "Tôi thích bài hát này."
+      }
+     ]
+    },
+    {
+     "word": "swimming",
+     "pos": "noun",
+     "ipa": "ˈswɪmɪŋ",
+     "meaningVi": "việc bơi lội",
+     "noteVi": "Đi với go swimming (đi bơi).",
+     "examples": [
+      {
+       "en": "I'm not very good at swimming.",
+       "vi": "Tôi bơi không giỏi."
+      },
+      {
+       "en": "They said they went swimming yesterday.",
+       "vi": "Họ nói hôm qua họ đã đi bơi."
+      }
+     ]
+    },
+    {
+     "word": "tennis",
+     "pos": "noun",
+     "ipa": "ˈtɛnəs",
+     "meaningVi": "quần vợt",
+     "noteVi": "Nói play tennis (chơi quần vợt).",
+     "examples": [
+      {
+       "en": "I know how to play tennis.",
+       "vi": "Tôi biết chơi quần vợt."
+      },
+      {
+       "en": "I don't play tennis very often.",
+       "vi": "Tôi không hay chơi tennis lắm."
+      }
+     ]
+    },
+    {
+     "word": "draw",
+     "pos": "verb",
+     "ipa": "drɔ",
+     "meaningVi": "vẽ",
+     "noteVi": "Ngoài 'vẽ', còn nghĩa 'hòa' trong thi đấu và 'rút' thẻ.",
+     "examples": [
+      {
+       "en": "He is drawing a picture.",
+       "vi": "Ông ấy đang vẽ một bức tranh."
+      },
+      {
+       "en": "I can draw a cat.",
+       "vi": "Tôi có thể vẽ một con mèo."
+      }
+     ]
+    },
+    {
+     "word": "guitar",
+     "pos": "noun",
+     "ipa": "ɡɪˈtɑr",
+     "meaningVi": "đàn guitar",
+     "noteVi": "Hay nói \"play the guitar\" (chơi guitar).",
+     "examples": [
+      {
+       "en": "He can play the guitar.",
+       "vi": "Anh ấy biết chơi guitar."
+      },
+      {
+       "en": "I have an electric guitar.",
+       "vi": "Tôi có một cây ghita điện."
+      }
+     ]
+    },
+    {
+     "word": "sport",
+     "pos": "noun",
+     "ipa": "spɔrt",
+     "meaningVi": "thể thao (nói chung)",
+     "noteVi": "Nói chung là sport; nhiều môn là sports.",
+     "examples": [
+      {
+       "en": "Sport is good for your health.",
+       "vi": "Thể thao tốt cho sức khoẻ."
+      },
+      {
+       "en": "Soccer and basketball are popular sports.",
+       "vi": "Bóng đá và bóng rổ là những môn thể thao phổ biến."
+      }
+     ]
+    },
+    {
+     "word": "fishing",
+     "pos": "noun",
+     "ipa": "ˈfɪʃɪŋ",
+     "meaningVi": "việc câu cá",
+     "noteVi": "Go fishing: đi câu cá.",
+     "examples": [
+      {
+       "en": "I like going fishing with my dad.",
+       "vi": "Tôi thích đi câu cá với bố."
+      },
+      {
+       "en": "We go fishing together once in a while.",
+       "vi": "Thỉnh thoảng chúng tôi đi câu cá với nhau."
+      }
+     ]
+    },
+    {
+     "word": "piano",
+     "pos": "noun",
+     "ipa": "piˈænə",
+     "meaningVi": "đàn piano",
+     "noteVi": "Khi chơi nhạc cụ thường dùng \"the\": play the piano.",
+     "examples": [
+      {
+       "en": "He plays the piano very well.",
+       "vi": "Anh ấy chơi piano rất giỏi"
+      },
+      {
+       "en": "Somebody is playing the piano.",
+       "vi": "Có người nào đó đang chơi đàn piano."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "title": "Bài 3",
+   "cards": [
+    {
+     "word": "baseball",
+     "pos": "noun",
+     "ipa": "ˈbeɪsˈbɔl",
+     "meaningVi": "bóng chày",
+     "noteVi": "Dùng với play: play baseball.",
+     "examples": [
+      {
+       "en": "He knows how to play baseball.",
+       "vi": "Anh ấy biết chơi bóng chày."
+      },
+      {
+       "en": "He is crazy about baseball.",
+       "vi": "Anh ấy rất thích bóng chày."
+      }
+     ]
+    },
+    {
+     "word": "concert",
+     "pos": "noun",
+     "ipa": "ˈkɑnsɝt",
+     "meaningVi": "buổi hòa nhạc",
+     "examples": [
+      {
+       "en": "We went to a concert.",
+       "vi": "Chúng tôi đã đi xem hòa nhạc."
+      },
+      {
+       "en": "I like rock concerts.",
+       "vi": "Tôi thích các buổi hòa nhạc rock."
+      }
+     ]
+    },
+    {
+     "word": "football",
+     "pos": "noun",
+     "ipa": "ˈfʊtˌbɔl",
+     "meaningVi": "bóng bầu dục (Mỹ); bóng đá (nước khác)",
+     "noteVi": "Ở Mỹ, football là bóng bầu dục; bóng đá gọi là soccer.",
+     "examples": [
+      {
+       "en": "We play football on Sunday.",
+       "vi": "Chúng tôi chơi bóng bầu dục vào Chủ nhật."
+      },
+      {
+       "en": "My son loves football.",
+       "vi": "Con trai tôi rất thích bóng bầu dục."
+      }
+     ]
+    },
+    {
+     "word": "player",
+     "pos": "noun",
+     "ipa": "ˈpleɪɝ",
+     "meaningVi": "người chơi, cầu thủ",
+     "noteVi": "Người chơi một môn thể thao, trò chơi hoặc nhạc cụ.",
+     "examples": [
+      {
+       "en": "You're a very good tennis player.",
+       "vi": "Bạn là một người chơi quần vợt giỏi."
+      },
+      {
+       "en": "Bill is a baseball player.",
+       "vi": "Bill là một cầu thủ bóng chày."
+      }
+     ]
+    },
+    {
+     "word": "camera",
+     "pos": "noun",
+     "ipa": "ˈkæmɝə",
+     "meaningVi": "máy ảnh",
+     "noteVi": "Ngày nay nhiều người dùng điện thoại để chụp ảnh.",
+     "examples": [
+      {
+       "en": "Don't forget to bring a camera.",
+       "vi": "Đừng quên đem theo máy ảnh."
+      },
+      {
+       "en": "This camera is very expensive.",
+       "vi": "Cái máy ảnh này rất đắt."
+      }
+     ]
+    },
+    {
+     "word": "basketball",
+     "pos": "noun",
+     "ipa": "ˈbæskətˌbɔl",
+     "meaningVi": "bóng rổ",
+     "noteVi": "Dùng với play: play basketball.",
+     "examples": [
+      {
+       "en": "Soccer and basketball are popular sports.",
+       "vi": "Bóng đá và bóng rổ là những môn thể thao phổ biến."
+      }
+     ]
+    },
+    {
+     "word": "painting",
+     "pos": "noun",
+     "ipa": "ˈpeɪntɪŋ",
+     "meaningVi": "bức tranh, bức họa",
+     "noteVi": "Danh từ đếm được: a painting, two paintings.",
+     "examples": [
+      {
+       "en": "That's a very beautiful painting.",
+       "vi": "Đó là một bức tranh rất đẹp."
+      },
+      {
+       "en": "How old is that painting?",
+       "vi": "Bức họa này bao nhiêu năm rồi?"
+      }
+     ]
+    },
+    {
+     "word": "photo",
+     "pos": "noun",
+     "ipa": "ˈfoʊˌtoʊ",
+     "meaningVi": "bức ảnh",
+     "noteVi": "Viết tắt của \"photograph\"; \"take a photo\" là chụp ảnh.",
+     "examples": [
+      {
+       "en": "Please do not take photos here.",
+       "vi": "Đề nghị không chụp ảnh ở đây."
+      },
+      {
+       "en": "Is that a recent photo?",
+       "vi": "Nó có phải là tấm hình mới chụp không?"
+      }
+     ]
+    },
+    {
+     "word": "camp",
+     "pos": "noun",
+     "ipa": "kæmp",
+     "meaningVi": "trại, khu cắm trại",
+     "noteVi": "\"Go camping\" là đi cắm trại; \"camp\" là nơi ở tạm ngoài trời.",
+     "examples": [
+      {
+       "en": "We slept at a summer camp.",
+       "vi": "Chúng tôi ngủ ở một trại hè."
+      },
+      {
+       "en": "The kids went to camp this summer.",
+       "vi": "Bọn trẻ đi trại hè mùa này."
+      }
+     ]
+    },
+    {
+     "word": "dancing",
+     "pos": "noun",
+     "ipa": "ˈdænsɪŋ",
+     "meaningVi": "việc nhảy, môn nhảy",
+     "noteVi": "Dạng '-ing' dùng như danh từ, ví dụ 'I like dancing'.",
+     "examples": [
+      {
+       "en": "They say they actually enjoy dancing.",
+       "vi": "Họ nói họ thực sự thích nhảy."
+      },
+      {
+       "en": "I like dancing.",
+       "vi": "Tôi thích nhảy múa."
+      }
+     ]
+    },
+    {
+     "word": "soccer",
+     "pos": "noun",
+     "ipa": "ˈsɑkɝ",
+     "meaningVi": "bóng đá (soccer)",
+     "noteVi": "Người Mỹ gọi bóng đá là \"soccer\".",
+     "examples": [
+      {
+       "en": "Soccer and basketball are popular sports.",
+       "vi": "Bóng đá và bóng rổ là những môn thể thao phổ biến."
+      },
+      {
+       "en": "The boys are playing soccer.",
+       "vi": "Các cậu bé đang chơi bóng đá."
+      }
+     ]
+    },
+    {
+     "word": "ball",
+     "pos": "noun",
+     "ipa": "bɔl",
+     "meaningVi": "quả bóng",
+     "noteVi": "Dùng cho nhiều môn thể thao.",
+     "examples": [
+      {
+       "en": "The boy kicked the ball.",
+       "vi": "Cậu bé đã đá quả bóng."
+      },
+      {
+       "en": "The ball rolled under the sofa.",
+       "vi": "Quả bóng lăn xuống gầm cái ghế sofa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "title": "Bài 4",
+   "cards": [
+    {
+     "word": "video",
+     "pos": "noun",
+     "ipa": "ˈvɪdioʊ",
+     "meaningVi": "video",
+     "examples": [
+      {
+       "en": "I recorded this video yesterday.",
+       "vi": "Tôi đã ghi lại video này hôm qua."
+      },
+      {
+       "en": "He's good at playing video games.",
+       "vi": "Anh ấy giỏi chơi trò chơi điện tử."
+      }
+     ]
+    },
+    {
+     "word": "pool",
+     "pos": "noun",
+     "ipa": "pul",
+     "meaningVi": "bể bơi",
+     "noteVi": "\"A swimming pool\" cũng là bể bơi.",
+     "examples": [
+      {
+       "en": "That pool really looks inviting.",
+       "vi": "Bể bơi đó nhìn rất hấp dẫn."
+      },
+      {
+       "en": "Thursday, we will go to a swimming pool.",
+       "vi": "Thứ Năm, chúng tôi sẽ đi đến bể bơi."
+      }
+     ]
+    },
+    {
+     "word": "television",
+     "pos": "noun",
+     "ipa": "ˈtɛləˌvɪʒən",
+     "meaningVi": "ti vi",
+     "noteVi": "Nói turn off the television (tắt ti vi).",
+     "examples": [
+      {
+       "en": "I'm reading. Turn the television off.",
+       "vi": "Tôi đang đọc sách. Tắt tivi đi."
+      },
+      {
+       "en": "That television is both big and expensive.",
+       "vi": "Máy thu hình này vừa to vừa đắt tiền."
+      }
+     ]
+    },
+    {
+     "word": "toy",
+     "pos": "noun",
+     "ipa": "tɔɪ",
+     "meaningVi": "đồ chơi",
+     "examples": [
+      {
+       "en": "His younger brother has a lot of toys.",
+       "vi": "Em trai anh ấy có rất nhiều đồ chơi."
+      },
+      {
+       "en": "Tom is playing with his toys.",
+       "vi": "Tom đang chơi với đồ chơi của mình."
+      }
+     ]
+    },
+    {
+     "word": "club",
+     "pos": "noun",
+     "ipa": "klʌb",
+     "meaningVi": "câu lạc bộ",
+     "examples": [
+      {
+       "en": "Which club do you belong to?",
+       "vi": "Bạn ở trong câu lạc bộ nào vậy?"
+      },
+      {
+       "en": "I am in a club.",
+       "vi": "Tôi tham gia một câu lạc bộ."
+      }
+     ]
+    },
+    {
+     "word": "match",
+     "pos": "noun",
+     "ipa": "mætʃ",
+     "meaningVi": "trận đấu; que diêm",
+     "noteVi": "Nghĩa phổ biến là trận đấu thể thao. Nghĩa que diêm cũng gặp.",
+     "examples": [
+      {
+       "en": "Our team lost all its matches.",
+       "vi": "Đội chúng tôi đã thua hết mọi trận."
+      },
+      {
+       "en": "We use matches to light fires.",
+       "vi": "Chúng ta dùng diêm để thắp lửa."
+      }
+     ]
+    },
+    {
+     "word": "exercise",
+     "pos": "verb",
+     "ipa": "ˈɛksɝˌsaɪz",
+     "meaningVi": "tập thể dục",
+     "noteVi": "Thường nói: exercise every day (tập thể dục mỗi ngày).",
+     "examples": [
+      {
+       "en": "He often exercises on the weekend.",
+       "vi": "Anh ấy hay tập thể dục vào cuối tuần."
+      },
+      {
+       "en": "She exercises three times a week.",
+       "vi": "Cô ấy tập thể dục ba lần một tuần."
+      }
+     ]
+    },
+    {
+     "word": "art",
+     "pos": "noun",
+     "ipa": "ɑrt",
+     "meaningVi": "nghệ thuật; tác phẩm nghệ thuật",
+     "examples": [
+      {
+       "en": "He's not interested in art.",
+       "vi": "Anh ấy không hứng thú với nghệ thuật."
+      },
+      {
+       "en": "Great art makes people feel something.",
+       "vi": "Nghệ thuật tuyệt vời khiến cho con người ta cảm nhận được điều gì đó."
+      }
+     ]
+    },
+    {
+     "word": "band",
+     "pos": "noun",
+     "ipa": "bænd",
+     "meaningVi": "ban nhạc",
+     "noteVi": "Nhóm người cùng chơi nhạc.",
+     "examples": [
+      {
+       "en": "He plays in the school band.",
+       "vi": "Anh ấy chơi trong ban nhạc của trường."
+      },
+      {
+       "en": "I can hear a band playing.",
+       "vi": "Tôi nghe thấy một ban nhạc đang chơi."
+      }
+     ]
+    },
+    {
+     "word": "coach",
+     "pos": "noun",
+     "ipa": "koʊtʃ",
+     "meaningVi": "huấn luyện viên (thể thao)",
+     "noteVi": "'Coach' còn nghĩa là toa tàu hoặc xe khách.",
+     "examples": [
+      {
+       "en": "My coach is very nice.",
+       "vi": "Huấn luyện viên của tôi rất tốt bụng."
+      },
+      {
+       "en": "A good coach trains this team.",
+       "vi": "Một huấn luyện viên giỏi huấn luyện đội này."
+      }
+     ]
+    },
+    {
+     "word": "celebrate",
+     "pos": "verb",
+     "ipa": "ˈsɛləˌbreɪt",
+     "meaningVi": "ăn mừng, kỷ niệm",
+     "noteVi": "Danh từ là \"celebration\" (buổi ăn mừng).",
+     "examples": [
+      {
+       "en": "The children are celebrating the boy's birthday.",
+       "vi": "Bọn trẻ đang ăn mừng sinh nhật của cậu bé."
+      },
+      {
+       "en": "I thought we should start celebrating.",
+       "vi": "Tôi nghĩ chúng ta nên bắt đầu ăn mừng."
+      }
+     ]
+    },
+    {
+     "word": "fan",
+     "pos": "noun",
+     "ipa": "fæn",
+     "meaningVi": "cái quạt; người hâm mộ",
+     "noteVi": "Fan có hai nghĩa: quạt (máy) và người hâm mộ.",
+     "examples": [
+      {
+       "en": "Turn on the fan.",
+       "vi": "Bật quạt lên."
+      },
+      {
+       "en": "I'm a baseball fan.",
+       "vi": "Tôi là một người hâm mộ bóng chày."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "title": "Bài 5",
+   "cards": [
+    {
+     "word": "hobby",
+     "pos": "noun",
+     "ipa": "ˈhɑbi",
+     "meaningVi": "sở thích",
+     "noteVi": "Việc bạn thích làm lúc rảnh rỗi.",
+     "examples": [
+      {
+       "en": "Drawing is one of my hobbies.",
+       "vi": "Vẽ vời là một trong số những sở thích của tôi."
+      },
+      {
+       "en": "My hobby is collecting old coins.",
+       "vi": "Sở thích của tôi là sưu tập những đồng xu cổ."
+      }
+     ]
+    },
+    {
+     "word": "magazine",
+     "pos": "noun",
+     "ipa": "ˈmæɡəˌzin",
+     "meaningVi": "tạp chí",
+     "examples": [
+      {
+       "en": "There are a few magazines on the coffee table.",
+       "vi": "Có vài quyển tạp chí trên cái bàn uống cafe đó."
+      },
+      {
+       "en": "Where can I buy that magazine?",
+       "vi": "Tôi có thể mua cuốn tạp chí đó ở đâu?"
+      }
+     ]
+    },
+    {
+     "word": "picnic",
+     "pos": "noun",
+     "ipa": "ˈpɪkˌnɪk",
+     "meaningVi": "buổi dã ngoại",
+     "noteVi": "\"Go on a picnic\" là đi dã ngoại.",
+     "examples": [
+      {
+       "en": "Tom went on a picnic.",
+       "vi": "Tom đi dã ngoại."
+      },
+      {
+       "en": "It's ideal weather for a picnic.",
+       "vi": "Thời tiết này rất lý tưởng để đi dã ngoại."
+      }
+     ]
+    },
+    {
+     "word": "collect",
+     "pos": "verb",
+     "ipa": "kəˈlɛkt",
+     "meaningVi": "sưu tầm, thu thập",
+     "examples": [
+      {
+       "en": "I decided to collect stamps.",
+       "vi": "Tôi đã quyết định sưu tầm tem."
+      },
+      {
+       "en": "I collect coins.",
+       "vi": "Tôi sưu tầm tiền xu."
+      }
+     ]
+    },
+    {
+     "word": "drum",
+     "pos": "noun",
+     "ipa": "drʌm",
+     "meaningVi": "cái trống",
+     "examples": [
+      {
+       "en": "Kids like to hit the drum.",
+       "vi": "Trẻ em thích đánh trống."
+      },
+      {
+       "en": "I have a drum.",
+       "vi": "Tôi có một cái trống."
+      }
+     ]
+    },
+    {
+     "word": "theater",
+     "pos": "noun",
+     "ipa": "ˈθiətɝ",
+     "meaningVi": "rạp hát; rạp chiếu phim",
+     "noteVi": "Nói in the theater (trong rạp).",
+     "examples": [
+      {
+       "en": "There was a large audience in the theater.",
+       "vi": "Có một lượng lớn khán giả tại rạp chiếu phim."
+      },
+      {
+       "en": "I was at a movie theater.",
+       "vi": "Tôi đã ở rạp chiếu phim."
+      }
+     ]
+    },
+    {
+     "word": "cinema",
+     "pos": "noun",
+     "ipa": "ˈsɪnəmə",
+     "meaningVi": "rạp chiếu phim",
+     "noteVi": "Người Mỹ thường nói \"movie theater\"; \"cinema\" phổ biến hơn ở Anh-Anh.",
+     "examples": [
+      {
+       "en": "We're going to the cinema tomorrow.",
+       "vi": "Ngày mai chúng ta sẽ đi ra rạp chiếu phim."
+      },
+      {
+       "en": "I'm going to the cinema to watch a movie.",
+       "vi": "Tôi đang đi đến rạp chiếu phim để xem một bộ phim."
+      }
+     ]
+    },
+    {
+     "word": "doll",
+     "pos": "noun",
+     "ipa": "dɑl",
+     "meaningVi": "búp bê",
+     "examples": [
+      {
+       "en": "Mary is playing with her dolls.",
+       "vi": "Mary đang chơi với búp bê."
+      },
+      {
+       "en": "This doll is pretty.",
+       "vi": "Con búp bê này đẹp."
+      }
+     ]
+    },
+    {
+     "word": "event",
+     "pos": "noun",
+     "ipa": "iˈvɛnt",
+     "meaningVi": "sự kiện",
+     "noteVi": "Sự kiện lớn hoặc nhỏ, ví dụ buổi hòa nhạc hay bữa tiệc.",
+     "examples": [
+      {
+       "en": "The film is based on real events.",
+       "vi": "Bộ phim dựa trên những sự kiện có thật."
+      },
+      {
+       "en": "The event was very well planned.",
+       "vi": "Sự kiện được lên kế hoạch rất tốt."
+      }
+     ]
+    },
+    {
+     "word": "album",
+     "pos": "noun",
+     "ipa": "ˈælbəm",
+     "meaningVi": "cuốn album (ảnh, nhạc)",
+     "examples": [
+      {
+       "en": "She gave me an album as a birthday present.",
+       "vi": "Cô ấy đã tặng tôi một cuốn album làm quà sinh nhật."
+      },
+      {
+       "en": "Please show me your stamp album.",
+       "vi": "Hãy cho tôi xem cuốn album tem của bạn."
+      }
+     ]
+    },
+    {
+     "word": "volleyball",
+     "pos": "noun",
+     "ipa": "ˈvɑliˌbɔl",
+     "meaningVi": "bóng chuyền",
+     "examples": [
+      {
+       "en": "Who wants to play volleyball?",
+       "vi": "Ai muốn chơi bóng chuyền nào?"
+      },
+      {
+       "en": "Which are you better at, baseball or volleyball?",
+       "vi": "Bạn giỏi môn nào hơn, bóng chày hay bóng chuyền?"
+      }
+     ]
+    },
+    {
+     "word": "contest",
+     "pos": "noun",
+     "ipa": "ˈkɑntɛst",
+     "meaningVi": "cuộc thi",
+     "noteVi": "Đi với 'take part in' (tham gia).",
+     "examples": [
+      {
+       "en": "Did you enter the singing contest?",
+       "vi": "Bạn có đăng ký cuộc thi hát không?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 6,
+   "title": "Bài 6",
+   "cards": [
+    {
+     "word": "stage",
+     "pos": "noun",
+     "ipa": "steɪdʒ",
+     "meaningVi": "sân khấu",
+     "noteVi": "Nói on stage (trên sân khấu).",
+     "examples": [
+      {
+       "en": "He is standing on the stage.",
+       "vi": "Anh ấy đang đứng trên sân khấu."
+      },
+      {
+       "en": "Have you seen them on stage?",
+       "vi": "Bạn đã thấy họ trên sân khấu chưa?"
+      }
+     ]
+    },
+    {
+     "word": "pop",
+     "pos": "noun",
+     "ipa": "pɑp",
+     "meaningVi": "nhạc pop",
+     "noteVi": "Nhạc pop là dòng nhạc phổ biến; ở một số vùng nước Mỹ \"pop\" còn là nước ngọt có ga.",
+     "examples": [
+      {
+       "en": "I like pop music.",
+       "vi": "Tôi thích nhạc pop."
+      },
+      {
+       "en": "My favorite music is pop music.",
+       "vi": "Âm nhạc tôi yêu thích là nhạc pop."
+      }
+     ]
+    },
+    {
+     "word": "collection",
+     "pos": "noun",
+     "ipa": "kəˈlɛkʃən",
+     "meaningVi": "bộ sưu tập",
+     "examples": [
+      {
+       "en": "Tom showed Mary his stamp collection.",
+       "vi": "Tom cho Mary xem bộ sưu tập tem của anh ta."
+      },
+      {
+       "en": "It is a big collection.",
+       "vi": "Đó là một bộ sưu tập lớn."
+      }
+     ]
+    },
+    {
+     "word": "CD",
+     "pos": "noun",
+     "ipa": "ˌsiˈdi",
+     "meaningVi": "đĩa CD",
+     "noteVi": "Viết tắt của \"compact disc\"; số nhiều là \"CDs\".",
+     "examples": [
+      {
+       "en": "It's my CD, isn't it?",
+       "vi": "Đó là cái CD của tôi phải không?"
+      },
+      {
+       "en": "Do you have any rock CDs?",
+       "vi": "Bạn có đĩa nhạc rock nào không?"
+      }
+     ]
+    },
+    {
+     "word": "festival",
+     "pos": "noun",
+     "ipa": "ˈfɛstəvəl",
+     "meaningVi": "lễ hội",
+     "noteVi": "Thường là sự kiện vui, có nhiều người tham gia.",
+     "examples": [
+      {
+       "en": "They went to the music festival.",
+       "vi": "Họ đã đến lễ hội âm nhạc."
+      },
+      {
+       "en": "The festival was a great success.",
+       "vi": "Lễ hội đã rất thành công."
+      }
+     ]
+    },
+    {
+     "word": "activity",
+     "pos": "noun",
+     "ipa": "ækˈtɪvəti",
+     "meaningVi": "hoạt động",
+     "noteVi": "Có thể là hoạt động giải trí hoặc việc làm nói chung.",
+     "examples": [
+      {
+       "en": "Tomorrow I will do a new activity.",
+       "vi": "Ngày mai tôi sẽ làm một hoạt động mới."
+      },
+      {
+       "en": "We have more room for activities.",
+       "vi": "Chúng tôi có nhiều chỗ hơn cho các hoạt động."
+      }
+     ]
+    },
+    {
+     "word": "drama",
+     "pos": "noun",
+     "ipa": "ˈdrɑmə",
+     "meaningVi": "phim truyền hình, kịch",
+     "examples": [
+      {
+       "en": "I like to watch TV dramas.",
+       "vi": "Tôi thích xem phim truyền hình."
+      },
+      {
+       "en": "I belong to the drama club.",
+       "vi": "Tôi thuộc câu lạc bộ kịch."
+      }
+     ]
+    },
+    {
+     "word": "kite",
+     "pos": "noun",
+     "ipa": "kaɪt",
+     "meaningVi": "cái diều",
+     "examples": [
+      {
+       "en": "I bought a kite for you.",
+       "vi": "Tôi đã mua một cái diều cho bạn."
+      },
+      {
+       "en": "Let's fly a kite today.",
+       "vi": "Hôm nay mình thả diều nhé."
+      }
+     ]
+    },
+    {
+     "word": "celebration",
+     "pos": "noun",
+     "ipa": "ˌsɛləˈbreɪʃən",
+     "meaningVi": "buổi ăn mừng, lễ kỷ niệm",
+     "noteVi": "Động từ là \"celebrate\" (ăn mừng).",
+     "examples": [
+      {
+       "en": "Customs include food, celebrations and dancing.",
+       "vi": "Phong tục gồm đồ ăn, các lễ hội và nhảy múa."
+      },
+      {
+       "en": "Let's have a good birthday celebration!",
+       "vi": "Hãy tổ chức một bữa tiệc sinh nhật thật vui!"
+      }
+     ]
+    },
+    {
+     "word": "cartoon",
+     "pos": "noun",
+     "ipa": "kɑrˈtun",
+     "meaningVi": "phim hoạt hình",
+     "noteVi": "Phim hoạt hình; cũng có nghĩa tranh biếm họa.",
+     "examples": [
+      {
+       "en": "Our daughters like to watch this cartoon.",
+       "vi": "Con gái tôi thích xem phim hoạt hình này."
+      },
+      {
+       "en": "She watched the cartoon with me.",
+       "vi": "Cô ấy xem phim hoạt hình cùng tôi."
+      }
+     ]
+    },
+    {
+     "word": "DVD",
+     "pos": "noun",
+     "ipa": "ˌdiˌviˈdi",
+     "meaningVi": "đĩa DVD",
+     "examples": [
+      {
+       "en": "The DVD is on your desk.",
+       "vi": "Đĩa DVD ở trên bàn của bạn."
+      },
+      {
+       "en": "I watch a DVD.",
+       "vi": "Tôi xem một đĩa DVD."
+      }
+     ]
+    },
+    {
+     "word": "Olympics",
+     "pos": "noun",
+     "ipa": "oʊˈlɪmpɪks",
+     "meaningVi": "Thế vận hội",
+     "noteVi": "Luôn viết hoa. Dùng the Olympics. Winter Olympics là Thế vận hội mùa đông.",
+     "examples": [
+      {
+       "en": "Did you watch the Winter Olympics?",
+       "vi": "Bạn có xem Thế vận hội mùa đông không?"
+      }
+     ]
+    },
+    {
+     "word": "CD player",
+     "pos": "noun",
+     "ipa": "ˌsiˈdi ˈpleɪɝ",
+     "meaningVi": "máy đọc đĩa CD",
+     "noteVi": "Hai từ viết rời: \"CD player\".",
+     "examples": [
+      {
+       "en": "Put the CD in the CD player.",
+       "vi": "Hãy cho đĩa CD vào máy đọc đĩa."
+      },
+      {
+       "en": "My CD player doesn't work.",
+       "vi": "Máy đọc đĩa CD của tôi không hoạt động."
+      }
+     ]
+    },
+    {
+     "word": "swimming pool",
+     "pos": "noun",
+     "ipa": "ˈswɪmɪŋ pul",
+     "meaningVi": "bể bơi",
+     "noteVi": "Danh từ ghép: swimming pool.",
+     "examples": [
+      {
+       "en": "The swimming pool is open today.",
+       "vi": "Bể bơi hôm nay mở cửa."
+      },
+      {
+       "en": "There is a swimming pool here.",
+       "vi": "Ở đây có một bể bơi."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

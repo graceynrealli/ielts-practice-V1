@@ -1,0 +1,1087 @@
+{
+ "deck": {
+  "id": "a1-time",
+  "level": "A1",
+  "title": "Thời gian",
+  "order": 10
+ },
+ "lessons": [
+  {
+   "order": 1,
+   "title": "Bài 1",
+   "cards": [
+    {
+     "word": "time",
+     "pos": "noun",
+     "ipa": "taɪm",
+     "meaningVi": "thời gian; giờ (trên đồng hồ)",
+     "examples": [
+      {
+       "en": "I wish we had more time.",
+       "vi": "Tôi ước gì chúng ta có thêm thời gian."
+      },
+      {
+       "en": "What time is it?",
+       "vi": "Mấy giờ rồi?"
+      }
+     ]
+    },
+    {
+     "word": "just",
+     "pos": "adverb",
+     "ipa": "dʒʌst",
+     "meaningVi": "vừa mới; chỉ",
+     "noteVi": "Just có hai nghĩa chính: vừa mới và chỉ.",
+     "examples": [
+      {
+       "en": "I just feel a little dizzy.",
+       "vi": "Tôi chỉ thấy hơi chóng mặt một tí."
+      },
+      {
+       "en": "I just got home.",
+       "vi": "Tôi vừa mới về nhà."
+      }
+     ]
+    },
+    {
+     "word": "now",
+     "pos": "adverb",
+     "ipa": "naʊ",
+     "meaningVi": "bây giờ; hiện nay",
+     "noteVi": "Dùng now hoặc right now để nói lúc này.",
+     "examples": [
+      {
+       "en": "He's in the hospital right now.",
+       "vi": "Hiện tại, anh ấy đang ở trong bệnh viện."
+      },
+      {
+       "en": "You must not do it now.",
+       "vi": "Bạn không được làm điều đó bây giờ."
+      }
+     ]
+    },
+    {
+     "word": "today",
+     "pos": "adverb",
+     "ipa": "təˈdeɪ",
+     "meaningVi": "hôm nay (trạng từ)",
+     "examples": [
+      {
+       "en": "I'll stay in the house today.",
+       "vi": "Hôm nay tôi sẽ ở nhà."
+      },
+      {
+       "en": "How are you today?",
+       "vi": "Hôm nay bạn khỏe không?"
+      }
+     ]
+    },
+    {
+     "word": "day",
+     "pos": "noun",
+     "ipa": "deɪ",
+     "meaningVi": "ngày",
+     "noteVi": "'A day' và 'every day' đều nghĩa là mỗi ngày.",
+     "examples": [
+      {
+       "en": "Do you come here every day?",
+       "vi": "Bạn có đến đây mỗi ngày không?"
+      },
+      {
+       "en": "They work eight hours a day.",
+       "vi": "Họ làm việc tám giờ mỗi ngày."
+      }
+     ]
+    },
+    {
+     "word": "always",
+     "pos": "adverb",
+     "ipa": "ˈɔlˌweɪz",
+     "meaningVi": "luôn luôn",
+     "noteVi": "Đứng trước động từ thường: always works.",
+     "examples": [
+      {
+       "en": "The train is always on time.",
+       "vi": "Chiếc xe lửa này luôn luôn đúng giờ."
+      },
+      {
+       "en": "The king always wears a crown.",
+       "vi": "Vị vua đó lúc nào cũng đeo một chiếc vương miện."
+      }
+     ]
+    },
+    {
+     "word": "tomorrow",
+     "pos": "adverb",
+     "ipa": "təˈmɑˌroʊ",
+     "meaningVi": "ngày mai (trạng từ)",
+     "examples": [
+      {
+       "en": "Are you going to school tomorrow?",
+       "vi": "Ngày mai bạn có định đến trường không?"
+      },
+      {
+       "en": "See you tomorrow.",
+       "vi": "Hẹn gặp lại ngày mai."
+      }
+     ]
+    },
+    {
+     "word": "plan",
+     "pos": "noun",
+     "ipa": "plæn",
+     "meaningVi": "kế hoạch",
+     "noteVi": "Danh từ; \"make a plan\" là lập kế hoạch.",
+     "examples": [
+      {
+       "en": "Few people know about the plan.",
+       "vi": "Ít người biết về kế hoạch này."
+      },
+      {
+       "en": "What's your plan for tonight?",
+       "vi": "Tối nay bạn có kế hoạch gì?"
+      }
+     ]
+    },
+    {
+     "word": "late",
+     "pos": "adjective",
+     "ipa": "leɪt",
+     "meaningVi": "muộn; trễ",
+     "examples": [
+      {
+       "en": "You won't be late, will you?",
+       "vi": "Anh sẽ không bị muộn, có phải không?"
+      },
+      {
+       "en": "Sorry, I am late.",
+       "vi": "Xin lỗi, tôi đến muộn."
+      }
+     ]
+    },
+    {
+     "word": "late",
+     "pos": "adverb",
+     "ipa": "leɪt",
+     "meaningVi": "muộn",
+     "examples": [
+      {
+       "en": "What keeps you up so late?",
+       "vi": "Bạn làm gì mà thức khuya quá vậy?"
+      },
+      {
+       "en": "We went to bed late.",
+       "vi": "Chúng tôi đi ngủ muộn."
+      }
+     ]
+    },
+    {
+     "word": "year",
+     "pos": "noun",
+     "ipa": "jɪr",
+     "meaningVi": "năm",
+     "examples": [
+      {
+       "en": "I live here for one year.",
+       "vi": "Tôi sống ở đây một năm."
+      },
+      {
+       "en": "Happy New Year!",
+       "vi": "Chúc mừng năm mới!"
+      }
+     ]
+    },
+    {
+     "word": "before",
+     "pos": "adverb",
+     "ipa": "ˌbiˈfɔr",
+     "meaningVi": "trước đây; trước đó",
+     "noteVi": "Dùng cuối câu hoặc sau động từ.",
+     "examples": [
+      {
+       "en": "I've never actually been here before.",
+       "vi": "Tôi chưa bao giờ đến đây trước đây."
+      },
+      {
+       "en": "I saw this movie before.",
+       "vi": "Tôi đã xem phim này trước đây."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "title": "Bài 2",
+   "cards": [
+    {
+     "word": "before",
+     "pos": "preposition",
+     "ipa": "ˌbiˈfɔr",
+     "meaningVi": "trước (thời điểm)",
+     "noteVi": "before + sự việc hoặc giờ: before dark.",
+     "examples": [
+      {
+       "en": "I reached the village before dark.",
+       "vi": "Tôi đã về đến ngôi làng trước khi trời tối."
+      },
+      {
+       "en": "She took a walk before breakfast.",
+       "vi": "Cô ấy đã đi dạo trước bữa sáng."
+      }
+     ]
+    },
+    {
+     "word": "yet",
+     "pos": "adverb",
+     "ipa": "jɛt",
+     "meaningVi": "chưa; vẫn chưa",
+     "noteVi": "Dùng trong câu hỏi và câu phủ định.",
+     "examples": [
+      {
+       "en": "Are you ready yet?",
+       "vi": "Bạn đã sẵn sàng chưa?"
+      },
+      {
+       "en": "I am not ready yet.",
+       "vi": "Tôi vẫn chưa sẵn sàng."
+      }
+     ]
+    },
+    {
+     "word": "night",
+     "pos": "noun",
+     "ipa": "naɪt",
+     "meaningVi": "ban đêm; buổi tối",
+     "noteVi": "Dùng at night (vào ban đêm), last night (tối qua), tonight (tối nay).",
+     "examples": [
+      {
+       "en": "Stars can be seen at night.",
+       "vi": "Những ngôi sao có thể nhìn thấy vào buổi tối."
+      },
+      {
+       "en": "Good night!",
+       "vi": "Chúc ngủ ngon!"
+      }
+     ]
+    },
+    {
+     "word": "yesterday",
+     "pos": "adverb",
+     "ipa": "ˈjɛstɝˌdeɪ",
+     "meaningVi": "hôm qua",
+     "examples": [
+      {
+       "en": "I went home yesterday.",
+       "vi": "Hôm qua tôi về nhà."
+      },
+      {
+       "en": "Yesterday was very hot.",
+       "vi": "Hôm qua trời rất nóng."
+      }
+     ]
+    },
+    {
+     "word": "May",
+     "pos": "noun",
+     "ipa": "meɪ",
+     "meaningVi": "tháng Năm",
+     "noteVi": "Luôn viết hoa. Dùng in May để nói vào tháng Năm. Khác với may ở dòng trên.",
+     "examples": [
+      {
+       "en": "My birthday is in May.",
+       "vi": "Sinh nhật tôi vào tháng Năm."
+      },
+      {
+       "en": "May comes after April.",
+       "vi": "Tháng Năm đến sau tháng Tư."
+      }
+     ]
+    },
+    {
+     "word": "watch",
+     "pos": "noun",
+     "ipa": "wɑtʃ",
+     "meaningVi": "đồng hồ đeo tay",
+     "examples": [
+      {
+       "en": "Does somebody here own this watch?",
+       "vi": "Cái đồng hồ này có thuộc về ai ở đây không?"
+      },
+      {
+       "en": "My watch is new.",
+       "vi": "Đồng hồ của tôi mới."
+      }
+     ]
+    },
+    {
+     "word": "early",
+     "pos": "adverb",
+     "ipa": "ˈɝli",
+     "meaningVi": "sớm",
+     "noteVi": "Trái nghĩa với late (muộn).",
+     "examples": [
+      {
+       "en": "Remind him to come home early.",
+       "vi": "Nhắc anh ấy về nhà sớm nhé."
+      },
+      {
+       "en": "Get up early in the morning.",
+       "vi": "Hãy dậy sớm vào buổi sáng."
+      }
+     ]
+    },
+    {
+     "word": "soon",
+     "pos": "adverb",
+     "ipa": "sun",
+     "meaningVi": "sớm; chẳng bao lâu nữa",
+     "noteVi": "Dùng cho việc sắp xảy ra.",
+     "examples": [
+      {
+       "en": "I will be back soon.",
+       "vi": "Tôi sẽ quay lại sớm."
+      },
+      {
+       "en": "It's going to be spring soon.",
+       "vi": "Sắp đến xuân rồi."
+      }
+     ]
+    },
+    {
+     "word": "after",
+     "pos": "preposition",
+     "ipa": "ˈæftɝ",
+     "meaningVi": "sau",
+     "noteVi": "Chỉ thời gian hoặc vị trí phía sau.",
+     "examples": [
+      {
+       "en": "Turn right after the traffic lights.",
+       "vi": "Rẽ phải ngay sau đèn giao thông."
+      },
+      {
+       "en": "We eat dinner after work.",
+       "vi": "Chúng tôi ăn tối sau giờ làm."
+      }
+     ]
+    },
+    {
+     "word": "week",
+     "pos": "noun",
+     "ipa": "wik",
+     "meaningVi": "tuần",
+     "examples": [
+      {
+       "en": "I've been very busy this week.",
+       "vi": "Tuần này tôi rất bận."
+      },
+      {
+       "en": "She exercises three times a week.",
+       "vi": "Cô ấy tập thể dục ba lần một tuần."
+      }
+     ]
+    },
+    {
+     "word": "morning",
+     "pos": "noun",
+     "ipa": "ˈmɔrnɪŋ",
+     "meaningVi": "buổi sáng",
+     "noteVi": "Dùng in the morning (vào buổi sáng), this morning (sáng nay).",
+     "examples": [
+      {
+       "en": "It's eight o'clock in the morning.",
+       "vi": "Bây giờ là 8 giờ sáng."
+      },
+      {
+       "en": "Get up early in the morning.",
+       "vi": "Hãy dậy sớm vào buổi sáng."
+      }
+     ]
+    },
+    {
+     "word": "hour",
+     "pos": "noun",
+     "ipa": "ˈaʊɝ",
+     "meaningVi": "giờ (60 phút)",
+     "noteVi": "Đơn vị thời gian, 60 phút.",
+     "examples": [
+      {
+       "en": "I'll be back within two hours.",
+       "vi": "Mình sẽ quay lại trong vòng 2 tiếng."
+      },
+      {
+       "en": "They work eight hours a day.",
+       "vi": "Họ làm việc tám giờ một ngày."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "title": "Bài 3",
+   "cards": [
+    {
+     "word": "Monday",
+     "pos": "noun",
+     "ipa": "ˈmʌnˌdeɪ",
+     "meaningVi": "thứ Hai",
+     "noteVi": "Luôn viết hoa. Dùng on Monday để nói vào thứ Hai.",
+     "examples": [
+      {
+       "en": "Will you be here on Monday?",
+       "vi": "Bạn sẽ ở đây vào thứ Hai chứ?"
+      },
+      {
+       "en": "We're open every day but Monday.",
+       "vi": "Chúng tôi mở cửa hằng ngày, trừ thứ Hai ra."
+      }
+     ]
+    },
+    {
+     "word": "tonight",
+     "pos": "adverb",
+     "ipa": "təˈnaɪt",
+     "meaningVi": "tối nay",
+     "examples": [
+      {
+       "en": "I'm going to sleep here tonight.",
+       "vi": "Tôi sẽ ngủ ở đây tối nay."
+      },
+      {
+       "en": "I'll be home around eight tonight.",
+       "vi": "tôi sẽ về nhà vào khoảng tám giờ tối nay"
+      }
+     ]
+    },
+    {
+     "word": "minute",
+     "pos": "noun",
+     "ipa": "ˈmɪnət",
+     "meaningVi": "phút",
+     "noteVi": "Số nhiều thêm -s: ten minutes là mười phút.",
+     "examples": [
+      {
+       "en": "She thought for a few minutes.",
+       "vi": "Cô ấy suy nghĩ một lúc."
+      },
+      {
+       "en": "The train leaves in ten minutes.",
+       "vi": "Tàu sẽ rời đi trong 10 phút nữa."
+      }
+     ]
+    },
+    {
+     "word": "until",
+     "pos": "preposition",
+     "ipa": "ənˈtɪl",
+     "meaningVi": "cho đến",
+     "examples": [
+      {
+       "en": "I can hardly wait until tomorrow.",
+       "vi": "Tôi mong đợi đến ngày mai quá."
+      },
+      {
+       "en": "Open until nine.",
+       "vi": "Mở cửa đến chín giờ."
+      }
+     ]
+    },
+    {
+     "word": "usually",
+     "pos": "adverb",
+     "ipa": "ˈjuʒəli",
+     "meaningVi": "thường; thường xuyên",
+     "examples": [
+      {
+       "en": "I usually wake up at six.",
+       "vi": "Tôi thường thức dậy lúc 6 giờ."
+      },
+      {
+       "en": "I usually eat lunch by myself.",
+       "vi": "Tôi thường xuyên ăn trưa một mình."
+      }
+     ]
+    },
+    {
+     "word": "end",
+     "pos": "noun",
+     "ipa": "ɛnd",
+     "meaningVi": "phần cuối, sự kết thúc",
+     "noteVi": "Thường gặp: at the end of (vào cuối).",
+     "examples": [
+      {
+       "en": "The end of the movie is sad.",
+       "vi": "Phần cuối của bộ phim buồn."
+      },
+      {
+       "en": "At the end, we go home.",
+       "vi": "Cuối cùng, chúng tôi về nhà."
+      }
+     ]
+    },
+    {
+     "word": "afternoon",
+     "pos": "noun",
+     "ipa": "ˌæftɝˈnun",
+     "meaningVi": "buổi chiều",
+     "noteVi": "in the afternoon: vào buổi chiều.",
+     "examples": [
+      {
+       "en": "It's two o'clock in the afternoon.",
+       "vi": "Bây giờ là hai giờ chiều."
+      },
+      {
+       "en": "We'll meet again this afternoon.",
+       "vi": "Chúng ta sẽ gặp lại nhau vào chiều nay."
+      }
+     ]
+    },
+    {
+     "word": "later",
+     "pos": "adverb",
+     "ipa": "ˈleɪtɝ",
+     "meaningVi": "sau; lát nữa",
+     "examples": [
+      {
+       "en": "Please explain it to me later.",
+       "vi": "Xin hãy giải thích cho tôi sau."
+      },
+      {
+       "en": "See you later!",
+       "vi": "Hẹn gặp lại sau nhé!"
+      }
+     ]
+    },
+    {
+     "word": "ago",
+     "pos": "adverb",
+     "ipa": "əˈɡoʊ",
+     "meaningVi": "cách đây",
+     "noteVi": "Đứng sau khoảng thời gian: three years ago.",
+     "examples": [
+      {
+       "en": "My mother left ten minutes ago.",
+       "vi": "Mẹ tôi đã rời đi mười phút trước."
+      },
+      {
+       "en": "She met him three years ago.",
+       "vi": "Cô ấy đã gặp anh ấy cách đây ba năm."
+      }
+     ]
+    },
+    {
+     "word": "month",
+     "pos": "noun",
+     "ipa": "mʌnθ",
+     "meaningVi": "tháng",
+     "noteVi": "Dùng last month, next month, this month.",
+     "examples": [
+      {
+       "en": "In one year there are twelve months.",
+       "vi": "Một năm có mười hai tháng."
+      },
+      {
+       "en": "I didn't go to school last month.",
+       "vi": "Tháng trước tôi không đến trường."
+      }
+     ]
+    },
+    {
+     "word": "then",
+     "pos": "adverb",
+     "ipa": "ðɛn",
+     "meaningVi": "lúc đó; sau đó; rồi",
+     "noteVi": "Dùng khi kể việc theo thứ tự.",
+     "examples": [
+      {
+       "en": "I've changed my mind since then.",
+       "vi": "Kể từ đó, tôi đã thay đổi suy nghĩ của mình."
+      },
+      {
+       "en": "We ate, then we left.",
+       "vi": "Chúng tôi ăn, rồi rời đi."
+      }
+     ]
+    },
+    {
+     "word": "moment",
+     "pos": "noun",
+     "ipa": "ˈmoʊmənt",
+     "meaningVi": "lúc; khoảnh khắc",
+     "noteVi": "At the moment là lúc này, hiện tại. A moment là một lúc ngắn.",
+     "examples": [
+      {
+       "en": "At the moment, I'm not home.",
+       "vi": "Hiện tại tôi không ở nhà."
+      },
+      {
+       "en": "Can I have a moment?",
+       "vi": "Cho tôi chút thời gian được không?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "title": "Bài 4",
+   "cards": [
+    {
+     "word": "evening",
+     "pos": "noun",
+     "ipa": "ˈivnɪŋ",
+     "meaningVi": "buổi tối",
+     "noteVi": "Dùng in the evening (vào buổi tối) và this evening (tối nay).",
+     "examples": [
+      {
+       "en": "Will he be coming this evening?",
+       "vi": "Tối nay anh ấy có đến không?"
+      },
+      {
+       "en": "What did you do yesterday evening?",
+       "vi": "Tối hôm qua bạn làm gì?"
+      }
+     ]
+    },
+    {
+     "word": "weekend",
+     "pos": "noun",
+     "ipa": "ˈwiˌkɛnd",
+     "meaningVi": "cuối tuần",
+     "examples": [
+      {
+       "en": "I go skateboarding at the weekend.",
+       "vi": "Tôi đi trượt ván vào cuối tuần."
+      },
+      {
+       "en": "He often exercises on the weekend.",
+       "vi": "Anh ấy hay tập thể dục vào cuối tuần."
+      }
+     ]
+    },
+    {
+     "word": "date",
+     "pos": "noun",
+     "ipa": "deɪt",
+     "meaningVi": "ngày (tháng, năm); buổi hẹn",
+     "examples": [
+      {
+       "en": "What is today's date?",
+       "vi": "Hôm nay là ngày mấy?"
+      },
+      {
+       "en": "Are you ready for your big date?",
+       "vi": "Bạn đã sẵn sàng cho ngày hẹn hò quan trọng của mình chưa?"
+      }
+     ]
+    },
+    {
+     "word": "birthday",
+     "pos": "noun",
+     "ipa": "ˈbɝθˌdeɪ",
+     "meaningVi": "sinh nhật",
+     "noteVi": "Dùng để nói về ngày sinh nhật; lời chúc là \"Happy birthday!\".",
+     "examples": [
+      {
+       "en": "She gave me a birthday present.",
+       "vi": "Cô ấy đã tặng tôi một món quà sinh nhật."
+      },
+      {
+       "en": "Happy birthday to you!",
+       "vi": "Chúc mừng sinh nhật bạn!"
+      }
+     ]
+    },
+    {
+     "word": "past",
+     "pos": "preposition",
+     "ipa": "pæst",
+     "meaningVi": "sau (khi nói giờ), hơn",
+     "noteVi": "Khi nói giờ, \"past\" nghĩa là sau giờ: half past eleven là 11 giờ rưỡi.",
+     "examples": [
+      {
+       "en": "But it's almost half past eleven.",
+       "vi": "Nhưng mà bây giờ đã gần 11 giờ rưỡi rồi."
+      },
+      {
+       "en": "It's a quarter past five.",
+       "vi": "Bây giờ là năm giờ mười lăm."
+      }
+     ]
+    },
+    {
+     "word": "future",
+     "pos": "noun",
+     "ipa": "ˈfjutʃɝ",
+     "meaningVi": "tương lai (danh từ)",
+     "noteVi": "Hay đi với \"the future\" hoặc \"my future\".",
+     "examples": [
+      {
+       "en": "He is uncertain about his future.",
+       "vi": "Anh ấy không chắc chắn về tương lai của mình."
+      },
+      {
+       "en": "I'm not confident about the future.",
+       "vi": "Tôi không tự tin về tương lai."
+      }
+     ]
+    },
+    {
+     "word": "Sunday",
+     "pos": "noun",
+     "ipa": "ˈsʌnˌdeɪ",
+     "meaningVi": "Chủ nhật",
+     "noteVi": "Viết hoa: Sunday.",
+     "examples": [
+      {
+       "en": "I'll call on you on Sunday.",
+       "vi": "Chủ nhật tớ gọi nhé."
+      },
+      {
+       "en": "I'm never at home on Sundays.",
+       "vi": "Tôi không bao giờ ở nhà vào Chủ nhật."
+      }
+     ]
+    },
+    {
+     "word": "o'clock",
+     "pos": "adverb",
+     "ipa": "əˈklɑk",
+     "meaningVi": "giờ đúng",
+     "noteVi": "Dùng với giờ đúng, như three o'clock là 3 giờ.",
+     "examples": [
+      {
+       "en": "The movie starts at ten o'clock.",
+       "vi": "Bộ phim bắt đầu lúc 10 giờ."
+      },
+      {
+       "en": "It's two o'clock in the afternoon.",
+       "vi": "Bây giờ là hai giờ chiều."
+      }
+     ]
+    },
+    {
+     "word": "October",
+     "pos": "noun",
+     "ipa": "ɑkˈtoʊbɝ",
+     "meaningVi": "tháng Mười",
+     "noteVi": "Luôn viết hoa. Dùng in October để nói vào tháng Mười.",
+     "examples": [
+      {
+       "en": "October is over.",
+       "vi": "Tháng Mười đã qua."
+      },
+      {
+       "en": "I haven't seen Tom since October.",
+       "vi": "Tôi đã không gặp Tom kể từ tháng 10."
+      }
+     ]
+    },
+    {
+     "word": "Saturday",
+     "pos": "noun",
+     "ipa": "ˈsæˌtɪˌdeɪ",
+     "meaningVi": "thứ Bảy",
+     "examples": [
+      {
+       "en": "We play soccer every Saturday.",
+       "vi": "Chúng tôi chơi bóng đá vào mỗi thứ bảy."
+      },
+      {
+       "en": "My dad's free on Saturday.",
+       "vi": "Cha của tôi rảnh vào ngày thứ bảy."
+      }
+     ]
+    },
+    {
+     "word": "clock",
+     "pos": "noun",
+     "ipa": "klɑk",
+     "meaningVi": "đồng hồ (treo tường, để bàn)",
+     "noteVi": "Đồng hồ đeo tay là 'watch'.",
+     "examples": [
+      {
+       "en": "There is no clock in my room.",
+       "vi": "Trong phòng tôi không có đồng hồ."
+      },
+      {
+       "en": "The clock is on the wall.",
+       "vi": "Đồng hồ ở trên tường."
+      }
+     ]
+    },
+    {
+     "word": "Friday",
+     "pos": "noun",
+     "ipa": "ˈfraɪˌdeɪ",
+     "meaningVi": "thứ Sáu",
+     "noteVi": "Viết hoa chữ cái đầu; on Friday là vào thứ Sáu.",
+     "examples": [
+      {
+       "en": "The meeting is taking place on Friday.",
+       "vi": "Buổi họp sẽ diễn ra vào thứ Sáu."
+      },
+      {
+       "en": "We have a vocabulary test every Friday evening.",
+       "vi": "Chúng tôi có bài kiểm tra từ vựng vào tối thứ Sáu hằng tuần."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "title": "Bài 5",
+   "cards": [
+    {
+     "word": "due",
+     "pos": "adjective",
+     "ipa": "dju",
+     "meaningVi": "đến hạn, dự kiến",
+     "noteVi": "'Due' + thời gian là đến hạn; 'due to' là do.",
+     "examples": [
+      {
+       "en": "The homework is due next Monday.",
+       "vi": "Bài tập về nhà phải nộp vào thứ Hai tuần sau."
+      },
+      {
+       "en": "The bill is due today.",
+       "vi": "Hóa đơn đến hạn hôm nay."
+      }
+     ]
+    },
+    {
+     "word": "Thursday",
+     "pos": "noun",
+     "ipa": "ˈθɝzˌdeɪ",
+     "meaningVi": "thứ Năm",
+     "examples": [
+      {
+       "en": "It is Thursday.",
+       "vi": "Hôm nay là thứ Năm"
+      },
+      {
+       "en": "Tomorrow is Thursday.",
+       "vi": "Ngày mai là thứ Năm."
+      }
+     ]
+    },
+    {
+     "word": "Tuesday",
+     "pos": "noun",
+     "ipa": "ˈtjuzˌdeɪ",
+     "meaningVi": "thứ Ba",
+     "examples": [
+      {
+       "en": "Showers are expected on Tuesday.",
+       "vi": "Dự kiến có mưa rào vào thứ Ba."
+      },
+      {
+       "en": "Wednesday is after Tuesday.",
+       "vi": "Thứ Tư là ngày sau Thứ Ba."
+      }
+     ]
+    },
+    {
+     "word": "Wednesday",
+     "pos": "noun",
+     "ipa": "ˈwɛnzˌdeɪ",
+     "meaningVi": "thứ Tư",
+     "examples": [
+      {
+       "en": "It is Wednesday.",
+       "vi": "Hôm nay là thứ Tư."
+      },
+      {
+       "en": "Tomorrow is Wednesday.",
+       "vi": "Ngày mai là thứ Tư."
+      }
+     ]
+    },
+    {
+     "word": "April",
+     "pos": "noun",
+     "ipa": "ˈeɪprəl",
+     "meaningVi": "tháng Tư",
+     "noteVi": "Viết hoa; dùng với in: in April.",
+     "examples": [
+      {
+       "en": "He will be ten next April.",
+       "vi": "Tháng Tư tới cậu ấy sẽ tròn mười tuổi."
+      },
+      {
+       "en": "We began the work in April.",
+       "vi": "Chúng tôi bắt đầu công việc vào tháng Tư."
+      }
+     ]
+    },
+    {
+     "word": "period",
+     "pos": "noun",
+     "ipa": "ˈpɪriəd",
+     "meaningVi": "khoảng thời gian; dấu chấm câu (Mỹ)",
+     "noteVi": "Ở Mỹ \"period\" còn là dấu chấm hết câu.",
+     "examples": [
+      {
+       "en": "Ten years is a really long period of time.",
+       "vi": "Mười năm là một khoảng thời gian rất dài."
+      },
+      {
+       "en": "I stayed there for a short period.",
+       "vi": "Tôi ở đó một thời gian ngắn."
+      }
+     ]
+    },
+    {
+     "word": "March",
+     "pos": "noun",
+     "ipa": "mɑrtʃ",
+     "meaningVi": "tháng Ba",
+     "noteVi": "Luôn viết hoa. Dùng in March để nói vào tháng Ba.",
+     "examples": [
+      {
+       "en": "March is the third month of the year.",
+       "vi": "Tháng Ba là tháng thứ ba trong năm."
+      },
+      {
+       "en": "I was born in March.",
+       "vi": "Tôi sinh vào tháng Ba."
+      }
+     ]
+    },
+    {
+     "word": "January",
+     "pos": "noun",
+     "ipa": "ˈdʒænjuˌɛri",
+     "meaningVi": "tháng Một",
+     "noteVi": "Tên tháng luôn viết hoa.",
+     "examples": [
+      {
+       "en": "How many days does January have?",
+       "vi": "Tháng Một có bao nhiêu ngày?"
+      },
+      {
+       "en": "My birthday is in January.",
+       "vi": "Sinh nhật tôi vào tháng Một."
+      }
+     ]
+    },
+    {
+     "word": "June",
+     "pos": "noun",
+     "ipa": "dʒun",
+     "meaningVi": "tháng Sáu",
+     "noteVi": "Tên tháng luôn viết hoa.",
+     "examples": [
+      {
+       "en": "The school year ends in June.",
+       "vi": "Năm học này kết thúc vào tháng Sáu."
+      },
+      {
+       "en": "It rains a lot in June.",
+       "vi": "Trời mưa nhiều vào tháng Sáu."
+      }
+     ]
+    },
+    {
+     "word": "February",
+     "pos": "noun",
+     "ipa": "ˈfɛbjəˌwɛri",
+     "meaningVi": "tháng Hai",
+     "noteVi": "Viết hoa chữ cái đầu; tháng Hai có 28 ngày (năm thường).",
+     "examples": [
+      {
+       "en": "February is the coldest month of the year.",
+       "vi": "Tháng hai là tháng lạnh nhất trong năm."
+      },
+      {
+       "en": "It's very cold here in February.",
+       "vi": "Ở đây rất lạnh vào tháng Hai."
+      }
+     ]
+    },
+    {
+     "word": "July",
+     "pos": "noun",
+     "ipa": "ˌdʒuˈlaɪ",
+     "meaningVi": "tháng Bảy",
+     "noteVi": "Tên tháng luôn viết hoa.",
+     "examples": [
+      {
+       "en": "The summer vacation begins in July.",
+       "vi": "Kỳ nghỉ hè bắt đầu vào tháng Bảy."
+      },
+      {
+       "en": "We went to the beach in July.",
+       "vi": "Chúng tôi đi biển vào tháng Bảy."
+      }
+     ]
+    },
+    {
+     "word": "September",
+     "pos": "noun",
+     "ipa": "sɛpˈtɛmbɝ",
+     "meaningVi": "tháng Chín",
+     "examples": [
+      {
+       "en": "My birthday is in September.",
+       "vi": "Sinh nhật tôi vào tháng Chín."
+      },
+      {
+       "en": "It is very hot in September.",
+       "vi": "Tháng Chín trời rất nóng."
+      }
+     ]
+    },
+    {
+     "word": "August",
+     "pos": "noun",
+     "ipa": "ˈɑɡəst",
+     "meaningVi": "tháng Tám",
+     "noteVi": "Viết hoa; dùng với in: in August.",
+     "examples": [
+      {
+       "en": "My birthday is in August.",
+       "vi": "Sinh nhật tôi vào tháng Tám."
+      }
+     ]
+    },
+    {
+     "word": "December",
+     "pos": "noun",
+     "ipa": "dɪˈsɛmbɝ",
+     "meaningVi": "tháng mười hai",
+     "noteVi": "Viết hoa chữ đầu. 'In December' là vào tháng mười hai.",
+     "examples": [
+      {
+       "en": "December is the last month of a year.",
+       "vi": "Tháng mười hai là tháng cuối cùng của một năm."
+      },
+      {
+       "en": "My birthday is in December.",
+       "vi": "Sinh nhật tôi vào tháng mười hai."
+      }
+     ]
+    },
+    {
+     "word": "November",
+     "pos": "noun",
+     "ipa": "noʊˈvɛmbɝ",
+     "meaningVi": "tháng Mười Một",
+     "noteVi": "Luôn viết hoa. Dùng in November để nói vào tháng Mười Một.",
+     "examples": [
+      {
+       "en": "My birthday is in November.",
+       "vi": "Sinh nhật tôi vào tháng Mười Một."
+      },
+      {
+       "en": "It gets cold in November.",
+       "vi": "Tháng Mười Một trời trở lạnh."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

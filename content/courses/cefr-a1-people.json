@@ -1,0 +1,1464 @@
+{
+ "deck": {
+  "id": "a1-people",
+  "level": "A1",
+  "title": "Con người",
+  "order": 2
+ },
+ "lessons": [
+  {
+   "order": 1,
+   "title": "Bài 1",
+   "cards": [
+    {
+     "word": "me",
+     "pos": "pronoun",
+     "ipa": "mi",
+     "meaningVi": "tôi, tao (dạng tân ngữ)",
+     "noteVi": "Dùng sau động từ hoặc giới từ, như give me hoặc with me. Không dùng I ở vị trí này.",
+     "examples": [
+      {
+       "en": "Pass me the salt, would you?",
+       "vi": "Chuyền cho tôi lọ muối, được không?"
+      },
+      {
+       "en": "Can you help me?",
+       "vi": "Bạn có thể giúp tôi không?"
+      }
+     ]
+    },
+    {
+     "word": "we",
+     "pos": "pronoun",
+     "ipa": "wi",
+     "meaningVi": "chúng tôi; tụi tôi (chủ ngữ)",
+     "examples": [
+      {
+       "en": "We need money to do anything.",
+       "vi": "Chúng tôi làm gì cũng cần tiền."
+      },
+      {
+       "en": "We are friends.",
+       "vi": "Chúng tôi là bạn bè."
+      }
+     ]
+    },
+    {
+     "word": "us",
+     "pos": "pronoun",
+     "ipa": "ʌs",
+     "meaningVi": "chúng tôi; tụi tôi (tân ngữ)",
+     "examples": [
+      {
+       "en": "We expected him to support us.",
+       "vi": "Chúng tôi đã kỳ vọng anh ấy hỗ trợ chúng tôi."
+      },
+      {
+       "en": "This song is familiar to us.",
+       "vi": "Bài hát này quen thuộc đối với chúng tôi."
+      }
+     ]
+    },
+    {
+     "word": "who",
+     "pos": "pronoun",
+     "ipa": "hu",
+     "meaningVi": "ai (hỏi người)",
+     "noteVi": "Dùng để hỏi về người.",
+     "examples": [
+      {
+       "en": "Who is that man?",
+       "vi": "Người đàn ông kia là ai?"
+      },
+      {
+       "en": "Who is your teacher?",
+       "vi": "Giáo viên của bạn là ai?"
+      }
+     ]
+    },
+    {
+     "word": "person",
+     "pos": "noun",
+     "ipa": "ˈpɝsən",
+     "meaningVi": "người (một người)",
+     "noteVi": "Số ít của \"person\"; khi nói nhiều người dùng \"people\".",
+     "examples": [
+      {
+       "en": "He is not a bad person.",
+       "vi": "Anh ta không phải là người xấu."
+      },
+      {
+       "en": "She is a kind person.",
+       "vi": "Cô ấy là một người tốt bụng."
+      }
+     ]
+    },
+    {
+     "word": "our",
+     "pos": "determiner",
+     "ipa": "ˈaʊɝ",
+     "meaningVi": "của chúng tôi, của chúng ta",
+     "noteVi": "Đứng trước danh từ: our house (nhà của chúng tôi); đứng một mình là \"ours\".",
+     "examples": [
+      {
+       "en": "Our school is in this village.",
+       "vi": "Trường của chúng tôi ở trong làng này."
+      },
+      {
+       "en": "Our family eats dinner at seven.",
+       "vi": "Gia đình chúng tôi ăn tối lúc bảy giờ."
+      }
+     ]
+    },
+    {
+     "word": "their",
+     "pos": "determiner",
+     "ipa": "ðɛr",
+     "meaningVi": "của họ",
+     "noteVi": "Dùng trước danh từ.",
+     "examples": [
+      {
+       "en": "Their father is a taxi driver.",
+       "vi": "Cha họ là một tài xế taxi."
+      },
+      {
+       "en": "Teenagers often argue with their parents.",
+       "vi": "Thiếu niên thường cãi lại cha mẹ."
+      }
+     ]
+    },
+    {
+     "word": "people",
+     "pos": "noun",
+     "ipa": "ˈpipəl",
+     "meaningVi": "người, mọi người",
+     "noteVi": "Số nhiều của \"person\"; dùng \"people\" để nói chung về mọi người.",
+     "examples": [
+      {
+       "en": "People often complain about the weather.",
+       "vi": "Mọi người thường phàn nàn về thời tiết."
+      },
+      {
+       "en": "Why are people afraid of you?",
+       "vi": "Tại sao mọi người lại sợ cậu?"
+      }
+     ]
+    },
+    {
+     "word": "old",
+     "pos": "adjective",
+     "ipa": "oʊld",
+     "meaningVi": "già; cũ",
+     "noteVi": "Dùng để nói tuổi, như How old are you? Old cũng nghĩa là cũ.",
+     "examples": [
+      {
+       "en": "I think she's over 40 years old.",
+       "vi": "Tôi nghĩ là cô ấy đã ngoài 40 tuổi."
+      },
+      {
+       "en": "How old are you?",
+       "vi": "Bạn bao nhiêu tuổi?"
+      }
+     ]
+    },
+    {
+     "word": "child",
+     "pos": "noun",
+     "ipa": "tʃaɪld",
+     "meaningVi": "đứa trẻ",
+     "noteVi": "Số nhiều là \"children\" (không có s).",
+     "examples": [
+      {
+       "en": "How many children do you have?",
+       "vi": "Bạn có mấy người con?"
+      },
+      {
+       "en": "Children need a lot of sleep.",
+       "vi": "Trẻ em cần ngủ nhiều."
+      }
+     ]
+    },
+    {
+     "word": "everyone",
+     "pos": "pronoun",
+     "ipa": "ˈɛvriˌwʌn",
+     "meaningVi": "mọi người, ai cũng",
+     "noteVi": "Everyone giống everybody; luôn đi với động từ số ít: Everyone is happy.",
+     "examples": [
+      {
+       "en": "Everyone in her class likes her.",
+       "vi": "Ai trong lớp cũng thích cô ấy."
+      },
+      {
+       "en": "Everyone is happy today.",
+       "vi": "Hôm nay ai cũng vui."
+      }
+     ]
+    },
+    {
+     "word": "alone",
+     "pos": "adverb",
+     "ipa": "əˈloʊn",
+     "meaningVi": "một mình",
+     "noteVi": "Thường đứng sau động từ: live alone.",
+     "examples": [
+      {
+       "en": "I don't like to be alone.",
+       "vi": "Tôi không thích ở một mình đâu."
+      },
+      {
+       "en": "I can't let you go alone.",
+       "vi": "Tôi không thể để bạn đi một mình."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "title": "Bài 2",
+   "cards": [
+    {
+     "word": "anyone",
+     "pos": "pronoun",
+     "ipa": "ˈɛniˌwʌn",
+     "meaningVi": "ai đó; bất kỳ ai",
+     "noteVi": "Dùng trong câu khẳng định với nghĩa ai cũng.",
+     "examples": [
+      {
+       "en": "She promised not to tell anyone.",
+       "vi": "Cô ta đã hứa sẽ không nói cho bất kỳ ai."
+      },
+      {
+       "en": "It's not something anyone can do.",
+       "vi": "Đó không phải là điều mà ai cũng có thể làm."
+      }
+     ]
+    },
+    {
+     "word": "man",
+     "pos": "noun",
+     "ipa": "mæn",
+     "meaningVi": "người đàn ông; con người",
+     "noteVi": "Số nhiều là men. Man còn có nghĩa con người nói chung.",
+     "examples": [
+      {
+       "en": "Man first visited the moon in 1969.",
+       "vi": "Con người lần đầu tiên đến thăm mặt trăng vào năm 1969."
+      },
+      {
+       "en": "My husband is a good man.",
+       "vi": "Chồng tôi là một người đàn ông tốt."
+      }
+     ]
+    },
+    {
+     "word": "father",
+     "pos": "noun",
+     "ipa": "ˈfɑðɝ",
+     "meaningVi": "bố, cha",
+     "noteVi": "Dad là cách gọi thân mật hơn.",
+     "examples": [
+      {
+       "en": "My father came home at nine.",
+       "vi": "Bố tôi đã về nhà vào lúc 9 giờ."
+      },
+      {
+       "en": "My father is a teacher.",
+       "vi": "Bố tôi là giáo viên."
+      }
+     ]
+    },
+    {
+     "word": "Miss",
+     "pos": "noun",
+     "ipa": "mɪs",
+     "meaningVi": "cô (chưa lập gia đình)",
+     "noteVi": "Dùng Miss và họ để gọi phụ nữ chưa kết hôn. Hay gặp khi gọi giáo viên.",
+     "examples": [
+      {
+       "en": "Miss Lan is my teacher.",
+       "vi": "Cô Lan là giáo viên của tôi."
+      },
+      {
+       "en": "Good morning, Miss Smith.",
+       "vi": "Chào buổi sáng, cô Smith."
+      }
+     ]
+    },
+    {
+     "word": "someone",
+     "pos": "pronoun",
+     "ipa": "ˈsʌmˌwʌn",
+     "meaningVi": "ai đó, một người nào đó",
+     "noteVi": "Dùng khi không cần nói rõ là ai.",
+     "examples": [
+      {
+       "en": "I'm sending someone to get you.",
+       "vi": "Tôi sẽ cử người đến đón bạn."
+      },
+      {
+       "en": "Someone was trying to break in.",
+       "vi": "Ai đó đã cố gắng đột nhập vào."
+      }
+     ]
+    },
+    {
+     "word": "guy",
+     "pos": "noun",
+     "ipa": "ɡaɪ",
+     "meaningVi": "anh chàng; gã; các bạn (số nhiều)",
+     "noteVi": "\"You guys\" nghĩa là các bạn, rất thân mật.",
+     "examples": [
+      {
+       "en": "That guy is my friend",
+       "vi": "Anh chàng đó là bạn tôi."
+      },
+      {
+       "en": "Do you guys like white wine?",
+       "vi": "Các bạn có thích rượu vang trắng không?"
+      }
+     ]
+    },
+    {
+     "word": "mother",
+     "pos": "noun",
+     "ipa": "ˈmʌðɝ",
+     "meaningVi": "mẹ",
+     "noteVi": "Mother là cách nói trang trọng hơn. Thường nói mom.",
+     "examples": [
+      {
+       "en": "Is this where your mother works?",
+       "vi": "Mẹ bạn làm ở đây à?"
+      },
+      {
+       "en": "My mother is a good woman.",
+       "vi": "Mẹ tôi là một người phụ nữ tốt."
+      }
+     ]
+    },
+    {
+     "word": "young",
+     "pos": "adjective",
+     "ipa": "jʌŋ",
+     "meaningVi": "trẻ",
+     "noteVi": "Chỉ người hoặc vật còn ít tuổi.",
+     "examples": [
+      {
+       "en": "She is young.",
+       "vi": "Cô ấy còn trẻ."
+      },
+      {
+       "en": "I have a young brother.",
+       "vi": "Tôi có một em trai còn nhỏ."
+      }
+     ]
+    },
+    {
+     "word": "kid",
+     "pos": "noun",
+     "ipa": "kɪd",
+     "meaningVi": "đứa trẻ; con nít",
+     "noteVi": "Thân mật hơn child.",
+     "examples": [
+      {
+       "en": "How many kids do you have?",
+       "vi": "Bạn có mấy đứa con?"
+      },
+      {
+       "en": "The kids are playing outside.",
+       "vi": "Bọn trẻ đang chơi ngoài trời."
+      }
+     ]
+    },
+    {
+     "word": "girl",
+     "pos": "noun",
+     "ipa": "ɡɝl",
+     "meaningVi": "cô gái; bé gái",
+     "noteVi": "Chỉ con gái còn trẻ; đối nghĩa với \"boy\" (con trai).",
+     "examples": [
+      {
+       "en": "That's because you're a girl.",
+       "vi": "Đó là vì bạn là một cô gái."
+      },
+      {
+       "en": "He married a pretty girl.",
+       "vi": "Anh ấy kết hôn với một cô gái xinh xắn."
+      }
+     ]
+    },
+    {
+     "word": "everybody",
+     "pos": "pronoun",
+     "ipa": "ˈɛvriˌbɑdi",
+     "meaningVi": "mọi người, ai cũng",
+     "noteVi": "Everybody và everyone nghĩa giống nhau; luôn đi với động từ số ít.",
+     "examples": [
+      {
+       "en": "Everybody agreed with his idea.",
+       "vi": "Mọi người đều nhất trí với ý tưởng của anh ấy."
+      },
+      {
+       "en": "Everybody is here now.",
+       "vi": "Mọi người đều có mặt rồi."
+      }
+     ]
+    },
+    {
+     "word": "brother",
+     "pos": "noun",
+     "ipa": "ˈbrʌðɝ",
+     "meaningVi": "anh trai, em trai",
+     "noteVi": "\"Older brother\" là anh; \"younger brother\" là em.",
+     "examples": [
+      {
+       "en": "My little brother is watching TV.",
+       "vi": "Em trai của tôi đang xem ti vi"
+      },
+      {
+       "en": "My brother has a good memory.",
+       "vi": "Anh trai tôi có trí nhớ tốt."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "title": "Bài 3",
+   "cards": [
+    {
+     "word": "boy",
+     "pos": "noun",
+     "ipa": "bɔɪ",
+     "meaningVi": "cậu bé, con trai",
+     "noteVi": "Chỉ bé trai hoặc thiếu niên; bạn trai là \"boyfriend\".",
+     "examples": [
+      {
+       "en": "The boy took the radio apart.",
+       "vi": "Cậu bé tháo rời cái đài ra từng phần."
+      },
+      {
+       "en": "He looks like a good boy.",
+       "vi": "Cậu ấy trông như một cậu bé ngoan."
+      }
+     ]
+    },
+    {
+     "word": "anybody",
+     "pos": "pronoun",
+     "ipa": "ˈɛnibədi",
+     "meaningVi": "ai đó; bất kỳ ai",
+     "noteVi": "Dùng trong câu hỏi và câu phủ định.",
+     "examples": [
+      {
+       "en": "Does anybody have any good news?",
+       "vi": "Ai có tin gì tốt không?"
+      },
+      {
+       "en": "I haven't talked to anybody today.",
+       "vi": "Hôm nay, tôi chưa nói chuyện với ai cả."
+      }
+     ]
+    },
+    {
+     "word": "woman",
+     "pos": "noun",
+     "ipa": "ˈwʊmən",
+     "meaningVi": "người phụ nữ",
+     "examples": [
+      {
+       "en": "The woman is my aunt.",
+       "vi": "Người phụ nữ đó là dì tôi."
+      },
+      {
+       "en": "A woman is at the door.",
+       "vi": "Có một người phụ nữ ở cửa."
+      }
+     ]
+    },
+    {
+     "word": "family",
+     "pos": "noun",
+     "ipa": "ˈfæməli",
+     "meaningVi": "gia đình",
+     "noteVi": "Dùng số ít: my family is big (gia đình tôi đông người).",
+     "examples": [
+      {
+       "en": "May I ask about your family?",
+       "vi": "Tôi có thể hỏi về gia đình bạn được không?"
+      },
+      {
+       "en": "Everyone in his family is tall.",
+       "vi": "Cả nhà ảnh đều cao."
+      }
+     ]
+    },
+    {
+     "word": "parent",
+     "pos": "noun",
+     "ipa": "ˈpɛrənt",
+     "meaningVi": "bố hoặc mẹ; cha mẹ",
+     "noteVi": "Số nhiều \"parents\" nghĩa là bố mẹ (cả hai).",
+     "examples": [
+      {
+       "en": "Teenagers often argue with their parents.",
+       "vi": "Thiếu niên thường cãi lại cha mẹ."
+      },
+      {
+       "en": "You live with your parents, right?",
+       "vi": "Bạn sống với bố mẹ, đúng không?"
+      }
+     ]
+    },
+    {
+     "word": "sister",
+     "pos": "noun",
+     "ipa": "ˈsɪstɝ",
+     "meaningVi": "chị gái; em gái",
+     "examples": [
+      {
+       "en": "How many sisters do you have?",
+       "vi": "Bạn có mấy chị em gái?"
+      },
+      {
+       "en": "I don't have a younger sister.",
+       "vi": "Tôi không có em gái."
+      }
+     ]
+    },
+    {
+     "word": "son",
+     "pos": "noun",
+     "ipa": "sʌn",
+     "meaningVi": "con trai",
+     "noteVi": "Số nhiều là sons.",
+     "examples": [
+      {
+       "en": "He bought his son a camera.",
+       "vi": "Anh ấy mua cho con trai mình một chiếc máy ảnh."
+      },
+      {
+       "en": "I'll buy a watch for my son.",
+       "vi": "Tôi sẽ mua một chiếc đồng hồ cho con tôi."
+      }
+     ]
+    },
+    {
+     "word": "wife",
+     "pos": "noun",
+     "ipa": "waɪf",
+     "meaningVi": "vợ",
+     "noteVi": "Chỉ người phụ nữ đã kết hôn.",
+     "examples": [
+      {
+       "en": "My wife is a teacher.",
+       "vi": "Vợ tôi là giáo viên."
+      },
+      {
+       "en": "His wife likes cooking.",
+       "vi": "Vợ anh ấy thích nấu ăn."
+      }
+     ]
+    },
+    {
+     "word": "daughter",
+     "pos": "noun",
+     "ipa": "ˈdɔtɝ",
+     "meaningVi": "con gái",
+     "noteVi": "Con trai là 'son'.",
+     "examples": [
+      {
+       "en": "I have a daughter.",
+       "vi": "Tôi có một con gái."
+      },
+      {
+       "en": "My daughter is six.",
+       "vi": "Con gái tôi sáu tuổi."
+      }
+     ]
+    },
+    {
+     "word": "mine",
+     "pos": "pronoun",
+     "ipa": "maɪn",
+     "meaningVi": "của tôi",
+     "noteVi": "Đại từ sở hữu đứng một mình, thay cho my và danh từ.",
+     "examples": [
+      {
+       "en": "All of the books are mine.",
+       "vi": "Tất cả sách là của tôi."
+      },
+      {
+       "en": "The broken doll is mine.",
+       "vi": "Con búp bê bị hỏng đó là của tôi."
+      }
+     ]
+    },
+    {
+     "word": "age",
+     "pos": "noun",
+     "ipa": "eɪdʒ",
+     "meaningVi": "tuổi",
+     "noteVi": "same age: cùng tuổi.",
+     "examples": [
+      {
+       "en": "They are the same age.",
+       "vi": "Họ cùng tuổi."
+      },
+      {
+       "en": "She is about my age.",
+       "vi": "Cô ấy tầm tuổi tôi."
+      }
+     ]
+    },
+    {
+     "word": "present",
+     "pos": "noun",
+     "ipa": "ˈprɛzənt",
+     "meaningVi": "món quà",
+     "noteVi": "Danh từ \"present\" là món quà; \"the present\" là hiện tại (nghĩa khác).",
+     "examples": [
+      {
+       "en": "My uncle gave you a present.",
+       "vi": "Chú tôi đã tặng cho bạn một món quà."
+      },
+      {
+       "en": "She gave me a birthday present.",
+       "vi": "Cô ấy đã tặng tôi một món quà sinh nhật."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "title": "Bài 4",
+   "cards": [
+    {
+     "word": "baby",
+     "pos": "noun",
+     "ipa": "ˈbeɪbi",
+     "meaningVi": "em bé",
+     "noteVi": "Dùng cho trẻ rất nhỏ.",
+     "examples": [
+      {
+       "en": "Keep quiet. The baby is sleeping.",
+       "vi": "Im lặng. Em bé đang ngủ."
+      },
+      {
+       "en": "The baby looks like his mother.",
+       "vi": "Đứa bé trông giống mẹ mình."
+      }
+     ]
+    },
+    {
+     "word": "mom",
+     "pos": "noun",
+     "ipa": "mɑm",
+     "meaningVi": "mẹ",
+     "noteVi": "Người Mỹ dùng mom. Có thể đứng một mình hoặc trước tên.",
+     "examples": [
+      {
+       "en": "My mom is in the kitchen.",
+       "vi": "Mẹ tôi ở trong bếp."
+      },
+      {
+       "en": "Mom baked a cake for my birthday.",
+       "vi": "Mẹ đã làm bánh sinh nhật cho tôi."
+      }
+     ]
+    },
+    {
+     "word": "girlfriend",
+     "pos": "noun",
+     "ipa": "ˈɡɝlˌfrɛnd",
+     "meaningVi": "bạn gái",
+     "noteVi": "Người yêu là nữ; con trai gọi là \"boyfriend\".",
+     "examples": [
+      {
+       "en": "I bought this for my girlfriend.",
+       "vi": "Tôi đã mua cái này cho bạn gái tôi."
+      },
+      {
+       "en": "My girlfriend is very kind",
+       "vi": "Bạn gái tôi rất tốt bụng."
+      }
+     ]
+    },
+    {
+     "word": "gift",
+     "pos": "noun",
+     "ipa": "ɡɪft",
+     "meaningVi": "món quà",
+     "noteVi": "Hay đi với \"a gift for someone\" (quà cho ai đó).",
+     "examples": [
+      {
+       "en": "He brought her a small gift.",
+       "vi": "Anh ấy mang cho cô ấy một món quà nhỏ."
+      },
+      {
+       "en": "These gifts are for you.",
+       "vi": "Những món quà này là dành cho bạn."
+      }
+     ]
+    },
+    {
+     "word": "dad",
+     "pos": "noun",
+     "ipa": "dæd",
+     "meaningVi": "bố, ba",
+     "noteVi": "Thân mật; trang trọng hơn là 'father'.",
+     "examples": [
+      {
+       "en": "Does your dad know about this?",
+       "vi": "Bố bạn có biết về việc này không?"
+      },
+      {
+       "en": "My dad is tall.",
+       "vi": "Bố tôi cao."
+      }
+     ]
+    },
+    {
+     "word": "husband",
+     "pos": "noun",
+     "ipa": "ˈhʌzbənd",
+     "meaningVi": "chồng",
+     "noteVi": "Vợ là \"wife\".",
+     "examples": [
+      {
+       "en": "My husband is kind",
+       "vi": "Chồng tôi rất tốt bụng."
+      },
+      {
+       "en": "We are husband and wife.",
+       "vi": "Chúng ta là vợ chồng."
+      }
+     ]
+    },
+    {
+     "word": "boyfriend",
+     "pos": "noun",
+     "ipa": "ˈbɔɪˌfrɛnd",
+     "meaningVi": "bạn trai",
+     "noteVi": "Chỉ người mình hẹn hò, khác với \"friend\" (bạn).",
+     "examples": [
+      {
+       "en": "No, he's not my new boyfriend.",
+       "vi": "Không, anh ấy không phải bạn trai mới của tôi."
+      },
+      {
+       "en": "Do you have a boyfriend?",
+       "vi": "Bạn có bạn trai chưa?"
+      }
+     ]
+    },
+    {
+     "word": "neighbor",
+     "pos": "noun",
+     "ipa": "ˈneɪbɝ",
+     "meaningVi": "hàng xóm",
+     "noteVi": "Người Mỹ viết neighbor. Người Anh viết neighbour.",
+     "examples": [
+      {
+       "en": "They are neighbors.",
+       "vi": "Họ là hàng xóm."
+      },
+      {
+       "en": "My neighbor is very kind.",
+       "vi": "Hàng xóm của tôi rất tốt bụng."
+      }
+     ]
+    },
+    {
+     "word": "welcome",
+     "pos": "exclamation",
+     "ipa": "ˈwɛlkəm",
+     "meaningVi": "chào mừng!",
+     "examples": [
+      {
+       "en": "Welcome to my home!",
+       "vi": "Chào mừng đến nhà tôi!"
+      },
+      {
+       "en": "Welcome!",
+       "vi": "Chào mừng bạn!"
+      }
+     ]
+    },
+    {
+     "word": "whose",
+     "pos": "determiner",
+     "ipa": "huz",
+     "meaningVi": "của ai",
+     "noteVi": "Đứng trước danh từ để hỏi vật thuộc về ai.",
+     "examples": [
+      {
+       "en": "Whose bag is this?",
+       "vi": "Cái túi này của ai?"
+      },
+      {
+       "en": "Whose car is that?",
+       "vi": "Chiếc xe kia của ai?"
+      }
+     ]
+    },
+    {
+     "word": "guest",
+     "pos": "noun",
+     "ipa": "ɡɛst",
+     "meaningVi": "khách",
+     "noteVi": "Khách đến nhà hoặc khách mời.",
+     "examples": [
+      {
+       "en": "We have a guest today",
+       "vi": "Hôm nay chúng tôi có khách."
+      },
+      {
+       "en": "We had guests for dinner yesterday.",
+       "vi": "Hôm qua chúng tôi có khách ăn tối."
+      }
+     ]
+    },
+    {
+     "word": "singer",
+     "pos": "noun",
+     "ipa": "ˈsɪŋɝ",
+     "meaningVi": "ca sĩ",
+     "examples": [
+      {
+       "en": "The singer has a lovely voice.",
+       "vi": "Người ca sĩ có một giọng hát đáng yêu."
+      },
+      {
+       "en": "I'm sure she will become a great singer.",
+       "vi": "Tôi chắc cô ấy sẽ trở thành ca sĩ giỏi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "title": "Bài 5",
+   "cards": [
+    {
+     "word": "uncle",
+     "pos": "noun",
+     "ipa": "ˈʌŋkəl",
+     "meaningVi": "chú; bác; cậu (em hoặc anh của bố hoặc mẹ)",
+     "examples": [
+      {
+       "en": "This man is my uncle.",
+       "vi": "Người đàn ông này là bác tôi."
+      },
+      {
+       "en": "My uncle has 3 children.",
+       "vi": "Bác tôi có 3 người con."
+      }
+     ]
+    },
+    {
+     "word": "group",
+     "pos": "noun",
+     "ipa": "ɡrup",
+     "meaningVi": "nhóm",
+     "noteVi": "Nhóm người hoặc đồ vật.",
+     "examples": [
+      {
+       "en": "We have the same group of friends.",
+       "vi": "Chúng ta có chung nhóm bạn."
+      },
+      {
+       "en": "I'd like to join your group.",
+       "vi": "Tôi muốn tham gia nhóm của bạn."
+      }
+     ]
+    },
+    {
+     "word": "introduce",
+     "pos": "verb",
+     "ipa": "ˌɪntrəˈdus",
+     "meaningVi": "giới thiệu",
+     "noteVi": "Cấu trúc: introduce someone to someone.",
+     "examples": [
+      {
+       "en": "She introduced me to him at the party.",
+       "vi": "Cô ấy giới thiệu tôi với anh ấy tại bữa tiệc."
+      },
+      {
+       "en": "Let me introduce myself.",
+       "vi": "Để tôi tự giới thiệu."
+      }
+     ]
+    },
+    {
+     "word": "grandfather",
+     "pos": "noun",
+     "ipa": "ˈɡrænˌfɑðɝ",
+     "meaningVi": "ông nội; ông ngoại",
+     "noteVi": "Dạng đầy đủ; cách gọi thân mật là \"grandpa\".",
+     "examples": [
+      {
+       "en": "My grandfather is eighty years old.",
+       "vi": "Ông tôi năm nay tám mươi tuổi."
+      },
+      {
+       "en": "I take care of my grandfather.",
+       "vi": "Tôi chăm sóc ông tôi."
+      }
+     ]
+    },
+    {
+     "word": "grandmother",
+     "pos": "noun",
+     "ipa": "ˈɡrændˌmʌðɝ",
+     "meaningVi": "bà (dạng đầy đủ)",
+     "noteVi": "Dạng trang trọng hơn của \"grandma\".",
+     "examples": [
+      {
+       "en": "My grandmother is old but healthy.",
+       "vi": "Bà tôi già nhưng khỏe mạnh."
+      },
+      {
+       "en": "My grandmother posted the letter this morning.",
+       "vi": "Bà tôi đã gửi thư sáng nay."
+      }
+     ]
+    },
+    {
+     "word": "lady",
+     "pos": "noun",
+     "ipa": "ˈleɪdi",
+     "meaningVi": "người phụ nữ; quý bà",
+     "noteVi": "Thường dùng lịch sự khi nói về phụ nữ.",
+     "examples": [
+      {
+       "en": "There's a lady asking for you.",
+       "vi": "Có một người phụ nữ đang hỏi tìm bạn."
+      },
+      {
+       "en": "The lady is my teacher.",
+       "vi": "Người phụ nữ đó là giáo viên của tôi."
+      }
+     ]
+    },
+    {
+     "word": "conversation",
+     "pos": "noun",
+     "ipa": "ˌkɑnvɝˈseɪʃən",
+     "meaningVi": "cuộc trò chuyện",
+     "examples": [
+      {
+       "en": "We had a good conversation.",
+       "vi": "Chúng tôi đã có một cuộc trò chuyện hay."
+      },
+      {
+       "en": "The conversation was short.",
+       "vi": "Cuộc trò chuyện diễn ra ngắn."
+      }
+     ]
+    },
+    {
+     "word": "cousin",
+     "pos": "noun",
+     "ipa": "ˈkʌzən",
+     "meaningVi": "anh chị em họ",
+     "noteVi": "'Cousin' dùng cho cả nam lẫn nữ.",
+     "examples": [
+      {
+       "en": "My cousins live near the beach.",
+       "vi": "Anh chị em họ của tôi sống gần bãi biển."
+      },
+      {
+       "en": "My cousin is my friend.",
+       "vi": "Anh em họ của tôi là bạn tôi."
+      }
+     ]
+    },
+    {
+     "word": "clever",
+     "pos": "adjective",
+     "ipa": "ˈklɛvɝ",
+     "meaningVi": "thông minh, khéo léo",
+     "noteVi": "Thường dùng để khen người nhanh trí, hiểu nhanh.",
+     "examples": [
+      {
+       "en": "A dog is a clever animal.",
+       "vi": "Chó là loài vật thông minh."
+      },
+      {
+       "en": "I'm sure that he is clever.",
+       "vi": "Tôi chắc là anh ấy thông minh."
+      }
+     ]
+    },
+    {
+     "word": "aunt",
+     "pos": "noun",
+     "ipa": "ænt",
+     "meaningVi": "dì; cô; bác (gái)",
+     "noteVi": "Chị hoặc em gái của bố hoặc mẹ.",
+     "examples": [
+      {
+       "en": "My mother's sister is my aunt.",
+       "vi": "Chị hoặc em gái của mẹ tôi là dì tôi."
+      },
+      {
+       "en": "My aunt sent me a birthday present.",
+       "vi": "Dì đã gửi cho tôi một món quà sinh nhật."
+      }
+     ]
+    },
+    {
+     "word": "musician",
+     "pos": "noun",
+     "ipa": "mjuˈzɪʃən",
+     "meaningVi": "nhạc sĩ; nhạc công",
+     "noteVi": "Chỉ người sáng tác hoặc chơi nhạc. Số nhiều là musicians.",
+     "examples": [
+      {
+       "en": "The man who lives next door is a musician.",
+       "vi": "Người đàn ông sống kế bên là một nhạc sĩ."
+      },
+      {
+       "en": "The boy grew up to be a famous musician.",
+       "vi": "Cậu bé đó khi lớn lên đã trở thành một nhạc sĩ nổi tiếng."
+      }
+     ]
+    },
+    {
+     "word": "king",
+     "pos": "noun",
+     "ipa": "kɪŋ",
+     "meaningVi": "vua",
+     "examples": [
+      {
+       "en": "The king was very angry.",
+       "vi": "Nhà vua đã rất tức giận."
+      },
+      {
+       "en": "The king always wears a crown.",
+       "vi": "Vị vua đó lúc nào cũng đeo một chiếc vương miện."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 6,
+   "title": "Bài 6",
+   "cards": [
+    {
+     "word": "nurse",
+     "pos": "noun",
+     "ipa": "nɝs",
+     "meaningVi": "y tá",
+     "noteVi": "Dùng cho cả nam và nữ. Nam y tá có thể nói male nurse.",
+     "examples": [
+      {
+       "en": "She works as a nurse in the hospital.",
+       "vi": "Cô ấy làm y tá trong bệnh viện."
+      },
+      {
+       "en": "The nurse is dressed in white.",
+       "vi": "Người y tá mặc đồ trắng."
+      }
+     ]
+    },
+    {
+     "word": "leader",
+     "pos": "noun",
+     "ipa": "ˈlidɝ",
+     "meaningVi": "người lãnh đạo; trưởng nhóm",
+     "examples": [
+      {
+       "en": "I'm the leader of this team.",
+       "vi": "Tôi là trưởng nhóm này."
+      },
+      {
+       "en": "She is our team leader.",
+       "vi": "Cô ấy là trưởng nhóm của chúng tôi."
+      }
+     ]
+    },
+    {
+     "word": "sir",
+     "pos": "noun",
+     "ipa": "sɝ",
+     "meaningVi": "ngài; ông (cách gọi lịch sự)",
+     "examples": [
+      {
+       "en": "Could you please hurry up, sir?",
+       "vi": "Ông có thể vui lòng nhanh lên được không, thưa ông?"
+      },
+      {
+       "en": "This is the last train, sir.",
+       "vi": "Đây là chuyến tàu cuối cùng, thưa ông."
+      }
+     ]
+    },
+    {
+     "word": "officer",
+     "pos": "noun",
+     "ipa": "ˈɔfəsɝ",
+     "meaningVi": "cảnh sát; viên chức",
+     "noteVi": "Police officer là cảnh sát. Officer còn chỉ các chức vụ khác.",
+     "examples": [
+      {
+       "en": "He is a police officer.",
+       "vi": "Anh ấy là cảnh sát."
+      },
+      {
+       "en": "What does the police officer do?",
+       "vi": "Viên cảnh sát đó làm nghề gì?"
+      }
+     ]
+    },
+    {
+     "word": "partner",
+     "pos": "noun",
+     "ipa": "ˈpɑrtnɝ",
+     "meaningVi": "bạn đời; đối tác; đồng đội",
+     "noteVi": "Tùy ngữ cảnh: bạn đời, người yêu, đối tác kinh doanh hoặc đồng đội.",
+     "examples": [
+      {
+       "en": "How did you meet your partner?",
+       "vi": "Bạn gặp bạn đời của mình như thế nào?"
+      },
+      {
+       "en": "My business partner is very kind.",
+       "vi": "Đối tác kinh doanh của tôi rất tốt bụng."
+      }
+     ]
+    },
+    {
+     "word": "waiter",
+     "pos": "noun",
+     "ipa": "ˈweɪtɝ",
+     "meaningVi": "bồi bàn; người phục vụ (nam)",
+     "examples": [
+      {
+       "en": "He is a waiter in a seaside restaurant.",
+       "vi": "Anh ấy làm bồi bàn cho một nhà hàng bên bờ biển"
+      },
+      {
+       "en": "Waiter, please bring me some water.",
+       "vi": "Phục vụ ơi, làm ơn mang cho tôi ít nước."
+      }
+     ]
+    },
+    {
+     "word": "character",
+     "pos": "noun",
+     "ipa": "ˈkɛrɪktɝ",
+     "meaningVi": "nhân vật; tính cách",
+     "noteVi": "Nhân vật trong truyện hoặc phim; cũng là tính cách của người.",
+     "examples": [
+      {
+       "en": "Tom is my favorite character.",
+       "vi": "Tom là nhân vật yêu thích của tôi."
+      },
+      {
+       "en": "She has a kind character.",
+       "vi": "Cô ấy có tính cách tốt bụng."
+      }
+     ]
+    },
+    {
+     "word": "ours",
+     "pos": "pronoun",
+     "ipa": "ˈaʊɝz",
+     "meaningVi": "của chúng tôi, của chúng ta (đứng một mình)",
+     "noteVi": "Dùng thay cho \"our + danh từ\", không đi kèm danh từ theo sau.",
+     "examples": [
+      {
+       "en": "This school is ours.",
+       "vi": "Ngôi trường là của chúng ta."
+      },
+      {
+       "en": "That car is ours.",
+       "vi": "Chiếc xe đó là của chúng tôi."
+      }
+     ]
+    },
+    {
+     "word": "birth",
+     "pos": "noun",
+     "ipa": "bɝθ",
+     "meaningVi": "sự sinh con; sự ra đời",
+     "noteVi": "Thường gặp trong \"give birth\" (sinh con) và \"date of birth\" (ngày sinh).",
+     "examples": [
+      {
+       "en": "She gave birth to a daughter yesterday.",
+       "vi": "Cô ấy sinh bé gái hồi hôm qua."
+      },
+      {
+       "en": "Write the date of your birth.",
+       "vi": "Viết ngày sinh của bạn."
+      }
+     ]
+    },
+    {
+     "word": "grandma",
+     "pos": "noun",
+     "ipa": "ˈɡrændmɑ",
+     "meaningVi": "bà (thân mật)",
+     "noteVi": "Cách gọi thân mật; \"grandmother\" là dạng đầy đủ.",
+     "examples": [
+      {
+       "en": "My grandma always wakes up early in the morning.",
+       "vi": "Bà tôi luôn thức dậy sớm vào buổi sáng."
+      },
+      {
+       "en": "My grandma has gotten very old.",
+       "vi": "Bà tôi đã già đi rất nhiều."
+      }
+     ]
+    },
+    {
+     "word": "culture",
+     "pos": "noun",
+     "ipa": "ˈkʌltʃɝ",
+     "meaningVi": "văn hóa",
+     "examples": [
+      {
+       "en": "Food is part of culture.",
+       "vi": "Ẩm thực là một phần của văn hóa."
+      },
+      {
+       "en": "I like American culture.",
+       "vi": "Tôi thích văn hóa Mỹ."
+      }
+     ]
+    },
+    {
+     "word": "scientist",
+     "pos": "noun",
+     "ipa": "ˈsaɪəntɪst",
+     "meaningVi": "nhà khoa học",
+     "examples": [
+      {
+       "en": "I consider him a great scientist.",
+       "vi": "Tôi xem anh ấy là một nhà khoa học vĩ đại."
+      },
+      {
+       "en": "He is famous as a scientist.",
+       "vi": "Anh ấy nổi tiếng là nhà khoa học."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 7,
+   "title": "Bài 7",
+   "cards": [
+    {
+     "word": "foreigner",
+     "pos": "noun",
+     "ipa": "ˈfɑrənɝ",
+     "meaningVi": "người nước ngoài",
+     "noteVi": "Người không phải công dân của nước đó.",
+     "examples": [
+      {
+       "en": "Is she a foreigner?",
+       "vi": "Cô ấy là người nước ngoài à?"
+      },
+      {
+       "en": "The foreigner speaks English.",
+       "vi": "Người nước ngoài đó nói tiếng Anh."
+      }
+     ]
+    },
+    {
+     "word": "grandparent",
+     "pos": "noun",
+     "ipa": "ˈɡrændˌpɛrənt",
+     "meaningVi": "ông bà",
+     "noteVi": "Chỉ chung ông và bà.",
+     "examples": [
+      {
+       "en": "I visit my grandparents on Sundays.",
+       "vi": "Tôi thăm ông bà vào mỗi Chủ nhật."
+      },
+      {
+       "en": "Do you often visit your grandparents?",
+       "vi": "Bạn có thường thăm ông bà không?"
+      }
+     ]
+    },
+    {
+     "word": "princess",
+     "pos": "noun",
+     "ipa": "ˈprɪnsɛs",
+     "meaningVi": "công chúa",
+     "noteVi": "Con gái của vua hoặc hoàng hậu; số nhiều là princesses.",
+     "examples": [
+      {
+       "en": "Do you want to be a princess?",
+       "vi": "Bạn có muốn trở thành một công chúa?"
+      },
+      {
+       "en": "Good morning, princess.",
+       "vi": "Chào buổi sáng, công chúa."
+      }
+     ]
+    },
+    {
+     "word": "waitress",
+     "pos": "noun",
+     "ipa": "ˈweɪtrəs",
+     "meaningVi": "nữ phục vụ bàn",
+     "examples": [
+      {
+       "en": "The waitress brought me my coffee.",
+       "vi": "Nữ phục vụ mang cà phê cho tôi."
+      },
+      {
+       "en": "The waitress is very nice.",
+       "vi": "Cô phục vụ rất tốt bụng."
+      }
+     ]
+    },
+    {
+     "word": "grandpa",
+     "pos": "noun",
+     "ipa": "ˈɡrændˌpɑ",
+     "meaningVi": "ông (thân mật)",
+     "noteVi": "Cách gọi thân mật; \"grandfather\" là dạng đầy đủ.",
+     "examples": [
+      {
+       "en": "Let's visit my grandpa this weekend.",
+       "vi": "Cuối tuần này chúng ta đi thăm ông tôi nhé."
+      },
+      {
+       "en": "Grandpa, how did you meet grandma?",
+       "vi": "Ông ơi, ông gặp bà bằng cách nào vậy?"
+      }
+     ]
+    },
+    {
+     "word": "reporter",
+     "pos": "noun",
+     "ipa": "rɪˈpɔrtɝ",
+     "meaningVi": "phóng viên; người đưa tin",
+     "examples": [
+      {
+       "en": "She is a reporter for a newspaper.",
+       "vi": "Cô ấy là phóng viên của một tờ báo."
+      },
+      {
+       "en": "The reporters asked many questions.",
+       "vi": "Các phóng viên hỏi nhiều câu hỏi."
+      }
+     ]
+    },
+    {
+     "word": "daddy",
+     "pos": "noun",
+     "ipa": "ˈdædi",
+     "meaningVi": "bố (thân mật, trẻ con gọi)",
+     "noteVi": "Từ thân mật của 'dad', hay dùng với trẻ nhỏ.",
+     "examples": [
+      {
+       "en": "Daddy, can you help me?",
+       "vi": "Bố ơi, bố giúp con được không?"
+      },
+      {
+       "en": "I love my daddy.",
+       "vi": "Con yêu bố."
+      }
+     ]
+    },
+    {
+     "word": "prince",
+     "pos": "noun",
+     "ipa": "prɪns",
+     "meaningVi": "hoàng tử",
+     "noteVi": "Con trai của vua hoặc hoàng hậu; số nhiều là princes.",
+     "examples": [
+      {
+       "en": "The prince and the princess went to their room.",
+       "vi": "Hoàng tử và công chúa đi vào phòng của họ."
+      },
+      {
+       "en": "The prince lives in a castle.",
+       "vi": "Hoàng tử sống trong một lâu đài."
+      }
+     ]
+    },
+    {
+     "word": "mommy",
+     "pos": "noun",
+     "ipa": "ˈmɑmi",
+     "meaningVi": "mẹ (cách gọi của trẻ nhỏ)",
+     "noteVi": "Trẻ con hay dùng cách gọi này. Người lớn thường dùng mom.",
+     "examples": [
+      {
+       "en": "I helped Mommy in the kitchen.",
+       "vi": "Tôi đã phụ mẹ trong bếp."
+      },
+      {
+       "en": "My mommy loves me.",
+       "vi": "Mẹ tôi yêu tôi."
+      }
+     ]
+    },
+    {
+     "word": "fairy",
+     "pos": "noun",
+     "ipa": "ˈfɛri",
+     "meaningVi": "tiên nữ",
+     "noteVi": "Nhân vật trong truyện cổ tích.",
+     "examples": [
+      {
+       "en": "She turned into a fairy.",
+       "vi": "Cô ấy biến thành tiên nữ."
+      },
+      {
+       "en": "The fairy has wings.",
+       "vi": "Nàng tiên có cánh."
+      }
+     ]
+    },
+    {
+     "word": "nationality",
+     "pos": "noun",
+     "ipa": "ˌnæʃəˈnæləti",
+     "meaningVi": "quốc tịch",
+     "noteVi": "Hỏi bằng What nationality are you?",
+     "examples": [
+      {
+       "en": "What nationality are you?",
+       "vi": "Bạn mang quốc tịch nào?"
+      },
+      {
+       "en": "My nationality is Vietnamese.",
+       "vi": "Quốc tịch của tôi là Việt Nam."
+      }
+     ]
+    },
+    {
+     "word": "last name",
+     "pos": "noun",
+     "ipa": "læs neɪm",
+     "meaningVi": "họ (tên gia đình)",
+     "noteVi": "Người Mỹ dùng last name; viết hai từ rời.",
+     "examples": [
+      {
+       "en": "What is your last name?",
+       "vi": "Họ của bạn là gì?"
+      },
+      {
+       "en": "My last name is Smith.",
+       "vi": "Họ của tôi là Smith."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

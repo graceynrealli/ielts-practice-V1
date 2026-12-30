@@ -1,0 +1,501 @@
+{
+ "deck": {
+  "id": "a1-body",
+  "level": "A1",
+  "title": "Cơ thể, sức khoẻ",
+  "order": 3
+ },
+ "lessons": [
+  {
+   "order": 1,
+   "title": "Bài 1",
+   "cards": [
+    {
+     "word": "back",
+     "pos": "noun",
+     "ipa": "bæk",
+     "meaningVi": "lưng",
+     "noteVi": "Phần phía sau cơ thể.",
+     "examples": [
+      {
+       "en": "My back hurts.",
+       "vi": "Lưng tôi đau."
+      },
+      {
+       "en": "He is lying on his back.",
+       "vi": "Anh ấy đang nằm ngửa."
+      }
+     ]
+    },
+    {
+     "word": "hand",
+     "pos": "noun",
+     "ipa": "hænd",
+     "meaningVi": "bàn tay",
+     "noteVi": "Số nhiều: hands.",
+     "examples": [
+      {
+       "en": "Stand still! Put your hands up!",
+       "vi": "Đứng yên, giơ hai tay lên!"
+      },
+      {
+       "en": "They write with their left hands.",
+       "vi": "Họ viết bằng tay trái."
+      }
+     ]
+    },
+    {
+     "word": "hurt",
+     "pos": "verb",
+     "ipa": "hɝt",
+     "meaningVi": "làm đau; bị đau",
+     "noteVi": "Quá khứ và phân từ đều là \"hurt\".",
+     "examples": [
+      {
+       "en": "Is your left leg still hurting?",
+       "vi": "Chân trái của bạn có còn đau không?"
+      },
+      {
+       "en": "I'm sorry that I hurt you.",
+       "vi": "Tôi xin lỗi vì tôi đã làm tổn thương bạn."
+      }
+     ]
+    },
+    {
+     "word": "cold",
+     "pos": "noun",
+     "ipa": "koʊld",
+     "meaningVi": "bệnh cảm, cảm lạnh (danh từ)",
+     "noteVi": "Tính từ 'cold' là lạnh; danh từ 'cold' là bệnh cảm.",
+     "examples": [
+      {
+       "en": "I have a cold.",
+       "vi": "Tôi bị cảm."
+      },
+      {
+       "en": "I got a cold last week.",
+       "vi": "Tuần trước tôi bị cảm."
+      }
+     ]
+    },
+    {
+     "word": "sick",
+     "pos": "adjective",
+     "ipa": "sɪk",
+     "meaningVi": "ốm; bệnh",
+     "noteVi": "\"Sick\" còn nghĩa là chán: \"sick of\" là chán ngấy.",
+     "examples": [
+      {
+       "en": "My head hurts because I'm sick.",
+       "vi": "Đầu tôi nhức vì tôi bị ốm."
+      },
+      {
+       "en": "I thought he was sick.",
+       "vi": "Tôi tưởng anh ấy bị ốm."
+      }
+     ]
+    },
+    {
+     "word": "eye",
+     "pos": "noun",
+     "ipa": "aɪ",
+     "meaningVi": "mắt",
+     "noteVi": "Số nhiều là eyes (hai mắt).",
+     "examples": [
+      {
+       "en": "My eyes get tired very easily.",
+       "vi": "Mắt tôi rất dễ bị mỏi."
+      },
+      {
+       "en": "You should get your eyes checked.",
+       "vi": "Bạn nên đi kiểm tra mắt đi."
+      }
+     ]
+    },
+    {
+     "word": "head",
+     "pos": "noun",
+     "ipa": "hɛd",
+     "meaningVi": "đầu",
+     "noteVi": "Hay gặp với \"my head hurts\" (đầu tôi đau).",
+     "examples": [
+      {
+       "en": "My head hurts because I'm sick.",
+       "vi": "Đầu tôi đau vì tôi bị ốm."
+      },
+      {
+       "en": "He's wearing a hat on his head.",
+       "vi": "Anh ấy đang đội mũ trên đầu."
+      }
+     ]
+    },
+    {
+     "word": "hair",
+     "pos": "noun",
+     "ipa": "hɛr",
+     "meaningVi": "tóc",
+     "noteVi": "Thường không đếm được: my hair.",
+     "examples": [
+      {
+       "en": "I want to wash my hair.",
+       "vi": "Tôi muốn gội đầu."
+      },
+      {
+       "en": "I need to dry my hair.",
+       "vi": "Tôi cần sấy tóc."
+      }
+     ]
+    },
+    {
+     "word": "face",
+     "pos": "noun",
+     "ipa": "feɪs",
+     "meaningVi": "khuôn mặt, mặt",
+     "noteVi": "Phần mặt từ trán đến cằm.",
+     "examples": [
+      {
+       "en": "Dry your face with a towel.",
+       "vi": "Hãy dùng khăn lau khô mặt đi."
+      },
+      {
+       "en": "Wash your face every morning.",
+       "vi": "Hãy rửa mặt mỗi buổi sáng."
+      }
+     ]
+    },
+    {
+     "word": "heart",
+     "pos": "noun",
+     "ipa": "hɑrt",
+     "meaningVi": "tim; trái tim",
+     "noteVi": "Cơ quan trong ngực; nghĩa bóng là tình cảm.",
+     "examples": [
+      {
+       "en": "My heart was filled with happiness.",
+       "vi": "Trái tim tôi tràn ngập hạnh phúc."
+      },
+      {
+       "en": "My heart beats fast",
+       "vi": "Tim tôi đập nhanh."
+      }
+     ]
+    },
+    {
+     "word": "arm",
+     "pos": "noun",
+     "ipa": "ɑrm",
+     "meaningVi": "cánh tay",
+     "noteVi": "Phần từ vai đến bàn tay.",
+     "examples": [
+      {
+       "en": "My arm hurts.",
+       "vi": "Cánh tay tôi đau."
+      },
+      {
+       "en": "He has very strong arms.",
+       "vi": "Anh ấy có cánh tay rất khỏe."
+      }
+     ]
+    },
+    {
+     "word": "leg",
+     "pos": "noun",
+     "ipa": "lɛɡ",
+     "meaningVi": "chân",
+     "examples": [
+      {
+       "en": "Your legs are really long.",
+       "vi": "Chân bạn dài thật."
+      },
+      {
+       "en": "Two dogs have eight legs.",
+       "vi": "Hai con chó có tám cái chân."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "title": "Bài 2",
+   "cards": [
+    {
+     "word": "health",
+     "pos": "noun",
+     "ipa": "hɛlθ",
+     "meaningVi": "sức khỏe",
+     "noteVi": "Danh từ không đếm được.",
+     "examples": [
+      {
+       "en": "Smoking is bad for your health.",
+       "vi": "Hút thuốc lá có hại cho sức khỏe của bạn."
+      },
+      {
+       "en": "Do you have any health problems?",
+       "vi": "Bạn có vấn đề gì về sức khỏe không?"
+      }
+     ]
+    },
+    {
+     "word": "fat",
+     "pos": "adjective",
+     "ipa": "fæt",
+     "meaningVi": "béo, mập",
+     "noteVi": "Từ này có thể làm người khác buồn, nên cẩn thận khi nói về người.",
+     "examples": [
+      {
+       "en": "The pig is really fat.",
+       "vi": "Con heo béo thật đấy."
+      },
+      {
+       "en": "My cat is fat.",
+       "vi": "Con mèo của tôi béo."
+      }
+     ]
+    },
+    {
+     "word": "tooth",
+     "pos": "noun",
+     "ipa": "tuθ",
+     "meaningVi": "răng",
+     "noteVi": "Số nhiều là teeth.",
+     "examples": [
+      {
+       "en": "My tooth hurts.",
+       "vi": "Tôi đau răng."
+      },
+      {
+       "en": "What beautiful teeth you have!",
+       "vi": "Răng bạn đẹp thật đấy!"
+      }
+     ]
+    },
+    {
+     "word": "medicine",
+     "pos": "noun",
+     "ipa": "ˈmɛdəsən",
+     "meaningVi": "thuốc",
+     "noteVi": "Dùng take medicine để nói uống thuốc. Không dùng drink cho thuốc viên.",
+     "examples": [
+      {
+       "en": "You must take the medicine!",
+       "vi": "Bạn phải uống thuốc!"
+      },
+      {
+       "en": "Please remind me to take my medicine.",
+       "vi": "Làm ơn nhắc tôi uống thuốc."
+      }
+     ]
+    },
+    {
+     "word": "mouth",
+     "pos": "noun",
+     "ipa": "maʊθ",
+     "meaningVi": "cái miệng",
+     "noteVi": "Dùng open your mouth là há miệng ra. Số nhiều là mouths.",
+     "examples": [
+      {
+       "en": "Open your mouth and close your eyes.",
+       "vi": "Mở miệng ra và nhắm mắt lại."
+      },
+      {
+       "en": "Open your mouth wide.",
+       "vi": "Hãy há to miệng ra."
+      }
+     ]
+    },
+    {
+     "word": "body",
+     "pos": "noun",
+     "ipa": "ˈbɑdi",
+     "meaningVi": "cơ thể",
+     "noteVi": "Dùng cho toàn bộ cơ thể người hoặc động vật.",
+     "examples": [
+      {
+       "en": "My whole body hurts.",
+       "vi": "Tôi bị đau toàn thân."
+      },
+      {
+       "en": "Exercise makes the body healthy.",
+       "vi": "Thể dục khiến cho cơ thể khỏe mạnh."
+      }
+     ]
+    },
+    {
+     "word": "ear",
+     "pos": "noun",
+     "ipa": "ir",
+     "meaningVi": "tai",
+     "noteVi": "Số nhiều là ears (hai tai).",
+     "examples": [
+      {
+       "en": "A cat has two ears.",
+       "vi": "Con mèo có hai cái tai."
+      },
+      {
+       "en": "My ears went red from the cold.",
+       "vi": "Tai tôi đỏ lên vì cái lạnh."
+      }
+     ]
+    },
+    {
+     "word": "headache",
+     "pos": "noun",
+     "ipa": "ˈhɛˌdeɪk",
+     "meaningVi": "đau đầu",
+     "noteVi": "Hay đi với \"have a headache\".",
+     "examples": [
+      {
+       "en": "I have a headache.",
+       "vi": "Tôi bị nhức đầu."
+      },
+      {
+       "en": "I woke up with a headache this morning.",
+       "vi": "Sáng nay tôi tỉnh giấc vì cơn đau đầu."
+      }
+     ]
+    },
+    {
+     "word": "nose",
+     "pos": "noun",
+     "ipa": "noʊz",
+     "meaningVi": "cái mũi",
+     "noteVi": "Blow your nose là xì mũi. Số nhiều là noses.",
+     "examples": [
+      {
+       "en": "Do not touch your eyes, nose or mouth.",
+       "vi": "Đừng chạm vào mắt, mũi hay miệng."
+      },
+      {
+       "en": "Your nose is running. Blow it.",
+       "vi": "Mũi bạn đang chảy. Hãy xì mũi đi."
+      }
+     ]
+    },
+    {
+     "word": "shoulder",
+     "pos": "noun",
+     "ipa": "ˈʃoʊldɝ",
+     "meaningVi": "vai",
+     "examples": [
+      {
+       "en": "I hurt my shoulder yesterday.",
+       "vi": "Hôm qua tôi bị đau vai."
+      },
+      {
+       "en": "Bill tapped me on the shoulder.",
+       "vi": "Bill vỗ nhẹ vào vai tôi."
+      }
+     ]
+    },
+    {
+     "word": "knee",
+     "pos": "noun",
+     "ipa": "ni",
+     "meaningVi": "đầu gối",
+     "examples": [
+      {
+       "en": "My knee hurts.",
+       "vi": "Tôi đau đầu gối quá."
+      },
+      {
+       "en": "Tom hurt his knee when he fell down.",
+       "vi": "Tom đã bị thương ở đầu gối khi ngã."
+      }
+     ]
+    },
+    {
+     "word": "fever",
+     "pos": "noun",
+     "ipa": "ˈfivɝ",
+     "meaningVi": "cơn sốt",
+     "noteVi": "Have a fever: bị sốt.",
+     "examples": [
+      {
+       "en": "I seem to have a fever.",
+       "vi": "Có vẻ như tôi bị sốt."
+      },
+      {
+       "en": "Do you have a fever?",
+       "vi": "Bạn có bị sốt không?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "title": "Bài 3",
+   "cards": [
+    {
+     "word": "brain",
+     "pos": "noun",
+     "ipa": "breɪn",
+     "meaningVi": "não, bộ não",
+     "noteVi": "Cơ quan trong đầu dùng để suy nghĩ.",
+     "examples": [
+      {
+       "en": "You use your brain to think.",
+       "vi": "Bạn sử dụng bộ não của bạn để suy nghĩ."
+      },
+      {
+       "en": "I don't understand how the human brain works.",
+       "vi": "Tôi không hiểu não người hoạt động như thế nào."
+      }
+     ]
+    },
+    {
+     "word": "haircut",
+     "pos": "noun",
+     "ipa": "ˈhɛrˌkʌt",
+     "meaningVi": "việc cắt tóc; kiểu tóc",
+     "noteVi": "Hay đi với \"get a haircut\" (đi cắt tóc).",
+     "examples": [
+      {
+       "en": "I should go get a haircut tonight.",
+       "vi": "Tôi có lẽ sẽ đi cắt tóc tối nay."
+      },
+      {
+       "en": "I need a haircut",
+       "vi": "Tôi cần đi cắt tóc."
+      }
+     ]
+    },
+    {
+     "word": "bone",
+     "pos": "noun",
+     "ipa": "boʊn",
+     "meaningVi": "xương",
+     "noteVi": "Chỉ xương trong cơ thể người hoặc động vật.",
+     "examples": [
+      {
+       "en": "Don't throw the dog a bone.",
+       "vi": "Đừng ném xương cho chó."
+      },
+      {
+       "en": "Have you ever broken a bone?",
+       "vi": "Bạn đã bao giờ bị gãy xương chưa?"
+      }
+     ]
+    },
+    {
+     "word": "neck",
+     "pos": "noun",
+     "ipa": "nɛk",
+     "meaningVi": "cái cổ",
+     "noteVi": "Dùng my neck hurts là tôi đau cổ.",
+     "examples": [
+      {
+       "en": "This dinosaur had a long neck.",
+       "vi": "Con khủng long này có một cái cổ dài."
+      },
+      {
+       "en": "My neck hurts.",
+       "vi": "Tôi đau cổ."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
