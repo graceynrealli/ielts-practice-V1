@@ -214,7 +214,9 @@ export class GhepChuService {
     const before = parseState(source.state, source.wordIds.length);
     if (before.words.some((w) => outcomeOf(w) === null)) throw new NotFoundException();
     const weak = source.wordIds.filter((_, i) => before.words[i] && outcomeOf(before.words[i]) !== "clean");
-    const words = await this.games.getWordsByIds(weak);
+    // A review is a new deal, so a word hidden since then is left out (FEAT-027 AC5).
+    const published = new Map((await this.games.listPublishedWords()).map((w) => [w.id, w]));
+    const words = weak.flatMap((id) => published.get(id) ?? []);
     if (words.length === 0) throw new ConflictException("No words to review");
     return { words, state: freshState(words.length, before.topic, before.reviewOf ?? source.id) };
   }
