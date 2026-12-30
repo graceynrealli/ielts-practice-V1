@@ -1,0 +1,104 @@
+{
+ "read|verb": {
+  "ipa": "rid",
+  "noteVi": "Quá khứ và phân từ cũng viết “read” nhưng đọc là /rɛd/."
+ },
+ "live|verb": {
+  "ipa": "lɪv"
+ },
+ "use|verb": {
+  "ipa": "juz"
+ },
+ "close|verb": {
+  "ipa": "kloʊz"
+ },
+ "most|determiner": {
+  "ipa": "moʊst"
+ },
+ "last name|noun": {
+  "ipa": "læst neɪm"
+ },
+ "twenty|number": {
+  "ipa": "ˈtwɛnti"
+ },
+ "seventy|number": {
+  "ipa": "ˈsɛvənti"
+ },
+ "restaurant|noun": {
+  "ipa": "ˈrɛstəˌrɑnt"
+ },
+ "imagine|verb": {
+  "ipa": "ɪˈmædʒən"
+ },
+ "a|determiner": {
+  "ipa": "ə"
+ },
+ "important|adjective": {
+  "ipa": "ɪmˈpɔrtənt"
+ },
+ "enjoy|verb": {
+  "ipa": "ɛnˈdʒɔɪ"
+ },
+ "describe|verb": {
+  "ipa": "dɪˈskraɪb"
+ },
+ "engineer|noun": {
+  "ipa": "ˌɛndʒəˈnɪr"
+ },
+ "wind|noun": {
+  "ipa": "wɪnd",
+  "noteVi": "Danh từ “gió” đọc /wɪnd/; động từ “wind” (vặn, uốn lượn) đọc /waɪnd/."
+ },
+ "coke|noun": {
+  "noteVi": "Cách gọi ngắn của Coca-Cola."
+ },
+ "May|noun": {
+  "noteVi": "Luôn viết hoa: in May (vào tháng Năm). Khác với “may” (có thể)."
+ },
+ "ride|noun": {
+  "noteVi": "Danh từ: một lần đi bằng xe. “Ride” cũng là động từ."
+ },
+ "matter|noun": {
+  "noteVi": "Hỏi “có chuyện gì?” bằng What's the matter? Động từ “matter” nghĩa là quan trọng."
+ },
+ "airport|noun": {
+  "noteVi": "Nơi máy bay cất cánh và hạ cánh."
+ },
+ "person|noun": {
+  "noteVi": "Khi nói nhiều người thường dùng “people”."
+ },
+ "girlfriend|noun": {
+  "noteVi": "Người yêu là nữ. Người yêu là nam gọi là “boyfriend”."
+ },
+ "shirt|noun": {
+  "meaningVi": "áo sơ mi; áo"
+ },
+ "much|adverb": {
+  "noteVi": "Hay đi với very, hoặc dùng trong câu hỏi và câu phủ định. Trong câu khẳng định thường dùng a lot."
+ },
+ "large|adjective": {
+  "noteVi": "Trang trọng hơn “big” một chút.",
+  "examples": [
+   {
+    "en": "Elephants have large ears.",
+    "vi": "Voi có đôi tai lớn."
+   },
+   {
+    "en": "We have a large house.",
+    "vi": "Chúng tôi có một ngôi nhà lớn."
+   }
+  ]
+ },
+ "thin|adjective": {
+  "examples": [
+   {
+    "en": "This book is very thin.",
+    "vi": "Quyển sách này rất mỏng."
+   },
+   {
+    "en": "She looks sick and thin.",
+    "vi": "Cô ấy trông ốm yếu và gầy gò."
+   }
+  ]
+ }
+}

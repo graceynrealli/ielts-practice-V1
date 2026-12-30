@@ -50,7 +50,7 @@ const WEAK_WORDS = new Set(["a", "an", "the"]);
 
 /** ipa-dict (en_US) notation to the course's: no slashes, plain l and r, stressed schwa as ʌ. */
 export const normalizeIpa = (raw, word) => {
-  let ipa = raw.trim().replaceAll("/", "").replaceAll("ɫ", "l").replaceAll("ɹ", "r");
+  let ipa = raw.trim().replaceAll("/", "").replaceAll("ɫ", "l").replaceAll("ɹ", "r").replace(/^([ˈˌ]?)hw/, "$1w");
   const weak = WEAK_WORDS.has(word.toLowerCase());
   if (!weak) ipa = ipa.replace(/([ˈˌ][^aeiouɑɔɛɪʊʌəæɝɚˈˌ]*)ə/g, "$1ʌ");
   if ((ipa.match(VOWEL) ?? []).length === 1) {
@@ -58,6 +58,20 @@ export const normalizeIpa = (raw, word) => {
     if (!weak) ipa = ipa.replace("ə", "ʌ");
   }
   return ipa;
+};
+
+/** Hand corrections, keyed `word|pos`. A key that matches no card is a mistake, so it throws. */
+export const applyOverrides = (items, overrides) => {
+  const unused = new Set(Object.keys(overrides));
+  const result = items.map((item) => {
+    const key = `${item.card.word}|${item.card.pos}`;
+    if (!overrides[key]) return item;
+    unused.delete(key);
+    const card = Object.fromEntries(Object.entries({ ...item.card, ...overrides[key] }).filter(([, v]) => v !== ""));
+    return { ...item, card };
+  });
+  if (unused.size) throw new Error(`overrides match no card: ${[...unused].join(", ")}`);
+  return result;
 };
 
 /** `number|topic|flag|meaning|note|example|example`, or null when the line does not have that shape. */

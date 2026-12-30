@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildDecks, forms, hasHeadword, normalizeIpa, parseModelLine, resolveExample } from "./lib.mjs";
+import { applyOverrides, buildDecks, forms, hasHeadword, normalizeIpa, parseModelLine, resolveExample } from "./lib.mjs";
 
 test("IPA is written the way lesson 1 writes it", () => {
   assert.equal(normalizeIpa("/həˈɫoʊ/", "hello"), "həˈloʊ");
   assert.equal(normalizeIpa("/ˈfɹəm/", "from"), "frʌm");
   assert.equal(normalizeIpa("/ˈsəbˌweɪ/", "subway"), "ˈsʌbˌweɪ");
   assert.equal(normalizeIpa("/ˈðə/", "the"), "ðə");
+  assert.equal(normalizeIpa("/ˈhwɪtʃ/", "which"), "wɪtʃ");
 });
 
 test("headword is found in its usual forms, as whole words", () => {
@@ -53,4 +54,10 @@ test("a topic too small for a lesson is moved to the basics deck", () => {
   const decks = buildDecks(items, { level: "A1", firstOrder: 2 });
   assert.deepEqual(decks.map((d) => d.deck.id), ["a1-basics"]);
   assert.equal(decks[0].lessons[0].cards.length, 5);
+});
+
+test("hand corrections replace card fields and must all be used", () => {
+  const items = [{ topic: "basics", card: { word: "wind", pos: "noun", ipa: "waɪnd", noteVi: "x" } }];
+  assert.deepEqual(applyOverrides(items, { "wind|noun": { ipa: "wɪnd", noteVi: "" } })[0].card, { word: "wind", pos: "noun", ipa: "wɪnd" });
+  assert.throws(() => applyOverrides(items, { "wind|verb": { ipa: "waɪnd" } }), /wind\|verb/);
 });

@@ -1,8 +1,9 @@
 // Usage: node scripts/course-cards/build.mjs A1
-// Reads every out-*.txt of the level (later files override earlier ones), writes the decks and credits,
+// Reads every out-*.txt of the level (later files override earlier ones) and overrides.<level>.json,
+// writes the decks and credits,
 // and lists the words that still need a usable line in retry.txt.
-import { readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { buildDecks, hasHeadword, parseModelLine, resolveExample } from "./lib.mjs";
+import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { applyOverrides, buildDecks, hasHeadword, normalizeIpa, parseModelLine, resolveExample } from "./lib.mjs";
 import { CACHE, ROOT } from "./paths.mjs";
 
 const [level = "A1"] = process.argv.slice(2);
@@ -45,7 +46,7 @@ for (const w of words) {
     topic: line.topic,
     rank: -w.uses * 1e6 + w.n,
     card: {
-      word: w.word, pos: w.pos, ipa: w.ipa, meaningVi: line.meaningVi,
+      word: w.word, pos: w.pos, ipa: normalizeIpa(w.ipa, w.word), meaningVi: line.meaningVi,
       ...(line.noteVi ? { noteVi: line.noteVi } : {}),
       examples: examples.map(({ en, vi }) => ({ en, vi })),
     },
@@ -56,7 +57,9 @@ const dir = `${ROOT}content/courses`;
 const prefix = `cefr-${level.toLowerCase()}-`;
 for (const f of readdirSync(dir)) if (f.startsWith(prefix) && f !== `${prefix}basic.json`) rmSync(`${dir}/${f}`);
 // Order 1 is the hand-written first deck of the level.
-const decks = buildDecks(items, { level, firstOrder: 2 });
+const overridesFile = `${ROOT}scripts/course-cards/overrides.${level}.json`;
+const corrected = applyOverrides(items, existsSync(overridesFile) ? JSON.parse(readFileSync(overridesFile, "utf8")) : {});
+const decks = buildDecks(corrected, { level, firstOrder: 2 });
 for (const deck of decks) writeFileSync(`${dir}/cefr-${deck.deck.id}.json`, `${JSON.stringify(deck, null, 1)}\n`);
 
 const byAuthor = new Map();
@@ -71,7 +74,7 @@ writeFileSync(`${ROOT}packages/shared/src/course/credits-data.ts`,
 
 writeFileSync(`${work}/rare.txt`, `${rare.join("\n")}\n`);
 writeFileSync(`${work}/retry.txt`, problems.map(({ w }) => [`${w.n}|${w.word}|${w.pos}`, ...w.cands.map((c, i) => `  #${i + 1} ${c.en}${c.vi ? ` [${c.vi.text}]` : ""}`)].join("\n")).join("\n"));
-const cards = items.map((i) => i.card);
+const cards = corrected.map((i) => i.card);
 console.log({
   words: words.length, cards: cards.length, rare: rare.length, retry: problems.length,
   decks: decks.map((d) => `${d.deck.id}:${d.lessons.reduce((n, l) => n + l.cards.length, 0)}`).join(" "),
