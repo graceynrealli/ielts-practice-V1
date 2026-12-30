@@ -10,6 +10,7 @@ import {
   type VocabLevel,
   type VocabStatus,
 } from "@ielts/shared";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { adminApi } from "../../lib/admin-api";
 import {
@@ -30,6 +31,7 @@ const MAX_SEARCH_LENGTH = 80;
 export const VocabList = () => {
   const canRead = useCan("vocab.read");
   const canPublish = useCan("vocab.publish");
+  const canEdit = useCan("vocab.edit");
   const [filter, setFilter] = useState<VocabListFilter>(EMPTY_VOCAB_FILTER);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -122,6 +124,7 @@ export const VocabList = () => {
     <div className="adm-vocab">
       <div className="adm-bar">
         <h1>Từ vựng</h1>
+        {canEdit && <Link className="btn btn-small" href="/admin/vocab/new">+ Thêm từ</Link>}
       </div>
       {data && (
         <ul className="adm-vocab-totals" aria-label="Số từ đang đăng theo cấp">
@@ -240,7 +243,7 @@ const VocabRow = ({ word, selectable, selected, disabled, showExample, onToggle 
     {selectable && (
       <td><input type="checkbox" aria-label={`Chọn ${word.word}`} checked={selected} disabled={disabled} onChange={onToggle} /></td>
     )}
-    <th scope="row">{word.word}</th>
+    <th scope="row"><Link href={`/admin/vocab/${encodeURIComponent(word.id)}`}>{word.word}</Link></th>
     <td>{word.meaningVi}</td>
     <td>{VOCAB_POS_LABEL[word.pos] ?? word.pos}</td>
     <td>{word.level}</td>

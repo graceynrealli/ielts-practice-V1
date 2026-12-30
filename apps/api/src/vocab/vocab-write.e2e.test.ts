@@ -175,6 +175,16 @@ describe("admin vocabulary api (write)", () => {
     expect((await saved(1)).meaningVi).toBe("má");
   });
 
+  it("AC8 answers 409, not 403, when the word was published while an editor was typing", async () => {
+    vocab.seed([row(1, { status: "published", rowVersion: 2 })]);
+    const editor = await signInWith("linh", EDITOR);
+    const late = await editor.put(one, { ...fields, rowVersion: 1 });
+    expect(late.status).toBe(409);
+    expect(late.body).toMatchObject({ reason: "stale", status: "published", rowVersion: 2 });
+    // With the current version the permission still decides.
+    expect((await editor.put(one, { ...fields, rowVersion: 2 })).status).toBe(403);
+  });
+
   it("answers 404 for an unknown id", async () => {
     const publisher = await signInWith("linh", [...EDITOR, "vocab.publish"]);
     const missing = `/admin/vocab/${uuid(7)}`;

@@ -85,3 +85,9 @@
 .adm .adm-vocab-scroll tbody th { font-weight: 800; color: #111e19; background: transparent; text-align: left; border-bottom: 1px solid rgb(188 202 190 / .6); }
 .adm-vocab-actions { position: sticky; bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 10px 16px; background: #d2e4ff; border: 2px solid #399ffe; border-radius: 16px; }
 .adm-vocab-pages { align-items: center; margin-top: 12px; }
+.adm .adm-vocab-scroll tbody th a { color: #0061a6; text-decoration: none; }
+.adm .adm-vocab-scroll tbody th a:hover { text-decoration: underline; }
+.adm-vocab-form { display: grid; gap: 14px; max-width: 640px; min-width: 0; }
+.adm-vocab-form .adm-field select { width: 100%; }
+.adm .adm-vocab-form .adm-inline { align-items: flex-start; }
+.adm-vocab-form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }

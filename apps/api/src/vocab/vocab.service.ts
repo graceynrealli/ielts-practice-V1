@@ -84,7 +84,12 @@ export class VocabService {
   async edit(actorId: string, id: string, body: unknown): Promise<AdminVocabWord> {
     const current = await this.find(id);
     const live = current.status === "published";
-    if (!hasPermission(await this.cms.permissionsOf(actorId), live ? "vocab.publish" : "vocab.edit")) throw new ForbiddenException();
+    const permissions = await this.cms.permissionsOf(actorId);
+    if (!hasPermission(permissions, "vocab.edit") && !hasPermission(permissions, "vocab.publish")) throw new ForbiddenException();
+    // A late save is a conflict (AC8), even when the newer status also needs another permission.
+    const sent = vocabEditSchema.safeParse(body);
+    if (sent.success && sent.data.rowVersion !== current.rowVersion) return this.refuse(id, sent.data.rowVersion);
+    if (!hasPermission(permissions, live ? "vocab.publish" : "vocab.edit")) throw new ForbiddenException();
     const { rowVersion, ...fields } = parse(vocabEditSchema, body);
     // R7: a live word stays live and the editor vouches for it. R1a: otherwise it needs review again.
     const patch: VocabPatch = live ? { ...fields, reviewedBy: actorId } : { ...fields, status: "draft", reviewedBy: null };
