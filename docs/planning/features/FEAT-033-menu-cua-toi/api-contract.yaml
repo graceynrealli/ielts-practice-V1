@@ -1,0 +1,25 @@
+openapi: 3.1.0
+info: { title: FEAT-033, version: "1.0.0" }
+paths:
+  /me/course:
+    get:
+      summary: Tiến độ khóa từ vựng của người học (FEAT-031), thêm thời điểm học gần nhất
+      responses:
+        "200":
+          description: Một phần tử cho mỗi bài đã xong ít nhất một phần
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [lessonId, cardsDone, passed]
+                  properties:
+                    lessonId: { type: string }
+                    cardsDone: { type: boolean }
+                    passed: { type: array, items: { type: string, enum: [easy, medium, hard] } }
+                    updatedAt:
+                      type: string
+                      format: date-time
+                      description: Lần đạt gần nhất trong bài. Không bắt buộc, để client cũ và dữ liệu khách vẫn hợp lệ.
+        "401": { description: Chưa đăng nhập }
