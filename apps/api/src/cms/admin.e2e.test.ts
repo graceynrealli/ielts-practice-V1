@@ -5,7 +5,7 @@ import type { INestApplication } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
 import { ALL_PERMISSIONS, difficultySplit, lessonSchema } from "@ielts/shared";
 import request from "supertest";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppModule } from "../app.module";
 import { GOOGLE_VERIFIER } from "../auth/google-verifier";
 import { MemoryStore } from "../store/memory-store";
@@ -409,6 +409,133 @@ describe("admin CMS api", () => {
       expect(res.status).toBe(200);
       expect(res.body.lessons[0].exercises.every((e: object) => "difficulty" in e)).toBe(true);
       expect(res.body.lessons[1]).toEqual({ id: OTHER });
+    });
+  });
+
+  describe("import (FEAT-028)", () => {
+    const preview = (token: string, content: unknown) => http().post("/admin/lessons/import/preview").set(as(token)).send({ content });
+    const importLesson = (token: string, content: unknown, expectedLatest: number | null) =>
+      http().post("/admin/lessons/import").set(as(token)).send({ content, expectedLatest });
+    const fresh = { ...fileContent, id: "a1-90-moi", slug: "moi", order: 90, tracks: ["grammar"] };
+    const stored = async (token: string) =>
+      (await http().get("/admin/lessons/export").query({ ids: LESSON, source: "latest" }).set(as(token))).body.lessons[0] as Record<string, unknown>;
+    const snapshot = async () => ({ lessons: (await cms.listLessons()).length, versions: (await cms.listVersions(LESSON)).length, audit: cms.audit.length });
+
+    it("needs a login and lesson.edit", async () => {
+      expect((await http().post("/admin/lessons/import/preview").send({ content: fresh })).status).toBe(401);
+      expect((await http().post("/admin/lessons/import").send({ content: fresh, expectedLatest: null })).status).toBe(401);
+      const boss = await login("boss");
+      const minh = await login("minh");
+      await give(boss, "minh@example.com", "reviewer");
+      expect((await preview(minh, fresh)).status).toBe(403);
+      expect((await importLesson(minh, fresh, null)).status).toBe(403);
+    });
+
+    it("rejects a body of the wrong shape (400)", async () => {
+      const boss = await login("boss");
+      expect((await http().post("/admin/lessons/import/preview").set(as(boss)).send({})).status).toBe(400);
+      expect((await http().post("/admin/lessons/import").set(as(boss)).send({ content: fresh })).status).toBe(400);
+    });
+
+    it("previews every kind of lesson without writing anything", async () => {
+      const boss = await login("boss");
+      const same = await stored(boss);
+      const before = await snapshot();
+      expect((await preview(boss, same)).body).toEqual({ status: "identical", lessonId: LESSON, latestNumber: 1, errors: [], warnings: [], changes: [] });
+      const changed = (await preview(boss, { ...same, title: "Mới" })).body;
+      expect(changed).toMatchObject({ status: "changed", latestNumber: 1, changes: [{ path: "title", kind: "changed", before: fileContent["title"], after: "Mới" }] });
+      expect((await preview(boss, fresh)).body).toMatchObject({ status: "new", latestNumber: null, errors: [], changes: [] });
+      const bad = (await preview(boss, { ...fresh, slug: SLUG })).body;
+      expect(bad.status).toBe("invalid");
+      expect(bad.errors).toContainEqual({ path: "slug", message: `Slug "${SLUG}" đã có` });
+      expect((await preview(boss, null)).body).toMatchObject({ status: "invalid", lessonId: null });
+      expect(await snapshot()).toEqual(before);
+    });
+
+    it("warns about unknown fields and does not store them", async () => {
+      const boss = await login("boss");
+      const res = await preview(boss, { ...fresh, hnit: "x" });
+      expect(res.body).toMatchObject({ status: "new", warnings: [{ path: "hnit" }] });
+      const created = await importLesson(boss, { ...fresh, hnit: "x" }, null);
+      expect(created.status).toBe(201);
+      expect(created.body.content).not.toHaveProperty("hnit");
+    });
+
+    it("creates a new lesson as a draft by the importer, hidden from learners, with one audit row", async () => {
+      const boss = await login("boss");
+      const res = await importLesson(boss, fresh, null);
+      expect(res.status).toBe(201);
+      expect(res.body).toMatchObject({ lessonId: "a1-90-moi", number: 1, status: "draft", authorId: userId("boss@example.com") });
+      expect((await http().get("/lessons/moi")).status).toBe(404);
+      expect(cms.audit.filter((a) => a.action === "lesson.import").map((a) => a.entityId)).toEqual(["a1-90-moi"]);
+      expect((await act(boss, "a1-90-moi", 1, "submit")).status).toBe(200);
+      expect((await act(boss, "a1-90-moi", 1, "publish")).status).toBe(200);
+      expect((await http().get("/lessons/moi")).status).toBe(200);
+    });
+
+    it("adds a draft to a changed lesson even when the content version is the same", async () => {
+      const boss = await login("boss");
+      const edited = { ...(await stored(boss)), title: "Sửa trong file" };
+      const res = await importLesson(boss, edited, 1);
+      expect(res.status).toBe(201);
+      expect(res.body).toMatchObject({ number: 2, status: "draft" });
+      expect((await http().get(`/lessons/${SLUG}`)).body.title).toBe(fileContent["title"]);
+      expect((await cms.listVersions(LESSON))).toHaveLength(2);
+    });
+
+    it("refuses with 409 what preview would skip, and a lesson that changed since preview", async () => {
+      const boss = await login("boss");
+      const same = await stored(boss);
+      expect((await importLesson(boss, same, 1)).status).toBe(409);
+      const stale = await importLesson(boss, { ...same, title: "A" }, 5);
+      expect(stale.status).toBe(409);
+      expect(stale.body.message).toContain("đã đổi");
+      await http().post(`/admin/lessons/${LESSON}/versions`).set(as(boss));
+      expect((await preview(boss, { ...same, title: "A" })).body.status).toBe("open_draft");
+      const busy = await importLesson(boss, { ...same, title: "A" }, 1);
+      expect(busy.status).toBe(409);
+      expect(busy.body.message).toContain("bản nháp");
+      expect(await cms.listVersions(LESSON)).toHaveLength(2);
+    });
+
+    it("skips an archived lesson", async () => {
+      const boss = await login("boss");
+      const same = await stored(boss);
+      await http().post(`/admin/lessons/${LESSON}/archive`).set(as(boss));
+      expect((await preview(boss, { ...same, title: "A" })).body.status).toBe("archived");
+      expect((await importLesson(boss, { ...same, title: "A" }, 1)).status).toBe(409);
+    });
+
+    it("answers 400 with the problems for an invalid lesson", async () => {
+      const boss = await login("boss");
+      const res = await importLesson(boss, { ...fresh, title: "" }, null);
+      expect(res.status).toBe(400);
+      expect(res.body.errors.length).toBeGreaterThan(0);
+      expect(await cms.getLesson("a1-90-moi")).toBeNull();
+    });
+
+    it("treats a stored version from before difficulty existed as identical to its export", async () => {
+      const boss = await login("boss");
+      const exercises = (fileContent["exercises"] as object[]).map((e) => Object.fromEntries(Object.entries(e).filter(([key]) => key !== "difficulty")));
+      await cms.insertVersion({ lessonId: LESSON, status: "draft", content: { ...fileContent, exercises }, authorId: null });
+      const draft = await cms.getVersion(LESSON, 2);
+      await cms.publishVersion(LESSON, 2, draft?.rowVersion ?? 0, new Date());
+      expect((await preview(boss, await stored(boss))).body.status).toBe("identical");
+    });
+
+    it("never looks up an id that cannot be a lesson id", async () => {
+      const boss = await login("boss");
+      const lookup = vi.spyOn(cms, "getLesson");
+      const res = await preview(boss, { ...fresh, id: "a\u0000b" });
+      expect(res.body).toMatchObject({ status: "invalid", latestNumber: null });
+      expect(lookup).not.toHaveBeenCalled();
+    });
+
+    it("can import again a lesson left without any version", async () => {
+      const boss = await login("boss");
+      await cms.insertLesson({ id: "a1-90-moi", slug: "moi", level: "A1", order: 90, tracks: ["grammar"] });
+      expect((await preview(boss, fresh)).body).toMatchObject({ status: "new", latestNumber: null });
+      expect((await importLesson(boss, fresh, null)).status).toBe(201);
     });
   });
 });
