@@ -10,17 +10,19 @@ jest.mock("expo-speech", () => ({ speak: jest.fn(), stop: jest.fn() }));
 jest.mock("expo-router", () => ({ useRouter: () => ({ back: jest.fn(), replace: jest.fn(), canGoBack: () => true }) }));
 
 const mockApi = { getGameTopics: jest.fn(), startWordSearchRound: jest.fn(), completeRound: jest.fn() };
+const mockRefreshXp = jest.fn();
 jest.mock("../lib/api", () => ({
   api: {
     getGameTopics: (...args: unknown[]) => mockApi.getGameTopics(...args),
     startWordSearchRound: (...args: unknown[]) => mockApi.startWordSearchRound(...args),
     completeRound: (...args: unknown[]) => mockApi.completeRound(...args),
+    getFirstWin: async () => ({ xp: 0, claimed: false }),
   },
 }));
 
 let mockUser: { id: string } | null = { id: "u1" };
 jest.mock("../lib/session", () => ({
-  useSession: () => ({ ready: true, user: mockUser, error: null, busy: false, googleConfigured: false, mockEnabled: false, saveStatus: "idle", pending: 0 }),
+  useSession: () => ({ ready: true, user: mockUser, error: null, busy: false, googleConfigured: false, mockEnabled: false, saveStatus: "idle", pending: 0, savedCount: 0, refreshXp: mockRefreshXp }),
 }));
 
 const WORDS = ["house", "water", "money", "apple", "tiger"];
@@ -73,6 +75,7 @@ const findAll = async (): Promise<void> => {
 beforeEach(() => {
   jest.useFakeTimers();
   mockUser = { id: "u1" };
+  mockRefreshXp.mockReset();
   mockApi.getGameTopics.mockReset().mockResolvedValue([{ key: "food", count: 12 }, { key: "home", count: 8 }]);
   mockApi.startWordSearchRound.mockReset().mockResolvedValue(round);
   mockApi.completeRound.mockReset().mockResolvedValue(result);
@@ -158,6 +161,7 @@ describe("Tìm từ", () => {
     expect(screen.getByLabelText("3 sao")).toBeTruthy();
     expect(screen.getByText("Dễ · 0:20 · không cần gợi ý")).toBeTruthy();
     expect(screen.getByLabelText("Nghe house")).toBeTruthy();
+    expect(mockRefreshXp).toHaveBeenCalledTimes(1);
   });
 
   it("takes a star off after a hint", async () => {

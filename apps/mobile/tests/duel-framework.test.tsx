@@ -31,7 +31,7 @@ jest.mock("../components/games/memory-duel", () => ({
 const mockDuelApi = { enabled: jest.fn(), ticket: jest.fn(), createRoom: jest.fn(), joinRoom: jest.fn(), report: jest.fn() };
 jest.mock("../lib/duel-api", () => ({ duelApi: new Proxy({}, { get: (_t, name: string) => (...args: unknown[]) => (mockDuelApi as Record<string, jest.Mock>)[name]!(...args) }) }));
 jest.mock("../lib/api", () => ({ API_URL: "http://api.test", api: { getGhepChuProgress: async () => ({ topics: [] }) } }));
-jest.mock("../lib/session", () => ({ useSession: () => ({ ready: true, user: { id: "u1" } }) }));
+jest.mock("../lib/session", () => ({ useSession: () => ({ ready: true, user: { id: "u1" }, refreshXp: () => undefined }) }));
 
 type MockListener = (value: unknown) => void;
 type Fake = { options: { auth: unknown }; fire: (event: string, payload?: unknown) => void };

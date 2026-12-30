@@ -31,7 +31,7 @@ const statusOf = (error: unknown): unknown => (error as { status?: unknown } | n
 
 export default function GhepChuRoute() {
   const router = useRouter();
-  const { ready, user } = useSession();
+  const { ready, user, refreshXp } = useSession();
   const signedIn = user !== null;
   const [phase, setPhase] = useState<Phase>({ kind: "loading", label: "Đang mở bản đồ..." });
   const [progress, setProgress] = useState<GhepChuProgress | null>(null);
@@ -96,6 +96,7 @@ export default function GhepChuRoute() {
       setPhase({ kind: "loading", label: "Đang gửi kết quả..." });
       try {
         setPhase({ kind: "result", round, isReview, result: await api.completeRound(round.roundId, body) });
+        refreshXp();
       } catch (error) {
         setPhase(isPermanentSendError(error)
           ? { kind: "error", text: "Ván này không gửi được nên không tính XP.", retry: () => void openMap(), label: "Về bản đồ" }

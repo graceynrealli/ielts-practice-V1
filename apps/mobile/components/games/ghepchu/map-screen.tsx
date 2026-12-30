@@ -3,6 +3,7 @@ import { GAME_START_TEXT, GHEPCHU_RULES, VOCAB_TOPIC_LABELS, type GhepChuProgres
 
 import { Text } from "../../text";
 import { game } from "../../theme";
+import { FirstWinPill } from "../start/first-win-pill";
 import { DuelButton, Pill, SoloButton, StartShell, TopicPath } from "../start/start-screen";
 import { MockButton } from "../word-search-ui";
 import { Button, Stars } from "./ui";
@@ -52,6 +53,7 @@ export function MapScreen({ progress, size, notice, onSize, onStart, onGift, onH
       <SoloButton note={`${GAME_START_TEXT.mixed} · ${learned}/${total} từ`} onPress={() => onStart()} />
       {onDuel && <DuelButton onPress={onDuel} />}
       <Pill text={GAME_START_TEXT.reward} />
+      <FirstWinPill />
       <TopicPath
         nodes={progress.topics.map((topic) => {
           const name = VOCAB_TOPIC_LABELS[topic.key] ?? topic.key;

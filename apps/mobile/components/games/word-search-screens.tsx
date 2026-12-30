@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
-import { GAME_START_TEXT, VOCAB_TOPIC_LABELS, WORD_SEARCH_LEVELS, wordSearchStars, type GameTopic, type RoundResult, type WordSearchLevel, type WordSearchRound } from "@ielts/shared";
+import { GAME_START_TEXT, VOCAB_TOPIC_LABELS, bonusLine, WORD_SEARCH_LEVELS, wordSearchStars, type GameTopic, type RoundResult, type WordSearchLevel, type WordSearchRound } from "@ielts/shared";
 
 import { Mascot } from "../practice/mascot";
 import { Text } from "../text";
 import { game } from "../theme";
+import { FirstWinPill } from "./start/first-win-pill";
 import { Pill, SoloButton, StartShell, TopicPath } from "./start/start-screen";
 import type { WordSearchSummary } from "./word-search";
 import { clock, LEVELS, mock, MockButton, PrimaryButton, speak } from "./word-search-ui";
@@ -81,6 +82,7 @@ export function WordSearchHome({ topics, level, onLevel, onStart, onClose, duel 
       <SoloButton note={`${GAME_START_TEXT.mixed} · ${total} từ`} onPress={() => onStart(null)} />
       {duel}
       <Pill text={GAME_START_TEXT.reward} />
+      <FirstWinPill />
       {nodes.length > 0 && <TopicPath nodes={nodes} onPick={onStart} />}
     </StartShell>
   );
@@ -103,6 +105,7 @@ interface ResultProps {
 
 export function WordSearchResult({ round, summary: { helped, seconds }, result, onAgain, onChange }: ResultProps) {
   const stars = wordSearchStars(helped.length);
+  const bonus = bonusLine(result.xpBonus);
   return (
     <Page
       footer={
@@ -120,6 +123,7 @@ export function WordSearchResult({ round, summary: { helped, seconds }, result, 
         <Text style={[styles.title, styles.centered]}>{`Tìm đủ ${round.entries.length} từ`}</Text>
         <Text style={[styles.sub, styles.centered]}>{`${LEVELS[round.level].name} · ${clock(seconds)} · ${helped.length ? `${helped.length} lần gợi ý` : "không cần gợi ý"}`}</Text>
         <Text style={[styles.sub, styles.centered]}>{xpText(result)}</Text>
+        {bonus ? <Text style={[styles.sub, styles.centered]}>{bonus}</Text> : null}
       </View>
       <View style={styles.list}>
         {round.entries.map((e) => (

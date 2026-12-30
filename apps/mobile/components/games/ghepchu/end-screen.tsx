@@ -1,5 +1,5 @@
 import { ScrollView, StyleSheet, View } from "react-native";
-import { GHEPCHU_RULES, type GhepChuPuzzle, type RoundResult } from "@ielts/shared";
+import { GHEPCHU_RULES, bonusLine, type GhepChuPuzzle, type RoundResult } from "@ielts/shared";
 
 import { useReduceMotion } from "../../../lib/use-reduce-motion";
 import { Confetti } from "../../practice/confetti";
@@ -25,6 +25,7 @@ export function EndScreen({ result, puzzles, isReview, onReview, onNewRound, onM
   const weak = words.filter((w) => w.outcome !== "clean");
   const solved = words.filter((w) => w.outcome !== "revealed").length;
   const earned = summary?.stars ?? 0;
+  const bonus = bonusLine(result.xpBonus);
   const rows = [...weak, ...words.filter((w) => w.outcome === "clean")];
   const reviewPays = !isReview && weak.length >= GHEPCHU_RULES.reviewMinWords;
   return (
@@ -34,6 +35,7 @@ export function EndScreen({ result, puzzles, isReview, onReview, onNewRound, onM
         <View accessible accessibilityLabel={`${earned} sao`}><Stars count={earned} size={48} /></View>
         <View style={styles.card}>
           <Text style={styles.line}>{`Ghép được ${solved}/${words.length} từ · +${result.xpAwarded} XP`}</Text>
+          {bonus ? <Text style={styles.line}>{bonus}</Text> : null}
           <Text style={styles.line}>{`Gợi ý nhận thêm: +${summary?.added ?? 0} 💡 (đang có ${summary?.hints ?? 0})`}</Text>
           {summary?.hints === GHEPCHU_RULES.hintCap && <Text style={styles.line}>Kho gợi ý đã đầy.</Text>}
           {result.reason === "too_fast" && <Text style={styles.line}>Ván này quá nhanh nên chưa được tính XP.</Text>}
