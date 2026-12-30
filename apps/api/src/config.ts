@@ -13,9 +13,9 @@ export type AppConfig = {
   /** Admin account kept in step with ADMIN_USERNAME + ADMIN_PASSWORD_HASH on every start; null = password login has no bootstrap. */
   adminLogin: { username: string; passwordHash: string } | null;
   webOrigin: string;
-  /** Online Ghép chữ duel (FEAT-024); off unless DUEL_ENABLED=true. */
+  /** Online duels (FEAT-024); on unless DUEL_ENABLED=false. */
   duelEnabled: boolean;
-  /** Lật thẻ and Tìm từ duels (FEAT-029, FEAT-030); each needs DUEL_ENABLED too. */
+  /** Lật thẻ and Tìm từ duels (FEAT-029, FEAT-030); on unless set to false, and each needs DUEL_ENABLED too. */
   duelMemoryEnabled: boolean;
   duelWordsearchEnabled: boolean;
   accessTtlSeconds: number;
@@ -76,9 +76,9 @@ export const loadConfig = (env: Env = process.env): AppConfig => {
     adminLogin: parseAdminLogin(env),
     lessonsDir: resolveLessonsDir(env),
     webOrigin: env["WEB_ORIGIN"] ?? "http://localhost:3000",
-    duelEnabled: env["DUEL_ENABLED"] === "true",
-    duelMemoryEnabled: env["DUEL_MEMORY_ENABLED"] === "true",
-    duelWordsearchEnabled: env["DUEL_WORDSEARCH_ENABLED"] === "true",
+    duelEnabled: env["DUEL_ENABLED"] !== "false",
+    duelMemoryEnabled: env["DUEL_MEMORY_ENABLED"] !== "false",
+    duelWordsearchEnabled: env["DUEL_WORDSEARCH_ENABLED"] !== "false",
     accessTtlSeconds: 15 * 60,
     refreshTtlSeconds: 30 * 24 * 60 * 60,
   };
