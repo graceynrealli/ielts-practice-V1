@@ -29,7 +29,8 @@ export const boardMetrics = (screenWidth: number, screenHeight: number, size: nu
   return { width, padding: INSET, cell: (width - INSET * 2) / size };
 };
 
-export type FoundLine = { from: BoardCell; to: BoardCell };
+/** `color` overrides the colour a found word gets from its place in the list. */
+export type FoundLine = { from: BoardCell; to: BoardCell; color?: string };
 
 const cellsOf = ({ from, to }: FoundLine): BoardCell[] => {
   const steps = Math.max(Math.abs(to[0] - from[0]), Math.abs(to[1] - from[1]));
@@ -37,7 +38,7 @@ const cellsOf = ({ from, to }: FoundLine): BoardCell[] => {
 };
 
 interface Props {
-  round: WordSearchRound;
+  round: Pick<WordSearchRound, "size" | "cells">;
   screenWidth: number;
   screenHeight: number;
   found: readonly FoundLine[];
@@ -47,6 +48,8 @@ interface Props {
   onSelecting: (cells: BoardCell[]) => void;
   onSelect: (cells: BoardCell[]) => void;
   onDragging: (dragging: boolean) => void;
+  /** A board to look at: it takes no touches and offers a screen reader nothing to press. */
+  readOnly?: boolean;
 }
 
 /** A rounded bar from the centre of one cell to the centre of another. */
@@ -113,7 +116,7 @@ function Letter({ text, size, color, hopDelay }: { text: string; size: number; c
 }
 
 /** Drag across the letters, or touch the first and then the last one. */
-export function WordSearchBoard({ round, screenWidth, screenHeight, found, hint, onSelecting, onSelect, onDragging }: Props) {
+export function WordSearchBoard({ round, screenWidth, screenHeight, found, hint, onSelecting, onSelect, onDragging, readOnly = false }: Props) {
   const { width, padding, cell } = boardMetrics(screenWidth, screenHeight, round.size);
   const fontSize = Math.max(17, Math.min(24, screenWidth * 0.054));
   const [line, setLine] = useState<BoardCell[]>([]);
@@ -192,18 +195,20 @@ export function WordSearchBoard({ round, screenWidth, screenHeight, found, hint,
     <View
       testID="word-search-board"
       style={[styles.board, { width, height: width }]}
-      onStartShouldSetResponder={() => true}
-      onMoveShouldSetResponder={() => true}
-      onResponderTerminationRequest={() => false}
-      onResponderGrant={grant}
-      onResponderMove={move}
-      onResponderRelease={release}
-      onResponderTerminate={cancel}
+      {...(!readOnly && {
+        onStartShouldSetResponder: () => true,
+        onMoveShouldSetResponder: () => true,
+        onResponderTerminationRequest: () => false,
+        onResponderGrant: grant,
+        onResponderMove: move,
+        onResponderRelease: release,
+        onResponderTerminate: cancel,
+      })}
     >
       {/* Nothing inside takes the touch, so locationX/Y stay relative to the board. */}
       <View pointerEvents="none" style={{ width: cell * round.size, height: cell * round.size }}>
         {found.map((f, i) => (
-          <Capsule key={i} from={f.from} to={f.to} color={mock.found[i % mock.found.length]!} cell={cell} />
+          <Capsule key={i} from={f.from} to={f.to} color={f.color ?? mock.found[i % mock.found.length]!} cell={cell} />
         ))}
         {line.length > 0 && <Capsule from={line[0]!} to={line.at(-1)!} color={game.sun} cell={cell} />}
         {hint && <HintRing key={hint.turn} at={hint.cell} cell={cell} />}
@@ -212,7 +217,7 @@ export function WordSearchBoard({ round, screenWidth, screenHeight, found, hint,
             {row.map((letter, c) => (
               <View
                 key={c}
-                accessible
+                accessible={!readOnly}
                 accessibilityRole="button"
                 accessibilityLabel={`Chữ ${letter}, hàng ${r + 1}, cột ${c + 1}`}
                 // accessibilityActions works with VoiceOver and TalkBack; onAccessibilityTap is iOS only.

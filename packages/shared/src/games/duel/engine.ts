@@ -78,6 +78,15 @@ const graceEnds = (room: DuelRoomState, seat: Seat): number | null => {
   return own;
 };
 
+/** As `graceEnds`, but null for a grace period that outlasts the match's own clock: that clock decides. */
+const seatLostAt = <M extends BaseMatch>(rules: DuelGameRules<M, unknown, unknown>, room: DuelRoomState<M>, seat: Seat): number | null => {
+  const ends = graceEnds(room, seat);
+  const match = room.match;
+  if (ends === null || !isRunning(match) || match.status !== "in_progress") return ends;
+  const clock = rules.clockEndsAt?.(match);
+  return clock !== undefined && ends >= clock ? null : ends;
+};
+
 /** One room of one game, being changed. */
 class Change<M extends BaseMatch, S extends RoomSettings> {
   constructor(
@@ -109,7 +118,7 @@ class Change<M extends BaseMatch, S extends RoomSettings> {
     const { room, now } = this;
     let changed = false;
     for (const seat of SEATS) {
-      const ends = graceEnds(room, seat);
+      const ends = seatLostAt(this.rules, room, seat);
       // Also after a match: its player list keeps the names for the one still reading the result.
       if (ends !== null && now >= ends) { this.remove(seat, "disconnect_timeout"); changed = true; }
     }
@@ -244,7 +253,7 @@ export const applyDuelRoom = <M extends BaseMatch, S extends RoomSettings>(
 export const nextRoomDeadlineOf = <M extends BaseMatch>(rules: DuelGameRules<M, unknown, unknown>, room: DuelRoomState<M>): number | null => {
   if (!isOpen(room)) return null;
   const match = room.match;
-  const times = SEATS.flatMap((seat) => graceEnds(room, seat) ?? []);
+  const times = SEATS.flatMap((seat) => seatLostAt(rules, room, seat) ?? []);
   if (isRunning(match)) times.push(match.status === "countdown" ? match.phaseEndsAt : rules.nextDeadline(match));
   else times.push(room.expiresAt);
   return Math.min(...times);
