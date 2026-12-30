@@ -16,6 +16,9 @@ export const PERMISSION_LABEL: Record<Permission, string> = {
   "audit.read": "Xem nhật ký",
   "xp.manage": "Quản lý điểm XP",
   "game.manage": "Quản lý game",
+  "vocab.read": "Xem từ vựng",
+  "vocab.edit": "Sửa từ vựng",
+  "vocab.publish": "Xuất bản từ vựng",
 };
 
 const toggle = <T,>(list: readonly T[], value: T): T[] => (list.includes(value) ? list.filter((x) => x !== value) : [...list, value]);

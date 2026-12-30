@@ -1,0 +1,254 @@
+openapi: 3.0.3
+info:
+  title: FEAT-027 admin vocabulary
+  version: 1.0.0
+  description: |
+    Every endpoint needs a signed-in user (401) holding `vocab.read` plus the permission named in its summary (403).
+    Every write bumps `rowVersion` and adds one audit row per word (entity `vocab`, detail `{ before, after }`).
+    The web calls these through the existing same-origin `/api/admin` proxy.
+security: [{ bearer: [] }]
+paths:
+  /admin/vocab:
+    get:
+      summary: List words (vocab.read), sorted by level then word
+      parameters:
+        - { name: q, in: query, schema: { type: string, maxLength: 80 }, description: Case-insensitive match on word or meaningVi }
+        - { name: level, in: query, schema: { $ref: "#/components/schemas/Level" } }
+        - { name: topic, in: query, schema: { $ref: "#/components/schemas/Topic" } }
+        - { name: status, in: query, schema: { $ref: "#/components/schemas/Status" } }
+        - { name: unreviewed, in: query, schema: { type: boolean }, description: "true keeps only words with no reviewer" }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+      responses:
+        "200":
+          description: One page. publishedByLevel counts all published words, ignoring the filters.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total, page, pageSize, publishedByLevel]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/Word" } }
+                  total: { type: integer, minimum: 0 }
+                  page: { type: integer }
+                  pageSize: { type: integer }
+                  publishedByLevel:
+                    type: object
+                    description: All six levels, zero when empty
+                    additionalProperties: { type: integer, minimum: 0 }
+        "400": { $ref: "#/components/responses/Invalid" }
+    post:
+      summary: Create a draft word (vocab.edit)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NewWord" }
+      responses:
+        "201": { $ref: "#/components/responses/Word" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "409":
+          description: The word already exists
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message, existingId]
+                properties:
+                  message: { type: string }
+                  existingId: { type: string, format: uuid }
+  /admin/vocab/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      summary: One word (vocab.read)
+      responses:
+        "200": { $ref: "#/components/responses/Word" }
+        "404": { description: Unknown id }
+    put:
+      summary: Edit a word (vocab.edit while draft or in_review; vocab.publish while published)
+      description: |
+        `word` is not accepted; sending it is a 400.
+        draft or in_review: the word becomes `draft` and loses its reviewer.
+        published: stays published and the caller becomes the reviewer.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WordEdit" }
+      responses:
+        "200": { $ref: "#/components/responses/Word" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "403": { description: Missing the permission for the current status }
+        "404": { description: Unknown id }
+        "409": { $ref: "#/components/responses/Stale" }
+  /admin/vocab/{id}/submit:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    post:
+      summary: draft to in_review (vocab.edit)
+      requestBody: { $ref: "#/components/requestBodies/RowVersion" }
+      responses:
+        "200": { $ref: "#/components/responses/Word" }
+        "404": { description: Unknown id }
+        "409": { $ref: "#/components/responses/Stale" }
+  /admin/vocab/{id}/publish:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    post:
+      summary: draft or in_review to published; the caller becomes the reviewer (vocab.publish)
+      requestBody: { $ref: "#/components/requestBodies/RowVersion" }
+      responses:
+        "200": { $ref: "#/components/responses/Word" }
+        "404": { description: Unknown id }
+        "409": { $ref: "#/components/responses/Stale" }
+  /admin/vocab/{id}/hide:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    post:
+      summary: published to draft; the reviewer is kept (vocab.publish)
+      requestBody: { $ref: "#/components/requestBodies/RowVersion" }
+      responses:
+        "200": { $ref: "#/components/responses/Word" }
+        "404": { description: Unknown id }
+        "409": { $ref: "#/components/responses/Stale" }
+  /admin/vocab/bulk:
+    post:
+      summary: Act on many words (vocab.publish); each word succeeds or fails on its own
+      description: "`review` sets the caller as reviewer without changing status. publish and hide follow the single-word rules."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action, items]
+              additionalProperties: false
+              properties:
+                action: { type: string, enum: [review, publish, hide] }
+                items:
+                  type: array
+                  minItems: 1
+                  maxItems: 100
+                  items:
+                    type: object
+                    required: [id, rowVersion]
+                    additionalProperties: false
+                    properties:
+                      id: { type: string, format: uuid }
+                      rowVersion: { type: integer, minimum: 1 }
+      responses:
+        "200":
+          description: Result per word
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [done, failed]
+                properties:
+                  done: { type: array, items: { type: string, format: uuid } }
+                  failed:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, reason]
+                      properties:
+                        id: { type: string, format: uuid }
+                        reason: { type: string, enum: [not_found, stale, wrong_status] }
+        "400": { $ref: "#/components/responses/Invalid" }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+  requestBodies:
+    RowVersion:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [rowVersion]
+            additionalProperties: false
+            properties:
+              rowVersion: { type: integer, minimum: 1 }
+  responses:
+    Word:
+      description: The word after the call
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Word" }
+    Invalid:
+      description: Bad input, one entry per field
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [errors]
+            properties:
+              errors:
+                type: array
+                items:
+                  type: object
+                  required: [path, message]
+                  properties:
+                    path: { type: string }
+                    message: { type: string }
+    Stale:
+      description: |
+        Stale rowVersion, or the status does not allow this action. The body is the current word
+        plus a `message`, so the screen can say which and reload.
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/Word"
+              - type: object
+                required: [message, reason]
+                properties:
+                  message: { type: string }
+                  reason: { type: string, enum: [stale, wrong_status] }
+  schemas:
+    Level: { type: string, enum: [A1, A2, B1, B2, C1, C2] }
+    Status: { type: string, enum: [draft, in_review, published] }
+    Pos: { type: string, enum: [n, v, adj, adv] }
+    Topic:
+      type: string
+      description: A key of VOCAB_TOPIC_LABELS
+      enum: [family, food, home, animals, colors, body, nature, school, daily, feelings, travel, clothes, jobs, time, actions]
+    Fields:
+      type: object
+      required: [pos, meaningVi, level, topic, exampleEn]
+      properties:
+        pos: { $ref: "#/components/schemas/Pos" }
+        meaningVi: { type: string, minLength: 1, maxLength: 80 }
+        level: { $ref: "#/components/schemas/Level" }
+        topic: { $ref: "#/components/schemas/Topic" }
+        exampleEn: { type: string, minLength: 3, maxLength: 160 }
+    NewWord:
+      allOf:
+        - $ref: "#/components/schemas/Fields"
+        - type: object
+          required: [word]
+          properties:
+            word: { type: string, pattern: "^[a-z]{3,12}$" }
+    WordEdit:
+      allOf:
+        - $ref: "#/components/schemas/Fields"
+        - type: object
+          required: [rowVersion]
+          properties:
+            rowVersion: { type: integer, minimum: 1 }
+    Word:
+      allOf:
+        - $ref: "#/components/schemas/NewWord"
+        - type: object
+          required: [id, status, reviewedBy, rowVersion, updatedAt]
+          properties:
+            id: { type: string, format: uuid }
+            status: { $ref: "#/components/schemas/Status" }
+            reviewedBy:
+              type: object
+              nullable: true
+              required: [id, name]
+              properties:
+                id: { type: string }
+                name: { type: string }
+            rowVersion: { type: integer, minimum: 1 }
+            updatedAt: { type: string, format: date-time }
