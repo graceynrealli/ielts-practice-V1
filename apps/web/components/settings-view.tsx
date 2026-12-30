@@ -109,6 +109,11 @@ export const SettingsView = () => {
         <span className="settings-title">Chính sách quyền riêng tư</span>
         <span className="settings-chev" aria-hidden="true"><ChevronRightIcon /></span>
       </a>
+      <a href="/data-sources" className="card settings-link">
+        <span className="settings-ico" aria-hidden="true"><ShieldIcon /></span>
+        <span className="settings-title">Nguồn dữ liệu</span>
+        <span className="settings-chev" aria-hidden="true"><ChevronRightIcon /></span>
+      </a>
       <AccountSection />
     </div>
   );

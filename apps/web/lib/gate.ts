@@ -9,7 +9,7 @@ import type { DuelGame } from "@ielts/shared";
 export const PRESENCE_COOKIE = "ielts_s";
 
 /** Pages a signed-out visitor may open. Everything else needs a session. */
-export const PUBLIC_PATHS: readonly string[] = ["/welcome", "/privacy", "/admin/login"];
+export const PUBLIC_PATHS: readonly string[] = ["/welcome", "/privacy", "/data-sources", "/admin/login"];
 
 /** Fired on window when an API call answered 401 and the session is over. */
 export const SESSION_EXPIRED_EVENT = "ielts:session-expired";
