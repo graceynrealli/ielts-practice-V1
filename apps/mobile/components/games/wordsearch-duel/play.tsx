@@ -14,7 +14,7 @@ import { mock, MockButton, speak, TwoColumns } from "../word-search-ui";
 import { claimMessage, clueLabel, clueText, sideOf, type MatchState } from "./claims";
 import { isTaken, type ClaimNews } from "./use-claim-news";
 
-const LOST_NOTE = "Nếu bạn ấy không quay lại, bạn thắng. Trận bị hủy nếu chưa ai lấy từ nào.";
+const LOST_NOTE = "Trận còn giờ mà hết hạn giữ chỗ thì bạn thắng; hết 120 giây thì tính theo số từ. Trận được hủy nếu chưa ai lấy từ nào.";
 
 const newsText = (news: ClaimNews, you: number, name: string): string =>
   news.takenBy === you ? `Bạn lấy được “${news.word}”` : `${name} vừa lấy “${news.word}”`;
