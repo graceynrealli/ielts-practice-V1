@@ -1,5 +1,5 @@
 import { DEFAULT_MEMORY_STYLE, MEMORY_RULES, memoryCellSize, memoryReview, memoryStage, memoryStars, type MemoryCard, type MemoryGameState, type MemoryStyle, type RoundResult } from "@ielts/shared";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import { useMemoryGame } from "../../lib/use-memory-game";
 import { GameButton } from "../practice/game-button";
@@ -23,7 +23,7 @@ const buddy = (s: MemoryGameState): { mood: Mood; text: string } => {
   return { mood: "happy", text: "Lật hai thẻ: một từ, một nghĩa." };
 };
 
-export function MemoryGame({ boards, look = DEFAULT_MEMORY_STYLE, onFinish, onExit }: { boards: MemoryCard[][]; look?: MemoryStyle; onFinish: (end: MemoryGameState) => void; onExit: () => void }) {
+export function MemoryGame({ boards, look = DEFAULT_MEMORY_STYLE, onFinish, onExit, duel }: { boards: MemoryCard[][]; look?: MemoryStyle; onFinish: (end: MemoryGameState) => void; onExit: () => void; duel?: ReactNode }) {
   const { state, started, paused, start, pause, resume, flip } = useMemoryGame(boards);
   const sent = useRef(false);
   // A first guess until the board area has been measured.
@@ -58,6 +58,7 @@ export function MemoryGame({ boards, look = DEFAULT_MEMORY_STYLE, onFinish, onEx
         <Text style={styles.lead}>Nhìn thật nhanh, rồi lật từng đôi: một từ tiếng Anh, một nghĩa tiếng Việt.</Text>
         <View style={styles.full}>
           <GameButton label="Bắt đầu" onPress={start} />
+          {duel}
           <GameButton label="Để sau" tone="plain" onPress={onExit} />
         </View>
       </View>

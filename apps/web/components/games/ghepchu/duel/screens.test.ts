@@ -2,12 +2,13 @@ import type { DuelSession, DuelView } from "@ielts/shared";
 import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { Countdown } from "./countdown";
-import { LeaveSheet } from "./leave-sheet";
-import { Lobby } from "./lobby";
+import { Countdown } from "../../duel/countdown";
+import { LeaveSheet } from "../../duel/leave-sheet";
+import { Lobby } from "../../duel/lobby";
+import { ReportSheet } from "../../duel/report-sheet";
+import { WaitingRoom } from "../../duel/waiting-room";
+import { ghepChuDuelUi } from "./index";
 import { MatchScreen } from "./match-screen";
-import { ReportSheet } from "./report-sheet";
-import { WaitingRoom } from "./room";
 
 /** What each screen of the duel shows, state by state. Clicking is covered by the session and flow tests. */
 
@@ -39,11 +40,11 @@ const result = (over: Partial<Result> = {}): Result => ({
   winnerSeat: 0, endReason: "finished", words: [{ word: "cat", meaningVi: "con mèo", correct: [true, false] }], xpAwarded: 1, dailyXpToday: 1, dailyCap: 20, ...over,
 });
 
-const lobby = (invitedCode = "") => renderToStaticMarkup(createElement(Lobby, { invitedCode, onRoom: nothing }));
+const lobby = (invitedCode = "") => renderToStaticMarkup(createElement(Lobby, { game: "ghepchu", invitedCode, onRoom: nothing }));
 const waiting = (state: Partial<DuelView> = {}, online = true) =>
   renderToStaticMarkup(createElement(WaitingRoom, { view: view(state), session, online, onLeave: nothing }));
 const matchScreen = (state: Partial<DuelView>, over: Partial<ComponentProps<typeof MatchScreen>> = {}) =>
-  renderToStaticMarkup(createElement(MatchScreen, { view: view(state), session, clockOffset: 0, online: true, onLeave: nothing, onWaitingRoom: nothing, ...over }));
+  renderToStaticMarkup(createElement(MatchScreen, { view: view(state), session, clockOffset: 0, online: true, onLeave: nothing, onAskLeave: nothing, dialog: null, onWaitingRoom: nothing, ...over }));
 const finished = (over: Partial<Result> = {}, state: Partial<DuelView> = {}) =>
   matchScreen({ players: [player(0, { score: 1 }), player(1)], match: match({ status: "completed", phase: "reveal", result: result(over) }), ...state });
 
@@ -168,7 +169,7 @@ describe("result", () => {
 
 describe("dialogs", () => {
   it("warns before leaving a running match", () => {
-    const html = renderToStaticMarkup(createElement(LeaveSheet, { onStay: nothing, onLeave: nothing }));
+    const html = renderToStaticMarkup(createElement(LeaveSheet, { warning: ghepChuDuelUi.leaveWarning, onStay: nothing, onLeave: nothing }));
     expect(html).toContain("bạn thua ngay");
     expect(html).toContain("trận được huỷ");
   });

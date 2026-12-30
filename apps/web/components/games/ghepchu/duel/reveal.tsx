@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { roomSeats } from "../../../../lib/games/duel-client";
 import { builtWord, secondsText } from "../../../../lib/games/duel-match";
 import { speak } from "../../../../lib/speak";
-import { useNow } from "./use-now";
+import { useNow } from "../../duel/use-now";
 
 type Match = NonNullable<DuelView["match"]>;
 

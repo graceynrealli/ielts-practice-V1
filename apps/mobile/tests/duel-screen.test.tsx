@@ -1,4 +1,4 @@
-import { initialOf } from "../components/games/ghepchu/duel/parts";
+import { initialOf } from "../components/games/duel/parts";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import { Alert, AppState, BackHandler, Share } from "react-native";
@@ -63,10 +63,10 @@ beforeEach(async () => {
   mockUser = { id: "u1" };
   mockSockets.length = 0;
   for (const mock of Object.values(mockDuelApi)) mock.mockReset();
-  mockDuelApi.enabled.mockResolvedValue(true);
+  mockDuelApi.enabled.mockResolvedValue({ ghepchu: true, memory: false, wordsearch: false });
   mockDuelApi.ticket.mockResolvedValue("t1");
-  mockDuelApi.createRoom.mockResolvedValue({ roomId: "r1", code: "K7M2QX" });
-  mockDuelApi.joinRoom.mockResolvedValue({ roomId: "r1", code: "K7M2QX" });
+  mockDuelApi.createRoom.mockResolvedValue({ roomId: "r1", code: "K7M2QX", game: "ghepchu" });
+  mockDuelApi.joinRoom.mockResolvedValue({ roomId: "r1", code: "K7M2QX", game: "ghepchu" });
   mockProgress.mockReset().mockResolvedValue({ hints: 5, hintCap: 10, giftAvailable: false, topics: [{ key: "food", total: 12, learned: 0, stars: 0 }] });
 });
 
@@ -79,7 +79,7 @@ describe("duel lobby", () => {
   });
 
   it("says so when the duel is switched off", async () => {
-    mockDuelApi.enabled.mockResolvedValue(false);
+    mockDuelApi.enabled.mockResolvedValue({ ghepchu: false, memory: false, wordsearch: false });
     await open();
     expect(screen.getByText("Đấu online đang tạm tắt.")).toBeTruthy();
   });
@@ -91,7 +91,7 @@ describe("duel lobby", () => {
     await press("Tạo phòng");
     expect(mockDuelApi.createRoom).toHaveBeenCalledWith({ size: 15, topic: "food" });
     expect(socket().url).toBe("http://api.test/duel");
-    expect(socket().options).toEqual({ auth: { ticket: "t1", roomId: "r1" }, transports: ["websocket"], reconnection: false });
+    expect(socket().options).toEqual({ auth: { ticket: "t1", roomId: "r1", games: ["ghepchu"] }, transports: ["websocket"], reconnection: false });
   });
 
   it("joins with a typed code, and explains a refusal", async () => {
@@ -99,7 +99,7 @@ describe("duel lobby", () => {
     await open();
     await fireEvent.changeText(screen.getByLabelText("Mã phòng"), "k7m 2qx");
     await press("Vào");
-    expect(mockDuelApi.joinRoom).toHaveBeenCalledWith("K7M2QX");
+    expect(mockDuelApi.joinRoom).toHaveBeenCalledWith("K7M2QX", ["ghepchu"]);
     expect(screen.getByText("Phòng đã đủ 2 người.")).toBeTruthy();
     await press("Vào");
     expect(socket().url).toBe("http://api.test/duel");
@@ -160,7 +160,7 @@ describe("duel waiting room", () => {
     mockDuelApi.ticket.mockResolvedValue("t2");
     await act(async () => { listeners.forEach((listener) => listener("active")); });
     await wait();
-    expect(socket().options.auth).toEqual({ ticket: "t2", roomId: "r1" });
+    expect(socket().options.auth).toEqual({ ticket: "t2", roomId: "r1", games: ["ghepchu"] });
   });
 
   it.each([
@@ -208,7 +208,7 @@ describe("duel when things go wrong", () => {
     expect(screen.queryByText("Đấu online đang tạm tắt.")).toBeNull();
     await press("Thử lại");
     expect(mockDuelApi.enabled).toHaveBeenCalledTimes(2);
-    mockDuelApi.enabled.mockResolvedValue(true);
+    mockDuelApi.enabled.mockResolvedValue({ ghepchu: true, memory: false, wordsearch: false });
     await act(async () => { await jest.advanceTimersByTimeAsync(30_000); });
     expect(screen.getByLabelText("Tạo phòng")).toBeTruthy();
   });
@@ -229,7 +229,7 @@ describe("duel when things go wrong", () => {
     await press("Tạo phòng");
     expect(screen.getByText(/Bạn đang ở trong một trận chưa xong/)).toBeTruthy();
     await press("Quay lại phòng K7M2QX");
-    expect(socket().options.auth).toEqual({ ticket: "t1", roomId: "r1" });
+    expect(socket().options.auth).toEqual({ ticket: "t1", roomId: "r1", games: ["ghepchu"] });
   });
 
   it("forgets the room once it has been left", async () => {
@@ -586,7 +586,7 @@ describe("entry from the Ghép chữ map", () => {
   });
 
   it.each([[false], [new TypeError("offline")]])("stays hidden otherwise (%p)", async (answer) => {
-    if (answer === false) mockDuelApi.enabled.mockResolvedValue(false);
+    if (answer === false) mockDuelApi.enabled.mockResolvedValue({ ghepchu: false, memory: false, wordsearch: false });
     else mockDuelApi.enabled.mockRejectedValue(answer);
     await openMap();
     expect(screen.getByLabelText("Trộn tất cả")).toBeTruthy();

@@ -5,6 +5,7 @@ import {
 import { formatClock } from "../../lib/games/wordsearch-state";
 import { speak } from "../../lib/speak";
 import { Mascot } from "../practice/mascot";
+import { DuelEntry } from "./duel/entry";
 import type { RunnerStatus } from "./round-runner";
 import "./wordsearch.css";
 
@@ -45,6 +46,7 @@ export const WordSearchChooser = ({ level, topic, topics, notice, onLevel, onTop
         </div>
         <a className="ws-close" href="/games" aria-label="Đóng game">✕</a>
       </div>
+      <DuelEntry game="wordsearch" />
       {notice && <p className="ws-notice" role="alert">{notice}</p>}
       <h2 id="ws-level">Độ khó</h2>
       <div className="ws-levels" role="group" aria-labelledby="ws-level">

@@ -1,18 +1,19 @@
-import type { DuelSessionReply, DuelView } from "@ielts/shared";
+import type { DuelBaseResult, DuelRoomView, DuelSessionReply } from "@ielts/shared";
 import { duelAckText, roomSeats } from "./duel-client";
 
 /** What the play and result screens of the duel say and show, without any UI. */
 
-type Result = NonNullable<NonNullable<DuelView["match"]>["result"]>;
+/** The level score of Ghép chữ goes to whoever was faster. */
+export const TIE_DETAIL = "Bằng điểm, người ghép đúng nhanh hơn thắng.";
 
 /** Left the room, as opposed to lost the connection: that one still holds the seat until graceEndsAt. */
-export const opponentGone = (view: DuelView): boolean => {
+export const opponentGone = (view: DuelRoomView): boolean => {
   const { other } = roomSeats(view);
   return other !== null && !other.connected && other.graceEndsAt === null;
 };
 
 /** The room as a waiting room again, after a match the other one walked out of. */
-export const waitingView = (view: DuelView): DuelView => ({
+export const waitingView = <V extends DuelRoomView>(view: V): V => ({
   ...view,
   match: null,
   players: view.players.filter((player) => player.seat === view.you || player.connected || player.graceEndsAt !== null),
@@ -20,7 +21,8 @@ export const waitingView = (view: DuelView): DuelView => ({
 
 export type DuelOutcome = { title: string; detail: string; mood: "cheer" | "happy" | "sad" };
 
-export const resultText = (view: DuelView): DuelOutcome => {
+/** `tieDetail` says how the game broke a level score. */
+export const duelOutcome = (view: DuelRoomView, tieDetail: string): DuelOutcome => {
   const result = view.match?.result;
   if (!result || view.match?.status === "cancelled") {
     return { title: "Trận đã huỷ", detail: "Trận dừng giữa chừng. Không ai thắng, không tính XP.", mood: "happy" };
@@ -31,12 +33,14 @@ export const resultText = (view: DuelView): DuelOutcome => {
   let detail = "";
   if (result.endReason === "left") detail = "Bạn kia đã rời trận.";
   else if (result.endReason === "disconnect_timeout") detail = "Bạn kia mất kết nối quá lâu.";
-  else if (result.winnerSeat !== null && me?.score === other?.score) detail = "Bằng điểm, người ghép đúng nhanh hơn thắng.";
+  else if (result.winnerSeat !== null && me?.score === other?.score) detail = tieDetail;
   return { title, detail, mood };
 };
 
+export const resultText = (view: DuelRoomView): DuelOutcome => duelOutcome(view, TIE_DETAIL);
+
 /** `score` is what the player could have earned: 1 XP for each right word. */
-export const xpText = (result: Result, score: number, cancelled: boolean): string => {
+export const xpText = (result: DuelBaseResult, score: number, cancelled: boolean): string => {
   if (cancelled) return "Trận này không tính XP.";
   // The server sends zeros until it has written the XP.
   if (result.dailyCap === 0) return "Đang tính XP…";

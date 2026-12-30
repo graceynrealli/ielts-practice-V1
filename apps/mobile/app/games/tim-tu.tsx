@@ -5,6 +5,7 @@ import { ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { AccountSection } from "../../components/account-section";
+import { DuelEntry } from "../../components/games/duel/entry";
 import { WordSearchPlay, type WordSearchSummary } from "../../components/games/word-search";
 import { CloseButton, WordSearchHome, WordSearchResult } from "../../components/games/word-search-screens";
 import { ErrorView, LoadingView } from "../../components/state-view";
@@ -98,7 +99,7 @@ export default function WordSearchRoute() {
       return <WordSearchResult round={phase.round.grid} summary={phase.summary} result={phase.result} onAgain={() => void start()} onChange={goHome} />;
     }
     if (phase.kind === "home" && topics) {
-      return <WordSearchHome topics={topics} level={level} topic={topic} onLevel={setLevel} onTopic={setTopic} onStart={() => void start()} />;
+      return <WordSearchHome topics={topics} level={level} topic={topic} onLevel={setLevel} onTopic={setTopic} onStart={() => void start()} duel={<DuelEntry game="wordsearch" />} />;
     }
     return (
       <ScrollView contentContainerStyle={styles.content}>

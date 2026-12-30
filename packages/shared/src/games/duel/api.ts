@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { GHEPCHU_DUEL_RULES } from "../ghepchu/duel/config";
 import { DUEL_GAMES, type DuelGame } from "./config";
+import type { DuelMatchStatus } from "./state";
 
 /** Shapes of the messages every duel shares (FEAT-029 api-contract). Each game's own are in its `duel/api.ts`. */
 
@@ -87,6 +88,8 @@ export const duelBaseResultShape = {
   dailyCap: duelCountSchema,
 };
 
+export type DuelBaseResult = z.infer<z.ZodObject<typeof duelBaseResultShape>>;
+
 export const duelBaseViewShape = {
   version: duelCountSchema,
   serverNow: z.string(),
@@ -100,3 +103,6 @@ export const duelBaseViewShape = {
 
 export const duelBaseViewSchema = z.object({ game: duelGameSchema, ...duelBaseViewShape, match: z.unknown() });
 export type BaseRoomView = z.infer<typeof duelBaseViewSchema>;
+
+/** A room view as the screens' frame reads it: what the match of every game has. */
+export type DuelRoomView = BaseRoomView & { match: { matchId: string; status: DuelMatchStatus; deadlineAt: string; result: DuelBaseResult | null } | null };

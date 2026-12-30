@@ -2,7 +2,7 @@
  * The duel's HTTP calls. The shared API client has no methods for them yet; once it does, replace
  * this file with those. Token refresh stays with the shared client, which rotates tokens one at a time.
  */
-import { ApiError, duelConfigSchema, duelRoomRefSchema, duelTicketSchema, type DuelCreateRoom, type DuelReportInput, type DuelRoomRef } from "@ielts/shared";
+import { ApiError, duelConfigSchema, duelRoomRefSchema, duelTicketSchema, type DuelConfig, type DuelCreateRoom, type DuelGame, type DuelReportInput, type DuelRoomRef } from "@ielts/shared";
 
 import { api, API_URL } from "./api";
 import { tokenStore } from "./token-store";
@@ -33,9 +33,11 @@ const call = async <T>(path: string, schema: { parse: (data: unknown) => T }, me
 };
 
 export const duelApi = {
-  enabled: async (): Promise<boolean> => (await call("/config", duelConfigSchema, "GET")).enabled,
+  /** Which games can be played as a duel. */
+  enabled: async (): Promise<DuelConfig["games"]> => (await call("/config", duelConfigSchema, "GET")).games,
   ticket: async (): Promise<string> => (await call("/ticket", duelTicketSchema, "POST")).ticket,
   createRoom: (room: DuelCreateRoom): Promise<DuelRoomRef> => call("/rooms", duelRoomRefSchema, "POST", room),
   report: (report: DuelReportInput): Promise<void> => call("/reports", { parse: () => undefined }, "POST", report),
-  joinRoom: (code: string): Promise<DuelRoomRef> => call("/rooms/join", duelRoomRefSchema, "POST", { code }),
+  /** `games` are the ones this build can show; left out, the server assumes only Ghép chữ. */
+  joinRoom: (code: string, games?: readonly DuelGame[]): Promise<DuelRoomRef> => call("/rooms/join", duelRoomRefSchema, "POST", { code, ...(games ? { games } : {}) }),
 };

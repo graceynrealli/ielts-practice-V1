@@ -7,10 +7,12 @@ import { Text } from "../../../text";
 import { game } from "../../../theme";
 import { Slots, Tray, boardStyles, kindLine } from "../board";
 import { Button } from "../ui";
-import { Hud, sidesOf } from "./hud";
-import { LostOverlay } from "./lost-overlay";
-import { WASTED_HINT_MESSAGE, ackMessage } from "./messages";
-import { useSecondsLeft } from "./use-seconds-left";
+import { LostOverlay } from "../../duel/lost-overlay";
+import { sidesOf } from "../../duel/parts";
+import { useSecondsLeft } from "../../duel/use-seconds-left";
+import { Hud } from "./hud";
+import { LOST_NOTE } from "./lost-note";
+import { WASTED_HINT_MESSAGE, ackMessage } from "../../duel/messages";
 
 type Props = { view: DuelView; session: DuelSession; clockOffset: number; offline: boolean; onLeave: () => void };
 
@@ -67,7 +69,7 @@ export function Play({ view, session, clockOffset, offline, onLeave }: Props) {
     <View style={styles.screen}>
       <Hud view={view} secondsLeft={left} onLeave={onLeave} />
       <ScrollView style={styles.flex} contentContainerStyle={styles.scene}>
-        <LostOverlay view={view} clockOffset={clockOffset} />
+        <LostOverlay view={view} clockOffset={clockOffset} note={LOST_NOTE} />
         <View style={boardStyles.board}>
           <Text style={[boardStyles.small, boardStyles.kind]}>{kindLine(puzzle)}</Text>
           <Slots board={board} turnKey={turnKey} free={free} onRemove={(i) => setTyped(unplace(board, i))} letterOf={sentLetter} slotStyle={slotStyle} />

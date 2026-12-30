@@ -4,7 +4,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { createElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MapScreen } from "../map-screen";
-import { DuelPage } from "./duel";
+import { DuelPage } from "../../duel/duel-page";
 
 /** What happens when the player taps: the whole page against a fake server and socket. */
 
@@ -69,7 +69,7 @@ const tap = async (name: string | RegExp) => { fireEvent.click(screen.getByRole(
 const push = async (state: DuelView) => { await act(async () => socket().fire("duel:state", state)); };
 const sent = () => socket().sent.map(([event]) => event);
 const asked = (path: string) => calls.filter(([called]) => called === path).map(([, body]) => body);
-const open = async (initialCode = "") => { render(createElement(DuelPage, { initialCode })); await flush(); };
+const open = async (initialCode = "") => { render(createElement(DuelPage, { game: "ghepchu", initialCode })); await flush(); };
 const inRoom = async (state: Partial<DuelView> = {}) => { await open(); await tap("Tạo phòng"); await push(view(state)); };
 
 beforeEach(() => {
@@ -106,13 +106,13 @@ describe("getting into a room", () => {
     await open();
     fireEvent.change(screen.getByPlaceholderText("Nhập 6 ký tự"), { target: { value: "https://x.example/games/ghepchu/duel?code=k7m2qx" } });
     await tap("Vào");
-    expect(asked("duel/rooms/join")).toEqual([{ code: "K7M2QX" }]);
+    expect(asked("duel/rooms/join")).toEqual([{ code: "K7M2QX", games: ["ghepchu"] }]);
     expect(screen.getByRole("alert").textContent).toContain("đã đủ 2 người");
   });
 
   it("joins by itself from an invite link, once", async () => {
     await open("K7M2QX");
-    expect(asked("duel/rooms/join")).toEqual([{ code: "K7M2QX" }]);
+    expect(asked("duel/rooms/join")).toEqual([{ code: "K7M2QX", games: ["ghepchu"] }]);
     expect(sockets).toHaveLength(1);
   });
 
@@ -122,7 +122,7 @@ describe("getting into a room", () => {
     await open();
     await tap("Tạo phòng");
     await tap("Quay lại phòng ABCDEF");
-    expect(asked("duel/rooms/join")).toEqual([{ code: "ABCDEF" }]);
+    expect(asked("duel/rooms/join")).toEqual([{ code: "ABCDEF", games: ["ghepchu"] }]);
   });
 
   it("asks again by itself and on demand when the API cannot be reached", async () => {

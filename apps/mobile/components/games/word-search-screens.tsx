@@ -42,9 +42,11 @@ interface HomeProps {
   onLevel: (level: WordSearchLevel) => void;
   onTopic: (topic: string | null) => void;
   onStart: () => void;
+  /** The way into the online duel. */
+  duel?: ReactNode;
 }
 
-export function WordSearchHome({ topics, level, topic, onLevel, onTopic, onStart }: HomeProps) {
+export function WordSearchHome({ topics, level, topic, onLevel, onTopic, onStart, duel }: HomeProps) {
   const total = topics.reduce((sum, t) => sum + t.count, 0);
   const choices = [
     { key: null, title: "Trộn tất cả", count: total },
@@ -59,6 +61,7 @@ export function WordSearchHome({ topics, level, topic, onLevel, onTopic, onStart
           <Text style={styles.sub}>Đọc nghĩa, khoanh từ tiếng Anh trong bảng chữ.</Text>
         </View>
       </View>
+      {duel}
       <Text style={styles.heading}>Độ khó</Text>
       <View style={styles.levels}>
         {(Object.keys(LEVELS) as WordSearchLevel[]).map((key) => (

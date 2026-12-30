@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { DuelEntry } from "../../components/games/duel/entry";
 import { MemoryGame, MemoryResult } from "../../components/games/memory-game";
 import { ErrorView, LoadingView } from "../../components/state-view";
 import { game } from "../../components/theme";
@@ -56,7 +57,7 @@ export default function MemoryScreen() {
     <SafeAreaView style={styles.safe}>
       {phase.kind === "loading" && <LoadingView label="Đang chia từ..." />}
       {phase.kind === "error" && <ErrorView message={phase.text} onRetry={phase.retry} {...(phase.label ? { retryLabel: phase.label } : {})} />}
-      {phase.kind === "playing" && <MemoryGame key={phase.round.roundId} boards={phase.round.boards} look={phase.round.style} onFinish={finish} onExit={exit} />}
+      {phase.kind === "playing" && <MemoryGame key={phase.round.roundId} boards={phase.round.boards} look={phase.round.style} onFinish={finish} onExit={exit} duel={<DuelEntry game="memory" />} />}
       {phase.kind === "result" && <MemoryResult end={phase.end} result={phase.result} onAgain={() => void load()} onExit={exit} />}
     </SafeAreaView>
   );
