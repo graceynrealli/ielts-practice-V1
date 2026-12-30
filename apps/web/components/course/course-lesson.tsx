@@ -15,13 +15,14 @@ import "./course.css";
 
 type View = { name: "menu" } | { name: "cards" } | { name: "quiz"; difficulty: Difficulty; seed: number };
 /** How the last result was saved; `xp` is what the server gave. */
-type Save = { status: "saving" } | { status: "saved"; xp: number } | { status: "signed-out" } | { status: "failed" };
+type Save = { status: "saving" } | { status: "saved"; xp: number } | { status: "signed-out" } | { status: "failed" } | { status: "stale" };
 
 const SaveLine = ({ save, onRetry }: { save: Save; onRetry: () => void }) => (
   <p role="status">
     {save.status === "saving" ? "Đang lưu…" : null}
     {save.status === "saved" ? (save.xp > 0 ? `+${save.xp} XP` : "Đã lưu. Phần này đã nhận XP trước đó.") : null}
     {save.status === "signed-out" ? "Đăng nhập để lưu tiến độ và nhận XP." : null}
+    {save.status === "stale" ? <>Bài này vừa được cập nhật nên chưa lưu được. <button type="button" className="chip" onClick={() => window.location.reload()}>Tải lại trang</button></> : null}
     {save.status === "failed" ? <>Chưa lưu được. <button type="button" className="chip" onClick={onRetry}>Thử lại</button></> : null}
   </p>
 );
@@ -195,7 +196,7 @@ export const CourseLessonScreen = ({ lesson }: { lesson: CourseLesson }) => {
     setCardsSave({ status: "saving" });
     const result = await saveCourseCards(lesson.id, lesson.version);
     // Signed out nothing is stored, but the quiz still opens for this visit.
-    if (result.status !== "failed") setProgress((p) => ({ ...p, cardsDone: true }));
+    if (result.status === "ok" || result.status === "signed-out") setProgress((p) => ({ ...p, cardsDone: true }));
     if (result.status === "ok") reportTotalXp(result.data.totalXp);
     setCardsSave(result.status === "ok" ? { status: "saved", xp: result.data.xpAwarded } : { status: result.status });
   };
