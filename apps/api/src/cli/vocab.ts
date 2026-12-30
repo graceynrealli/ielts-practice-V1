@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PrismaClient } from "@prisma/client";
 import { vocabSeedFileSchema } from "@ielts/shared";
+import { seedVocab } from "./vocab-seed";
 
 const USAGE = "Usage: node dist/cli/vocab.js seed [--publish]";
 
@@ -9,7 +10,7 @@ const resolveVocabDir = (): string => process.env.VOCAB_DIR ?? join(process.cwd(
 
 /**
  * `seed` imports content/vocab/*.json as `draft` words (existing words are skipped, edits are never overwritten).
- * `--publish` marks the new rows `published` (meanings are self-written; review them in /admin first when in doubt).
+ * `--publish` publishes them only when the table is still empty; after that new words wait for review in /admin.
  */
 const run = async (): Promise<void> => {
   if (process.argv[2] !== "seed") {
@@ -17,7 +18,6 @@ const run = async (): Promise<void> => {
     process.exitCode = 1;
     return;
   }
-  const status = process.argv.includes("--publish") ? "published" : "draft";
   const dir = resolveVocabDir();
   const rows = readdirSync(dir)
     .filter((name) => name.endsWith(".json"))
@@ -31,12 +31,11 @@ const run = async (): Promise<void> => {
         topicKey: entry.topic,
         exampleEn: entry.exampleEn,
         wordLength: entry.word.length,
-        status,
       }));
     });
   const prisma = new PrismaClient();
   try {
-    const { count } = await prisma.vocabItem.createMany({ data: rows, skipDuplicates: true });
+    const { count, status } = await seedVocab(prisma, rows, process.argv.includes("--publish"));
     console.log(`Seeded ${count} of ${rows.length} word(s) as ${status}.`);
   } finally {
     await prisma.$disconnect();
