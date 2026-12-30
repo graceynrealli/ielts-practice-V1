@@ -117,6 +117,9 @@ const store = createActivityStore(async () => {
 export const reportTotalXp = (totalXp: number): void => {
   if (store.getState().ready) store.patch({ totalXp });
 };
+/** Loads the numbers again. Asked during a load, it loads once more afterwards. */
+export const refreshActivity = (): void => void store.refresh();
+
 let wired = false;
 
 /**

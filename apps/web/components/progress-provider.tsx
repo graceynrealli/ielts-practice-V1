@@ -3,9 +3,11 @@
 import { mergeProgress, type Difficulty, type ProgressEntry } from "@ielts/shared";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { syncAccount } from "../lib/account-sync";
+import { flushAndRefresh } from "../lib/flush-and-refresh";
+import { refreshActivity } from "../lib/use-activity";
 import { PROGRESS_CHANGED_EVENT, claimQueue } from "../lib/merge-guest";
 import { guestMarkStarted, guestRecordResult, readGuest, type GuestResult } from "../lib/local-store";
-import { flushQueue, enqueue, readQueue, type SyncJob } from "../lib/sync-queue";
+import { enqueue, readQueue, type SyncJob } from "../lib/sync-queue";
 import { fetchSession, isSignedIn, loadProgress, markStartedOnline, sendSyncJob } from "../lib/session";
 import { onSessionRecovered } from "../lib/session-recovery";
 import { progressByLesson } from "../lib/tracks";
@@ -91,7 +93,7 @@ export const ProgressProvider = ({ children }: { children: ReactNode }) => {
     if (readQueue(window.localStorage).length === 0) return;
     if (!(await isSignedIn())) return;
     show("saving", readQueue(window.localStorage).length);
-    const { sent, pending: left, receipts: got } = await flushQueue(window.localStorage, sendSyncJob);
+    const { sent, pending: left, receipts: got } = await flushAndRefresh(window.localStorage, sendSyncJob, refreshActivity);
     if (alive.current && Object.keys(got).length > 0) setReceipts((prev) => new Map([...prev, ...Object.entries(got)]));
     if (left > 0) show("queued", left);
     else {
