@@ -1,0 +1,230 @@
+openapi: 3.0.3
+info:
+  title: FEAT-029 Khung đấu dùng chung và Lật thẻ đấu online
+  version: 1.0.0
+  description: >
+    Thay đổi trên hợp đồng FEAT-024 (vẫn đúng cho Ghép chữ). Phần A: khung chung (FEAT-030 cũng dùng).
+    Phần B: Lật thẻ. HTTP cho phòng và vé, Socket.IO namespace /duel cho trận. Web gọi HTTP qua BFF /api/games/...
+    Mọi endpoint yêu cầu Bearer token. DUEL_ENABLED=false: /games/duel/config trả enabled=false, endpoint khác trả 404.
+    Công tắc riêng: DUEL_MEMORY_ENABLED, DUEL_WORDSEARCH_ENABLED (mặc định tắt).
+    Tương thích: client không khai báo `games` được coi là chỉ hỗ trợ ghepchu; không gửi `game` là ghepchu;
+    phòng đã lưu không có `game` là ghepchu.
+security: [{ bearer: [] }]
+paths:
+  /games/duel/config:
+    get:
+      summary: "ĐỔI (đã có: apps/api/src/games/duel/duel.controller.ts:33): thêm `games`"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, games]
+                properties:
+                  enabled: { type: boolean, description: "Nghĩa cũ: DUEL_ENABLED, tức Ghép chữ đấu được" }
+                  games:
+                    type: object
+                    description: enabled VÀ công tắc riêng. Client mới thiếu trường này (server cũ) coi game mới là tắt
+                    required: [ghepchu, memory, wordsearch]
+                    properties: { ghepchu: { type: boolean }, memory: { type: boolean }, wordsearch: { type: boolean } }
+        "401": { description: chưa đăng nhập }
+  /games/duel/ticket:
+    post:
+      summary: "KHÔNG ĐỔI (đã có: duel.controller.ts:38)"
+      responses:
+        "201": { description: "{ ticket, expiresAt }" }
+        "401": { description: chưa đăng nhập }
+        "404": { description: DUEL_ENABLED tắt }
+  /games/duel/rooms:
+    post:
+      summary: "ĐỔI (đã có: duel.controller.ts:44): thêm `game`; `size` chỉ cho ghepchu"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                game: { $ref: "#/components/schemas/Game", description: "bỏ trống = ghepchu" }
+                topic: { type: string, pattern: "^[a-z]+$", description: bỏ trống là trộn chủ đề }
+                size: { type: integer, enum: [10, 15, 20], description: "bắt buộc khi ghepchu; bỏ qua ở game khác" }
+      responses:
+        "201": { content: { application/json: { schema: { $ref: "#/components/schemas/RoomRef" } } } }
+        "400": { description: body sai }
+        "401": { description: chưa đăng nhập }
+        "404": { description: DUEL_ENABLED tắt }
+        "409":
+          description: >
+            { code }: GAME_DISABLED (công tắc riêng tắt) | ALREADY_IN_ROOM (đang trong trận, mọi game) |
+            NOT_ENOUGH_WORDS (memory: dưới 8 từ dài 3-9 có từ và nghĩa không trùng; wordsearch: dưới 3 từ
+            dài tối đa 8 không nằm trong nhau). Đang ở phòng chờ khác thì rời phòng đó.
+  /games/duel/rooms/join:
+    post:
+      summary: "ĐỔI (đã có: duel.controller.ts:50): thêm `games` trong body, `game` trong response"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code]
+              properties:
+                code: { type: string, pattern: "^[A-HJ-NP-Z2-9]{6}$" }
+                games: { type: array, maxItems: 10, items: { type: string }, description: "game client hiển thị được; bỏ trống = [ghepchu]; giá trị lạ bị bỏ qua" }
+      responses:
+        "200": { content: { application/json: { schema: { $ref: "#/components/schemas/RoomRef" } } } }
+        "400": { description: mã sai dạng }
+        "401": { description: chưa đăng nhập }
+        "404":
+          description: >
+            ROOM_NOT_FOUND: không có, hết hạn, bị chặn, HOẶC game của phòng không nằm trong `games`.
+            Trường hợp cuối không tính vào số lần sai, không rời phòng cũ, không chiếm chỗ,
+            và được kiểm trước việc "đã ngồi trong phòng này". Cũng 404 khi DUEL_ENABLED tắt.
+        "409":
+          description: >
+            ROOM_FULL | ALREADY_IN_ROOM | GAME_DISABLED (công tắc riêng tắt và người gọi chưa ngồi trong
+            phòng; người đã ngồi vẫn quay lại được)
+        "429": { description: "quá 10 lần thử sai mỗi phút, tính chung mọi game theo tài khoản" }
+  /games/duel/reports:
+    post:
+      summary: "KHÔNG ĐỔI (đã có: duel.controller.ts:57); matchId của mọi game"
+      responses:
+        "204": { description: đã ghi }
+        "404": { description: không phải người chơi của trận }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  schemas:
+    Game: { type: string, enum: [ghepchu, memory, wordsearch] }
+    Seat: { type: integer, enum: [0, 1] }
+    RoomRef:
+      type: object
+      required: [roomId, code, game]
+      properties:
+        roomId: { type: string, format: uuid }
+        code: { type: string }
+        game: { $ref: "#/components/schemas/Game" }
+    BasePlayer:
+      type: object
+      required: [seat, nickname, owner, ready, connected, graceEndsAt, score]
+      properties:
+        seat: { $ref: "#/components/schemas/Seat" }
+        nickname: { type: string }
+        owner: { type: boolean }
+        ready: { type: boolean }
+        connected: { type: boolean }
+        graceEndsAt: { type: string, format: date-time, nullable: true }
+        score: { type: integer, description: "ghepchu: từ đúng đã đóng; memory: số cặp; wordsearch: số từ" }
+    BaseRoomView:
+      type: object
+      description: Trạng thái đầy đủ cho MỘT người nhận, đã lọc. `match` tùy `game`
+      required: [game, version, serverNow, you, roomId, code, roomStatus, settings, players, match]
+      properties:
+        game: { $ref: "#/components/schemas/Game" }
+        version: { type: integer }
+        serverNow: { type: string, format: date-time }
+        you: { $ref: "#/components/schemas/Seat" }
+        roomId: { type: string }
+        code: { type: string }
+        roomStatus: { type: string, enum: [waiting, ready, in_match, closed, expired] }
+        settings:
+          type: object
+          required: [topic]
+          properties:
+            topic: { type: string, nullable: true }
+            size: { type: integer, description: chỉ ghepchu }
+        players: { type: array, items: { $ref: "#/components/schemas/BasePlayer" }, description: "ghepchu giữ thêm submitted, hintsLeft như FEAT-024" }
+        match: { type: object, nullable: true, description: "ghepchu: y như FEAT-024; memory: MemoryMatch; wordsearch: xem FEAT-030" }
+    BaseResult:
+      type: object
+      required: [winnerSeat, endReason, xpAwarded, dailyXpToday, dailyCap]
+      properties:
+        winnerSeat: { $ref: "#/components/schemas/Seat", nullable: true }
+        endReason: { type: string, enum: [finished, left, disconnect_timeout, cancelled] }
+        xpAwarded: { type: integer }
+        dailyXpToday: { type: integer }
+        dailyCap: { type: integer, description: "0 khi server chưa ghi xong XP" }
+    MemoryCardView:
+      type: object
+      required: [position, state]
+      additionalProperties: false
+      properties:
+        position: { type: integer, minimum: 0, maximum: 15 }
+        state: { type: string, enum: [down, up, taken] }
+        side: { type: string, enum: [word, meaning], description: chỉ khi up/taken }
+        text: { type: string, description: chỉ khi up/taken }
+        takenBy: { $ref: "#/components/schemas/Seat", description: chỉ khi taken }
+    MemoryMatch:
+      type: object
+      required: [matchId, status, style, turn, turnSeat, phase, deadlineAt, cards, result]
+      additionalProperties: false
+      description: >
+        Không có wordId, cardId hay thông tin cặp nào trong trận. Thẻ úp chỉ có position và state.
+        Cặp đã lấy được nhận ra bằng takenBy; không cần mã cặp.
+      properties:
+        matchId: { type: string }
+        status: { type: string, enum: [countdown, in_progress, completed, cancelled] }
+        style: { type: string, enum: [cards, seeds, hive, table], description: chốt lúc bắt đầu trận }
+        turn: { type: integer, minimum: 0, description: "tăng mỗi khi mở cửa sổ 15 giây mới (trúng, đổi lượt)" }
+        turnSeat: { $ref: "#/components/schemas/Seat" }
+        phase: { type: string, enum: [turn, show], description: "show: 2 giây xem cặp sai, đồng hồ lượt dừng" }
+        deadlineAt: { type: string, format: date-time, description: hết countdown, hết lượt hoặc hết 2 giây xem }
+        cards: { type: array, items: { $ref: "#/components/schemas/MemoryCardView" }, description: "đúng 16 phần tử khi in_progress hoặc đã kết thúc; rỗng khi countdown" }
+        result:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/BaseResult"
+            - type: object
+              required: [pairs]
+              properties:
+                pairs:
+                  type: array
+                  description: đủ 8 cặp, chỉ sau khi trận kết thúc
+                  items:
+                    type: object
+                    required: [word, meaningVi, takenBy]
+                    properties:
+                      word: { type: string }
+                      meaningVi: { type: string }
+                      takenBy: { $ref: "#/components/schemas/Seat", nullable: true }
+    Ack:
+      type: object
+      required: [ok]
+      properties:
+        ok: { type: boolean }
+        code:
+          type: string
+          enum: [ROOM_FULL, ROOM_CLOSED, NOT_IN_ROOM, NOT_OWNER, NOT_READY, WRONG_ROUND, ALREADY_SUBMITTED, TOO_LATE,
+            INCOMPLETE, NO_HINTS, WORD_LIMIT, RATE_LIMITED, INVALID, GAME_DISABLED, NOT_YOUR_TURN, CARD_UNAVAILABLE, NO_WORD, WORD_TAKEN]
+x-socket:
+  namespace: /duel
+  handshake: >
+    ĐỔI (đã có: duel.gateway.ts:171): auth { ticket, roomId, games?: string[] }. games bỏ trống = [ghepchu].
+    Từ chối: UNAUTHORIZED | NOT_IN_ROOM (gồm cả khi game của phòng không nằm trong games).
+  serverEvents:
+    duel:state: "RoomView (BaseRoomView + match theo game), gửi khi kết nối và sau mọi thay đổi"
+    duel:replaced: không đổi
+  clientEvents:
+    duel:ready: "không đổi: { ready } -> Ack"
+    duel:start: "{} -> Ack (chủ phòng). Công tắc game tắt: GAME_DISABLED"
+    duel:leave: không đổi
+    duel:rematch: "{} -> Ack. Công tắc game tắt: GAME_DISABLED, không tạo trận"
+    duel:submit: "không đổi, chỉ ghepchu; phòng game khác -> INVALID"
+    duel:hint: "không đổi, chỉ ghepchu; phòng game khác -> INVALID"
+    duel:claim: "chỉ wordsearch, xem FEAT-030"
+    duel:flip: >
+      MỚI, chỉ memory (phòng khác -> INVALID). { actionId: uuid, matchId, turn: int, position: 0..15 } -> Ack.
+      Cùng actionId đã được nhận thì trả ok, không đổi gì. Từ chối, không đổi trạng thái:
+      WRONG_ROUND (matchId hoặc turn cũ, đang countdown), NOT_YOUR_TURN, TOO_LATE (quá deadline + 1000 ms hoặc trận xong),
+      CARD_UNAVAILABLE (thẻ đang ngửa hoặc đã lấy, hoặc đang phase show: thẻ thứ ba), RATE_LIMITED, INVALID.
+x-memory-rules:
+  note: "Con số ở MEMORY_DUEL_RULES. Luật đầy đủ: spec B2"
+  values: { countdownMs: 3000, turnMs: 15000, lagMs: 1000, showMs: 2000, pairs: 8, cols: 4, idleTurnsToEnd: 6, xpPerPair: 1, minWordLength: 3, maxWordLength: 9, graceMs: 30000 }
+  behavior:
+    - "Lật thẻ thứ hai trúng: hai thẻ thành taken ngay, turn+1, cùng turnSeat, deadline mới"
+    - "Sai: phase=show; hết showMs thì úp cả hai, đổi turnSeat, turn+1"
+    - "Hết giờ: úp thẻ đang mở dở, đổi turnSeat, turn+1. Lượt không lật thẻ nào mới tính vào idle; một lần lật đặt idle về 0"
+    - "idle đạt 6: có cặp đã lấy thì endReason=finished tính theo số cặp; chưa có thì cancelled"
+    - "Rời hoặc quá hạn giữ chỗ khi chưa lật thẻ nào: cancelled"
+    - "Đi trước: ngẫu nhiên phía server mỗi trận"
