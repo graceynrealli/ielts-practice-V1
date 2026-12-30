@@ -1,6 +1,13 @@
 # Schema bài học
 **Nơi soạn bài:** từ FEAT-013, nội dung bài nằm trong database và được soạn, duyệt, xuất bản ở trang `/admin` (cần được gán vai trò; xem `docs/adr/0003-lesson-content-in-database.md`). Thư mục `content/lessons/*.json` giữ vai trò **dữ liệu gốc**: API tự nhập các bài này vào database mỗi lần Render deploy (bài mới thêm, file có `version` cao hơn thì cập nhật, xem `docs/deploy.md` Phần 7; hoặc chạy `pnpm --filter @ielts/api content:seed`, bài đã có thì bỏ qua), và `pnpm --filter @ielts/api content:export <thư mục>` xuất mọi bài đã xuất bản ra JSON để sao lưu. Sửa file JSON sau khi đã nhập **không** đổi bài đang chạy.
 
+## Nhập và xuất ở trang quản trị (FEAT-028)
+
+- **Xuất:** ở `/admin` chọn bài rồi "Tải JSON" (bản đang xuất bản hoặc bản mới nhất), hoặc bấm "Tải JSON" ở trang soạn bài. Cần quyền `lesson.read_draft`.
+- **Nhập:** `/admin/lessons/import`, cần quyền `lesson.edit`. File là một bài (object) hoặc nhiều bài (mảng), mỗi bài tối đa 2 MB. Có "Tải file mẫu" trên màn đó.
+- Nhập chỉ tạo **bản nháp**; gửi duyệt và xuất bản như bình thường. Bài đang có nháp, đã lưu trữ hoặc giống hệt bản mới nhất thì bị bỏ qua.
+- So sánh theo nội dung, không theo số `version`. Trường lạ được cảnh báo và không được lưu.
+
 Nguồn sự thật: zod trong `packages/shared/src/lesson.ts`. Bài nằm ở `content/lessons/<id>.json`, test `lesson.test.ts` kiểm tra mọi file.
 
 Trường bắt buộc: `id` (kebab-case, trùng tên file, vd `a1-05-so-huu`), `slug`, `title`, `level` (A1|A2|B1|B2|C1|C2), `order`, `version`, `sections`, `exercises`.
