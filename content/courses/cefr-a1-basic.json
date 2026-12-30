@@ -1,0 +1,143 @@
+{
+  "deck": { "id": "cefr-a1-basic", "level": "A1", "title": "Từ vựng cơ bản A1", "order": 1 },
+  "lessons": [
+    {
+      "order": 1,
+      "title": "Bài 1",
+      "cards": [
+        {
+          "word": "hello",
+          "pos": "exclamation",
+          "ipa": "həˈloʊ",
+          "meaningVi": "xin chào",
+          "noteVi": "Dùng để chào khi gặp ai đó hoặc khi nghe điện thoại. Từ này dùng được vào mọi lúc trong ngày.",
+          "examples": [
+            { "en": "Hello, I am Lan.", "vi": "Xin chào, tôi là Lan." },
+            { "en": "Hello, Nam. How are you?", "vi": "Chào Nam. Bạn khỏe không?" }
+          ]
+        },
+        {
+          "word": "goodbye",
+          "pos": "exclamation",
+          "ipa": "ˌɡʊdˈbaɪ",
+          "meaningVi": "tạm biệt",
+          "noteVi": "Dùng khi chia tay. Với bạn bè, bạn có thể nói ngắn gọn là \"bye\".",
+          "examples": [
+            { "en": "Goodbye, see you tomorrow.", "vi": "Tạm biệt, hẹn gặp bạn ngày mai." },
+            { "en": "Goodbye, Mom.", "vi": "Con chào mẹ, con đi đây." }
+          ]
+        },
+        {
+          "word": "thank you",
+          "pos": "phrase",
+          "ipa": "ˈθæŋk ju",
+          "meaningVi": "cảm ơn",
+          "noteVi": "Muốn cảm ơn vì điều gì thì thêm \"for\" phía sau, ví dụ \"Thank you for the book\".",
+          "examples": [
+            { "en": "Thank you, teacher.", "vi": "Em cảm ơn thầy ạ." },
+            { "en": "Thank you for your help.", "vi": "Cảm ơn bạn đã giúp đỡ." }
+          ]
+        },
+        {
+          "word": "please",
+          "pos": "exclamation",
+          "ipa": "pliːz",
+          "meaningVi": "làm ơn",
+          "noteVi": "Thêm \"please\" vào câu nhờ hoặc câu yêu cầu cho lịch sự. Từ này thường đứng ở đầu hoặc cuối câu.",
+          "examples": [
+            { "en": "Please sit down.", "vi": "Mời bạn ngồi xuống." },
+            { "en": "Your name, please?", "vi": "Xin cho biết tên của bạn?" }
+          ]
+        },
+        {
+          "word": "name",
+          "pos": "noun",
+          "ipa": "neɪm",
+          "meaningVi": "tên",
+          "noteVi": "Khi nói tên phải có \"is\": \"My name is Lan\". Người Việt hay bỏ sót và nói sai là \"My name Lan\".",
+          "examples": [
+            { "en": "My name is Minh.", "vi": "Tên tôi là Minh." },
+            { "en": "What is your name?", "vi": "Bạn tên là gì?" }
+          ]
+        },
+        {
+          "word": "my",
+          "pos": "determiner",
+          "ipa": "maɪ",
+          "meaningVi": "của tôi",
+          "noteVi": "\"My\" đứng trước danh từ: \"my name\", \"my friend\". Đừng đặt sau danh từ theo thứ tự tiếng Việt.",
+          "examples": [
+            { "en": "This is my friend.", "vi": "Đây là bạn của tôi." },
+            { "en": "My teacher is Ms. Hoa.", "vi": "Giáo viên của tôi là cô Hoa." }
+          ]
+        },
+        {
+          "word": "from",
+          "pos": "preposition",
+          "ipa": "frʌm",
+          "meaningVi": "đến từ",
+          "noteVi": "Nói quê quán: \"I am from Vietnam\". Nhớ có \"am\", không nói \"I from Vietnam\".",
+          "examples": [
+            { "en": "I am from Vietnam.", "vi": "Tôi đến từ Việt Nam." },
+            { "en": "Where are you from?", "vi": "Bạn đến từ đâu?" }
+          ]
+        },
+        {
+          "word": "student",
+          "pos": "noun",
+          "ipa": "ˈstuːdənt",
+          "meaningVi": "học sinh, sinh viên",
+          "noteVi": "Khi nói về một người, cần có \"a\" phía trước: \"I am a student\", không nói \"I am student\".",
+          "examples": [
+            { "en": "I am a student.", "vi": "Tôi là học sinh." },
+            { "en": "She is a new student.", "vi": "Cô ấy là học sinh mới." }
+          ]
+        },
+        {
+          "word": "teacher",
+          "pos": "noun",
+          "ipa": "ˈtiːtʃɚ",
+          "meaningVi": "giáo viên",
+          "noteVi": "Dùng cho cả thầy giáo và cô giáo. Khi giới thiệu nghề nghiệp, nhớ thêm \"a\": \"He is a teacher\".",
+          "examples": [
+            { "en": "My mother is a teacher.", "vi": "Mẹ tôi là giáo viên." },
+            { "en": "The teacher is nice.", "vi": "Thầy giáo rất dễ mến." }
+          ]
+        },
+        {
+          "word": "friend",
+          "pos": "noun",
+          "ipa": "frɛnd",
+          "meaningVi": "người bạn",
+          "noteVi": "Từ hai người trở lên phải thêm \"s\": \"two friends\". Nhớ đọc âm \"d\" ở cuối từ.",
+          "examples": [
+            { "en": "Nam is my friend.", "vi": "Nam là bạn của tôi." },
+            { "en": "I have two friends here.", "vi": "Tôi có hai người bạn ở đây." }
+          ]
+        },
+        {
+          "word": "meet",
+          "pos": "verb",
+          "ipa": "miːt",
+          "meaningVi": "gặp",
+          "noteVi": "Khi mới gặp ai lần đầu, người ta thường nói \"Nice to meet you\", nghĩa là rất vui được gặp bạn.",
+          "examples": [
+            { "en": "Nice to meet you.", "vi": "Rất vui được gặp bạn." },
+            { "en": "Please meet my friend, Mai.", "vi": "Xin giới thiệu với bạn, đây là Mai, bạn của tôi." }
+          ]
+        },
+        {
+          "word": "nice",
+          "pos": "adjective",
+          "ipa": "naɪs",
+          "meaningVi": "tốt, dễ mến",
+          "noteVi": "Có thể đứng trước danh từ (\"a nice teacher\") hoặc sau \"is\" (\"She is nice\"). Nhớ đọc âm \"s\" ở cuối từ.",
+          "examples": [
+            { "en": "My new friend is nice.", "vi": "Bạn mới của tôi rất dễ mến." },
+            { "en": "He is a nice student.", "vi": "Cậu ấy là một học sinh dễ mến." }
+          ]
+        }
+      ]
+    }
+  ]
+}
