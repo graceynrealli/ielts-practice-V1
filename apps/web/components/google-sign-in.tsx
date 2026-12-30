@@ -2,7 +2,8 @@
 
 import Script from "next/script";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { decideAuthMode, extractCredential, GSI_SCRIPT_SRC, LOGIN_ERROR_MESSAGE } from "../lib/auth-ui";
+import { decideAuthMode, extractCredential, GSI_SCRIPT_SRC, LOGIN_ERROR_MESSAGE, LOGIN_WAKING_MESSAGE } from "../lib/auth-ui";
+import { createLoginGate, type LoginGate } from "../lib/login-gate";
 import { loginWithGoogle, MOCK_ENABLED, mockLogin } from "../lib/session";
 
 type GoogleId = {
@@ -17,11 +18,17 @@ declare global {
 
 const CLIENT_ID = process.env["NEXT_PUBLIC_GOOGLE_CLIENT_ID"];
 
-/** The Google button (or the dev mock button). Calls `onSignedIn` once the session cookie is set. */
-export const GoogleSignIn = ({ onSignedIn }: { onSignedIn: () => void }) => {
+/**
+ * The Google button (or the dev mock button). Calls `onSignedIn` once the session cookie is set.
+ * A screen with another way to sign in passes its `gate`, so only one login runs at a time.
+ */
+export const GoogleSignIn = ({ onSignedIn, gate: sharedGate }: { onSignedIn: () => void; gate?: LoginGate }) => {
+  const [ownGate] = useState(createLoginGate);
+  const gate = sharedGate ?? ownGate;
   const mode = decideAuthMode(CLIENT_ID, MOCK_ENABLED);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [waking, setWaking] = useState(false);
   const [scriptLoaded, setScriptLoaded] = useState(false);
   const buttonRef = useRef<HTMLDivElement>(null);
 
@@ -29,18 +36,26 @@ export const GoogleSignIn = ({ onSignedIn }: { onSignedIn: () => void }) => {
     async (response: unknown) => {
       const idToken = extractCredential(response);
       if (!idToken) return setError(LOGIN_ERROR_MESSAGE);
+      const signal = gate.start();
+      if (!signal) return;
       setBusy(true);
+      setError(null);
       try {
-        if (await loginWithGoogle(idToken)) onSignedIn();
+        if (await loginWithGoogle(idToken, { onWaking: () => setWaking(true), signal })) onSignedIn();
         else setError(LOGIN_ERROR_MESSAGE);
       } catch {
-        setError(LOGIN_ERROR_MESSAGE);
+        if (!signal.aborted) setError(LOGIN_ERROR_MESSAGE);
       } finally {
+        gate.finish(signal);
         setBusy(false);
+        setWaking(false);
       }
     },
-    [onSignedIn],
+    [gate, onSignedIn],
   );
+
+  // Leaving the screen cancels a login that is still waiting.
+  useEffect(() => () => gate.abort(), [gate]);
 
   useEffect(() => {
     const id = window.google?.accounts.id;
@@ -75,7 +90,7 @@ export const GoogleSignIn = ({ onSignedIn }: { onSignedIn: () => void }) => {
       ) : (
         <p className="muted">Đăng nhập chưa được cấu hình.</p>
       )}
-      {busy ? <p role="status" className="muted">Đang đăng nhập…</p> : null}
+      {busy ? <p role="status" className="muted">{waking ? LOGIN_WAKING_MESSAGE : "Đang đăng nhập…"}</p> : null}
       {error ? (
         <p role="alert" className="auth-error">
           {error}

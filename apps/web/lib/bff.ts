@@ -238,25 +238,33 @@ export const parseLoginBody = (raw: unknown): LoginInput | null => {
   return parsed.success ? { kind: "google", idToken: parsed.data.idToken } : null;
 };
 
-const callLoginApi = (deps: BffDeps, input: LoginInput): Promise<Response | null> => {
-  if (input.kind === "mock") return callApi(deps, "/auth/mock", { method: "POST" });
-  if (input.kind === "password") {
-    return callApi(deps, "/auth/password", { method: "POST", body: JSON.stringify({ username: input.username, password: input.password }) });
-  }
-  return callApi(deps, "/auth/google", { method: "POST", body: JSON.stringify({ idToken: input.idToken }) });
+const loginRequest = (input: LoginInput): { path: string; body?: string } => {
+  if (input.kind === "mock") return { path: "/auth/mock" };
+  if (input.kind === "password") return { path: "/auth/password", body: JSON.stringify({ username: input.username, password: input.password }) };
+  return { path: "/auth/google", body: JSON.stringify({ idToken: input.idToken }) };
+};
+
+/** What a sleeping or restarting API (or the host in front of it) answers. */
+const API_NOT_READY = new Set([502, 503, 504]);
+
+/** Logs the API's real answer (path and status only) and tells the browser whether a retry makes sense. */
+const loginFailed = (path: string, res: Response | null): BffResult => {
+  console.error(`[bff] login: ${path} ${res ? `responded ${res.status}` : "unreachable"}`);
+  return !res || API_NOT_READY.has(res.status) ? UNAVAILABLE : json(502, { message: "Login failed" });
 };
 
 export const login = async (deps: BffDeps, input: LoginInput, mockAllowed: boolean): Promise<BffResult> => {
   if (input.kind === "mock" && !mockAllowed) return json(404, { message: "Not found" });
-  const res = await callLoginApi(deps, input);
-  if (!res) return UNAVAILABLE;
+  const { path, body } = loginRequest(input);
+  const res = await callApi(deps, path, { method: "POST", body });
+  if (!res) return loginFailed(path, res);
   if (res.status === 400 || res.status === 401) return json(401, { message: "Login rejected" });
   if (res.status === 404 || res.status === 429) return json(res.status, { message: "Login unavailable" });
-  if (!res.ok) return json(502, { message: "Login failed" });
+  if (!res.ok) return loginFailed(path, res);
   const tokens = authTokensSchema.safeParse(await res.json().catch(() => null));
   if (!tokens.success) return json(502, { message: "Bad response from API" });
   const meRes = await callApi(deps, "/me", { method: "GET", accessToken: tokens.data.accessToken });
-  if (!meRes || !meRes.ok) return json(502, { message: "Login failed" });
+  if (!meRes || !meRes.ok) return loginFailed("/me", meRes);
   const me = meSchema.safeParse(await meRes.json().catch(() => null));
   if (!me.success) return json(502, { message: "Bad response from API" });
   const user: Me = me.data;

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   ACCESS_COOKIE, REFRESH_COOKIE, callWithSession, clearCookieOps, getSession, isMockEnabled, login, logout,
   meProxyPath, adminProxyPath, gamesProxyPath, parseLoginBody, isAllowedOrigin, readLimitedBody, refreshOnce, MAX_BODY_BYTES, tokenCookieOps, presenceOps, type BffDeps, type CookieOp,
@@ -316,5 +316,35 @@ describe("gamesProxyPath", () => {
     expect(gamesProxyPath(["..", "me"], "")).toBeNull();
     expect(gamesProxyPath(["topics"], "")).toBe("/games/topics");
     expect(gamesProxyPath(["duel", "rooms", "join"], "")).toBe("/games/duel/rooms/join");
+  });
+});
+
+describe("login while the API is waking", () => {
+  const google = { kind: "google", idToken: "idt-secret" } as const;
+
+  it.each([502, 503, 504])("answers 503 and logs the upstream %i without the token", async (status) => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const { deps } = fake(() => reply(status));
+    const r = await login(deps, google, false);
+    expect(r.status).toBe(503);
+    expect(r.ops).toEqual([]);
+    expect(log.mock.calls).toEqual([[`[bff] login: /auth/google responded ${status}`]]);
+    log.mockRestore();
+  });
+
+  it("keeps 502 for any other API failure and logs it", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const { deps } = fake((url) => (url === "/auth/google" ? reply(200, tokens(1)) : reply(500)));
+    expect((await login(deps, google, false)).status).toBe(502);
+    expect(log.mock.calls).toEqual([["[bff] login: /me responded 500"]]);
+    log.mockRestore();
+  });
+
+  it("logs an unreachable API", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const { deps } = fake(() => Promise.reject(new Error("down")));
+    expect((await login(deps, google, false)).status).toBe(503);
+    expect(log.mock.calls).toEqual([["[bff] login: /auth/google unreachable"]]);
+    log.mockRestore();
   });
 });

@@ -1,7 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { LOGIN_WAKING_MESSAGE } from "../../lib/auth-ui";
 import { ADMIN_HOME_PATH } from "../../lib/gate";
+import { createLoginGate } from "../../lib/login-gate";
 import { loginWithPassword, type PasswordLoginResult } from "../../lib/session";
 import { GoogleSignIn } from "../google-sign-in";
 import "./admin.css";
@@ -16,7 +18,11 @@ const MESSAGES: Record<Exclude<PasswordLoginResult, "ok">, string> = {
 export const AdminLogin = () => {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const goAdmin = () => window.location.assign(ADMIN_HOME_PATH);
+  const [waking, setWaking] = useState(false);
+  const [gate] = useState(createLoginGate);
+  const goAdmin = useCallback(() => window.location.assign(ADMIN_HOME_PATH), []);
+
+  useEffect(() => () => gate.abort(), [gate]);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -24,16 +30,20 @@ export const AdminLogin = () => {
     const username = String(form.get("username") ?? "").trim();
     const password = String(form.get("password") ?? "");
     if (!username || !password) return setError(MESSAGES.rejected);
+    const signal = gate.start();
+    if (!signal) return;
     setBusy(true);
     setError(null);
     try {
-      const result = await loginWithPassword(username, password);
+      const result = await loginWithPassword(username, password, { onWaking: () => setWaking(true), signal });
       if (result === "ok") return goAdmin();
       setError(MESSAGES[result]);
     } catch {
-      setError(MESSAGES.error);
+      if (!signal.aborted) setError(MESSAGES.error);
     } finally {
+      gate.finish(signal);
       setBusy(false);
+      setWaking(false);
     }
   };
 
@@ -49,13 +59,14 @@ export const AdminLogin = () => {
           <span>Mật khẩu</span>
           <input name="password" type="password" autoComplete="current-password" maxLength={200} required />
         </label>
+        {waking ? <p role="status" className="muted">{LOGIN_WAKING_MESSAGE}</p> : null}
         {error ? <p role="alert">{error}</p> : null}
         <button type="submit" className="btn btn-block" disabled={busy}>
           {busy ? "Đang đăng nhập…" : "Đăng nhập"}
         </button>
       </form>
       <p className="sub">hoặc</p>
-      <GoogleSignIn onSignedIn={goAdmin} />
+      <GoogleSignIn onSignedIn={goAdmin} gate={gate} />
     </section>
   );
 };
