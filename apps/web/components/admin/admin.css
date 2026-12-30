@@ -48,3 +48,13 @@
   .adm .adm-main h1 { font-size: 1.75rem; }
   .adm .adm-log li { grid-template-columns: 1fr; }
 }
+
+/* lesson export and import (FEAT-028) */
+.adm .adm-selection { position: sticky; bottom: 12px; display: grid; gap: 8px; }
+.adm .adm-selection > p { margin: 0; }
+.adm .adm-selection-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.adm .adm-dialog { display: none; gap: 14px; width: min(440px, calc(100vw - 32px)); margin: auto; color: inherit; }
+.adm .adm-dialog[open] { display: grid; }
+.adm .adm-dialog::backdrop { background: rgb(17 30 25 / .45); }
+.adm .adm-choice { display: flex; gap: 10px; align-items: flex-start; }
+.adm .adm-choice small { display: block; }
