@@ -55,7 +55,8 @@ export const CoursePath = ({ deck }: { deck: CourseDeck }) => {
             </div>
           </div>
         </div>
-        {loaded?.status === "failed" || loaded?.status === "signed-out" ? (
+        {loaded?.status === "signed-out" ? <p role="note" className="muted">Đăng nhập để lưu tiến độ và nhận XP.</p> : null}
+        {loaded?.status === "failed" ? (
           <p role="alert">Không tải được tiến độ. <button type="button" className="chip" onClick={reload}>Thử lại</button></p>
         ) : null}
         {loaded ? null : <p className="sub" role="status">Đang tải…</p>}

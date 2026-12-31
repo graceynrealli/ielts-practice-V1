@@ -106,4 +106,23 @@ describe("CourseLessonScreen", () => {
     click("Bắt đầu bài tập");
     expect(screen.getByText("Khó · 1/4")).toBeTruthy();
   });
+
+  it("says when the progress could not be loaded and loads it again", async () => {
+    api.loadCourseProgress
+      .mockResolvedValueOnce({ status: "failed" })
+      .mockResolvedValue({ status: "ok", data: [{ lessonId: "d-1", cardsDone: true, passed: [] }] });
+    open("mode=quiz");
+    fireEvent.click(await screen.findByRole("button", { name: "Thử lại" }));
+    expect(await screen.findByRole("heading", { name: "Chọn độ khó" })).toBeTruthy();
+  });
+
+  it("does not leave for the path before the cards are saved", async () => {
+    api.saveCourseCards.mockReturnValue(new Promise(() => {}));
+    open("mode=cards");
+    await screen.findByText("cat");
+    flipAll();
+    click("Hoàn tất bài");
+    expect(screen.queryByRole("link", { name: "Về lộ trình" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Về lộ trình" })).toHaveProperty("disabled", true);
+  });
 });
