@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import type { CourseDeck, Roadmap, Track } from "@ielts/shared";
 import { HomeScreen } from "../components/home/home-screen";
 import { api } from "../lib/api";
+import { StyleSheet } from "react-native";
 import { COURSE_GUEST_KEY } from "../lib/course-progress";
 import { loadHomeContent } from "../lib/home-data";
 import { GUEST_KEY } from "../lib/local-store";
@@ -80,6 +81,16 @@ describe("Trang chủ", () => {
     expect(screen.getByText("Chào, Lan")).toBeTruthy();
     expect(screen.queryByText("Chào bạn mới")).toBeNull();
     expect(screen.queryByText("Đăng nhập để lưu tiến độ")).toBeNull();
+  });
+
+  it("keeps the streak chip off the right screen edge", async () => {
+    asUser("Lan");
+    mocked.getStats.mockResolvedValue({ currentStreakDays: 3, longestStreakDays: 3, totalXp: 10 });
+    await render(<HomeScreen />);
+    // The row cancels the content padding and the chip has no margin of its own.
+    let row = (await screen.findByText("3")).parent;
+    while (row && StyleSheet.flatten(row.props.style)?.flexWrap !== "wrap") row = row.parent;
+    expect(StyleSheet.flatten(row?.props.style)?.paddingRight).toBe(16);
   });
 
   it("does not call a signed-in learner without a name new", async () => {

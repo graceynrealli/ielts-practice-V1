@@ -98,8 +98,8 @@ export function HomeScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: game.bg },
   content: { padding: 16, gap: 14, paddingBottom: 32 },
-  // The shared header pieces bring their own 16dp side spacing.
-  top: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", marginHorizontal: -16 },
+  // HeaderBrand brings its own left spacing; the streak chip has none on the right.
+  top: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", marginHorizontal: -16, paddingRight: 16 },
   hello: { fontSize: 24, fontWeight: "900", color: game.ink },
   hero: { minHeight: 200, alignItems: "center", justifyContent: "flex-end", overflow: "hidden", borderRadius: 24, borderWidth: 2, borderColor: "#c4def8", backgroundColor: game.skySoft },
   ground: { position: "absolute", left: -40, right: -40, bottom: -60, height: 110, borderRadius: 999, backgroundColor: game.mintSoft },
