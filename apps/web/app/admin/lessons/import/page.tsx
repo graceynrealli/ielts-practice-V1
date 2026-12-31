@@ -1,7 +1,6 @@
-import { LessonImport } from "../../../../components/admin/lesson-import";
+import { redirect } from "next/navigation";
 
-export const metadata = { title: "Nhập bài học" };
+/** Lessons and decks are imported on one screen now (FEAT-038 AC16). */
+const OldLessonImportPage = () => redirect("/admin/courses/grammar/import");
 
-const ImportPage = () => <LessonImport />;
-
-export default ImportPage;
+export default OldLessonImportPage;

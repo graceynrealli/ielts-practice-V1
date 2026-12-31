@@ -190,7 +190,7 @@ export type Exercise = z.infer<typeof exerciseSchema>;
 
 // Same values as `trackSchema` in index.ts (a test keeps them in sync). Not imported from there:
 // index.ts re-exports this file, so importing it back would be a circular runtime import.
-const lessonTrackSchema = z.enum(["ielts", "cefr", "grammar"]);
+export const lessonTrackSchema = z.enum(["ielts", "cefr", "grammar"]);
 
 export const lessonSchema = z
   .object({

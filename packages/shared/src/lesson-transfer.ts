@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { placementInputSchema } from "./program";
 import { catalogIssues, type CatalogEntry, type ContentIssue } from "./content-rules";
 
 /** Contract of FEAT-028 (lesson import and export) and the pure rules both the API and the web use. */
@@ -27,7 +28,8 @@ export const exportResultSchema = z.object({
 });
 export type ExportResult = z.infer<typeof exportResultSchema>;
 
-const contentBody = z.object({ content: z.unknown() }).strict();
+/** `placement` says where a new lesson goes; an existing lesson keeps its places (FEAT-038). */
+const contentBody = z.object({ content: z.unknown(), placement: placementInputSchema.optional() }).strict();
 const hasContent = (body: { content?: unknown }): boolean => body.content !== undefined;
 
 export const importPreviewRequestSchema = contentBody.refine(hasContent, { message: "content is required" });

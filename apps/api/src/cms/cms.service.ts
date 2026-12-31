@@ -7,6 +7,8 @@ import {
   lessonContentIssues,
   lessonDiff,
   lessonSchema,
+  lessonTrackSchema,
+  type PlacementInput,
   publishIssues,
   unknownFields,
   type ContentIssue,
@@ -21,6 +23,8 @@ import {
 import { APP_CONFIG, type AppConfig } from "../config";
 import { fillDifficulty } from "../lessons/content-tools";
 import { LessonsService } from "../lessons/lessons.service";
+import { levelAt, nextPosition, resolvePlacement, type Spot } from "../programs/placement";
+import { PROGRAM_STORE, type ProgramStore } from "../programs/program-store";
 import { CMS_STORE, type AdminUserRow, type CmsStore, type NamedAuditRow, type LessonRow, type RoleRow, type VersionRow } from "./cms-store";
 
 export type VersionDto = {
@@ -84,6 +88,7 @@ export class CmsService implements OnModuleInit {
     @Inject(CMS_STORE) private readonly store: CmsStore,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
     private readonly lessons: LessonsService,
+    @Inject(PROGRAM_STORE) private readonly programs: ProgramStore,
   ) {}
 
   /**
@@ -168,18 +173,22 @@ export class CmsService implements OnModuleInit {
   }
 
   /** What importing this lesson would do (R3); writes nothing. */
-  async previewImport(content: unknown): Promise<ImportPreview> {
-    return (await this.classify(content)).preview;
+  async previewImport(content: unknown, placement?: PlacementInput): Promise<ImportPreview> {
+    const spot = await this.spotOf(placement);
+    return (await this.classify(await this.filled(content, spot, placement))).preview;
   }
 
   /** Creates a draft from one lesson of a file; `expectedLatest` is what the preview reported (R6). */
-  async importLesson(content: unknown, expectedLatest: number | null, actorId: string): Promise<VersionDto> {
-    const { preview, lesson, isNewRow } = await this.classify(content);
+  async importLesson(content: unknown, expectedLatest: number | null, actorId: string, placement?: PlacementInput): Promise<VersionDto> {
+    const spot = await this.spotOf(placement);
+    const { preview, lesson, isNewRow } = await this.classify(await this.filled(content, spot, placement));
     if (!lesson) throw invalid(preview.errors);
     const refused = IMPORT_REFUSED[preview.status];
     if (refused) throw new ConflictException(refused);
     if (preview.latestNumber !== expectedLatest) throw new ConflictException("Bài đã đổi sau khi xem trước, hãy kiểm tra lại file");
     if (isNewRow) await this.insertLessonRow(lesson);
+    // Only a lesson that is new is placed: an existing one keeps its places.
+    if (spot && preview.latestNumber === null) await this.place(lesson, spot);
     // One write carries the new content, so an interrupted import cannot leave a draft that copies the old one.
     const version = await this.store.insertVersion({ lessonId: lesson.id, status: "draft", content: lesson, authorId: actorId });
     await this.audit(actorId, "lesson.import", "lesson", lesson.id);
@@ -208,6 +217,33 @@ export class CmsService implements OnModuleInit {
     return { preview, lesson, isNewRow: !row };
   }
 
+  private async spotOf(placement: PlacementInput | undefined): Promise<Spot | null> {
+    return placement ? resolvePlacement(this.programs, { ...placement, levelCode: placement.levelCode ?? null }) : null;
+  }
+
+  /**
+   * With a placement, a file may leave out level, order and tracks: an existing lesson keeps its own, a new one
+   * takes the chosen level, the next free number of that level and the tab of the chosen program.
+   */
+  private async filled(content: unknown, spot: Spot | null, placement: PlacementInput | undefined): Promise<unknown> {
+    if (!spot || !placement || typeof content !== "object" || content === null || Array.isArray(content)) return content;
+    const given = content as Record<string, unknown>;
+    const rows = await this.store.listLessons();
+    const own = rows.find((r) => r.id === given["id"]);
+    const level = given["level"] ?? own?.level ?? spot.levelCode ?? undefined;
+    const order = given["order"] ?? own?.order ?? Math.max(0, ...rows.filter((r) => r.level === level).map((r) => r.order)) + 1;
+    const track = lessonTrackSchema.safeParse(placement.programId);
+    const tracks = given["tracks"] ?? (own?.tracks.length ? own.tracks : track.success ? [track.data] : undefined);
+    return { ...given, ...(level === undefined ? {} : { level }), order, ...(tracks === undefined ? {} : { tracks }) };
+  }
+
+  /** The chosen group becomes the lesson's only place. */
+  private async place(lesson: Lesson, spot: Spot): Promise<void> {
+    const { programId, id: groupId } = spot.group;
+    const position = await nextPosition(this.programs, spot.group);
+    await this.programs.replacePlacements({ type: "lesson", id: lesson.id }, [{ programId, groupId, levelCode: levelAt(spot, lesson.level), position }]);
+  }
+
   private async insertLessonRow(lesson: Lesson): Promise<void> {
     try {
       await this.store.insertLesson({ id: lesson.id, slug: lesson.slug, level: lesson.level, order: lesson.order, tracks: lesson.tracks });
@@ -216,9 +252,11 @@ export class CmsService implements OnModuleInit {
     }
   }
 
-  async createLesson(content: unknown, actorId: string): Promise<VersionDto> {
-    const lesson = await this.validate(content);
+  async createLesson(content: unknown, actorId: string, placement?: PlacementInput): Promise<VersionDto> {
+    const spot = await this.spotOf(placement);
+    const lesson = await this.validate(await this.filled(content, spot, placement));
     await this.insertLessonRow(lesson);
+    if (spot) await this.place(lesson, spot);
     const version = await this.store.insertVersion({ lessonId: lesson.id, status: "draft", content: lesson, authorId: actorId });
     await this.audit(actorId, "lesson.create", "lesson", lesson.id);
     return toDto(version);

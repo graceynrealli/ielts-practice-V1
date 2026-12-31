@@ -63,6 +63,7 @@ export const ProgramContent = ({ programId }: { programId: string }) => {
       <PageHeader route={`/admin/courses/${programId}`} title={program?.name ?? "Nội dung khoá"} purpose="Bài học và bài thẻ của khoá, theo nhóm."
         actions={
           <>
+            {canAdd || canAddCards ? <Link href={`/admin/courses/${programId}/import`} className="btn btn-secondary">Nhập file</Link> : null}
             {canAddCards ? <Link href={`/admin/courses/${programId}/cards/new`} className="btn btn-secondary">+ Bài thẻ mới</Link> : null}
             {canAdd ? <Link href={`${unitPath(programId, NEW_UNIT)}/info`} className="btn">+ Bài học mới</Link> : null}
           </>

@@ -1,28 +1,11 @@
-import { BadRequestException } from "@nestjs/common";
-import type { CourseDeckInfo, CoursePlacement } from "@ielts/shared";
+import type { CourseDeckInfo } from "@ielts/shared";
 import { levelSchema } from "@ielts/shared";
+import { levelAt, nextPosition, type Spot } from "../programs/placement";
 import type { GroupRow, ProgramStore } from "../programs/program-store";
 
 /** The program whose level groups take decks that nobody placed. */
 const CEFR_PROGRAM = "cefr";
 const MAX_DECK_ID = 60;
-
-export type Spot = { group: GroupRow; levelCode: string | null };
-
-const invalid = (path: string, message: string) => new BadRequestException({ errors: [{ path, message }] });
-
-/** The group and level a placement names; 400 when one of them does not exist. */
-export const resolvePlacement = async (store: ProgramStore, { programId, groupId, levelCode }: CoursePlacement): Promise<Spot> => {
-  const program = (await store.listPrograms()).find((p) => p.id === programId);
-  if (!program) throw invalid("placement.programId", "Không có khoá này");
-  const group = (await store.listGroups(programId)).find((g) => g.id === groupId);
-  if (!group) throw invalid("placement.groupId", "Không có nhóm này trong khoá");
-  if (levelCode !== null) {
-    const scale = (await store.listScales()).find((s) => s.id === program.levelScaleId);
-    if (!scale?.levels.some((l) => l.code === levelCode)) throw invalid("placement.levelCode", "Không có trình độ này trong khoá");
-  }
-  return { group, levelCode };
-};
 
 /** The deck of the group (R12), or the one it gets with its first card lesson. */
 export const deckIdOf = (group: GroupRow): string =>
@@ -40,7 +23,7 @@ const groupOfDeck = async (store: ProgramStore, deck: CourseDeckInfo): Promise<S
   const ids = [CEFR_PROGRAM, ...programs.map((p) => p.id).filter((id) => id !== CEFR_PROGRAM)];
   for (const programId of ids) {
     const linked = (await store.listGroups(programId)).find((g) => g.deckId === deck.id);
-    if (linked) return { group: linked, levelCode: deck.level };
+    if (linked) return { group: linked, levelCode: deck.level, levels: [] };
   }
   const program = programs.find((p) => p.id === CEFR_PROGRAM);
   if (!program || deck.level === null) return null;
@@ -49,7 +32,7 @@ const groupOfDeck = async (store: ProgramStore, deck: CourseDeckInfo): Promise<S
   const free = groups.find((g) => g.code === code && g.deckId === null);
   if (free) {
     await store.linkDeck(free.id, deck.id);
-    return { group: { ...free, deckId: deck.id }, levelCode: deck.level };
+    return { group: { ...free, deckId: deck.id }, levelCode: deck.level, levels: [] };
   }
   // The level's group already has a deck: this one gets a group of its own, as the migration did.
   const own = `${code}-${deck.id}`.slice(0, MAX_DECK_ID).replace(/-+$/, "");
@@ -59,7 +42,7 @@ const groupOfDeck = async (store: ProgramStore, deck: CourseDeckInfo): Promise<S
   const created = (await store.listGroups(CEFR_PROGRAM)).find((g) => g.code === own);
   if (!created) return null;
   await store.linkDeck(created.id, deck.id);
-  return { group: { ...created, deckId: deck.id }, levelCode: deck.level };
+  return { group: { ...created, deckId: deck.id }, levelCode: deck.level, levels: [] };
 };
 
 /**
@@ -76,10 +59,10 @@ export const placeCardLessons = async (store: ProgramStore, deck: CourseDeckInfo
   if (!spot) return;
   const { programId, id: groupId } = spot.group;
   if (chosen && chosen.group.deckId === null) await store.linkDeck(groupId, deck.id);
-  const taken = (await store.listUnits({ programId })).filter((u) => u.groupId === groupId).map((u) => u.position);
-  let position = Math.max(0, ...taken);
+  let position = await nextPosition(store, spot.group);
+  const levelCode = levelAt(spot, deck.level);
   for (const id of unplaced) {
+    await store.replacePlacements({ type: "cards", id }, [{ programId, groupId, levelCode, position }]);
     position += 1;
-    await store.replacePlacements({ type: "cards", id }, [{ programId, groupId, levelCode: spot.levelCode, position }]);
   }
 };

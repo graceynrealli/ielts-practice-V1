@@ -14,6 +14,7 @@ import { MemoryStore } from "../store/memory-store";
 import { STORE } from "../store/store";
 import { CMS_STORE } from "./cms-store";
 import { MemoryCmsStore } from "./memory-cms-store";
+import { PROGRAM_STORE } from "../programs/program-store";
 
 const lessonsDir = join(__dirname, "../../../../content/lessons");
 const LESSON_COUNT = readdirSync(lessonsDir).filter((f) => f.endsWith(".json")).length;
@@ -43,6 +44,7 @@ describe("admin CMS api", () => {
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
       .overrideProvider(STORE).useValue(store)
       .overrideProvider(CMS_STORE).useValue(cms)
+      .overrideProvider(PROGRAM_STORE).useValue(cms.programs)
       .overrideProvider(GOOGLE_VERIFIER).useValue(fakeGoogle)
       .compile();
     const nest = moduleRef.createNestApplication<NestExpressApplication>({ bodyParser: false });
@@ -221,6 +223,28 @@ describe("admin CMS api", () => {
     const taken = await http().post("/admin/lessons").set(as(boss)).send({ content: { ...fileContent, id: "a1-98-x", slug: SLUG, order: 98 } });
     expect(taken.status).toBe(400);
     expect(taken.body.errors.map((e: { path: string }) => e.path)).toContain("slug");
+  });
+
+  it("places an imported lesson only in the chosen group, filling what the file leaves out", async () => {
+    const boss = await login("boss");
+    const { level, order, tracks, ...rest } = fileContent as Record<string, unknown>;
+    const content = { ...rest, id: "ielts-reading-1", slug: "ielts-reading-1" };
+    const placement = { programId: "ielts", groupId: "ielts-reading", levelCode: "B1" };
+    const preview = await http().post("/admin/lessons/import/preview").set(as(boss)).send({ content, placement });
+    expect(preview.body).toMatchObject({ status: "new", errors: [] });
+
+    const res = await http().post("/admin/lessons/import").set(as(boss)).send({ content, expectedLatest: null, placement });
+    expect(res.status).toBe(201);
+    expect(res.body.content).toMatchObject({ level: "B1", tracks: ["ielts"] });
+    expect(await cms.programs.listUnits({ unit: { type: "lesson", id: "ielts-reading-1" } })).toMatchObject([placement]);
+  });
+
+  it("refuses a placement that does not exist and creates nothing", async () => {
+    const boss = await login("boss");
+    const content = { ...fileContent, id: "a1-98-x", slug: "x98", order: 98 };
+    const res = await http().post("/admin/lessons").set(as(boss)).send({ content, placement: { programId: "ielts", groupId: "cefr-a1", levelCode: null } });
+    expect(res.status).toBe(400);
+    expect(await cms.getLesson("a1-98-x")).toBeNull();
   });
 
   it("creates a new lesson, refuses a duplicate id/slug/position, and archives", async () => {

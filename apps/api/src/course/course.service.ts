@@ -29,7 +29,8 @@ import type { ZodTypeAny, z } from "zod";
 import { CMS_STORE, type CmsStore } from "../cms/cms-store";
 import { PROGRAM_STORE, type ProgramStore } from "../programs/program-store";
 import { STORE, type CourseMode, type Store } from "../store/store";
-import { deckIdOf, newGroupDeck, placeCardLessons, resolvePlacement } from "./card-placement";
+import { resolvePlacement } from "../programs/placement";
+import { deckIdOf, newGroupDeck, placeCardLessons } from "./card-placement";
 import { COURSE_STORE, type CourseDeckRows, type CourseDraft, type CourseMove, type CourseRow, type CourseStore } from "./course-store";
 
 const parse = <S extends ZodTypeAny>(schema: S, input: unknown): z.output<S> => {
