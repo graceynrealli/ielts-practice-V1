@@ -24,7 +24,7 @@ export const CardsScreen = ({ lesson, reversed, onDone }: { lesson: CourseLesson
         closeLabel="Thoát bài"
         right={<button type="button" className="course-icon-btn" aria-label="Hướng dẫn" aria-expanded={help} onClick={() => setHelp((v) => !v)}>?</button>}
       />
-      {help ? <p role="note" className="course-note">Bấm Lật thẻ để xem nghĩa. Lật hết các thẻ để hoàn tất bài.</p> : null}
+      {help ? <p role="note" className="course-note">Bấm vào thẻ hoặc nút Lật thẻ để xem nghĩa. Lật hết các thẻ để hoàn tất bài.</p> : null}
       <div className="thick" role="progressbar" aria-label="Thẻ đã mở" aria-valuemin={0} aria-valuemax={total} aria-valuenow={session.opened.length}>
         <i style={{ width: `${(session.opened.length / total) * 100}%` }} />
       </div>
@@ -35,7 +35,10 @@ export const CardsScreen = ({ lesson, reversed, onDone }: { lesson: CourseLesson
           aria-live="polite"
           onClick={(event) => {
             // The speaker is a button on the card with its own job.
-            if (!(event.target as Element).closest("button")) setSession(flipCard);
+            if ((event.target as Element).closest("button")) return;
+            // Selecting text to copy it also ends in a click.
+            if (window.getSelection()?.toString()) return;
+            setSession(flipCard);
           }}
         >
           <div className="course-flash-top">
