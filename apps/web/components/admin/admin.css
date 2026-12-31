@@ -21,8 +21,9 @@ body:has(.adm) > .page { max-width: none; padding: 0; gap: 0; }
 .adm .adm-nav a:hover { color: #fff; background: #1e293b; }
 .adm .adm-nav .adm-nav-on { font-weight: 700; color: #fff; background: var(--adm-accent); }
 .adm .adm-account { display: grid; gap: 8px; margin-top: auto; padding: 14px 0 0; border-top: 1px solid #334155; font-size: .8125rem; color: #cbd5e1; }
-.adm .adm-account p { padding: 0 10px; overflow-wrap: anywhere; font-weight: 700; color: #fff; }
-.adm .adm-account .btn { justify-content: flex-start; padding: 0 10px; color: #93c5fd; background: transparent; border: 0; box-shadow: none; }
+.adm .adm-account-name { padding: 0 10px; overflow-wrap: anywhere; font-weight: 700; color: #fff; }
+/* Only the button itself: the logout error and confirmation boxes keep their own colours. */
+.adm .adm-account > .adm-logout { justify-content: flex-start; padding: 0 10px; color: #93c5fd; background: transparent; border: 0; box-shadow: none; }
 
 .adm .adm-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; min-width: 0; padding: 24px 32px 48px; }
 .adm .adm-main > * { min-width: 0; max-width: 1180px; }

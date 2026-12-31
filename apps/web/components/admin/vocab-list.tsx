@@ -15,7 +15,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { adminApi } from "../../lib/admin-api";
 import {
   bulkReport,
-  EMPTY_VOCAB_FILTER,
   hasVocabFilter,
   pageCount,
   VOCAB_POS_LABEL,
@@ -24,18 +23,29 @@ import {
   type VocabListFilter,
 } from "../../lib/vocab-list";
 import { useCan } from "./admin-shell";
+import { NoMatch, useListParams } from "./list-controls";
 import { PageHeader } from "./page-header";
 
 const SEARCH_DELAY_MS = 300;
 const MAX_SEARCH_LENGTH = 80;
+const FILTERS = { q: "", level: "", topic: "", status: "", unreviewed: "" };
 
 export const VocabList = () => {
   const canRead = useCan("vocab.read");
   const canPublish = useCan("vocab.publish");
   const canEdit = useCan("vocab.edit");
-  const [filter, setFilter] = useState<VocabListFilter>(EMPTY_VOCAB_FILTER);
+  const params = useListParams(FILTERS);
+  const { values, page } = params;
+  const filter: VocabListFilter = {
+    q: values.q,
+    level: values.level as VocabLevel | "",
+    topic: values.topic,
+    status: values.status as VocabStatus | "",
+    unreviewed: values.unreviewed === "true",
+  };
   const [search, setSearch] = useState("");
-  const [page, setPage] = useState(1);
+  // The box follows the address when it is read, or changed by back and forward.
+  useEffect(() => setSearch(values.q), [values.q]);
   const [data, setData] = useState<AdminVocabPage | null>(null);
   const [failed, setFailed] = useState(false);
   const [selected, setSelected] = useState<readonly string[]>([]);
@@ -56,7 +66,7 @@ export const VocabList = () => {
       if (id !== request.current) return;
       setFailed(false);
       // A bulk action can empty the last page of a filtered list.
-      if (next.items.length === 0 && next.page > 1) setPage(pageCount(next.total, next.pageSize));
+      if (next.items.length === 0 && next.page > 1) params.setPage(pageCount(next.total, next.pageSize));
       else {
         setData(next);
         setLoadedQuery(query);
@@ -77,19 +87,25 @@ export const VocabList = () => {
   };
 
   /** A new filter or page shows other words, so the selection and the last report no longer apply. */
-  const show = useCallback((next: Partial<VocabListFilter>, nextPage = 1) => {
+  const forget = () => {
     setSelected([]);
     setReport(null);
     setActionError(false);
-    setFilter((current) => ({ ...current, ...next }));
-    setPage(nextPage);
-  }, []);
+  };
+  const show = (next: Partial<typeof FILTERS>) => {
+    forget();
+    params.set(next);
+  };
+  const turn = (next: number) => {
+    forget();
+    params.setPage(next);
+  };
 
   useEffect(() => {
     if (busy || search === filter.q) return;
     const timer = setTimeout(() => show({ q: search }), SEARCH_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [busy, search, filter.q, show]);
+  }, [busy, search, filter.q]);
 
   if (!canRead) return <p className="empty">Bạn chưa được cấp quyền vào mục này.</p>;
 
@@ -101,7 +117,8 @@ export const VocabList = () => {
 
   const clear = () => {
     setSearch("");
-    show(EMPTY_VOCAB_FILTER);
+    forget();
+    params.reset();
   };
 
   const act = async (action: VocabBulkAction) => {
@@ -140,7 +157,7 @@ export const VocabList = () => {
       )}
       <div className="adm-filters">
         <input type="search" value={search} maxLength={MAX_SEARCH_LENGTH} onChange={(e) => setSearch(e.target.value)} placeholder="Tìm theo từ hoặc nghĩa…" aria-label="Tìm từ" />
-        <select aria-label="Cấp" disabled={busy} value={filter.level} onChange={(e) => show({ level: e.target.value as VocabLevel | "" })}>
+        <select aria-label="Cấp" disabled={busy} value={filter.level} onChange={(e) => show({ level: e.target.value })}>
           <option value="">Cấp: Tất cả</option>
           {VOCAB_LEVELS.map((level) => <option key={level} value={level}>{level}</option>)}
         </select>
@@ -148,12 +165,12 @@ export const VocabList = () => {
           <option value="">Chủ đề: Tất cả</option>
           {Object.entries(VOCAB_TOPIC_LABELS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
-        <select aria-label="Trạng thái" disabled={busy} value={filter.status} onChange={(e) => show({ status: e.target.value as VocabStatus | "" })}>
+        <select aria-label="Trạng thái" disabled={busy} value={filter.status} onChange={(e) => show({ status: e.target.value })}>
           <option value="">Trạng thái: Tất cả</option>
           {vocabStatusSchema.options.map((status) => <option key={status} value={status}>{VOCAB_STATUS_LABEL[status]}</option>)}
         </select>
         <label className="adm-vocab-check">
-          <input type="checkbox" disabled={busy} checked={filter.unreviewed} onChange={(e) => show({ unreviewed: e.target.checked })} /> Chưa rà
+          <input type="checkbox" disabled={busy} checked={filter.unreviewed} onChange={(e) => show({ unreviewed: e.target.checked ? "true" : "" })} /> Chưa rà
         </label>
       </div>
 
@@ -178,10 +195,7 @@ export const VocabList = () => {
       ) : !data ? (
         <p className="empty">Đang tải…</p>
       ) : items.length === 0 ? (
-        <p className="empty">
-          Không có từ nào.
-          {hasVocabFilter(filter) && <button type="button" className="btn btn-secondary btn-small" onClick={clear}>Bỏ lọc</button>}
-        </p>
+        hasVocabFilter(filter) ? <NoMatch onClear={clear}>Không có từ khớp.</NoMatch> : <p className="empty">Không có từ nào.</p>
       ) : (
         <>
           <div className="table-scroll adm-vocab-scroll">
@@ -229,8 +243,8 @@ export const VocabList = () => {
           <div className="adm-bar adm-vocab-pages">
             <span className="muted">Trang {data.page}/{pageCount(data.total, data.pageSize)} · {data.total} từ</span>
             <span className="adm-inline">
-              <button type="button" className="btn btn-secondary btn-small" disabled={locked || data.page <= 1} onClick={() => show({}, data.page - 1)}>Trước</button>
-              <button type="button" className="btn btn-secondary btn-small" disabled={locked || data.page >= pageCount(data.total, data.pageSize)} onClick={() => show({}, data.page + 1)}>Sau</button>
+              <button type="button" className="btn btn-secondary btn-small" disabled={locked || data.page <= 1} onClick={() => turn(data.page - 1)}>Trước</button>
+              <button type="button" className="btn btn-secondary btn-small" disabled={locked || data.page >= pageCount(data.total, data.pageSize)} onClick={() => turn(data.page + 1)}>Sau</button>
             </span>
           </div>
         </>

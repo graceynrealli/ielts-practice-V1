@@ -66,7 +66,7 @@ const Account = () => {
   }, []);
   return (
     <div className="adm-account">
-      {name ? <p>{name}</p> : null}
+      {name ? <p className="adm-account-name">{name}</p> : null}
       <Link href="/">Về trang học</Link>
       <LogoutControl className="adm-logout" />
     </div>

@@ -96,16 +96,20 @@ export const CourseList = () => {
         </div>
       ) : null}
       {decks && decks.length > 0 && found.length === 0 ? <NoMatch onClear={params.reset}>Không có bộ hay bài khớp.</NoMatch> : null}
-      {shown.items.map((deck) => (
+      {shown.items.map((deck) => {
+        // Publishing covers the whole deck, so count its drafts even when the filters hide some lessons.
+        const whole = decks?.find((d) => d.id === deck.id) ?? deck;
+        const drafts = whole.lessons.filter((l) => l.status === "draft" || l.status === "published_with_draft").length;
+        return (
         <section key={deck.id} className="adm-card">
           <div className="adm-bar">
             <h2>{deck.title} <span className="muted">· {deck.level}</span></h2>
             <div>
               {canEdit ? <><Link className="btn btn-secondary" href={`/admin/course/decks/${deck.id}/new`}>Thêm bài</Link>{" "}</> : null}
               <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => void download(deck.id)}>Tải JSON</button>{" "}
-              {canPublish && deck.lessons.some((l) => l.status === "draft" || l.status === "published_with_draft") ? (
+              {canPublish && drafts > 0 ? (
                 <button type="button" className="btn btn-sun" disabled={busy} onClick={() => void run(() => adminApi.publishCourseDeck(deck.id))}>
-                  Xuất bản mọi bản nháp
+                  {deck.lessons.length < whole.lessons.length ? `Xuất bản cả bộ: ${drafts} bản nháp` : "Xuất bản mọi bản nháp"}
                 </button>
               ) : null}
             </div>
@@ -133,7 +137,8 @@ export const CourseList = () => {
             </table>
           </div>
         </section>
-      ))}
+        );
+      })}
       {found.length > 0 ? <Pager page={shown.page} total={shown.total} pageSize={shown.pageSize} noun="bộ" onPage={params.setPage} /> : null}
     </div>
   );

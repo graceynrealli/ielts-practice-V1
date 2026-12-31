@@ -69,3 +69,14 @@ describe("CourseList", () => {
     expect(decks()).toHaveLength(10);
   });
 });
+
+describe("CourseList publishing a filtered deck", () => {
+  it("says the whole deck is published, with the number of drafts, when some lessons are hidden", async () => {
+    await open();
+    fireEvent.change(screen.getByLabelText("Tìm bộ hoặc bài"), { target: { value: "gia đình" } });
+    expect(screen.getByRole("button", { name: "Xuất bản cả bộ: 1 bản nháp" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Xuất bản mọi bản nháp" })).toBeNull();
+    fireEvent.change(screen.getByLabelText("Tìm bộ hoặc bài"), { target: { value: "" } });
+    expect(screen.getByRole("button", { name: "Xuất bản mọi bản nháp" })).toBeTruthy();
+  });
+});
