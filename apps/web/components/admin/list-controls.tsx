@@ -1,0 +1,89 @@
+"use client";
+
+import { useEffect, useState, type ReactNode } from "react";
+
+/** One page of any admin list (FEAT-038 R13). */
+export const ADMIN_PAGE_SIZE = 25;
+const PAGE_PARAM = "page";
+
+type Values = Record<string, string>;
+
+const pageFrom = (raw: string | null): number => {
+  const page = Number(raw);
+  return Number.isInteger(page) && page > 0 ? page : 1;
+};
+
+/**
+ * Search text, filters and page number of a list, kept in the address so reload and back keep them.
+ * `defaults` names the filters and must be a constant. Changing a filter goes back to page 1.
+ */
+export const useListParams = <T extends Values>(defaults: T) => {
+  const [state, setState] = useState<{ values: T; page: number }>({ values: defaults, page: 1 });
+
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    const values = Object.fromEntries(Object.entries(defaults).map(([key, value]) => [key, query.get(key) ?? value])) as T;
+    setState({ values, page: pageFrom(query.get(PAGE_PARAM)) });
+  }, [defaults]);
+
+  const write = (values: T, page: number) => {
+    setState({ values, page });
+    const query = new URLSearchParams(window.location.search);
+    for (const [key, value] of Object.entries(values)) {
+      if (value === defaults[key]) query.delete(key);
+      else query.set(key, value);
+    }
+    if (page > 1) query.set(PAGE_PARAM, String(page));
+    else query.delete(PAGE_PARAM);
+    const search = query.toString();
+    window.history.replaceState(null, "", search ? `${window.location.pathname}?${search}` : window.location.pathname);
+  };
+
+  return {
+    values: state.values,
+    page: state.page,
+    filtered: Object.entries(state.values).some(([key, value]) => value !== defaults[key]),
+    set: (patch: Partial<T>) => write({ ...state.values, ...patch }, 1),
+    setPage: (page: number) => write(state.values, page),
+    reset: () => write(defaults, 1),
+  };
+};
+
+/** Cuts one page out of a list already loaded in full. A page past the end shows the last one. */
+export const paginate = <T,>(items: readonly T[], page: number, pageSize = ADMIN_PAGE_SIZE) => {
+  const current = Math.min(page, Math.max(1, Math.ceil(items.length / pageSize)));
+  return { items: items.slice((current - 1) * pageSize, current * pageSize), page: current, total: items.length, pageSize };
+};
+
+type PagerProps = { page: number; total: number; pageSize: number; noun: string; disabled?: boolean; onPage: (page: number) => void };
+
+export const Pager = ({ page, total, pageSize, noun, disabled = false, onPage }: PagerProps) => {
+  const pages = Math.max(1, Math.ceil(total / pageSize));
+  return (
+    <div className="adm-pager">
+      <span className="muted">{`Trang ${page}/${pages} · ${total} ${noun}`}</span>
+      <span className="adm-actions">
+        <button type="button" className="btn btn-secondary" disabled={disabled || page <= 1} onClick={() => onPage(page - 1)}>Trước</button>
+        <button type="button" className="btn btn-secondary" disabled={disabled || page >= pages} onClick={() => onPage(page + 1)}>Sau</button>
+      </span>
+    </div>
+  );
+};
+
+type SelectFilterProps = { label: string; all: string; value: string; options: readonly (readonly [string, string])[]; onChange: (value: string) => void };
+
+/** A filter whose empty value means "no filter". */
+export const SelectFilter = ({ label, all, value, options, onChange }: SelectFilterProps) => (
+  <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}>
+    <option value="">{all}</option>
+    {options.map(([key, text]) => <option key={key} value={key}>{text}</option>)}
+  </select>
+);
+
+/** Shown when filters leave nothing: says so and offers the way out. */
+export const NoMatch = ({ children, onClear }: { children: ReactNode; onClear: () => void }) => (
+  <div className="empty">
+    <p>{children}</p>
+    <button type="button" className="btn btn-secondary" onClick={onClear}>Xoá bộ lọc</button>
+  </div>
+);

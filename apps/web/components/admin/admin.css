@@ -78,6 +78,11 @@ body:has(.adm) > .page { max-width: none; padding: 0; gap: 0; }
 .adm .adm-error, .adm .adm-ok, .adm .adm-issues, .adm .adm-flag { border-width: 1px; border-radius: 10px; }
 .adm .empty { border-width: 1px; border-radius: 12px; }
 
+/* lists: filters and paging */
+.adm .adm-filters select { min-height: 44px; padding: 0 12px; font: inherit; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; }
+.adm .adm-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.adm .empty p { margin: 0; }
+
 /* save bar: pinned under a form, says what will change */
 .adm .adm-savebar { position: sticky; bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; }
 
