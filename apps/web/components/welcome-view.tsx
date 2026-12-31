@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { returnPath } from "../lib/gate";
 import { fetchSession } from "../lib/session";
 import { GoogleSignIn } from "./google-sign-in";
+import { InAppBrowserNotice } from "./in-app-browser-notice";
 import { Mascot } from "./practice/mascot";
 
 /** Signed-out landing (T015-1): welcome first, then the sign-in card. Both buttons lead to the same Google sign-in. */
@@ -31,6 +32,7 @@ export const WelcomeView = () => {
         <Mascot mood="cheer" size={110} />
         <h1 id="login-title">Đăng nhập để bắt đầu học</h1>
         <p className="sub">Tiến độ, streak và XP của bạn được lưu theo tài khoản Google.</p>
+        <InAppBrowserNotice />
         <GoogleSignIn onSignedIn={goHome} />
         <button type="button" className="link-btn" onClick={() => setStep("welcome")}>
           Quay lại
@@ -50,6 +52,7 @@ export const WelcomeView = () => {
       <div className="welcome-copy">
         <h1 id="welcome-title">Học tiếng Anh vui, mỗi ngày một chút.</h1>
         <p className="sub">Luyện ngữ pháp và IELTS từng bước nhỏ. Có Mầm đồng hành, có streak và XP để bạn không bỏ cuộc.</p>
+        <InAppBrowserNotice />
         <div className="welcome-actions">
           <button type="button" className="btn btn-block" onClick={() => setStep("login")}>
             Bắt đầu
