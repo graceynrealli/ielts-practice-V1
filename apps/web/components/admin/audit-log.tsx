@@ -5,7 +5,7 @@ import { describeStyleDetail } from "../../lib/game-config-detail";
 import { describeGameXpDetail } from "../../lib/game-xp-form";
 import { describeXpDetail } from "../../lib/xp-form";
 import { adminApi, type AuditEntry } from "../../lib/admin-api";
-import { NoMatch, Pager, SelectFilter, useListParams, useServerList } from "./list-controls";
+import { NoMatch, Pager, SelectFilter, useLastPage, useListParams, useServerList } from "./list-controls";
 import { PageHeader } from "./page-header";
 
 export const ACTION_LABEL: Record<string, string> = {
@@ -65,6 +65,7 @@ export const AuditLog = () => {
   const params = useListParams(FILTERS);
   const { action, q, from, to } = params.values;
   const list = useServerList(params.ready, q, JSON.stringify([params.values, params.page]), () => adminApi.audit({ ...params.values, page: params.page }));
+  useLastPage(list.data, params.page, params.setPage);
 
   return (
     <div>
@@ -72,15 +73,15 @@ export const AuditLog = () => {
       <div className="adm-filters">
         <SelectFilter label="Loại việc" all="Mọi loại việc" value={action} options={KINDS} onChange={(value) => params.set({ action: value })} />
         <input type="search" value={q} maxLength={80} onChange={(e) => params.set({ q: e.target.value })} placeholder="Tìm theo mã đối tượng…" aria-label="Tìm theo mã đối tượng" />
-        <label className="adm-date">Từ <input type="date" aria-label="Từ ngày" value={from} onChange={(e) => params.set({ from: e.target.value })} /></label>
-        <label className="adm-date">Đến <input type="date" aria-label="Đến ngày" value={to} onChange={(e) => params.set({ to: e.target.value })} /></label>
+        <label className="adm-date">Từ <input type="date" aria-label="Từ ngày" max="9999-12-31" value={from} onChange={(e) => params.set({ from: e.target.value })} /></label>
+        <label className="adm-date">Đến <input type="date" aria-label="Đến ngày" max="9999-12-31" value={to} onChange={(e) => params.set({ to: e.target.value })} /></label>
       </div>
       {list.failed ? (
         <div className="empty">
           <p>Không tải được nhật ký.</p>
           <button type="button" className="btn btn-secondary" onClick={list.reload}>Thử lại</button>
         </div>
-      ) : list.data === null ? (
+      ) : list.data === null || (list.data.total === 0 && list.stale) ? (
         <p className="empty">Đang tải…</p>
       ) : list.data.total === 0 ? (
         params.filtered ? <NoMatch onClear={params.reset}>Không có thao tác khớp.</NoMatch> : <p className="empty">Chưa có thao tác nào.</p>

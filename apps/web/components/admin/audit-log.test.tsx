@@ -65,6 +65,13 @@ describe("AuditLog", () => {
     await waitFor(() => expect(audit).toHaveBeenLastCalledWith({ action: "lesson.", q: "a1", from: "2026-12-01", to: "2026-12-31", page: 1 }));
   });
 
+  it("goes to the last page when the one in the address is past the end", async () => {
+    window.history.replaceState(null, "", "/admin/audit?page=99");
+    audit.mockImplementation(async ({ page }: { page: number }) => ({ items: page > 3 ? [] : [entry("1", {})], total: 60, page, pageSize: 25 }));
+    await open();
+    await waitFor(() => expect(audit).toHaveBeenLastCalledWith({ ...NONE, page: 3 }));
+  });
+
   it("names every action the server records", () => {
     const recorded = [
       "lesson.create", "lesson.draft", "lesson.save", "lesson.submit", "lesson.publish", "lesson.rollback", "lesson.archive", "lesson.export", "lesson.import",
