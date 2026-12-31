@@ -1,4 +1,5 @@
 import "../../components/games/games-hub.css";
+import { AppLink } from "../../components/app-link";
 
 export const metadata = { title: "Game từ vựng · IELTS Practice" };
 
@@ -16,14 +17,14 @@ const GamesHub = () => (
     <ul className="gh-grid">
       {GAMES.map((g) => (
         <li key={g.href}>
-          <a className="gh-card" data-tone={g.tone} href={g.href}>
+          <AppLink className="gh-card" data-tone={g.tone} href={g.href}>
             <span className="gh-art" aria-hidden="true">{g.emoji}</span>
             <span className="gh-body">
               <strong>{g.name}</strong>
               <span className="muted">{g.text}</span>
             </span>
             <span className="gh-play" aria-hidden="true">Chơi</span>
-          </a>
+          </AppLink>
         </li>
       ))}
     </ul>
