@@ -70,7 +70,7 @@ describe("CourseLessonScreen", () => {
   it("finishes the lesson once every card is turned, and shows the XP", async () => {
     api.saveCourseCards.mockResolvedValue({ status: "ok", data: { xpAwarded: 10, totalXp: 95 } });
     open("mode=cards");
-    await screen.findByText("cat");
+    await screen.findByText("cat", { selector: ".course-word" });
     expect(screen.queryByRole("button", { name: "Hoàn tất bài" })).toBeNull();
     flipAll();
     click("Hoàn tất bài");
@@ -84,7 +84,7 @@ describe("CourseLessonScreen", () => {
   it("keeps the finished screen and offers to save again after a failure", async () => {
     api.saveCourseCards.mockResolvedValueOnce({ status: "failed" }).mockResolvedValue({ status: "ok", data: { xpAwarded: 10, totalXp: 95 } });
     open("mode=cards");
-    await screen.findByText("cat");
+    await screen.findByText("cat", { selector: ".course-word" });
     flipAll();
     click("Hoàn tất bài");
     expect(screen.queryByRole("button", { name: "Luyện tập" })).toBeNull();
@@ -95,7 +95,7 @@ describe("CourseLessonScreen", () => {
   it("shows a long note and all examples of a card", async () => {
     const long: CourseCard = { ...card("cat", "mèo"), noteVi: "ghi ".repeat(100).trim(), examples: [1, 2, 3].map((n) => ({ en: `Example ${n}.`, vi: `Ví dụ ${n}.` })) };
     open("mode=cards", 1, [long, ...cards.slice(1)]);
-    await screen.findByText("cat");
+    await screen.findByText("cat", { selector: ".course-word" });
     click(/Lật thẻ/);
     expect(screen.getByText(long.noteVi as string)).toBeTruthy();
     expect(screen.getByText("Example 3.")).toBeTruthy();
@@ -122,7 +122,7 @@ describe("CourseLessonScreen", () => {
   it("does not leave for the path before the cards are saved", async () => {
     api.saveCourseCards.mockReturnValue(new Promise(() => {}));
     open("mode=cards");
-    await screen.findByText("cat");
+    await screen.findByText("cat", { selector: ".course-word" });
     flipAll();
     click("Hoàn tất bài");
     expect(screen.queryByRole("link", { name: "Về lộ trình" })).toBeNull();
@@ -131,7 +131,7 @@ describe("CourseLessonScreen", () => {
 
   it("turns the card when it is tapped, like the button does", async () => {
     open("mode=cards");
-    fireEvent.click(await screen.findByText("cat"));
+    fireEvent.click(await screen.findByText("cat", { selector: ".course-word" }));
     expect(screen.getByText("mèo", { selector: ".course-word" })).toBeTruthy();
     expect(screen.getByText("Đã mở 1/4 thẻ")).toBeTruthy();
     fireEvent.click(screen.getByText("mèo", { selector: ".course-word" }));
@@ -140,14 +140,14 @@ describe("CourseLessonScreen", () => {
 
   it("does not turn the card when the speaker on it is tapped", async () => {
     open("mode=cards");
-    await screen.findByText("cat");
+    await screen.findByText("cat", { selector: ".course-word" });
     click("Nghe từ cat");
     expect(screen.getByText("Đã mở 0/4 thẻ")).toBeTruthy();
   });
 
   it("does not turn the card while text on it is being selected", async () => {
     open("mode=cards");
-    const word = await screen.findByText("cat");
+    const word = await screen.findByText("cat", { selector: ".course-word" });
     vi.spyOn(window, "getSelection").mockReturnValue({ toString: () => "cat" } as Selection);
     fireEvent.click(word);
     expect(screen.getByText("Đã mở 0/4 thẻ")).toBeTruthy();
@@ -156,14 +156,25 @@ describe("CourseLessonScreen", () => {
 
   it("says that the card itself can be tapped", async () => {
     open("mode=cards");
-    await screen.findByText("cat");
+    await screen.findByText("cat", { selector: ".course-word" });
     click("Hướng dẫn");
     expect(screen.getByText("Bấm vào thẻ hoặc nút Lật thẻ để xem nghĩa. Lật hết các thẻ để hoàn tất bài.")).toBeTruthy();
   });
 
+  it("tells a screen reader which language the announced side is in", async () => {
+    const { container } = open("mode=cards");
+    await screen.findByText("cat", { selector: ".course-word" });
+    const announced = () => container.querySelector('[aria-live="polite"] span') as HTMLElement;
+    expect(announced().textContent).toBe("cat");
+    expect(announced().getAttribute("lang")).toBe("en");
+    click(/Lật thẻ/);
+    expect(announced().textContent).toBe("mèo");
+    expect(announced().hasAttribute("lang")).toBe(false);
+  });
+
   it("turns one card with two sides, and shows the next card from the front without turning back", async () => {
     const { container } = open("mode=cards");
-    await screen.findByText("cat");
+    await screen.findByText("cat", { selector: ".course-word" });
     const flip = () => container.querySelector(".course-flip") as HTMLElement;
     const first = flip();
     expect(container.querySelectorAll(".course-face")).toHaveLength(2);

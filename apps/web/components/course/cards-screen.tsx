@@ -82,7 +82,9 @@ export const CardsScreen = ({ lesson, reversed, onDone }: { lesson: CourseLesson
           </div>
         </div>
         <p className="sr-only" aria-live="polite">
-          {session.flipped ? "Mặt sau: " : "Mặt trước: "}{session.flipped === reversed ? card.word : card.meaningVi}
+          {session.flipped ? "Mặt sau: " : "Mặt trước: "}
+          {/* Without lang the English word is read with a Vietnamese voice. */}
+          {session.flipped === reversed ? <span lang="en">{card.word}</span> : <span>{card.meaningVi}</span>}
         </p>
       </div>
       <p className="sub course-center">Đã mở {session.opened.length}/{total} thẻ</p>
