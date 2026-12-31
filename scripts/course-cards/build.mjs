@@ -1,9 +1,9 @@
 // Usage: node scripts/course-cards/build.mjs A1
 // Reads every out-*.txt of the level (later files override earlier ones) and overrides.<level>.json,
-// writes the decks and credits,
+// writes the deck (after first-lesson.<level>.json) and credits,
 // and lists the words that still need a usable line in retry.txt.
 import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { applyOverrides, buildDecks, creditsFor, hasHeadword, normalizeIpa, parseModelLine, resolveExample } from "./lib.mjs";
+import { applyOverrides, buildDeck, creditsFor, hasHeadword, normalizeIpa, parseModelLine, resolveExample } from "./lib.mjs";
 import { CACHE, ROOT } from "./paths.mjs";
 
 const [level = "A1"] = process.argv.slice(2);
@@ -61,12 +61,13 @@ for (const w of words) {
 
 const overridesFile = `${ROOT}scripts/course-cards/overrides.${level}.json`;
 const corrected = applyOverrides(items, existsSync(overridesFile) ? JSON.parse(readFileSync(overridesFile, "utf8")) : {});
+const firstFile = `${ROOT}scripts/course-cards/first-lesson.${level}.json`;
+const first = existsSync(firstFile) ? JSON.parse(readFileSync(firstFile, "utf8")) : null;
+const meta = first?.deck ?? { id: `cefr-${level.toLowerCase()}-basic`, level, title: `Từ vựng cơ bản ${level}`, order: 1 };
+const deck = buildDeck(corrected, { deck: meta, firstLesson: first?.lesson });
 const dir = `${ROOT}content/courses`;
-const prefix = `cefr-${level.toLowerCase()}-`;
-for (const f of readdirSync(dir)) if (f.startsWith(prefix) && f !== `${prefix}basic.json`) rmSync(`${dir}/${f}`);
-// Order 1 is the hand-written first deck of the level.
-const decks = buildDecks(corrected, { level, firstOrder: 2 });
-for (const deck of decks) writeFileSync(`${dir}/cefr-${deck.deck.id}.json`, `${JSON.stringify(deck, null, 1)}\n`);
+for (const f of readdirSync(dir)) if (f.startsWith(`cefr-${level.toLowerCase()}-`)) rmSync(`${dir}/${f}`);
+writeFileSync(`${dir}/${meta.id}.json`, `${JSON.stringify(deck, null, 1)}\n`);
 
 // Text replaced by hand keeps its original credit too: an edited translation is still that author's work.
 const used = [items, corrected].flatMap((list) => list.flatMap((i) => creditsFor(i.card.examples, i.cands)));
@@ -83,6 +84,6 @@ writeFileSync(`${work}/retry.txt`, problems.map(({ w }) => [`${w.n}|${w.word}|${
 const cards = corrected.map((i) => i.card);
 console.log({
   words: words.length, cards: cards.length, rare: rare.length, retry: problems.length,
-  decks: decks.map((d) => `${d.deck.id}:${d.lessons.reduce((n, l) => n + l.cards.length, 0)}`).join(" "),
+  lessons: deck.lessons.length,
   examples: cards.reduce((n, c) => n + c.examples.length, 0), tatoebaSentences: authors.reduce((n, a) => n + a.ids.length, 0),
 });

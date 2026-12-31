@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { applyOverrides, buildDecks, creditsFor, forms, hasHeadword, normalizeIpa, parseModelLine, resolveExample } from "./lib.mjs";
+import { applyOverrides, buildDeck, creditsFor, forms, hasHeadword, normalizeIpa, parseModelLine, resolveExample } from "./lib.mjs";
 
 test("IPA is written the way lesson 1 writes it", () => {
   assert.equal(normalizeIpa("/həˈɫoʊ/", "hello"), "həˈloʊ");
@@ -39,21 +39,25 @@ test("an example either picks a candidate or brings its own sentence", () => {
   assert.equal(resolveExample("A dog.", cands), null);
 });
 
-test("decks group by topic, common words first, no lesson under four cards", () => {
-  const card = (word, topic, rank) => ({ topic, rank, card: { word } });
-  const items = Array.from({ length: 26 }, (_, i) => card(`w${i}`, "food", i)).reverse();
-  const [deck] = buildDecks(items, { level: "A1", firstOrder: 2 });
-  assert.deepEqual(deck.deck, { id: "a1-food", level: "A1", title: "Đồ ăn, thức uống", order: 2 });
-  assert.deepEqual(deck.lessons.map((l) => l.cards.length), [12, 14]);
-  assert.equal(deck.lessons[0].cards[0].word, "w0");
+const card = (word, topic, rank = 0) => ({ topic, rank, card: { word } });
+const meta = { id: "cefr-a1-basic", level: "A1", title: "Từ vựng cơ bản A1", order: 1 };
+
+test("one deck: the first lesson, then the topics in their order, common words first", () => {
+  const items = Array.from({ length: 26 }, (_, i) => card(`w${i}`, "food", i)).reverse()
+    .concat(["p1", "p2", "p3", "p4"].map((w) => card(w, "people")));
+  const firstLesson = { title: "Chào hỏi", cards: [{ word: "hello" }] };
+  const file = buildDeck(items, { deck: meta, firstLesson });
+  assert.deepEqual(file.deck, meta);
+  assert.deepEqual(file.lessons.map((l) => [l.order, l.title, l.cards.length]), [
+    [1, "Chào hỏi", 1], [2, "Con người", 4], [3, "Đồ ăn, thức uống", 12], [4, "Đồ ăn, thức uống", 14],
+  ]);
+  assert.equal(file.lessons[2].cards[0].word, "w0");
 });
 
-test("a topic too small for a lesson is moved to the basics deck", () => {
-  const items = ["a", "b"].map((word, i) => ({ topic: "body", rank: i, card: { word } }))
-    .concat(["c", "d", "e"].map((word, i) => ({ topic: "basics", rank: i, card: { word } })));
-  const decks = buildDecks(items, { level: "A1", firstOrder: 2 });
-  assert.deepEqual(decks.map((d) => d.deck.id), ["a1-basics"]);
-  assert.equal(decks[0].lessons[0].cards.length, 5);
+test("a topic too small for a lesson is moved to the basics lessons", () => {
+  const items = ["a", "b"].map((w) => card(w, "body")).concat(["c", "d", "e"].map((w) => card(w, "basics")));
+  const file = buildDeck(items, { deck: meta });
+  assert.deepEqual(file.lessons.map((l) => [l.order, l.title, l.cards.length]), [[1, "Từ chức năng và từ thông dụng", 5]]);
 });
 
 test("hand corrections replace card fields and must all be used", () => {

@@ -61,10 +61,15 @@ const ipa = new Map(readFileSync(`${CACHE}/en_US.txt`, "utf8").split("\n").filte
   return [word, all.split(",")[0]];
 }));
 
-// Words already in hand-written decks are not made again.
-const generated = new RegExp(`^cefr-${level.toLowerCase()}-(?!basic\\.json$)`);
-const used = new Set(readdirSync(`${ROOT}content/courses`).filter((f) => f.endsWith(".json") && !generated.test(f)).flatMap((f) =>
-  JSON.parse(readFileSync(`${ROOT}content/courses/${f}`, "utf8")).lessons.flatMap((l) => l.cards.map((c) => c.word.toLowerCase()))));
+// Words already in hand-written lessons or in the decks of other levels are not made again.
+const generated = `cefr-${level.toLowerCase()}-basic.json`;
+const firstFile = `${ROOT}scripts/course-cards/first-lesson.${level}.json`;
+const lessons = [
+  ...(existsSync(firstFile) ? [JSON.parse(readFileSync(firstFile, "utf8")).lesson] : []),
+  ...readdirSync(`${ROOT}content/courses`).filter((f) => f.endsWith(".json") && f !== generated)
+    .flatMap((f) => JSON.parse(readFileSync(`${ROOT}content/courses/${f}`, "utf8")).lessons),
+];
+const used = new Set(lessons.flatMap((l) => l.cards.map((c) => c.word.toLowerCase())));
 
 const words = [];
 const skipped = [];
