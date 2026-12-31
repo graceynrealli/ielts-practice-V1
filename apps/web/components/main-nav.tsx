@@ -2,24 +2,35 @@
 
 import { usePathname } from "next/navigation";
 import { AdminLink } from "./admin/admin-link";
+import { GamepadIcon, HomeIcon, PathIcon, PersonIcon } from "./icons";
 
-/** Pill navigation in the header. The lesson and pronunciation pages belong to "Lộ trình". */
+const under = (path: string, root: string): boolean => path === root || path.startsWith(`${root}/`);
+
+/** The lesson and pronunciation pages belong to "Lộ trình". */
+const ITEMS = [
+  { href: "/", label: "Trang chủ", Icon: HomeIcon, owns: (path: string) => path === "/" },
+  { href: "/roadmap", label: "Lộ trình", Icon: PathIcon, owns: (path: string) => ["/roadmap", "/lessons", "/phat-am"].some((r) => under(path, r)) },
+  { href: "/games", label: "Game", Icon: GamepadIcon, owns: (path: string) => under(path, "/games") },
+  { href: "/me", label: "Của tôi", Icon: PersonIcon, owns: (path: string) => under(path, "/me") },
+] as const;
+
+/** Where a phone shows the menu at the bottom. Lessons and game boards have their own buttons there. */
+export const isDockPath = (path: string): boolean => path === "/" || path === "/roadmap" || path === "/games" || under(path, "/me");
+
+/** The main menu: pills in the header from 640px, a floating bar at the bottom of a phone. */
 export const MainNav = () => {
   const path = usePathname() ?? "";
-  const onRoadmap = path === "/" || path.startsWith("/roadmap") || path.startsWith("/lessons") || path.startsWith("/phat-am");
-  const onGames = path.startsWith("/games");
-  const onMe = path.startsWith("/me");
   return (
-    <nav className="site-nav" aria-label="Điều hướng chính">
-      <a href="/roadmap" className={onRoadmap ? "pillnav on" : "pillnav"} aria-current={onRoadmap ? "page" : undefined}>
-        Lộ trình
-      </a>
-      <a href="/games" className={onGames ? "pillnav on" : "pillnav"} aria-current={onGames ? "page" : undefined}>
-        Game
-      </a>
-      <a href="/me" className={onMe ? "pillnav on" : "pillnav"} aria-current={onMe ? "page" : undefined}>
-        Của tôi
-      </a>
+    <nav className={isDockPath(path) ? "site-nav site-nav-dock" : "site-nav"} aria-label="Điều hướng chính">
+      {ITEMS.map(({ href, label, Icon, owns }) => {
+        const on = owns(path);
+        return (
+          <a key={href} href={href} className={on ? "pillnav on" : "pillnav"} aria-current={on ? "page" : undefined}>
+            <Icon />
+            <span>{label}</span>
+          </a>
+        );
+      })}
       <AdminLink active={path.startsWith("/admin")} />
     </nav>
   );
