@@ -14,7 +14,12 @@ export const CardsDone = ({ save, deckId, canPractice, onPractice, onReview, onR
       <SaveLine save={save} onRetry={onRetry} />
     )}
     {canPractice ? <button type="button" className="btn btn-block" onClick={onPractice}>Luyện tập</button> : null}
-    <Link className="btn btn-secondary btn-block" href={`/course/${deckId}`}>Về lộ trình</Link>
+    {/* Leaving before the save ends could show the next lesson still locked. */}
+    {save.status === "saving" ? (
+      <button type="button" className="btn btn-secondary btn-block" disabled>Về lộ trình</button>
+    ) : (
+      <Link className="btn btn-secondary btn-block" href={`/course/${deckId}`}>Về lộ trình</Link>
+    )}
     <button type="button" className="course-link" onClick={onReview}>Xem lại thẻ</button>
   </div>
 );

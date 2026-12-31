@@ -84,3 +84,10 @@ export const correctCourseAnswerText = (question: CourseQuestion): string => {
       return question.answers.join(" / ");
   }
 };
+
+/** What the learner chose or typed, as shown when reviewing. */
+export const courseAnswerText = (question: CourseQuestion, answer: CourseAnswer): string => {
+  if (question.kind === "type_word") return typeof answer === "string" && answer.trim() ? answer : "Chưa trả lời";
+  if (question.kind === "true_false") return typeof answer === "boolean" ? (answer ? "Đúng" : "Sai") : "Chưa trả lời";
+  return (typeof answer === "number" ? question.options[answer] : undefined) ?? "Chưa trả lời";
+};

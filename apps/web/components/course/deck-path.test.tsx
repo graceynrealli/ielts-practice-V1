@@ -63,4 +63,11 @@ describe("CoursePath", () => {
     expect(await screen.findByRole("button", { name: /Bài 1/ })).toBeTruthy();
     expect(screen.queryByRole("alert")).toBeNull();
   });
+
+  it("asks to sign in instead of retrying once the session is over", async () => {
+    loadCourseProgress.mockResolvedValue({ status: "signed-out" });
+    render(<CoursePath deck={deck} />);
+    expect(await screen.findByText("Đăng nhập để lưu tiến độ và nhận XP.")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Thử lại" })).toBeNull();
+  });
 });

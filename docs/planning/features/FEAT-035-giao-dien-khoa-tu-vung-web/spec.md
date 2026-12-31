@@ -1,6 +1,6 @@
 # FEAT-035: Giao diện học khoá từ vựng CEFR trên web
 
-Trạng thái: **chờ chốt**. Thiết kế đã duyệt ngày 31/12/2026: https://claude.ai/artifact/5Gpok8Ewvj2CfxPEdkd6fg
+Trạng thái: **đã chốt và làm xong ngày 31/12/2026**. Thiết kế đã duyệt ngày 31/12/2026: https://claude.ai/artifact/5Gpok8Ewvj2CfxPEdkd6fg
 
 ## 1. Mục tiêu
 Người học trên web đi được trọn luồng theo thiết kế đã duyệt: tab CEFR → đường học của bộ từ → chọn chế độ → học thẻ → bài tập → kết quả → xem lại. FEAT-031 mới dựng khung, chưa có giao diện này.

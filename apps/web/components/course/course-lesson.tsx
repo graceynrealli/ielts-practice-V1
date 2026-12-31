@@ -27,7 +27,7 @@ const viewFor = (mode: string | null): View =>
   mode === "cards" ? { name: "cards", run: 0 } : mode === "quiz" ? { name: "difficulty" } : { name: "panel" };
 
 const LessonStudy = ({ lesson, deck, mode, reversed }: { lesson: CourseLesson; deck: CourseDeck; mode: string | null; reversed: boolean }) => {
-  const { loaded, progress } = useCourseProgressState();
+  const { loaded, progress, reload } = useCourseProgressState();
   const [view, setView] = useState<View>(() => viewFor(mode));
   const [cardsSave, setCardsSave] = useState<Save>({ status: "saving" });
   // Cards finished in this visit; the loaded progress does not know it yet.
@@ -63,7 +63,7 @@ const LessonStudy = ({ lesson, deck, mode, reversed }: { lesson: CourseLesson; d
   if (view.name === "quiz") {
     return (
       <QuizScreen key={view.seed} lesson={lesson} difficulty={view.difficulty} seed={view.seed}
-        onAgain={() => setView({ ...view, seed: newQuizSeed() })} onExit={() => setView({ name: "panel" })} />
+        onAgain={() => setView({ ...view, seed: newQuizSeed() })} />
     );
   }
 
@@ -78,6 +78,7 @@ const LessonStudy = ({ lesson, deck, mode, reversed }: { lesson: CourseLesson; d
         <DifficultyPicker passed={mine.passed} onStart={(difficulty) => setView({ name: "quiz", difficulty, seed: newQuizSeed() })} />
       ) : (
         <>
+          {loaded.status === "failed" ? <p role="alert">Không tải được tiến độ. <button type="button" className="chip" onClick={reload}>Thử lại</button></p> : null}
           {loaded.status === "signed-out" ? <p role="note" className="muted">Đăng nhập để lưu tiến độ và nhận XP.</p> : null}
           <div className="card">
             <LessonPanel lesson={{ id: lesson.id, order: lesson.order, title: lesson.title, cardCount: lesson.cards.length }} deckTitle={lesson.deckTitle} progress={mine} />

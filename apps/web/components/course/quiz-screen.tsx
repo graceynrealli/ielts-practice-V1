@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  COURSE_PASS_PERCENT, DIFFICULTY_LABEL,
+  DIFFICULTY_LABEL,
   buildCourseQuiz, checkAnswer, correctCourseAnswerText, gradeCourseQuiz, initialQuiz, isCourseAnswerRight, isQuizDone,
   nextQuestion, questionIndex,
   type CourseAnswer, type CourseLesson, type CourseQuestion, type Difficulty,
@@ -9,25 +9,24 @@ import {
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { saveCourseQuiz } from "../../lib/course-client";
 import { reportTotalXp } from "../../lib/use-activity";
-import { SaveLine, type Save } from "./save-line";
+import { QuizResult } from "./quiz-result";
+import { questionPrompt, QuizReview } from "./quiz-review";
+import type { Save } from "./save-line";
+import { StudyTopBar } from "./study-top-bar";
 import "./course.css";
-
-const prompt = (q: CourseQuestion): string => {
-  switch (q.kind) {
-    case "true_false":
-      return `“${q.word}” có nghĩa là “${q.shownMeaning}”. Đúng hay sai?`;
-    case "choose_meaning":
-      return `“${q.word}” nghĩa là gì?`;
-    case "choose_word":
-      return `Từ nào có nghĩa “${q.meaningVi}”?`;
-    case "type_word":
-      return `Viết từ tiếng Anh có nghĩa “${q.meaningVi}” (/${q.ipa}/)`;
-  }
-};
 
 const choices = (q: CourseQuestion): { label: string; value: CourseAnswer }[] => {
   if (q.kind === "true_false") return [{ label: "Đúng", value: true }, { label: "Sai", value: false }];
   return q.kind === "type_word" ? [] : q.options.map((label, value) => ({ label, value }));
+};
+
+const LETTERS = ["A", "B", "C", "D"];
+
+/** After checking, the right option is green and a wrong choice red. */
+const optionClass = (question: CourseQuestion, value: CourseAnswer, answer: CourseAnswer, checked: boolean): string => {
+  if (!checked) return "course-option";
+  if (isCourseAnswerRight(question, value)) return "course-option course-right";
+  return answer === value ? "course-option course-wrong" : "course-option";
 };
 
 const Question = ({ question, checked, answer, onCheck }: {
@@ -40,7 +39,7 @@ const Question = ({ question, checked, answer, onCheck }: {
   };
   return (
     <>
-      <h2>{prompt(question)}</h2>
+      <h2>{questionPrompt(question)}</h2>
       {question.kind === "type_word" ? (
         <form onSubmit={submit} className="course-type">
           <input value={text} onChange={(e) => setText(e.target.value)} readOnly={checked} maxLength={80} autoCapitalize="none" autoCorrect="off" spellCheck={false} aria-label="Câu trả lời" />
@@ -48,8 +47,9 @@ const Question = ({ question, checked, answer, onCheck }: {
         </form>
       ) : (
         <div className="course-options">
-          {choices(question).map((c) => (
-            <button key={String(c.value)} type="button" className={checked && answer === c.value ? "chip chip-chosen" : "chip"} disabled={checked} onClick={() => onCheck(c.value)}>
+          {choices(question).map((c, i) => (
+            <button key={String(c.value)} type="button" className={optionClass(question, c.value, answer, checked)} disabled={checked} onClick={() => onCheck(c.value)}>
+              <span className="course-letter" aria-hidden="true">{LETTERS[i]}</span>
               {c.label}
             </button>
           ))}
@@ -64,12 +64,13 @@ const Question = ({ question, checked, answer, onCheck }: {
   );
 };
 
-export const QuizScreen = ({ lesson, difficulty, seed, onAgain, onExit }: {
-  lesson: CourseLesson; difficulty: Difficulty; seed: number; onAgain: () => void; onExit: () => void;
+export const QuizScreen = ({ lesson, difficulty, seed, onAgain }: {
+  lesson: CourseLesson; difficulty: Difficulty; seed: number; onAgain: () => void;
 }) => {
   const questions = useMemo(() => buildCourseQuiz(lesson.cards, difficulty, seed), [lesson, difficulty, seed]);
   const [session, setSession] = useState(initialQuiz);
   const [save, setSave] = useState<Save>({ status: "saving" });
+  const [reviewing, setReviewing] = useState(false);
   const done = isQuizDone(session, questions.length);
 
   const send = useCallback(async () => {
@@ -84,18 +85,17 @@ export const QuizScreen = ({ lesson, difficulty, seed, onAgain, onExit }: {
     if (done) void send();
   }, [done, send]);
 
+  if (done && reviewing) return <QuizReview questions={questions} answers={session.answers} onBack={() => setReviewing(false)} />;
+
+  const title = `${lesson.deckTitle} · Bài ${lesson.order}`;
+  const top = <StudyTopBar title={title} closeHref={`/course/${lesson.deckId}`} closeLabel="Thoát bài tập" />;
   if (done) {
-    const grade = gradeCourseQuiz(questions, session.answers);
     return (
-      <section className="card course-card">
-        <h2>{grade.passed ? "Hoàn thành bài tập" : "Chưa đạt, thử lại nhé"}</h2>
-        <p className="course-word">{grade.score}%</p>
-        <p className="sub">{grade.right}/{grade.total} câu đúng · đạt từ {COURSE_PASS_PERCENT}%</p>
-        {/* A failed run has nothing to report beyond a save that did not go through. */}
-        {grade.passed || save.status !== "saved" ? <SaveLine save={save} onRetry={() => void send()} /> : null}
-        <button type="button" className="btn btn-block" onClick={onExit}>Về bài học</button>
-        <button type="button" className="btn btn-secondary btn-block" onClick={onAgain}>Làm lại</button>
-      </section>
+      <>
+        {top}
+        <QuizResult grade={gradeCourseQuiz(questions, session.answers)} save={save} deckId={lesson.deckId}
+          onAgain={onAgain} onReview={() => setReviewing(true)} onRetry={() => void send()} />
+      </>
     );
   }
 
@@ -104,8 +104,11 @@ export const QuizScreen = ({ lesson, difficulty, seed, onAgain, onExit }: {
   if (!question) return null;
   return (
     <>
-      <button type="button" className="chip" onClick={onExit}>✕ Thoát</button>
+      {top}
       <p className="sub">{DIFFICULTY_LABEL[difficulty]} · {index + 1}/{questions.length}</p>
+      <div className="thick" role="progressbar" aria-label="Tiến độ bài tập" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={session.answers.length}>
+        <i style={{ width: `${(session.answers.length / questions.length) * 100}%` }} />
+      </div>
       <Question key={index} question={question} checked={session.checked} answer={session.answers[index] ?? null} onCheck={(a) => setSession((s) => checkAnswer(s, a))} />
       {session.checked ? <button type="button" className="btn btn-block" onClick={() => setSession(nextQuestion)}>Tiếp</button> : null}
     </>
