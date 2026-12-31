@@ -27,6 +27,8 @@ const NAV: readonly { id: string; label: string; items: readonly NavItem[] }[] =
       { href: ADMIN_HOME_PATH, label: "Bài học", needs: "lesson.read_draft", also: ["/admin/lessons"] },
       { href: "/admin/vocab", label: "Kho từ cho game", needs: "vocab.read" },
       { href: "/admin/course", label: "Khoá từ vựng", needs: "vocab.read" },
+      { href: "/admin/courses", label: "Khoá học", needs: "lesson.read_draft" },
+      { href: "/admin/config/levels", label: "Thang trình độ", needs: "program.manage" },
     ],
   },
   {

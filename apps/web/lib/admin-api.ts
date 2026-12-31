@@ -1,6 +1,6 @@
 "use client";
 
-import { ApiError, type AdminPage, type AdminCourseDeck, type AdminCourseLesson, type AdminCourseLessonRow, type CourseImportResult, exportResultSchema, importPreviewSchema, xpConfigAdminSchema, gameXpConfigAdminSchema, type GameXpConfig, type GameXpConfigAdmin, type AdminVocabPage, type AdminVocabWord, type VocabEdit, type VocabNewWord, type ExportSource, type VocabBulkAction, type VocabBulkResult, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
+import { ApiError, type GroupInput, type LevelScale, type LevelScaleInput, type PlacementInput, type Program, type ProgramCreate, type ProgramDetail, type ProgramUpdate, type Unit, type UnitPlacement, type UnitRef, type UnitType, type AdminPage, type AdminCourseDeck, type AdminCourseLesson, type AdminCourseLessonRow, type CourseImportResult, exportResultSchema, importPreviewSchema, xpConfigAdminSchema, gameXpConfigAdminSchema, type GameXpConfig, type GameXpConfigAdmin, type AdminVocabPage, type AdminVocabWord, type VocabEdit, type VocabNewWord, type ExportSource, type VocabBulkAction, type VocabBulkResult, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
 import { sharedCall } from "./shared-call";
 
 /** Browser side of the admin calls; they go through the same-origin /api/admin proxy so no token is visible here. */
@@ -90,7 +90,26 @@ const sharedPermissions = sharedCall(
 /** Call after sign-in or sign-out so the next check reads the new account. */
 export const forgetAdminPermissions = (): void => sharedPermissions.reset();
 
+const programPath = (id: string): string => `programs/${encodeURIComponent(id)}`;
+const placementsPath = (type: UnitType, id: string): string => `units/${type}/${encodeURIComponent(id)}/placements`;
+
 export const adminApi = {
+  programs: async () => (await send("GET", "programs")) as Program[],
+  program: async (id: string) => (await send("GET", programPath(id))) as ProgramDetail,
+  createProgram: async (program: ProgramCreate) => (await send("POST", "programs", program)) as ProgramDetail,
+  updateProgram: async (id: string, program: ProgramUpdate) => (await send("PUT", programPath(id), program)) as ProgramDetail,
+  deleteProgram: async (id: string) => void (await send("DELETE", programPath(id))),
+  saveGroups: async (id: string, rowVersion: number, groups: GroupInput[]) =>
+    (await send("PUT", `${programPath(id)}/groups`, { rowVersion, groups })) as ProgramDetail,
+  units: async (id: string) => (await send("GET", `${programPath(id)}/units`)) as Unit[],
+  orderUnits: async (id: string, groupId: string, units: UnitRef[]) =>
+    void (await send("PUT", `${programPath(id)}/groups/${encodeURIComponent(groupId)}/order`, { units })),
+  placements: async (type: UnitType, id: string) => (await send("GET", placementsPath(type, id))) as UnitPlacement[],
+  savePlacements: async (type: UnitType, id: string, placements: PlacementInput[]) =>
+    (await send("PUT", placementsPath(type, id), { placements })) as UnitPlacement[],
+  levelScales: async () => (await send("GET", "level-scales")) as LevelScale[],
+  createLevelScale: async (scale: LevelScaleInput) => (await send("POST", "level-scales", scale)) as LevelScale,
+  updateLevelScale: async (id: string, scale: LevelScaleInput) => (await send("PUT", `level-scales/${encodeURIComponent(id)}`, scale)) as LevelScale,
   permissions: (): Promise<Permission[]> => sharedPermissions(),
   lessons: async () => (await send("GET", "lessons")) as LessonSummary[],
   versions: async (id: string) => (await send("GET", `${lessonPath(id)}/versions`)) as VersionDto[],

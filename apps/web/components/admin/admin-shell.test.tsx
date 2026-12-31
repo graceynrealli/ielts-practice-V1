@@ -28,7 +28,7 @@ const current = (nav: HTMLElement) => within(nav).queryAllByRole("link", { curre
 describe("AdminShell", () => {
   it("groups the menu into content, games and system", async () => {
     await open(["lesson.read_draft", "vocab.read", "xp.manage", "game.manage", "user.manage", "role.manage", "audit.read"]);
-    expect(links("Nội dung")).toEqual(["Bài học", "Kho từ cho game", "Khoá từ vựng"]);
+    expect(links("Nội dung")).toEqual(["Bài học", "Kho từ cho game", "Khoá từ vựng", "Khoá học"]);
     expect(links("Game & thưởng")).toEqual(["Điểm XP", "Kiểu thẻ game"]);
     expect(links("Hệ thống")).toEqual(["Người dùng", "Vai trò & quyền", "Nhật ký"]);
   });
@@ -44,6 +44,7 @@ describe("AdminShell", () => {
     ["/admin", "Bài học"],
     ["/admin/lessons/abc", "Bài học"],
     ["/admin/course/import", "Khoá từ vựng"],
+    ["/admin/courses/grammar/settings", "Khoá học"],
     ["/admin/vocab/new", "Kho từ cho game"],
     ["/admin/xp", "Điểm XP"],
   ])("marks exactly one item for %s", async (address, label) => {
