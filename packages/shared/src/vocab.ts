@@ -7,7 +7,7 @@ export type VocabLevel = z.infer<typeof vocabLevelSchema>;
 export const vocabStatusSchema = z.enum(["draft", "in_review", "published"]);
 export type VocabStatus = z.infer<typeof vocabStatusSchema>;
 
-export const vocabPosSchema = z.enum(["n", "v", "adj", "adv"]);
+export const vocabPosSchema = z.enum(["n", "v", "adj", "adv", "pron", "prep", "conj", "phrase"]);
 
 /** Lowercase letters only: the word games lay words out letter by letter. */
 export const vocabWordSchema = z.string().regex(/^[a-z]{3,12}$/, "word must be 3-12 lowercase letters a-z");

@@ -2,7 +2,7 @@ import { BadRequestException, ConflictException, Inject, Injectable, NotFoundExc
 import { randomUUID } from "node:crypto";
 import {
   GHEPCHU_ERRORS, GHEPCHU_RULES, addHints, buildGhepChu, cleanStreak, createRng, ghepChuGiftSchema, ghepChuHintSchema, roundXp, settleGameXp,
-  ghepChuRevealSchema, ghepChuStars, giftAvailable, giftDay, hintTarget, isGhepChuSolved, learnerLevelFrom, outcomeOf, pickWords, rememberRecent,
+  ghepChuRevealSchema, ghepChuStars, giftAvailable, giftDay, hintTarget, isGhepChuSolved, isSpellable, learnerLevelFrom, outcomeOf, pickWords, rememberRecent,
   roundBonus, roundCheckSchema, type GameWord, type GhepChuGiftResult, type GhepChuHintResult, type GhepChuProgress, type GhepChuPuzzle,
   type GhepChuSummary, type Outcome, type RoundCheckResult, type RoundComplete, type RoundCreated, type RoundResult, type RoundStart,
 } from "@ielts/shared";
@@ -22,7 +22,7 @@ const puzzlesFor = (words: readonly GameWord[], seed: number): GhepChuPuzzle[] =
   return words.map((w) => buildGhepChu(w, rng));
 };
 
-const playable = (word: GameWord): boolean => word.word.length >= GHEPCHU_RULES.minLength && word.word.length <= GHEPCHU_RULES.maxLength;
+const playable = (word: GameWord): boolean => isSpellable(word.word) && word.word.length >= GHEPCHU_RULES.minLength && word.word.length <= GHEPCHU_RULES.maxLength;
 
 const conflict = (code: (typeof GHEPCHU_ERRORS)[keyof typeof GHEPCHU_ERRORS]): ConflictException => new ConflictException({ code, message: code });
 

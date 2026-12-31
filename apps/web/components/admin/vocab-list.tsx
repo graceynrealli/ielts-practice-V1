@@ -2,7 +2,6 @@
 
 import {
   VOCAB_LEVELS,
-  VOCAB_TOPIC_LABELS,
   vocabStatusSchema,
   type AdminVocabPage,
   type AdminVocabWord,
@@ -15,26 +14,41 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { adminApi } from "../../lib/admin-api";
 import {
   bulkReport,
-  EMPTY_VOCAB_FILTER,
   hasVocabFilter,
   pageCount,
+  playableIn,
   VOCAB_POS_LABEL,
   VOCAB_STATUS_LABEL,
   vocabListQuery,
   type VocabListFilter,
 } from "../../lib/vocab-list";
 import { useCan } from "./admin-shell";
+import { NoMatch, useListParams } from "./list-controls";
+import { PageHeader } from "./page-header";
+import { useVocabChoices, type Choice } from "./vocab-choices";
 
 const SEARCH_DELAY_MS = 300;
 const MAX_SEARCH_LENGTH = 80;
+const FILTERS = { q: "", level: "", topic: "", status: "", unreviewed: "", program: "" };
 
 export const VocabList = () => {
   const canRead = useCan("vocab.read");
   const canPublish = useCan("vocab.publish");
   const canEdit = useCan("vocab.edit");
-  const [filter, setFilter] = useState<VocabListFilter>(EMPTY_VOCAB_FILTER);
+  const params = useListParams(FILTERS);
+  const { values, page } = params;
+  const filter: VocabListFilter = {
+    q: values.q,
+    level: values.level as VocabLevel | "",
+    topic: values.topic,
+    status: values.status as VocabStatus | "",
+    unreviewed: values.unreviewed === "true",
+    program: values.program,
+  };
+  const { topics, programs } = useVocabChoices();
   const [search, setSearch] = useState("");
-  const [page, setPage] = useState(1);
+  // The box follows the address when it is read, or changed by back and forward.
+  useEffect(() => setSearch(values.q), [values.q]);
   const [data, setData] = useState<AdminVocabPage | null>(null);
   const [failed, setFailed] = useState(false);
   const [selected, setSelected] = useState<readonly string[]>([]);
@@ -55,7 +69,7 @@ export const VocabList = () => {
       if (id !== request.current) return;
       setFailed(false);
       // A bulk action can empty the last page of a filtered list.
-      if (next.items.length === 0 && next.page > 1) setPage(pageCount(next.total, next.pageSize));
+      if (next.items.length === 0 && next.page > 1) params.setPage(pageCount(next.total, next.pageSize));
       else {
         setData(next);
         setLoadedQuery(query);
@@ -66,8 +80,8 @@ export const VocabList = () => {
   }, [query]);
 
   useEffect(() => {
-    if (canRead) void load();
-  }, [canRead, load, reloadKey]);
+    if (canRead && params.ready) void load();
+  }, [canRead, params.ready, load, reloadKey]);
 
   // Goes through the effect so that it always reads the filter and page chosen now.
   const reload = () => {
@@ -76,19 +90,25 @@ export const VocabList = () => {
   };
 
   /** A new filter or page shows other words, so the selection and the last report no longer apply. */
-  const show = useCallback((next: Partial<VocabListFilter>, nextPage = 1) => {
+  const forget = () => {
     setSelected([]);
     setReport(null);
     setActionError(false);
-    setFilter((current) => ({ ...current, ...next }));
-    setPage(nextPage);
-  }, []);
+  };
+  const show = (next: Partial<typeof FILTERS>) => {
+    forget();
+    params.set(next);
+  };
+  const turn = (next: number) => {
+    forget();
+    params.setPage(next);
+  };
 
   useEffect(() => {
     if (busy || search === filter.q) return;
     const timer = setTimeout(() => show({ q: search }), SEARCH_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [busy, search, filter.q, show]);
+  }, [busy, search, filter.q]);
 
   if (!canRead) return <p className="empty">Bạn chưa được cấp quyền vào mục này.</p>;
 
@@ -100,7 +120,8 @@ export const VocabList = () => {
 
   const clear = () => {
     setSearch("");
-    show(EMPTY_VOCAB_FILTER);
+    forget();
+    params.reset();
   };
 
   const act = async (action: VocabBulkAction) => {
@@ -122,10 +143,17 @@ export const VocabList = () => {
 
   return (
     <div className="adm-vocab">
-      <div className="adm-bar">
-        <h1>Từ vựng</h1>
-        {canEdit && <Link className="btn btn-small" href="/admin/vocab/new">+ Thêm từ</Link>}
-      </div>
+      <PageHeader
+        route="/admin/vocab"
+        title="Kho từ cho game"
+        purpose="Từ dùng trong các trò chơi từ vựng."
+        actions={canEdit ? (
+          <>
+            <Link className="btn btn-secondary" href="/admin/vocab/import">Nhập CSV</Link>
+            <Link className="btn" href="/admin/vocab/new">+ Thêm từ</Link>
+          </>
+        ) : null}
+      />
       {data && (
         <ul className="adm-vocab-totals" aria-label="Số từ đang đăng theo cấp">
           {VOCAB_LEVELS.map((level) => (
@@ -137,20 +165,24 @@ export const VocabList = () => {
       )}
       <div className="adm-filters">
         <input type="search" value={search} maxLength={MAX_SEARCH_LENGTH} onChange={(e) => setSearch(e.target.value)} placeholder="Tìm theo từ hoặc nghĩa…" aria-label="Tìm từ" />
-        <select aria-label="Cấp" disabled={busy} value={filter.level} onChange={(e) => show({ level: e.target.value as VocabLevel | "" })}>
+        <select aria-label="Khoá" disabled={busy} value={filter.program} onChange={(e) => show({ program: e.target.value })}>
+          <option value="">Khoá: Tất cả</option>
+          {programs.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+        </select>
+        <select aria-label="Cấp" disabled={busy} value={filter.level} onChange={(e) => show({ level: e.target.value })}>
           <option value="">Cấp: Tất cả</option>
           {VOCAB_LEVELS.map((level) => <option key={level} value={level}>{level}</option>)}
         </select>
         <select aria-label="Chủ đề" disabled={busy} value={filter.topic} onChange={(e) => show({ topic: e.target.value })}>
           <option value="">Chủ đề: Tất cả</option>
-          {Object.entries(VOCAB_TOPIC_LABELS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+          {topics.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
-        <select aria-label="Trạng thái" disabled={busy} value={filter.status} onChange={(e) => show({ status: e.target.value as VocabStatus | "" })}>
+        <select aria-label="Trạng thái" disabled={busy} value={filter.status} onChange={(e) => show({ status: e.target.value })}>
           <option value="">Trạng thái: Tất cả</option>
           {vocabStatusSchema.options.map((status) => <option key={status} value={status}>{VOCAB_STATUS_LABEL[status]}</option>)}
         </select>
         <label className="adm-vocab-check">
-          <input type="checkbox" disabled={busy} checked={filter.unreviewed} onChange={(e) => show({ unreviewed: e.target.checked })} /> Chưa rà
+          <input type="checkbox" disabled={busy} checked={filter.unreviewed} onChange={(e) => show({ unreviewed: e.target.checked ? "true" : "" })} /> Chưa rà
         </label>
       </div>
 
@@ -175,10 +207,7 @@ export const VocabList = () => {
       ) : !data ? (
         <p className="empty">Đang tải…</p>
       ) : items.length === 0 ? (
-        <p className="empty">
-          Không có từ nào.
-          {hasVocabFilter(filter) && <button type="button" className="btn btn-secondary btn-small" onClick={clear}>Bỏ lọc</button>}
-        </p>
+        hasVocabFilter(filter) ? <NoMatch onClear={clear}>Không có từ khớp.</NoMatch> : <p className="empty">Không có từ nào.</p>
       ) : (
         <>
           <div className="table-scroll adm-vocab-scroll">
@@ -193,7 +222,7 @@ export const VocabList = () => {
                   <th>Từ</th><th>Nghĩa</th><th>Loại</th><th>Cấp</th><th>Chủ đề</th>
                   {/* Reviewing needs the sentence; otherwise it only widens the table. */}
                   {filter.unreviewed && <th>Câu ví dụ</th>}
-                  <th>Trạng thái</th><th>Đã rà</th>
+                  <th>Trạng thái</th><th>Đã rà</th><th>Chơi trong</th>
                 </tr>
               </thead>
               <tbody>
@@ -201,6 +230,7 @@ export const VocabList = () => {
                   <VocabRow
                     key={word.id}
                     word={word}
+                    topics={topics}
                     selectable={canPublish}
                     disabled={locked}
                     selected={selected.includes(word.id)}
@@ -226,8 +256,8 @@ export const VocabList = () => {
           <div className="adm-bar adm-vocab-pages">
             <span className="muted">Trang {data.page}/{pageCount(data.total, data.pageSize)} · {data.total} từ</span>
             <span className="adm-inline">
-              <button type="button" className="btn btn-secondary btn-small" disabled={locked || data.page <= 1} onClick={() => show({}, data.page - 1)}>Trước</button>
-              <button type="button" className="btn btn-secondary btn-small" disabled={locked || data.page >= pageCount(data.total, data.pageSize)} onClick={() => show({}, data.page + 1)}>Sau</button>
+              <button type="button" className="btn btn-secondary btn-small" disabled={locked || data.page <= 1} onClick={() => turn(data.page - 1)}>Trước</button>
+              <button type="button" className="btn btn-secondary btn-small" disabled={locked || data.page >= pageCount(data.total, data.pageSize)} onClick={() => turn(data.page + 1)}>Sau</button>
             </span>
           </div>
         </>
@@ -236,21 +266,22 @@ export const VocabList = () => {
   );
 };
 
-type VocabRowProps = { word: AdminVocabWord; selectable: boolean; selected: boolean; disabled: boolean; showExample: boolean; onToggle: () => void };
+type VocabRowProps = { word: AdminVocabWord; topics: readonly Choice[]; selectable: boolean; selected: boolean; disabled: boolean; showExample: boolean; onToggle: () => void };
 
-const VocabRow = ({ word, selectable, selected, disabled, showExample, onToggle }: VocabRowProps) => (
+const VocabRow = ({ word, topics, selectable, selected, disabled, showExample, onToggle }: VocabRowProps) => (
   <tr>
     {selectable && (
       <td><input type="checkbox" aria-label={`Chọn ${word.word}`} checked={selected} disabled={disabled} onChange={onToggle} /></td>
     )}
     <th scope="row"><Link href={`/admin/vocab/${encodeURIComponent(word.id)}`}>{word.word}</Link></th>
     <td>{word.meaningVi}</td>
-    <td>{VOCAB_POS_LABEL[word.pos] ?? word.pos}</td>
-    <td>{word.level}</td>
-    <td>{VOCAB_TOPIC_LABELS[word.topic] ?? word.topic}</td>
+    <td>{word.pos ? (VOCAB_POS_LABEL[word.pos] ?? word.pos) : "—"}</td>
+    <td>{word.level ?? "—"}</td>
+    <td>{word.topic ? (topics.find(([key]) => key === word.topic)?.[1] ?? word.topic) : "—"}</td>
     {showExample && <td lang="en">{word.exampleEn}</td>}
     <td><span className={`adm-status adm-${word.status}`}>{VOCAB_STATUS_LABEL[word.status]}</span></td>
     {/* The name is empty when the reviewer's account is gone. */}
     <td>{word.reviewedBy ? word.reviewedBy.name || "Đã rà" : <span className="muted">Chưa</span>}</td>
+    <td className="muted">{playableIn(word.word)}</td>
   </tr>
 );

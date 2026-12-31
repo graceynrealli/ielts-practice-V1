@@ -39,6 +39,14 @@ describe("GameXpConfig", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("lists what will change before anything is saved", async () => {
+    fetchMock.mockReturnValue(reply(200, stored));
+    const cap = await open();
+    fireEvent.change(cap, { target: { value: "30" } });
+    expect(within(screen.getByRole("list", { name: "Thay đổi sẽ lưu" })).getByText("Trần XP mỗi ngày: 20 → 30")).toBeTruthy();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it("shows a skeleton while loading", () => {
     fetchMock.mockReturnValue(new Promise(() => undefined));
     render(<GameXpConfig />);

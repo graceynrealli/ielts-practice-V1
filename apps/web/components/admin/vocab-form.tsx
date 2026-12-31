@@ -1,6 +1,6 @@
 "use client";
 
-import { ApiError, VOCAB_LEVELS, VOCAB_TOPIC_LABELS, type AdminVocabWord } from "@ielts/shared";
+import { ApiError, VOCAB_LEVELS, type AdminVocabWord } from "@ielts/shared";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -21,18 +21,19 @@ import {
   type VocabFormAction,
   type VocabFormApi,
 } from "../../lib/vocab-form";
-import { VOCAB_POS_LABEL, VOCAB_STATUS_LABEL } from "../../lib/vocab-list";
+import { playableIn, VOCAB_POS_LABEL, VOCAB_STATUS_LABEL } from "../../lib/vocab-list";
 import { useCan } from "./admin-shell";
 import { Field, IssuesProvider, SelectField } from "./fields";
+import { useVocabChoices } from "./vocab-choices";
 
 const api: VocabFormApi = { create: adminApi.createVocab, save: adminApi.saveVocab, move: adminApi.moveVocab };
 
 const DONE_TEXT: Record<VocabFormAction, string> = { save: "Đã lưu.", submit: "Đã gửi duyệt.", publish: "Đã xuất bản.", hide: "Đã ẩn khỏi game." };
 const ACTION_LABEL: Record<VocabFormAction, string> = { save: "Lưu", submit: "Gửi duyệt", publish: "Xuất bản", hide: "Ẩn khỏi game" };
 
-const POS_OPTIONS = Object.entries(VOCAB_POS_LABEL).map(([value, label]) => ({ value, label }));
-const LEVEL_OPTIONS = VOCAB_LEVELS.map((level) => ({ value: level as string, label: level as string }));
-const TOPIC_OPTIONS = [{ value: "", label: "Chọn chủ đề" }, ...Object.entries(VOCAB_TOPIC_LABELS).map(([value, label]) => ({ value, label }))];
+const NONE = { value: "", label: "Chưa chọn" };
+const POS_OPTIONS = [NONE, ...Object.entries(VOCAB_POS_LABEL).map(([value, label]) => ({ value, label }))];
+const LEVEL_OPTIONS = [NONE, ...VOCAB_LEVELS.map((level) => ({ value: level as string, label: level as string }))];
 
 type Problem =
   | { kind: "duplicate"; id: string; word: string }
@@ -53,6 +54,7 @@ export const VocabForm = ({ wordId: routeId }: { wordId: string | null }) => {
   const [errors, setErrors] = useState<VocabFieldError[]>([]);
   const [problem, setProblem] = useState<Problem | null>(null);
   const [done, setDone] = useState<string | null>(null);
+  const { topics, programs } = useVocabChoices();
 
   /** Takes the server's version of the word, replacing what was typed. */
   const adopt = useCallback((next: AdminVocabWord) => {
@@ -91,6 +93,14 @@ export const VocabForm = ({ wordId: routeId }: { wordId: string | null }) => {
   const dirty = word !== null && isDirty(word, draft);
   const set = (key: keyof VocabDraft) => (value: string) => {
     setDraft((current) => ({ ...current, [key]: value }));
+    setDone(null);
+  };
+
+  const toggleProgram = (id: string) => {
+    setDraft((current) => ({
+      ...current,
+      programIds: current.programIds.includes(id) ? current.programIds.filter((p) => p !== id) : [...current.programIds, id].sort(),
+    }));
     setDone(null);
   };
 
@@ -165,14 +175,26 @@ export const VocabForm = ({ wordId: routeId }: { wordId: string | null }) => {
       <IssuesProvider issues={errors}>
         <fieldset className="adm-fieldset adm-vocab-form" disabled={busy || !editable}>
           {/* The spelling is fixed once the word exists (R3), so it is only asked for a new one. */}
-          {!word && <Field label="Từ" name="word" value={draft.word} onChange={(value) => set("word")(value.toLowerCase())} hint="3 đến 12 chữ a-z viết thường. Không sửa được sau khi lưu." />}
+          {!word && <Field label="Từ" name="word" value={draft.word} onChange={(value) => set("word")(value.toLowerCase())} hint="Chữ a-z viết thường, được có dấu cách, gạch nối, dấu nháy; tối đa 40 ký tự. Không sửa được sau khi lưu." />}
           <Field label="Nghĩa tiếng Việt" name="meaningVi" value={draft.meaningVi} onChange={set("meaningVi")} />
           <div className="adm-inline">
             <SelectField label="Loại" name="pos" value={draft.pos} options={POS_OPTIONS} onChange={set("pos")} />
             <SelectField label="Cấp" name="level" value={draft.level} options={LEVEL_OPTIONS} onChange={set("level")} />
-            <SelectField label="Chủ đề" name="topic" value={draft.topic} options={TOPIC_OPTIONS} onChange={set("topic")} />
+            <SelectField label="Chủ đề" name="topic" value={draft.topic} options={[{ value: "", label: "Chọn chủ đề" }, ...topics.map(([value, label]) => ({ value, label }))]} onChange={set("topic")} />
           </div>
-          <Field label="Câu ví dụ tiếng Anh" name="exampleEn" multiline value={draft.exampleEn} onChange={set("exampleEn")} />
+          <Field label="Câu ví dụ tiếng Anh (có thể bỏ)" name="exampleEn" multiline value={draft.exampleEn} onChange={set("exampleEn")} />
+          <Field label="Phiên âm IPA (có thể bỏ)" name="ipa" value={draft.ipa} onChange={set("ipa")} />
+          {programs.length > 0 ? (
+            <fieldset className="adm-fieldset">
+              <legend>Thuộc khoá</legend>
+              {programs.map(([id, name]) => (
+                <label key={id} className="adm-vocab-check">
+                  <input type="checkbox" checked={draft.programIds.includes(id)} onChange={() => toggleProgram(id)} /> {name}
+                </label>
+              ))}
+            </fieldset>
+          ) : null}
+          <p className="muted">Để xuất bản cần loại từ, cấp và chủ đề.{draft.word ? ` Chơi được trong: ${playableIn(draft.word)}.` : ""}</p>
         </fieldset>
       </IssuesProvider>
 

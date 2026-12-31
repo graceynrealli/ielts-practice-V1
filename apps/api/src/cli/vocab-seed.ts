@@ -1,5 +1,7 @@
 import type { VocabStatus } from "@ielts/shared";
 
+const SEED_PROGRAM = "ielts";
+
 export type VocabSeedRow = {
   word: string;
   pos: string;
@@ -14,8 +16,9 @@ export type VocabSeedRow = {
 export type VocabSeedDb = {
   vocabItem: {
     count(): Promise<number>;
-    createMany(args: { data: (VocabSeedRow & { status: VocabStatus })[]; skipDuplicates: boolean }): Promise<{ count: number }>;
+    createManyAndReturn(args: { data: (VocabSeedRow & { status: VocabStatus })[]; skipDuplicates: boolean; select: { id: true } }): Promise<{ id: string }[]>;
   };
+  vocabItemProgram: { createMany(args: { data: { vocabId: string; programId: string }[] }): Promise<unknown> };
 };
 
 /**
@@ -25,6 +28,8 @@ export type VocabSeedDb = {
  */
 export const seedVocab = async (db: VocabSeedDb, rows: readonly VocabSeedRow[], publishIfEmpty: boolean): Promise<{ count: number; status: VocabStatus }> => {
   const status: VocabStatus = publishIfEmpty && (await db.vocabItem.count()) === 0 ? "published" : "draft";
-  const { count } = await db.vocabItem.createMany({ data: rows.map((row) => ({ ...row, status })), skipDuplicates: true });
-  return { count, status };
+  const added = await db.vocabItem.createManyAndReturn({ data: rows.map((row) => ({ ...row, status })), skipDuplicates: true, select: { id: true } });
+  // The seed files are IELTS words, like those the migration already had (FEAT-038).
+  if (added.length) await db.vocabItemProgram.createMany({ data: added.map(({ id }) => ({ vocabId: id, programId: SEED_PROGRAM })) });
+  return { count: added.length, status };
 };

@@ -3,6 +3,7 @@
 import type { ContentIssue } from "@ielts/shared";
 import { createContext, useContext, type ReactNode } from "react";
 import { removeAt, replaceAt, words } from "../../lib/lesson-draft";
+import { issuePlace } from "../../lib/issue-text";
 
 type IssueScope = { issues: readonly ContentIssue[]; base: string };
 const IssueContext = createContext<IssueScope>({ issues: [], base: "" });
@@ -28,6 +29,12 @@ export const useFieldMessages = (name: string | undefined, deep = false): string
   return issues.filter((i) => i.path === full || (deep && i.path.startsWith(`${full}.`))).map((i) => i.message);
 };
 
+/** The field's full path, so that a problem in the list can find and focus it. */
+export const useFieldPath = (name: string | undefined): string | undefined => {
+  const { base } = useContext(IssueContext);
+  return name === undefined ? undefined : join(base, name);
+};
+
 /** Error text shown right under the input it belongs to. */
 export const FieldErrors = ({ name, deep = false }: { name?: string; deep?: boolean }) => {
   const messages = useFieldMessages(name, deep);
@@ -41,8 +48,9 @@ export const Field = ({ label, value, onChange, multiline = false, hint, name }:
   name?: string;
 }) => {
   const invalid = useFieldMessages(name).length > 0;
+  const path = useFieldPath(name);
   return (
-    <label className="field adm-field">
+    <label data-path={path} className="field adm-field">
       <span>{label}</span>
       {multiline
         ? <textarea rows={3} value={value} aria-invalid={invalid} onChange={(e) => onChange(e.target.value)} />
@@ -53,25 +61,31 @@ export const Field = ({ label, value, onChange, multiline = false, hint, name }:
   );
 };
 
-export const NumberField = ({ label, value, onChange, min = 0, name }: { label: string; value: number; onChange: (value: number) => void; min?: number; name?: string }) => (
-  <label className="field adm-field adm-narrow">
+export const NumberField = ({ label, value, onChange, min = 0, name }: { label: string; value: number; onChange: (value: number) => void; min?: number; name?: string }) => {
+  const path = useFieldPath(name);
+  return (
+  <label data-path={path} className="field adm-field adm-narrow">
     <span>{label}</span>
     <input type="number" min={min} value={Number.isFinite(value) ? value : ""} onChange={(e) => onChange(Number(e.target.value))} />
     <FieldErrors name={name} />
   </label>
-);
+  );
+};
 
 export const SelectField = <T extends string>({ label, value, options, onChange, name }: {
   label: string; value: T; options: readonly { value: T; label: string }[]; onChange: (value: T) => void; name?: string;
-}) => (
-  <label className="field adm-field adm-narrow">
+}) => {
+  const path = useFieldPath(name);
+  return (
+  <label data-path={path} className="field adm-field adm-narrow">
     <span>{label}</span>
     <select value={value} onChange={(e) => { const next = options.find((o) => o.value === e.target.value); if (next) onChange(next.value); }}>
       {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
     <FieldErrors name={name} />
   </label>
-);
+  );
+};
 
 /** A list of short strings (options, accepted answers, words) with add and remove. */
 export const StringList = ({ label, values, onChange, min = 0, addLabel = "+ Thêm", name }: {
@@ -111,10 +125,15 @@ export const WordPicker = ({ label, sentence, picked, onPick, name }: {
   </div>
 );
 
-export const Issues = ({ issues }: { issues: readonly ContentIssue[] }) =>
+/** Each problem says where it is in words (AC15); with `onPick` it is a button that goes there. */
+export const Issues = ({ issues, onPick }: { issues: readonly ContentIssue[]; onPick?: (issue: ContentIssue) => void }) =>
   issues.length === 0 ? null : (
     <ul className="adm-issues" role="alert">
-      {issues.map((i, k) => <li key={k}>{i.message}{i.path ? <code>{i.path}</code> : null}</li>)}
+      {issues.map((i, k) => {
+        const where = issuePlace(i.path);
+        const text = where ? `${where}: ${i.message}` : i.message;
+        return <li key={k}>{onPick ? <button type="button" className="adm-issue" onClick={() => onPick(i)}>{text}</button> : text}</li>;
+      })}
     </ul>
   );
 

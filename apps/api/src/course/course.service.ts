@@ -14,6 +14,7 @@ import {
   type AdminCourseLesson,
   type AdminCourseLessonRow,
   type CourseAward,
+  type CourseDeckInfo,
   type CourseDeck,
   type CourseDeckSummary,
   type CourseImportAction,
@@ -26,7 +27,10 @@ import {
 } from "@ielts/shared";
 import type { ZodTypeAny, z } from "zod";
 import { CMS_STORE, type CmsStore } from "../cms/cms-store";
+import { PROGRAM_STORE, type ProgramStore } from "../programs/program-store";
 import { STORE, type CourseMode, type Store } from "../store/store";
+import { resolvePlacement } from "../programs/placement";
+import { deckIdOf, newGroupDeck, placeCardLessons } from "./card-placement";
 import { COURSE_STORE, type CourseDeckRows, type CourseDraft, type CourseMove, type CourseRow, type CourseStore } from "./course-store";
 
 const parse = <S extends ZodTypeAny>(schema: S, input: unknown): z.output<S> => {
@@ -44,10 +48,11 @@ const assertId = (id: string): void => {
 
 const isLive = (row: CourseRow): boolean => row.publishedCards !== null && !row.hidden;
 
-const statusOf = (row: CourseRow): CourseLessonStatus => {
+export const statusOf = (row: CourseRow): CourseLessonStatus => {
   if (row.hidden) return "hidden";
-  if (row.publishedCards === null) return "draft";
-  return row.draftCards === null ? "published" : "published_with_draft";
+  if (row.publishedCards === null) return row.inReview ? "in_review" : "draft";
+  if (row.draftCards === null) return "published";
+  return row.inReview ? "in_review" : "published_with_draft";
 };
 
 const toAdminRow = (row: CourseRow): AdminCourseLessonRow => ({
@@ -57,11 +62,14 @@ const toAdminRow = (row: CourseRow): AdminCourseLessonRow => ({
   cardCount: row.draftCards ?? row.publishedCards ?? 0,
   status: statusOf(row),
   rowVersion: row.rowVersion,
+  live: isLive(row),
 });
 
-const toSummary = ({ lessons, ...deck }: CourseDeckRows): CourseDeckSummary => {
+/** null for a deck without a CEFR level: learners do not see it (R12). */
+const toSummary = ({ lessons, level, ...deck }: CourseDeckRows): CourseDeckSummary | null => {
+  if (level === null) return null;
   const live = lessons.filter(isLive);
-  return { ...deck, lessonCount: live.length, cardCount: live.reduce((sum, l) => sum + (l.publishedCards ?? 0), 0) };
+  return { ...deck, level, lessonCount: live.length, cardCount: live.reduce((sum, l) => sum + (l.publishedCards ?? 0), 0) };
 };
 
 @Injectable()
@@ -70,12 +78,16 @@ export class CourseService {
     @Inject(COURSE_STORE) private readonly course: CourseStore,
     @Inject(STORE) private readonly store: Store,
     @Inject(CMS_STORE) private readonly cms: CmsStore,
+    @Inject(PROGRAM_STORE) private readonly programs: ProgramStore,
   ) {}
 
   // ---- Learner ------------------------------------------------------------------------------------
 
   async decks(): Promise<CourseDeckSummary[]> {
-    return (await this.course.listDecks()).map(toSummary).filter((deck) => deck.lessonCount > 0);
+    return (await this.course.listDecks()).flatMap((found) => {
+      const deck = toSummary(found);
+      return deck && deck.lessonCount > 0 ? [deck] : [];
+    });
   }
 
   async deck(deckId: string): Promise<CourseDeck> {
@@ -92,10 +104,11 @@ export class CourseService {
     const row = await this.course.getLesson(id);
     if (!row || !row.published || row.hidden) throw new NotFoundException();
     const deck = await this.course.getDeck(row.deckId);
+    if (!deck || deck.level === null) throw new NotFoundException();
     return {
       id: row.id,
       deckId: row.deckId,
-      deckTitle: deck?.title ?? "",
+      deckTitle: deck.title,
       order: row.order,
       title: row.published.title,
       version: row.version,
@@ -172,7 +185,8 @@ export class CourseService {
   async exportDeck(deckId: string) {
     const found = await this.course.getDeck(deckId);
     if (!found) throw new NotFoundException();
-    const { lessons, ...deck } = found;
+    const { lessons, level, ...meta } = found;
+    const deck = level === null ? meta : { ...meta, level };
     const full = await Promise.all(lessons.map((l) => this.course.getLesson(l.id)));
     return {
       deck,
@@ -184,10 +198,21 @@ export class CourseService {
   }
 
   async import(actorId: string, body: unknown): Promise<CourseImportResult> {
-    const { file, dryRun } = parse(courseImportSchema, body);
+    const { file, dryRun, placement } = parse(courseImportSchema, body);
     const parsed = parseCourseFile(file);
     if ("errors" in parsed) throw new BadRequestException({ errors: parsed.errors });
-    const { deck, lessons } = parsed.file;
+    const { lessons } = parsed.file;
+    const spot = placement ? await resolvePlacement(this.programs, placement) : null;
+    // With a placement the group decides the deck, whatever the file says.
+    const existing = await this.course.getDeck(spot ? deckIdOf(spot.group) : parsed.file.deck.id);
+    let deck: CourseDeckInfo;
+    if (spot) {
+      deck = existing ? { id: existing.id, level: existing.level, title: existing.title, order: existing.order } : newGroupDeck(spot, parsed.file.deck.level);
+    } else {
+      const level = parsed.file.deck.level ?? existing?.level ?? null;
+      if (!existing && level === null) throw new BadRequestException({ errors: [{ path: "deck.level", message: "Bộ mới cần trình độ, hoặc chọn khoá và nhóm" }] });
+      deck = { ...parsed.file.deck, level };
+    }
 
     const changed: CourseDraft[] = [];
     const report: CourseImportResult["lessons"] = [];
@@ -200,10 +225,19 @@ export class CourseService {
       if (action !== "unchanged") changed.push({ id, order, content });
       report.push({ id, title: content.title, cardCount: content.cards.length, action });
     }
+    // A file of another deck numbers its lessons from 1 as well: it must not write over the group's lessons.
+    if (spot && existing && parsed.file.deck.id !== deck.id) {
+      const errors = report.flatMap((lesson, index) => (lesson.action === "update"
+        ? [{ path: `lessons.${index}.order`, message: `Nhóm này đã có bộ thẻ, số ${lessons[index]?.order} đã có bài khác. Đổi "order" trong file, hoặc đặt deck.id là "${deck.id}" nếu muốn sửa bài đó.` }]
+        : []));
+      if (errors.length > 0) throw new BadRequestException({ errors });
+    }
     if (!dryRun) {
       // The deck's name and place are visible at once, so changing them needs the publish right.
-      const updateMeta = hasPermission(await this.cms.permissionsOf(actorId), "vocab.publish");
+      const updateMeta = !spot && hasPermission(await this.cms.permissionsOf(actorId), "vocab.publish");
       await this.course.saveDrafts(deck, updateMeta, changed, actorId);
+      // Also for unchanged lessons, so a placement that failed last time is made now.
+      await placeCardLessons(this.programs, deck, report.map((l) => l.id), spot);
     }
     return { deck, lessons: report };
   }
@@ -213,6 +247,7 @@ export class CourseService {
     const current = await this.course.getLesson(id);
     if (!current) throw new NotFoundException();
     if (move === "hide" && !isLive(current)) throw new ConflictException({ message: "Bài này chưa đăng nên không ẩn được." });
+    if (move === "submit" && current.draft === null) throw new ConflictException({ message: "Không có bản nháp để gửi duyệt." });
     const row = await this.course.change(id, rowVersion, move, actorId);
     if (!row) throw new ConflictException({ message: "Bài này vừa được người khác sửa." });
     return toAdminRow(row);

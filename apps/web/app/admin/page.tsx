@@ -1,5 +1,5 @@
-import { LessonList } from "../../components/admin/lesson-list";
+import { redirect } from "next/navigation";
 
-const AdminHome = () => <LessonList />;
+const AdminHome = () => redirect("/admin/courses");
 
 export default AdminHome;

@@ -142,7 +142,8 @@ model Lesson {
   archivedAt      DateTime? @map("archived_at")
   createdAt       DateTime  @default(now()) @map("created_at")
 
-  versions LessonVersion[]
+  versions   LessonVersion[]
+  placements ProgramUnit[]
 
   @@map("lessons")
 }
@@ -204,12 +205,13 @@ model AuditLog {
 model VocabItem {
   id         String   @id @default(uuid())
   word       String   @unique
-  pos        String
+  pos        String?
   meaningVi  String   @map("meaning_vi")
   /// CEFR level A1..C2.
-  level      String
-  topicKey   String   @map("topic_key")
-  exampleEn  String   @map("example_en")
+  level      String?
+  topicKey   String?  @map("topic_key")
+  exampleEn  String   @default("") @map("example_en")
+  ipa        String   @default("")
   wordLength Int      @map("word_length")
   /// draft | in_review | published
   status     String   @default("draft")
@@ -219,9 +221,24 @@ model VocabItem {
   createdAt  DateTime @default(now()) @map("created_at")
   updatedAt  DateTime @updatedAt @map("updated_at")
 
+  programs VocabItemProgram[]
+
   @@index([status, level, wordLength])
   @@index([topicKey])
   @@map("vocab_items")
+}
+
+/// Which programs a word was added for (FEAT-038).
+model VocabItemProgram {
+  vocabId   String @map("vocab_id")
+  programId String @map("program_id")
+
+  vocab   VocabItem @relation(fields: [vocabId], references: [id], onDelete: Cascade)
+  program Program   @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@id([vocabId, programId])
+  @@index([programId])
+  @@map("vocab_item_programs")
 }
 
 /// One played ván of a word game (FEAT-019). `wordIds` keeps the order the words were dealt in.
@@ -374,12 +391,14 @@ model GameWordLearned {
 
 /// Vocabulary course (FEAT-031): deck -> lesson -> cards, separate from the word games.
 model CourseDeck {
-  id    String @id
-  level String
+  id    String  @id
+  /// null: a deck of a program without CEFR levels; learners do not see it (FEAT-038 R12).
+  level String?
   title String
   order Int
 
   lessons CourseLesson[]
+  groups  ProgramGroup[]
 
   @@map("course_decks")
 }
@@ -396,12 +415,15 @@ model CourseLesson {
   publishedTitle String?  @map("published_title")
   publishedCards Int?     @map("published_cards")
   hidden         Boolean  @default(false)
+  /// 'in_review' while the draft waits for someone to publish it (FEAT-038 R8).
+  reviewStatus   String?  @map("review_status")
   /// +1 on every publish.
   version        Int      @default(0)
   rowVersion     Int      @default(1) @map("row_version")
   updatedAt      DateTime @updatedAt @map("updated_at")
 
-  deck CourseDeck @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  deck       CourseDeck    @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  placements ProgramUnit[]
 
   @@unique([deckId, order])
   @@map("course_lessons")
@@ -419,4 +441,106 @@ model CourseProgress {
 
   @@id([userId, lessonId, mode])
   @@map("course_progress")
+}
+
+model LevelScale {
+  id         String @id
+  name       String
+  rowVersion Int    @default(1) @map("row_version")
+
+  levels   Level[]
+  programs Program[]
+
+  @@map("level_scales")
+}
+
+model Level {
+  scaleId   String @map("scale_id")
+  code      String
+  name      String
+  sortOrder Int    @map("sort_order")
+
+  scale LevelScale @relation(fields: [scaleId], references: [id], onDelete: Cascade)
+
+  @@id([scaleId, code])
+  @@map("levels")
+}
+
+/// A thing learners study towards: grammar, CEFR vocabulary, IELTS (FEAT-038, ADR 0007).
+model Program {
+  id           String  @id
+  name         String
+  description  String  @default("")
+  levelScaleId String? @map("level_scale_id")
+  sortOrder    Int     @map("sort_order")
+  /// draft | open | hidden
+  status       String  @default("draft")
+  system       Boolean @default(false)
+  rowVersion   Int     @default(1) @map("row_version")
+
+  levelScale LevelScale?    @relation(fields: [levelScaleId], references: [id], onDelete: Restrict)
+  groups     ProgramGroup[]
+
+  vocab VocabItemProgram[]
+
+  @@index([levelScaleId])
+  @@map("programs")
+}
+
+model ProgramGroup {
+  id          String  @id @default(dbgenerated("(gen_random_uuid())::text"))
+  programId   String  @map("program_id")
+  code        String
+  name        String
+  description String  @default("")
+  sortOrder   Int     @map("sort_order")
+  deckId      String? @map("deck_id")
+
+  program Program       @relation(fields: [programId], references: [id], onDelete: Cascade)
+  deck    CourseDeck?   @relation(fields: [deckId], references: [id], onDelete: SetNull)
+  units   ProgramUnit[]
+
+  @@unique([programId, code])
+  @@unique([programId, id])
+  @@index([deckId])
+  @@map("program_groups")
+}
+
+/// Where a lesson or a card lesson appears; exactly one of the two ids is set (checked in the database).
+model ProgramUnit {
+  id           String  @id @default(dbgenerated("(gen_random_uuid())::text"))
+  programId    String  @map("program_id")
+  groupId      String  @map("group_id")
+  lessonId     String? @map("lesson_id")
+  cardLessonId String? @map("card_lesson_id")
+  levelCode    String? @map("level_code")
+  position     Int
+
+  group      ProgramGroup  @relation(fields: [programId, groupId], references: [programId, id], onDelete: Restrict)
+  lesson     Lesson?       @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  cardLesson CourseLesson? @relation(fields: [cardLessonId], references: [id], onDelete: Cascade)
+
+  @@unique([programId, lessonId])
+  @@unique([programId, cardLessonId])
+  @@index([programId, groupId, position])
+  @@index([lessonId])
+  @@index([cardLessonId])
+  @@map("program_units")
+}
+
+/// Word topics (FEAT-038).
+model Topic {
+  key       String @id
+  name      String
+  sortOrder Int    @map("sort_order")
+
+  @@map("topics")
+}
+
+/// One row: the version of the topic list.
+model TopicList {
+  id         Int @id @default(1)
+  rowVersion Int @default(1) @map("row_version")
+
+  @@map("topic_list")
 }

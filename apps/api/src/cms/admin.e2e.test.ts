@@ -14,6 +14,7 @@ import { MemoryStore } from "../store/memory-store";
 import { STORE } from "../store/store";
 import { CMS_STORE } from "./cms-store";
 import { MemoryCmsStore } from "./memory-cms-store";
+import { PROGRAM_STORE } from "../programs/program-store";
 
 const lessonsDir = join(__dirname, "../../../../content/lessons");
 const LESSON_COUNT = readdirSync(lessonsDir).filter((f) => f.endsWith(".json")).length;
@@ -43,6 +44,7 @@ describe("admin CMS api", () => {
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
       .overrideProvider(STORE).useValue(store)
       .overrideProvider(CMS_STORE).useValue(cms)
+      .overrideProvider(PROGRAM_STORE).useValue(cms.programs)
       .overrideProvider(GOOGLE_VERIFIER).useValue(fakeGoogle)
       .compile();
     const nest = moduleRef.createNestApplication<NestExpressApplication>({ bodyParser: false });
@@ -223,6 +225,28 @@ describe("admin CMS api", () => {
     expect(taken.body.errors.map((e: { path: string }) => e.path)).toContain("slug");
   });
 
+  it("places an imported lesson only in the chosen group, filling what the file leaves out", async () => {
+    const boss = await login("boss");
+    const rest = Object.fromEntries(Object.entries(fileContent).filter(([key]) => !["level", "order", "tracks"].includes(key)));
+    const content = { ...rest, id: "ielts-reading-1", slug: "ielts-reading-1" };
+    const placement = { programId: "ielts", groupId: "ielts-reading", levelCode: "B1" };
+    const preview = await http().post("/admin/lessons/import/preview").set(as(boss)).send({ content, placement });
+    expect(preview.body).toMatchObject({ status: "new", errors: [] });
+
+    const res = await http().post("/admin/lessons/import").set(as(boss)).send({ content, expectedLatest: null, placement });
+    expect(res.status).toBe(201);
+    expect(res.body.content).toMatchObject({ level: "B1", tracks: ["ielts"] });
+    expect(await cms.programs.listUnits({ unit: { type: "lesson", id: "ielts-reading-1" } })).toMatchObject([placement]);
+  });
+
+  it("refuses a placement that does not exist and creates nothing", async () => {
+    const boss = await login("boss");
+    const content = { ...fileContent, id: "a1-98-x", slug: "x98", order: 98 };
+    const res = await http().post("/admin/lessons").set(as(boss)).send({ content, placement: { programId: "ielts", groupId: "cefr-a1", levelCode: null } });
+    expect(res.status).toBe(400);
+    expect(await cms.getLesson("a1-98-x")).toBeNull();
+  });
+
   it("creates a new lesson, refuses a duplicate id/slug/position, and archives", async () => {
     const boss = await login("boss");
     const content = { ...fileContent, id: "a1-99-new", slug: "new", order: 99 };
@@ -249,6 +273,33 @@ describe("admin CMS api", () => {
     expect(upd.status).toBe(200);
     expect(upd.body.permissions).toHaveLength(ALL_PERMISSIONS.length);
     expect(upd.body.name).toBe("Quản trị");
+  });
+
+  describe("finding users (FEAT-038 R13)", () => {
+    const find = async (token: string, query: string) => http().get(`/admin/users${query}`).set(as(token));
+    const emails = (body: { items: { email: string }[] }) => body.items.map((u) => u.email.toLowerCase());
+
+    it("searches name and email ignoring case, filters by role and pages by 25", async () => {
+      const boss = await login("boss");
+      await login("linh");
+      await login("minh");
+      await give(boss, "linh@example.com", "editor");
+
+      const all = await find(boss, "");
+      expect(all.body).toMatchObject({ total: 3, page: 1, pageSize: 25 });
+      expect(emails((await find(boss, "?q=LIN")).body)).toEqual(["linh@example.com"]);
+      expect(emails((await find(boss, `?roleId=${await roleId("editor")}`)).body)).toEqual(["linh@example.com"]);
+      expect((await find(boss, `?q=minh&roleId=${await roleId("editor")}`)).body).toMatchObject({ items: [], total: 0 });
+      expect((await find(boss, "?page=2")).body).toMatchObject({ items: [], total: 3, page: 2 });
+    });
+
+    it("refuses a page or a search it cannot use (400)", async () => {
+      const boss = await login("boss");
+      expect((await find(boss, "?page=0")).status).toBe(400);
+      expect((await find(boss, "?page=abc")).status).toBe(400);
+      expect((await find(boss, "?page=1e308")).status).toBe(400);
+      expect((await find(boss, `?q=${"x".repeat(81)}`)).status).toBe(400);
+    });
   });
 
   it("creates custom roles and writes the audit log", async () => {
@@ -319,6 +370,46 @@ describe("admin CMS api", () => {
     });
   });
 
+  describe("reading the audit log (FEAT-038 R13)", () => {
+    const read = (token: string, query: string) => http().get(`/admin/audit${query}`).set(as(token));
+    const seed = async () => {
+      const boss = await login("boss");
+      const actorId = userId("boss@example.com");
+      cms.audit.length = 0;
+      const add = (action: string, entity: string, entityId: string, createdAt: string) =>
+        cms.audit.push({ id: entityId + createdAt, actorId, action, entity, entityId, detail: null, createdAt: new Date(createdAt) });
+      add("lesson.publish", "lesson", "a1-04", "2026-03-10T18:00:00Z"); // 11 March in Vietnam
+      add("vocab.update", "vocab", "apple", "2026-03-10T10:00:00Z");
+      add("lesson.save", "lesson", "a1-03", "2026-03-09T10:00:00Z");
+      return boss;
+    };
+    const ids = (body: { items: { entityId: string }[] }) => body.items.map((a) => a.entityId);
+
+    it("names who did it, newest first, 25 a page", async () => {
+      const boss = await seed();
+      const res = await read(boss, "");
+      expect(res.body).toMatchObject({ total: 3, page: 1, pageSize: 25 });
+      expect(ids(res.body)).toEqual(["a1-04", "apple", "a1-03"]);
+      expect(res.body.items[0].actorName).toBe(store.users.get(userId("boss@example.com"))?.name);
+      expect((await read(boss, "?page=2")).body).toMatchObject({ items: [], total: 3 });
+    });
+
+    it("filters by kind of action, object and Vietnamese calendar days", async () => {
+      const boss = await seed();
+      expect(ids((await read(boss, "?action=lesson.")).body)).toEqual(["a1-04", "a1-03"]);
+      expect(ids((await read(boss, "?q=APP")).body)).toEqual(["apple"]);
+      expect(ids((await read(boss, "?from=2026-03-11")).body)).toEqual(["a1-04"]);
+      expect(ids((await read(boss, "?from=2026-03-10&to=2026-03-10")).body)).toEqual(["apple"]);
+    });
+
+    it("refuses filters it cannot read (400)", async () => {
+      const boss = await login("boss");
+      for (const query of ["?page=0", "?from=hom-qua", "?to=2026-02-30", `?q=${"x".repeat(81)}`]) {
+        expect((await read(boss, query)).status).toBe(400);
+      }
+    });
+  });
+
   describe("review before publishing (FEAT-023)", () => {
     const newDraft = async (token: string) => (await http().post(`/admin/lessons/${LESSON}/versions`).set(as(token))).body;
 
@@ -385,6 +476,13 @@ describe("admin CMS api", () => {
       await draftWithTitle(boss, "Bản nháp mới");
       expect((await exportLessons(boss, LESSON, "published")).body.lessons[0].title).toBe(fileContent["title"]);
       expect((await exportLessons(boss, LESSON, "latest")).body.lessons[0].title).toBe("Bản nháp mới");
+    });
+
+    it("writes where the lesson sits now, not where it was created", async () => {
+      const boss = await login("boss");
+      const group = (await cms.programs.listGroups("grammar")).find((g) => g.code === "b1")!;
+      await cms.programs.replacePlacements({ type: "lesson", id: LESSON }, [{ programId: "grammar", groupId: group.id, levelCode: "B1", position: 7 }]);
+      expect((await exportLessons(boss, LESSON, "published")).body.lessons[0]).toMatchObject({ level: "B1", order: 7, tracks: ["grammar"] });
     });
 
     it("skips never published and unknown lessons, and says why", async () => {

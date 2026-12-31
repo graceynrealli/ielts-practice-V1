@@ -1,8 +1,8 @@
 "use client";
 
-import type { CourseImportResult } from "@ielts/shared";
+import type { CourseImportResult, CoursePlacement } from "@ielts/shared";
 import Link from "next/link";
-import { useState, type ChangeEvent } from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
 import { adminApi, ValidationFailed } from "../../lib/admin-api";
 import { COURSE_ACTION_LABELS, COURSE_TEMPLATE, readCourseFile } from "../../lib/course-import";
 import { downloadText } from "../../lib/download";
@@ -17,7 +17,10 @@ type State =
   | { step: "review"; decks: Picked[] }
   | { step: "done"; count: number };
 
-export const CourseImport = () => {
+/** `files`, when the import screen already has them, skip the file choice; `placement` is the group they go to. */
+type Props = { placement?: CoursePlacement; files?: File[]; onRestart?: () => void };
+
+export const CourseImport = ({ placement, files, onRestart }: Props = {}) => {
   const canEdit = useCan("vocab.edit");
   // The deck's own name, level and order are changed by someone who can publish.
   const canPublish = useCan("vocab.publish");
@@ -39,7 +42,7 @@ export const CourseImport = () => {
   /** Runs one request for one file, naming the file in whatever goes wrong. */
   const send = async (name: string, file: unknown, dryRun: boolean): Promise<CourseImportResult> => {
     try {
-      return await adminApi.courseImport(file, dryRun);
+      return await (placement ? adminApi.courseImport(file, dryRun, placement) : adminApi.courseImport(file, dryRun));
     } catch (e) {
       throw new Error(e instanceof ValidationFailed
         ? e.errors.map((x) => `${name}: ${x.path || "file"}: ${x.message}`).join("\n")
@@ -47,11 +50,9 @@ export const CourseImport = () => {
     }
   };
 
-  const pick = (event: ChangeEvent<HTMLInputElement>) => {
-    const input = event.currentTarget;
-    const chosen = [...(input.files ?? [])].sort((a, b) => a.name.localeCompare(b.name));
-    if (!chosen.length) return;
-    void attempt(async () => {
+  const check = (given: readonly File[]) => {
+    const chosen = [...given].sort((a, b) => a.name.localeCompare(b.name));
+    return attempt(async () => {
       const decks: Picked[] = [];
       // One by one: every file is checked before any of them is imported.
       for (const entry of chosen) {
@@ -60,11 +61,24 @@ export const CourseImport = () => {
         decks.push({ name: entry.name, file: read.file, result: await send(entry.name, read.file, true) });
       }
       setState({ step: "review", decks });
-    }).finally(() => {
-      // Lets the same files be chosen again after fixing them.
+    });
+  };
+
+  const pick = (event: ChangeEvent<HTMLInputElement>) => {
+    const input = event.currentTarget;
+    if (!input.files?.length) return;
+    // Cleared afterwards, so the same files can be chosen again after fixing them.
+    void check([...input.files]).finally(() => {
       input.value = "";
     });
   };
+
+  useEffect(() => {
+    if (files?.length) void check(files);
+    // Once per chosen files: the screen mounts this again for other files or another group.
+  }, [files]);
+
+  const restart = () => (onRestart ? onRestart() : setState({ step: "pick" }));
 
   if (!canEdit) return <p className="empty">Bạn chưa được cấp quyền vào mục này.</p>;
 
@@ -72,14 +86,19 @@ export const CourseImport = () => {
 
   return (
     <div className="adm-import">
-      <p><Link href="/admin/course">← Khoá từ vựng</Link></p>
-      <h1>Nhập bộ từ</h1>
+      {files ? null : (
+        <>
+          <p><Link href="/admin/course/decks">← Bộ thẻ từ</Link></p>
+          <h1>Nhập bộ từ</h1>
+        </>
+      )}
       <p className="muted">Nhập chỉ tạo bản nháp. Người học thấy bài sau khi bạn xuất bản.</p>
       {errors.length ? (
         <ul className="adm-issues" role="alert">{errors.map((message) => <li key={message}>{message}</li>)}</ul>
       ) : null}
 
-      {state.step === "pick" ? (
+      {state.step === "pick" && files && errors.length ? <button type="button" className="btn btn-secondary" onClick={restart}>Chọn file khác</button> : null}
+      {state.step === "pick" && !files ? (
         <div className="adm-card adm-drop">
           <label>
             Chọn file JSON, mỗi file một bộ từ (chọn được nhiều file)
@@ -96,7 +115,7 @@ export const CourseImport = () => {
           {canPublish ? null : <p className="muted">Tên, cấp và thứ tự của bộ đã có chỉ đổi khi người có quyền xuất bản nhập file.</p>}
           {state.decks.map(({ name, result }) => (
             <section key={name}>
-              <h2>{result.deck.title} · {result.deck.level}</h2>
+              <h2>{result.deck.title} · {result.deck.level ?? "không có trình độ"}</h2>
               <p className="muted">{name}</p>
               <div className="table-scroll">
                 <table className="adm-table">
@@ -137,14 +156,14 @@ export const CourseImport = () => {
             >
               {changes === 0 ? "Cập nhật thông tin bộ" : `Nhập ${changes} bài`}
             </button>{" "}
-            <button type="button" className="btn" disabled={busy} onClick={() => setState({ step: "pick" })}>Chọn file khác</button>
+            <button type="button" className="btn" disabled={busy} onClick={restart}>Chọn file khác</button>
           </div>
         </>
       ) : null}
 
       {state.step === "done" ? (
         <p className="adm-ok" role="status">
-          Đã nhập {state.count} bài thành bản nháp. <Link href="/admin/course">Xem và xuất bản</Link>
+          Đã nhập {state.count} bài thành bản nháp. <Link href="/admin/course/decks">Xem và xuất bản</Link>
         </p>
       ) : null}
     </div>

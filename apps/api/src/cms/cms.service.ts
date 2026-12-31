@@ -1,3 +1,4 @@
+import { ADMIN_PAGE_SIZE, type AdminPage, type AdminUsersQuery, type AdminAuditQuery } from "@ielts/shared";
 import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException, OnModuleInit } from "@nestjs/common";
 import {
   ADMIN_ROLE_KEY,
@@ -6,6 +7,8 @@ import {
   lessonContentIssues,
   lessonDiff,
   lessonSchema,
+  lessonTrackSchema,
+  type PlacementInput,
   publishIssues,
   unknownFields,
   type ContentIssue,
@@ -20,7 +23,10 @@ import {
 import { APP_CONFIG, type AppConfig } from "../config";
 import { fillDifficulty } from "../lessons/content-tools";
 import { LessonsService } from "../lessons/lessons.service";
-import { CMS_STORE, type AdminUserRow, type AuditRow, type CmsStore, type LessonRow, type RoleRow, type VersionRow } from "./cms-store";
+import { placedLesson, placesByLesson } from "../lessons/placements";
+import { levelAt, nextPosition, resolvePlacement, type Spot } from "../programs/placement";
+import { PROGRAM_STORE, type ProgramStore } from "../programs/program-store";
+import { CMS_STORE, type AdminUserRow, type CmsStore, type NamedAuditRow, type LessonRow, type RoleRow, type VersionRow } from "./cms-store";
 
 export type VersionDto = {
   lessonId: string;
@@ -73,12 +79,17 @@ const comparable = (content: unknown): unknown => {
   return parsed.success ? parsed.data : filled;
 };
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** The audit filter takes calendar days as the admin reads them: Vietnam time, which has no daylight saving. */
+const vietnamDayStart = (day: string): Date => new Date(`${day}T00:00:00+07:00`);
+
 @Injectable()
 export class CmsService implements OnModuleInit {
   constructor(
     @Inject(CMS_STORE) private readonly store: CmsStore,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
     private readonly lessons: LessonsService,
+    @Inject(PROGRAM_STORE) private readonly programs: ProgramStore,
   ) {}
 
   /**
@@ -143,6 +154,8 @@ export class CmsService implements OnModuleInit {
   /** Lesson contents for download; a draft that no longer passes the schema is still returned as it is. */
   async exportLessons(ids: string[], source: ExportSource, actorId: string): Promise<ExportResult> {
     const result: ExportResult = { lessons: [], skipped: [] };
+    // Where a lesson sits lives in the placements, not in the content it was created with (R4).
+    const places = placesByLesson(await this.store.listPlacements());
     for (const id of ids) {
       const lesson = await this.store.getLesson(id);
       const version = lesson && (await this.versionToExport(lesson, source));
@@ -151,7 +164,9 @@ export class CmsService implements OnModuleInit {
         result.skipped.push({ id, reason });
         continue;
       }
-      result.lessons.push(fillDifficulty(version.content).content);
+      const parsed = lessonSchema.safeParse(fillDifficulty(version.content).content);
+      const content = parsed.success ? placedLesson(parsed.data, places.get(id)) : null;
+      result.lessons.push(content ?? fillDifficulty(version.content).content);
       await this.audit(actorId, "lesson.export", "lesson", id);
     }
     return result;
@@ -163,18 +178,22 @@ export class CmsService implements OnModuleInit {
   }
 
   /** What importing this lesson would do (R3); writes nothing. */
-  async previewImport(content: unknown): Promise<ImportPreview> {
-    return (await this.classify(content)).preview;
+  async previewImport(content: unknown, placement?: PlacementInput): Promise<ImportPreview> {
+    const spot = await this.spotOf(placement);
+    return (await this.classify(await this.filled(content, spot, placement))).preview;
   }
 
   /** Creates a draft from one lesson of a file; `expectedLatest` is what the preview reported (R6). */
-  async importLesson(content: unknown, expectedLatest: number | null, actorId: string): Promise<VersionDto> {
-    const { preview, lesson, isNewRow } = await this.classify(content);
+  async importLesson(content: unknown, expectedLatest: number | null, actorId: string, placement?: PlacementInput): Promise<VersionDto> {
+    const spot = await this.spotOf(placement);
+    const { preview, lesson, isNewRow } = await this.classify(await this.filled(content, spot, placement));
     if (!lesson) throw invalid(preview.errors);
     const refused = IMPORT_REFUSED[preview.status];
     if (refused) throw new ConflictException(refused);
     if (preview.latestNumber !== expectedLatest) throw new ConflictException("Bài đã đổi sau khi xem trước, hãy kiểm tra lại file");
     if (isNewRow) await this.insertLessonRow(lesson);
+    // Only a lesson that is new is placed: an existing one keeps its places.
+    if (spot && preview.latestNumber === null) await this.place(lesson, spot);
     // One write carries the new content, so an interrupted import cannot leave a draft that copies the old one.
     const version = await this.store.insertVersion({ lessonId: lesson.id, status: "draft", content: lesson, authorId: actorId });
     await this.audit(actorId, "lesson.import", "lesson", lesson.id);
@@ -203,6 +222,33 @@ export class CmsService implements OnModuleInit {
     return { preview, lesson, isNewRow: !row };
   }
 
+  private async spotOf(placement: PlacementInput | undefined): Promise<Spot | null> {
+    return placement ? resolvePlacement(this.programs, { ...placement, levelCode: placement.levelCode ?? null }) : null;
+  }
+
+  /**
+   * With a placement, a file may leave out level, order and tracks: an existing lesson keeps its own, a new one
+   * takes the chosen level, the next free number of that level and the tab of the chosen program.
+   */
+  private async filled(content: unknown, spot: Spot | null, placement: PlacementInput | undefined): Promise<unknown> {
+    if (!spot || !placement || typeof content !== "object" || content === null || Array.isArray(content)) return content;
+    const given = content as Record<string, unknown>;
+    const rows = await this.store.listLessons();
+    const own = rows.find((r) => r.id === given["id"]);
+    const level = given["level"] ?? own?.level ?? spot.levelCode ?? undefined;
+    const order = given["order"] ?? own?.order ?? Math.max(0, ...rows.filter((r) => r.level === level).map((r) => r.order)) + 1;
+    const track = lessonTrackSchema.safeParse(placement.programId);
+    const tracks = given["tracks"] ?? (own?.tracks.length ? own.tracks : track.success ? [track.data] : undefined);
+    return { ...given, ...(level === undefined ? {} : { level }), order, ...(tracks === undefined ? {} : { tracks }) };
+  }
+
+  /** The chosen group becomes the lesson's only place. */
+  private async place(lesson: Lesson, spot: Spot): Promise<void> {
+    const { programId, id: groupId } = spot.group;
+    const position = await nextPosition(this.programs, spot.group);
+    await this.programs.replacePlacements({ type: "lesson", id: lesson.id }, [{ programId, groupId, levelCode: levelAt(spot, lesson.level), position }]);
+  }
+
   private async insertLessonRow(lesson: Lesson): Promise<void> {
     try {
       await this.store.insertLesson({ id: lesson.id, slug: lesson.slug, level: lesson.level, order: lesson.order, tracks: lesson.tracks });
@@ -211,9 +257,11 @@ export class CmsService implements OnModuleInit {
     }
   }
 
-  async createLesson(content: unknown, actorId: string): Promise<VersionDto> {
-    const lesson = await this.validate(content);
+  async createLesson(content: unknown, actorId: string, placement?: PlacementInput): Promise<VersionDto> {
+    const spot = await this.spotOf(placement);
+    const lesson = await this.validate(await this.filled(content, spot, placement));
     await this.insertLessonRow(lesson);
+    if (spot) await this.place(lesson, spot);
     const version = await this.store.insertVersion({ lessonId: lesson.id, status: "draft", content: lesson, authorId: actorId });
     await this.audit(actorId, "lesson.create", "lesson", lesson.id);
     return toDto(version);
@@ -272,6 +320,7 @@ export class CmsService implements OnModuleInit {
         : current;
     const published = await this.store.publishVersion(lessonId, target.number, target.rowVersion, new Date());
     if (!published) throw new ConflictException(toDto(await this.requireVersion(lessonId, target.number)));
+    // The row keeps what the content says (the previous release reads it); placements move only in /admin (R3, R4).
     await this.store.updateLessonMeta(lessonId, { slug: lesson.slug, level: lesson.level, order: lesson.order, tracks: lesson.tracks });
     await this.lessons.refresh();
     await this.audit(actorId, current.status === "superseded" ? "lesson.rollback" : "lesson.publish", "lesson", lessonId);
@@ -289,6 +338,11 @@ export class CmsService implements OnModuleInit {
 
   listUsers(): Promise<AdminUserRow[]> {
     return this.store.listUsers();
+  }
+
+  async searchUsers(query: AdminUsersQuery): Promise<AdminPage<AdminUserRow>> {
+    const found = await this.store.searchUsers(query, ADMIN_PAGE_SIZE);
+    return { ...found, page: query.page, pageSize: ADMIN_PAGE_SIZE };
   }
 
   listRoles(): Promise<RoleRow[]> {
@@ -342,13 +396,10 @@ export class CmsService implements OnModuleInit {
     await this.audit(actorId, "user.roles", "user", userId);
   }
 
-  async listAudit(cursor: string | undefined): Promise<{ items: AuditRow[]; nextCursor: string | null }> {
-    const limit = 50;
-    const before = cursor ? new Date(cursor) : undefined;
-    if (before && Number.isNaN(before.getTime())) throw new BadRequestException("cursor không hợp lệ");
-    const items = await this.store.listAudit(limit, before);
-    const last = items[items.length - 1];
-    return { items, nextCursor: items.length === limit && last ? last.createdAt.toISOString() : null };
+  async searchAudit({ from, to, ...filters }: AdminAuditQuery): Promise<AdminPage<NamedAuditRow>> {
+    const search = { ...filters, ...(from ? { from: vietnamDayStart(from) } : {}), ...(to ? { before: new Date(vietnamDayStart(to).getTime() + DAY_MS) } : {}) };
+    const found = await this.store.searchAudit(search, ADMIN_PAGE_SIZE);
+    return { ...found, page: filters.page, pageSize: ADMIN_PAGE_SIZE };
   }
 
   // ---- helpers ----

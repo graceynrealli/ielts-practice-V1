@@ -1,6 +1,6 @@
 "use client";
 
-import { ApiError, type AdminCourseDeck, type AdminCourseLesson, type AdminCourseLessonRow, type CourseImportResult, exportResultSchema, importPreviewSchema, xpConfigAdminSchema, gameXpConfigAdminSchema, type GameXpConfig, type GameXpConfigAdmin, type AdminVocabPage, type AdminVocabWord, type VocabEdit, type VocabNewWord, type ExportSource, type VocabBulkAction, type VocabBulkResult, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
+import { ApiError, type GroupInput, type LevelScale, type LevelScaleInput, type PlacementInput, type Program, type ProgramCreate, type ProgramDetail, type ProgramUpdate, type Unit, type UnitPlacement, type UnitRef, type UnitType, type AdminPage, type AdminCourseDeck, type AdminCourseLesson, type AdminCourseLessonRow, type CourseImportResult, type CoursePlacement, type TopicList, type TopicsInput, type VocabImportResult, exportResultSchema, importPreviewSchema, xpConfigAdminSchema, gameXpConfigAdminSchema, type GameXpConfig, type GameXpConfigAdmin, type AdminVocabPage, type AdminVocabWord, type VocabEdit, type VocabNewWord, type ExportSource, type VocabBulkAction, type VocabBulkResult, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
 import { sharedCall } from "./shared-call";
 
 /** Browser side of the admin calls; they go through the same-origin /api/admin proxy so no token is visible here. */
@@ -20,7 +20,7 @@ export type LessonSummary = {
 };
 export type AdminRole = { id: string; key: string | null; name: string; permissions: Permission[] };
 export type AdminUser = { id: string; email: string; name: string; roleIds: string[] };
-export type AuditEntry = { id: string; actorId: string | null; action: string; entity: string; entityId: string; createdAt: string; detail?: Record<string, unknown> | null };
+export type AuditEntry = { id: string; actorId: string | null; actorName: string | null; action: string; entity: string; entityId: string; createdAt: string; detail?: Record<string, unknown> | null };
 
 /** The API refused the content (400) with a list of problems. */
 export class ValidationFailed extends Error {
@@ -90,16 +90,37 @@ const sharedPermissions = sharedCall(
 /** Call after sign-in or sign-out so the next check reads the new account. */
 export const forgetAdminPermissions = (): void => sharedPermissions.reset();
 
+const programPath = (id: string): string => `programs/${encodeURIComponent(id)}`;
+const placementsPath = (type: UnitType, id: string): string => `units/${type}/${encodeURIComponent(id)}/placements`;
+
 export const adminApi = {
+  programs: async () => (await send("GET", "programs")) as Program[],
+  program: async (id: string) => (await send("GET", programPath(id))) as ProgramDetail,
+  createProgram: async (program: ProgramCreate) => (await send("POST", "programs", program)) as ProgramDetail,
+  updateProgram: async (id: string, program: ProgramUpdate) => (await send("PUT", programPath(id), program)) as ProgramDetail,
+  deleteProgram: async (id: string) => void (await send("DELETE", programPath(id))),
+  saveGroups: async (id: string, rowVersion: number, groups: GroupInput[]) =>
+    (await send("PUT", `${programPath(id)}/groups`, { rowVersion, groups })) as ProgramDetail,
+  units: async (id: string) => (await send("GET", `${programPath(id)}/units`)) as Unit[],
+  orderUnits: async (id: string, groupId: string, units: UnitRef[]) =>
+    void (await send("PUT", `${programPath(id)}/groups/${encodeURIComponent(groupId)}/order`, { units })),
+  placements: async (type: UnitType, id: string) => (await send("GET", placementsPath(type, id))) as UnitPlacement[],
+  savePlacements: async (type: UnitType, id: string, placements: PlacementInput[]) =>
+    (await send("PUT", placementsPath(type, id), { placements })) as UnitPlacement[],
+  levelScales: async () => (await send("GET", "level-scales")) as LevelScale[],
+  createLevelScale: async (scale: LevelScaleInput) => (await send("POST", "level-scales", scale)) as LevelScale,
+  updateLevelScale: async (id: string, scale: LevelScaleInput) => (await send("PUT", `level-scales/${encodeURIComponent(id)}`, scale)) as LevelScale,
   permissions: (): Promise<Permission[]> => sharedPermissions(),
   lessons: async () => (await send("GET", "lessons")) as LessonSummary[],
   versions: async (id: string) => (await send("GET", `${lessonPath(id)}/versions`)) as VersionDto[],
   exportLessons: async (ids: readonly string[], source: ExportSource) =>
     exportResultSchema.parse(await send("GET", `lessons/export?${new URLSearchParams({ ids: ids.join(","), source })}`)),
-  previewImport: async (content: unknown) => importPreviewSchema.parse(await send("POST", "lessons/import/preview", { content })),
-  importLesson: async (content: unknown, expectedLatest: number | null) =>
-    (await send("POST", "lessons/import", { content, expectedLatest })) as VersionDto,
-  create: async (content: unknown) => (await send("POST", "lessons", { content })) as VersionDto,
+  previewImport: async (content: unknown, placement?: PlacementInput) =>
+    importPreviewSchema.parse(await send("POST", "lessons/import/preview", { content, ...(placement ? { placement } : {}) })),
+  importLesson: async (content: unknown, expectedLatest: number | null, placement?: PlacementInput) =>
+    (await send("POST", "lessons/import", { content, expectedLatest, ...(placement ? { placement } : {}) })) as VersionDto,
+  create: async (content: unknown, placement?: PlacementInput) =>
+    (await send("POST", "lessons", { content, ...(placement ? { placement } : {}) })) as VersionDto,
   newDraft: async (id: string) => (await send("POST", `${lessonPath(id)}/versions`)) as VersionDto,
   save: async (id: string, number: number, content: unknown, rowVersion: number) =>
     (await send("PUT", lessonPath(id, number), { content, rowVersion })) as VersionDto,
@@ -108,7 +129,10 @@ export const adminApi = {
   publish: async (id: string, number: number, rowVersion: number) =>
     (await send("POST", `${lessonPath(id, number)}/publish`, { rowVersion })) as VersionDto,
   archive: async (id: string) => void (await send("POST", `${lessonPath(id)}/archive`)),
-  users: async () => (await send("GET", "users")) as AdminUser[],
+  users: async ({ q, roleId, page }: { q: string; roleId: string; page: number }) => {
+    const query = new URLSearchParams({ ...(q ? { q } : {}), ...(roleId ? { roleId } : {}), page: String(page) });
+    return (await send("GET", `users?${query}`)) as AdminPage<AdminUser>;
+  },
   roles: async () => (await send("GET", "roles")) as AdminRole[],
   setUserRoles: async (userId: string, roleIds: string[]) => void (await send("PUT", `users/${encodeURIComponent(userId)}/roles`, { roleIds })),
   createRole: async (name: string, permissions: Permission[]) => (await send("POST", "roles", { name, permissions })) as AdminRole,
@@ -117,6 +141,10 @@ export const adminApi = {
   vocab: async (query: string) => (await send("GET", `vocab${query}`)) as AdminVocabPage,
   vocabBulk: async (action: VocabBulkAction, items: { id: string; rowVersion: number }[]) => (await send("POST", "vocab/bulk", { action, items })) as VocabBulkResult,
   vocabWord: async (id: string) => (await send("GET", `vocab/${encodeURIComponent(id)}`)) as AdminVocabWord,
+  topics: async () => (await send("GET", "topics")) as TopicList,
+  saveTopics: async (input: TopicsInput) => (await send("PUT", "topics", input)) as TopicList,
+  importVocab: async (rows: Record<string, string>[], programId: string | null, dryRun: boolean) =>
+    (await send("POST", "vocab/import", { rows, programId, dryRun })) as VocabImportResult,
   createVocab: async (word: VocabNewWord) => (await send("POST", "vocab", word)) as AdminVocabWord,
   saveVocab: async (id: string, edit: VocabEdit) => (await send("PUT", `vocab/${encodeURIComponent(id)}`, edit)) as AdminVocabWord,
   moveVocab: async (id: string, move: "submit" | "publish" | "hide", rowVersion: number) =>
@@ -124,9 +152,10 @@ export const adminApi = {
   courseDecks: async () => (await send("GET", "course")) as AdminCourseDeck[],
   courseLesson: async (id: string) => (await send("GET", `course/lessons/${encodeURIComponent(id)}`)) as AdminCourseLesson,
   courseExport: async (deckId: string): Promise<unknown> => send("GET", `course/decks/${encodeURIComponent(deckId)}/export`),
-  courseImport: async (file: unknown, dryRun: boolean) => (await send("POST", "course/import", { file, dryRun })) as CourseImportResult,
+  courseImport: async (file: unknown, dryRun: boolean, placement?: CoursePlacement) =>
+    (await send("POST", "course/import", { file, dryRun, ...(placement ? { placement } : {}) })) as CourseImportResult,
   publishCourseDeck: async (deckId: string) => (await send("POST", `course/decks/${encodeURIComponent(deckId)}/publish`)) as { published: number },
-  moveCourseLesson: async (id: string, move: "publish" | "hide", rowVersion: number) =>
+  moveCourseLesson: async (id: string, move: "submit" | "publish" | "hide", rowVersion: number) =>
     (await send("POST", `course/lessons/${encodeURIComponent(id)}/${move}`, { rowVersion })) as AdminCourseLessonRow,
   memoryConfig: async () => (await send("GET", "game-config/memory")) as MemoryGameConfigAdmin,
   saveMemoryConfig: async (style: MemoryStyle) => (await send("PUT", "game-config/memory", { style })) as MemoryGameConfigAdmin,
@@ -142,6 +171,9 @@ export const adminApi = {
     if (!parsed.success) throw new UnexpectedResponse();
     return parsed.data;
   },
-  audit: async (cursor?: string) =>
-    (await send("GET", `audit${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`)) as { items: AuditEntry[]; nextCursor: string | null },
+  audit: async ({ page, ...filters }: { action: string; q: string; from: string; to: string; page: number }) => {
+    const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value !== ""));
+    query.set("page", String(page));
+    return (await send("GET", `audit?${query}`)) as AdminPage<AuditEntry>;
+  },
 };

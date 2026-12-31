@@ -1,6 +1,6 @@
 "use client";
 
-import { issueLabel, type ImportPreview, type ImportStatus } from "@ielts/shared";
+import { issueLabel, type ImportPreview, type ImportStatus, type PlacementInput } from "@ielts/shared";
 import Link from "next/link";
 import { useEffect, useRef, useState, type DragEvent } from "react";
 import { adminApi, Conflict } from "../../lib/admin-api";
@@ -69,7 +69,10 @@ const Details = ({ preview }: { preview: ImportPreview }) => (
   </>
 );
 
-export const LessonImport = () => {
+/** `file`, when the import screen already has one, skips the file choice; `placement` is where new lessons go. */
+type Props = { placement?: PlacementInput; file?: File; onRestart?: () => void };
+
+export const LessonImport = ({ placement, file, onRestart }: Props = {}) => {
   const canEdit = useCan("lesson.edit");
   const [step, setStep] = useState<Step>({ name: "pick", error: null });
   const input = useRef<HTMLInputElement>(null);
@@ -104,7 +107,7 @@ export const LessonImport = () => {
     for (const [i, lesson] of lessons.entries()) {
       setStep({ name: "checking", done: i + 1, total: lessons.length });
       try {
-        previews.push(tooLarge(lesson) ? tooLargePreview : await withRateLimit(() => adminApi.previewImport(lesson)));
+        previews.push(tooLarge(lesson) ? tooLargePreview : await withRateLimit(() => (placement ? adminApi.previewImport(lesson, placement) : adminApi.previewImport(lesson))));
         failures.push(null);
       } catch (error) {
         previews.push(null);
@@ -134,6 +137,11 @@ export const LessonImport = () => {
     void read(e.dataTransfer.files[0]);
   };
 
+  useEffect(() => {
+    void read(file);
+    // Once per chosen file: the screen mounts this again for another file or another place.
+  }, [file]);
+
   const create = async (rows: Row[]) => {
     const mine = ++run.current;
     const chosen = rows.flatMap((row, i) => (row.chosen ? [{ row, name: rowName(row.lesson, i) }] : []));
@@ -142,7 +150,8 @@ export const LessonImport = () => {
       setStep({ name: "importing", done: i + 1, total: chosen.length });
       const lessonId = row.preview?.lessonId ?? null;
       try {
-        await withRateLimit(() => adminApi.importLesson(row.lesson, row.preview?.latestNumber ?? null));
+        const latest = row.preview?.latestNumber ?? null;
+        await withRateLimit(() => (placement ? adminApi.importLesson(row.lesson, latest, placement) : adminApi.importLesson(row.lesson, latest)));
         results.push({ name, lessonId, failure: null, openDraft: false });
       } catch (error) {
         // A conflict may be someone else's draft: offer the way to it.
@@ -157,23 +166,29 @@ export const LessonImport = () => {
 
   const restart = () => {
     run.current += 1;
+    if (onRestart) return onRestart();
     setStep({ name: "pick", error: null });
   };
   const stepNumber = step.name === "pick" || step.name === "checking" ? 1 : step.name === "preview" ? 2 : 3;
 
   return (
     <div className="adm-import">
-      <Link href="/admin" className="back">← Bài học</Link>
-      <h1>Nhập bài học</h1>
+      {file ? null : (
+        <>
+          <Link href="/admin/lessons" className="back">← Bài học</Link>
+          <h1>Nhập bài học</h1>
+        </>
+      )}
       <ol className="adm-steps">
         {["Chọn file", "Xem trước", "Kết quả"].map((label, i) => (
           <li key={label} aria-current={stepNumber === i + 1 ? "step" : undefined}>{i + 1} {label}</li>
         ))}
       </ol>
 
-      {step.name === "pick" && (
+      {step.name === "pick" && step.error && <p className="adm-error" role="alert">{step.error}</p>}
+      {step.name === "pick" && file && step.error && <button type="button" className="btn btn-secondary" onClick={restart}>Chọn file khác</button>}
+      {step.name === "pick" && !file && (
         <>
-          {step.error && <p className="adm-error" role="alert">{step.error}</p>}
           <div className="adm-card adm-drop" onDragOver={(e) => e.preventDefault()} onDrop={drop}>
             <p>Kéo file JSON vào đây hoặc</p>
             <button type="button" className="btn" onClick={() => input.current?.click()}>Chọn file</button>
@@ -270,7 +285,7 @@ export const LessonImport = () => {
             <div className="adm-actions">
               {failed > 0 && <button type="button" className="btn btn-secondary" onClick={() => void check(rows.map((r) => r.lesson))}>Kiểm tra lại file này</button>}
               <button type="button" className="btn btn-secondary" onClick={restart}>Nhập file khác</button>
-              <Link href="/admin" className="btn">Về danh sách bài</Link>
+              <Link href="/admin/lessons" className="btn">Về danh sách bài</Link>
             </div>
           </>
         );

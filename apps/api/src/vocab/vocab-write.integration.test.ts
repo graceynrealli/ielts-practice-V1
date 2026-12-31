@@ -12,7 +12,7 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaVocabStore writes (postgres
   // Letters only, so the words pass for real ones and stay apart from seeded words.
   const tag = Date.now().toString(26).replace(/[0-9]/g, (d) => "qrstuvwxyz"[Number(d)] ?? "q").slice(-6);
   const actor = randomUUID();
-  const draft = (suffix: string) => ({ word: `${tag}${suffix}`, pos: "n", meaningVi: "Nghĩa", level: "C2" as const, topic: "family", exampleEn: "Example." });
+  const draft = (suffix: string) => ({ word: `${tag}${suffix}`, pos: "n", meaningVi: "Nghĩa", level: "C2" as const, topic: "family", exampleEn: "Example.", ipa: "", programIds: ["ielts"] });
   const make = async (suffix: string): Promise<string> => {
     const result = await store.create(draft(suffix), actor);
     if (!("row" in result)) throw new Error("not created");

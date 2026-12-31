@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { assignDifficultyByRule, lessonSchema } from "@ielts/shared";
 import type { CmsStore } from "../cms/cms-store";
+import { placedLesson, placesByLesson } from "./placements";
 
 const isObject = (e: unknown): e is object => typeof e === "object" && e !== null;
 
@@ -57,8 +58,11 @@ export const migrateDifficulty = async (store: CmsStore): Promise<MigrateDifficu
 export const exportPublished = async (store: CmsStore, dir: string): Promise<string[]> => {
   mkdirSync(dir, { recursive: true });
   const ids: string[] = [];
+  const places = placesByLesson(await store.listPlacements());
   for (const raw of await store.listPublished()) {
-    const lesson = lessonSchema.parse(fillDifficulty(raw).content);
+    const content = lessonSchema.parse(fillDifficulty(raw).content);
+    // A lesson outside the three tabs keeps what its content says.
+    const lesson = placedLesson(content, places.get(content.id)) ?? content;
     writeFileSync(join(dir, `${lesson.id}.json`), `${JSON.stringify(lesson, null, 2)}\n`);
     ids.push(lesson.id);
   }

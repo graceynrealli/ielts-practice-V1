@@ -1,6 +1,6 @@
 import { Body, Controller, Get, HttpCode, Param, ParseIntPipe, Post, Put, Query, Req, UseGuards } from "@nestjs/common";
 import { z } from "zod";
-import { exportQuerySchema, importPreviewRequestSchema, importRequestSchema, roleInputSchema, saveContentSchema, versionActionSchema, type Permission } from "@ielts/shared";
+import { adminAuditQuerySchema, adminUsersQuerySchema, exportQuerySchema, importPreviewRequestSchema, importRequestSchema, roleInputSchema, saveContentSchema, versionActionSchema, type Permission , placementInputSchema } from "@ielts/shared";
 import { parseBody } from "../auth/parse";
 import { JwtAuthGuard, type AuthedRequest } from "../auth/jwt-auth.guard";
 import { GameConfigService } from "../games/game-config.service";
@@ -15,7 +15,7 @@ const actor = (request: AuthedRequest): string => {
 };
 
 const userRolesSchema = z.object({ roleIds: z.array(z.string().min(1)) });
-const createLessonSchema = z.object({ content: z.unknown() });
+const createLessonSchema = z.object({ content: z.unknown(), placement: placementInputSchema.optional() });
 
 @Controller("admin")
 @UseGuards(JwtAuthGuard, PermissionGuard)
@@ -50,20 +50,22 @@ export class AdminController {
   @HttpCode(200)
   @RequirePermission("lesson.edit")
   previewImport(@Body() body: unknown) {
-    return this.cms.previewImport(parseBody(importPreviewRequestSchema, body).content);
+    const { content, placement } = parseBody(importPreviewRequestSchema, body);
+    return this.cms.previewImport(content, placement);
   }
 
   @Post("lessons/import")
   @RequirePermission("lesson.edit")
   importLesson(@Req() request: AuthedRequest, @Body() body: unknown) {
-    const { content, expectedLatest } = parseBody(importRequestSchema, body);
-    return this.cms.importLesson(content, expectedLatest, actor(request));
+    const { content, expectedLatest, placement } = parseBody(importRequestSchema, body);
+    return this.cms.importLesson(content, expectedLatest, actor(request), placement);
   }
 
   @Post("lessons")
   @RequirePermission("lesson.edit")
   createLesson(@Req() request: AuthedRequest, @Body() body: unknown) {
-    return this.cms.createLesson(parseBody(createLessonSchema, body).content, actor(request));
+    const { content, placement } = parseBody(createLessonSchema, body);
+    return this.cms.createLesson(content, actor(request), placement);
   }
 
   @Get("lessons/:id/versions")
@@ -116,8 +118,8 @@ export class AdminController {
 
   @Get("users")
   @RequirePermission("user.manage")
-  users() {
-    return this.cms.listUsers();
+  users(@Query() query: unknown) {
+    return this.cms.searchUsers(parseBody(adminUsersQuerySchema, query));
   }
 
   @Put("users/:userId/roles")
@@ -183,8 +185,8 @@ export class AdminController {
 
   @Get("audit")
   @RequirePermission("audit.read")
-  async audit(@Query("cursor") cursor: string | undefined) {
-    const page = await this.cms.listAudit(cursor);
-    return { items: page.items.map((a) => ({ ...a, createdAt: a.createdAt.toISOString() })), nextCursor: page.nextCursor };
+  async audit(@Query() query: unknown) {
+    const found = await this.cms.searchAudit(parseBody(adminAuditQuerySchema, query));
+    return { ...found, items: found.items.map((a) => ({ ...a, createdAt: a.createdAt.toISOString() })) };
   }
 }

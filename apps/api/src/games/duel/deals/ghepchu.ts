@@ -1,8 +1,8 @@
 import { ConflictException } from "@nestjs/common";
-import { GHEPCHU_RULES, buildGhepChu, createRng, pickWords, type GameWord, type GhepChuPuzzle } from "@ielts/shared";
+import { GHEPCHU_RULES, buildGhepChu, createRng, isSpellable, pickWords, type GameWord, type GhepChuPuzzle } from "@ielts/shared";
 import { lowerLevel, type DealInput, type DuelDealer } from "./types";
 
-const fits = ({ word }: GameWord): boolean => word.length >= GHEPCHU_RULES.minLength && word.length <= GHEPCHU_RULES.maxLength;
+const fits = ({ word }: GameWord): boolean => isSpellable(word) && word.length >= GHEPCHU_RULES.minLength && word.length <= GHEPCHU_RULES.maxLength;
 
 export const ghepChuDealer = {
   canDeal: (pool: readonly GameWord[]): boolean => pool.filter(fits).length >= GHEPCHU_RULES.minWords,

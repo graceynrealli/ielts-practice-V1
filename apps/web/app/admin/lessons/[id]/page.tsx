@@ -1,12 +1,12 @@
-import { LessonEditor } from "../../../../components/admin/lesson-editor";
+import { LessonRedirect } from "../../../../components/admin/lesson-redirect";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ v?: string }> };
 
-const EditLessonPage = async ({ params, searchParams }: Props) => {
+/** The old address of the editor (FEAT-038 AC2). */
+const OldLessonPage = async ({ params, searchParams }: Props) => {
   const { id } = await params;
   const { v } = await searchParams;
-  const parsed = v === undefined ? NaN : Number(v);
-  return <LessonEditor lessonId={decodeURIComponent(id)} {...(Number.isInteger(parsed) && parsed > 0 ? { versionNumber: parsed } : {})} />;
+  return <LessonRedirect lessonId={decodeURIComponent(id)} version={v} />;
 };
 
-export default EditLessonPage;
+export default OldLessonPage;

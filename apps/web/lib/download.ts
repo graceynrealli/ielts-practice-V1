@@ -1,6 +1,6 @@
 /** Saves text as a file from the browser. */
-export const downloadText = (name: string, text: string): void => {
-  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+export const downloadText = (name: string, text: string, type = "application/json"): void => {
+  const url = URL.createObjectURL(new Blob([text], { type }));
   const link = document.createElement("a");
   link.href = url;
   link.download = name;

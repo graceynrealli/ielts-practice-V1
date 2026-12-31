@@ -5,3 +5,4 @@
 - [0004 Bảng từ vựng riêng làm nguồn dữ liệu game, chọn từ theo cấp độ](0004-vocabulary-data-for-games.md) - Accepted
 - [0005 Vẽ game trên mobile bằng Reanimated và Skia](0005-mobile-game-rendering.md) - Proposed
 - [0006 Đấu online thời gian thực bằng Socket.IO](0006-realtime-multiplayer.md) - Accepted
+- [0007 Khoá học, nhóm và vị trí xếp bài; thang cấp độ cấu hình được](0007-programs-and-placements.md) - Accepted

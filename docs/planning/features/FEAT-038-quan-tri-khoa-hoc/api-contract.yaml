@@ -1,0 +1,389 @@
+openapi: 3.0.3
+info:
+  title: FEAT-038 admin redesign and programs
+  version: "1.0.0"
+  description: |
+    Mọi đường dẫn /admin/* cần phiên đăng nhập; web gọi qua proxy /api/admin.
+    Lỗi dữ liệu: 400 {errors:[{path,message}]}. Người khác vừa sửa: 409 {message}. Thiếu quyền: 403.
+    Endpoint cũ không liệt kê ở đây giữ nguyên.
+    API người học (/roadmap, /lessons/{slug}, /course/*, /me/*) giữ nguyên hình dạng; quy tắc ở spec mục 7.
+
+paths:
+  /admin/programs:
+    get:
+      summary: "Mọi khoá kèm số bài (lesson.read_draft hoặc vocab.read)"
+      responses: { "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Program" } } } } } }
+    post:
+      summary: "program.manage"
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/ProgramCreate" } } } }
+      responses:
+        "201": { description: Program, content: { application/json: { schema: { $ref: "#/components/schemas/Program" } } } }
+        "400": { description: "trùng mã hoặc thang không tồn tại" }
+
+  /admin/programs/{programId}:
+    parameters: [{ $ref: "#/components/parameters/programId" }]
+    get:
+      summary: "Khoá và các nhóm"
+      responses:
+        "200": { description: ProgramDetail, content: { application/json: { schema: { $ref: "#/components/schemas/ProgramDetail" } } } }
+        "404": { description: none }
+    put:
+      summary: "program.manage. Không đổi id. Đổi thang bị từ chối khi còn vị trí có trình độ"
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/ProgramUpdate" } } } }
+      responses: { "200": { description: Program }, "400": { description: errors }, "409": { description: stale } }
+    delete:
+      summary: "program.manage. Khoá hệ thống hoặc còn bài: 409"
+      responses: { "204": { description: deleted }, "409": { description: "in_use | system" } }
+
+  /admin/programs/{programId}/groups:
+    parameters: [{ $ref: "#/components/parameters/programId" }]
+    put:
+      summary: "program.manage. Thay toàn bộ danh sách; thứ tự là thứ tự mảng"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rowVersion, groups]
+              additionalProperties: false
+              properties:
+                rowVersion: { type: integer, description: "của khoá" }
+                groups:
+                  type: array
+                  maxItems: 100
+                  items: { $ref: "#/components/schemas/GroupInput" }
+      responses:
+        "200": { description: ProgramDetail }
+        "400": { description: "trùng mã" }
+        "409": { description: "stale, hoặc bỏ nhóm còn bài (kèm unitCount)" }
+
+  /admin/programs/{programId}/units:
+    parameters: [{ $ref: "#/components/parameters/programId" }]
+    get:
+      summary: "Bài học (lesson.read_draft) và bài thẻ (vocab.read) của khoá; thiếu quyền loại nào thì không trả loại đó"
+      responses: { "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Unit" } } } } } }
+
+  /admin/programs/{programId}/groups/{groupId}/order:
+    parameters:
+      - { $ref: "#/components/parameters/programId" }
+      - { name: groupId, in: path, required: true, schema: { type: string, format: uuid } }
+    put:
+      summary: "Sắp thứ tự trong nhóm; quyền theo R3"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [units]
+              properties:
+                units: { type: array, items: { $ref: "#/components/schemas/UnitRef" } }
+      responses:
+        "204": { description: saved }
+        "409": { description: "danh sách không khớp các bài hiện có trong nhóm" }
+
+  /admin/units/{type}/{unitId}/placements:
+    parameters:
+      - { name: type, in: path, required: true, schema: { type: string, enum: [lesson, cards] } }
+      - { name: unitId, in: path, required: true, schema: { type: string } }
+    get:
+      summary: "Các vị trí của một bài"
+      responses: { "200": { description: "Placement[]" }, "404": { description: none } }
+    put:
+      summary: "Thay toàn bộ vị trí của một bài; quyền theo R3"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [placements]
+              properties:
+                placements: { type: array, maxItems: 20, items: { $ref: "#/components/schemas/PlacementInput" } }
+      responses:
+        "200": { description: "Placement[]" }
+        "400": { description: "trùng khoá, nhóm không thuộc khoá, trình độ ngoài thang" }
+
+  /admin/level-scales:
+    get: { summary: "Mọi thang và mức (đã đăng nhập admin)", responses: { "200": { description: "LevelScale[] (mỗi thang: id, name, rowVersion, levels[{code,name,unitCount}])" } } }
+    post:
+      summary: "program.manage"
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/LevelScaleInput" } } } }
+      responses: { "201": { description: LevelScale }, "400": { description: errors } }
+  /admin/level-scales/{scaleId}:
+    parameters: [{ name: scaleId, in: path, required: true, schema: { type: string } }]
+    put:
+      summary: "program.manage. Thay tên và danh sách mức"
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/LevelScaleInput" } } } }
+      responses: { "200": { description: LevelScale }, "409": { description: "stale, hoặc bỏ mức đang dùng (kèm unitCount)" } }
+
+  /admin/topics:
+    get: { summary: "vocab.read: chủ đề kèm số từ", responses: { "200": { description: "{rowVersion, topics: [{key, name, wordCount}]}" } } }
+    put:
+      summary: "program.manage. Thay toàn bộ; khoá chủ đề chỉ gồm a-z (client đang kiểm như vậy)"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rowVersion, topics]
+              properties:
+                rowVersion: { type: integer }
+                topics: { type: array, items: { $ref: "#/components/schemas/TopicInput" } }
+      responses: { "200": { description: "{rowVersion, topics}" }, "409": { description: "stale, hoặc bỏ chủ đề đang dùng" } }
+
+  /admin/lessons/import:
+    post:
+      summary: "Đang có; thêm trường tuỳ chọn placement cho bài tạo mới"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content]
+              properties:
+                content: { type: object }
+                expectedLatest: { type: integer, nullable: true }
+                placement: { $ref: "#/components/schemas/PlacementInput" }
+      responses: { "201": { description: VersionDto } }
+  /admin/lessons:
+    post:
+      summary: "Đang có; thêm placement tuỳ chọn"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content]
+              properties:
+                content: { type: object }
+                placement: { $ref: "#/components/schemas/PlacementInput" }
+      responses: { "201": { description: VersionDto } }
+
+  /admin/course/import:
+    post:
+      summary: "Đang có; thêm placement tuỳ chọn cho bài thẻ tạo mới. Có placement thì file.deck bỏ qua, server dùng bộ của nhóm (spec R12); deck.level thành tuỳ chọn"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [file, dryRun]
+              properties:
+                file: { type: object }
+                dryRun: { type: boolean }
+                placement: { $ref: "#/components/schemas/PlacementInput" }
+      responses: { "200": { description: CourseImportResult } }
+  /admin/course/lessons/{lessonId}/submit:
+    parameters: [{ name: lessonId, in: path, required: true, schema: { type: string } }]
+    post:
+      summary: "vocab.edit: bản nháp chuyển sang chờ duyệt"
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/RowVersion" } } } }
+      responses: { "200": { description: AdminCourseLessonRow }, "409": { description: "stale hoặc không có bản nháp" } }
+
+  /admin/vocab:
+    get:
+      summary: "Đang có; thêm bộ lọc program"
+      parameters:
+        - { name: program, in: query, schema: { type: string } }
+      responses: { "200": { description: "AdminVocabPage; mỗi từ thêm ipa, programIds, spellable" } }
+    post:
+      summary: "vocab.edit. Chỉ bắt buộc word và meaningVi"
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/VocabInput" } } } }
+      responses: { "201": { description: AdminVocabWord }, "409": { description: "từ đã có, kèm existingId" } }
+  /admin/vocab/{id}:
+    parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+    put:
+      summary: "Đang có; body là VocabInput không có word, thêm rowVersion"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [meaningVi, rowVersion]
+              properties:
+                rowVersion: { type: integer }
+                meaningVi: { type: string, maxLength: 80 }
+                pos: { type: string, nullable: true }
+                level: { type: string, nullable: true }
+                topic: { type: string, nullable: true }
+                exampleEn: { type: string, maxLength: 160 }
+                ipa: { type: string, maxLength: 80 }
+                programIds: { type: array, items: { type: string } }
+      responses: { "200": { description: AdminVocabWord }, "400": { description: errors }, "409": { description: conflict } }
+  /admin/vocab/{id}/publish:
+    parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+    post:
+      summary: "Đang có; 400 khi thiếu pos, level hoặc topic (cả ở submit và bulk publish: reason incomplete)"
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/RowVersion" } } } }
+      responses: { "200": { description: AdminVocabWord }, "400": { description: errors }, "409": { description: conflict } }
+  /admin/vocab/import:
+    post:
+      summary: "vocab.edit. Web đọc CSV rồi gửi các dòng"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rows, dryRun]
+              properties:
+                dryRun: { type: boolean }
+                programId: { type: string, nullable: true }
+                rows: { type: array, minItems: 1, maxItems: 500, items: { type: object, description: "VocabInput chưa kiểm" } }
+      responses:
+        "200":
+          description: OK
+          content: { application/json: { schema: { $ref: "#/components/schemas/VocabImportResult" } } }
+
+  /admin/users:
+    get:
+      summary: "Đang có; đổi từ mảng sang trang, thêm tìm và lọc"
+      parameters:
+        - { name: q, in: query, schema: { type: string, maxLength: 80 }, description: "khớp một phần tên hoặc email, không phân biệt hoa thường" }
+        - { name: roleId, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+      responses: { "200": { description: "{items: AdminUser[], total, page, pageSize: 25}" }, "400": { description: tham số sai } }
+  /admin/audit:
+    get:
+      summary: "Đang có; đổi cursor sang trang, thêm lọc và actorName"
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: action, in: query, schema: { type: string, maxLength: 40 }, description: "tiền tố, ví dụ lesson." }
+        - { name: q, in: query, schema: { type: string, maxLength: 80 }, description: "khớp một phần entityId" }
+        - { name: from, in: query, schema: { type: string, format: date }, description: "ngày theo giờ Việt Nam, tính cả ngày đó" }
+        - { name: to, in: query, schema: { type: string, format: date }, description: "như from" }
+      responses: { "200": { description: "{items: AuditEntry & {actorName: string|null}, total, page, pageSize: 25}" }, "400": { description: tham số sai } }
+
+components:
+  parameters:
+    programId: { name: programId, in: path, required: true, schema: { type: string } }
+  schemas:
+    Slug: { type: string, maxLength: 40, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$" }
+    RowVersion:
+      type: object
+      required: [rowVersion]
+      properties: { rowVersion: { type: integer } }
+    ProgramCreate:
+      type: object
+      required: [id, name, status]
+      additionalProperties: false
+      properties:
+        id: { $ref: "#/components/schemas/Slug" }
+        name: { type: string, minLength: 1, maxLength: 60 }
+        description: { type: string, maxLength: 300 }
+        levelScaleId: { type: string, nullable: true }
+        sortOrder: { type: integer, minimum: 1 }
+        status: { type: string, enum: [draft, open, hidden] }
+    ProgramUpdate:
+      type: object
+      required: [rowVersion, name, status]
+      additionalProperties: false
+      properties:
+        rowVersion: { type: integer }
+        name: { type: string, minLength: 1, maxLength: 60 }
+        description: { type: string, maxLength: 300 }
+        levelScaleId: { type: string, nullable: true }
+        sortOrder: { type: integer, minimum: 1 }
+        status: { type: string, enum: [draft, open, hidden] }
+    Program:
+      allOf:
+        - { $ref: "#/components/schemas/ProgramCreate" }
+        - type: object
+          properties:
+            system: { type: boolean }
+            unitCount: { type: integer }
+            rowVersion: { type: integer }
+    GroupInput:
+      type: object
+      required: [code, name]
+      properties:
+        id: { type: string, format: uuid, description: "bỏ trống khi thêm mới" }
+        code: { $ref: "#/components/schemas/Slug" }
+        name: { type: string, minLength: 1, maxLength: 60 }
+        description: { type: string, maxLength: 200 }
+    ProgramDetail:
+      allOf:
+        - { $ref: "#/components/schemas/Program" }
+        - type: object
+          properties:
+            groups:
+              type: array
+              items:
+                allOf:
+                  - { $ref: "#/components/schemas/GroupInput" }
+                  - { type: object, properties: { unitCount: { type: integer } } }
+    UnitRef:
+      type: object
+      required: [type, id]
+      properties:
+        type: { type: string, enum: [lesson, cards] }
+        id: { type: string }
+    Unit:
+      allOf:
+        - { $ref: "#/components/schemas/UnitRef" }
+        - type: object
+          properties:
+            title: { type: string }
+            groupId: { type: string, format: uuid }
+            levelCode: { type: string, nullable: true }
+            position: { type: integer }
+            status: { type: string, enum: [draft, in_review, published, published_with_draft, hidden, archived] }
+            rowVersion: { type: integer, nullable: true }
+    PlacementInput:
+      type: object
+      required: [programId, groupId]
+      properties:
+        programId: { type: string }
+        groupId: { type: string, format: uuid }
+        levelCode: { type: string, nullable: true }
+    LevelScaleInput:
+      type: object
+      required: [name, levels]
+      properties:
+        id: { type: string, description: "chỉ khi tạo" }
+        rowVersion: { type: integer, description: "bắt buộc khi sửa" }
+        name: { type: string, minLength: 1, maxLength: 60 }
+        levels:
+          type: array
+          minItems: 1
+          maxItems: 30
+          items:
+            type: object
+            required: [code, name]
+            properties:
+              code: { type: string, maxLength: 12 }
+              name: { type: string, maxLength: 60 }
+    TopicInput:
+      type: object
+      required: [key, name]
+      properties:
+        key: { type: string, pattern: "^[a-z]{1,30}$" }
+        name: { type: string, minLength: 1, maxLength: 40 }
+    VocabInput:
+      type: object
+      required: [word, meaningVi]
+      properties:
+        word: { type: string, pattern: "^[a-z]+([ '-][a-z]+)*$", maxLength: 40, description: "1-40 ký tự" }
+        meaningVi: { type: string, minLength: 1, maxLength: 80 }
+        pos: { type: string, nullable: true, enum: [n, v, adj, adv, pron, prep, conj, phrase] }
+        level: { type: string, nullable: true, enum: [A1, A2, B1, B2, C1, C2] }
+        topic: { type: string, nullable: true }
+        exampleEn: { type: string, maxLength: 160 }
+        ipa: { type: string, maxLength: 80 }
+        programIds: { type: array, items: { type: string } }
+    VocabImportResult:
+      type: object
+      properties:
+        rows:
+          type: array
+          items:
+            type: object
+            properties:
+              index: { type: integer }
+              word: { type: string }
+              action: { type: string, enum: [create, exists, duplicate_in_file, invalid] }
+              errors: { type: array, items: { type: object, properties: { path: { type: string }, message: { type: string } } } }
+        created: { type: integer }

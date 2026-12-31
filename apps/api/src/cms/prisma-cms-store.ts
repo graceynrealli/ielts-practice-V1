@@ -1,7 +1,41 @@
+import type { AuditSearch } from "./cms-store";
+import type { AdminUsersQuery } from "@ielts/shared";
 import { Injectable, OnModuleDestroy } from "@nestjs/common";
 import { Prisma, PrismaClient } from "@prisma/client";
-import { permissionSchema, versionStatusSchema, type Permission, type XpValues, type GameXpConfig } from "@ielts/shared";
+import { levelSchema, permissionSchema, versionStatusSchema, type Permission, type XpValues, type GameXpConfig } from "@ielts/shared";
 import type { AdminUserRow, AuditInput, AuditRow, CmsStore, GameConfigRow, LessonRow, RoleRow, GameXpConfigRow, VersionPatch, VersionRow, XpConfigRow } from "./cms-store";
+import { TRACKS, type LessonPlacement } from "../lessons/placements";
+
+/** Placements the learner's tabs are made of. */
+const tabPlacements = {
+  programId: { in: [...TRACKS] },
+  levelCode: { not: null },
+  group: { program: { levelScaleId: "cefr" } },
+} satisfies Prisma.ProgramUnitWhereInput;
+
+/** Moves a lesson in the tab programs; see `CmsStore.placeLesson`. */
+const place = async (tx: Prisma.TransactionClient, lessonId: string, { level, order, tracks }: Pick<LessonRow, "level" | "order" | "tracks">): Promise<void> => {
+  const rank = levelSchema.options.findIndex((option) => option === level);
+  // A level outside CEFR has no group to go to (only broken legacy data).
+  const placed = rank < 0 ? [] : TRACKS.filter((track) => tracks.includes(track));
+  await tx.programUnit.deleteMany({ where: { lessonId, programId: { in: TRACKS.filter((track) => !placed.includes(track)) } } });
+  for (const programId of placed) {
+    const found = await tx.programUnit.findUnique({ where: { programId_lessonId: { programId, lessonId } } });
+    // IELTS groups are skills, not levels, so a lesson keeps its group there whatever its level.
+    if (found && (programId === "ielts" || found.levelCode === level)) {
+      await tx.programUnit.update({ where: { id: found.id }, data: { levelCode: level, position: order } });
+      continue;
+    }
+    const code = programId === "ielts" ? "chung" : level.toLowerCase();
+    const group = await tx.programGroup.upsert({
+      where: { programId_code: { programId, code } },
+      create: { programId, code, name: programId === "ielts" ? "Chung" : level, sortOrder: rank + 1 },
+      update: {},
+    });
+    const data = { groupId: group.id, levelCode: level, position: order };
+    await tx.programUnit.upsert({ where: { programId_lessonId: { programId, lessonId } }, create: { programId, lessonId, ...data }, update: data });
+  }
+};
 
 type LessonDb = { id: string; slug: string; level: string; order: number; tracks: string[]; publishedNumber: number | null; archivedAt: Date | null };
 type VersionDb = { lessonId: string; number: number; status: string; content: Prisma.JsonValue; rowVersion: number; authorId: string | null; updatedAt: Date; publishedAt: Date | null };
@@ -49,7 +83,24 @@ export class PrismaCmsStore implements CmsStore, OnModuleDestroy {
     return l ? toLesson(l) : null;
   }
   async insertLesson(lesson: Omit<LessonRow, "publishedNumber" | "archived">): Promise<void> {
-    await this.db.lesson.create({ data: lesson });
+    await this.db.$transaction(async (tx) => {
+      await tx.lesson.create({ data: lesson });
+      await place(tx, lesson.id, lesson);
+    });
+  }
+  async placeLesson(id: string, at: Pick<LessonRow, "level" | "order" | "tracks">): Promise<void> {
+    await this.db.$transaction((tx) => place(tx, id, at));
+  }
+  async listPlacements(): Promise<LessonPlacement[]> {
+    const rows = await this.db.programUnit.findMany({
+      where: { lessonId: { not: null }, ...tabPlacements },
+      select: { lessonId: true, programId: true, levelCode: true, position: true },
+    });
+    return rows.flatMap((row) => {
+      const track = TRACKS.find((t) => t === row.programId);
+      const level = levelSchema.safeParse(row.levelCode);
+      return track && level.success && row.lessonId ? [{ lessonId: row.lessonId, track, level: level.data, position: row.position }] : [];
+    });
   }
   async updateLessonMeta(id: string, meta: Pick<LessonRow, "slug" | "level" | "order" | "tracks">): Promise<void> {
     await this.db.lesson.update({ where: { id }, data: meta });
@@ -112,10 +163,17 @@ export class PrismaCmsStore implements CmsStore, OnModuleDestroy {
   async publishedRevision(): Promise<string> {
     const lessons = await this.db.lesson.findMany({
       where: { archivedAt: null, publishedNumber: { not: null } },
-      select: { id: true, publishedNumber: true, versions: { where: { status: "published" }, select: { rowVersion: true } } },
+      select: {
+        id: true,
+        publishedNumber: true,
+        versions: { where: { status: "published" }, select: { rowVersion: true } },
+        placements: { where: tabPlacements, select: { programId: true, levelCode: true, position: true }, orderBy: { programId: "asc" } },
+      },
       orderBy: { id: "asc" },
     });
-    return lessons.map((l) => `${l.id}:${l.publishedNumber}:${l.versions[0]?.rowVersion}`).join();
+    return lessons
+      .map((l) => `${l.id}:${l.publishedNumber}:${l.versions[0]?.rowVersion}:${l.placements.map((p) => `${p.programId}@${p.levelCode}/${p.position}`).join("|")}`)
+      .join();
   }
 
   async listRoles(): Promise<RoleRow[]> {
@@ -143,6 +201,18 @@ export class PrismaCmsStore implements CmsStore, OnModuleDestroy {
   async listUsers(): Promise<AdminUserRow[]> {
     const users = await this.db.user.findMany({ include: { roles: true }, orderBy: { createdAt: "asc" } });
     return users.map((u) => ({ id: u.id, email: u.email, name: u.name, roleIds: u.roles.map((r) => r.roleId) }));
+  }
+  async searchUsers({ q, roleId, page }: AdminUsersQuery, pageSize: number) {
+    const contains = { contains: q, mode: "insensitive" as const };
+    const where = {
+      ...(q === "" ? {} : { OR: [{ name: contains }, { email: contains }] }),
+      ...(roleId ? { roles: { some: { roleId } } } : {}),
+    };
+    const [users, total] = await this.db.$transaction([
+      this.db.user.findMany({ where, include: { roles: true }, orderBy: [{ createdAt: "asc" }, { id: "asc" }], skip: (page - 1) * pageSize, take: pageSize }),
+      this.db.user.count({ where }),
+    ]);
+    return { items: users.map((u) => ({ id: u.id, email: u.email, name: u.name, roleIds: u.roles.map((r) => r.roleId) })), total };
   }
   async setUserRoles(userId: string, roleIds: string[]): Promise<void> {
     await this.db.$transaction([
@@ -213,6 +283,21 @@ export class PrismaCmsStore implements CmsStore, OnModuleDestroy {
     return written ? this.getGameXpConfig() : null;
   }
 
+  async searchAudit({ action, q, from, before, page }: AuditSearch, pageSize: number) {
+    const where = {
+      ...(action ? { action: { startsWith: action } } : {}),
+      ...(q ? { entityId: { contains: q, mode: "insensitive" as const } } : {}),
+      ...(from || before ? { createdAt: { ...(from ? { gte: from } : {}), ...(before ? { lt: before } : {}) } } : {}),
+    };
+    const [rows, total] = await this.db.$transaction([
+      this.db.auditLog.findMany({ where, orderBy: [{ createdAt: "desc" }, { id: "desc" }], skip: (page - 1) * pageSize, take: pageSize }),
+      this.db.auditLog.count({ where }),
+    ]);
+    const actorIds = [...new Set(rows.flatMap((r) => (r.actorId ? [r.actorId] : [])))];
+    const actors = await this.db.user.findMany({ where: { id: { in: actorIds } }, select: { id: true, name: true } });
+    const names = new Map(actors.map((u) => [u.id, u.name]));
+    return { items: rows.map((r) => ({ ...r, detail: toDetail(r.detail), actorName: (r.actorId && names.get(r.actorId)) || null })), total };
+  }
   async listAudit(limit: number, before?: Date): Promise<AuditRow[]> {
     const rows = await this.db.auditLog.findMany({
       where: before ? { createdAt: { lt: before } } : {},

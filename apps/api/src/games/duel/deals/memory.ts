@@ -28,6 +28,7 @@ export const memoryDealer = {
       rng: createRng(seed),
       minLength: RULES.minWordLength,
       maxLength: RULES.maxWordLength,
+      anyCharacters: true,
     });
     if (words.length < RULES.pairs) throw new ConflictException("Not enough words for this game yet");
     return {

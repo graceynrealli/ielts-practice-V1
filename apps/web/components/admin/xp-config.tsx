@@ -4,8 +4,9 @@ import { DIFFICULTIES, DIFFICULTY_LABEL, type Difficulty, type XpConfigAdmin } f
 import { useCallback, useEffect, useState } from "react";
 import { ApiError } from "@ielts/shared";
 import { adminApi, Conflict, UnexpectedResponse, ValidationFailed, xpConflictConfig } from "../../lib/admin-api";
-import { hasRowVersionError, isZero, parseXpForm, sameValues, serverFieldErrors, toFormText, type XpFieldErrors, type XpFormText } from "../../lib/xp-form";
+import { describeXpDetail, hasRowVersionError, isZero, parseXpForm, sameValues, serverFieldErrors, toFormText, type XpFieldErrors, type XpFormText } from "../../lib/xp-form";
 import { useCan } from "./admin-shell";
+import { ChangeSummary } from "./change-summary";
 
 type Load = { status: "loading" } | { status: "error"; forbidden: boolean } | { status: "ready"; config: XpConfigAdmin };
 
@@ -41,7 +42,6 @@ export const XpConfig = () => {
   if (load.status === "loading") {
     return (
       <div aria-busy="true" aria-label="Đang tải điểm XP">
-        <h1>Điểm XP</h1>
         <div className="adm-card">{DIFFICULTIES.map((d) => <div key={d} className="lv-skeleton" aria-hidden="true" />)}</div>
       </div>
     );
@@ -112,11 +112,12 @@ export const XpConfig = () => {
   const newer = conflict?.newer ?? null;
   const parsedForm = parseXpForm(text, config.rowVersion);
   const unchanged = parsedForm.ok && sameValues(config, parsedForm.body);
+  const changes = parsedForm.ok ? (describeXpDetail({ old: config, new: parsedForm.body }) ?? []) : [];
 
   return (
     <div>
-      <h1>Điểm XP</h1>
       <p className="muted">Điểm nhận được khi đạt một mức lần đầu của mỗi bài. Đổi giá trị chỉ áp dụng cho các lần đạt sau đó.</p>
+      <p>{`Đang dùng: ${DIFFICULTIES.map((d) => `${DIFFICULTY_LABEL[d]} ${config[d]}`).join(" · ")}`}</p>
       <form className="adm-card" noValidate onSubmit={(e) => { e.preventDefault(); void save(); }}>
         {DIFFICULTIES.map((d) => {
           const error = errors[d];
@@ -141,6 +142,7 @@ export const XpConfig = () => {
             </div>
           );
         })}
+        <ChangeSummary changes={changes} />
         <div className="adm-actions">
           <button type="submit" className="btn" disabled={busy}>{busy ? "Đang lưu…" : "Lưu"}</button>
           {saved && <span className="adm-ok" role="status">Đã lưu</span>}

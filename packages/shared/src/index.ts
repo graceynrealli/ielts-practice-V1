@@ -8,6 +8,7 @@ export * from "./practice";
 export * from "./fix-targets";
 export * from "./content-rules";
 export * from "./admin";
+export * from "./program";
 export * from "./lesson-transfer";
 export * from "./api";
 export * from "./merge";

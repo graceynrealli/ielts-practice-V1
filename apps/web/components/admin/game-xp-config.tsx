@@ -9,6 +9,7 @@ import {
 } from "../../lib/game-xp-form";
 import { hasRowVersionError } from "../../lib/xp-form";
 import { useCan } from "./admin-shell";
+import { ChangeSummary } from "./change-summary";
 import { SelectField } from "./fields";
 
 type Load = { status: "loading" } | { status: "error"; forbidden: boolean } | { status: "ready"; stored: GameXpConfigAdmin };
@@ -80,7 +81,7 @@ const RuleFields = ({ ruleKey, unit, rule, errors, onChange }: {
   );
 };
 
-/** The "XP trò chơi" part of `/admin/xp` (FEAT-032). Renders nothing without `xp.manage`. */
+/** The "XP trò chơi" screen, `/admin/xp/games` (FEAT-032, FEAT-038). Renders nothing without `xp.manage`. */
 export const GameXpConfig = () => {
   const allowed = useCan("xp.manage");
   const [load, setLoad] = useState<Load>({ status: "loading" });
@@ -117,7 +118,6 @@ export const GameXpConfig = () => {
   if (load.status === "error") {
     return (
       <div>
-        <h2>XP trò chơi</h2>
         <p className="empty" role="alert">{load.forbidden ? "Bạn chưa được cấp quyền xem XP trò chơi." : "Không tải được XP trò chơi."}</p>
         {!load.forbidden && <button type="button" className="btn" onClick={() => fetchConfig()}>Thử lại</button>}
       </div>
@@ -126,7 +126,6 @@ export const GameXpConfig = () => {
   if (load.status === "loading" || !text) {
     return (
       <div aria-busy="true" aria-label="Đang tải XP trò chơi">
-        <h2>XP trò chơi</h2>
         <div className="adm-card">{GAME_XP_GAMES.map((game) => <div key={game.id} className="lv-skeleton" aria-hidden="true" />)}</div>
       </div>
     );
@@ -187,11 +186,11 @@ export const GameXpConfig = () => {
 
   const newer = conflict?.newer ?? null;
   const parsed = parseGameXpForm(text, stored.rowVersion);
-  const unchanged = parsed.ok && describeGameXpChanges(stored.config, parsed.body.config).length === 0;
+  const changes = parsed.ok ? describeGameXpChanges(stored.config, parsed.body.config) : [];
+  const unchanged = parsed.ok && changes.length === 0;
 
   return (
     <div>
-      <h2>XP trò chơi</h2>
       <p className="muted">
         XP người học nhận khi chơi game. Thay đổi áp dụng cho ván kết thúc sau khi lưu (chậm nhất 30 giây), các ván đã chơi giữ nguyên.
       </p>
@@ -208,7 +207,7 @@ export const GameXpConfig = () => {
             </label>
           </div>
           {GAME_XP_GAMES.map((game) => (
-            <fieldset key={game.id} className="adm-card">
+            <fieldset key={game.id} className="adm-card adm-xp-game">
               <legend><strong>{game.label}</strong></legend>
               {game.rules.map((key) => (
                 <RuleFields
@@ -223,6 +222,7 @@ export const GameXpConfig = () => {
             </fieldset>
           ))}
         </fieldset>
+        <ChangeSummary changes={changes} />
         <div className="adm-actions">
           <button type="submit" className="btn" disabled={busy}>{busy ? "Đang lưu…" : "Lưu XP trò chơi"}</button>
           {saved && <span className="adm-ok" role="status">Đã lưu</span>}

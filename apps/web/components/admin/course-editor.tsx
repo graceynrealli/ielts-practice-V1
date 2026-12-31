@@ -14,7 +14,7 @@ import {
 } from "@ielts/shared";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { adminApi, ValidationFailed } from "../../lib/admin-api";
 import {
   deckIssues,
@@ -27,8 +27,9 @@ import {
   type CardDraft,
   type LessonDraft,
 } from "../../lib/course-draft";
-import { addLesson, createDeck, SaveRefused, updateLesson } from "../../lib/course-save";
+import { addLesson, addPlacedLesson, createDeck, SaveRefused, updateLesson } from "../../lib/course-save";
 import { move, removeAt, replaceAt } from "../../lib/lesson-draft";
+import { LoadFailed, useLoad } from "./load-state";
 import { useCan } from "./admin-shell";
 import { BlockTools, Card, Field, FieldErrors, FieldScope, IssuesProvider, NumberField, SelectField } from "./fields";
 
@@ -178,7 +179,7 @@ const LessonForm = ({ heading, initial, check, changedOutside = false, onSave, o
 
   return (
     <div className="adm-course-form">
-      <p><Link href={COURSE_PATH}>← Khoá từ vựng</Link></p>
+      <p><Link href={`${COURSE_PATH}/decks`}>← Bộ thẻ từ</Link></p>
       <h1>{heading}</h1>
       <p className="muted">Lưu chỉ tạo bản nháp. Người học thấy bài sau khi bạn xuất bản.</p>
       <IssuesProvider issues={issues}>
@@ -265,6 +266,43 @@ export const CourseNewLesson = ({ deckId }: { deckId: string }) => {
       initial={emptyLessonDraft}
       onSave={async (content) => router.replace(lessonPath(await addLesson(adminApi, deckId, content)))}
     />
+  );
+};
+
+/** A new card lesson added from a program's content page: the group chosen here decides its deck. */
+export const CourseNewPlacedLesson = ({ programId }: { programId: string }) => {
+  const canEdit = useCanWrite();
+  const router = useRouter();
+  const page = useLoad(useCallback(async () => {
+    const [program, scales] = await Promise.all([adminApi.program(programId), adminApi.levelScales()]);
+    return { program, levels: scales.find((s) => s.id === program.levelScaleId)?.levels ?? [] };
+  }, [programId]));
+  const [groupId, setGroupId] = useState("");
+  const [levelCode, setLevelCode] = useState("");
+
+  if (!canEdit) return <NoAccess />;
+  if (page.failed) return <LoadFailed what="khoá" onRetry={() => void page.reload()} />;
+  if (!page.data) return <p className="empty">Đang tải…</p>;
+  const { program, levels } = page.data;
+  if (program.groups.length === 0) return <p className="empty">Khoá chưa có nhóm nào. Thêm nhóm trong phần cài đặt khoá trước.</p>;
+  const group = program.groups.some((g) => g.id === groupId) ? groupId : (program.groups[0]?.id ?? "");
+  const level = levels.some((l) => l.code === levelCode) ? levelCode : (levels[0]?.code ?? "");
+  return (
+    <LessonForm
+      heading="Thêm bài thẻ"
+      initial={emptyLessonDraft}
+      changedOutside={groupId !== "" || levelCode !== ""}
+      onSave={async (content) => router.replace(lessonPath(await addPlacedLesson(adminApi, { programId, groupId: group, levelCode: level || null }, content)))}
+    >
+      <Card title={`Chỗ xếp trong ${program.name}`}>
+        <div className="adm-inline">
+          <SelectField label="Nhóm" name="placement.groupId" value={group} options={program.groups.map((g) => ({ value: g.id, label: g.name }))} onChange={setGroupId} />
+          {levels.length > 0 ? (
+            <SelectField label="Trình độ" name="placement.levelCode" value={level} options={levels.map((l) => ({ value: l.code, label: l.name }))} onChange={setLevelCode} />
+          ) : null}
+        </div>
+      </Card>
+    </LessonForm>
   );
 };
 

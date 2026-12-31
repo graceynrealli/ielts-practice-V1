@@ -24,7 +24,7 @@ describe("adminVocabQuerySchema", () => {
       .toEqual({ page: 2, pageSize: 10, unreviewed: false, level: "A2", topic: "food", status: "draft", q: "Me" });
   });
 
-  it.each([{ page: "0" }, { pageSize: "101" }, { level: "D1" }, { topic: "nope" }, { status: "x" }, { unreviewed: "yes" }, { q: "a".repeat(81) }])("refuses %o", (query) => {
+  it.each([{ page: "0" }, { pageSize: "101" }, { level: "D1" }, { topic: "No!" }, { status: "x" }, { unreviewed: "yes" }, { q: "a".repeat(81) }])("refuses %o", (query) => {
     expect(adminVocabQuerySchema.safeParse(query).success).toBe(false);
   });
 });

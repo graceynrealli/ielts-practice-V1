@@ -14,6 +14,6 @@ export const MEMORY_DUEL_RULES = {
   cols: 4,
   idleTurnsToEnd: 6,
   xpPerPair: 1,
-  minWordLength: 3,
-  maxWordLength: 9,
+  minWordLength: 1,
+  maxWordLength: 16,
 } as const;

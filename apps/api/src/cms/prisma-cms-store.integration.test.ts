@@ -14,6 +14,28 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaCmsStore (postgres)", () =>
     await users.onModuleDestroy();
   });
 
+  it("searches accounts by name or email ignoring case, one page at a time", async () => {
+    const email = `find-${id}@example.com`;
+    const user = await users.upsertUserByGoogle(`find-${id}`, email, "Tìm Thấy");
+    const byEmail = await store.searchUsers({ q: email.toUpperCase(), page: 1 }, 25);
+    expect(byEmail).toMatchObject({ total: 1, items: [{ id: user.id, email, roleIds: [] }] });
+    expect((await store.searchUsers({ q: "tìm thấy", page: 1 }, 25)).total).toBeGreaterThan(0);
+    expect((await store.searchUsers({ q: email, page: 2 }, 25)).items).toEqual([]);
+    expect((await store.searchUsers({ q: email, roleId: "none", page: 1 }, 25)).total).toBe(0);
+  });
+
+  it("searches the audit log and names the actor", async () => {
+    const actor = await users.upsertUserByGoogle(`audit-${id}`, `audit-${id}@example.com`, "Người Ghi");
+    const entityId = `Audit-${id}`;
+    await store.appendAudit({ actorId: actor.id, action: "lesson.publish", entity: "lesson", entityId });
+    const day = 24 * 60 * 60 * 1000;
+    const now = Date.now();
+    const found = await store.searchAudit({ action: "lesson.", q: entityId.toLowerCase(), from: new Date(now - day), before: new Date(now + day), page: 1 }, 25);
+    expect(found).toMatchObject({ total: 1, items: [{ entityId, actorName: "Người Ghi" }] });
+    expect((await store.searchAudit({ action: "vocab.", q: entityId, page: 1 }, 25)).total).toBe(0);
+    expect((await store.searchAudit({ action: "", q: entityId, before: new Date(now - day), page: 1 }, 25)).total).toBe(0);
+  });
+
   it("numbers versions, guards updates with rowVersion and publishes atomically", async () => {
     await store.insertLesson({ id, slug: id, level: "A1", order: 900, tracks: ["grammar"] });
     const v1 = await store.insertVersion({ lessonId: id, status: "draft", content: { title: "one" }, authorId: null });
@@ -38,6 +60,21 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaCmsStore (postgres)", () =>
     await store.setArchived(id, true);
     expect(await store.listPublished()).not.toContainEqual({ title: "two" });
     expect(await store.publishedRevision()).not.toContain(`${id}:`);
+  });
+
+  it("moves placements and changes the revision, keeping the IELTS group", async () => {
+    const lessonId = `${id}-placed`;
+    await store.insertLesson({ id: lessonId, slug: lessonId, level: "A1", order: 902, tracks: ["grammar", "ielts"] });
+    const version = await store.insertVersion({ lessonId, status: "draft", content: { title: "placed" }, authorId: null });
+    await store.publishVersion(lessonId, version.number, version.rowVersion, new Date());
+    const placed = async () => (await store.listPlacements()).filter((p) => p.lessonId === lessonId).sort((a, b) => a.track.localeCompare(b.track));
+    expect(await placed()).toMatchObject([{ track: "grammar", level: "A1", position: 902 }, { track: "ielts", level: "A1", position: 902 }]);
+
+    const before = await store.publishedRevision();
+    await store.placeLesson(lessonId, { level: "B2", order: 3, tracks: ["cefr", "ielts"] });
+    expect(await store.publishedRevision()).not.toBe(before);
+    expect(await placed()).toMatchObject([{ track: "cefr", level: "B2", position: 3 }, { track: "ielts", level: "B2", position: 3 }]);
+    await store.setArchived(lessonId, true);
   });
 
   it("rejects a duplicate slug", async () => {

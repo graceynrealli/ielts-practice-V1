@@ -1,3 +1,5 @@
+import type { AdminUsersQuery } from "@ielts/shared";
+import type { LessonPlacement } from "../lessons/placements";
 import type { Permission, VersionStatus, XpValues, GameXpConfig } from "@ielts/shared";
 
 export type LessonRow = {
@@ -40,6 +42,10 @@ export type GameXpConfigRow = { config: unknown; rowVersion: number; updatedBy: 
 
 export type VersionPatch = Partial<Pick<VersionRow, "status" | "content" | "publishedAt">>;
 
+export type NamedAuditRow = AuditRow & { actorName: string | null };
+/** `action` is a prefix and `q` a part of the object id, both "" for any; `from` is included, `before` is not. */
+export type AuditSearch = { action: string; q: string; from?: Date; before?: Date; page: number };
+
 /** Persistence for lessons, versions, roles and the audit log; business rules live in CmsService. */
 export type GameConfigRow = { game: string; style: string; updatedBy: string | null; updatedAt: Date };
 
@@ -49,10 +55,17 @@ export type CmsStore = {
   saveGameConfig(game: string, style: string, actorId: string, audit: AuditInput): Promise<GameConfigRow>;
   listLessons(): Promise<LessonRow[]>;
   getLesson(id: string): Promise<LessonRow | null>;
-  /** Fails if id or slug already exist. */
+  /** Fails if id or slug already exist. Also places the lesson as its level, order and tracks say. */
   insertLesson(lesson: Omit<LessonRow, "publishedNumber" | "archived">): Promise<void>;
   updateLessonMeta(id: string, meta: Pick<LessonRow, "slug" | "level" | "order" | "tracks">): Promise<void>;
   setArchived(id: string, archived: boolean): Promise<void>;
+  /**
+   * Puts the lesson in the programs of `tracks` at this level and position, and takes it out of the other tab programs.
+   * A group chosen for it is kept while its level stays the same. Placements in other programs are not touched.
+   */
+  placeLesson(id: string, at: Pick<LessonRow, "level" | "order" | "tracks">): Promise<void>;
+  /** Every lesson placement in the three tab programs that has a CEFR level. */
+  listPlacements(): Promise<LessonPlacement[]>;
 
   listVersions(lessonId: string): Promise<VersionRow[]>;
   getVersion(lessonId: string, number: number): Promise<VersionRow | null>;
@@ -76,6 +89,8 @@ export type CmsStore = {
   createRole(role: { key?: string; name: string; permissions: Permission[] }): Promise<RoleRow>;
   updateRole(id: string, role: { name: string; permissions: Permission[] }): Promise<RoleRow | null>;
   listUsers(): Promise<AdminUserRow[]>;
+  /** One page of accounts, oldest first; `q` matches name or email ignoring case. */
+  searchUsers(query: AdminUsersQuery, pageSize: number): Promise<{ items: AdminUserRow[]; total: number }>;
   setUserRoles(userId: string, roleIds: string[]): Promise<void>;
   addUserRole(userId: string, roleId: string): Promise<void>;
   permissionsOf(userId: string): Promise<Permission[]>;
@@ -94,6 +109,8 @@ export type CmsStore = {
   updateXpConfig(expected: number, values: XpValues, actorId: string, audit: AuditInput): Promise<XpConfigRow | null>;
   /** Newest first; `before` is an exclusive createdAt bound. */
   listAudit(limit: number, before?: Date): Promise<AuditRow[]>;
+  /** One page, newest first, with the name of who did it. */
+  searchAudit(search: AuditSearch, pageSize: number): Promise<{ items: NamedAuditRow[]; total: number }>;
 };
 
 export const CMS_STORE = Symbol("CMS_STORE");

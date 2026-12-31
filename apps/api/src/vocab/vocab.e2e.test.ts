@@ -22,7 +22,7 @@ const fakeGoogle = { verify: async (token: string) => profiles[token] ?? null };
 
 const word = (n: number, over: Partial<VocabRow>): VocabRow => ({
   id: `w${n}`, word: `word${n}`, pos: "n", meaningVi: "nghĩa", level: "A1", topic: "family",
-  exampleEn: "An example.", status: "published", reviewedBy: null, rowVersion: 1, updatedAt: new Date("2026-12-29T00:00:00Z"), ...over,
+  exampleEn: "An example.", status: "published", reviewedBy: null, rowVersion: 1, ipa: "", programIds: [], updatedAt: new Date("2026-12-29T00:00:00Z"), ...over,
 });
 
 describe("admin vocabulary api (read)", () => {
@@ -127,7 +127,7 @@ describe("admin vocabulary api (read)", () => {
     const res = await get("/admin/vocab/w1", token);
     expect(res.status).toBe(200);
     expect(res.body).toEqual({
-      id: "w1", word: "mother", pos: "n", meaningVi: "nghĩa", level: "A1", topic: "family", exampleEn: "An example.",
+      id: "w1", word: "mother", pos: "n", meaningVi: "nghĩa", level: "A1", topic: "family", exampleEn: "An example.", ipa: "", programIds: [], spellable: true,
       status: "published", reviewedBy: { id: reviewer.userId, name: "Minh" }, rowVersion: 1, updatedAt: "2026-12-29T00:00:00.000Z",
     });
     // A reviewer whose account is gone still counts as reviewed.

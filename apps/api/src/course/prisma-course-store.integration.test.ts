@@ -26,9 +26,13 @@ describe.skipIf(!process.env["DATABASE_URL"])("vocabulary course (postgres)", ()
     await course.saveDrafts(deck, false, [{ id, order: 1, content }], "tester");
     expect(await course.getLesson(id)).toMatchObject({ draft: content, published: null, draftCards: 4, rowVersion: 1 });
     expect(await course.change(id, 9, "publish", "tester")).toBeNull();
-    expect(await course.change(id, 1, "publish", "tester")).toMatchObject({ publishedCards: 4, draftCards: null, version: 1, rowVersion: 2 });
+    expect(await course.change(id, 1, "submit", "tester")).toMatchObject({ inReview: true, rowVersion: 2 });
+    await course.saveDrafts(deck, false, [{ id, order: 1, content }], "tester");
+    expect(await course.getLesson(id)).toMatchObject({ inReview: false, rowVersion: 3 });
+    expect(await course.change(id, 3, "submit", "tester")).toMatchObject({ inReview: true });
+    expect(await course.change(id, 4, "publish", "tester")).toMatchObject({ inReview: false, publishedCards: 4, draftCards: null, version: 1, rowVersion: 5 });
     expect(await course.getLesson(id)).toMatchObject({ draft: null, published: content });
-    expect(await course.change(id, 2, "hide", "tester")).toMatchObject({ hidden: true, version: 1 });
+    expect(await course.change(id, 5, "hide", "tester")).toMatchObject({ hidden: true, version: 1 });
     expect((await course.getDeck(deckId))?.lessons).toHaveLength(1);
   });
 

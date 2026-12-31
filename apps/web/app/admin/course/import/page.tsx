@@ -1,7 +1,6 @@
-import { CourseImport } from "../../../../components/admin/course-import";
+import { redirect } from "next/navigation";
 
-export const metadata = { title: "Nhập bộ từ" };
+/** Lessons and decks are imported on one screen now (FEAT-038 AC16). */
+const OldDeckImportPage = () => redirect("/admin/courses/cefr/import");
 
-const CourseImportPage = () => <CourseImport />;
-
-export default CourseImportPage;
+export default OldDeckImportPage;

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { adminApi } from "../../lib/admin-api";
 import { MemoryBack, MemoryBoard } from "../games/memory-board";
 import { useCan } from "./admin-shell";
+import { PageHeader } from "./page-header";
 
 const SAMPLE: MemoryCard[] = [1, 2, 3].map((n) => ({ cardId: `sample-${n}`, wordId: `sample-${n}`, side: "word", text: "house" }));
 
@@ -36,6 +37,8 @@ export const GameConfig = () => {
   const [load, setLoad] = useState<Load>({ status: "loading" });
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  /** The style picked but not applied yet. */
+  const [picked, setPicked] = useState<MemoryStyle | null>(null);
 
   const fetchConfig = useCallback(() => {
     setLoad({ status: "loading" });
@@ -57,11 +60,15 @@ export const GameConfig = () => {
     );
   }
 
-  const choose = async (style: MemoryStyle): Promise<void> => {
+  const current = load.config.style;
+  const selected = picked ?? current;
+
+  const save = async (style: MemoryStyle): Promise<void> => {
     setBusy(true);
     setMessage(null);
     try {
       setLoad({ status: "ready", config: await adminApi.saveMemoryConfig(style) });
+      setPicked(null);
       setMessage("Đã lưu. Ván mới sẽ dùng kiểu này.");
     } catch {
       setMessage("Không lưu được. Kiểm tra mạng rồi thử lại.");
@@ -72,15 +79,15 @@ export const GameConfig = () => {
 
   return (
     <div>
-      <h1>Game</h1>
-      <p className="muted">Chọn kiểu màn chơi Lật thẻ. Áp dụng cho web và app, từ ván mới tiếp theo.</p>
+      <PageHeader route="/admin/games" title="Kiểu thẻ game" purpose="Kiểu màn chơi Lật thẻ trên web và app, áp dụng từ ván mới tiếp theo." />
       <fieldset className="adm-card" disabled={busy}>
         <legend>Kiểu thẻ Lật thẻ</legend>
         {MEMORY_STYLES.map((style) => (
           <label key={style} className="adm-card">
             <span className="adm-card-head">
               <strong>{MEMORY_STYLE_INFO[style].label}</strong>
-              <input type="radio" name="memory-style" checked={load.config.style === style} onChange={() => void choose(style)} />
+              {style === current ? <span className="adm-status adm-published">Đang dùng</span> : null}
+              <input type="radio" name="memory-style" checked={selected === style} onChange={() => { setPicked(style); setMessage(null); }} />
             </span>
             <span className="muted">{MEMORY_STYLE_INFO[style].hint}</span>
             <Sample style={style} />
@@ -88,6 +95,9 @@ export const GameConfig = () => {
         ))}
       </fieldset>
       {message && <p role="status">{message}</p>}
+      <div className="adm-actions">
+        <button type="button" className="btn" disabled={busy || selected === current} onClick={() => void save(selected)}>Áp dụng</button>
+      </div>
     </div>
   );
 };

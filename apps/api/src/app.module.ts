@@ -43,10 +43,14 @@ import { GameXpConfigService } from "./xp/game-xp-config.service";
 import { XpController } from "./xp/xp.controller";
 import { PrismaStore } from "./store/prisma-store";
 import { PrismaVocabStore } from "./vocab/prisma-vocab-store";
-import { VocabController } from "./vocab/vocab.controller";
+import { TopicsController, VocabController } from "./vocab/vocab.controller";
 import { VocabService } from "./vocab/vocab.service";
 import { VOCAB_STORE } from "./vocab/vocab-store";
 import { STORE } from "./store/store";
+import { PrismaProgramStore } from "./programs/prisma-program-store";
+import { PROGRAM_STORE } from "./programs/program-store";
+import { ProgramsController } from "./programs/programs.controller";
+import { ProgramsService } from "./programs/programs.service";
 
 @Module({
   imports: [
@@ -59,7 +63,7 @@ import { STORE } from "./store/store";
       }),
     }),
   ],
-  controllers: [HealthController, AuthController, LessonsController, MeController, AdminController, XpController, GamesController, BanChuController, DuelController, VocabController, CourseController, MeCourseController, AdminCourseController],
+  controllers: [HealthController, AuthController, LessonsController, MeController, AdminController, XpController, GamesController, BanChuController, DuelController, VocabController, CourseController, MeCourseController, AdminCourseController, ProgramsController, TopicsController],
   providers: [
     AuthService,
     LessonsService,
@@ -72,6 +76,7 @@ import { STORE } from "./store/store";
     GhepChuService,
     VocabService,
     CourseService,
+    ProgramsService,
     RoomsService,
     MatchService,
     MatchRecordService,
@@ -90,6 +95,7 @@ import { STORE } from "./store/store";
     { provide: DUEL_STORE, useClass: PrismaDuelStore },
     { provide: VOCAB_STORE, useClass: PrismaVocabStore },
     { provide: COURSE_STORE, useClass: PrismaCourseStore },
+    { provide: PROGRAM_STORE, useClass: PrismaProgramStore },
     {
       provide: GOOGLE_VERIFIER,
       inject: [APP_CONFIG],
