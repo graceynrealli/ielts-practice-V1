@@ -83,9 +83,8 @@ export const SoundIcon = () => <Stroke d="M4 10h4l5-4v12l-5-4H4zM17 9a4 4 0 0 1 
 export const GridIcon = () => <Stroke d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />;
 export const LogoutIcon = () => <Stroke d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9" />;
 export const BackIcon = () => <Stroke d="M15 5l-7 7 7 7" />;
-
-export const LockIcon = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-  </svg>
-);
+export const LockIcon = () => <Stroke d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3" />;
+export const CardsIcon = () => <Stroke d="M8 4h11v13H8zM5 7v13h11" />;
+export const PenIcon = () => <Stroke d="M4 6h9M4 11h7M4 16h5M14 19l6-6-2-2-6 6v2z" />;
+export const HeadphonesIcon = () => <Stroke d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H4zM17 14h3v6h-3z" />;
+export const MicIcon = () => <Stroke d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM6 11a6 6 0 0 0 12 0M12 17v4" />;
