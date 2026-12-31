@@ -5,7 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { adminApi } from "../../lib/admin-api";
-import { ADMIN_LOGIN_PATH } from "../../lib/gate";
+import { ADMIN_HOME_PATH, ADMIN_LOGIN_PATH } from "../../lib/gate";
+import { fetchSession } from "../../lib/session";
+import { LogoutControl } from "../logout-control";
 import "./admin.css";
 
 const PermissionsContext = createContext<readonly Permission[]>([]);
@@ -16,15 +18,60 @@ export const useCan = (permission: Permission): boolean => hasPermission(usePerm
 
 type LoadState = { status: "loading" } | { status: "signed-out" } | { status: "ready"; permissions: Permission[] } | { status: "error" };
 
-const NAV: readonly { href: string; label: string; needs: Permission }[] = [
-  { href: "/admin", label: "Bài học", needs: "lesson.read_draft" },
-  { href: "/admin/people", label: "Người dùng và quyền", needs: "user.manage" },
-  { href: "/admin/xp", label: "Điểm XP", needs: "xp.manage" },
-  { href: "/admin/games", label: "Game", needs: "game.manage" },
-  { href: "/admin/vocab", label: "Từ vựng", needs: "vocab.read" },
-  { href: "/admin/course", label: "Khoá từ vựng", needs: "vocab.read" },
-  { href: "/admin/audit", label: "Nhật ký", needs: "audit.read" },
+type NavItem = { href: string; label: string; needs: Permission; also?: readonly string[] };
+const NAV: readonly { id: string; label: string; items: readonly NavItem[] }[] = [
+  {
+    id: "content",
+    label: "Nội dung",
+    items: [
+      { href: ADMIN_HOME_PATH, label: "Bài học", needs: "lesson.read_draft", also: ["/admin/lessons"] },
+      { href: "/admin/vocab", label: "Kho từ cho game", needs: "vocab.read" },
+      { href: "/admin/course", label: "Khoá từ vựng", needs: "vocab.read" },
+    ],
+  },
+  {
+    id: "rewards",
+    label: "Game & thưởng",
+    items: [
+      { href: "/admin/xp", label: "Điểm XP", needs: "xp.manage" },
+      { href: "/admin/games", label: "Kiểu thẻ game", needs: "game.manage" },
+    ],
+  },
+  {
+    id: "system",
+    label: "Hệ thống",
+    items: [
+      { href: "/admin/people", label: "Người dùng và quyền", needs: "user.manage" },
+      { href: "/admin/audit", label: "Nhật ký", needs: "audit.read" },
+    ],
+  },
 ];
+
+const under = (path: string, root: string): boolean => path === root || path.startsWith(`${root}/`);
+/** The home page owns only itself and its listed sections; every other item owns its whole subtree. */
+const isActive = ({ href, also = [] }: NavItem, path: string): boolean =>
+  (href === ADMIN_HOME_PATH ? path === href : under(path, href)) || also.some((root) => under(path, root));
+
+/** Who is signed in, with a way out and back to the learner site (the learner header is hidden here). */
+const Account = () => {
+  const [name, setName] = useState<string | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fetchSession()
+      .then((me) => alive && setName(me ? (me.name ?? me.email) : null))
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return (
+    <div className="adm-account">
+      {name ? <p>{name}</p> : null}
+      <Link href="/">Về trang học</Link>
+      <LogoutControl className="adm-logout" />
+    </div>
+  );
+};
 
 export const AdminShell = ({ children }: { children: ReactNode }) => {
   const [state, setState] = useState<LoadState>({ status: "loading" });
@@ -49,30 +96,41 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
   }, [isLoginPage]);
 
   if (isLoginPage) return <>{children}</>;
-  if (state.status === "loading") return <p className="empty">Đang tải…</p>;
+  if (state.status === "loading") return <p className="empty adm-gate">Đang tải…</p>;
   if (state.status === "signed-out") {
     return (
-      <p className="empty">
+      <p className="empty adm-gate">
         Phiên đăng nhập đã hết. <Link href={ADMIN_LOGIN_PATH}>Đăng nhập lại</Link>
       </p>
     );
   }
-  if (state.status === "error") return <p className="empty">Không tải được quyền của bạn. Thử tải lại trang.</p>;
-  if (state.permissions.length === 0) return <p className="empty">Bạn chưa được cấp quyền vào trang quản trị. Nhờ quản trị viên gán vai trò cho bạn.</p>;
+  if (state.status === "error") return <p className="empty adm-gate">Không tải được quyền của bạn. Thử tải lại trang.</p>;
+  if (state.permissions.length === 0) return <p className="empty adm-gate">Bạn chưa được cấp quyền vào trang quản trị. Nhờ quản trị viên gán vai trò cho bạn.</p>;
 
-  const visible = NAV.filter((item) => hasPermission(state.permissions, item.needs));
+  const groups = NAV.map((group) => ({ ...group, items: group.items.filter((item) => hasPermission(state.permissions, item.needs)) })).filter(
+    (group) => group.items.length > 0,
+  );
   return (
     <PermissionsContext.Provider value={state.permissions}>
       <div className="adm">
         <nav className="adm-nav" aria-label="Quản trị">
-          {visible.map((item) => {
-            const active = item.href === "/admin" ? pathname === "/admin" || pathname.startsWith("/admin/lessons") : pathname.startsWith(item.href);
-            return (
-              <Link key={item.href} href={item.href} className={active ? "adm-nav-on" : ""} aria-current={active ? "page" : undefined}>
-                {item.label}
-              </Link>
-            );
-          })}
+          <p className="adm-brand">IELTS · Quản trị</p>
+          {groups.map((group) => (
+            <div key={group.id} className="adm-group" role="group" aria-labelledby={`adm-group-${group.id}`}>
+              <p id={`adm-group-${group.id}`} className="adm-group-title">
+                {group.label}
+              </p>
+              {group.items.map((item) => {
+                const active = isActive(item, pathname);
+                return (
+                  <Link key={item.href} href={item.href} className={active ? "adm-nav-on" : ""} aria-current={active ? "page" : undefined}>
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
+          <Account />
         </nav>
         <div className="adm-main">{children}</div>
       </div>

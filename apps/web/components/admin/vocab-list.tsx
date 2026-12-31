@@ -24,6 +24,7 @@ import {
   type VocabListFilter,
 } from "../../lib/vocab-list";
 import { useCan } from "./admin-shell";
+import { PageHeader } from "./page-header";
 
 const SEARCH_DELAY_MS = 300;
 const MAX_SEARCH_LENGTH = 80;
@@ -122,10 +123,12 @@ export const VocabList = () => {
 
   return (
     <div className="adm-vocab">
-      <div className="adm-bar">
-        <h1>Từ vựng</h1>
-        {canEdit && <Link className="btn btn-small" href="/admin/vocab/new">+ Thêm từ</Link>}
-      </div>
+      <PageHeader
+        route="/admin/vocab"
+        title="Kho từ cho game"
+        purpose="Từ dùng trong các trò chơi từ vựng."
+        actions={canEdit ? <Link className="btn" href="/admin/vocab/new">+ Thêm từ</Link> : null}
+      />
       {data && (
         <ul className="adm-vocab-totals" aria-label="Số từ đang đăng theo cấp">
           {VOCAB_LEVELS.map((level) => (

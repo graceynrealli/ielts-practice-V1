@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { adminApi, Conflict } from "../../lib/admin-api";
 import { downloadText } from "../../lib/download";
 import { useCan } from "./admin-shell";
+import { PageHeader } from "./page-header";
 
 export const CourseList = () => {
   const canRead = useCan("vocab.read");
@@ -49,15 +50,19 @@ export const CourseList = () => {
 
   return (
     <div>
-      <div className="adm-bar">
-        <h1>Khoá từ vựng</h1>
-        {canEdit ? (
-          <div>
-            <Link className="btn btn-sun" href="/admin/course/new">Thêm bộ</Link>{" "}
-            <Link className="btn" href="/admin/course/import">Nhập file</Link>
-          </div>
-        ) : null}
-      </div>
+      <PageHeader
+        route="/admin/course"
+        title="Khoá từ vựng"
+        purpose="Bộ thẻ từ theo trình độ trong lộ trình."
+        actions={
+          canEdit ? (
+            <>
+              <Link className="btn btn-secondary" href="/admin/course/import">Nhập file</Link>
+              <Link className="btn" href="/admin/course/new">Thêm bộ</Link>
+            </>
+          ) : null
+        }
+      />
       {error ? <p className="adm-error" role="alert">{error}</p> : null}
       {decks === null ? <p className="empty">Đang tải…</p> : null}
       {decks?.length === 0 ? <p className="empty">Chưa có bộ từ nào. Bấm “Thêm bộ” để soạn bằng tay, hoặc “Nhập file”.</p> : null}

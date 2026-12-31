@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { adminApi, type LessonSummary } from "../../lib/admin-api";
 import { neverPublished } from "../../lib/lesson-transfer";
 import { useCan } from "./admin-shell";
+import { PageHeader } from "./page-header";
 import { ExportDialog } from "./export-dialog";
 import { downloadLessons } from "./lesson-download";
 
@@ -67,15 +68,19 @@ export const LessonList = () => {
 
   return (
     <div>
-      <div className="adm-bar">
-        <h1>Bài học</h1>
-        {canEdit && (
-          <div className="adm-actions">
-            <Link href="/admin/lessons/import" className="btn btn-secondary">Nhập từ file</Link>
-            <Link href="/admin/lessons/new" className="btn">+ Tạo bài mới</Link>
-          </div>
-        )}
-      </div>
+      <PageHeader
+        route="/admin"
+        title="Bài học"
+        purpose="Soạn, gửi duyệt và xuất bản bài học."
+        actions={
+          canEdit ? (
+            <>
+              <Link href="/admin/lessons/import" className="btn btn-secondary">Nhập từ file</Link>
+              <Link href="/admin/lessons/new" className="btn">+ Tạo bài mới</Link>
+            </>
+          ) : null
+        }
+      />
       <div className="adm-filters">
         <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Tìm theo tên hoặc mã bài…" aria-label="Tìm bài" />
         {(["all", "A1", "A2", "draft", "in_review"] as const).map((f) => (
