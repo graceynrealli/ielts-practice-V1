@@ -5,6 +5,7 @@ description: Triển khai app - preview cho PR, production khi merge vào main (
 ## Quy tắc
 - **Preview:** mở PR, workflow `deploy-web.yml` tự đăng bản preview Vercel. API chưa có preview riêng.
 - **Production:** chỉ khi merge vào `main`; `deploy-web.yml` (Vercel) và `deploy-api.yml` (Fly.io, sau test, môi trường `production`). Không deploy production bằng tay; hook `guard-deploy.sh` chặn `vercel --prod`, `fly deploy`.
+- API chạy đúng **một** máy Fly (`--ha=false`, 512MB, Singapore) để nằm trong 5 USD/tháng của gói Free; database là Neon, không dùng Fly Managed Postgres. Chi tiết: `docs/deploy.md` Phần 2.
 - Không ghi secret vào repo. Đặt qua secrets của GitHub/Vercel/Fly.
 
 ## Việc Claude làm

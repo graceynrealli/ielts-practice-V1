@@ -1,6 +1,7 @@
 #!/bin/sh
-# Container start for hosts without a separate migration step (Render Free; see render.yaml).
+# Production container start (Fly.io: apps/api/fly.toml; Render: render.yaml).
 # Applies pending Prisma migrations (a no-op when up to date), syncs lesson files into the database, then starts the API.
+# On Fly the migration already ran as release_command, so it is a no-op here.
 # Kept as a script with a space-free path because Render did not run a quoted `sh -c "..."` dockerCommand.
 set -e
 pnpm --filter @ielts/api db:migrate

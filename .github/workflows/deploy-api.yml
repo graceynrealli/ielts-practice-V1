@@ -1,10 +1,30 @@
 name: Deploy API (Fly.io)
 on:
   pull_request:
-    paths: ['apps/api/**', 'packages/shared/**']
+    paths:
+      - 'apps/api/**'
+      - 'packages/shared/**'
+      - 'content/lessons/**'
+      - 'content/vocab/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'tsconfig.base.json'
+      - '.dockerignore'
+      - '.github/workflows/deploy-api.yml'
   push:
     branches: [main]
-    paths: ['apps/api/**', 'packages/shared/**']
+    paths:
+      - 'apps/api/**'
+      - 'packages/shared/**'
+      - 'content/lessons/**'
+      - 'content/vocab/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'tsconfig.base.json'
+      - '.dockerignore'
+      - '.github/workflows/deploy-api.yml'
 concurrency:
   group: deploy-api-${{ github.ref }}
   cancel-in-progress: false
@@ -42,6 +62,6 @@ jobs:
       - uses: superfly/flyctl-actions/setup-flyctl@master
         if: steps.gate.outputs.go == 'true'
       - if: steps.gate.outputs.go == 'true'
-        run: flyctl deploy --remote-only --config apps/api/fly.toml --dockerfile apps/api/Dockerfile
+        run: flyctl deploy --remote-only --ha=false --config apps/api/fly.toml --dockerfile apps/api/Dockerfile
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}

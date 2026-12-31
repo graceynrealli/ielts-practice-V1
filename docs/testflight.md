@@ -16,7 +16,7 @@ Dành cho người có tài khoản Apple Developer. Không cần máy Mac: EAS 
 - [ ] Tài khoản Apple Developer còn hạn. Vào <https://appstoreconnect.apple.com> và chấp nhận hết thỏa thuận đang chờ.
 - [ ] Tài khoản Expo miễn phí (<https://expo.dev/signup>).
 - [ ] iPhone cài app **TestFlight**.
-- [ ] Địa chỉ API production (dạng `https://....onrender.com`, xem [deploy.md](deploy.md)). Mở `<địa chỉ>/health` thấy trả lời là được.
+- [ ] Địa chỉ API production (dạng `https://ielts-api.fly.dev`, xem [deploy.md](deploy.md)). Mở `<địa chỉ>/health` thấy trả lời là được.
 - [ ] Xem lại **bundle identifier** `com.graceynrealli.ieltspractice` (mục 2). Muốn đổi thì đổi trước lần nộp đầu, sau đó gần như không đổi được.
 
 ## 2. Cấu hình trong repo (đã có sẵn)
@@ -34,7 +34,7 @@ Dành cho người có tài khoản Apple Developer. Không cần máy Mac: EAS 
 Không có bước này thì người thử cài được app nhưng **không đăng nhập được**, nên không chơi game được.
 
 1. Vào Google Cloud Console, tạo OAuth client loại **iOS** với đúng bundle identifier ở mục 2 (xem [setup-google-oauth.md](setup-google-oauth.md) mục 4).
-2. Thêm client id đó vào biến `GOOGLE_CLIENT_ID` của API trên Render (nhiều giá trị cách nhau dấu phẩy) rồi triển khai lại API.
+2. Thêm client id đó vào biến `GOOGLE_CLIENT_ID` của API trên Fly (`fly secrets set`, nhiều giá trị cách nhau dấu phẩy); Fly tự khởi động lại API.
 3. Nếu màn hình đồng ý của Google đang ở chế độ **Testing**, thêm email từng người thử vào danh sách test users.
 
 Đăng nhập Google của app này chưa từng được thử trên iPhone thật. Lỗi ở bước đăng nhập là khả năng cao nhất trong cả quy trình.
@@ -107,7 +107,7 @@ Chạy lại lệnh ở mục 5. Số build tự tăng. Đổi `version` trong `
 | "No suitable application records" hoặc lỗi bundle id | Bundle id trong `app.json` trùng với app trên App Store Connect |
 | Nộp bị từ chối vì icon | Icon 1024x1024, PNG, không có kênh trong suốt |
 | "Missing Compliance" | Thiếu `usesNonExemptEncryption` (mục 2) |
-| App mở được nhưng không tải dữ liệu | `EXPO_PUBLIC_API_URL` của môi trường production; phải là `https`. API Render gói miễn phí ngủ nên lần gọi đầu chậm |
+| App mở được nhưng không tải dữ liệu | `EXPO_PUBLIC_API_URL` của môi trường production; phải là `https`. Database Neon ngủ khi rảnh nên lần gọi đầu có thể chậm |
 | Nút Google báo chưa cấu hình | Thiếu `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` lúc build; khai xong phải build lại |
 | Đăng nhập Google xong API trả lỗi | `GOOGLE_CLIENT_ID` của API chưa có client id iOS |
 | Không thấy email mời | Kiểm đúng Apple ID của tester; người thử bên ngoài chỉ nhận sau khi build được duyệt |
