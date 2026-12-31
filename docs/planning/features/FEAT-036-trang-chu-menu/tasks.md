@@ -157,3 +157,10 @@ it.each([["/", "Trang chủ"], ["/roadmap", "Lộ trình"], ["/lessons/a1", "L�
 - [ ] Chạy web với API và DB ở máy, kiểm AC1-AC5, AC8 ở 1280, 440, 390, 360, 320px; chụp ảnh Trang chủ và menu.
 - [ ] App trên simulator hoặc điện thoại: AC1-AC7, thêm cỡ chữ hệ thống lớn nhất. Không có thiết bị thì ghi rõ là chưa kiểm.
 - [ ] Ghi kết quả vào cuối file này; chạy skill `pre-pr-check` trước mỗi PR.
+
+## Nghiệm thu (31/12/2026)
+
+- Test: shared 1193, api 391 (66 bỏ qua), web 674, mobile 469, đều qua. Đóng gói Android (`expo export`) thành công. ESLint sạch trên các file đã sửa (`pnpm lint` toàn repo còn lỗi sẵn có).
+- Web (Chrome headless, API và Postgres tạm ở máy): AC2 đạt; AC4, AC5, AC8 đạt khi đo ở 1280, 440, 390, 360, 320px; chưa đăng nhập vào `/` thì sang `/welcome`; bài học, ván game, Cài đặt không có thanh đáy.
+- **Chưa xem ảnh chụp bằng mắt** (công cụ đọc ảnh lỗi kết nối), nên bố cục và màu chưa được kiểm.
+- **Chưa chạy app trên thiết bị hay simulator**: thanh tab nổi, cỡ chữ lớn, quay về Lộ trình sau bài học mới chỉ kiểm bằng test.
