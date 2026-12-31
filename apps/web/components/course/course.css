@@ -1,6 +1,6 @@
 /* Vocabulary course (FEAT-031). */
 .course-page { display: grid; gap: 14px; width: 100%; max-width: 560px; margin: 0 auto; justify-items: stretch; }
-.course-page > .back, .course-page > .chip { justify-self: start; }
+.course-page > .chip { justify-self: start; }
 .course-list { list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; }
 .course-row { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; color: var(--ink); text-decoration: none; }
 .course-row > span { display: grid; }
@@ -8,7 +8,7 @@
 .course-locked { opacity: .55; }
 .course-lock { font-weight: 800; color: var(--muted); }
 .course-card { justify-items: center; text-align: center; min-height: 300px; align-content: center; }
-.course-word { font-size: 2rem; font-weight: 900; }
+.course-word { font-size: clamp(2rem, 11vw, 3.1rem); font-weight: 900; line-height: 1.2; overflow-wrap: anywhere; }
 .course-examples { list-style: none; display: grid; gap: 10px; width: 100%; margin: 0; padding: 12px; background: var(--sun-soft); border-radius: var(--radius-md); }
 .course-examples li { display: grid; }
 .course-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -92,3 +92,31 @@ button.course-node { cursor: pointer; }
 .course-seg { display: flex; gap: 4px; padding: 4px; background: var(--sky-soft); border-radius: var(--radius-md); }
 .course-seg button { flex: 1; min-height: 44px; font: inherit; font-weight: 900; color: var(--muted); background: transparent; border: 2px solid transparent; border-radius: 14px; cursor: pointer; }
 .course-seg button[aria-pressed="true"] { color: var(--sky-dark); background: var(--card); border-color: var(--line); }
+
+/* Card study and the screens after it (FEAT-035). */
+.course-bar-title { flex: 1; min-width: 0; font-weight: 900; line-height: 1.3; }
+.course-note { padding: 10px 14px; background: var(--sky-soft); border-radius: var(--radius-md); }
+.course-center { text-align: center; }
+/* Two edges below the card make it look like a pile. The card grows with its text. */
+.course-stack { position: relative; display: grid; padding-bottom: 20px; }
+.course-stack::before, .course-stack::after { content: ""; position: absolute; height: 40px; border-radius: 0 0 26px 26px; }
+.course-stack::before { left: 24px; right: 24px; bottom: 0; background: #d5ead9; }
+.course-stack::after { left: 12px; right: 12px; bottom: 10px; background: #c4e2cc; }
+.course-flash { position: relative; z-index: 1; grid-template-rows: auto 1fr; min-height: min(440px, 52dvh); padding: 18px; }
+.course-flash-top { display: flex; justify-content: space-between; align-items: center; min-height: 56px; font-weight: 900; color: var(--muted); }
+.course-speak { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; color: var(--sky-dark); background: var(--sky-soft); border: 0; border-radius: 999px; cursor: pointer; }
+.course-speak svg { width: 26px; height: 26px; }
+.course-flash-body { display: grid; gap: 8px; align-content: center; justify-items: center; text-align: center; }
+.course-flash-body .course-examples { text-align: left; }
+.course-pos { padding: 1px 12px; font-size: .85rem; font-weight: 900; color: var(--green-ink); background: var(--mint-soft); border-radius: 999px; }
+.course-done { display: grid; gap: 18px; justify-items: center; text-align: center; }
+.course-done svg { overflow: visible; }
+.course-done > .btn { justify-self: stretch; }
+.course-stat { display: grid; justify-self: stretch; padding: 18px 8px; border-radius: var(--radius-lg); }
+.course-stat strong { font-size: 2.2rem; font-weight: 900; }
+.course-stat-sun { background: var(--sun-soft); }
+.course-stat-sky { background: var(--sky-soft); }
+.course-link { min-height: var(--min-tap); padding: 0 16px; font: inherit; font-weight: 900; color: var(--sky-dark); background: transparent; border: 0; cursor: pointer; }
+.course-picker { gap: 16px; }
+.course-picker .course-seg button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.course-passed { display: inline-grid; width: 16px; height: 16px; color: var(--sun-dark); }

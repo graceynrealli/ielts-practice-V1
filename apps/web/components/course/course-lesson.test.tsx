@@ -1,0 +1,109 @@
+// @vitest-environment jsdom
+import type { CourseCard, CourseDeck, CourseLesson } from "@ielts/shared";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { CourseLessonScreen } from "./course-lesson";
+
+let search = "";
+vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams(search) }));
+const api = { loadCourseProgress: vi.fn(), saveCourseCards: vi.fn(), saveCourseQuiz: vi.fn() };
+vi.mock("../../lib/course-client", () => ({
+  loadCourseProgress: () => api.loadCourseProgress(),
+  saveCourseCards: (...args: unknown[]) => api.saveCourseCards(...args),
+  saveCourseQuiz: (...args: unknown[]) => api.saveCourseQuiz(...args),
+}));
+vi.mock("../../lib/speak", () => ({ speak: vi.fn() }));
+vi.mock("../../lib/use-activity", () => ({ reportTotalXp: vi.fn() }));
+
+const card = (word: string, meaningVi: string): CourseCard => ({ word, pos: "noun", ipa: "kæt", meaningVi, examples: [{ en: `A ${word}.`, vi: meaningVi }] });
+const cards = [card("cat", "mèo"), card("dog", "chó"), card("hen", "gà"), card("pig", "lợn")];
+const lesson = (order: number, over: CourseCard[] = cards): CourseLesson => ({
+  id: `d-${order}`, deckId: "d", deckTitle: "Bộ A1", order, title: "Con vật", version: 1, cards: over,
+});
+const deck: CourseDeck = {
+  id: "d", level: "A1", title: "Bộ A1", order: 1, lessonCount: 2, cardCount: 8,
+  lessons: [1, 2].map((order) => ({ id: `d-${order}`, order, title: "Con vật", cardCount: 4 })),
+};
+const open = (query: string, order = 1, over?: CourseCard[]) => {
+  search = query;
+  return render(<CourseLessonScreen lesson={lesson(order, over)} deck={deck} />);
+};
+const click = (name: string | RegExp) => fireEvent.click(screen.getByRole("button", { name }));
+const flipAll = () => {
+  for (let i = 0; i < cards.length; i += 1) {
+    click(/Lật thẻ/);
+    if (i < cards.length - 1) click("Sau");
+  }
+};
+
+beforeEach(() => {
+  api.loadCourseProgress.mockResolvedValue({ status: "ok", data: [] });
+});
+afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+});
+
+describe("CourseLessonScreen", () => {
+  it("offers the study choices without a mode, also for a quiz that is still locked", async () => {
+    open("mode=quiz");
+    expect(await screen.findByRole("heading", { name: "Bài 1 · Con vật" })).toBeTruthy();
+    expect(screen.getByText("Xem hết thẻ để mở Bài tập")).toBeTruthy();
+  });
+
+  it("does not let a locked lesson be studied by its address", async () => {
+    open("mode=cards", 2);
+    expect(await screen.findByText("Bài này chưa mở")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Về đường học" }).getAttribute("href")).toBe("/course/d");
+  });
+
+  it("shows the meaning first when studying in reverse", async () => {
+    open("mode=cards&dir=reverse");
+    expect(await screen.findByText("mèo")).toBeTruthy();
+    expect(screen.queryByText("cat")).toBeNull();
+    expect(screen.queryByRole("button", { name: /Nghe/ })).toBeNull();
+  });
+
+  it("finishes the lesson once every card is turned, and shows the XP", async () => {
+    api.saveCourseCards.mockResolvedValue({ status: "ok", data: { xpAwarded: 10, totalXp: 95 } });
+    open("mode=cards");
+    await screen.findByText("cat");
+    expect(screen.queryByRole("button", { name: "Hoàn tất bài" })).toBeNull();
+    flipAll();
+    click("Hoàn tất bài");
+    expect(await screen.findByText("+10 XP")).toBeTruthy();
+    expect(api.saveCourseCards).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("link", { name: "Về lộ trình" }).getAttribute("href")).toBe("/course/d");
+    click("Xem lại thẻ");
+    expect(screen.getByText("Đã mở 0/4 thẻ")).toBeTruthy();
+  });
+
+  it("keeps the finished screen and offers to save again after a failure", async () => {
+    api.saveCourseCards.mockResolvedValueOnce({ status: "failed" }).mockResolvedValue({ status: "ok", data: { xpAwarded: 10, totalXp: 95 } });
+    open("mode=cards");
+    await screen.findByText("cat");
+    flipAll();
+    click("Hoàn tất bài");
+    expect(screen.queryByRole("button", { name: "Luyện tập" })).toBeNull();
+    fireEvent.click(await screen.findByRole("button", { name: "Thử lại" }));
+    expect(await screen.findByRole("button", { name: "Luyện tập" })).toBeTruthy();
+  });
+
+  it("shows a long note and all examples of a card", async () => {
+    const long: CourseCard = { ...card("cat", "mèo"), noteVi: "ghi ".repeat(100).trim(), examples: [1, 2, 3].map((n) => ({ en: `Example ${n}.`, vi: `Ví dụ ${n}.` })) };
+    open("mode=cards", 1, [long, ...cards.slice(1)]);
+    await screen.findByText("cat");
+    click(/Lật thẻ/);
+    expect(screen.getByText(long.noteVi as string)).toBeTruthy();
+    expect(screen.getByText("Example 3.")).toBeTruthy();
+  });
+
+  it("starts the quiz at the chosen difficulty", async () => {
+    api.loadCourseProgress.mockResolvedValue({ status: "ok", data: [{ lessonId: "d-1", cardsDone: true, passed: [] }] });
+    open("mode=quiz");
+    expect(await screen.findByRole("heading", { name: "Chọn độ khó" })).toBeTruthy();
+    click("Khó");
+    click("Bắt đầu bài tập");
+    expect(screen.getByText("Khó · 1/4")).toBeTruthy();
+  });
+});
