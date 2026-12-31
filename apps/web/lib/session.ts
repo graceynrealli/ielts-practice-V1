@@ -84,7 +84,10 @@ const SESSION_SHARE_MS = 30_000;
 const requestSession = async (): Promise<Me | null> => {
   const res = await fetch("/api/session", { credentials: "same-origin", cache: "no-store" });
   if (res.status === 401) {
+    const wasSignedIn = readHint();
     storeHint(false);
+    // It ran out between two pages: nothing reloads to notice, so tell SessionGuard.
+    if (wasSignedIn && !MOCK_ENABLED) window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
     return null;
   }
   if (!res.ok) throw new ApiError(res.status, `session responded ${res.status}`);

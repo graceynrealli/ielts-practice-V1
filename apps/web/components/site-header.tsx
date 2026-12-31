@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { isPublicPath } from "../lib/gate";
+import { AppLink } from "./app-link";
 import { AuthMenu } from "./auth-menu";
 import { GearIcon, LeafIcon } from "./icons";
 import { HeaderStats } from "./header-stats";
@@ -17,18 +18,18 @@ export const SiteHeader = () => {
   return (
     <header className={path.startsWith("/course/") ? "site-header site-header-focus" : "site-header"}>
       <div className="site-header-in">
-        <a href="/" className="site-title">
+        <AppLink href="/" className="site-title">
           <span className="brand-tile" aria-hidden="true"><LeafIcon /></span>
           <span>IELTS Practice</span>
-        </a>
+        </AppLink>
         {minimal ? null : (
           <>
             <MainNav />
             <div className="header-right">
               <HeaderStats />
-              <a href="/settings" className="icon-link" aria-label="Cài đặt" aria-current={path.startsWith("/settings") ? "page" : undefined}>
+              <AppLink href="/settings" className="icon-link" aria-label="Cài đặt" aria-current={path.startsWith("/settings") ? "page" : undefined}>
                 <GearIcon />
-              </a>
+              </AppLink>
               <AuthMenu />
             </div>
           </>

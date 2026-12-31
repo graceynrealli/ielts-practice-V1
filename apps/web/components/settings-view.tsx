@@ -6,6 +6,7 @@ import { ChevronRightIcon, ShieldIcon } from "./icons";
 import { updateSettings, useSettings } from "../lib/settings";
 import { readVibration, vibrate, writeVibration } from "../lib/haptics";
 import { playSound, preloadSounds } from "../lib/sound";
+import { AppLink } from "./app-link";
 import { AccountSection } from "./account-section";
 
 const Switch = ({ on, label, onToggle }: { on: boolean; label: string; onToggle: () => void }) => (
@@ -104,16 +105,16 @@ export const SettingsView = () => {
           <Switch on={animated} label="Hiệu ứng chuyển động" onToggle={() => updateSettings({ motion: animated ? "off" : "on" })} />
         </div>
       </section>
-      <a href="/privacy" className="card settings-link">
+      <AppLink href="/privacy" className="card settings-link">
         <span className="settings-ico" aria-hidden="true"><ShieldIcon /></span>
         <span className="settings-title">Chính sách quyền riêng tư</span>
         <span className="settings-chev" aria-hidden="true"><ChevronRightIcon /></span>
-      </a>
-      <a href="/data-sources" className="card settings-link">
+      </AppLink>
+      <AppLink href="/data-sources" className="card settings-link">
         <span className="settings-ico" aria-hidden="true"><ShieldIcon /></span>
         <span className="settings-title">Nguồn dữ liệu</span>
         <span className="settings-chev" aria-hidden="true"><ChevronRightIcon /></span>
-      </a>
+      </AppLink>
       <AccountSection />
     </div>
   );

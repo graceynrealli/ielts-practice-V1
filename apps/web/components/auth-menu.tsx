@@ -1,6 +1,7 @@
 "use client";
 
 import type { Me } from "@ielts/shared";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { syncAccount } from "../lib/account-sync";
 import { mergeNotice } from "../lib/merge-guest";
@@ -15,6 +16,10 @@ import { LogoutControl } from "./logout-control";
 export const AuthMenu = () => {
   const [user, setUser] = useState<Me | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const path = usePathname();
+
+  // The header stays across pages, so the notice is dropped when the learner moves on.
+  useEffect(() => setNotice(null), [path]);
 
   // AC12/AC13: merge guest data into the account; a failure keeps it and the next open tries again.
   const merge = useCallback(async (me: Me) => {

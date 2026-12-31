@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { AdminLink } from "./admin/admin-link";
+import { AppLink } from "./app-link";
 import { GamepadIcon, HomeIcon, PathIcon, PersonIcon } from "./icons";
 
 const under = (path: string, root: string): boolean => path === root || path.startsWith(`${root}/`);
@@ -25,10 +26,10 @@ export const MainNav = () => {
       {ITEMS.map(({ href, label, Icon, owns }) => {
         const on = owns(path);
         return (
-          <a key={href} href={href} className={on ? "pillnav on" : "pillnav"} aria-current={on ? "page" : undefined}>
+          <AppLink key={href} href={href} className={on ? "pillnav on" : "pillnav"} aria-current={on ? "page" : undefined}>
             <Icon />
             <span>{label}</span>
-          </a>
+          </AppLink>
         );
       })}
       <AdminLink active={path.startsWith("/admin")} />
