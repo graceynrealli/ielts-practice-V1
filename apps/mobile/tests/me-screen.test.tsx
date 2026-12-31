@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import type { Roadmap } from "@ielts/shared";
 import MeScreen from "../app/(tabs)/me";
-import RoadmapScreen from "../app/(tabs)/index";
+import RoadmapScreen from "../app/(tabs)/roadmap";
 import { api } from "../lib/api";
 import * as session from "../lib/session";
 import { GUEST_KEY } from "../lib/local-store";

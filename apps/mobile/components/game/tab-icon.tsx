@@ -1,10 +1,10 @@
 import { StyleSheet, View } from "react-native";
 import { game } from "../theme";
-import { CardsIcon, HomeIcon, UserIcon } from "./icons";
+import { CardsIcon, HomeIcon, PathIcon, UserIcon } from "./icons";
 
 export const TAB_ICON_BOX = { width: 56, height: 28 } as const;
 const GLYPH_SIZE = 24;
-const GLYPHS = { home: HomeIcon, user: UserIcon, cards: CardsIcon } as const;
+const GLYPHS = { home: HomeIcon, user: UserIcon, cards: CardsIcon, path: PathIcon } as const;
 
 /** Bottom-tab icon: in colour when its tab is focused, grey otherwise. */
 export function TabIcon({ name, focused }: { name: keyof typeof GLYPHS; focused: boolean }) {

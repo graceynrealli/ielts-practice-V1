@@ -22,7 +22,7 @@ const isGray = (hex: string) => hex.slice(1, 3) === hex.slice(3, 5) && hex.slice
 const frameStyle = () => StyleSheet.flatten(screen.getByTestId("tab-icon-box", { includeHiddenElements: true }).props.style);
 
 describe("TabIcon", () => {
-  it.each(["home", "user"] as const)("paints the %s icon in colour only when its tab is focused", async (name) => {
+  it.each(["home", "path", "cards", "user"] as const)("paints the %s icon in colour only when its tab is focused", async (name) => {
     const view = await render(<TabIcon name={name} focused />);
     expect(paintedColors().every(isGray)).toBe(false);
     await view.rerender(<TabIcon name={name} focused={false} />);
