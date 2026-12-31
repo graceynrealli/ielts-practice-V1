@@ -4,6 +4,7 @@ import { computeStreak, guestXpByDifficulty, HISTORY_LIMIT, VN_TZ_OFFSET_MINUTES
 import { useEffect, useSyncExternalStore } from "react";
 import { readGuest } from "./local-store";
 import { cacheTotalXp, readCachedTotalXp } from "./xp-total";
+import { forgetMyData } from "./me-cache";
 import { PROGRESS_CHANGED_EVENT } from "./merge-guest";
 import { fetchAttempts, fetchStats, isSignedIn } from "./session";
 
@@ -120,8 +121,11 @@ const store = createActivityStore(async () => {
 export const reportTotalXp = (totalXp: number): void => {
   if (store.getState().ready) store.patch({ totalXp });
 };
-/** Loads the numbers again. Asked during a load, it loads once more afterwards. */
-export const refreshActivity = (): void => void store.refresh();
+/** Something changed: loads the numbers again. Asked during a load, it loads once more afterwards. */
+export const refreshActivity = (): void => {
+  forgetMyData();
+  void store.refresh();
+};
 
 let wired = false;
 

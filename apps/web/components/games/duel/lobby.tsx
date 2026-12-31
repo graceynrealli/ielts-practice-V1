@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { createRoom, duelErrorText, isAlreadyInRoom, joinRoom, lastRoom, normalizeCode } from "../../../lib/games/duel-client";
 import { DUEL_INFO } from "./info";
 import { DUEL_UIS, SHOWABLE_GAMES } from "./registry";
+import { AppLink } from "../../app-link";
 
 export const Lobby = ({ game, invitedCode, onRoom }: { game: DuelGame; invitedCode: string; onRoom: (ref: DuelRoomRef) => void }) => {
   const ui = DUEL_UIS[game]!;
@@ -59,7 +60,7 @@ export const Lobby = ({ game, invitedCode, onRoom }: { game: DuelGame; invitedCo
       <div className="gc-column">
         <div className="gc-hud">
           <span className="gc-grow" />
-          <a className="gc-pill gc-close" href={DUEL_INFO[game].exitPath} aria-label="Thoát">✕</a>
+          <AppLink className="gc-pill gc-close" href={DUEL_INFO[game].exitPath} aria-label="Thoát">✕</AppLink>
         </div>
         <div className="gc-title">
           <h1>{ui.title}</h1>
