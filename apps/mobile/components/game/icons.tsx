@@ -69,3 +69,22 @@ export function CardsIcon({ size, gray }: IconProps) {
     </View>
   );
 }
+
+/** A winding path between two stops, for the roadmap tab. */
+export function PathIcon({ size, gray }: IconProps) {
+  const k = size / GRID;
+  const paint = gray ? toGray : keepColor;
+  const road = (left: number, top: number, width: number, height: number) => <View style={[block(k, left, top, width, height, paint(game.lineDark)), { borderRadius: 3 * k }]} />;
+  const stop = (left: number, top: number, color: string) => <View style={[block(k, left, top, 14, 14, paint(color)), { borderRadius: 7 * k }]} />;
+  return (
+    <View style={{ width: size, height: size }}>
+      {road(14, 35, 22, 6)}
+      {road(30, 21, 6, 20)}
+      {road(12, 21, 24, 6)}
+      {road(12, 7, 6, 20)}
+      {road(12, 7, 22, 6)}
+      {stop(4, 31, game.mint)}
+      {stop(30, 3, game.red)}
+    </View>
+  );
+}

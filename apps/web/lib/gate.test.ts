@@ -24,10 +24,10 @@ describe("gateRedirect (AC1-AC3)", () => {
     expect(gateRedirect("/welcome", false)).toBeNull();
     expect(gateRedirect("/privacy", false)).toBeNull();
   });
-  it("lets a signed-in visitor through and sends /welcome to the roadmap", () => {
+  it("lets a signed-in visitor through and sends /welcome home", () => {
     expect(gateRedirect("/roadmap", true)).toBeNull();
     expect(gateRedirect("/privacy", true)).toBeNull();
-    expect(gateRedirect("/welcome", true)).toBe("/roadmap");
+    expect(gateRedirect("/welcome", true)).toBe("/");
   });
 });
 
@@ -55,8 +55,8 @@ describe("invite link through the sign-in (FEAT-024)", () => {
   });
   it("never follows any other address", () => {
     for (const next of ["https://evil.example", "//evil.example", "/admin", "/games/ghepchu/duelx?code=K7M2QX", "/games/ghepchu/duel/../../../admin"]) {
-      expect(returnPath(`?next=${encodeURIComponent(next)}`)).toBe("/roadmap");
+      expect(returnPath(`?next=${encodeURIComponent(next)}`)).toBe("/");
     }
-    expect(returnPath("")).toBe("/roadmap");
+    expect(returnPath("")).toBe("/");
   });
 });

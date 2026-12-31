@@ -94,7 +94,7 @@ describe("practice by difficulty", () => {
       if (!last) await fireEvent.press(screen.getByLabelText("Bắt đầu"));
     }
     await fireEvent.press(await screen.findByLabelText("Bài tiếp theo"));
-    expect(mockDismissTo).toHaveBeenCalledWith("/");
+    expect(mockDismissTo).toHaveBeenCalledWith("/roadmap");
     expect(mockPush).toHaveBeenCalledWith({ pathname: "/lessons/[slug]", params: { slug: "y" } });
     expect(mockReplace).not.toHaveBeenCalled();
   });

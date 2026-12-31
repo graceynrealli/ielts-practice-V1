@@ -110,7 +110,7 @@ export default function LessonScreen() {
               <GameButton
                 small
                 label={view.nextLabel ?? "Về lộ trình"}
-                onPress={view.nextLabel === null ? () => router.replace("/") : () => go(stepper.next)}
+                onPress={view.nextLabel === null ? () => router.replace("/roadmap") : () => go(stepper.next)}
               />
             )}
           </View>

@@ -59,7 +59,7 @@ export default function LevelPickerScreen() {
         {lesson.state.status === "ready" && !data && (
           <>
             <MessageView title="Không tìm thấy bài này." />
-            <GameButton label="Về lộ trình" onPress={() => router.dismissTo("/")} />
+            <GameButton label="Về lộ trình" onPress={() => router.dismissTo("/roadmap")} />
           </>
         )}
         {(lesson.state.status === "loading" || (data && cards === null)) && (

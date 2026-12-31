@@ -22,7 +22,7 @@ export const ADMIN_LOGIN_PATH = "/admin/login";
 export const ADMIN_HOME_PATH = "/admin";
 
 const isAdminPath = (pathname: string): boolean => pathname === ADMIN_HOME_PATH || pathname.startsWith(`${ADMIN_HOME_PATH}/`);
-export const HOME_PATH = "/roadmap";
+export const HOME_PATH = "/";
 
 export const isPublicPath = (pathname: string): boolean =>
   PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));

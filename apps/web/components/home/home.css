@@ -1,0 +1,23 @@
+/* Trang chủ (FEAT-036): one column on a phone, the mascot beside "Học tiếp" from 640px. */
+.home { display: grid; gap: 14px; width: 100%; max-width: 920px; margin: 0 auto; }
+.home > * { min-width: 0; }
+.home-hello { margin: 0; font-size: 1.5rem; font-weight: 900; line-height: 1.25; overflow-wrap: anywhere; }
+.home-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.home-top > * { min-width: 0; }
+.home-top .me-continue { align-content: center; }
+.home-top .me-continue b { overflow-wrap: anywhere; }
+.home-hero { display: grid; place-items: end center; min-height: 200px; overflow: hidden; background: radial-gradient(120% 55% at 50% 108%, var(--mint-soft) 60%, transparent 61%), var(--sky-soft); border: 2px solid #c4def8; border-radius: var(--radius-lg); }
+.home-hero svg { max-width: 100%; }
+.home-more { display: grid; gap: 10px; }
+.home-more h2 { margin: 0; font-size: 1.15rem; font-weight: 900; }
+.home-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.home-tiles li { display: grid; }
+.home-tile { display: grid; align-content: start; gap: 4px; padding: 14px; color: var(--ink); text-decoration: none; border-radius: var(--radius-lg); }
+.home-tile[data-tone="sky"] { background: var(--sky-soft); }
+.home-tile[data-tone="sun"] { background: var(--sun-soft); }
+.home-tile > span:last-child { font-size: .85rem; line-height: 1.35; color: var(--muted); }
+.home-tile-ico { display: grid; place-items: center; width: 44px; height: 44px; background: var(--card); border-radius: 14px; }
+.home-tile-ico svg { width: 26px; height: 26px; }
+.home-tile[data-tone="sky"] .home-tile-ico { color: var(--sky-dark); }
+.home-tile[data-tone="sun"] .home-tile-ico { color: var(--amber-ink); }
+@media (min-width: 640px) { .home-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

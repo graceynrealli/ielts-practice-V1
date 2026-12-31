@@ -89,3 +89,7 @@ export const PenIcon = () => <Stroke d="M4 6h9M4 11h7M4 16h5M14 19l6-6-2-2-6 6v2
 export const HeadphonesIcon = () => <Stroke d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H4zM17 14h3v6h-3z" />;
 export const MicIcon = () => <Stroke d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM6 11a6 6 0 0 0 12 0M12 17v4" />;
 export const CloseIcon = () => <Stroke d="M6 6l12 12M18 6L6 18" />;
+export const HomeIcon = () => <Stroke d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" />;
+export const PathIcon = () => <Stroke d="M6 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18 8a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM8.500 18.500H16a3.500 3.500 0 0 0 0-7H8a3.500 3.500 0 0 1 0-7h7.500" />;
+export const GamepadIcon = () => <Stroke d="M7 7h10a5.500 5.500 0 0 1 0 11H7A5.500 5.500 0 0 1 7 7zM7 10.500v4M5 12.500h4M16 11.500h.01M18.500 14h.01" />;
+export const PersonIcon = () => <Stroke d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.400 3.600-7 8-7s8 2.600 8 7" />;

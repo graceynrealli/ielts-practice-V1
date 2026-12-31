@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import type { Roadmap } from "@ielts/shared";
 import { api } from "../lib/api";
-import RoadmapScreen from "../app/(tabs)/index";
+import RoadmapScreen from "../app/(tabs)/roadmap";
 import MeScreen from "../app/(tabs)/me";
 
 jest.mock("../lib/api", () => ({ api: { getRoadmap: jest.fn(), getLesson: jest.fn(), getProgress: jest.fn().mockResolvedValue([]), getAttempts: jest.fn().mockResolvedValue([]), getStats: jest.fn().mockResolvedValue({ currentStreakDays: 0, longestStreakDays: 0 }) } }));

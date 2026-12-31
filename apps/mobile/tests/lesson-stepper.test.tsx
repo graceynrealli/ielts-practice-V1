@@ -71,7 +71,7 @@ describe("lesson stepper", () => {
     const button = screen.getByLabelText("Về lộ trình");
     expect(button.props.accessibilityState.disabled).toBeFalsy();
     await fireEvent.press(button);
-    expect(mockReplace).toHaveBeenCalledWith("/");
+    expect(mockReplace).toHaveBeenCalledWith("/roadmap");
   });
 
   it("keeps the lesson title outside the scrolling content", async () => {

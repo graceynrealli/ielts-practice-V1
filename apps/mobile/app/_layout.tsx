@@ -15,7 +15,7 @@ export default function RootLayout() {
     <CustomFontContext.Provider value={useCustom}>
       <SessionProvider>
         <StatusBar style="dark" />
-        <Stack screenOptions={{ headerShown: false }} />
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: game.bg } }} />
       </SessionProvider>
     </CustomFontContext.Provider>
   );
