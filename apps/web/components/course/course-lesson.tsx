@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { saveCourseCards } from "../../lib/course-client";
-import { reportTotalXp } from "../../lib/use-activity";
+import { refreshActivity, reportTotalXp } from "../../lib/use-activity";
 import { CardsDone } from "./cards-done";
 import { CardsScreen } from "./cards-screen";
 import { DifficultyPicker } from "./difficulty-picker";
@@ -55,7 +55,10 @@ const LessonStudy = ({ lesson, deck, mode, reversed }: { lesson: CourseLesson; d
     const result = await saveCourseCards(lesson.id, lesson.version);
     // Signed out nothing is stored, but the quiz still opens for this visit.
     if (result.status === "ok" || result.status === "signed-out") setFinished(true);
-    if (result.status === "ok") reportTotalXp(result.data.totalXp);
+    if (result.status === "ok") {
+      reportTotalXp(result.data.totalXp);
+      refreshActivity(); // streak and counts
+    }
     setCardsSave(result.status === "ok" ? { status: "saved", xp: result.data.xpAwarded } : { status: result.status });
   };
 

@@ -105,6 +105,15 @@ const forgetSession = (): void => {
 /** The signed-in user, or null for a guest. Throws only when the server cannot be reached. One request serves every caller for 30 s. */
 export const fetchSession = (): Promise<Me | null> => sharedSession();
 
+/** Calls `onSignedOut` when another tab of this browser ends the session. Returns the unsubscribe. */
+export const onSignedOutElsewhere = (onSignedOut: () => void): (() => void) => {
+  const listener = (event: StorageEvent) => {
+    if (event.key === HINT_KEY && event.newValue === null) onSignedOut();
+  };
+  window.addEventListener("storage", listener);
+  return () => window.removeEventListener("storage", listener);
+};
+
 type LoginWaitOptions = Pick<WakeRetryOptions, "onWaking" | "signal">;
 
 /** Exchange a Google ID token for a session cookie (T005-4 calls this). Returns the user or null when rejected. */

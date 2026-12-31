@@ -24,6 +24,26 @@ const setup = async (statuses: number[], hint: boolean) => {
   return { ...(await import("./session")), expired };
 };
 
+const storageEvent = (key: string, newValue: string | null) => Object.assign(new Event("storage"), { key, newValue });
+
+describe("onSignedOutElsewhere", () => {
+  beforeEach(() => vi.unstubAllGlobals());
+
+  it("fires when another tab removes the signed-in hint, until unsubscribed", async () => {
+    const { onSignedOutElsewhere } = await setup([], true);
+    const gone = vi.fn();
+    const stop = onSignedOutElsewhere(gone);
+    window.dispatchEvent(storageEvent("something-else", null));
+    window.dispatchEvent(storageEvent("ielts-signed-in-hint-v1", "1"));
+    expect(gone).not.toHaveBeenCalled();
+    window.dispatchEvent(storageEvent("ielts-signed-in-hint-v1", null));
+    expect(gone).toHaveBeenCalledTimes(1);
+    stop();
+    window.dispatchEvent(storageEvent("ielts-signed-in-hint-v1", null));
+    expect(gone).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("fetchSession on 401", () => {
   beforeEach(() => vi.unstubAllGlobals());
 
