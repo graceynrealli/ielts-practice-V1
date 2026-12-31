@@ -12,7 +12,7 @@
 .course-examples { list-style: none; display: grid; gap: 10px; width: 100%; margin: 0; padding: 12px; background: var(--sun-soft); border-radius: var(--radius-md); }
 .course-examples li { display: grid; }
 .course-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.course-options, .course-type { display: grid; gap: 10px; }
+.course-options, .course-type { display: grid; gap: 12px; }
 .course-type input { min-height: var(--min-tap); padding: 0 14px; font: inherit; font-size: 1.1rem; border: 2px solid var(--line); border-radius: var(--radius-md); }
 .course-right, .course-wrong { padding: 10px 14px; font-weight: 800; border-radius: var(--radius-md); }
 .course-right { color: var(--green-ink); background: var(--mint-soft); }
@@ -120,3 +120,14 @@ button.course-node { cursor: pointer; }
 .course-picker { gap: 16px; }
 .course-picker .course-seg button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .course-passed { display: inline-grid; width: 16px; height: 16px; color: var(--sun-dark); }
+
+/* Quiz, result and review. */
+.course-option { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 8px 16px; font: inherit; font-size: 1.1rem; font-weight: 800; text-align: left; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 20px; cursor: pointer; }
+.course-option:disabled { cursor: default; }
+.course-option.course-right { background: var(--mint-soft); border-color: var(--mint-dark); }
+.course-option.course-wrong { background: var(--red-soft); border-color: var(--red-dark); }
+.course-letter { display: grid; place-items: center; flex: none; width: 38px; height: 38px; font-weight: 900; background: var(--sky-soft); border-radius: 999px; }
+.course-stats { display: flex; gap: 12px; justify-self: stretch; }
+.course-stats > .course-stat { flex: 1; }
+.course-review { grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; }
+.course-mark { display: grid; place-items: center; width: 36px; height: 36px; padding: 8px; border-radius: 999px; }

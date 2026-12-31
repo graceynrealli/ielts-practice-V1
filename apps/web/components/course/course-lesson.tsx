@@ -63,7 +63,7 @@ const LessonStudy = ({ lesson, deck, mode, reversed }: { lesson: CourseLesson; d
   if (view.name === "quiz") {
     return (
       <QuizScreen key={view.seed} lesson={lesson} difficulty={view.difficulty} seed={view.seed}
-        onAgain={() => setView({ ...view, seed: newQuizSeed() })} onExit={() => setView({ name: "panel" })} />
+        onAgain={() => setView({ ...view, seed: newQuizSeed() })} />
     );
   }
 

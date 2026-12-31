@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  buildCourseQuiz, correctCourseAnswerText, courseStars, deckPercentDone, gradeCourseQuiz, openCourseLessons, parseCourseFile,
+  buildCourseQuiz, correctCourseAnswerText, courseAnswerText, courseStars, deckPercentDone, gradeCourseQuiz, openCourseLessons, parseCourseFile,
   type CourseAnswer, type CourseCard, type CourseQuestion,
 } from ".";
 
@@ -114,5 +114,18 @@ describe("deckPercentDone", () => {
   it("ignores other decks, unfinished lessons and a deck without lessons", () => {
     expect(deckPercentDone(deck, [done("cefr-a1-basic-extra-1"), done("cefr-a1-basic-3", false)])).toBe(0);
     expect(deckPercentDone({ id: "x", lessonCount: 0 }, [done("x-1")])).toBe(0);
+  });
+});
+
+describe("courseAnswerText", () => {
+  const choose: CourseQuestion = { kind: "choose_meaning", word: "cat", options: ["mèo", "chó"], answer: 0 };
+  const yesNo: CourseQuestion = { kind: "true_false", word: "cat", shownMeaning: "mèo", answer: true };
+  const typed: CourseQuestion = { kind: "type_word", meaningVi: "mèo", ipa: "kæt", answers: ["cat"] };
+
+  it("says what the learner chose or typed", () => {
+    expect(courseAnswerText(yesNo, false)).toBe("Sai");
+    expect(courseAnswerText(choose, 1)).toBe("chó");
+    expect(courseAnswerText(typed, "cot")).toBe("cot");
+    expect(courseAnswerText(choose, null)).toBe("Chưa trả lời");
   });
 });
