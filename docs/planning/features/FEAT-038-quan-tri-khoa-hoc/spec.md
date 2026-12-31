@@ -21,7 +21,6 @@ Thiết kế: https://claude.ai/artifact/YXqRJKDCDtHbsjGrDUtd9o
 - Listening, Reading (tải file nghe, đoạn đọc hiện khi làm bài).
 - **Giao diện người học cho khoá mới** (web và app). Đợt này người học vẫn thấy ba tab như cũ; khoá mới được tạo và soạn trên admin nhưng chưa hiện cho người học. Đề xuất làm ở FEAT-039.
 - Danh sách chủ đề trên màn chơi game (vẫn dùng danh sách cài sẵn đến FEAT-039).
-- Phân trang danh sách bài và người dùng (FEAT-017).
 
 **Anti-goal:** làm mất tiến độ hay XP của người học; làm app mobile đã cài bị lỗi.
 
@@ -55,6 +54,19 @@ Route web: `/admin/courses` (theo thiết kế). API: `/admin/programs`, tránh 
 - R9. Từ cho game: chữ cái a-z, dấu cách, gạch nối, dấu nháy; 1–40 ký tự. Lưu nháp chỉ cần từ và nghĩa; xuất bản cần thêm loại từ, trình độ CEFR, chủ đề. Câu ví dụ và phiên âm không bắt buộc.
 - R10. Ghép chữ, Tìm từ, Bắn chữ (cả đấu) chỉ lấy từ khớp `^[a-z]{3,12}$` ("ghép chữ được"). Lật thẻ lấy mọi từ đang đăng dài tối đa 16 ký tự (con số đề xuất, phải thử trên thẻ 360px ở T13).
 - R12. Database bắt buộc bài thẻ thuộc một bộ (`course_decks`). Mỗi nhóm có tối đa một bộ (`program_groups.deck_id`): dữ liệu cũ trỏ tới bộ đang có; nhóm chưa có thì server tự tạo bộ `<mã khoá>-<mã nhóm>` khi thêm bài thẻ đầu tiên. `course_decks.level` cho phép null; bộ không có cấp CEFR không hiện cho người học. Bài thẻ chỉ có **một** vị trí gốc (nhóm quyết định bộ), các vị trí khác chỉ là liên kết.
+- R13. Mọi danh sách quản trị có **tìm, lọc và phân trang** (grace yêu cầu 31/12/2026). 25 dòng một trang; đổi từ tìm hoặc bộ lọc thì về trang 1; bộ lọc và số trang nằm trên địa chỉ để bấm Quay lại còn nguyên.
+
+  | Danh sách | Tìm theo | Lọc theo | Phân trang ở |
+  |---|---|---|---|
+  | Bài học (đến khi có T10) | tên, mã | trình độ, trạng thái | web |
+  | Khoá từ vựng (đến khi có T10) | tên bộ, tên bài | trình độ, trạng thái | web, theo bộ (10 bộ một trang) |
+  | Khoá học | tên, mã | trạng thái | web |
+  | Nội dung một khoá | tên, mã | nhóm, loại, trạng thái, trình độ | web (đổi thứ tự chỉ khi đang xem một nhóm, không tìm, không lọc khác) |
+  | Người dùng | tên, email | vai trò | server |
+  | Nhật ký | mã đối tượng | loại việc, từ ngày, đến ngày | server |
+  | Kho từ (đã có) | từ, nghĩa | khoá, trình độ, chủ đề, trạng thái | server |
+  | Chủ đề, thang trình độ | tên, mã | | web |
+
 - R11. Quyền mới `program.manage` (khoá, nhóm, thang, chủ đề). Vai trò Quản trị có sẵn quyền này.
 
 ## 6. Chuyển dữ liệu cũ
@@ -102,6 +114,9 @@ Route web: `/admin/courses` (theo thiết kế). API: `/admin/programs`, tránh 
 - AC20: Test: ván Ghép chữ, Tìm từ, Bắn chữ không bao giờ chứa từ không ghép chữ được; Lật thẻ không chứa từ dài hơn giới hạn.
 - AC21: Nhập CSV (UTF-8) tối đa 500 dòng: xem trước, báo lỗi theo dòng, bỏ qua từ đã có, tạo bản nháp.
 - AC22: Thêm, sửa chủ đề trên admin; xoá chủ đề đang dùng bị từ chối.
+
+**Danh sách**
+- AC23: Mỗi danh sách ở R13 tìm, lọc, chuyển trang được; kết quả rỗng nói rõ là không khớp và có nút "Xoá bộ lọc"; tải lại trang giữ nguyên bộ lọc.
 
 ## 9. Trạng thái màn hình (mọi màn danh sách và form)
 | Trạng thái | Hiển thị |

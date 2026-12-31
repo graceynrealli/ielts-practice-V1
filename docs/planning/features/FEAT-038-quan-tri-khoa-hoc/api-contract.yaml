@@ -238,14 +238,24 @@ paths:
           description: OK
           content: { application/json: { schema: { $ref: "#/components/schemas/VocabImportResult" } } }
 
+  /admin/users:
+    get:
+      summary: "Đang có; đổi từ mảng sang trang, thêm tìm và lọc"
+      parameters:
+        - { name: q, in: query, schema: { type: string, maxLength: 80 }, description: "khớp một phần tên hoặc email, không phân biệt hoa thường" }
+        - { name: roleId, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+      responses: { "200": { description: "{items: AdminUser[], total, page, pageSize: 25}" }, "400": { description: tham số sai } }
   /admin/audit:
     get:
-      summary: "Đang có; thêm lọc action, q và trả actorName"
+      summary: "Đang có; đổi cursor sang trang, thêm lọc và actorName"
       parameters:
-        - { name: cursor, in: query, schema: { type: string } }
-        - { name: action, in: query, schema: { type: string }, description: "tiền tố, ví dụ lesson." }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: action, in: query, schema: { type: string, maxLength: 40 }, description: "tiền tố, ví dụ lesson." }
         - { name: q, in: query, schema: { type: string, maxLength: 80 }, description: "khớp một phần entityId" }
-      responses: { "200": { description: "{items: AuditEntry & {actorName: string|null}, nextCursor}" } }
+        - { name: from, in: query, schema: { type: string, format: date }, description: "ngày theo giờ Việt Nam, tính cả ngày đó" }
+        - { name: to, in: query, schema: { type: string, format: date }, description: "như from" }
+      responses: { "200": { description: "{items: AuditEntry & {actorName: string|null}, total, page, pageSize: 25}" }, "400": { description: tham số sai } }
 
 components:
   parameters:

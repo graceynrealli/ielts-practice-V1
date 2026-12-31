@@ -16,14 +16,16 @@
 4. Đổi vị trí bài đang xuất bản bằng tài khoản chỉ có quyền soạn (T6).
 5. Rời trình soạn giữa các route khi chưa lưu (T9).
 
-## Đợt 1: khung và các màn đã có (chỉ web, giao được ngay)
+## Đợt 1: khung và các màn đã có (giao được ngay; T3, T4 sửa cả API)
 
 | Việc | Nội dung | Nơi | Nhánh | AC |
 |---|---|---|---|---|
-| T1 | Khung mới: menu 3 nhóm, tiêu đề + mô tả + route, bảng, tab, badge, thanh lưu | `apps/web/components/admin/{admin-shell.tsx,admin.css,page-header.tsx}` | `feat/feat-038-t1-admin-shell` | AC1 |
+| T1 | Khung mới: menu 3 nhóm, tiêu đề + mô tả + route, bảng, tab, badge, thanh lưu; bộ tìm, lọc, phân trang dùng chung, áp cho Bài học và Khoá từ vựng | `apps/web/components/admin/{admin-shell.tsx,admin.css,page-header.tsx}` | `feat/feat-038-t1-admin-shell` | AC1, AC23 |
 | T2 | XP tách 2 route, tóm tắt thay đổi; game XP dạng bảng; kiểu thẻ có nút "Áp dụng" | `apps/web/app/admin/xp/{lessons,games}`, `components/admin/{xp-config,game-xp-config,game-config}.tsx` | `feat/feat-038-t2-xp-games` | AC2, AC3, AC4 |
-| T3 | Tách Người dùng và Vai trò; ma trận xoay; lưu một lần | `app/admin/{people,roles}`, `components/admin/{people,roles}.tsx` | `feat/feat-038-t3-people-roles` | AC5, AC6 |
-| T4 | Nhật ký: `actorName`, lọc `action`, `q`; bảng mới; tên cho mọi mã hành động | `apps/api/src/cms`, `components/admin/audit-log.tsx` | `feat/feat-038-t4-audit` | AC7 |
+| T3 | Tách Người dùng và Vai trò; ma trận xoay; lưu một lần; API `users` có tìm, lọc, phân trang | `apps/api/src/cms`, `app/admin/{people,roles}`, `components/admin/{people,roles}.tsx` | `feat/feat-038-t3-people-roles` | AC5, AC6, AC23 |
+| T4 | Nhật ký: `actorName`, phân trang, lọc `action`, `q`, `from`, `to`; bảng mới; tên cho mọi mã hành động | `apps/api/src/cms`, `components/admin/audit-log.tsx` | `feat/feat-038-t4-audit` | AC7 |
+
+Từ T8 trở đi, mọi danh sách mới phải đạt R13 và AC23.
 
 ## Đợt 2: khoá, nhóm, trình độ
 
