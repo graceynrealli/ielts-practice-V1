@@ -5,8 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { QuizScreen } from "./quiz-screen";
 
 const saveCourseQuiz = vi.fn();
+const refreshActivity = vi.fn();
 vi.mock("../../lib/course-client", () => ({ saveCourseQuiz: (...args: unknown[]) => saveCourseQuiz(...args) }));
-vi.mock("../../lib/use-activity", () => ({ reportTotalXp: vi.fn() }));
+vi.mock("../../lib/use-activity", () => ({ reportTotalXp: vi.fn(), refreshActivity: () => refreshActivity() }));
 
 const card = (word: string, meaningVi: string): CourseCard => ({ word, pos: "noun", ipa: "kæt", meaningVi, examples: [{ en: `A ${word}.`, vi: meaningVi }] });
 const lesson: CourseLesson = {
@@ -58,6 +59,14 @@ describe("QuizScreen", () => {
     fireEvent.click(screen.getByRole("button", { name: "Về kết quả" }));
     expect(screen.getByText("100%")).toBeTruthy();
     expect(saveCourseQuiz).toHaveBeenCalledTimes(1);
+  });
+
+  // The header stays across pages, so the streak has to be loaded again after a save.
+  it("reloads the header numbers once the result is saved", async () => {
+    start();
+    answerAll(true);
+    await screen.findByText("+10 XP");
+    expect(refreshActivity).toHaveBeenCalledTimes(1);
   });
 
   it("lists what was chosen and the right answer after a fail", async () => {

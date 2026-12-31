@@ -6,6 +6,7 @@ import { getDuelGames } from "../../../lib/games/duel-client";
 import { DUEL_INFO } from "./info";
 import { DUEL_UIS } from "./registry";
 import "./duel.css";
+import { AppLink } from "../../app-link";
 
 const EntryLink = ({ game }: { game: DuelGame }) => {
   const [on, setOn] = useState(false);
@@ -15,7 +16,7 @@ const EntryLink = ({ game }: { game: DuelGame }) => {
     void getDuelGames().then((games) => setOn(games[game]), () => undefined);
   }, [game]);
 
-  return on ? <a className="gc-duel" href={DUEL_INFO[game].path}>{GAME_START_TEXT.duel}</a> : null;
+  return on ? <AppLink className="gc-duel" href={DUEL_INFO[game].path}>{GAME_START_TEXT.duel}</AppLink> : null;
 };
 
 /** The way into a game's duel: there while its switch is on and this build has its screens. */

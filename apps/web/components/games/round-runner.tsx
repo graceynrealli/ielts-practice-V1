@@ -7,6 +7,7 @@ import { Confetti } from "../practice/confetti";
 import { BonusLine } from "./bonus-line";
 import { GameApiError, startErrorText, startRound, completeRound, type RoundOptions } from "../../lib/games/client";
 import "./games.css";
+import { AppLink } from "../app-link";
 
 export type RoundApi = {
   round: RoundCreated;
@@ -89,7 +90,7 @@ export const RoundRunner = ({ game, title, render, options, renderStatus, onNoWo
     <section className="gm" aria-live="polite">
       <div className="gm-top">
         <h1>{title}</h1>
-        <a className="gm-chip" href="/games">Đóng</a>
+        <AppLink className="gm-chip" href="/games">Đóng</AppLink>
       </div>
       {status?.kind === "loading" && <p>Đang chia từ…</p>}
       {status?.kind === "error" && (
@@ -122,7 +123,7 @@ const ResultView = ({ result, onAgain }: { result: RoundResult; onAgain: () => v
       <p>{result.dailyXpToday}/{result.dailyCap} XP game hôm nay</p>
       <div className="gm-actions">
         <button type="button" className="gm-btn" onClick={onAgain}>Ván mới (từ khác)</button>
-        <a className="gm-btn gm-btn-alt" href="/games">Về danh sách game</a>
+        <AppLink className="gm-btn gm-btn-alt" href="/games">Về danh sách game</AppLink>
       </div>
     </div>
   );

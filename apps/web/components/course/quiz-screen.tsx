@@ -8,7 +8,7 @@ import {
 } from "@ielts/shared";
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { saveCourseQuiz } from "../../lib/course-client";
-import { reportTotalXp } from "../../lib/use-activity";
+import { refreshActivity, reportTotalXp } from "../../lib/use-activity";
 import { QuizResult } from "./quiz-result";
 import { questionPrompt, QuizReview } from "./quiz-review";
 import type { Save } from "./save-line";
@@ -77,7 +77,10 @@ export const QuizScreen = ({ lesson, difficulty, seed, onAgain }: {
     setSave({ status: "saving" });
     const result = await saveCourseQuiz(lesson.id, { version: lesson.version, difficulty, seed, answers: [...session.answers] });
     // The header chip shows the new total at once.
-    if (result.status === "ok") reportTotalXp(result.data.totalXp);
+    if (result.status === "ok") {
+      reportTotalXp(result.data.totalXp);
+      refreshActivity(); // streak and counts
+    }
     setSave(result.status === "ok" ? { status: "saved", xp: result.data.xpAwarded } : { status: result.status });
   }, [lesson, difficulty, seed, session.answers]);
 

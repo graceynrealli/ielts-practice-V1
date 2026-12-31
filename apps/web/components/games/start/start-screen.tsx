@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Mascot } from "../../practice/mascot";
 import "../ghepchu/ghepchu.css";
 import { useFirstWin } from "./use-first-win";
+import { AppLink } from "../../app-link";
 
 type StartShellProps = {
   title: string;
@@ -19,7 +20,7 @@ export const StartShell = ({ title, tagline, hud, children }: StartShellProps) =
       <div className="gc-hud">
         {hud}
         <span className="gc-grow" />
-        <a className="gc-pill gc-close" href="/games" aria-label="Đóng game">✕</a>
+        <AppLink className="gc-pill gc-close" href="/games" aria-label="Đóng game">✕</AppLink>
       </div>
       <div className="gc-title">
         <Mascot mood="happy" size={88} />

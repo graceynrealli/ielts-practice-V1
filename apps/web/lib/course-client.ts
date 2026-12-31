@@ -2,6 +2,7 @@ import {
   courseAwardSchema, courseProgressSchema, courseQuizResultSchema,
   type CourseAward, type CourseProgress, type CourseQuizResult, type CourseQuizSubmit,
 } from "@ielts/shared";
+import { forgetMyData, sharedMyData } from "./me-cache";
 
 /** Browser side of the course calls; they go through the same-origin /api/me proxy. */
 
@@ -10,6 +11,7 @@ export type Saved<T> = { status: "ok"; data: T } | { status: "signed-out" } | { 
   | { status: "stale" };
 
 const call = async <T>(path: string, parse: (data: unknown) => T, body?: unknown): Promise<Saved<T>> => {
+  if (body !== undefined) forgetMyData();
   try {
     const res = await fetch(`/api/me/${path}`, {
       method: body === undefined ? "GET" : "POST",
@@ -22,10 +24,25 @@ const call = async <T>(path: string, parse: (data: unknown) => T, body?: unknown
     return res.ok ? { status: "ok", data: parse(await res.json()) } : { status: "failed" };
   } catch {
     return { status: "failed" };
+  } finally {
+    if (body !== undefined) forgetMyData();
   }
 };
 
-export const loadCourseProgress = (): Promise<Saved<CourseProgress[]>> => call("course", (d) => courseProgressSchema.array().parse(d));
+/** Thrown inside the shared call so that only a good answer is kept. */
+class NotLoaded {
+  constructor(readonly result: Saved<CourseProgress[]>) {}
+}
+
+export const loadCourseProgress = (): Promise<Saved<CourseProgress[]>> =>
+  sharedMyData("course", async () => {
+    const result = await call("course", (d) => courseProgressSchema.array().parse(d));
+    if (result.status !== "ok") throw new NotLoaded(result);
+    return result;
+  }).catch((error: unknown) => {
+    if (error instanceof NotLoaded) return error.result;
+    throw error;
+  });
 
 export const saveCourseCards = (lessonId: string, version: number): Promise<Saved<CourseAward>> =>
   call(`course/${encodeURIComponent(lessonId)}/cards`, (d) => courseAwardSchema.parse(d), { version });
