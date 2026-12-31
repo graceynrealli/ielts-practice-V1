@@ -4,7 +4,6 @@ import { join } from "node:path";
 import { lessonSchema, type Lesson } from "@ielts/shared";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryCmsStore } from "../cms/memory-cms-store";
-import { applySourceFields } from "../cms/source-fields";
 import type { AppConfig } from "../config";
 import { exportPublished } from "./content-tools";
 import { updateFromFiles } from "./content-update";
@@ -76,26 +75,12 @@ describe("lessons read their place from the programs", () => {
     expect(JSON.parse(readFileSync(join(dir, `${ID}.json`), "utf8"))).toMatchObject({ level: "A2", order: 4, tracks: ["cefr"] });
   });
 
-  it("keeps a moved placement when content with the same fields is published again", async () => {
+  it("R4 does not move a placement when new content says another level or order", async () => {
     await store.placeLesson(ID, { level: "B1", order: 7, tracks: ["cefr"] });
-    await applySourceFields(store, (await store.getLesson(ID))!, lesson({ title: "New title" }));
-    await service.refresh();
-
-    expect(service.roadmap("cefr").levels[0]?.level).toBe("B1");
-  });
-
-  it("moves the placement when the published content changes level, order or tracks", async () => {
-    await applySourceFields(store, (await store.getLesson(ID))!, lesson({ level: "A2", order: 5, tracks: ["cefr", "ielts"] }));
-    await service.refresh();
-
-    expect(service.roadmap("grammar").levels).toEqual([]);
-    expect(service.roadmap("ielts").levels[0]).toMatchObject({ level: "A2", lessons: [{ order: 5 }] });
-  });
-
-  it("moves the placement when a newer lesson file changes it", async () => {
     await updateFromFiles(store, [lesson({ version: 2, level: "A2", order: 6 })]);
     await service.refresh();
 
-    expect(service.roadmap("cefr").levels[0]).toMatchObject({ level: "A2", lessons: [{ order: 6 }] });
+    expect(service.roadmap("cefr").levels).toMatchObject([{ level: "B1", lessons: [{ order: 7 }] }]);
+    expect(service.roadmap("grammar").levels).toEqual([]);
   });
 });

@@ -13,7 +13,7 @@ vi.mock("../logout-control", () => ({ LogoutControl: () => <button type="button"
 
 beforeEach(() => {
   permissions.mockReset();
-  path.mockReset().mockReturnValue("/admin");
+  path.mockReset().mockReturnValue("/admin/courses");
 });
 afterEach(cleanup);
 
@@ -28,7 +28,7 @@ const current = (nav: HTMLElement) => within(nav).queryAllByRole("link", { curre
 describe("AdminShell", () => {
   it("groups the menu into content, games and system", async () => {
     await open(["lesson.read_draft", "vocab.read", "xp.manage", "game.manage", "user.manage", "role.manage", "audit.read"]);
-    expect(links("Nội dung")).toEqual(["Bài học", "Kho từ cho game", "Khoá từ vựng", "Khoá học"]);
+    expect(links("Nội dung")).toEqual(["Khoá học", "Tất cả bài học", "Bộ thẻ từ", "Kho từ cho game"]);
     expect(links("Game & thưởng")).toEqual(["Điểm XP", "Kiểu thẻ game"]);
     expect(links("Hệ thống")).toEqual(["Người dùng", "Vai trò & quyền", "Nhật ký"]);
   });
@@ -41,9 +41,9 @@ describe("AdminShell", () => {
   });
 
   it.each([
-    ["/admin", "Bài học"],
-    ["/admin/lessons/abc", "Bài học"],
-    ["/admin/course/import", "Khoá từ vựng"],
+    ["/admin/courses", "Khoá học"],
+    ["/admin/lessons/abc", "Tất cả bài học"],
+    ["/admin/course/import", "Bộ thẻ từ"],
     ["/admin/courses/grammar/settings", "Khoá học"],
     ["/admin/vocab/new", "Kho từ cho game"],
     ["/admin/xp", "Điểm XP"],

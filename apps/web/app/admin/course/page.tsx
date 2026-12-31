@@ -1,7 +1,6 @@
-import { CourseList } from "../../../components/admin/course-list";
+import { redirect } from "next/navigation";
 
-export const metadata = { title: "Khoá từ vựng" };
+/** The old address of the card course (FEAT-038 AC2). */
+const OldCoursePage = () => redirect("/admin/courses/cefr");
 
-const CoursePage = () => <CourseList />;
-
-export default CoursePage;
+export default OldCoursePage;

@@ -101,7 +101,7 @@ describe("adding a lesson by hand", () => {
   it("asks before a link throws away unsaved typing", () => {
     const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
     render(<CourseNewLesson deckId="d" />);
-    const back = screen.getByRole("link", { name: "← Khoá từ vựng" });
+    const back = screen.getByRole("link", { name: "← Bộ thẻ từ" });
     expect(fireEvent.click(back)).toBe(true);
     expect(confirm).not.toHaveBeenCalled();
     type("Tên bài", "Đồ ăn");

@@ -163,7 +163,7 @@ export const LessonImport = () => {
 
   return (
     <div className="adm-import">
-      <Link href="/admin" className="back">← Bài học</Link>
+      <Link href="/admin/lessons" className="back">← Bài học</Link>
       <h1>Nhập bài học</h1>
       <ol className="adm-steps">
         {["Chọn file", "Xem trước", "Kết quả"].map((label, i) => (
@@ -270,7 +270,7 @@ export const LessonImport = () => {
             <div className="adm-actions">
               {failed > 0 && <button type="button" className="btn btn-secondary" onClick={() => void check(rows.map((r) => r.lesson))}>Kiểm tra lại file này</button>}
               <button type="button" className="btn btn-secondary" onClick={restart}>Nhập file khác</button>
-              <Link href="/admin" className="btn">Về danh sách bài</Link>
+              <Link href="/admin/lessons" className="btn">Về danh sách bài</Link>
             </div>
           </>
         );

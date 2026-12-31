@@ -1,6 +1,5 @@
 import type { Lesson } from "@ielts/shared";
 import type { CmsStore } from "../cms/cms-store";
-import { applySourceFields } from "../cms/source-fields";
 
 export type ContentUpdateOptions = {
   /** Report what would change without writing. */
@@ -58,8 +57,6 @@ export const updateFromFiles = async (
     if (!options.dryRun) {
       const version = await store.insertVersion({ lessonId: file.id, status: "draft", content: file, authorId: null });
       await store.publishVersion(file.id, version.number, version.rowVersion, new Date());
-      // The slug is the lesson's address: a file update does not change it.
-      await applySourceFields(store, row, { slug: row.slug, level: file.level, order: file.order, tracks: file.tracks });
     }
     result.updated.push({ id: file.id, from, to: file.version });
   }

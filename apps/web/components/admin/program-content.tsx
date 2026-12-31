@@ -4,7 +4,9 @@ import type { ProgramDetail, Unit, UnitStatus, UnitType } from "@ielts/shared";
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { adminApi } from "../../lib/admin-api";
+import { NEW_UNIT, unitPath } from "../../lib/editor-steps";
 import { moveUnit } from "../../lib/unit-order";
+import { useCan } from "./admin-shell";
 import { NoMatch, Pager, paginate, SelectFilter, useListParams } from "./list-controls";
 import { errorText, LoadFailed, useLoad } from "./load-state";
 import { PageHeader } from "./page-header";
@@ -16,8 +18,8 @@ export const UNIT_STATUS_LABEL: Record<UnitStatus, string> = {
 const TYPE_LABEL: Record<UnitType, string> = { lesson: "Bài học", cards: "Bài thẻ" };
 const BADGE: Partial<Record<UnitStatus, string>> = { published: "adm-published", in_review: "adm-in_review" };
 
-export const unitHref = ({ type, id }: Pick<Unit, "type" | "id">): string =>
-  type === "lesson" ? `/admin/lessons/${encodeURIComponent(id)}` : `/admin/course/lessons/${encodeURIComponent(id)}`;
+export const unitHref = (programId: string, { type, id }: Pick<Unit, "type" | "id">): string =>
+  type === "lesson" ? `${unitPath(programId, id)}/info` : `/admin/course/lessons/${encodeURIComponent(id)}`;
 
 const FILTERS = { q: "", group: "", type: "", status: "", level: "" };
 
@@ -28,6 +30,7 @@ export const ProgramContent = ({ programId }: { programId: string }) => {
     const [program, units] = await Promise.all([adminApi.program(programId), adminApi.units(programId)]);
     return { program, units };
   }, [programId]));
+  const canAdd = useCan("lesson.edit");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
@@ -55,7 +58,8 @@ export const ProgramContent = ({ programId }: { programId: string }) => {
 
   return (
     <div>
-      <PageHeader route={`/admin/courses/${programId}`} title={program?.name ?? "Nội dung khoá"} purpose="Bài học và bài thẻ của khoá, theo nhóm." />
+      <PageHeader route={`/admin/courses/${programId}`} title={program?.name ?? "Nội dung khoá"} purpose="Bài học và bài thẻ của khoá, theo nhóm."
+        actions={canAdd ? <Link href={`${unitPath(programId, NEW_UNIT)}/info`} className="btn">+ Bài học mới</Link> : null} />
       <ProgramTabs programId={programId} current="content" />
       <div className="adm-filters">
         <input type="search" value={q} maxLength={80} onChange={(e) => params.set({ q: e.target.value })} placeholder="Tìm theo tên bài…" aria-label="Tìm bài" />
@@ -83,7 +87,7 @@ export const ProgramContent = ({ programId }: { programId: string }) => {
                       <tbody>
                         {rows.map((u) => (
                           <tr key={`${u.type}:${u.id}`}>
-                            <td><Link href={unitHref(u)}>{u.title || u.id}</Link></td>
+                            <td><Link href={unitHref(programId, u)}>{u.title || u.id}</Link></td>
                             <td>{TYPE_LABEL[u.type]}</td>
                             <td>{u.levelCode ?? "—"}</td>
                             <td><span className={`adm-status ${BADGE[u.status] ?? "adm-draft"}`}>{UNIT_STATUS_LABEL[u.status]}</span></td>

@@ -72,7 +72,7 @@ export const CourseImport = () => {
 
   return (
     <div className="adm-import">
-      <p><Link href="/admin/course">← Khoá từ vựng</Link></p>
+      <p><Link href="/admin/course/decks">← Bộ thẻ từ</Link></p>
       <h1>Nhập bộ từ</h1>
       <p className="muted">Nhập chỉ tạo bản nháp. Người học thấy bài sau khi bạn xuất bản.</p>
       {errors.length ? (
@@ -144,7 +144,7 @@ export const CourseImport = () => {
 
       {state.step === "done" ? (
         <p className="adm-ok" role="status">
-          Đã nhập {state.count} bài thành bản nháp. <Link href="/admin/course">Xem và xuất bản</Link>
+          Đã nhập {state.count} bài thành bản nháp. <Link href="/admin/course/decks">Xem và xuất bản</Link>
         </p>
       ) : null}
     </div>

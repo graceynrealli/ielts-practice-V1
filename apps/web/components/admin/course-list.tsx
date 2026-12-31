@@ -73,8 +73,8 @@ export const CourseList = () => {
   return (
     <div>
       <PageHeader
-        route="/admin/course"
-        title="Khoá từ vựng"
+        route="/admin/course/decks"
+        title="Bộ thẻ từ"
         purpose="Bộ thẻ từ theo trình độ trong lộ trình."
         actions={
           canEdit ? (

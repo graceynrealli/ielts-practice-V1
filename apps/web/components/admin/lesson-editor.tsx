@@ -2,8 +2,8 @@
 
 import { difficultySummary, DIFFICULTY_LABEL, exercisesForDifficulty, lessonSchema, type Difficulty, type Exercise, type ExportSource, type Lesson } from "@ielts/shared";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { adminApi, Conflict, ValidationFailed, type VersionDto } from "../../lib/admin-api";
 import {
   LEVELS, TRACKS, blankExercise, blankLesson, difficultyGroups, draftIssues, isPublishBlocked, move, prefillDifficulty, PUBLISH_BLOCKED_TEXT,
@@ -12,20 +12,17 @@ import {
 import { editorExportSource } from "../../lib/lesson-transfer";
 import { SectionView } from "../lesson-sections";
 import { PracticeShell } from "../practice/practice-shell";
+import { issueTarget } from "../../lib/issue-text";
+import { EDITOR_STEPS, NEW_UNIT, unitPath, type EditorStepId } from "../../lib/editor-steps";
 import { useCan } from "./admin-shell";
+import { PlacementsPanel } from "./placements-panel";
 import { ExerciseEditor } from "./exercise-editor";
 import { Field, FieldErrors, Issues, IssuesProvider, NumberField, SelectField } from "./fields";
 import { downloadLessons } from "./lesson-download";
 import { STATUS_LABEL } from "./lesson-list";
 import { SectionsEditor } from "./section-editor";
 
-type Tab = "info" | "theory" | "exercises" | "preview";
-const TABS: readonly { id: Tab; label: string }[] = [
-  { id: "info", label: "Thông tin" },
-  { id: "theory", label: "Lý thuyết" },
-  { id: "exercises", label: "Bài tập" },
-  { id: "preview", label: "Xem trước" },
-];
+const LEAVE_QUESTION = "Bạn có thay đổi chưa lưu. Rời đi sẽ mất chúng. Tiếp tục?";
 
 type Loaded = { versions: VersionDto[]; current: VersionDto };
 
@@ -76,8 +73,32 @@ const Preview = ({ lesson }: { lesson: Lesson }) => {
   );
 };
 
-export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | null; versionNumber?: number }) => {
+type EditorContext = {
+  lessonId: string | null;
+  draft: Lesson;
+  change: (next: Lesson) => void;
+  editable: boolean;
+  busy: boolean;
+  unconfirmed: boolean[];
+  setUnconfirmed: (flags: boolean[]) => void;
+};
+const Editor = createContext<EditorContext | null>(null);
+
+type ProviderProps = { courseId: string; lessonId: string | null; versionNumber?: number; children: ReactNode };
+
+/**
+ * Holds the lesson being written while the author moves between the four step addresses: the layout of those routes
+ * renders it once, so nothing unsaved is lost on the way.
+ */
+export const LessonEditorProvider = ({ courseId, lessonId, versionNumber, children }: ProviderProps) => {
   const router = useRouter();
+  const pathname = usePathname();
+  const base = unitPath(courseId, lessonId ?? NEW_UNIT);
+  const step: EditorStepId = EDITOR_STEPS.find((s) => pathname.endsWith(`/${s.id}`))?.id ?? "info";
+  const version = versionNumber === undefined ? "" : `?v=${versionNumber}`;
+  const stepHref = useCallback((id: EditorStepId) => `${base}/${id}${version}`, [base, version]);
+  /** The field a picked problem points at, focused once its step is on screen. */
+  const wanted = useRef<string | null>(null);
   const canEdit = useCan("lesson.edit");
   const canSubmit = useCan("lesson.submit");
   const canPublish = useCan("lesson.publish");
@@ -87,7 +108,6 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [draft, setDraft] = useState<Lesson>(blankLesson);
   const [dirty, setDirty] = useState(false);
-  const [tab, setTab] = useState<Tab>("info");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const [serverIssues, setServerIssues] = useState<{ path: string; message: string }[]>([]);
@@ -130,9 +150,36 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
   useEffect(() => {
     if (!unsaved) return;
     const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    // Links inside the app do not unload the page. Steps of this lesson keep the draft; anything else asks first.
+    const guard = (e: MouseEvent) => {
+      const link = e.target instanceof Element ? e.target.closest("a[href]") : null;
+      if (!link || link.getAttribute("target") === "_blank") return;
+      const to = new URL(link.getAttribute("href") ?? "", window.location.href).pathname;
+      if (!to.startsWith(`${base}/`) && !window.confirm(LEAVE_QUESTION)) e.preventDefault();
+    };
     window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [unsaved]);
+    document.addEventListener("click", guard, true);
+    return () => {
+      window.removeEventListener("beforeunload", warn);
+      document.removeEventListener("click", guard, true);
+    };
+  }, [unsaved, base]);
+
+  const focusWanted = useCallback(() => {
+    const path = wanted.current;
+    if (!path) return;
+    // The problem may be about a part with no field of its own: go to the closest one above it.
+    const parts = path.split(".");
+    for (let end = parts.length; end > 0; end -= 1) {
+      const found = document.querySelector<HTMLElement>(`[data-path="${CSS.escape(parts.slice(0, end).join("."))}"] :is(input, textarea, select)`);
+      if (found) {
+        wanted.current = null;
+        found.focus();
+        return;
+      }
+    }
+  }, []);
+  useEffect(focusWanted, [focusWanted, step]);
 
   const issues = useMemo(() => [...draftIssues(draft), ...serverIssues], [draft, serverIssues]);
   const status = loaded?.current.status;
@@ -182,7 +229,8 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
   const save = () => run(async () => {
     if (lessonId === null) {
       const created = await adminApi.create(draft);
-      router.replace(`/admin/lessons/${encodeURIComponent(created.lessonId)}`);
+      setDirty(false);
+      router.replace(`${unitPath(courseId, created.lessonId)}/${step}`);
       return;
     }
     if (!loaded) return;
@@ -196,7 +244,7 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
     if (!editable) return false;
     const text = unconfirmedBlockText(unconfirmedLevels(unconfirmed, draft.exercises.length), action);
     if (!text) return false;
-    setTab("exercises");
+    router.push(stepHref("exercises"));
     setNotice({ kind: "error", text });
     return true;
   };
@@ -234,20 +282,19 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
   if (failed) return <p className="empty">Không tải được bài này, hoặc nội dung đã lưu không còn khớp khuôn bài. Không mở để tránh ghi đè.</p>;
   if (lessonId !== null && !loaded) return <p className="empty">Đang tải…</p>;
 
-  const exercises = draft.exercises;
-  const setExercises = (next: Exercise[], flags: boolean[] = unconfirmed) => {
-    change({ ...draft, exercises: next });
-    setUnconfirmed(flags);
-  };
   const noLevel = issues.some((i) => i.path === "exercises");
-  const groups = difficultyGroups(exercises);
-  const typeLabel = (e: Exercise) => EXERCISE_TYPES.find((t) => t.type === e.type)?.label ?? e.type;
+  const pick = ({ path }: { path: string }) => {
+    wanted.current = path;
+    const target = issueTarget(path);
+    if (target === step) focusWanted();
+    else router.push(stepHref(target));
+  };
 
   return (
     <div>
       <div className="adm-bar">
         <div>
-          <Link href="/admin" className="back">← Bài học</Link>
+          <Link href={`/admin/courses/${encodeURIComponent(courseId)}`} className="back">← Nội dung khoá</Link>
           <h1>{draft.title || (lessonId === null ? "Bài mới" : lessonId)}</h1>
         </div>
         <div className="adm-actions">
@@ -275,7 +322,7 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
           )}
           {lessonId !== null && canArchive && (
             <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => {
-              if (window.confirm("Lưu trữ bài này? Bài sẽ biến khỏi lộ trình của học viên.")) void run(async () => { await adminApi.archive(lessonId); router.replace("/admin"); });
+              if (window.confirm("Lưu trữ bài này? Bài sẽ biến khỏi lộ trình của học viên.")) void run(async () => { await adminApi.archive(lessonId); router.replace(`/admin/courses/${encodeURIComponent(courseId)}`); });
             }}>Lưu trữ</button>
           )}
         </div>
@@ -285,8 +332,8 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
         <label className="adm-versions">
           Phiên bản:{" "}
           <select value={loaded.current.number} onChange={(e) => {
-            if (unsaved && !window.confirm("Bạn có thay đổi chưa lưu. Rời đi sẽ mất chúng. Tiếp tục?")) return;
-            router.push(`/admin/lessons/${encodeURIComponent(lessonId ?? "")}?v=${e.target.value}`);
+            if (unsaved && !window.confirm(LEAVE_QUESTION)) return;
+            router.push(`${base}/${step}?v=${e.target.value}`);
           }}>
             {loaded.versions.map((v) => <option key={v.number} value={v.number}>v{v.number} · {STATUS_LABEL[v.status]}</option>)}
           </select>
@@ -302,48 +349,75 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
       )}
       {noLevel && (status === "draft" || status === "in_review" || lessonId === null) && <p className="adm-error" role="alert">{PUBLISH_BLOCKED_TEXT}</p>}
       {issues.length > 0 && (
-        <details className="adm-summary" open={tab !== "preview"}>
+        <details className="adm-summary" open={step !== "preview"}>
           <summary>{issues.length} chỗ cần sửa</summary>
-          <Issues issues={issues} />
+          <Issues issues={issues} onPick={pick} />
         </details>
       )}
 
-      <div className="adm-tabs" role="tablist">
-        {TABS.map((t) => (
-          <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={`adm-tab${tab === t.id ? " adm-tab-on" : ""}`} onClick={() => setTab(t.id)}>{t.label}</button>
+      <nav className="adm-tabs" aria-label="Các bước soạn bài">
+        {EDITOR_STEPS.map((t) => (
+          <Link key={t.id} href={stepHref(t.id)} className={`adm-tab${step === t.id ? " adm-tab-on" : ""}`} aria-current={step === t.id ? "page" : undefined}>{t.label}</Link>
         ))}
-      </div>
+      </nav>
 
       <IssuesProvider issues={issues}>
+        <Editor.Provider value={{ lessonId, draft, change, editable, busy, unconfirmed, setUnconfirmed }}>{children}</Editor.Provider>
+      </IssuesProvider>
+    </div>
+  );
+};
+
+/** The body of one step address. */
+export const EditorStep = ({ step }: { step: EditorStepId }) => {
+  const editor = useContext(Editor);
+  if (!editor) return null;
+  const { lessonId, draft, change, editable, busy, unconfirmed, setUnconfirmed } = editor;
+  if (step === "preview") return <Preview lesson={draft} />;
+
+  const exercises = draft.exercises;
+  const setExercises = (next: Exercise[], flags: boolean[] = unconfirmed) => {
+    change({ ...draft, exercises: next });
+    setUnconfirmed(flags);
+  };
+  const typeLabel = (e: Exercise) => EXERCISE_TYPES.find((t) => t.type === e.type)?.label ?? e.type;
+
+  return (
+    <>
       <fieldset className="adm-fieldset" disabled={!editable || busy}>
-        {tab === "info" && (
+        {step === "info" && (
           <div className="adm-grid">
             <Field name="id" label="Mã bài (không đổi sau khi tạo)" value={draft.id} onChange={(id) => change({ ...draft, id })} />
             <Field name="slug" label="Slug (đường dẫn)" value={draft.slug} onChange={(slug) => change({ ...draft, slug })} />
             <Field name="title" label="Tên bài" value={draft.title} onChange={(title) => change({ ...draft, title })} />
-            <SelectField name="level" label="Trình độ" value={draft.level} options={LEVELS.map((l) => ({ value: l, label: l }))} onChange={(level) => change({ ...draft, level })} />
-            <NumberField name="order" label="Thứ tự trong trình độ" value={draft.order} min={1} onChange={(order) => change({ ...draft, order })} />
             <NumberField name="version" label="Phiên bản nội dung" value={draft.version} min={1} onChange={(version) => change({ ...draft, version })} />
-            <div className="adm-pick">
-              <span className="adm-label">Lộ trình</span>
-              <div className="chips" role="group" aria-label="Lộ trình">
-                {TRACKS.map((t) => {
-                  const on = draft.tracks.includes(t);
-                  return (
-                    <button key={t} type="button" aria-pressed={on} className={`chip${on ? " chip-chosen" : ""}`}
-                      onClick={() => change({ ...draft, tracks: on ? draft.tracks.filter((x) => x !== t) : [...draft.tracks, t] })}>{t}</button>
-                  );
-                })}
-              </div>
-              <FieldErrors name="tracks" />
-            </div>
+            {/* Where a lesson sits is chosen once here; afterwards it is changed below, without a new version (R3, R4). */}
+            {lessonId === null && (
+              <>
+                <SelectField name="level" label="Trình độ" value={draft.level} options={LEVELS.map((l) => ({ value: l, label: l }))} onChange={(level) => change({ ...draft, level })} />
+                <NumberField name="order" label="Thứ tự trong trình độ" value={draft.order} min={1} onChange={(order) => change({ ...draft, order })} />
+                <div className="adm-pick">
+                  <span className="adm-label">Lộ trình</span>
+                  <div className="chips" role="group" aria-label="Lộ trình">
+                    {TRACKS.map((t) => {
+                      const on = draft.tracks.includes(t);
+                      return (
+                        <button key={t} type="button" aria-pressed={on} className={`chip${on ? " chip-chosen" : ""}`}
+                          onClick={() => change({ ...draft, tracks: on ? draft.tracks.filter((x) => x !== t) : [...draft.tracks, t] })}>{t}</button>
+                      );
+                    })}
+                  </div>
+                  <FieldErrors name="tracks" />
+                </div>
+              </>
+            )}
           </div>
         )}
-        {tab === "theory" && <SectionsEditor sections={draft.sections} onChange={(sections) => change({ ...draft, sections })} />}
-        {tab === "exercises" && (
+        {step === "theory" && <SectionsEditor sections={draft.sections} onChange={(sections) => change({ ...draft, sections })} />}
+        {step === "exercises" && (
           <div>
             <ul className="adm-groups" aria-label="Số cấp theo mức">
-              {groups.map((g) => (
+              {difficultyGroups(exercises).map((g) => (
                 <li key={g.difficulty} className={g.levels.length === 0 ? "adm-group-empty" : ""}>
                   {DIFFICULTY_LABEL[g.difficulty]}: {g.levels.length === 0 ? "chưa có cấp nào (học viên sẽ không thấy mức này)" : `cấp ${g.levels.join(", ")} · ${g.questions} câu`}
                 </li>
@@ -365,8 +439,8 @@ export const LessonEditor = ({ lessonId, versionNumber }: { lessonId: string | n
           </div>
         )}
       </fieldset>
-      </IssuesProvider>
-      {tab === "preview" && <Preview lesson={draft} />}
-    </div>
+      {/* Outside the fieldset: moving a published lesson needs no open draft. */}
+      {step === "info" && lessonId !== null && <PlacementsPanel type="lesson" unitId={lessonId} />}
+    </>
   );
 };

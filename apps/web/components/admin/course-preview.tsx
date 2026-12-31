@@ -34,7 +34,7 @@ export const CoursePreview = ({ id }: { id: string }) => {
   const content = lesson.draft ?? lesson.published;
   return (
     <div>
-      <p><Link href="/admin/course">← Khoá từ vựng</Link></p>
+      <p><Link href="/admin/course/decks">← Bộ thẻ từ</Link></p>
       <div className="adm-bar">
         <h1>{lesson.title}</h1>
         {canEdit ? <button type="button" className="btn btn-sun" onClick={() => setEditing(true)}>Sửa bài</button> : null}

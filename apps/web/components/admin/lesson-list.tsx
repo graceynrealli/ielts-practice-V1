@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { adminApi, type LessonSummary } from "../../lib/admin-api";
 import { neverPublished } from "../../lib/lesson-transfer";
+import { DEFAULT_COURSE, NEW_UNIT, unitPath } from "../../lib/editor-steps";
 import { useCan } from "./admin-shell";
 import { PageHeader } from "./page-header";
 import { ExportDialog } from "./export-dialog";
@@ -72,14 +73,14 @@ export const LessonList = () => {
   return (
     <div>
       <PageHeader
-        route="/admin"
-        title="Bài học"
+        route="/admin/lessons"
+        title="Tất cả bài học"
         purpose="Soạn, gửi duyệt và xuất bản bài học."
         actions={
           canEdit ? (
             <>
               <Link href="/admin/lessons/import" className="btn btn-secondary">Nhập từ file</Link>
-              <Link href="/admin/lessons/new" className="btn">+ Tạo bài mới</Link>
+              <Link href={`${unitPath(DEFAULT_COURSE, NEW_UNIT)}/info`} className="btn">+ Tạo bài mới</Link>
             </>
           ) : null
         }

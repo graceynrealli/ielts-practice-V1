@@ -178,7 +178,7 @@ const LessonForm = ({ heading, initial, check, changedOutside = false, onSave, o
 
   return (
     <div className="adm-course-form">
-      <p><Link href={COURSE_PATH}>← Khoá từ vựng</Link></p>
+      <p><Link href={`${COURSE_PATH}/decks`}>← Bộ thẻ từ</Link></p>
       <h1>{heading}</h1>
       <p className="muted">Lưu chỉ tạo bản nháp. Người học thấy bài sau khi bạn xuất bản.</p>
       <IssuesProvider issues={issues}>

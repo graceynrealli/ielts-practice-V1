@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { adminApi } from "../../lib/admin-api";
-import { ADMIN_HOME_PATH, ADMIN_LOGIN_PATH } from "../../lib/gate";
+import { ADMIN_LOGIN_PATH } from "../../lib/gate";
 import { fetchSession } from "../../lib/session";
 import { LogoutControl } from "../logout-control";
 import "./admin.css";
@@ -18,16 +18,17 @@ export const useCan = (permission: Permission): boolean => hasPermission(usePerm
 
 type LoadState = { status: "loading" } | { status: "signed-out" } | { status: "ready"; permissions: Permission[] } | { status: "error" };
 
-type NavItem = { href: string; label: string; needs: Permission; also?: readonly string[] };
+/** `needs` with several permissions: any one of them is enough. */
+type NavItem = { href: string; label: string; needs: Permission | readonly Permission[]; also?: readonly string[] };
 const NAV: readonly { id: string; label: string; items: readonly NavItem[] }[] = [
   {
     id: "content",
     label: "Nội dung",
     items: [
-      { href: ADMIN_HOME_PATH, label: "Bài học", needs: "lesson.read_draft", also: ["/admin/lessons"] },
+      { href: "/admin/courses", label: "Khoá học", needs: ["lesson.read_draft", "vocab.read"] },
+      { href: "/admin/lessons", label: "Tất cả bài học", needs: "lesson.read_draft" },
+      { href: "/admin/course", label: "Bộ thẻ từ", needs: "vocab.read" },
       { href: "/admin/vocab", label: "Kho từ cho game", needs: "vocab.read" },
-      { href: "/admin/course", label: "Khoá từ vựng", needs: "vocab.read" },
-      { href: "/admin/courses", label: "Khoá học", needs: "lesson.read_draft" },
       { href: "/admin/config/levels", label: "Thang trình độ", needs: "program.manage" },
     ],
   },
@@ -51,9 +52,8 @@ const NAV: readonly { id: string; label: string; items: readonly NavItem[] }[] =
 ];
 
 const under = (path: string, root: string): boolean => path === root || path.startsWith(`${root}/`);
-/** The home page owns only itself and its listed sections; every other item owns its whole subtree. */
-const isActive = ({ href, also = [] }: NavItem, path: string): boolean =>
-  (href === ADMIN_HOME_PATH ? path === href : under(path, href)) || also.some((root) => under(path, root));
+/** Every item owns its whole subtree. */
+const isActive = ({ href, also = [] }: NavItem, path: string): boolean => under(path, href) || also.some((root) => under(path, root));
 
 /** Who is signed in, with a way out and back to the learner site (the learner header is hidden here). */
 const Account = () => {
@@ -110,7 +110,7 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
   if (state.status === "error") return <p className="empty adm-gate">Không tải được quyền của bạn. Thử tải lại trang.</p>;
   if (state.permissions.length === 0) return <p className="empty adm-gate">Bạn chưa được cấp quyền vào trang quản trị. Nhờ quản trị viên gán vai trò cho bạn.</p>;
 
-  const groups = NAV.map((group) => ({ ...group, items: group.items.filter((item) => hasPermission(state.permissions, item.needs)) })).filter(
+  const groups = NAV.map((group) => ({ ...group, items: group.items.filter((item) => [item.needs].flat().some((p) => hasPermission(state.permissions, p))) })).filter(
     (group) => group.items.length > 0,
   );
   return (
