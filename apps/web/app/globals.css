@@ -513,6 +513,8 @@ a.hrow:hover .hist-title { text-decoration: underline; }
 .welcome-actions { display: grid; gap: 14px; margin-top: 6px; }
 .welcome-card { display: grid; justify-items: center; gap: 14px; width: min(460px, 100%); margin: 24px auto 0; padding: 30px 28px 24px; text-align: center; background: var(--card); border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 26px; }
 .welcome-card .fine { font-size: .85rem; font-weight: 600; color: var(--muted); }
+.in-app-notice { display: grid; justify-items: center; gap: 8px; width: 100%; padding: 14px 16px; text-align: center; font-weight: 700; color: var(--ink); background: var(--mint-soft); border: 2px solid var(--line); border-radius: 16px; }
+.in-app-link { overflow-wrap: anywhere; user-select: all; }
 .gsi-block { display: grid; justify-items: center; gap: 10px; width: 100%; margin-top: 4px; }
 .link-btn { min-height: var(--min-tap); padding: 0 12px; font: inherit; font-weight: 800; color: var(--sky-dark); background: none; border: 0; cursor: pointer; }
 
