@@ -64,5 +64,6 @@ describe("a new deck", () => {
     const deck = { id: "Bộ 1", level: "A1" as const, title: "", order: 0 };
     expect(deckIssues(deck).map((i) => i.path)).toEqual(["deck.id", "deck.title", "deck.order"]);
     expect(deckIssues({ ...deck, id: "moi", title: "x", order: 1 })).toEqual([]);
+    expect(deckIssues({ ...deck, id: "moi", title: "x", order: 1.5 })).toEqual([{ path: "deck.order", message: "Phải là số nguyên" }]);
   });
 });

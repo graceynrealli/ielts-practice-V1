@@ -14,7 +14,7 @@ import {
 } from "@ielts/shared";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { adminApi, ValidationFailed } from "../../lib/admin-api";
 import {
   deckIssues,
@@ -40,14 +40,26 @@ const LEVEL_OPTIONS = levelSchema.options.map((value) => ({ value, label: value 
 
 const lessonPath = (id: string): string => `${COURSE_PATH}/lessons/${encodeURIComponent(id)}`;
 
-/** Asks before unsaved typing is thrown away, by closing the tab or by following a link in the app. */
+const LEAVE_QUESTION = "Bạn có thay đổi chưa lưu. Rời đi sẽ mất chúng. Tiếp tục?";
+/** Marks the extra history entry that catches the back button. */
+const GUARD_KEY = "courseFormGuard";
+
+const onGuardEntry = (): boolean => Boolean((window.history.state as Record<string, unknown> | null)?.[GUARD_KEY]);
+const pushGuard = () => window.history.pushState({ ...(window.history.state as object | null), [GUARD_KEY]: true }, "", window.location.href);
+
+/** Asks before unsaved typing is thrown away: by closing the tab, by a link in the app, or by going back. */
 const useUnsavedWarning = (unsaved: boolean) => {
+  const current = useRef(unsaved);
+  useEffect(() => {
+    current.current = unsaved;
+  }, [unsaved]);
+
   useEffect(() => {
     if (!unsaved) return;
     const warn = (e: BeforeUnloadEvent) => e.preventDefault();
     const confirmLeave = (e: MouseEvent) => {
       const link = e.target instanceof Element ? e.target.closest("a[href]") : null;
-      if (!link || link.getAttribute("target") === "_blank" || window.confirm("Bạn có thay đổi chưa lưu. Rời đi sẽ mất chúng. Tiếp tục?")) return;
+      if (!link || link.getAttribute("target") === "_blank" || window.confirm(LEAVE_QUESTION)) return;
       e.preventDefault();
       e.stopPropagation();
     };
@@ -58,6 +70,30 @@ const useUnsavedWarning = (unsaved: boolean) => {
       document.removeEventListener("click", confirmLeave, true);
     };
   }, [unsaved]);
+
+  // Going back inside the app unloads nothing and clicks nothing, so it gets a history entry to step over.
+  const armed = useRef(false);
+  const leaving = useRef(false);
+  useEffect(() => {
+    if (!unsaved || armed.current) return;
+    armed.current = true;
+    pushGuard();
+  }, [unsaved]);
+
+  useEffect(() => {
+    const goBack = () => {
+      if (!armed.current || leaving.current) return;
+      if (current.current && !window.confirm(LEAVE_QUESTION)) return pushGuard();
+      leaving.current = true;
+      window.history.back();
+    };
+    window.addEventListener("popstate", goBack);
+    return () => {
+      window.removeEventListener("popstate", goBack);
+      // Closing the form on the same page: drop the extra entry so one back still means one page.
+      if (armed.current && !leaving.current && onGuardEntry()) window.history.back();
+    };
+  }, []);
 };
 
 const CardFields = ({ card, index, count, onChange, onMove, onRemove }: {
@@ -158,7 +194,8 @@ const LessonForm = ({ heading, initial, check, changedOutside = false, onSave, o
               onChange={(next) => setCards(replaceAt(draft.cards, i, next))}
               onMove={(delta) => setCards(move(draft.cards, i, delta))}
               onRemove={() => {
-                if (card.word.trim() && !window.confirm(`Xóa thẻ "${card.word}"?`)) return;
+                const typed = JSON.stringify(card) !== JSON.stringify(emptyCard());
+                if (typed && !window.confirm(card.word.trim() ? `Xóa thẻ "${card.word}"?` : `Xóa thẻ ${i + 1}?`)) return;
                 setCards(removeAt(draft.cards, i));
               }}
             />
@@ -177,10 +214,17 @@ const LessonForm = ({ heading, initial, check, changedOutside = false, onSave, o
   );
 };
 
+/** Saving needs both: the form reads the course before it writes. */
+const useCanWrite = (): boolean => {
+  const canRead = useCan("vocab.read");
+  const canEdit = useCan("vocab.edit");
+  return canRead && canEdit;
+};
+
 const NoAccess = () => <p className="empty">Bạn chưa được cấp quyền vào mục này.</p>;
 
 export const CourseNewDeck = () => {
-  const canEdit = useCan("vocab.edit");
+  const canEdit = useCanWrite();
   const router = useRouter();
   const [deck, setDeck] = useState<CourseDeckMeta>({ id: "", level: "A1", title: "", order: 1 });
   // The id follows the name until someone types an id of their own.
@@ -196,7 +240,7 @@ export const CourseNewDeck = () => {
       check={() => deckIssues(meta)}
       onSave={async (content) => {
         await createDeck(adminApi, meta, content);
-        router.push(lessonPath(courseLessonId(meta.id, 1)));
+        router.replace(lessonPath(courseLessonId(meta.id, 1)));
       }}
     >
       <Card title="Bộ từ">
@@ -212,14 +256,14 @@ export const CourseNewDeck = () => {
 };
 
 export const CourseNewLesson = ({ deckId }: { deckId: string }) => {
-  const canEdit = useCan("vocab.edit");
+  const canEdit = useCanWrite();
   const router = useRouter();
   if (!canEdit) return <NoAccess />;
   return (
     <LessonForm
       heading="Thêm bài"
       initial={emptyLessonDraft}
-      onSave={async (content) => router.push(lessonPath(await addLesson(adminApi, deckId, content)))}
+      onSave={async (content) => router.replace(lessonPath(await addLesson(adminApi, deckId, content)))}
     />
   );
 };

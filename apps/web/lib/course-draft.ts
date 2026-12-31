@@ -37,6 +37,7 @@ const message = (issue: SchemaIssue): string => {
     if (issue.type === "array") return `Tối đa ${issue.maximum} ${issue.path.at(-1) === "cards" ? "thẻ" : "ví dụ"}`;
     return `Không quá ${issue.maximum}`;
   }
+  if (issue.code === "invalid_type") return issue.expected === "integer" ? "Phải là số nguyên" : "Giá trị không hợp lệ";
   return issue.message;
 };
 

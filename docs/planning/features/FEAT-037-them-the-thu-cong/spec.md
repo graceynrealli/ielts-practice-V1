@@ -20,8 +20,9 @@ Chỉ web admin (`/admin/course`). Không đổi giao diện người học, kh�
 - AC4: IPA gõ kèm dấu `/` ở hai đầu được bỏ dấu.
 - AC5: Bài bị người khác sửa sau khi mở thì không lưu đè, báo tải lại.
 - AC6: Lưu lỗi thì nội dung đã gõ còn nguyên.
-- AC7: Rời trang khi chưa lưu thì được hỏi lại.
-- AC8: File tải về của bộ đến 200 bài nhập lại được (trước là 100).
+- AC7: Rời trang khi chưa lưu (đóng tab, bấm liên kết, nút quay lại) thì được hỏi lại.
+- AC9: Bấm lưu lại sau khi mất phản hồi không sinh bài trùng.
+- AC8: File nhập nhận tối đa 200 bài (trước là 100). File vẫn phải dưới 2 MB: khoảng 3.500 thẻ.
 
 ## Cách làm
 Gửi qua `POST /admin/course/import` đang có: API chỉ ghi những bài được gửi lên.

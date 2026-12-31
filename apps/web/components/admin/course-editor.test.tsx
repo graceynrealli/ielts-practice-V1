@@ -5,11 +5,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CourseLessonEditor, CourseNewDeck, CourseNewLesson } from "./course-editor";
 
 const api = vi.hoisted(() => ({ courseDecks: vi.fn(), courseLesson: vi.fn(), courseImport: vi.fn() }));
-const push = vi.hoisted(() => vi.fn());
+const replace = vi.hoisted(() => vi.fn());
 let canEdit = true;
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+let canRead = true;
+vi.mock("next/navigation", () => ({ useRouter: () => ({ replace }) }));
 vi.mock("../../lib/admin-api", () => ({ adminApi: api, ValidationFailed: class extends Error {} }));
-vi.mock("./admin-shell", () => ({ useCan: () => canEdit }));
+vi.mock("./admin-shell", () => ({ useCan: (permission: string) => (permission === "vocab.read" ? canRead : canEdit) }));
 
 const row = { id: "d-1", order: 1, title: "Con vật", cardCount: 4, status: "draft" as const, rowVersion: 3 };
 const deck: AdminCourseDeck = { id: "d", level: "A1", title: "Bộ A1", order: 1, lessons: [row] };
@@ -31,6 +32,7 @@ const save = () => fireEvent.click(screen.getByRole("button", { name: "Lưu nhá
 
 beforeEach(() => {
   canEdit = true;
+  canRead = true;
   api.courseDecks.mockResolvedValue([deck]);
   api.courseLesson.mockResolvedValue(lesson);
   api.courseImport.mockResolvedValue({});
@@ -46,7 +48,7 @@ describe("adding a lesson by hand", () => {
     type("Tên bài", "Đồ ăn");
     fillCards();
     save();
-    await vi.waitFor(() => expect(push).toHaveBeenCalledWith("/admin/course/lessons/d-2"));
+    await vi.waitFor(() => expect(replace).toHaveBeenCalledWith("/admin/course/lessons/d-2"));
     expect(api.courseImport.mock.calls[0]![0].lessons[0]).toMatchObject({ order: 2, title: "Đồ ăn" });
   });
 
@@ -77,7 +79,7 @@ describe("adding a lesson by hand", () => {
     save();
     expect(await screen.findByText("Không lưu được. Kiểm tra mạng rồi thử lại.")).toBeTruthy();
     expect((screen.getByLabelText("Tên bài") as HTMLInputElement).value).toBe("Đồ ăn");
-    expect(push).not.toHaveBeenCalled();
+    expect(replace).not.toHaveBeenCalled();
   });
 
   it("adds and removes cards and examples within the limits", () => {
@@ -108,6 +110,45 @@ describe("adding a lesson by hand", () => {
     confirm.mockRestore();
   });
 
+  it("asks before the back button throws away unsaved typing", () => {
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+    const back = vi.spyOn(window.history, "back").mockImplementation(() => {});
+    const pushState = vi.spyOn(window.history, "pushState");
+    render(<CourseNewLesson deckId="d" />);
+    expect(pushState).not.toHaveBeenCalled();
+    type("Tên bài", "Đồ ăn");
+    type("Tên bài", "Đồ uống");
+    expect(pushState).toHaveBeenCalledTimes(1);
+    fireEvent.popState(window);
+    expect(confirm).toHaveBeenCalledTimes(1);
+    expect(back).not.toHaveBeenCalled();
+    expect(pushState).toHaveBeenCalledTimes(2);
+    confirm.mockReturnValue(true);
+    fireEvent.popState(window);
+    expect(back).toHaveBeenCalledTimes(1);
+    // The step back that was just asked for must not be questioned again.
+    fireEvent.popState(window);
+    expect(confirm).toHaveBeenCalledTimes(2);
+    for (const spy of [confirm, back, pushState]) spy.mockRestore();
+  });
+
+  it("asks before removing a card that has anything typed in it", () => {
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+    render(<CourseNewLesson deckId="d" />);
+    fireEvent.click(screen.getByRole("button", { name: "+ Thêm thẻ" }));
+    type("Nghĩa", "mèo", 4);
+    fireEvent.click(screen.getAllByRole("button", { name: "Xóa" })[4]!);
+    expect(confirm).toHaveBeenCalledWith("Xóa thẻ 5?");
+    expect(screen.getAllByLabelText("Từ")).toHaveLength(5);
+    confirm.mockRestore();
+  });
+
+  it("is closed to someone who may not read the course", () => {
+    canRead = false;
+    render(<CourseNewLesson deckId="d" />);
+    expect(screen.getByText("Bạn chưa được cấp quyền vào mục này.")).toBeTruthy();
+  });
+
   it("is closed to someone who may not edit", () => {
     canEdit = false;
     render(<CourseNewLesson deckId="d" />);
@@ -123,7 +164,7 @@ describe("adding a deck by hand", () => {
     type("Tên bài", "Bài 1");
     fillCards();
     save();
-    await vi.waitFor(() => expect(push).toHaveBeenCalledWith("/admin/course/lessons/cefr-a1-do-an-1"));
+    await vi.waitFor(() => expect(replace).toHaveBeenCalledWith("/admin/course/lessons/cefr-a1-do-an-1"));
   });
 
   it("shows that the id is taken at the id field", async () => {

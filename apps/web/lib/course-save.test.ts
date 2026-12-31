@@ -42,7 +42,34 @@ describe("saving by hand", () => {
 
   it("does not write over a lesson that someone changed after it was opened", async () => {
     const calls = api({ rowVersion: 2 });
-    await expect(updateLesson(calls, loaded, content)).rejects.toThrow("vừa được người khác sửa");
+    await expect(updateLesson(calls, loaded, { ...content, title: "Tên khác" })).rejects.toThrow("vừa được người khác sửa");
+    expect(calls.courseImport).not.toHaveBeenCalled();
+  });
+});
+
+/** The server took the write but the answer never arrived, so the admin presses save again. */
+describe("saving again after a lost answer", () => {
+  const stored: CourseLessonContent = { title: "Mới", cards: [{ word: "cat", pos: "noun", ipa: "kæt", meaningVi: "mèo", examples: [{ en: "A cat.", vi: "Mèo." }] }] };
+  // The database hands back its own key order.
+  const shuffled = { cards: [{ examples: [{ vi: "Mèo.", en: "A cat." }], meaningVi: "mèo", ipa: "kæt", pos: "noun" as const, word: "cat" }], title: "Mới" };
+  const last = { ...row(7), title: "Mới", cardCount: 1 };
+  const after = (decks: AdminCourseDeck[], over: Partial<AdminCourseLesson>) => ({ ...api(over), courseDecks: vi.fn(async () => decks) });
+
+  it("does not add the same lesson twice", async () => {
+    const calls = after([{ ...deck, lessons: [row(1), last] }], { ...last, draft: shuffled });
+    await expect(addLesson(calls, "d", stored)).resolves.toBe("d-7");
+    expect(calls.courseImport).not.toHaveBeenCalled();
+  });
+
+  it("takes the deck it already created as saved", async () => {
+    const calls = after([{ ...deck, lessons: [{ ...row(1), title: "Mới", cardCount: 1 }] }], { id: "d-1", draft: shuffled });
+    await expect(createDeck(calls, { ...meta, level: "A1" }, stored)).resolves.toBe("d-1");
+    expect(calls.courseImport).not.toHaveBeenCalled();
+  });
+
+  it("takes an edit that is already there as saved, not as someone else's", async () => {
+    const calls = api({ rowVersion: 2, draft: shuffled });
+    await expect(updateLesson(calls, loaded, stored)).resolves.toMatchObject({ rowVersion: 2 });
     expect(calls.courseImport).not.toHaveBeenCalled();
   });
 });
