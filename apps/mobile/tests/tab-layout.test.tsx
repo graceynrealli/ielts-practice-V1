@@ -15,7 +15,7 @@ jest.mock("expo-router", () => {
     mockScreens.push(props);
     return null;
   };
-  return { Tabs, ThemeProvider: ({ children }: { children: ReactNode }) => children, DefaultTheme: { colors: {} } };
+  return { Tabs };
 });
 jest.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock("../components/app-header", () => ({ HeaderBrand: () => null, HeaderStats: () => null }));

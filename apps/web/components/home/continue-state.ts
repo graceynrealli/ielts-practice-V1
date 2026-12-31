@@ -1,5 +1,8 @@
 import { continueItems, type ContinueItem, type CourseDeck, type CourseProgress, type ProgressEntry, type Roadmap } from "@ielts/shared";
+import { DEFAULT_TRACK } from "../../lib/tracks";
 import type { Block } from "../me/use-me-data";
+
+export const hasDefaultRoadmap = (roadmaps: readonly Roadmap[]): boolean => roadmaps.some((r) => r.track === DEFAULT_TRACK);
 
 type Input = {
   roadmaps: readonly Roadmap[];
@@ -9,9 +12,9 @@ type Input = {
   course: CourseProgress[] | null;
 };
 
-/** What the "Học tiếp" card of the home page shows. No roadmap at all is an error, not "all finished". */
+/** What the "Học tiếp" card shows. Without the default roadmap it is an error, never "all finished" or another track. */
 export const homeContinueState = ({ roadmaps, decks, progress, course }: Input): Block<ContinueItem[]> => {
-  if (roadmaps.length === 0 || progress.status === "error") return { status: "error" };
+  if (!hasDefaultRoadmap(roadmaps) || progress.status === "error") return { status: "error" };
   if (progress.status === "loading" || course === null) return { status: "loading" };
   return { status: "ready", data: continueItems({ roadmaps, progress: progress.data, decks, course }) };
 };

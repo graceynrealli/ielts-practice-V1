@@ -3,6 +3,7 @@
 import type { ContinueItem } from "@ielts/shared";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import type { MeContent } from "../../lib/me-content";
 import { useSessionUser } from "../../lib/use-session-user";
 import { CardsIcon, MicIcon } from "../icons";
@@ -11,7 +12,7 @@ import { ContinueCard } from "../me/continue-card";
 import { useCourseProgress } from "../me/use-course-progress";
 import { useMeData, type Block } from "../me/use-me-data";
 import { Mascot } from "../practice/mascot";
-import { homeContinueState } from "./continue-state";
+import { hasDefaultRoadmap, homeContinueState } from "./continue-state";
 import "../me/me.css";
 import "./home.css";
 
@@ -58,10 +59,15 @@ export const HomeContent = ({ name, state, onRetry }: ContentProps) => (
 export const HomeView = ({ roadmaps, decks }: MeContent) => {
   const router = useRouter();
   const { source, progress, reload } = useMeData();
-  const course = useCourseProgress(source);
+  const [attempt, setAttempt] = useState(0);
+  const course = useCourseProgress(source, attempt);
   const user = useSessionUser();
   // Without a roadmap, retrying must reload the server-rendered page, not just the client data.
-  const retry = () => (roadmaps.length > 0 ? reload() : router.refresh());
+  const retry = () => {
+    if (!hasDefaultRoadmap(roadmaps)) return router.refresh();
+    setAttempt((n) => n + 1);
+    reload();
+  };
 
   return <HomeContent name={user?.name ?? null} state={homeContinueState({ roadmaps, decks, progress, course })} onRetry={retry} />;
 };

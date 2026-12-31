@@ -37,3 +37,10 @@ describe("HomeContent", () => {
     expect(render({ name: null })).toContain('href="/games"');
   });
 });
+
+describe("a partly loaded roadmap list", () => {
+  it("is an error when the grammar roadmap is missing, never finished or a start elsewhere", () => {
+    const empty: Roadmap = { track: "cefr", levels: [] };
+    expect(homeContinueState({ roadmaps: [empty], decks: [], progress: { status: "ready", data: [] }, course: [] })).toEqual({ status: "error" });
+  });
+});

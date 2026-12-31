@@ -160,7 +160,12 @@ it.each([["/", "Trang chủ"], ["/roadmap", "Lộ trình"], ["/lessons/a1", "L�
 
 ## Nghiệm thu (31/12/2026)
 
-- Test: shared 1193, api 391 (66 bỏ qua), web 674, mobile 469, đều qua. Đóng gói Android (`expo export`) thành công. ESLint sạch trên các file đã sửa (`pnpm lint` toàn repo còn lỗi sẵn có).
+- Test: shared 1193, api 391 (66 bỏ qua), web 676, mobile 473, đều qua. Đóng gói Android (`expo export`) thành công. ESLint sạch trên các file đã sửa (`pnpm lint` toàn repo còn lỗi sẵn có).
 - Web (Chrome headless, API và Postgres tạm ở máy): AC2 đạt; AC4, AC5, AC8 đạt khi đo ở 1280, 440, 390, 360, 320px; chưa đăng nhập vào `/` thì sang `/welcome`; bài học, ván game, Cài đặt không có thanh đáy.
 - **Chưa xem ảnh chụp bằng mắt** (công cụ đọc ảnh lỗi kết nối), nên bố cục và màu chưa được kiểm.
 - **Chưa chạy app trên thiết bị hay simulator**: thanh tab nổi, cỡ chữ lớn, quay về Lộ trình sau bài học mới chỉ kiểm bằng test.
+
+### Sau review toàn nhánh
+
+- Đã sửa: thiếu lộ trình ngữ pháp thì báo lỗi (không nói đã học hết); "Thử lại" đọc lại cả tiến độ từ vựng; app đọc lại phần bị thiếu khi quay về tab; header desktop một dòng từ 1280px (78px, đo được; 640-1279px menu xuống dòng riêng, 130px); tên đăng nhập chỉ còn cho trình đọc màn hình; vùng quanh thanh tab app cùng màu nền; chữ menu web không đè nhau khi phóng to chữ.
+- Để sau: thẻ Trang chủ app nháy "Đang tải" mỗi lần quay lại tab; nút "Về lộ trình" cuối bài trên app dùng `replace` (nên là `dismissTo`); chưa có test điều hướng thật bằng `expo-router/testing-library`; header admin ở 640px cao 178px (trước 170px).

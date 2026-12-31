@@ -1,6 +1,6 @@
 import { continueItems } from "@ielts/shared";
-import { useRouter } from "expo-router";
-import { useCallback } from "react";
+import { useFocusEffect, useRouter } from "expo-router";
+import { useCallback, useRef } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { api } from "../../lib/api";
@@ -38,7 +38,12 @@ export function HomeScreen() {
   const vocab = useCourseProgress();
   // A failed vocabulary read only leaves the vocabulary item out.
   const course = vocab.failed ? [] : vocab.progress;
-  const retry = () => { content.retry(); progress.retry(); };
+  const retry = () => { content.retry(); progress.retry(); vocab.reload(); };
+  // The tab stays mounted: a part that failed is read again when the learner comes back to it.
+  const partial = useRef(false);
+  partial.current = content.state.status === "ready" && content.state.data.partial;
+  const reloadContent = content.retry;
+  useFocusEffect(useCallback(() => { if (partial.current) reloadContent(); }, [reloadContent]));
 
   const card = () => {
     if (content.state.status === "error" || progress.state.status === "error") {

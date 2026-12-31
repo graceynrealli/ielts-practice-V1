@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react-native";
+import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import type { CourseDeck, Roadmap, Track } from "@ielts/shared";
 import { HomeScreen } from "../components/home/home-screen";
 import { api } from "../lib/api";
@@ -9,13 +9,17 @@ import * as session from "../lib/session";
 import { deviceStore } from "../lib/storage";
 
 const mockPush = jest.fn();
+const mockFocus = new Set<() => void>();
 jest.mock("../lib/api", () => ({
   api: { getRoadmap: jest.fn(), getCourseDecks: jest.fn(), getCourseDeck: jest.fn(), getProgress: jest.fn(), getStats: jest.fn(), getCourseProgress: jest.fn() },
 }));
 jest.mock("../lib/session", () => ({ useSession: jest.fn() }));
 jest.mock("expo-router", () => ({
   useRouter: () => ({ push: mockPush }),
-  useFocusEffect: (effect: () => void) => jest.requireActual("react").useEffect(effect, [effect]),
+  useFocusEffect: (effect: () => void) => {
+    mockFocus.add(effect);
+    jest.requireActual("react").useEffect(effect, [effect]);
+  },
 }));
 
 const mocked = api as unknown as Record<"getRoadmap" | "getCourseDecks" | "getCourseDeck" | "getProgress" | "getStats" | "getCourseProgress", jest.Mock>;
@@ -32,6 +36,7 @@ const asUser = (name: string) => (session.useSession as jest.Mock).mockReturnVal
 beforeEach(async () => {
   Object.values(mocked).forEach((m) => m.mockReset());
   mockPush.mockReset();
+  mockFocus.clear();
   await deviceStore.removeItem(GUEST_KEY);
   await deviceStore.removeItem(COURSE_GUEST_KEY);
   mocked.getRoadmap.mockImplementation(async (track: Track) => (track === "grammar" ? grammar : empty(track)));
@@ -120,5 +125,37 @@ describe("Trang chủ", () => {
     await fireEvent.press(screen.getByLabelText("Game"));
     expect(mockPush).toHaveBeenCalledWith("/phat-am");
     expect(mockPush).toHaveBeenCalledWith("/games");
+  });
+});
+
+describe("Trang chủ after a failed read", () => {
+  it("is an error without the grammar roadmap", async () => {
+    mocked.getRoadmap.mockImplementation(async (track: Track) => {
+      if (track === "grammar") throw new Error("x");
+      return empty(track);
+    });
+    await expect(loadHomeContent(api)).rejects.toThrow();
+  });
+
+  it("reads the vocabulary progress again on Thử lại", async () => {
+    asUser("Lan");
+    mocked.getProgress.mockRejectedValueOnce(new Error("x")).mockResolvedValue([]);
+    mocked.getCourseProgress.mockRejectedValueOnce(new Error("x")).mockResolvedValue([]);
+    await render(<HomeScreen />);
+    await fireEvent.press(await screen.findByLabelText("Thử lại"));
+    expect(await screen.findByLabelText("Bắt đầu học")).toBeTruthy();
+    expect(mocked.getCourseProgress).toHaveBeenCalledTimes(2);
+  });
+
+  it("loads a missing deck again when the tab is shown, and leaves a complete page alone", async () => {
+    asGuest();
+    mocked.getCourseDecks.mockRejectedValueOnce(new Error("x")).mockResolvedValue([]);
+    await render(<HomeScreen />);
+    await screen.findByLabelText("Bắt đầu học");
+    await act(async () => { mockFocus.forEach((focus) => focus()); });
+    expect(mocked.getCourseDecks).toHaveBeenCalledTimes(2);
+    await screen.findByLabelText("Bắt đầu học");
+    await act(async () => { mockFocus.forEach((focus) => focus()); });
+    expect(mocked.getCourseDecks).toHaveBeenCalledTimes(2);
   });
 });

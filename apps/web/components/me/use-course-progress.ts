@@ -7,9 +7,9 @@ import { PROGRESS_CHANGED_EVENT } from "../../lib/merge-guest";
 
 /**
  * Vocabulary course progress for "Học tiếp"; null while loading. A guest has none, and a failed load
- * only means the card shows no vocabulary item.
+ * only means the card shows no vocabulary item. A new `attempt` reads it again.
  */
-export const useCourseProgress = (source: "server" | "local" | null): CourseProgress[] | null => {
+export const useCourseProgress = (source: "server" | "local" | null, attempt = 0): CourseProgress[] | null => {
   const [course, setCourse] = useState<CourseProgress[] | null>(null);
 
   useEffect(() => {
@@ -30,7 +30,7 @@ export const useCourseProgress = (source: "server" | "local" | null): CourseProg
       alive = false;
       window.removeEventListener(PROGRESS_CHANGED_EVENT, load);
     };
-  }, [source]);
+  }, [source, attempt]);
 
   return course;
 };
