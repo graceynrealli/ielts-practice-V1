@@ -119,7 +119,8 @@ export const adminApi = {
     importPreviewSchema.parse(await send("POST", "lessons/import/preview", { content, ...(placement ? { placement } : {}) })),
   importLesson: async (content: unknown, expectedLatest: number | null, placement?: PlacementInput) =>
     (await send("POST", "lessons/import", { content, expectedLatest, ...(placement ? { placement } : {}) })) as VersionDto,
-  create: async (content: unknown) => (await send("POST", "lessons", { content })) as VersionDto,
+  create: async (content: unknown, placement?: PlacementInput) =>
+    (await send("POST", "lessons", { content, ...(placement ? { placement } : {}) })) as VersionDto,
   newDraft: async (id: string) => (await send("POST", `${lessonPath(id)}/versions`)) as VersionDto,
   save: async (id: string, number: number, content: unknown, rowVersion: number) =>
     (await send("PUT", lessonPath(id, number), { content, rowVersion })) as VersionDto,

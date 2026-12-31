@@ -207,7 +207,7 @@ export class CourseService {
     const existing = await this.course.getDeck(spot ? deckIdOf(spot.group) : parsed.file.deck.id);
     let deck: CourseDeckInfo;
     if (spot) {
-      deck = existing ? { id: existing.id, level: existing.level, title: existing.title, order: existing.order } : newGroupDeck(spot);
+      deck = existing ? { id: existing.id, level: existing.level, title: existing.title, order: existing.order } : newGroupDeck(spot, parsed.file.deck.level);
     } else {
       const level = parsed.file.deck.level ?? existing?.level ?? null;
       if (!existing && level === null) throw new BadRequestException({ errors: [{ path: "deck.level", message: "Bộ mới cần trình độ, hoặc chọn khoá và nhóm" }] });
@@ -224,6 +224,13 @@ export class CourseService {
       const action: CourseImportAction = !row ? "create" : sameContent(newest, content) ? "unchanged" : "update";
       if (action !== "unchanged") changed.push({ id, order, content });
       report.push({ id, title: content.title, cardCount: content.cards.length, action });
+    }
+    // A file of another deck numbers its lessons from 1 as well: it must not write over the group's lessons.
+    if (spot && existing && parsed.file.deck.id !== deck.id) {
+      const errors = report.flatMap((lesson, index) => (lesson.action === "update"
+        ? [{ path: `lessons.${index}.order`, message: `Nhóm này đã có bộ thẻ, số ${lessons[index]?.order} đã có bài khác. Đổi "order" trong file, hoặc đặt deck.id là "${deck.id}" nếu muốn sửa bài đó.` }]
+        : []));
+      if (errors.length > 0) throw new BadRequestException({ errors });
     }
     if (!dryRun) {
       // The deck's name and place are visible at once, so changing them needs the publish right.

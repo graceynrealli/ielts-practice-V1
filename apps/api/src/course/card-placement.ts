@@ -1,5 +1,6 @@
+import { createHash } from "node:crypto";
 import type { CourseDeckInfo } from "@ielts/shared";
-import { levelSchema } from "@ielts/shared";
+import { CODE_MAX, levelSchema, PROGRAM_NAME_MAX } from "@ielts/shared";
 import { levelAt, nextPosition, type Spot } from "../programs/placement";
 import type { GroupRow, ProgramStore } from "../programs/program-store";
 
@@ -11,10 +12,21 @@ const MAX_DECK_ID = 60;
 export const deckIdOf = (group: GroupRow): string =>
   group.deckId ?? `${group.programId}-${group.code}`.slice(0, MAX_DECK_ID).replace(/-+$/, "");
 
-/** The deck a new group deck starts as. Learners see it only when it has a CEFR level. */
-export const newGroupDeck = ({ group, levelCode }: Spot): CourseDeckInfo => {
-  const level = levelSchema.safeParse(levelCode);
-  return { id: deckIdOf(group), level: level.success ? level.data : null, title: group.name.slice(0, 80), order: 1 };
+/**
+ * The deck a new group deck starts as. The learner's course tab is the CEFR program, so only its decks get a
+ * level: a deck of any other program, which may not even be open, stays hidden (R12).
+ */
+export const newGroupDeck = ({ group, levelCode }: Spot, fileLevel?: string | null): CourseDeckInfo => {
+  const level = group.programId === CEFR_PROGRAM ? levelSchema.safeParse(levelCode ?? fileLevel) : null;
+  return { id: deckIdOf(group), level: level?.success ? level.data : null, title: group.name.slice(0, 80), order: 1 };
+};
+
+/** A group code for a deck's own group, within the limit the group form accepts; migration 0015 does the same. */
+const ownGroupCode = (level: string, deckId: string): string => {
+  const code = `${level}-${deckId}`;
+  if (code.length <= CODE_MAX) return code;
+  const hash = createHash("md5").update(deckId).digest("hex").slice(0, 8);
+  return `${code.slice(0, CODE_MAX - hash.length - 1).replace(/-+$/, "")}-${hash}`;
 };
 
 /** The group of a deck nobody placed: the one it is linked to, else one in the CEFR program. null when it has no level. */
@@ -35,9 +47,9 @@ const groupOfDeck = async (store: ProgramStore, deck: CourseDeckInfo): Promise<S
     return { group: { ...free, deckId: deck.id }, levelCode: deck.level, levels: [] };
   }
   // The level's group already has a deck: this one gets a group of its own, as the migration did.
-  const own = `${code}-${deck.id}`.slice(0, MAX_DECK_ID).replace(/-+$/, "");
+  const own = ownGroupCode(code, deck.id);
   const at = groups.reduce((last, g, index) => (g.code === code || g.code.startsWith(`${code}-`) ? index + 1 : last), groups.length);
-  const next = [...groups.slice(0, at), { code: own, name: deck.title, description: "" }, ...groups.slice(at)];
+  const next = [...groups.slice(0, at), { code: own, name: deck.title.slice(0, PROGRAM_NAME_MAX), description: "" }, ...groups.slice(at)];
   await store.saveGroups(CEFR_PROGRAM, program.rowVersion, next.map((g) => ({ ...("id" in g ? { id: g.id } : {}), code: g.code, name: g.name, description: g.description })));
   const created = (await store.listGroups(CEFR_PROGRAM)).find((g) => g.code === own);
   if (!created) return null;

@@ -71,9 +71,12 @@ export const updateLesson = async (api: CourseSaveApi, loaded: AdminCourseLesson
  * A new card lesson placed in a group of a program: the server picks the group's deck (making one for the
  * first lesson), so a dry run asks which deck that is before the lesson gets its number.
  */
+const PROBE_ORDER = 999;
+
 export const addPlacedLesson = async (api: CourseSaveApi, placement: CoursePlacement, content: CourseLessonContent): Promise<string> => {
   const unnamed = { id: "moi", title: content.title, order: 1 };
-  const { deck } = await api.courseImport({ deck: unnamed, lessons: [{ order: 1, ...content }] }, true, placement);
+  // A number no deck uses, so asking for the name is not read as overwriting a lesson.
+  const { deck } = await api.courseImport({ deck: unnamed, lessons: [{ order: PROBE_ORDER, ...content }] }, true, placement);
   const existing = (await api.courseDecks()).find((d) => d.id === deck.id);
   const order = Math.max(0, ...(existing?.lessons.map((l) => l.order) ?? [])) + 1;
   const last = existing?.lessons.find((l) => l.order === order - 1);

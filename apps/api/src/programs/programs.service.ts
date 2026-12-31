@@ -149,6 +149,9 @@ export class ProgramsService {
   }
 
   async order(userId: string, programId: string, groupId: string, body: unknown): Promise<void> {
+    const granted = await this.cms.permissionsOf(userId);
+    // Before anything is read, as in place(): no edit or publish right, no answer about what exists.
+    if (!Object.values(PERMISSIONS).some((r) => granted.includes(r.edit) || granted.includes(r.publish))) throw new ForbiddenException();
     const { units } = parse(unitOrderSchema, body);
     await this.require(programId);
     const current = (await this.store.listUnits({ programId })).filter((u) => u.groupId === groupId);
@@ -159,7 +162,6 @@ export class ProgramsService {
     const moved = current.filter((u) => keys.indexOf(keyOf(refOf(u))) + 1 !== u.position);
     if (moved.length === 0) return;
     const facts = await this.factsOf(moved.map(refOf));
-    const granted = await this.cms.permissionsOf(userId);
     for (const unit of moved) this.requireMove(granted, unit.type, facts.get(keyOf(refOf(unit)))?.published ?? true);
     await this.store.setOrder(programId, groupId, units);
     await this.audit(userId, "program.order", "program", programId, { groupId });

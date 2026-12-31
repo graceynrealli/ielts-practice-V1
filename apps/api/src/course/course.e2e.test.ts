@@ -113,7 +113,8 @@ describe("vocabulary course api", () => {
     const placement = { programId: "ielts", groupId: "ielts-reading", levelCode: "B1" };
     const body = { file: { deck: { id: "ignored", title: "x", order: 1 }, lessons: [{ order: 1, title: "Bài 1", cards }] }, placement };
     const preview = await post("/admin/course/import", token, { ...body, dryRun: true });
-    expect(preview.body.deck).toEqual({ id: "ielts-reading", level: "B1", title: "Reading", order: 1 });
+    // Only the CEFR program's decks are served in the learner's course tab (R12).
+    expect(preview.body.deck).toEqual({ id: "ielts-reading", level: null, title: "Reading", order: 1 });
     expect((await cms.programs.listGroups("ielts")).find((g) => g.id === "ielts-reading")?.deckId).toBeNull();
 
     expect((await post("/admin/course/import", token, { ...body, dryRun: false })).status).toBe(200);
@@ -132,6 +133,19 @@ describe("vocabulary course api", () => {
     expect((await get("/course/decks")).body).toEqual([]);
     expect((await get("/course/decks/ielts-chung")).status).toBe(404);
     expect((await get("/course/lessons/ielts-chung-1")).status).toBe(404);
+  });
+
+  it("does not write over the lessons of a group's deck with a file of another deck", async () => {
+    const token = await admin();
+    const placement = { programId: "ielts", groupId: "ielts-reading", levelCode: null };
+    const of = (id: string, order: number, title: string) => ({ file: { deck: { id, title: "x", order: 1 }, lessons: [{ order, title, cards }] }, placement });
+    await post("/admin/course/import", token, { ...of("first", 1, "Bài 1"), dryRun: false });
+
+    const clash = await post("/admin/course/import", token, { ...of("second", 1, "Bài khác"), dryRun: false });
+    expect(clash.status).toBe(400);
+    expect(clash.body.errors).toMatchObject([{ path: "lessons.0.order" }]);
+    expect((await post("/admin/course/import", token, { ...of("second", 2, "Bài khác"), dryRun: false })).status).toBe(200);
+    expect((await post("/admin/course/import", token, { ...of("ielts-reading", 1, "Sửa bài 1"), dryRun: false })).status).toBe(200);
   });
 
   it("refuses a placement that does not exist", async () => {

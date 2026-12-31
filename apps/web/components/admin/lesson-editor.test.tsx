@@ -84,6 +84,20 @@ describe("lesson editor", () => {
     expect(router.push).toHaveBeenCalledWith(`${BASE}/info`);
   });
 
+  it("places a new lesson in a group of the course it was started from", async () => {
+    path.value = "/admin/courses/toeic/units/new/info";
+    api.create.mockResolvedValue({ ...version, lessonId: "a1-09" });
+    render(
+      <LessonEditorProvider courseId="toeic" lessonId={null}>
+        <EditorStep step="info" />
+      </LessonEditorProvider>,
+    );
+    await screen.findByRole("option", { name: "Part 1" });
+    expect(screen.queryByRole("group", { name: "Lộ trình" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Lưu" }));
+    await waitFor(() => expect(api.create).toHaveBeenCalledWith(expect.anything(), { programId: "toeic", groupId: "g-p1", levelCode: null }));
+  });
+
   it("AC14 does not edit level or order of a saved lesson, and places it in another course", async () => {
     api.savePlacements.mockResolvedValue([]);
     await open();

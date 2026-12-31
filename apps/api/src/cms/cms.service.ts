@@ -23,6 +23,7 @@ import {
 import { APP_CONFIG, type AppConfig } from "../config";
 import { fillDifficulty } from "../lessons/content-tools";
 import { LessonsService } from "../lessons/lessons.service";
+import { placedLesson, placesByLesson } from "../lessons/placements";
 import { levelAt, nextPosition, resolvePlacement, type Spot } from "../programs/placement";
 import { PROGRAM_STORE, type ProgramStore } from "../programs/program-store";
 import { CMS_STORE, type AdminUserRow, type CmsStore, type NamedAuditRow, type LessonRow, type RoleRow, type VersionRow } from "./cms-store";
@@ -153,6 +154,8 @@ export class CmsService implements OnModuleInit {
   /** Lesson contents for download; a draft that no longer passes the schema is still returned as it is. */
   async exportLessons(ids: string[], source: ExportSource, actorId: string): Promise<ExportResult> {
     const result: ExportResult = { lessons: [], skipped: [] };
+    // Where a lesson sits lives in the placements, not in the content it was created with (R4).
+    const places = placesByLesson(await this.store.listPlacements());
     for (const id of ids) {
       const lesson = await this.store.getLesson(id);
       const version = lesson && (await this.versionToExport(lesson, source));
@@ -161,7 +164,9 @@ export class CmsService implements OnModuleInit {
         result.skipped.push({ id, reason });
         continue;
       }
-      result.lessons.push(fillDifficulty(version.content).content);
+      const parsed = lessonSchema.safeParse(fillDifficulty(version.content).content);
+      const content = parsed.success ? placedLesson(parsed.data, places.get(id)) : null;
+      result.lessons.push(content ?? fillDifficulty(version.content).content);
       await this.audit(actorId, "lesson.export", "lesson", id);
     }
     return result;

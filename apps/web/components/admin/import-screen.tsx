@@ -72,7 +72,7 @@ export const ImportScreen = ({ programId }: { programId: string }) => {
             </label>
           ) : null}
         </div>
-        <p className="muted">Nhóm chọn ở đây chỉ áp dụng cho bài tạo mới; bài đã có giữ nguyên chỗ xếp.</p>
+        <p className="muted">Nhóm chọn ở đây chỉ áp dụng cho bài tạo mới; bài đã có giữ nguyên chỗ xếp. Với file bộ thẻ, bài vào bộ thẻ của nhóm; số bài (order) đã có bài khác thì file bị từ chối.</p>
         {picked ? null : (
           <label className="field adm-field"><span>File JSON</span>
             <input type="file" multiple accept=".json,application/json" onChange={(e) => void choose(e)} />

@@ -28,4 +28,8 @@ Chọn B.
 - Danh sách người học phải đọc thêm `program_units`; không thêm truy vấn định kỳ khi không ai dùng (hạn mức Neon).
 
 ## Cách đảo ngược
-Trước khi xoá cột cũ: triển khai lại bản API trước, các bảng mới và `course_decks.level` cho phép rỗng không ảnh hưởng bản đó.
+Trước khi xoá cột cũ: triển khai lại bản API trước, các bảng mới không ảnh hưởng bản đó. Lưu ý trước khi quay lại:
+- Bản cũ trả lỗi 500 nếu có bộ thẻ không trình độ (`course_decks.level` rỗng): gán trình độ hoặc xoá các bộ đó trước.
+- Màn từ vựng cũ lỗi với từ không có `pos`, `level` hoặc `topic_key`: điền đủ hoặc xoá các từ đó trước.
+- Game Ghép chữ cũ có thể nhận cụm từ (chứa dấu cách): ẩn các cụm từ đó trước.
+- Bài và thẻ soạn sau khi triển khai chỉ có chỗ xếp trong bảng mới; bản cũ không đọc bảng đó.

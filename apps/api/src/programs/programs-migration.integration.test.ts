@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -22,6 +23,12 @@ const TRACKS = ["grammar", "cefr", "ielts"] as const;
 type Placement = { program: string; group: string; level: string | null; position: number; unit: string };
 
 // Runs only when DATABASE_URL points at a Postgres where the user may create databases.
+/** A deck whose group code and name would not fit the limits of the group form (40 and 60 characters). */
+const LONG_DECK = "tu-vung-rat-dai-ve-moi-truong-va-cuoc-song";
+const LONG_GROUP = `${`c1-${LONG_DECK}`.slice(0, 31).replace(/-+$/, "")}-${createHash("md5").update(LONG_DECK).digest("hex").slice(0, 8)}`;
+
+const titleOf = (id: string): string => (id === LONG_DECK ? `Bộ ${id} ${"rất dài ".repeat(3)}`.trim() : `Bộ ${id}`);
+
 describe.skipIf(!process.env["DATABASE_URL"])("migration 0015_programs (postgres)", () => {
   const serverUrl = process.env["DATABASE_URL"] ?? "postgresql://unused@localhost/unused";
   const name = `programs_mig_${Date.now().toString(36)}`;
@@ -95,9 +102,9 @@ describe.skipIf(!process.env["DATABASE_URL"])("migration 0015_programs (postgres
     // Two decks in one level and one in another: a group holds only one deck.
     const card: CourseCard = { word: "cat", pos: "noun", ipa: "kæt", meaningVi: "mèo", examples: [{ en: "A cat.", vi: "Con mèo." }] };
     const content = { title: "Bài 1", cards: [card, card, card, card] };
-    for (const [id, level, order] of [["a1-basic", "A1", 1], ["a1-more", "A1", 2], ["b1-basic", "B1", 1]] as const) {
-      await db.$executeRaw`INSERT INTO course_decks (id, level, title, "order") VALUES (${id}, ${level}, ${`Bộ ${id}`}, ${order})`;
-      await courses.saveDrafts({ id, level, title: `Bộ ${id}`, order }, false, [1, 2].map((n) => ({ id: `${id}-${n}`, order: n, content })), "tester");
+    for (const [id, level, order] of [["a1-basic", "A1", 1], ["a1-more", "A1", 2], ["b1-basic", "B1", 1], ["c1-first", "C1", 1], [LONG_DECK, "C1", 2]] as const) {
+      await db.$executeRaw`INSERT INTO course_decks (id, level, title, "order") VALUES (${id}, ${level}, ${titleOf(id)}, ${order})`;
+      await courses.saveDrafts({ id, level, title: titleOf(id), order }, false, [1, 2].map((n) => ({ id: `${id}-${n}`, order: n, content })), "tester");
       await courses.change(`${id}-1`, 1, "publish", "tester");
     }
   }, 120_000);
@@ -140,8 +147,19 @@ describe.skipIf(!process.env["DATABASE_URL"])("migration 0015_programs (postgres
       "cefr/a1-a1-more/A1/2/a1-more-2",
       "cefr/b1/B1/1/b1-basic-1",
       "cefr/b1/B1/2/b1-basic-2",
+      "cefr/c1/C1/1/c1-first-1",
+      "cefr/c1/C1/2/c1-first-2",
+      `cefr/${LONG_GROUP}/C1/1/${LONG_DECK}-1`,
+      `cefr/${LONG_GROUP}/C1/2/${LONG_DECK}-2`,
     ]);
   }, 60_000);
+
+  it("keeps the codes and names of the new groups within what the group form accepts", async () => {
+    const [longest] = await db.$queryRawUnsafe<{ code: number; name: number }[]>(
+      `SELECT max(length(code))::int AS code, max(length(name))::int AS name FROM program_groups`,
+    );
+    expect(longest).toEqual({ code: 40, name: 60 });
+  });
 
   it("creates the programs, their groups and the CEFR scale", async () => {
     const rows = await db.$queryRawUnsafe<{ id: string; name: string; scale: string; status: string; system: boolean; groups: string }[]>(
@@ -152,7 +170,7 @@ describe.skipIf(!process.env["DATABASE_URL"])("migration 0015_programs (postgres
     const open = { scale: "cefr", status: "open", system: true };
     expect(rows).toEqual([
       { id: "grammar", name: "Ngữ pháp", ...open, groups: "a1: a2: b1: b2: c1: c2:" },
-      { id: "cefr", name: "Từ vựng CEFR", ...open, groups: "a1:a1-basic a1-a1-more:a1-more a2: b1:b1-basic b2: c1: c2:" },
+      { id: "cefr", name: "Từ vựng CEFR", ...open, groups: `a1:a1-basic a1-a1-more:a1-more a2: b1:b1-basic b2: c1:c1-first ${LONG_GROUP}:${LONG_DECK} c2:` },
       { id: "ielts", name: "IELTS", ...open, groups: "listening: reading: writing: speaking: chung:" },
     ]);
     const levels = await db.$queryRawUnsafe<{ codes: string }[]>(

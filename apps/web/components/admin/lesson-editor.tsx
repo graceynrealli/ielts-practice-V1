@@ -1,6 +1,6 @@
 "use client";
 
-import { difficultySummary, DIFFICULTY_LABEL, exercisesForDifficulty, lessonSchema, type Difficulty, type Exercise, type ExportSource, type Lesson } from "@ielts/shared";
+import { difficultySummary, DIFFICULTY_LABEL, exercisesForDifficulty, lessonSchema, type Difficulty, type Exercise, type ExportSource, type Lesson, type ProgramDetail } from "@ielts/shared";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -23,6 +23,9 @@ import { STATUS_LABEL } from "./lesson-list";
 import { SectionsEditor } from "./section-editor";
 
 const LEAVE_QUESTION = "Bạn có thay đổi chưa lưu. Rời đi sẽ mất chúng. Tiếp tục?";
+
+/** The programs a new lesson joins by ticking tracks; in any other program it is placed in a chosen group. */
+const TRACK_COURSES: readonly string[] = ["grammar", "cefr"];
 
 type Loaded = { versions: VersionDto[]; current: VersionDto };
 
@@ -81,6 +84,8 @@ type EditorContext = {
   busy: boolean;
   unconfirmed: boolean[];
   setUnconfirmed: (flags: boolean[]) => void;
+  /** Set while writing a new lesson for a course that places it in one of its groups. */
+  placing: { groups: ProgramDetail["groups"]; groupId: string; setGroupId: (id: string) => void } | null;
 };
 const Editor = createContext<EditorContext | null>(null);
 
@@ -106,7 +111,13 @@ export const LessonEditorProvider = ({ courseId, lessonId, versionNumber, childr
   const canExport = useCan("lesson.read_draft");
 
   const [loaded, setLoaded] = useState<Loaded | null>(null);
-  const [draft, setDraft] = useState<Lesson>(blankLesson);
+  const placed = lessonId === null && !TRACK_COURSES.includes(courseId);
+  const [groups, setGroups] = useState<ProgramDetail["groups"]>([]);
+  const [groupId, setGroupId] = useState("");
+  const [draft, setDraft] = useState<Lesson>(() => {
+    const track = TRACKS.find((t) => t === courseId);
+    return track ? { ...blankLesson(), tracks: [track] } : blankLesson();
+  });
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
@@ -141,6 +152,17 @@ export const LessonEditorProvider = ({ courseId, lessonId, versionNumber, childr
       })
       .catch(() => setFailed(true));
   }, [lessonId, versionNumber, open]);
+
+  useEffect(() => {
+    if (!placed) return;
+    adminApi
+      .program(courseId)
+      .then((program) => {
+        setGroups(program.groups);
+        setGroupId(program.groups[0]?.id ?? "");
+      })
+      .catch(() => setNotice({ kind: "error", text: "Không tải được các nhóm của khoá, hãy tải lại trang." }));
+  }, [placed, courseId]);
 
   const editable = canEdit && (lessonId === null || loaded?.current.status === "draft" || loaded?.current.status === "in_review");
   /** Unsaved changes only exist in a version the author can edit; a read-only version never looks unsaved. */
@@ -228,7 +250,12 @@ export const LessonEditorProvider = ({ courseId, lessonId, versionNumber, childr
 
   const save = () => run(async () => {
     if (lessonId === null) {
-      const created = await adminApi.create(draft);
+      // Without a group the server would file the lesson under grammar instead of this course.
+      if (placed && !groupId) {
+        setNotice({ kind: "error", text: "Khoá này chưa có nhóm nào để xếp bài." });
+        return;
+      }
+      const created = await (placed ? adminApi.create(draft, { programId: courseId, groupId, levelCode: null }) : adminApi.create(draft));
       setDirty(false);
       router.replace(`${unitPath(courseId, created.lessonId)}/${step}`);
       return;
@@ -362,7 +389,7 @@ export const LessonEditorProvider = ({ courseId, lessonId, versionNumber, childr
       </nav>
 
       <IssuesProvider issues={issues}>
-        <Editor.Provider value={{ lessonId, draft, change, editable, busy, unconfirmed, setUnconfirmed }}>{children}</Editor.Provider>
+        <Editor.Provider value={{ lessonId, draft, change, editable, busy, unconfirmed, setUnconfirmed, placing: placed ? { groups, groupId, setGroupId } : null }}>{children}</Editor.Provider>
       </IssuesProvider>
     </div>
   );
@@ -372,7 +399,7 @@ export const LessonEditorProvider = ({ courseId, lessonId, versionNumber, childr
 export const EditorStep = ({ step }: { step: EditorStepId }) => {
   const editor = useContext(Editor);
   if (!editor) return null;
-  const { lessonId, draft, change, editable, busy, unconfirmed, setUnconfirmed } = editor;
+  const { lessonId, draft, change, editable, busy, unconfirmed, setUnconfirmed, placing } = editor;
   if (step === "preview") return <Preview lesson={draft} />;
 
   const exercises = draft.exercises;
@@ -396,19 +423,24 @@ export const EditorStep = ({ step }: { step: EditorStepId }) => {
               <>
                 <SelectField name="level" label="Trình độ" value={draft.level} options={LEVELS.map((l) => ({ value: l, label: l }))} onChange={(level) => change({ ...draft, level })} />
                 <NumberField name="order" label="Thứ tự trong trình độ" value={draft.order} min={1} onChange={(order) => change({ ...draft, order })} />
-                <div className="adm-pick">
-                  <span className="adm-label">Lộ trình</span>
-                  <div className="chips" role="group" aria-label="Lộ trình">
-                    {TRACKS.map((t) => {
-                      const on = draft.tracks.includes(t);
-                      return (
-                        <button key={t} type="button" aria-pressed={on} className={`chip${on ? " chip-chosen" : ""}`}
-                          onClick={() => change({ ...draft, tracks: on ? draft.tracks.filter((x) => x !== t) : [...draft.tracks, t] })}>{t}</button>
-                      );
-                    })}
+                {placing ? (
+                  <SelectField name="group" label="Nhóm trong khoá" value={placing.groupId}
+                    options={placing.groups.map((g) => ({ value: g.id, label: g.name }))} onChange={placing.setGroupId} />
+                ) : (
+                  <div className="adm-pick">
+                    <span className="adm-label">Lộ trình</span>
+                    <div className="chips" role="group" aria-label="Lộ trình">
+                      {TRACKS.map((t) => {
+                        const on = draft.tracks.includes(t);
+                        return (
+                          <button key={t} type="button" aria-pressed={on} className={`chip${on ? " chip-chosen" : ""}`}
+                            onClick={() => change({ ...draft, tracks: on ? draft.tracks.filter((x) => x !== t) : [...draft.tracks, t] })}>{t}</button>
+                        );
+                      })}
+                    </div>
+                    <FieldErrors name="tracks" />
                   </div>
-                  <FieldErrors name="tracks" />
-                </div>
+                )}
               </>
             )}
           </div>

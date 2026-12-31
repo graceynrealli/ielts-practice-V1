@@ -227,7 +227,7 @@ describe("admin CMS api", () => {
 
   it("places an imported lesson only in the chosen group, filling what the file leaves out", async () => {
     const boss = await login("boss");
-    const { level, order, tracks, ...rest } = fileContent as Record<string, unknown>;
+    const rest = Object.fromEntries(Object.entries(fileContent).filter(([key]) => !["level", "order", "tracks"].includes(key)));
     const content = { ...rest, id: "ielts-reading-1", slug: "ielts-reading-1" };
     const placement = { programId: "ielts", groupId: "ielts-reading", levelCode: "B1" };
     const preview = await http().post("/admin/lessons/import/preview").set(as(boss)).send({ content, placement });
@@ -476,6 +476,13 @@ describe("admin CMS api", () => {
       await draftWithTitle(boss, "Bản nháp mới");
       expect((await exportLessons(boss, LESSON, "published")).body.lessons[0].title).toBe(fileContent["title"]);
       expect((await exportLessons(boss, LESSON, "latest")).body.lessons[0].title).toBe("Bản nháp mới");
+    });
+
+    it("writes where the lesson sits now, not where it was created", async () => {
+      const boss = await login("boss");
+      const group = (await cms.programs.listGroups("grammar")).find((g) => g.code === "b1")!;
+      await cms.programs.replacePlacements({ type: "lesson", id: LESSON }, [{ programId: "grammar", groupId: group.id, levelCode: "B1", position: 7 }]);
+      expect((await exportLessons(boss, LESSON, "published")).body.lessons[0]).toMatchObject({ level: "B1", order: 7, tracks: ["grammar"] });
     });
 
     it("skips never published and unknown lessons, and says why", async () => {

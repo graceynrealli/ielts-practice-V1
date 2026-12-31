@@ -95,11 +95,15 @@ INSERT INTO "program_groups" ("program_id", "code", "name", "sort_order") VALUES
 CREATE TEMPORARY TABLE "deck_groups" AS
 SELECT id AS deck_id, level, title, "order",
        CASE WHEN row_number() OVER (PARTITION BY level ORDER BY "order", id) = 1
-            THEN lower(level) ELSE lower(level) || '-' || id END AS code
+            THEN lower(level)
+            -- A group code is at most 40 characters: a longer one is cut and told apart by a hash.
+            WHEN length(lower(level) || '-' || id) <= 40 THEN lower(level) || '-' || id
+            ELSE regexp_replace(left(lower(level) || '-' || id, 31), '-+$', '') || '-' || left(md5(id), 8)
+       END AS code
   FROM "course_decks";
 UPDATE "program_groups" g SET "deck_id" = d.deck_id FROM "deck_groups" d WHERE g.program_id = 'cefr' AND g.code = d.code;
 INSERT INTO "program_groups" ("program_id", "code", "name", "sort_order", "deck_id")
-SELECT 'cefr', d.code, d.title, l.sort_order, d.deck_id
+SELECT 'cefr', d.code, left(d.title, 60), l.sort_order, d.deck_id
   FROM "deck_groups" d JOIN "levels" l ON l.scale_id = 'cefr' AND l.code = d.level
  WHERE d.code <> lower(d.level);
 
