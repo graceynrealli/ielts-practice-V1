@@ -1,6 +1,6 @@
 # FEAT-036 · Trang chủ và menu mới (web + app)
 
-Trạng thái: design đã được duyệt bằng bản vẽ (31/12/2026), chờ duyệt tài liệu này.
+Trạng thái: đã duyệt (31/12/2026). Việc: `tasks.md`.
 Bản vẽ: https://claude.ai/artifact/Un6c72PSqDcwupjptPuw5f
 Phạm vi: `apps/web`, `apps/mobile`. Không đổi API, nên không có `api-contract.yaml`.
 
