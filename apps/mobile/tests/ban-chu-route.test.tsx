@@ -4,7 +4,7 @@ import BanChuRoute from "../app/games/ban-chu";
 import { deviceStore } from "../lib/storage";
 import { BanChuEntry } from "../components/games/ban-chu/entry-card";
 
-const mockApi = { startBanChuRound: jest.fn(), completeBanChuRound: jest.fn(), getBanChuConfig: jest.fn() };
+const mockApi = { startBanChuRound: jest.fn(), completeBanChuRound: jest.fn() };
 let mockUser: object | null = { name: "Hoa" };
 let mockScore = 0;
 const mockRefreshXp = jest.fn();
@@ -67,15 +67,8 @@ it("offers signing in when the session ended during the ván", async () => {
   expect(screen.getByText("Đăng nhập Google")).toBeTruthy();
 });
 
-it("shows the entry only while the game is on", async () => {
-  mockApi.getBanChuConfig.mockResolvedValueOnce({ enabled: false });
-  const off = await render(<BanChuEntry />);
-  await act(async () => undefined);
-  expect(screen.queryByText("Chơi Bắn chữ")).toBeNull();
-  await off.unmount();
-  mockApi.getBanChuConfig.mockResolvedValueOnce({ enabled: true });
+it("shows the entry at once, without waiting for the API", async () => {
   await render(<BanChuEntry />);
-  await act(async () => undefined);
   expect(screen.getByText("Chơi Bắn chữ")).toBeTruthy();
 });
 

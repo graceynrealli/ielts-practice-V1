@@ -1,4 +1,4 @@
-import { banChuRoundSchema, type BanChuConfig, type BanChuResult, type BanChuRound } from "@ielts/shared";
+import { banChuRoundSchema, type BanChuResult, type BanChuRound } from "@ielts/shared";
 import { SESSION_EXPIRED_EVENT } from "../gate";
 import { GameApiError } from "./client";
 
@@ -9,7 +9,6 @@ const call = async <T>(path: string, init: RequestInit = {}): Promise<T> => {
   return (await res.json()) as T;
 };
 
-export const getBanChuConfig = (): Promise<BanChuConfig> => call("config");
 export const startBanChu = async (): Promise<BanChuRound> => banChuRoundSchema.parse(await call("rounds", { method: "POST" }));
 export const completeBanChu = (roundId: string, correctWordIds: string[], seenWordIds: string[]): Promise<BanChuResult> =>
   call(`rounds/${roundId}/complete`, {

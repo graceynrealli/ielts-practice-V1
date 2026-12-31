@@ -1,9 +1,7 @@
 import { BAN_CHU } from "@ielts/shared";
 import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
 import { Platform, StyleSheet } from "react-native";
 
-import { api } from "../../../lib/api";
 import { GameCard } from "../../game/card";
 import { GameButton } from "../../practice/game-button";
 import { Text } from "../../text";
@@ -11,14 +9,10 @@ import { game } from "../../theme";
 
 const supported = (BAN_CHU.mobilePlatforms as readonly string[]).includes(Platform.OS);
 
-/** Absent while the game is off, on an untested platform, or when the API cannot say (AC51). */
+/** Absent on an untested platform. */
 export function BanChuEntry() {
   const router = useRouter();
-  const [enabled, setEnabled] = useState(false);
-  useEffect(() => {
-    if (supported) api.getBanChuConfig().then((c) => setEnabled(c.enabled)).catch(() => undefined);
-  }, []);
-  if (!enabled) return null;
+  if (!supported) return null;
   return (
     <GameCard style={styles.card}>
       <Text style={styles.name}>🎯 Bắn chữ</Text>
