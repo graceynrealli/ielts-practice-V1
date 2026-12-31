@@ -169,7 +169,7 @@ describe("links and sentences", () => {
       expect(returnPath(`?next=${encodeURIComponent(invite)}`)).toBe(invite);
     }
     for (const next of ["/games/memory", "/games/ban-chu/duel", "/games/constructor/duel"]) {
-      expect(returnPath(`?next=${encodeURIComponent(next)}`)).toBe("/roadmap");
+      expect(returnPath(`?next=${encodeURIComponent(next)}`)).toBe("/");
     }
   });
 
