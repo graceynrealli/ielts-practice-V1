@@ -1,0 +1,11 @@
+# FEAT-037 không thêm và không đổi endpoint nào.
+# Form thủ công dùng các endpoint có sẵn của FEAT-031:
+#   GET  /admin/course                      (vocab.read)
+#   GET  /admin/course/lessons/{lessonId}   (vocab.read)
+#   POST /admin/course/import               (vocab.read, vocab.edit)  body: { file, dryRun: false }
+# Thay đổi duy nhất: file nhập nhận tối đa 200 bài (trước là 100).
+openapi: 3.0.3
+info:
+  title: FEAT-037
+  version: "1"
+paths: {}
