@@ -76,7 +76,8 @@ function Front({ look, size, tone, card }: { look: MemoryStyle; size: Size; tone
   const text = (
     <Text
       style={[styles.text, { fontSize: Math.max(12, Math.min(18, size.width * 0.2)), width: size.width - 8 }]}
-      numberOfLines={card.side === "word" ? 1 : 3}
+      // A phrase wraps at its spaces; a single word shrinks instead of breaking.
+      numberOfLines={card.side !== "word" ? 3 : card.text.includes(" ") ? 3 : 1}
       adjustsFontSizeToFit
     >
       {card.text}

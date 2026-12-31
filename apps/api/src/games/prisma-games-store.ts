@@ -9,8 +9,10 @@ const storedGameSchema = z.union([gameKindSchema, z.literal(BAN_CHU_GAME), z.nat
 
 const WORD_SELECT = { id: true, word: true, meaningVi: true, level: true, topicKey: true, exampleEn: true, pos: true } as const;
 
-const toWord = (r: { id: string; word: string; meaningVi: string; level: string; topicKey: string; exampleEn: string; pos: string }): GameWord => ({
-  id: r.id, word: r.word, meaningVi: r.meaningVi, level: vocabLevelSchema.parse(r.level), topic: r.topicKey, exampleEn: r.exampleEn, pos: r.pos,
+/** Only published words are dealt, and the database keeps those filled in. */
+const toWord = (r: { id: string; word: string; meaningVi: string; level: string | null; topicKey: string | null; exampleEn: string; pos: string | null }): GameWord => ({
+  id: r.id, word: r.word, meaningVi: r.meaningVi, level: vocabLevelSchema.parse(r.level), exampleEn: r.exampleEn,
+  ...(r.topicKey ? { topic: r.topicKey } : {}), ...(r.pos ? { pos: r.pos } : {}),
 });
 
 const xpColumns = ({ xpAwarded, xpBonus, bonusInCap, claimsBonus }: XpGrant, day: XpDay) => ({ xpAwarded, xpBonus, bonusInCap, bonusDay: claimsBonus ? day.bonusDay : null });
@@ -29,7 +31,8 @@ export class PrismaGamesStore implements GamesStore, OnModuleDestroy {
 
   async getWordsByIds(ids: readonly string[]): Promise<GameWord[]> {
     const rows = await this.db.vocabItem.findMany({ where: { id: { in: [...ids] } }, select: WORD_SELECT });
-    return ids.flatMap((id) => rows.filter((r) => r.id === id)).map(toWord);
+    // A word hidden since its round was dealt may have lost its level meanwhile.
+    return ids.flatMap((id) => rows.filter((r) => r.id === id && r.level !== null)).map(toWord);
   }
 
   async recentWordIds(userId: string, limit: number): Promise<string[]> {

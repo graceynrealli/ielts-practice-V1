@@ -11,6 +11,7 @@ import { CMS_STORE } from "../cms/cms-store";
 import { MemoryCmsStore } from "../cms/memory-cms-store";
 import { MemoryStore } from "../store/memory-store";
 import { STORE } from "../store/store";
+import { PROGRAM_STORE } from "../programs/program-store";
 import { MemoryVocabStore } from "./memory-vocab-store";
 import { VOCAB_STORE, type VocabRow } from "./vocab-store";
 
@@ -23,7 +24,7 @@ const fakeGoogle = { verify: async (token: string) => profiles[token] ?? null };
 const uuid = (n: number): string => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 const fields = { pos: "n", meaningVi: "mẹ", level: "A1", topic: "family", exampleEn: "My mother is kind." } as const;
 const row = (n: number, over: Partial<VocabRow> = {}): VocabRow => ({
-  id: uuid(n), word: `word${"abcdefgh"[n]}`, ...fields, status: "draft", reviewedBy: null, rowVersion: 1, updatedAt: new Date("2026-12-29T00:00:00Z"), ...over,
+  id: uuid(n), word: `word${"abcdefgh"[n]}`, ...fields, status: "draft", reviewedBy: null, rowVersion: 1, ipa: "", programIds: [], updatedAt: new Date("2026-12-29T00:00:00Z"), ...over,
 });
 
 const EDITOR: Permission[] = ["vocab.read", "vocab.edit"];
@@ -46,6 +47,7 @@ describe("admin vocabulary api (write)", () => {
       .overrideProvider(STORE).useValue(store)
       .overrideProvider(CMS_STORE).useValue(cms)
       .overrideProvider(VOCAB_STORE).useValue(vocab)
+      .overrideProvider(PROGRAM_STORE).useValue(cms.programs)
       .overrideProvider(GOOGLE_VERIFIER).useValue(fakeGoogle)
       .compile();
     app = moduleRef.createNestApplication();
@@ -66,6 +68,7 @@ describe("admin vocabulary api (write)", () => {
     const token = (res.body as { accessToken: string }).accessToken;
     const auth = { Authorization: `Bearer ${token}` };
     return {
+      auth,
       userId: user.id,
       post: (path: string, body: object) => http().post(path).set(auth).send(body),
       put: (path: string, body: object) => http().put(path).set(auth).send(body),
@@ -216,5 +219,59 @@ describe("admin vocabulary api (write)", () => {
     const hidden = await publisher.post("/admin/vocab/bulk", { action: "hide", items: [{ id: uuid(1), rowVersion: 2 }] });
     expect(hidden.body).toEqual({ done: [uuid(1)], failed: [] });
     expect((await publisher.post("/admin/vocab/bulk", { action: "hide", items: [] })).status).toBe(400);
+  });
+
+  it("keeps a phrase as a draft with only its meaning, and refuses to publish it until it is filled in (R9)", async () => {
+    const boss = await signInWith("linh", ["vocab.read", "vocab.edit", "vocab.publish"]);
+    const made = await boss.post("/admin/vocab", { word: "get along with", meaningVi: "hoà thuận", programIds: ["ielts"] });
+    expect(made.status).toBe(201);
+    expect(made.body).toMatchObject({ pos: null, level: null, topic: null, exampleEn: "", ipa: "", programIds: ["ielts"], spellable: false });
+    const id = (made.body as AdminVocabWord).id;
+
+    const refused = await boss.post(`/admin/vocab/${id}/publish`, { rowVersion: 1 });
+    expect(refused.status).toBe(400);
+    expect((refused.body as { errors: { path: string }[] }).errors.map((e) => e.path)).toEqual(["pos", "level", "topic"]);
+    expect((await boss.post(`/admin/vocab/${id}/submit`, { rowVersion: 1 })).status).toBe(400);
+    expect((await boss.post("/admin/vocab/bulk", { action: "publish", items: [{ id, rowVersion: 1 }] })).body).toEqual({ done: [], failed: [{ id, reason: "incomplete" }] });
+  });
+
+  it("accepts hyphens and refuses a program that does not exist", async () => {
+    const editor = await signInWith("linh", EDITOR);
+    expect((await editor.post("/admin/vocab", { word: "well-known", meaningVi: "nổi tiếng" })).status).toBe(201);
+    expect((await editor.post("/admin/vocab", { word: "environmental", meaningVi: "môi trường" })).body).toMatchObject({ spellable: false });
+    expect((await editor.post("/admin/vocab", { word: "cat", meaningVi: "mèo", programIds: ["toeic"] })).status).toBe(400);
+    expect((await editor.post("/admin/vocab", { word: "two  spaces", meaningVi: "x" })).status).toBe(400);
+  });
+
+  it("imports CSV rows: previews each, creates drafts, skips words it has (AC21)", async () => {
+    const editor = await signInWith("linh", EDITOR);
+    vocab.seed([row(1, { word: "mother" })]);
+    const rows = [
+      { word: "father", meaningVi: "bố", level: "A1", pos: "n", topic: "family", exampleEn: "" },
+      { word: "mother", meaningVi: "mẹ" },
+      { word: "father", meaningVi: "cha" },
+      { word: "Bad", meaningVi: "" },
+      { word: "uncle", meaningVi: "chú", topic: "nope" },
+    ];
+    const preview = await editor.post("/admin/vocab/import", { dryRun: true, programId: "ielts", rows });
+    expect(preview.body).toMatchObject({ created: 0, rows: [{ action: "create" }, { action: "exists" }, { action: "duplicate_in_file" }, { action: "invalid" }, { action: "invalid" }] });
+    const done = await editor.post("/admin/vocab/import", { dryRun: false, programId: "ielts", rows });
+    expect(done.body).toMatchObject({ created: 1 });
+    expect((await vocab.list({ q: "father" }, { skip: 0, take: 5 })).rows).toMatchObject([{ status: "draft", programIds: ["ielts"] }]);
+    expect((await editor.post("/admin/vocab/import", { dryRun: true, rows: Array(501).fill(rows[0]) })).status).toBe(400);
+  });
+
+  it("edits the topics, and refuses to drop one that has words or to write over another edit (AC22)", async () => {
+    const boss = await signInWith("linh", ["vocab.read", "vocab.edit", "program.manage"]);
+    vocab.seed([row(1)]);
+    const list = (await http().get("/admin/topics").set(boss.auth)).body as { rowVersion: number; topics: { key: string; name: string; wordCount: number }[] };
+    expect(list.topics.find((t) => t.key === "family")).toEqual({ key: "family", name: "Gia đình", wordCount: 1 });
+    const topics = list.topics.map(({ key, name }) => ({ key, name }));
+    const put = (body: object) => http().put("/admin/topics").set(boss.auth).send(body);
+
+    expect((await put({ rowVersion: 1, topics: topics.filter((t) => t.key !== "family") })).status).toBe(409);
+    expect((await put({ rowVersion: 1, topics: [...topics, { key: "sports", name: "Thể thao" }] })).status).toBe(200);
+    expect((await put({ rowVersion: 1, topics })).status).toBe(409);
+    expect((await boss.post("/admin/vocab", { word: "football", meaningVi: "bóng đá", topic: "sports" })).status).toBe(201);
   });
 });

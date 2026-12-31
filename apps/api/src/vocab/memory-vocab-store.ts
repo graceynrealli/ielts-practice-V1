@@ -1,16 +1,17 @@
 import { randomUUID } from "node:crypto";
-import type { VocabLevel } from "@ielts/shared";
+import { VOCAB_TOPIC_LABELS, type TopicInput, type VocabLevel } from "@ielts/shared";
 import type { MemoryCmsStore } from "../cms/memory-cms-store";
 import type { MemoryStore } from "../store/memory-store";
-import { vocabAudit, type NewVocabRow, type VocabAction, type VocabExpected, type VocabFilter, type VocabPatch, type VocabRow, type VocabStore } from "./vocab-store";
+import { topicAudit, vocabAudit, type NewVocabRow, type VocabAction, type VocabExpected, type VocabFilter, type VocabPatch, type VocabRow, type VocabStore } from "./vocab-store";
 
-const matches = (row: VocabRow, { q, level, topic, status, unreviewed }: VocabFilter): boolean => {
+const matches = (row: VocabRow, { q, level, topic, status, unreviewed, program }: VocabFilter): boolean => {
   const needle = q?.toLowerCase();
   return (
     (!needle || row.word.toLowerCase().includes(needle) || row.meaningVi.toLowerCase().includes(needle)) &&
     (!level || row.level === level) &&
     (!topic || row.topic === topic) &&
     (!status || row.status === status) &&
+    (!program || row.programIds.includes(program)) &&
     (!unreviewed || row.reviewedBy === null)
   );
 };
@@ -18,6 +19,8 @@ const matches = (row: VocabRow, { q, level, topic, status, unreviewed }: VocabFi
 /** In-memory vocabulary for tests. */
 export class MemoryVocabStore implements VocabStore {
   private rows: VocabRow[] = [];
+  private topicRows: TopicInput[] = Object.entries(VOCAB_TOPIC_LABELS).map(([key, name]) => ({ key, name }));
+  private topicVersion = 1;
 
   constructor(
     private readonly users: MemoryStore,
@@ -29,7 +32,7 @@ export class MemoryVocabStore implements VocabStore {
   }
 
   async list(filter: VocabFilter, { skip, take }: { skip: number; take: number }): Promise<{ rows: VocabRow[]; total: number }> {
-    const found = this.rows.filter((row) => matches(row, filter)).sort((a, b) => a.level.localeCompare(b.level) || a.word.localeCompare(b.word));
+    const found = this.rows.filter((row) => matches(row, filter)).sort((a, b) => (a.level ?? "Z").localeCompare(b.level ?? "Z") || a.word.localeCompare(b.word));
     return { rows: found.slice(skip, skip + take), total: found.length };
   }
 
@@ -56,9 +59,31 @@ export class MemoryVocabStore implements VocabStore {
     return after;
   }
 
+  async existingWords(words: readonly string[]): Promise<Set<string>> {
+    return new Set(this.rows.filter((row) => words.includes(row.word)).map((row) => row.word));
+  }
+
+  async topics(): Promise<{ rowVersion: number; topics: TopicInput[] }> {
+    return { rowVersion: this.topicVersion, topics: this.topicRows.map((t) => ({ ...t })) };
+  }
+
+  async saveTopics(rowVersion: number, topics: readonly TopicInput[], actorId: string): Promise<boolean> {
+    if (rowVersion !== this.topicVersion) return false;
+    this.topicRows = topics.map((t) => ({ ...t }));
+    this.topicVersion += 1;
+    await this.cms.appendAudit(topicAudit(actorId, topics));
+    return true;
+  }
+
+  async countByTopic(): Promise<Map<string, number>> {
+    const counts = new Map<string, number>();
+    for (const { topic } of this.rows) if (topic) counts.set(topic, (counts.get(topic) ?? 0) + 1);
+    return counts;
+  }
+
   async countPublishedByLevel(): Promise<Partial<Record<VocabLevel, number>>> {
     const counts: Partial<Record<VocabLevel, number>> = {};
-    for (const row of this.rows) if (row.status === "published") counts[row.level] = (counts[row.level] ?? 0) + 1;
+    for (const row of this.rows) if (row.status === "published" && row.level) counts[row.level] = (counts[row.level] ?? 0) + 1;
     return counts;
   }
 

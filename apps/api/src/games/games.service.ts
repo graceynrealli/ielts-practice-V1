@@ -2,7 +2,7 @@ import { BadRequestException, ConflictException, Inject, Injectable, NotFoundExc
 import { randomUUID } from "node:crypto";
 import {
   BAN_CHU_GAME, MEMORY_WORD_COUNT, buildMemoryBoards, buildWordSearch, createRng, isDuelStoredGame,
-  memoryStage, memoryWordsShown, pickWords, rememberRecent, roundCompleteSchema, roundStartSchema, roundXp, settleGameXp, wordSearchLevelSchema, WORD_SEARCH_LEVELS,
+  isSpellable, memoryStage, memoryWordsShown, pickWords, rememberRecent, roundCompleteSchema, roundStartSchema, roundXp, settleGameXp, wordSearchLevelSchema, WORD_SEARCH_LEVELS,
   type FirstWin, type GameWord, type MemoryStyle, type RoundCreated, type RoundResult, type TopicsResult, type WordSearchLevel, type WordSearchRound,
 } from "@ielts/shared";
 import { LessonsService } from "../lessons/lessons.service";
@@ -16,7 +16,7 @@ import { localDayStart, vietnamDay } from "./local-day";
 import { pickSearchWords } from "./word-search-deal";
 
 /** Lật thẻ; Tìm từ takes its word count and lengths from its level instead, Ghép chữ has its own service. */
-const MEMORY_LENGTH = { min: 3, max: 9 };
+const MEMORY_LENGTH = { min: 1, max: 16 };
 const DEFAULT_SEARCH_LEVEL: WordSearchLevel = "easy";
 /** A Tìm từ ván on a thin topic plays with fewer words, but never fewer than this. */
 const MIN_SEARCH_WORDS = 3;
@@ -57,7 +57,7 @@ export class GamesService {
       if (dealt.length < MIN_SEARCH_WORDS) throw new ConflictException("Not enough words for this game yet");
       created = { roundId, game, grid: this.searchGrid(level, dealt, seed) };
     } else {
-      const words = pickWords({ ...deal, count: MEMORY_WORD_COUNT, minLength: MEMORY_LENGTH.min, maxLength: MEMORY_LENGTH.max });
+      const words = pickWords({ ...deal, count: MEMORY_WORD_COUNT, minLength: MEMORY_LENGTH.min, maxLength: MEMORY_LENGTH.max, anyCharacters: true });
       // Lật thẻ plays with fewer boards when words run short, but never with less than one.
       if (words.length < memoryStage(0).pairs) throw new ConflictException("Not enough words for this game yet");
       dealt = words.slice(0, buildMemoryBoards(words, createRng(seed + 1)).flat().length / 2);
@@ -73,7 +73,7 @@ export class GamesService {
   /** Topics that have published words, with how many. */
   async topics(): Promise<TopicsResult> {
     const counts = new Map<string, number>();
-    for (const { topic } of await this.games.listPublishedWords()) if (topic) counts.set(topic, (counts.get(topic) ?? 0) + 1);
+    for (const { word, topic } of await this.games.listPublishedWords()) if (topic && isSpellable(word)) counts.set(topic, (counts.get(topic) ?? 0) + 1);
     return { topics: [...counts].map(([key, count]) => ({ key, count })).sort((a, b) => a.key.localeCompare(b.key)) };
   }
 

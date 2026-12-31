@@ -5,6 +5,9 @@ import { shuffle, type Rng } from "./rng";
 /** `topic`, `exampleEn` and `pos` are filled by the stores; the offline games and tests may leave them out. */
 export type GameWord = { id: string; word: string; meaningVi: string; level: VocabLevel; topic?: string; exampleEn?: string; pos?: string };
 
+/** The letter games lay a word out letter by letter, so they take only these (FEAT-038 R10). */
+export const isSpellable = (word: string): boolean => /^[a-z]{3,12}$/.test(word);
+
 export type PickWordsInput = {
   pool: readonly GameWord[];
   /** Word ids the learner saw recently, oldest first (index 0 = longest ago). */
@@ -15,6 +18,8 @@ export type PickWordsInput = {
   /** Only words with a length in this range (the games lay words out letter by letter). */
   minLength?: number;
   maxLength?: number;
+  /** For games that show a word whole (Lật thẻ): phrases, hyphens and apostrophes are fine there. */
+  anyCharacters?: boolean;
   /** Share of words taken from the learner's level, the rest from lower levels. Default 0.7. */
   currentLevelShare?: number;
 };
@@ -27,8 +32,8 @@ const levelIndex = (level: VocabLevel): number => VOCAB_LEVELS.indexOf(level);
  * and when the level is thin it widens one level up (ADR 0004).
  */
 export const pickWords = (input: PickWordsInput): GameWord[] => {
-  const { pool, recentIds, learnerLevel, count, rng, minLength = 3, maxLength = 12, currentLevelShare = 0.7 } = input;
-  const eligible = pool.filter((w) => w.word.length >= minLength && w.word.length <= maxLength);
+  const { pool, recentIds, learnerLevel, count, rng, minLength = 3, maxLength = 12, currentLevelShare = 0.7, anyCharacters = false } = input;
+  const eligible = pool.filter((w) => w.word.length >= minLength && w.word.length <= maxLength && (anyCharacters || isSpellable(w.word)));
   const recentRank = new Map(recentIds.map((id, index) => [id, index] as const));
   const fresh = (w: GameWord): boolean => !recentRank.has(w.id);
   const current = levelIndex(learnerLevel);

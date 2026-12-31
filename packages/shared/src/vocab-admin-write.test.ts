@@ -7,19 +7,19 @@ const paths = (result: { success: boolean; error?: { issues: { path: (string | n
 
 describe("admin vocabulary write schemas", () => {
   it("accepts a new word and trims the text", () => {
-    expect(vocabNewWordSchema.parse({ ...fields, word: "mother" })).toEqual({ ...fields, meaningVi: "mẹ", word: "mother" });
+    expect(vocabNewWordSchema.parse({ ...fields, word: "mother" })).toEqual({ ...fields, meaningVi: "mẹ", word: "mother", ipa: "", programIds: [] });
   });
 
   it("names each bad field", () => {
-    const bad = { word: "Ab", pos: "x", meaningVi: "  ", level: "D1", topic: "nope", exampleEn: "a" };
+    const bad = { word: "Ab", pos: "x", meaningVi: "  ", level: "D1", topic: "No!", exampleEn: "a".repeat(161) };
     expect(paths(vocabNewWordSchema.safeParse(bad))).toEqual(["exampleEn", "level", "meaningVi", "pos", "topic", "word"]);
   });
 
   it("explains every bad or missing text in Vietnamese, and refuses a NUL byte", () => {
     const messages = (input: object) => vocabNewWordSchema.safeParse(input).error?.issues.map((issue) => issue.message) ?? [];
     const good = { ...fields, word: "mother" };
-    expect(messages({ ...good, word: "Ab" })).toEqual(["Từ gồm 3-12 chữ thường a-z, không dấu."]);
-    expect(messages({ pos: "n", level: "A1", topic: "family" })).toEqual(["Nhập nghĩa của từ.", "Nhập câu ví dụ.", "Từ gồm 3-12 chữ thường a-z, không dấu."]);
+    expect(messages({ ...good, word: "Ab" })).toEqual(["Từ gồm chữ thường a-z, có thể có dấu cách, gạch nối hoặc dấu nháy, tối đa 40 ký tự."]);
+    expect(messages({ pos: "n", level: "A1", topic: "family" })).toEqual(["Nhập nghĩa của từ.", "Từ gồm chữ thường a-z, có thể có dấu cách, gạch nối hoặc dấu nháy, tối đa 40 ký tự."]);
     expect(paths(vocabNewWordSchema.safeParse({ ...good, meaningVi: "a\u0000", exampleEn: "ex\u0000" }))).toEqual(["exampleEn", "meaningVi"]);
   });
 

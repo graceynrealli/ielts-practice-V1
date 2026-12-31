@@ -28,6 +28,13 @@ export class VocabController {
     return this.vocab.create(actor(req), body);
   }
 
+  @Post("import")
+  @HttpCode(200)
+  @RequirePermission("vocab.read", "vocab.edit")
+  import(@Req() req: AuthedRequest, @Body() body: unknown) {
+    return this.vocab.import(actor(req), body);
+  }
+
   @Post("bulk")
   @HttpCode(200)
   @RequirePermission("vocab.read", "vocab.publish")
@@ -65,5 +72,23 @@ export class VocabController {
 
   private move(req: AuthedRequest, id: string, move: VocabMove, body: unknown) {
     return this.vocab.move(actor(req), id, move, body);
+  }
+}
+
+@Controller("admin/topics")
+@UseGuards(JwtAuthGuard, PermissionGuard)
+export class TopicsController {
+  constructor(private readonly vocab: VocabService) {}
+
+  @Get()
+  @RequirePermission("vocab.read")
+  list() {
+    return this.vocab.topicList();
+  }
+
+  @Put()
+  @RequirePermission("program.manage")
+  save(@Req() req: AuthedRequest, @Body() body: unknown) {
+    return this.vocab.saveTopics(actor(req), body);
   }
 }

@@ -11,16 +11,22 @@ const input = (more: Partial<DealInput> = {}): DealInput => ({
 });
 
 describe("Lật thẻ dealer", () => {
-  it("needs 8 words of 3 to 9 letters with their own word and meaning", () => {
+  it("needs 8 words of at most 16 characters with their own word and meaning (FEAT-038 R10)", () => {
     expect(memoryDealer.canDeal(pool.slice(0, 8))).toBe(true);
     expect(memoryDealer.canDeal(pool.slice(0, 7))).toBe(false);
     const seven = pool.slice(0, 7);
     for (const extra of [
-      word("x", "ox"),
-      word("x", "strawberry"),
+      word("x", "a".repeat(17)),
       word("x", "Bread "),
       word("x", "quince", seven[0]!.meaningVi.toUpperCase()),
     ]) expect(memoryDealer.canDeal([...seven, extra])).toBe(false);
+  });
+
+  it("takes phrases and short words, which the letter games do not", async () => {
+    const mixed = [...pool.slice(0, 6), word("p1", "get along with"), word("p2", "ox")];
+    expect(memoryDealer.canDeal(mixed)).toBe(true);
+    const { cards } = await memoryDealer.deal(input({ pool: mixed }));
+    expect(cards.map((c) => c.text)).toEqual(expect.arrayContaining(["get along with", "ox"]));
   });
 
   it("deals 8 pairs as 16 shuffled cards in the style in force", async () => {

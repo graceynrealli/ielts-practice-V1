@@ -43,7 +43,7 @@ import { GameXpConfigService } from "./xp/game-xp-config.service";
 import { XpController } from "./xp/xp.controller";
 import { PrismaStore } from "./store/prisma-store";
 import { PrismaVocabStore } from "./vocab/prisma-vocab-store";
-import { VocabController } from "./vocab/vocab.controller";
+import { TopicsController, VocabController } from "./vocab/vocab.controller";
 import { VocabService } from "./vocab/vocab.service";
 import { VOCAB_STORE } from "./vocab/vocab-store";
 import { STORE } from "./store/store";
@@ -63,7 +63,7 @@ import { ProgramsService } from "./programs/programs.service";
       }),
     }),
   ],
-  controllers: [HealthController, AuthController, LessonsController, MeController, AdminController, XpController, GamesController, BanChuController, DuelController, VocabController, CourseController, MeCourseController, AdminCourseController, ProgramsController],
+  controllers: [HealthController, AuthController, LessonsController, MeController, AdminController, XpController, GamesController, BanChuController, DuelController, VocabController, CourseController, MeCourseController, AdminCourseController, ProgramsController, TopicsController],
   providers: [
     AuthService,
     LessonsService,
