@@ -125,4 +125,36 @@ describe("CourseLessonScreen", () => {
     expect(screen.queryByRole("link", { name: "Về lộ trình" })).toBeNull();
     expect(screen.getByRole("button", { name: "Về lộ trình" })).toHaveProperty("disabled", true);
   });
+
+  it("turns the card when it is tapped, like the button does", async () => {
+    open("mode=cards");
+    fireEvent.click(await screen.findByText("cat"));
+    expect(screen.getByText("mèo", { selector: ".course-word" })).toBeTruthy();
+    expect(screen.getByText("Đã mở 1/4 thẻ")).toBeTruthy();
+    fireEvent.click(screen.getByText("mèo", { selector: ".course-word" }));
+    expect(screen.getByText("cat", { selector: ".course-word" })).toBeTruthy();
+  });
+
+  it("does not turn the card when the speaker on it is tapped", async () => {
+    open("mode=cards");
+    await screen.findByText("cat");
+    click("Nghe từ cat");
+    expect(screen.getByText("Đã mở 0/4 thẻ")).toBeTruthy();
+  });
+
+  it("does not turn the card while text on it is being selected", async () => {
+    open("mode=cards");
+    const word = await screen.findByText("cat");
+    vi.spyOn(window, "getSelection").mockReturnValue({ toString: () => "cat" } as Selection);
+    fireEvent.click(word);
+    expect(screen.getByText("Đã mở 0/4 thẻ")).toBeTruthy();
+    vi.restoreAllMocks();
+  });
+
+  it("says that the card itself can be tapped", async () => {
+    open("mode=cards");
+    await screen.findByText("cat");
+    click("Hướng dẫn");
+    expect(screen.getByText("Bấm vào thẻ hoặc nút Lật thẻ để xem nghĩa. Lật hết các thẻ để hoàn tất bài.")).toBeTruthy();
+  });
 });
