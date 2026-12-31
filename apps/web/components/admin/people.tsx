@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { adminApi, Conflict, type AdminRole, type AdminUser } from "../../lib/admin-api";
-import { NoMatch, Pager, SelectFilter, useListParams, useServerList } from "./list-controls";
+import { NoMatch, Pager, SelectFilter, useLastPage, useListParams, useServerList } from "./list-controls";
 import { PageHeader } from "./page-header";
 
 const FILTERS = { q: "", role: "" };
@@ -53,8 +53,11 @@ export const People = () => {
   const params = useListParams(FILTERS);
   const { q, role } = params.values;
   const [roles, setRoles] = useState<AdminRole[]>([]);
-  const [editing, setEditing] = useState<AdminUser | null>(null);
-  const list = useServerList(params.ready, q, `${q}|${role}|${params.page}`, () => adminApi.users({ q, roleId: role, page: params.page }));
+  const key = `${q}|${role}|${params.page}`;
+  /** The panel belongs to the page it was opened on. */
+  const [editing, setEditing] = useState<{ user: AdminUser; key: string } | null>(null);
+  const list = useServerList(params.ready, q, key, () => adminApi.users({ q, roleId: role, page: params.page }));
+  useLastPage(list.data, params.page, params.setPage);
 
   useEffect(() => {
     adminApi.roles().then(setRoles).catch(() => setRoles([]));
@@ -74,7 +77,7 @@ export const People = () => {
           <p>Không tải được danh sách người dùng.</p>
           <button type="button" className="btn btn-secondary" onClick={list.reload}>Thử lại</button>
         </div>
-      ) : list.data === null ? (
+      ) : list.data === null || (list.data.total === 0 && list.stale) ? (
         <p className="empty">Đang tải…</p>
       ) : list.data.total === 0 ? (
         params.filtered ? <NoMatch onClear={params.reset}>Không có người khớp.</NoMatch> : <p className="empty">Chưa có người dùng nào.</p>
@@ -94,15 +97,15 @@ export const People = () => {
                         {user.roleIds.map((id) => <span key={id} className="adm-status">{roleName(id) ?? "Vai trò khác"}</span>)}
                       </td>
                       <td>
-                        <button type="button" className="btn btn-secondary" aria-label={`Đổi vai trò của ${user.name}`} onClick={() => setEditing(user)}>Đổi vai trò</button>
+                        <button type="button" className="btn btn-secondary" aria-label={`Đổi vai trò của ${user.name}`} onClick={() => setEditing({ user, key })}>Đổi vai trò</button>
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            {editing ? (
-              <RolePanel key={editing.id} user={editing} roles={roles} onClose={() => setEditing(null)}
+            {editing?.key === key ? (
+              <RolePanel key={editing.user.id} user={editing.user} roles={roles} onClose={() => setEditing(null)}
                 onSaved={() => { setEditing(null); list.reload(); }} />
             ) : null}
           </div>

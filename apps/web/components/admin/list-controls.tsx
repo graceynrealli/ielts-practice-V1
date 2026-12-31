@@ -58,7 +58,7 @@ export const useListParams = <T extends Values>(defaults: T) => {
  * waits until typing pauses, and an answer to an older request is dropped.
  */
 export const useServerList = <T,>(ready: boolean, search: string, key: string, load: () => Promise<T>) => {
-  const [state, setState] = useState<{ data: T | null; failed: boolean }>({ data: null, failed: false });
+  const [state, setState] = useState<{ data: T | null; failed: boolean; key: string | null }>({ data: null, failed: false, key: null });
   const [version, setVersion] = useState(0);
   const asked = useRef<string | null>(null);
   const latest = useRef(load);
@@ -72,8 +72,8 @@ export const useServerList = <T,>(ready: boolean, search: string, key: string, l
       asked.current = search;
       latest
         .current()
-        .then((data) => alive && setState({ data, failed: false }))
-        .catch(() => alive && setState((s) => ({ ...s, failed: true })));
+        .then((data) => alive && setState({ data, failed: false, key }))
+        .catch(() => alive && setState((s) => ({ ...s, failed: true, key })));
     }, delay);
     return () => {
       alive = false;
@@ -81,7 +81,22 @@ export const useServerList = <T,>(ready: boolean, search: string, key: string, l
     };
   }, [ready, search, key, version]);
 
-  return { ...state, reload: () => setVersion((v) => v + 1) };
+  return {
+    data: state.data,
+    failed: state.failed,
+    /** True while the data on screen answers an earlier request. */
+    stale: state.key !== key,
+    reload: () => setVersion((v) => v + 1),
+  };
+};
+
+/** A page past the end (a shared address, or the last row just left it) moves to the last page. */
+export const useLastPage = (data: { items: readonly unknown[]; total: number; page: number; pageSize: number } | null, page: number, setPage: (page: number) => void) => {
+  const go = useRef(setPage);
+  go.current = setPage;
+  useEffect(() => {
+    if (data && data.page === page && data.items.length === 0 && data.total > 0 && page > 1) go.current(Math.ceil(data.total / data.pageSize));
+  }, [data, page]);
 };
 
 /** Cuts one page out of a list already loaded in full. A page past the end shows the last one. */

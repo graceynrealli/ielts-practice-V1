@@ -77,8 +77,8 @@ export const VocabList = () => {
   }, [query]);
 
   useEffect(() => {
-    if (canRead) void load();
-  }, [canRead, load, reloadKey]);
+    if (canRead && params.ready) void load();
+  }, [canRead, params.ready, load, reloadKey]);
 
   // Goes through the effect so that it always reads the filter and page chosen now.
   const reload = () => {

@@ -60,6 +60,30 @@ describe("People", () => {
     await waitFor(() => expect(screen.queryByRole("group", { name: "Vai trò của Linh" })).toBeNull());
   });
 
+  it("goes to the last page when the one in the address is past the end", async () => {
+    window.history.replaceState(null, "", "/admin/people?page=9");
+    users.mockImplementation(async ({ page: asked }: { page: number }) => (asked > 2 ? page({ items: [], page: asked }) : page({ page: asked })));
+    render(<People />);
+    expect(await screen.findByRole("cell", { name: "linh@example.com" })).toBeTruthy();
+    expect(users).toHaveBeenLastCalledWith({ q: "", roleId: "", page: 2 });
+  });
+
+  it("does not claim there is nobody while the cleared list is loading", async () => {
+    window.history.replaceState(null, "", "/admin/people?q=zzz");
+    users.mockImplementation(({ q }: { q: string }) => (q ? Promise.resolve(page({ items: [], total: 0 })) : new Promise(() => undefined)));
+    render(<People />);
+    fireEvent.click(await screen.findByRole("button", { name: "Xoá bộ lọc" }));
+    expect(screen.queryByText("Chưa có người dùng nào.")).toBeNull();
+    expect(screen.getByText("Đang tải…")).toBeTruthy();
+  });
+
+  it("closes the role panel when the list shows other people", async () => {
+    await open();
+    fireEvent.click(screen.getByRole("button", { name: "Đổi vai trò của Linh" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sau" }));
+    expect(screen.queryByRole("group", { name: "Vai trò của Linh" })).toBeNull();
+  });
+
   it("offers to clear the filters when nobody matches", async () => {
     window.history.replaceState(null, "", "/admin/people?q=zzz");
     users.mockImplementation(async ({ q }: { q: string }) => (q ? page({ items: [], total: 0 }) : page()));

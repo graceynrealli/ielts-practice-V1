@@ -273,6 +273,7 @@ describe("admin CMS api", () => {
       const boss = await login("boss");
       expect((await find(boss, "?page=0")).status).toBe(400);
       expect((await find(boss, "?page=abc")).status).toBe(400);
+      expect((await find(boss, "?page=1e308")).status).toBe(400);
       expect((await find(boss, `?q=${"x".repeat(81)}`)).status).toBe(400);
     });
   });
