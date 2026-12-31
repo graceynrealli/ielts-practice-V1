@@ -29,7 +29,15 @@ export const CardsScreen = ({ lesson, reversed, onDone }: { lesson: CourseLesson
         <i style={{ width: `${(session.opened.length / total) * 100}%` }} />
       </div>
       <div className="course-stack">
-        <section className="card course-flash" aria-live="polite">
+        {/* A tap anywhere on the card turns it; keyboard users have the "Lật thẻ" button below. */}
+        <section
+          className="card course-flash"
+          aria-live="polite"
+          onClick={(event) => {
+            // The speaker is a button on the card with its own job.
+            if (!(event.target as Element).closest("button")) setSession(flipCard);
+          }}
+        >
           <div className="course-flash-top">
             <span>{session.index + 1} / {total}</span>
             {/* Saying the word while only the meaning is shown would give the answer away. */}
