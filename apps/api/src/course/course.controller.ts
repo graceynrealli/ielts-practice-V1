@@ -86,6 +86,13 @@ export class AdminCourseController {
     return this.course.publishDeck(actor(req), deckId);
   }
 
+  @Post("lessons/:lessonId/submit")
+  @HttpCode(200)
+  @RequirePermission("vocab.read", "vocab.edit")
+  submit(@Req() req: AuthedRequest, @Param("lessonId") lessonId: string, @Body() body: unknown) {
+    return this.course.move(actor(req), lessonId, "submit", body);
+  }
+
   @Post("lessons/:lessonId/publish")
   @HttpCode(200)
   @RequirePermission("vocab.read", "vocab.publish")

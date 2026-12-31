@@ -12,7 +12,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ replace }) }));
 vi.mock("../../lib/admin-api", () => ({ adminApi: api, ValidationFailed: class extends Error {} }));
 vi.mock("./admin-shell", () => ({ useCan: (permission: string) => (permission === "vocab.read" ? canRead : canEdit) }));
 
-const row = { id: "d-1", order: 1, title: "Con vật", cardCount: 4, status: "draft" as const, rowVersion: 3 };
+const row = { id: "d-1", order: 1, title: "Con vật", cardCount: 4, status: "draft" as const, rowVersion: 3, live: false };
 const deck: AdminCourseDeck = { id: "d", level: "A1", title: "Bộ A1", order: 1, lessons: [row] };
 const cards = ["cat", "dog", "hen", "pig"].map((word) => ({ word, pos: "noun" as const, ipa: "kæt", meaningVi: "mèo", examples: [{ en: `A ${word}.`, vi: "Một con." }] }));
 const lesson: AdminCourseLesson = { ...row, deckId: "d", draft: { title: "Con vật", cards }, published: null };

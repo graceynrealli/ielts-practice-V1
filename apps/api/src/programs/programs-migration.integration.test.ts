@@ -11,6 +11,7 @@ import { CourseService } from "../course/course.service";
 import { PrismaCourseStore } from "../course/prisma-course-store";
 import { LessonsService, readLessonFiles } from "../lessons/lessons.service";
 import type { Store } from "../store/store";
+import type { ProgramStore } from "./program-store";
 
 const API_DIR = join(__dirname, "../..");
 const LESSONS_DIR = join(API_DIR, "../../content/lessons");
@@ -52,7 +53,7 @@ describe.skipIf(!process.env["DATABASE_URL"])("migration 0015_programs (postgres
       return { track, levels };
     });
 
-  const decks = () => new CourseService(courses, null as unknown as Store, cms).decks();
+  const decks = () => new CourseService(courses, null as unknown as Store, cms, null as unknown as ProgramStore).decks();
 
   /** Writes a published lesson the way the previous release stored it: nothing about programs. */
   const insertOld = async (content: Lesson, { level, order, tracks }: Pick<Lesson, "level" | "order" | "tracks">): Promise<void> => {
@@ -75,6 +76,8 @@ describe.skipIf(!process.env["DATABASE_URL"])("migration 0015_programs (postgres
       .map((entry) => entry.name)
       .sort();
     for (const migration of earlier) apply(migration);
+    // A later column that the current card store reads; it does not depend on the migration under test.
+    apply("0016_card_review");
 
     process.env["DATABASE_URL"] = url;
     db = new PrismaClient();

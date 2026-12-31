@@ -28,8 +28,7 @@ export class MemoryProgramStore implements ProgramStore {
     return { id: `${programId}-${code}`, programId, code, name, description: "", sortOrder, deckId: null };
   }
 
-  /** Test setup: links a card deck to a group, as the migration does for existing decks. */
-  linkDeck(groupId: string, deckId: string): void {
+  async linkDeck(groupId: string, deckId: string): Promise<void> {
     this.groups = this.groups.map((g) => (g.id === groupId ? { ...g, deckId } : g));
   }
 

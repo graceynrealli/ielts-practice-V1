@@ -96,7 +96,7 @@ export const CourseImport = () => {
           {canPublish ? null : <p className="muted">Tên, cấp và thứ tự của bộ đã có chỉ đổi khi người có quyền xuất bản nhập file.</p>}
           {state.decks.map(({ name, result }) => (
             <section key={name}>
-              <h2>{result.deck.title} · {result.deck.level}</h2>
+              <h2>{result.deck.title} · {result.deck.level ?? "không có trình độ"}</h2>
               <p className="muted">{name}</p>
               <div className="table-scroll">
                 <table className="adm-table">

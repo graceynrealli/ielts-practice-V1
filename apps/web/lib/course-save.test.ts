@@ -1,9 +1,9 @@
 import type { AdminCourseDeck, AdminCourseLesson, CourseLessonContent } from "@ielts/shared";
 import { describe, expect, it, vi } from "vitest";
-import { addLesson, createDeck, updateLesson } from "./course-save";
+import { addLesson, addPlacedLesson, createDeck, updateLesson } from "./course-save";
 
 const content: CourseLessonContent = { title: "Mới", cards: [] };
-const row = (order: number) => ({ id: `d-${order}`, order, title: "Bài", cardCount: 4, status: "draft" as const, rowVersion: 1 });
+const row = (order: number) => ({ id: `d-${order}`, order, title: "Bài", cardCount: 4, status: "draft" as const, rowVersion: 1, live: false });
 const deck: AdminCourseDeck = { id: "d", level: "A1", title: "Bộ A1", order: 2, lessons: [row(1), row(7)] };
 const loaded: AdminCourseLesson = { ...row(7), deckId: "d", draft: content, published: null };
 const api = (over: Partial<AdminCourseLesson> = {}) => ({
@@ -71,5 +71,20 @@ describe("saving again after a lost answer", () => {
     const calls = api({ rowVersion: 2, draft: shuffled });
     await expect(updateLesson(calls, loaded, stored)).resolves.toMatchObject({ rowVersion: 2 });
     expect(calls.courseImport).not.toHaveBeenCalled();
+  });
+});
+
+describe("adding a card lesson to a group", () => {
+  const placement = { programId: "ielts", groupId: "g-reading", levelCode: null };
+
+  it("takes the deck the server names and goes after its last lesson", async () => {
+    const calls = api();
+    await expect(addPlacedLesson(calls, placement, content)).resolves.toBe("d-8");
+    expect(calls.courseImport).toHaveBeenLastCalledWith({ deck: { id: "d", title: "Bộ A1", order: 2, level: "A1" }, lessons: [{ order: 8, ...content }] }, false, placement);
+  });
+
+  it("starts at one in a group that has no deck yet", async () => {
+    const calls = { ...api(), courseDecks: vi.fn(async (): Promise<AdminCourseDeck[]> => []) };
+    await expect(addPlacedLesson(calls, placement, content)).resolves.toBe("d-1");
   });
 });

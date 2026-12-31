@@ -31,6 +31,8 @@ export const ProgramContent = ({ programId }: { programId: string }) => {
     return { program, units };
   }, [programId]));
   const canAdd = useCan("lesson.edit");
+  const canReadCards = useCan("vocab.read");
+  const canAddCards = useCan("vocab.edit") && canReadCards;
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
@@ -59,7 +61,12 @@ export const ProgramContent = ({ programId }: { programId: string }) => {
   return (
     <div>
       <PageHeader route={`/admin/courses/${programId}`} title={program?.name ?? "Nội dung khoá"} purpose="Bài học và bài thẻ của khoá, theo nhóm."
-        actions={canAdd ? <Link href={`${unitPath(programId, NEW_UNIT)}/info`} className="btn">+ Bài học mới</Link> : null} />
+        actions={
+          <>
+            {canAddCards ? <Link href={`/admin/courses/${programId}/cards/new`} className="btn btn-secondary">+ Bài thẻ mới</Link> : null}
+            {canAdd ? <Link href={`${unitPath(programId, NEW_UNIT)}/info`} className="btn">+ Bài học mới</Link> : null}
+          </>
+        } />
       <ProgramTabs programId={programId} current="content" />
       <div className="adm-filters">
         <input type="search" value={q} maxLength={80} onChange={(e) => params.set({ q: e.target.value })} placeholder="Tìm theo tên bài…" aria-label="Tìm bài" />

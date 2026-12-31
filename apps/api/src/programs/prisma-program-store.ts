@@ -68,6 +68,10 @@ export class PrismaProgramStore implements ProgramStore, OnModuleDestroy {
     await this.db.program.delete({ where: { id } });
   }
 
+  async linkDeck(groupId: string, deckId: string): Promise<void> {
+    await this.db.programGroup.update({ where: { id: groupId }, data: { deckId } });
+  }
+
   async saveGroups(programId: string, rowVersion: number, groups: readonly GroupWrite[]): Promise<boolean> {
     return this.db.$transaction(async (tx) => {
       const { count } = await tx.program.updateMany({ where: { id: programId, rowVersion }, data: { rowVersion: { increment: 1 } } });

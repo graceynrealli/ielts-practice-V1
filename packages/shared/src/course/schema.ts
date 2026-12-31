@@ -51,6 +51,12 @@ const position = z.number().int().min(1).max(999);
 export const courseDeckMetaSchema = z.object({ id: slug, level: levelSchema, title: line(80), order: position }).strict();
 export type CourseDeckMeta = z.infer<typeof courseDeckMetaSchema>;
 
+/** A deck as a file names it: the level may be left out when the import says where the lessons go (FEAT-038). */
+export const courseFileDeckSchema = courseDeckMetaSchema.partial({ level: true });
+export type CourseFileDeck = z.infer<typeof courseFileDeckSchema>;
+/** A deck as the admin area sees it: decks of programs without CEFR levels have no level. */
+export type CourseDeckInfo = Omit<CourseDeckMeta, "level"> & { level: CourseDeckMeta["level"] | null };
+
 export const courseLessonContentSchema = z
   .object({ title: line(80), cards: z.array(courseCardSchema).min(COURSE_MIN_CARDS).max(COURSE_MAX_CARDS) })
   .strict()
@@ -68,7 +74,7 @@ export type CourseLessonContent = z.infer<typeof courseLessonContentSchema>;
 /** One import or export file. */
 export const courseFileSchema = z
   .object({
-    deck: courseDeckMetaSchema,
+    deck: courseFileDeckSchema,
     lessons: z
       .array(z.object({ order: position, title: line(80), cards: z.array(z.unknown()) }).strict())
       .min(1)
@@ -77,7 +83,7 @@ export const courseFileSchema = z
   .strict();
 
 export type CourseFileError = { path: string; message: string };
-export type CourseFile = { deck: CourseDeckMeta; lessons: (CourseLessonContent & { order: number })[] };
+export type CourseFile = { deck: CourseFileDeck; lessons: (CourseLessonContent & { order: number })[] };
 
 export const courseLessonId = (deckId: string, order: number): string => `${deckId}-${order}`;
 
@@ -164,11 +170,12 @@ export type CourseQuizResult = z.infer<typeof courseQuizResultSchema>;
 
 // ---- Admin --------------------------------------------------------------------------------------
 
-export const courseLessonStatusSchema = z.enum(["draft", "published", "published_with_draft", "hidden"]);
+export const courseLessonStatusSchema = z.enum(["draft", "in_review", "published", "published_with_draft", "hidden"]);
 export type CourseLessonStatus = z.infer<typeof courseLessonStatusSchema>;
 
 export const COURSE_STATUS_LABELS: Record<CourseLessonStatus, string> = {
   draft: "Nháp",
+  in_review: "Chờ duyệt",
   published: "Đang đăng",
   published_with_draft: "Đang đăng, có bản sửa",
   hidden: "Đã ẩn",
@@ -176,17 +183,25 @@ export const COURSE_STATUS_LABELS: Record<CourseLessonStatus, string> = {
 
 export type AdminCourseLessonRow = {
   id: string; order: number; title: string; cardCount: number; status: CourseLessonStatus; rowVersion: number;
+  /** Learners see it (a newer draft may be waiting). */
+  live: boolean;
 };
-export type AdminCourseDeck = CourseDeckMeta & { lessons: AdminCourseLessonRow[] };
+export type AdminCourseDeck = CourseDeckInfo & { lessons: AdminCourseLessonRow[] };
 export type AdminCourseLesson = AdminCourseLessonRow & {
   deckId: string;
   draft: CourseLessonContent | null;
   published: CourseLessonContent | null;
 };
 
-export const courseImportSchema = z.object({ file: z.unknown(), dryRun: z.boolean() }).strict();
+/** Where the lessons of an imported file go: the group's deck takes them, whatever deck the file names. */
+export const coursePlacementSchema = z
+  .object({ programId: z.string().max(60), groupId: z.string().max(120), levelCode: z.string().max(20).nullable() })
+  .strict();
+export type CoursePlacement = z.infer<typeof coursePlacementSchema>;
+
+export const courseImportSchema = z.object({ file: z.unknown(), dryRun: z.boolean(), placement: coursePlacementSchema.optional() }).strict();
 export type CourseImportAction = "create" | "update" | "unchanged";
 export type CourseImportResult = {
-  deck: CourseDeckMeta;
+  deck: CourseDeckInfo;
   lessons: { id: string; title: string; cardCount: number; action: CourseImportAction }[];
 };

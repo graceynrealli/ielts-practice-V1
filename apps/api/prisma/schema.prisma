@@ -399,6 +399,8 @@ model CourseLesson {
   publishedTitle String?  @map("published_title")
   publishedCards Int?     @map("published_cards")
   hidden         Boolean  @default(false)
+  /// 'in_review' while the draft waits for someone to publish it (FEAT-038 R8).
+  reviewStatus   String?  @map("review_status")
   /// +1 on every publish.
   version        Int      @default(0)
   rowVersion     Int      @default(1) @map("row_version")

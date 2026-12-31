@@ -35,6 +35,8 @@ export type ProgramStore = {
   deleteProgram(id: string): Promise<void>;
   /** Replaces the program's groups, ordered as given, and bumps the program's row version; false when stale. */
   saveGroups(programId: string, rowVersion: number, groups: readonly GroupWrite[]): Promise<boolean>;
+  /** Links a card deck to a group (R12): the deck takes the group's card lessons. */
+  linkDeck(groupId: string, deckId: string): Promise<void>;
   listUnits(filter?: { programId?: string; unit?: UnitRef }): Promise<UnitRow[]>;
   /** Numbers the units of the group 1, 2, 3… in the order given. */
   setOrder(programId: string, groupId: string, units: readonly UnitRef[]): Promise<void>;

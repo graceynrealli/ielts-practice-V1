@@ -5,13 +5,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CourseList } from "./course-list";
 
 const courseDecks = vi.fn<() => Promise<AdminCourseDeck[]>>();
-vi.mock("../../lib/admin-api", () => ({ adminApi: { courseDecks: () => courseDecks() }, Conflict: class extends Error {} }));
+const moveCourseLesson = vi.fn();
+vi.mock("../../lib/admin-api", () => ({ adminApi: { courseDecks: () => courseDecks(), moveCourseLesson: (...args: unknown[]) => moveCourseLesson(...args) }, Conflict: class extends Error {} }));
 vi.mock("./admin-shell", () => ({ useCan: () => true }));
 
 const deck = (n: number, level: "A1" | "B1", titles: [string, "draft" | "published"][]): AdminCourseDeck =>
   ({
     id: `d-${n}`, title: `Bộ ${n}`, level, order: n,
-    lessons: titles.map(([title, status], i) => ({ id: `d-${n}-${i}`, title, status, cardCount: 3, rowVersion: 1, order: i })),
+    lessons: titles.map(([title, status], i) => ({ id: `d-${n}-${i}`, title, status, cardCount: 3, rowVersion: 1, order: i, live: status === "published" })),
   }) as unknown as AdminCourseDeck;
 
 const DECKS = [
@@ -78,5 +79,13 @@ describe("CourseList publishing a filtered deck", () => {
     expect(screen.queryByRole("button", { name: "Xuất bản mọi bản nháp" })).toBeNull();
     fireEvent.change(screen.getByLabelText("Tìm bộ hoặc bài"), { target: { value: "" } });
     expect(screen.getByRole("button", { name: "Xuất bản mọi bản nháp" })).toBeTruthy();
+  });
+});
+
+describe("CourseList review", () => {
+  it("sends a draft for review", async () => {
+    await open();
+    fireEvent.click(screen.getByRole("button", { name: "Gửi duyệt" }));
+    expect(moveCourseLesson).toHaveBeenCalledWith("d-1-1", "submit", 1);
   });
 });

@@ -68,7 +68,7 @@ export const CourseList = () => {
 
   if (!canRead) return <p className="empty">Bạn chưa được cấp quyền vào mục này.</p>;
 
-  const move = (lesson: AdminCourseLessonRow, to: "publish" | "hide") => run(() => adminApi.moveCourseLesson(lesson.id, to, lesson.rowVersion));
+  const move = (lesson: AdminCourseLessonRow, to: "submit" | "publish" | "hide") => run(() => adminApi.moveCourseLesson(lesson.id, to, lesson.rowVersion));
 
   return (
     <div>
@@ -99,11 +99,11 @@ export const CourseList = () => {
       {shown.items.map((deck) => {
         // Publishing covers the whole deck, so count its drafts even when the filters hide some lessons.
         const whole = decks?.find((d) => d.id === deck.id) ?? deck;
-        const drafts = whole.lessons.filter((l) => l.status === "draft" || l.status === "published_with_draft").length;
+        const drafts = whole.lessons.filter((l) => l.status === "draft" || l.status === "in_review" || l.status === "published_with_draft").length;
         return (
         <section key={deck.id} className="adm-card">
           <div className="adm-bar">
-            <h2>{deck.title} <span className="muted">· {deck.level}</span></h2>
+            <h2>{deck.title} <span className="muted">· {deck.level ?? "không có trình độ"}</span></h2>
             <div>
               {canEdit ? <><Link className="btn btn-secondary" href={`/admin/course/decks/${deck.id}/new`}>Thêm bài</Link>{" "}</> : null}
               <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => void download(deck.id)}>Tải JSON</button>{" "}
@@ -122,12 +122,15 @@ export const CourseList = () => {
                   <tr key={lesson.id}>
                     <td><Link href={`/admin/course/lessons/${lesson.id}`}>{lesson.title}</Link></td>
                     <td>{lesson.cardCount}</td>
-                    <td><span className={`adm-status adm-${lesson.status === "published" ? "published" : "draft"}`}>{COURSE_STATUS_LABELS[lesson.status]}</span></td>
+                    <td><span className={`adm-status adm-${lesson.status === "published" || lesson.status === "in_review" ? lesson.status : "draft"}`}>{COURSE_STATUS_LABELS[lesson.status]}</span></td>
                     <td>
+                      {canEdit && (lesson.status === "draft" || lesson.status === "published_with_draft") ? (
+                        <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => void move(lesson, "submit")}>Gửi duyệt</button>
+                      ) : null}{" "}
                       {canPublish && lesson.status !== "published" ? (
                         <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => void move(lesson, "publish")}>Xuất bản</button>
                       ) : null}{" "}
-                      {canPublish && (lesson.status === "published" || lesson.status === "published_with_draft") ? (
+                      {canPublish && lesson.live ? (
                         <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => void move(lesson, "hide")}>Ẩn</button>
                       ) : null}
                     </td>

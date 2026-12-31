@@ -3,15 +3,18 @@
 import { COURSE_POS_LABELS, COURSE_STATUS_LABELS, type AdminCourseLesson } from "@ielts/shared";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { adminApi } from "../../lib/admin-api";
+import { adminApi, Conflict } from "../../lib/admin-api";
 import { CourseLessonEditor } from "./course-editor";
 import { useCan } from "./admin-shell";
+import { PlacementsPanel } from "./placements-panel";
 
 export const CoursePreview = ({ id }: { id: string }) => {
   const [lesson, setLesson] = useState<AdminCourseLesson | null>(null);
   const [failed, setFailed] = useState(false);
   const [editing, setEditing] = useState(false);
   const canEdit = useCan("vocab.edit");
+  const [message, setMessage] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     adminApi.courseLesson(id).then(setLesson, () => setFailed(true));
@@ -30,6 +33,20 @@ export const CoursePreview = ({ id }: { id: string }) => {
       />
     );
   }
+  const submit = async () => {
+    setBusy(true);
+    setMessage(null);
+    try {
+      await adminApi.moveCourseLesson(lesson.id, "submit", lesson.rowVersion);
+    } catch (error) {
+      setMessage(error instanceof Conflict ? error.message : "Không gửi được, hãy thử lại.");
+    }
+    // Read again either way: a conflict means the page is old.
+    await adminApi.courseLesson(id).then(setLesson, () => setFailed(true));
+    setBusy(false);
+  };
+  const waiting = lesson.status === "draft" || lesson.status === "published_with_draft";
+
   // The newest content: what a publish would put in front of learners.
   const content = lesson.draft ?? lesson.published;
   return (
@@ -37,11 +54,17 @@ export const CoursePreview = ({ id }: { id: string }) => {
       <p><Link href="/admin/course/decks">← Bộ thẻ từ</Link></p>
       <div className="adm-bar">
         <h1>{lesson.title}</h1>
-        {canEdit ? <button type="button" className="btn btn-sun" onClick={() => setEditing(true)}>Sửa bài</button> : null}
+        {canEdit ? (
+          <div>
+            {waiting ? <><button type="button" className="btn btn-secondary" disabled={busy} onClick={() => void submit()}>Gửi duyệt</button>{" "}</> : null}
+            <button type="button" className="btn btn-sun" onClick={() => setEditing(true)}>Sửa bài</button>
+          </div>
+        ) : null}
       </div>
       <p className="muted">
         {COURSE_STATUS_LABELS[lesson.status]} · {lesson.cardCount} thẻ{lesson.draft ? " · đang xem bản nháp" : ""}
       </p>
+      {message ? <p role="alert" className="adm-error">{message}</p> : null}
       <div className="table-scroll">
         <table className="adm-table">
           <thead><tr><th>Từ</th><th>Nghĩa</th><th>Ghi chú và ví dụ</th></tr></thead>
@@ -59,6 +82,7 @@ export const CoursePreview = ({ id }: { id: string }) => {
           </tbody>
         </table>
       </div>
+      <PlacementsPanel type="cards" unitId={lesson.id} />
     </div>
   );
 };
