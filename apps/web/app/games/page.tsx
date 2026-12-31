@@ -1,4 +1,3 @@
-import { BanChuEntry } from "../../components/games/ban-chu/entry-card";
 import "../../components/games/games-hub.css";
 
 export const metadata = { title: "Game từ vựng · IELTS Practice" };
@@ -7,6 +6,7 @@ const GAMES = [
   { href: "/games/memory", tone: "mint", emoji: "🃏", name: "Lật thẻ", text: "Lật từng cặp thẻ, ghép từ tiếng Anh với nghĩa tiếng Việt." },
   { href: "/games/ghepchu", tone: "sun", emoji: "🔤", name: "Ghép chữ", text: "Đọc nghĩa, chạm các chữ cái để điền nốt những chữ còn thiếu." },
   { href: "/games/wordsearch", tone: "sky", emoji: "🔎", name: "Tìm từ", text: "Tìm các từ giấu trong bảng chữ cái." },
+  { href: "/games/ban-chu", tone: "sun", emoji: "🎯", name: "Bắn chữ", text: "Bắn vào từ tiếng Anh đúng nghĩa trước khi bóng chạm vạch." },
 ] as const;
 
 const GamesHub = () => (
@@ -26,7 +26,6 @@ const GamesHub = () => (
           </a>
         </li>
       ))}
-      <BanChuEntry />
     </ul>
   </section>
 );
