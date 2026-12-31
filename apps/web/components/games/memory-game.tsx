@@ -12,6 +12,7 @@ import { MemoryBack, MemoryBoard } from "./memory-board";
 import { MemoryResult, MemorySheet } from "./memory-screens";
 import { MemoryStart } from "./memory-start";
 import type { RoundApi } from "./round-runner";
+import { AppLink } from "../app-link";
 
 const TICK_MS = 100;
 /** Lets the last animation play before the result is sent. */
@@ -99,7 +100,7 @@ export const MemoryGame = ({ round, finish }: RoundApi) => {
   return (
     <div className="mm">
       <div className="mm-hud">
-        <a className="mm-icon" href="/games" aria-label="Đóng game">✕</a>
+        <AppLink className="mm-icon" href="/games" aria-label="Đóng game">✕</AppLink>
         <div className="mm-time" data-warn={state.timeMs <= MEMORY_RULES.warnMs} role="timer" aria-label={`Còn ${seconds} giây`}>
           <i style={{ transform: `scaleX(${state.timeMs / MEMORY_RULES.durationMs})` }} />
           <b>{seconds}</b>
@@ -146,7 +147,7 @@ export const MemoryGame = ({ round, finish }: RoundApi) => {
       {paused && !over && (
         <MemorySheet mood="happy" title="Tạm dừng">
           <button type="button" className="mm-btn" onClick={() => setPaused(false)}>Chơi tiếp</button>
-          <a className="mm-btn mm-btn-alt" href="/games">Thoát ván</a>
+          <AppLink className="mm-btn mm-btn-alt" href="/games">Thoát ván</AppLink>
         </MemorySheet>
       )}
     </div>

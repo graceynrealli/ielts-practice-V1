@@ -13,7 +13,9 @@ vi.mock("../../lib/course-client", () => ({
   saveCourseQuiz: (...args: unknown[]) => api.saveCourseQuiz(...args),
 }));
 vi.mock("../../lib/speak", () => ({ speak: vi.fn() }));
-vi.mock("../../lib/use-activity", () => ({ reportTotalXp: vi.fn() }));
+// The header stays across pages, so the streak has to be loaded again after a save.
+const refreshActivity = vi.fn();
+vi.mock("../../lib/use-activity", () => ({ reportTotalXp: vi.fn(), refreshActivity: () => refreshActivity() }));
 
 const card = (word: string, meaningVi: string): CourseCard => ({ word, pos: "noun", ipa: "kæt", meaningVi, examples: [{ en: `A ${word}.`, vi: meaningVi }] });
 const cards = [card("cat", "mèo"), card("dog", "chó"), card("hen", "gà"), card("pig", "lợn")];
@@ -76,6 +78,7 @@ describe("CourseLessonScreen", () => {
     click("Hoàn tất bài");
     expect(await screen.findByText("+10 XP")).toBeTruthy();
     expect(api.saveCourseCards).toHaveBeenCalledTimes(1);
+    expect(refreshActivity).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("link", { name: "Về lộ trình" }).getAttribute("href")).toBe("/course/d");
     click("Xem lại thẻ");
     expect(screen.getByText("Đã mở 0/4 thẻ")).toBeTruthy();

@@ -11,6 +11,7 @@ import { Mascot } from "../../practice/mascot";
 import { BonusLine } from "../bonus-line";
 import { DUEL_INFO } from "./info";
 import { ReportSheet } from "./report-sheet";
+import { AppLink } from "../../app-link";
 
 const SOUNDS: readonly SoundEvent[] = ["levelPass"];
 
@@ -101,7 +102,7 @@ export const ResultShell = ({ view, session, online, onLeave, onWaitingRoom, tie
         ) : (
           <button type="button" className="gcd-quiet" onClick={() => setReporting(true)}>Báo cáo hoặc chặn</button>
         )}
-        <a className="gcd-back" href={DUEL_INFO[view.game].exitPath}>Về {DUEL_INFO[view.game].name}</a>
+        <AppLink className="gcd-back" href={DUEL_INFO[view.game].exitPath}>Về {DUEL_INFO[view.game].name}</AppLink>
       </div>
       {reporting && (
         <ReportSheet

@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { SESSION_EXPIRED_EVENT, SESSION_RECOVERED_EVENT, isPublicPath, welcomeHref } from "../lib/gate";
 import { PROGRESS_CHANGED_EVENT } from "../lib/merge-guest";
-import { fetchSession } from "../lib/session";
+import { fetchSession, onSignedOutElsewhere } from "../lib/session";
 import { createSessionRecovery } from "../lib/session-recovery";
 
 const toWelcome = () => window.location.replace(welcomeHref(window.location.pathname, window.location.search));
@@ -45,7 +45,11 @@ export const SessionGuard = () => {
   useEffect(() => {
     if (isPublic) return;
     window.addEventListener(SESSION_EXPIRED_EVENT, toWelcome);
-    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, toWelcome);
+    const unsubscribe = onSignedOutElsewhere(toWelcome);
+    return () => {
+      window.removeEventListener(SESSION_EXPIRED_EVENT, toWelcome);
+      unsubscribe();
+    };
   }, [isPublic]);
 
   return null;

@@ -1,4 +1,5 @@
 import type { Me } from "@ielts/shared";
+import { forgetMyData } from "./me-cache";
 import { PROGRESS_CHANGED_EVENT, claimQueue, mergeGuestIntoAccount, type MergeOutcome } from "./merge-guest";
 import { fetchProgressStrict, fetchTotalXp, postAttemptOnline, putProgressOnline } from "./session";
 
@@ -10,7 +11,10 @@ export const syncAccount = async (me: Me): Promise<MergeOutcome> => {
   const storage = window.localStorage;
   claimQueue(storage, me.id);
   const outcome = await mergeGuestIntoAccount(storage, {
-    fetchProgress: fetchProgressStrict,
+    fetchProgress: () => {
+      forgetMyData(); // the merge compares with the server as it is now
+      return fetchProgressStrict();
+    },
     putProgress: putProgressOnline,
     postAttempt: postAttemptOnline,
     fetchTotalXp,

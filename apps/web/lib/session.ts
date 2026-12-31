@@ -15,6 +15,7 @@ import {
 } from "@ielts/shared";
 import { SESSION_EXPIRED_EVENT } from "./gate";
 import { forgetAdminPermissions } from "./admin-api";
+import { forgetMyData, sharedMyData } from "./me-cache";
 import { sendWithWakeRetry, type WakeRetryOptions } from "./login-retry";
 import { sharedCall } from "./shared-call";
 import type { SyncJob } from "./sync-queue";
@@ -58,7 +59,11 @@ const writeHint = (signedIn: boolean): void => {
 export const MOCK_ENABLED = process.env["NEXT_PUBLIC_AUTH_MOCK"] === "true";
 
 const meRequest = async (path: string, init: RequestInit = {}): Promise<Response> => {
-  const res = await fetch(`/api/me/${path}`, { ...init, credentials: "same-origin", cache: "no-store" });
+  const writes = init.method !== undefined && init.method !== "GET";
+  if (writes) forgetMyData();
+  const res = await fetch(`/api/me/${path}`, { ...init, credentials: "same-origin", cache: "no-store" }).finally(() => {
+    if (writes) forgetMyData(); // again: a read started while this was on its way may hold the old value
+  });
   if (res.status === 401) {
     writeHint(false);
     // Session over (T015-1, AC4). Dev with the mock login keeps its own retry and never leaves the page.
@@ -86,6 +91,8 @@ const requestSession = async (): Promise<Me | null> => {
   if (res.status === 401) {
     const wasSignedIn = readHint();
     storeHint(false);
+    forgetAdminPermissions();
+    forgetMyData();
     // It ran out between two pages: nothing reloads to notice, so tell SessionGuard.
     if (wasSignedIn && !MOCK_ENABLED) window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
     return null;
@@ -100,10 +107,27 @@ const sharedSession = sharedCall(requestSession, SESSION_SHARE_MS);
 const forgetSession = (): void => {
   sharedSession.reset();
   forgetAdminPermissions();
+  forgetMyData();
 };
+
+// Signed in or out in another tab: drop what is shared, whatever screen this tab is on.
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (event: StorageEvent) => {
+    if (event.key === HINT_KEY) forgetSession();
+  });
+}
 
 /** The signed-in user, or null for a guest. Throws only when the server cannot be reached. One request serves every caller for 30 s. */
 export const fetchSession = (): Promise<Me | null> => sharedSession();
+
+/** Calls `onSignedOut` when another tab of this browser ends the session. Returns the unsubscribe. */
+export const onSignedOutElsewhere = (onSignedOut: () => void): (() => void) => {
+  const listener = (event: StorageEvent) => {
+    if (event.key === HINT_KEY && event.newValue === null) onSignedOut();
+  };
+  window.addEventListener("storage", listener);
+  return () => window.removeEventListener("storage", listener);
+};
 
 type LoginWaitOptions = Pick<WakeRetryOptions, "onWaking" | "signal">;
 
@@ -149,12 +173,17 @@ export const logout = async (): Promise<boolean> => {
 };
 
 export const loadProgress = async (): Promise<ProgressEntry[] | null> => {
-  let res = await meRequest("progress");
-  if (res.status === 401 && MOCK_ENABLED && (await mockLogin())) res = await meRequest("progress");
-  if (!res.ok) return null;
-  writeHint(true);
-  const data: unknown = await res.json();
-  return Array.isArray(data) ? data.map((item) => progressEntrySchema.parse(item)) : null;
+  const load = async (): Promise<ProgressEntry[]> => {
+    const entries = await fetchProgressStrict();
+    storeHint(true); // not writeHint: nothing changed, so the shared answers stay
+    return entries;
+  };
+  try {
+    return await load();
+  } catch (error) {
+    const retry = error instanceof ApiError && error.status === 401 && MOCK_ENABLED && (await mockLogin());
+    return retry ? load().catch(() => null) : null;
+  }
 };
 
 /**
@@ -193,12 +222,13 @@ export const sendSyncJob = async (job: SyncJob): Promise<XpReceipt | null> => {
 };
 
 /** Strict version for the merge: any failure throws so the guest data is kept (AC13). */
-export const fetchProgressStrict = async (): Promise<ProgressEntry[]> => {
-  const res = ensureOk(await meRequest("progress"), "progress");
-  const data: unknown = await res.json();
-  if (!Array.isArray(data)) throw new ApiError(502, "progress is not a list");
-  return data.map((item) => progressEntrySchema.parse(item));
-};
+export const fetchProgressStrict = (): Promise<ProgressEntry[]> =>
+  sharedMyData("progress", async () => {
+    const res = ensureOk(await meRequest("progress"), "progress");
+    const data: unknown = await res.json();
+    if (!Array.isArray(data)) throw new ApiError(502, "progress is not a list");
+    return data.map((item) => progressEntrySchema.parse(item));
+  });
 
 export const putProgressOnline = async (lessonId: string, update: ProgressUpdate): Promise<void> => {
   const path = `progress/${encodeURIComponent(lessonId)}`;
@@ -217,18 +247,20 @@ export const postAttemptOnline = async (attempt: AttemptCreate): Promise<void> =
 };
 
 /** FEAT-007: the newest attempts of the signed-in learner. Throws on any failure so the block shows an error. */
-export const fetchAttempts = async (limit: number): Promise<AttemptSummary[]> => {
-  const res = ensureOk(await meRequest(`attempts?limit=${limit}`), "attempts");
-  const data: unknown = await res.json();
-  if (!Array.isArray(data)) throw new ApiError(502, "attempts is not a list");
-  return data.map((item) => attemptSummarySchema.parse(item));
-};
+export const fetchAttempts = (limit: number): Promise<AttemptSummary[]> =>
+  sharedMyData(`attempts:${limit}`, async () => {
+    const res = ensureOk(await meRequest(`attempts?limit=${limit}`), "attempts");
+    const data: unknown = await res.json();
+    if (!Array.isArray(data)) throw new ApiError(502, "attempts is not a list");
+    return data.map((item) => attemptSummarySchema.parse(item));
+  });
 
 /** FEAT-007: streak and counters. `tzOffsetMinutes` 420 is Vietnam time. */
-export const fetchStats = async (tzOffsetMinutes: number): Promise<ActivityStats> => {
-  const res = ensureOk(await meRequest(`stats?tzOffsetMinutes=${tzOffsetMinutes}`), "stats");
-  return parseStats(await res.json());
-};
+export const fetchStats = (tzOffsetMinutes: number): Promise<ActivityStats> =>
+  sharedMyData(`stats:${tzOffsetMinutes}`, async () => {
+    const res = ensureOk(await meRequest(`stats?tzOffsetMinutes=${tzOffsetMinutes}`), "stats");
+    return parseStats(await res.json());
+  });
 
 /** Stats where XP can be unknown: an older API sends no `totalXp`, and the schema default (0) must not pass for a real 0. */
 export type ActivityStats = Omit<Stats, "totalXp" | "xpByDifficulty"> & {

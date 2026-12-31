@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Mascot, type MascotMood } from "../../practice/mascot";
 import { BonusLine } from "../bonus-line";
 import { Reward, SoloButton, StartShell } from "../start/start-screen";
+import { AppLink } from "../../app-link";
 
 export const Sheet = ({ mood, title, children }: { mood: MascotMood; title: string; children: ReactNode }) => (
   <div className="bc-sheet" role="dialog" aria-label={title}>
@@ -12,7 +13,7 @@ export const Sheet = ({ mood, title, children }: { mood: MascotMood; title: stri
   </div>
 );
 
-const BackToGames = () => <a className="bc-btn bc-btn-alt" href="/games">Về danh sách game</a>;
+const BackToGames = () => <AppLink className="bc-btn bc-btn-alt" href="/games">Về danh sách game</AppLink>;
 
 /** One picture per rule after the first, which is the tagline. */
 const RULE_ICONS = ["🎯", "💣", "❤️"];
