@@ -41,7 +41,8 @@ const NAV: readonly { id: string; label: string; items: readonly NavItem[] }[] =
     id: "system",
     label: "Hệ thống",
     items: [
-      { href: "/admin/people", label: "Người dùng và quyền", needs: "user.manage" },
+      { href: "/admin/people", label: "Người dùng", needs: "user.manage" },
+      { href: "/admin/roles", label: "Vai trò & quyền", needs: "role.manage" },
       { href: "/admin/audit", label: "Nhật ký", needs: "audit.read" },
     ],
   },

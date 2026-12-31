@@ -1,3 +1,4 @@
+import type { AdminUsersQuery } from "@ielts/shared";
 import { randomUUID } from "node:crypto";
 import { DEFAULT_XP_CONFIG, type Permission, type XpValues, type GameXpConfig } from "@ielts/shared";
 import type { AdminUserRow, AuditInput, AuditRow, CmsStore, GameConfigRow, LessonRow, RoleRow, GameXpConfigRow, VersionPatch, VersionRow, XpConfigRow } from "./cms-store";
@@ -109,6 +110,13 @@ export class MemoryCmsStore implements CmsStore {
     return [...(this.users?.users.values() ?? [])].map((u) => ({
       id: u.id, email: u.email, name: u.name, roleIds: [...(this.userRoles.get(u.id) ?? [])],
     }));
+  }
+  async searchUsers({ q, roleId, page }: AdminUsersQuery, pageSize: number) {
+    const needle = q.toLowerCase();
+    const found = (await this.listUsers()).filter(
+      (u) => (u.name?.toLowerCase().includes(needle) || u.email.toLowerCase().includes(needle)) && (!roleId || u.roleIds.includes(roleId)),
+    );
+    return { items: found.slice((page - 1) * pageSize, page * pageSize), total: found.length };
   }
   async setUserRoles(userId: string, roleIds: string[]): Promise<void> {
     this.userRoles.set(userId, new Set(roleIds));

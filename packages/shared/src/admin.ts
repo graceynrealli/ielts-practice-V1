@@ -54,3 +54,14 @@ export const versionActionSchema = z.object({
 export type VersionAction = z.infer<typeof versionActionSchema>;
 
 export const hasPermission = (granted: readonly Permission[], needed: Permission): boolean => granted.includes(needed);
+
+/** Rows on one page of an admin list (FEAT-038 R13). */
+export const ADMIN_PAGE_SIZE = 25;
+export const ADMIN_SEARCH_MAX = 80;
+const pageSchema = z.coerce.number().int().min(1).default(1);
+const searchSchema = z.string().trim().max(ADMIN_SEARCH_MAX).default("");
+
+export const adminUsersQuerySchema = z.object({ q: searchSchema, roleId: z.string().max(64).optional(), page: pageSchema }).strict();
+export type AdminUsersQuery = z.infer<typeof adminUsersQuerySchema>;
+
+export type AdminPage<T> = { items: T[]; total: number; page: number; pageSize: number };

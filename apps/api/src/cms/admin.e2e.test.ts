@@ -251,6 +251,32 @@ describe("admin CMS api", () => {
     expect(upd.body.name).toBe("Quản trị");
   });
 
+  describe("finding users (FEAT-038 R13)", () => {
+    const find = async (token: string, query: string) => http().get(`/admin/users${query}`).set(as(token));
+    const emails = (body: { items: { email: string }[] }) => body.items.map((u) => u.email.toLowerCase());
+
+    it("searches name and email ignoring case, filters by role and pages by 25", async () => {
+      const boss = await login("boss");
+      await login("linh");
+      await login("minh");
+      await give(boss, "linh@example.com", "editor");
+
+      const all = await find(boss, "");
+      expect(all.body).toMatchObject({ total: 3, page: 1, pageSize: 25 });
+      expect(emails((await find(boss, "?q=LIN")).body)).toEqual(["linh@example.com"]);
+      expect(emails((await find(boss, `?roleId=${await roleId("editor")}`)).body)).toEqual(["linh@example.com"]);
+      expect((await find(boss, `?q=minh&roleId=${await roleId("editor")}`)).body).toMatchObject({ items: [], total: 0 });
+      expect((await find(boss, "?page=2")).body).toMatchObject({ items: [], total: 3, page: 2 });
+    });
+
+    it("refuses a page or a search it cannot use (400)", async () => {
+      const boss = await login("boss");
+      expect((await find(boss, "?page=0")).status).toBe(400);
+      expect((await find(boss, "?page=abc")).status).toBe(400);
+      expect((await find(boss, `?q=${"x".repeat(81)}`)).status).toBe(400);
+    });
+  });
+
   it("creates custom roles and writes the audit log", async () => {
     const boss = await login("boss");
     const role = await http().post("/admin/roles").set(as(boss)).send({ name: "Trưởng biên tập", permissions: ["lesson.read_draft", "lesson.publish"] });

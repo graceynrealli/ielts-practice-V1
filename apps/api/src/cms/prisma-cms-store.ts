@@ -1,3 +1,4 @@
+import type { AdminUsersQuery } from "@ielts/shared";
 import { Injectable, OnModuleDestroy } from "@nestjs/common";
 import { Prisma, PrismaClient } from "@prisma/client";
 import { permissionSchema, versionStatusSchema, type Permission, type XpValues, type GameXpConfig } from "@ielts/shared";
@@ -143,6 +144,18 @@ export class PrismaCmsStore implements CmsStore, OnModuleDestroy {
   async listUsers(): Promise<AdminUserRow[]> {
     const users = await this.db.user.findMany({ include: { roles: true }, orderBy: { createdAt: "asc" } });
     return users.map((u) => ({ id: u.id, email: u.email, name: u.name, roleIds: u.roles.map((r) => r.roleId) }));
+  }
+  async searchUsers({ q, roleId, page }: AdminUsersQuery, pageSize: number) {
+    const contains = { contains: q, mode: "insensitive" as const };
+    const where = {
+      ...(q === "" ? {} : { OR: [{ name: contains }, { email: contains }] }),
+      ...(roleId ? { roles: { some: { roleId } } } : {}),
+    };
+    const [users, total] = await this.db.$transaction([
+      this.db.user.findMany({ where, include: { roles: true }, orderBy: [{ createdAt: "asc" }, { id: "asc" }], skip: (page - 1) * pageSize, take: pageSize }),
+      this.db.user.count({ where }),
+    ]);
+    return { items: users.map((u) => ({ id: u.id, email: u.email, name: u.name, roleIds: u.roles.map((r) => r.roleId) })), total };
   }
   async setUserRoles(userId: string, roleIds: string[]): Promise<void> {
     await this.db.$transaction([

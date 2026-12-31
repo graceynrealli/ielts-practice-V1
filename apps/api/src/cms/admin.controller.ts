@@ -1,6 +1,6 @@
 import { Body, Controller, Get, HttpCode, Param, ParseIntPipe, Post, Put, Query, Req, UseGuards } from "@nestjs/common";
 import { z } from "zod";
-import { exportQuerySchema, importPreviewRequestSchema, importRequestSchema, roleInputSchema, saveContentSchema, versionActionSchema, type Permission } from "@ielts/shared";
+import { adminUsersQuerySchema, exportQuerySchema, importPreviewRequestSchema, importRequestSchema, roleInputSchema, saveContentSchema, versionActionSchema, type Permission } from "@ielts/shared";
 import { parseBody } from "../auth/parse";
 import { JwtAuthGuard, type AuthedRequest } from "../auth/jwt-auth.guard";
 import { GameConfigService } from "../games/game-config.service";
@@ -116,8 +116,8 @@ export class AdminController {
 
   @Get("users")
   @RequirePermission("user.manage")
-  users() {
-    return this.cms.listUsers();
+  users(@Query() query: unknown) {
+    return this.cms.searchUsers(parseBody(adminUsersQuerySchema, query));
   }
 
   @Put("users/:userId/roles")

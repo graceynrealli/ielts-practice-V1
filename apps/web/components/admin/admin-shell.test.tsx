@@ -27,10 +27,10 @@ const current = (nav: HTMLElement) => within(nav).queryAllByRole("link", { curre
 
 describe("AdminShell", () => {
   it("groups the menu into content, games and system", async () => {
-    await open(["lesson.read_draft", "vocab.read", "xp.manage", "game.manage", "user.manage", "audit.read"]);
+    await open(["lesson.read_draft", "vocab.read", "xp.manage", "game.manage", "user.manage", "role.manage", "audit.read"]);
     expect(links("Nội dung")).toEqual(["Bài học", "Kho từ cho game", "Khoá từ vựng"]);
     expect(links("Game & thưởng")).toEqual(["Điểm XP", "Kiểu thẻ game"]);
-    expect(links("Hệ thống")).toEqual(["Người dùng và quyền", "Nhật ký"]);
+    expect(links("Hệ thống")).toEqual(["Người dùng", "Vai trò & quyền", "Nhật ký"]);
   });
 
   it("hides items without permission and groups that end up empty", async () => {

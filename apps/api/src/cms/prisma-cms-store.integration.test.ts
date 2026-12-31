@@ -14,6 +14,16 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaCmsStore (postgres)", () =>
     await users.onModuleDestroy();
   });
 
+  it("searches accounts by name or email ignoring case, one page at a time", async () => {
+    const email = `find-${id}@example.com`;
+    const user = await users.upsertUserByGoogle(`find-${id}`, email, "Tìm Thấy");
+    const byEmail = await store.searchUsers({ q: email.toUpperCase(), page: 1 }, 25);
+    expect(byEmail).toMatchObject({ total: 1, items: [{ id: user.id, email, roleIds: [] }] });
+    expect((await store.searchUsers({ q: "tìm thấy", page: 1 }, 25)).total).toBeGreaterThan(0);
+    expect((await store.searchUsers({ q: email, page: 2 }, 25)).items).toEqual([]);
+    expect((await store.searchUsers({ q: email, roleId: "none", page: 1 }, 25)).total).toBe(0);
+  });
+
   it("numbers versions, guards updates with rowVersion and publishes atomically", async () => {
     await store.insertLesson({ id, slug: id, level: "A1", order: 900, tracks: ["grammar"] });
     const v1 = await store.insertVersion({ lessonId: id, status: "draft", content: { title: "one" }, authorId: null });

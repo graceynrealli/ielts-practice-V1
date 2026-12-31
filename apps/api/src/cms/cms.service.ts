@@ -1,3 +1,4 @@
+import { ADMIN_PAGE_SIZE, type AdminPage, type AdminUsersQuery } from "@ielts/shared";
 import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException, OnModuleInit } from "@nestjs/common";
 import {
   ADMIN_ROLE_KEY,
@@ -289,6 +290,11 @@ export class CmsService implements OnModuleInit {
 
   listUsers(): Promise<AdminUserRow[]> {
     return this.store.listUsers();
+  }
+
+  async searchUsers(query: AdminUsersQuery): Promise<AdminPage<AdminUserRow>> {
+    const found = await this.store.searchUsers(query, ADMIN_PAGE_SIZE);
+    return { ...found, page: query.page, pageSize: ADMIN_PAGE_SIZE };
   }
 
   listRoles(): Promise<RoleRow[]> {

@@ -1,163 +1,114 @@
 "use client";
 
-import { ALL_PERMISSIONS, type Permission } from "@ielts/shared";
-import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import { adminApi, Conflict, type AdminRole, type AdminUser } from "../../lib/admin-api";
-import { useCan } from "./admin-shell";
+import { NoMatch, Pager, SelectFilter, useListParams, useServerList } from "./list-controls";
+import { PageHeader } from "./page-header";
 
-export const PERMISSION_LABEL: Record<Permission, string> = {
-  "lesson.read_draft": "Xem bản nháp",
-  "lesson.edit": "Sửa bài",
-  "lesson.submit": "Gửi duyệt",
-  "lesson.publish": "Xuất bản",
-  "lesson.archive": "Lưu trữ bài",
-  "user.manage": "Quản lý người dùng",
-  "role.manage": "Quản lý vai trò",
-  "audit.read": "Xem nhật ký",
-  "xp.manage": "Quản lý điểm XP",
-  "game.manage": "Quản lý game",
-  "vocab.read": "Xem từ vựng",
-  "vocab.edit": "Sửa từ vựng",
-  "vocab.publish": "Xuất bản từ vựng",
-};
+const FILTERS = { q: "", role: "" };
 
-const toggle = <T,>(list: readonly T[], value: T): T[] => (list.includes(value) ? list.filter((x) => x !== value) : [...list, value]);
+type RolePanelProps = { user: AdminUser; roles: AdminRole[]; onClose: () => void; onSaved: () => void };
 
-const errorText = (error: unknown): string => (error instanceof Conflict ? error.message : "Không lưu được. Thử lại.");
-
-const RoleMatrix = ({ roles, onChanged }: { roles: AdminRole[]; onChanged: () => void }) => {
-  const canManage = useCan("role.manage");
-  const [newName, setNewName] = useState("");
+/** Changes one person's roles; nothing is sent before "Lưu". */
+const RolePanel = ({ user, roles, onClose, onSaved }: RolePanelProps) => {
+  const [chosen, setChosen] = useState<readonly string[]>(user.roleIds);
+  const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
-  const run = async (action: () => Promise<unknown>) => {
+  const save = async () => {
+    setBusy(true);
     setMessage(null);
     try {
-      await action();
-      onChanged();
+      await adminApi.setUserRoles(user.id, [...chosen]);
+      onSaved();
     } catch (error) {
-      setMessage(errorText(error));
+      setMessage(error instanceof Conflict ? error.message : "Không lưu được. Thử lại.");
+      setBusy(false);
     }
   };
 
   return (
-    <section className="adm-card">
-      <h2>Vai trò và quyền</h2>
-      <div className="table-scroll">
-        <table className="adm-table">
-          <thead>
-            <tr><th>Vai trò</th>{ALL_PERMISSIONS.map((p) => <th key={p}>{PERMISSION_LABEL[p]}</th>)}</tr>
-          </thead>
-          <tbody>
-            {roles.map((role) => {
-              const locked = role.key === "admin";
-              return (
-                <tr key={role.id}>
-                  <th scope="row">{role.name}</th>
-                  {ALL_PERMISSIONS.map((p) => (
-                    <td key={p} className="adm-center">
-                      <input
-                        type="checkbox"
-                        checked={role.permissions.includes(p)}
-                        disabled={!canManage || locked}
-                        aria-label={`${role.name}: ${PERMISSION_LABEL[p]}`}
-                        onChange={() => void run(() => adminApi.updateRole(role.id, role.name, toggle(role.permissions, p)))}
-                      />
-                    </td>
-                  ))}
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+    <div className="adm-card adm-side" role="group" aria-label={`Vai trò của ${user.name}`}>
+      <h2>Vai trò của {user.name}</h2>
+      {roles.length === 0 ? <p className="muted">Bạn chưa được xem danh sách vai trò.</p> : null}
+      {roles.map((role) => (
+        <label key={role.id} className="adm-check">
+          <input type="checkbox" checked={chosen.includes(role.id)}
+            onChange={(e) => setChosen(e.target.checked ? [...chosen, role.id] : chosen.filter((id) => id !== role.id))} />
+          {role.name}
+        </label>
+      ))}
+      <Link href="/admin/roles">Mỗi vai trò làm được gì?</Link>
+      {message ? <p role="alert" className="adm-error">{message}</p> : null}
+      <div className="adm-actions">
+        <button type="button" className="btn btn-secondary" onClick={onClose}>Huỷ</button>
+        <button type="button" className="btn" disabled={busy || roles.length === 0} onClick={() => void save()}>Lưu</button>
       </div>
-      <p className="muted">Vai trò Quản trị luôn đủ mọi quyền. Quyền Xuất bản được gán riêng cho từng vai trò.</p>
-      {canManage && (
-        <form
-          className="adm-inline"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (newName.trim() === "") return;
-            void run(async () => {
-              await adminApi.createRole(newName.trim(), []);
-              setNewName("");
-            });
-          }}
-        >
-          <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Tên vai trò mới" aria-label="Tên vai trò mới" />
-          <button type="submit" className="btn btn-secondary btn-small">+ Tạo vai trò</button>
-        </form>
-      )}
-      {message && <p role="alert" className="adm-error">{message}</p>}
-    </section>
-  );
-};
-
-const UserList = ({ users, roles, onChanged }: { users: AdminUser[]; roles: AdminRole[]; onChanged: () => void }) => {
-  const [message, setMessage] = useState<string | null>(null);
-
-  const change = async (user: AdminUser, roleId: string) => {
-    setMessage(null);
-    try {
-      await adminApi.setUserRoles(user.id, toggle(user.roleIds, roleId));
-      onChanged();
-    } catch (error) {
-      setMessage(errorText(error));
-    }
-  };
-
-  return (
-    <section className="adm-card">
-      <h2>Người dùng</h2>
-      {users.length === 0 ? <p className="empty">Chưa có người dùng nào.</p> : (
-        <div className="table-scroll">
-          <table className="adm-table">
-            <thead><tr><th>Tên</th><th>Email</th><th>Vai trò</th></tr></thead>
-            <tbody>
-              {users.map((user) => (
-                <tr key={user.id}>
-                  <td>{user.name}</td>
-                  <td>{user.email}</td>
-                  <td>
-                    <div className="adm-roles">
-                      {roles.map((role) => (
-                        <label key={role.id} className="adm-check">
-                          <input type="checkbox" checked={user.roleIds.includes(role.id)} onChange={() => void change(user, role.id)} />
-                          {role.name}
-                        </label>
-                      ))}
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-      {message && <p role="alert" className="adm-error">{message}</p>}
-    </section>
+    </div>
   );
 };
 
 export const People = () => {
-  const canRoles = useCan("role.manage");
-  const [data, setData] = useState<{ users: AdminUser[]; roles: AdminRole[] } | null>(null);
-  const [failed, setFailed] = useState(false);
+  const params = useListParams(FILTERS);
+  const { q, role } = params.values;
+  const [roles, setRoles] = useState<AdminRole[]>([]);
+  const [editing, setEditing] = useState<AdminUser | null>(null);
+  const list = useServerList(params.ready, q, `${q}|${role}|${params.page}`, () => adminApi.users({ q, roleId: role, page: params.page }));
 
-  const load = useCallback(() => {
-    Promise.all([adminApi.users(), adminApi.roles().catch(() => [] as AdminRole[])])
-      .then(([users, roles]) => setData({ users, roles }))
-      .catch(() => setFailed(true));
+  useEffect(() => {
+    adminApi.roles().then(setRoles).catch(() => setRoles([]));
   }, []);
-  useEffect(load, [load]);
 
-  if (failed) return <p className="empty">Không tải được danh sách. Bạn có quyền quản lý người dùng chưa?</p>;
-  if (!data) return <p className="empty">Đang tải…</p>;
+  const roleName = (id: string) => roles.find((r) => r.id === id)?.name;
+
   return (
     <div>
-      <h1>Người dùng và quyền</h1>
-      {canRoles && <RoleMatrix roles={data.roles} onChanged={load} />}
-      <UserList users={data.users} roles={data.roles} onChanged={load} />
+      <PageHeader route="/admin/people" title="Người dùng" purpose="Ai được vào trang quản trị và với vai trò gì." />
+      <div className="adm-filters">
+        <input type="search" value={q} maxLength={80} onChange={(e) => params.set({ q: e.target.value })} placeholder="Tìm theo tên hoặc email…" aria-label="Tìm người dùng" />
+        <SelectFilter label="Vai trò" all="Vai trò: Tất cả" value={role} options={roles.map((r) => [r.id, r.name] as const)} onChange={(value) => params.set({ role: value })} />
+      </div>
+      {list.failed ? (
+        <div className="empty">
+          <p>Không tải được danh sách người dùng.</p>
+          <button type="button" className="btn btn-secondary" onClick={list.reload}>Thử lại</button>
+        </div>
+      ) : list.data === null ? (
+        <p className="empty">Đang tải…</p>
+      ) : list.data.total === 0 ? (
+        params.filtered ? <NoMatch onClear={params.reset}>Không có người khớp.</NoMatch> : <p className="empty">Chưa có người dùng nào.</p>
+      ) : (
+        <>
+          <div className="adm-split">
+            <div className="table-scroll">
+              <table className="adm-table">
+                <thead><tr><th>Tên</th><th>Email</th><th>Vai trò</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
+                <tbody>
+                  {list.data.items.map((user) => (
+                    <tr key={user.id}>
+                      <td>{user.name}</td>
+                      <td>{user.email}</td>
+                      <td>
+                        {user.roleIds.length === 0 ? <span className="muted">Không có quyền quản trị</span> : null}
+                        {user.roleIds.map((id) => <span key={id} className="adm-status">{roleName(id) ?? "Vai trò khác"}</span>)}
+                      </td>
+                      <td>
+                        <button type="button" className="btn btn-secondary" aria-label={`Đổi vai trò của ${user.name}`} onClick={() => setEditing(user)}>Đổi vai trò</button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {editing ? (
+              <RolePanel key={editing.id} user={editing} roles={roles} onClose={() => setEditing(null)}
+                onSaved={() => { setEditing(null); list.reload(); }} />
+            ) : null}
+          </div>
+          <Pager page={list.data.page} total={list.data.total} pageSize={list.data.pageSize} noun="người" onPage={params.setPage} />
+        </>
+      )}
     </div>
   );
 };

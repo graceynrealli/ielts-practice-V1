@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { ADMIN_PAGE_SIZE } from "@ielts/shared";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
-/** One page of any admin list (FEAT-038 R13). */
-export const ADMIN_PAGE_SIZE = 25;
+export { ADMIN_PAGE_SIZE };
+/** How long typing must pause before a server search is sent. */
+const SEARCH_DELAY_MS = 300;
 const PAGE_PARAM = "page";
 
 type Values = Record<string, string>;
@@ -18,16 +20,16 @@ const pageFrom = (raw: string | null): number => {
  * `defaults` names the filters and must be a constant. Changing a filter goes back to page 1.
  */
 export const useListParams = <T extends Values>(defaults: T) => {
-  const [state, setState] = useState<{ values: T; page: number }>({ values: defaults, page: 1 });
+  const [state, setState] = useState<{ values: T; page: number; ready: boolean }>({ values: defaults, page: 1, ready: false });
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     const values = Object.fromEntries(Object.entries(defaults).map(([key, value]) => [key, query.get(key) ?? value])) as T;
-    setState({ values, page: pageFrom(query.get(PAGE_PARAM)) });
+    setState({ values, page: pageFrom(query.get(PAGE_PARAM)), ready: true });
   }, [defaults]);
 
   const write = (values: T, page: number) => {
-    setState({ values, page });
+    setState({ values, page, ready: true });
     const query = new URLSearchParams(window.location.search);
     for (const [key, value] of Object.entries(values)) {
       if (value === defaults[key]) query.delete(key);
@@ -42,11 +44,44 @@ export const useListParams = <T extends Values>(defaults: T) => {
   return {
     values: state.values,
     page: state.page,
+    /** False until the address has been read: do not ask the server before that. */
+    ready: state.ready,
     filtered: Object.entries(state.values).some(([key, value]) => value !== defaults[key]),
     set: (patch: Partial<T>) => write({ ...state.values, ...patch }, 1),
     setPage: (page: number) => write(state.values, page),
     reset: () => write(defaults, 1),
   };
+};
+
+/**
+ * One page of a list the server searches and filters. `key` identifies the request; a change of `search`
+ * waits until typing pauses, and an answer to an older request is dropped.
+ */
+export const useServerList = <T,>(ready: boolean, search: string, key: string, load: () => Promise<T>) => {
+  const [state, setState] = useState<{ data: T | null; failed: boolean }>({ data: null, failed: false });
+  const [version, setVersion] = useState(0);
+  const asked = useRef<string | null>(null);
+  const latest = useRef(load);
+  latest.current = load;
+
+  useEffect(() => {
+    if (!ready) return;
+    let alive = true;
+    const delay = asked.current !== null && asked.current !== search ? SEARCH_DELAY_MS : 0;
+    const timer = setTimeout(() => {
+      asked.current = search;
+      latest
+        .current()
+        .then((data) => alive && setState({ data, failed: false }))
+        .catch(() => alive && setState((s) => ({ ...s, failed: true })));
+    }, delay);
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+    };
+  }, [ready, search, key, version]);
+
+  return { ...state, reload: () => setVersion((v) => v + 1) };
 };
 
 /** Cuts one page out of a list already loaded in full. A page past the end shows the last one. */

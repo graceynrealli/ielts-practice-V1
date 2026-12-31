@@ -1,6 +1,6 @@
 "use client";
 
-import { ApiError, type AdminCourseDeck, type AdminCourseLesson, type AdminCourseLessonRow, type CourseImportResult, exportResultSchema, importPreviewSchema, xpConfigAdminSchema, gameXpConfigAdminSchema, type GameXpConfig, type GameXpConfigAdmin, type AdminVocabPage, type AdminVocabWord, type VocabEdit, type VocabNewWord, type ExportSource, type VocabBulkAction, type VocabBulkResult, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
+import { ApiError, type AdminPage, type AdminCourseDeck, type AdminCourseLesson, type AdminCourseLessonRow, type CourseImportResult, exportResultSchema, importPreviewSchema, xpConfigAdminSchema, gameXpConfigAdminSchema, type GameXpConfig, type GameXpConfigAdmin, type AdminVocabPage, type AdminVocabWord, type VocabEdit, type VocabNewWord, type ExportSource, type VocabBulkAction, type VocabBulkResult, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
 import { sharedCall } from "./shared-call";
 
 /** Browser side of the admin calls; they go through the same-origin /api/admin proxy so no token is visible here. */
@@ -108,7 +108,10 @@ export const adminApi = {
   publish: async (id: string, number: number, rowVersion: number) =>
     (await send("POST", `${lessonPath(id, number)}/publish`, { rowVersion })) as VersionDto,
   archive: async (id: string) => void (await send("POST", `${lessonPath(id)}/archive`)),
-  users: async () => (await send("GET", "users")) as AdminUser[],
+  users: async ({ q, roleId, page }: { q: string; roleId: string; page: number }) => {
+    const query = new URLSearchParams({ ...(q ? { q } : {}), ...(roleId ? { roleId } : {}), page: String(page) });
+    return (await send("GET", `users?${query}`)) as AdminPage<AdminUser>;
+  },
   roles: async () => (await send("GET", "roles")) as AdminRole[],
   setUserRoles: async (userId: string, roleIds: string[]) => void (await send("PUT", `users/${encodeURIComponent(userId)}/roles`, { roleIds })),
   createRole: async (name: string, permissions: Permission[]) => (await send("POST", "roles", { name, permissions })) as AdminRole,

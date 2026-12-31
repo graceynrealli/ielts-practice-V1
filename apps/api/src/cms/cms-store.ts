@@ -1,3 +1,4 @@
+import type { AdminUsersQuery } from "@ielts/shared";
 import type { Permission, VersionStatus, XpValues, GameXpConfig } from "@ielts/shared";
 
 export type LessonRow = {
@@ -76,6 +77,8 @@ export type CmsStore = {
   createRole(role: { key?: string; name: string; permissions: Permission[] }): Promise<RoleRow>;
   updateRole(id: string, role: { name: string; permissions: Permission[] }): Promise<RoleRow | null>;
   listUsers(): Promise<AdminUserRow[]>;
+  /** One page of accounts, oldest first; `q` matches name or email ignoring case. */
+  searchUsers(query: AdminUsersQuery, pageSize: number): Promise<{ items: AdminUserRow[]; total: number }>;
   setUserRoles(userId: string, roleIds: string[]): Promise<void>;
   addUserRole(userId: string, roleId: string): Promise<void>;
   permissionsOf(userId: string): Promise<Permission[]>;
