@@ -13,8 +13,42 @@ export const CardsScreen = ({ lesson, reversed, onDone }: { lesson: CourseLesson
   const card = lesson.cards[session.index];
   if (!card) return null;
   const total = lesson.cards.length;
-  // Reversed: the meaning is the front and the English word the back.
-  const showWord = session.flipped === reversed;
+  const face = (side: "front" | "back") => {
+    const back = side === "back";
+    // Reversed: the meaning is the front and the English word the back.
+    const showWord = back === reversed;
+    const hidden = back !== session.flipped;
+    return (
+      <section className={`card course-face course-face-${side}`} aria-hidden={hidden} inert={hidden}>
+        <div className="course-flash-top">
+          <span>{session.index + 1} / {total}</span>
+          {/* Saying the word while only the meaning is shown would give the answer away. */}
+          {showWord || back ? (
+            <button type="button" className="course-speak" onClick={() => speak(card.word, true)} aria-label={`Nghe từ ${card.word}`}><SoundIcon /></button>
+          ) : null}
+        </div>
+        <div className="course-flash-body">
+          {showWord ? (
+            <>
+              <p className="course-word" lang="en">{card.word}</p>
+              <p className="sub">/{card.ipa}/</p>
+            </>
+          ) : (
+            <p className="course-word">{card.meaningVi}</p>
+          )}
+          {back ? (
+            <>
+              <p className="course-pos">{COURSE_POS_LABELS[card.pos]}</p>
+              {card.noteVi ? <p>{card.noteVi}</p> : null}
+              <ul className="course-examples">
+                {card.examples.map((e) => <li key={e.en}><span lang="en">{e.en}</span><span className="sub">{e.vi}</span></li>)}
+              </ul>
+            </>
+          ) : null}
+        </div>
+      </section>
+    );
+  };
 
   return (
     <>
@@ -29,45 +63,27 @@ export const CardsScreen = ({ lesson, reversed, onDone }: { lesson: CourseLesson
         <i style={{ width: `${(session.opened.length / total) * 100}%` }} />
       </div>
       <div className="course-stack">
-        {/* A tap anywhere on the card turns it; keyboard users have the "Lật thẻ" button below. */}
-        <section
-          className="card course-flash"
-          aria-live="polite"
-          onClick={(event) => {
-            // The speaker is a button on the card with its own job.
-            if ((event.target as Element).closest("button")) return;
-            // Selecting text to copy it also ends in a click.
-            if (window.getSelection()?.toString()) return;
-            setSession(flipCard);
-          }}
-        >
-          <div className="course-flash-top">
-            <span>{session.index + 1} / {total}</span>
-            {/* Saying the word while only the meaning is shown would give the answer away. */}
-            {showWord || session.flipped ? (
-              <button type="button" className="course-speak" onClick={() => speak(card.word, true)} aria-label={`Nghe từ ${card.word}`}><SoundIcon /></button>
-            ) : null}
+        {/* A new element per card: it starts on the front instead of turning back over the next answer. */}
+        <div key={session.index} className="course-flip-in">
+          {/* A tap anywhere on the card turns it; keyboard users have the "Lật thẻ" button below. */}
+          <div
+            className="course-flip"
+            data-flipped={session.flipped}
+            onClick={(event) => {
+              // The speaker is a button on the card with its own job.
+              if ((event.target as Element).closest("button")) return;
+              // Selecting text to copy it also ends in a click.
+              if (window.getSelection()?.toString()) return;
+              setSession(flipCard);
+            }}
+          >
+            {face("front")}
+            {face("back")}
           </div>
-          <div className="course-flash-body">
-            {showWord ? (
-              <>
-                <p className="course-word" lang="en">{card.word}</p>
-                <p className="sub">/{card.ipa}/</p>
-              </>
-            ) : (
-              <p className="course-word">{card.meaningVi}</p>
-            )}
-            {session.flipped ? (
-              <>
-                <p className="course-pos">{COURSE_POS_LABELS[card.pos]}</p>
-                {card.noteVi ? <p>{card.noteVi}</p> : null}
-                <ul className="course-examples">
-                  {card.examples.map((e) => <li key={e.en}><span lang="en">{e.en}</span><span className="sub">{e.vi}</span></li>)}
-                </ul>
-              </>
-            ) : null}
-          </div>
-        </section>
+        </div>
+        <p className="sr-only" aria-live="polite">
+          {session.flipped ? "Mặt sau: " : "Mặt trước: "}{session.flipped === reversed ? card.word : card.meaningVi}
+        </p>
       </div>
       <p className="sub course-center">Đã mở {session.opened.length}/{total} thẻ</p>
       {allCardsOpened(session, total) ? <button type="button" className="btn btn-sun btn-block" onClick={onDone}>Hoàn tất bài</button> : null}

@@ -36,6 +36,9 @@ const flipAll = () => {
   }
 };
 
+/** The side of the card the learner sees; the other one is hidden from everyone. */
+const shownFace = (container: HTMLElement) => container.querySelector('.course-face:not([aria-hidden="true"])') as HTMLElement;
+
 beforeEach(() => {
   api.loadCourseProgress.mockResolvedValue({ status: "ok", data: [] });
 });
@@ -58,9 +61,9 @@ describe("CourseLessonScreen", () => {
   });
 
   it("shows the meaning first when studying in reverse", async () => {
-    open("mode=cards&dir=reverse");
-    expect(await screen.findByText("mèo")).toBeTruthy();
-    expect(screen.queryByText("cat")).toBeNull();
+    const { container } = open("mode=cards&dir=reverse");
+    expect(await screen.findByText("mèo", { selector: ".course-word" })).toBeTruthy();
+    expect(shownFace(container).textContent).not.toContain("cat");
     expect(screen.queryByRole("button", { name: /Nghe/ })).toBeNull();
   });
 
@@ -156,5 +159,22 @@ describe("CourseLessonScreen", () => {
     await screen.findByText("cat");
     click("Hướng dẫn");
     expect(screen.getByText("Bấm vào thẻ hoặc nút Lật thẻ để xem nghĩa. Lật hết các thẻ để hoàn tất bài.")).toBeTruthy();
+  });
+
+  it("turns one card with two sides, and shows the next card from the front without turning back", async () => {
+    const { container } = open("mode=cards");
+    await screen.findByText("cat");
+    const flip = () => container.querySelector(".course-flip") as HTMLElement;
+    const first = flip();
+    expect(container.querySelectorAll(".course-face")).toHaveLength(2);
+    expect(shownFace(container).textContent).toContain("cat");
+    click(/Lật thẻ/);
+    expect(flip()).toBe(first);
+    expect(first.dataset["flipped"]).toBe("true");
+    expect(shownFace(container).textContent).toContain("mèo");
+    click("Sau");
+    // A new element: the turn back would show the answer of the next card on the way.
+    expect(flip()).not.toBe(first);
+    expect(flip().dataset["flipped"]).toBe("false");
   });
 });
