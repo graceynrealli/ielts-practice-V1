@@ -1,6 +1,6 @@
 # Build context is the repository root (a pnpm monorepo), not apps/api:
 #   docker build -f apps/api/Dockerfile .
-# Fly.io: flyctl deploy --config apps/api/fly.toml --dockerfile apps/api/Dockerfile
+# Fly.io: flyctl deploy --ha=false --config apps/api/fly.toml --dockerfile apps/api/Dockerfile
 FROM node:22-bookworm-slim
 
 # Prisma's query engine needs OpenSSL; ca-certificates lets the API reach Google to verify ID tokens.
@@ -35,5 +35,5 @@ ENV NODE_ENV=production
 ENV PORT=3001
 EXPOSE 3001
 
-# Migrations run separately as Fly's release_command (see apps/api/fly.toml), not on container start.
+# Fly.io and Render override this with docker-start.sh (migrate, sync content, start); see apps/api/fly.toml.
 CMD ["node", "apps/api/dist/main.js"]
