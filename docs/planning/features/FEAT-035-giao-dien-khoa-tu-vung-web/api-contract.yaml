@@ -1,0 +1,5 @@
+# FEAT-035 không đổi API. Web dùng nguyên hợp đồng của FEAT-031:
+# docs/planning/features/FEAT-031-khoa-tu-vung-cefr/
+openapi: 3.0.3
+info: { title: FEAT-035 (no API change), version: "1.0.0" }
+paths: {}
