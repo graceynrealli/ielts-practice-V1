@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
-import type { CourseCard } from "@ielts/shared";
+import { lessonSchema, type CourseCard, type Lesson } from "@ielts/shared";
 import { PrismaClient } from "@prisma/client";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { PrismaCmsStore } from "../cms/prisma-cms-store";
@@ -9,7 +9,7 @@ import type { CmsStore } from "../cms/cms-store";
 import type { AppConfig } from "../config";
 import { CourseService } from "../course/course.service";
 import { PrismaCourseStore } from "../course/prisma-course-store";
-import { LessonsService } from "../lessons/lessons.service";
+import { LessonsService, readLessonFiles } from "../lessons/lessons.service";
 import type { Store } from "../store/store";
 
 const API_DIR = join(__dirname, "../..");
@@ -29,6 +29,8 @@ describe.skipIf(!process.env["DATABASE_URL"])("migration 0015_programs (postgres
   let db: PrismaClient;
   let cms: PrismaCmsStore;
   let courses: PrismaCourseStore;
+  /** The published, not archived lessons. */
+  let served: Lesson[];
 
   const apply = (migration: string): void => {
     execFileSync("npx", ["prisma", "db", "execute", "--url", url, "--file", join(MIGRATIONS_DIR, migration, "migration.sql")], {
@@ -37,12 +39,25 @@ describe.skipIf(!process.env["DATABASE_URL"])("migration 0015_programs (postgres
     });
   };
 
-  /** What learners get from /roadmap (all three tabs) and /course/decks. */
-  const learnerView = async (): Promise<unknown> => {
-    const lessons = new LessonsService({ lessonsDir: LESSONS_DIR } as AppConfig, cms as CmsStore);
-    await lessons.refresh();
-    const course = new CourseService(courses, null as unknown as Store, cms);
-    return { roadmap: TRACKS.map((track) => lessons.roadmap(track)), decks: await course.decks() };
+  /** What the previous release answered on /roadmap: the published content, filtered by `tracks`. */
+  const oldRoadmap = (served: readonly Lesson[]) =>
+    TRACKS.map((track) => {
+      const inTrack = served
+        .filter((l) => l.tracks.includes(track))
+        .sort((a, b) => a.level.localeCompare(b.level) || a.order - b.order);
+      const levels = [...new Set(inTrack.map((l) => l.level))].map((level) => ({
+        level,
+        lessons: inTrack.filter((l) => l.level === level).map(({ id, slug, title, order }) => ({ id, slug, title, order })),
+      }));
+      return { track, levels };
+    });
+
+  const decks = () => new CourseService(courses, null as unknown as Store, cms).decks();
+
+  /** Writes a published lesson the way the previous release stored it: nothing about programs. */
+  const insertOld = async (content: Lesson, { level, order, tracks }: Pick<Lesson, "level" | "order" | "tracks">): Promise<void> => {
+    await db.lesson.create({ data: { id: content.id, slug: content.slug, publishedNumber: 1, level, order, tracks } });
+    await db.lessonVersion.create({ data: { lessonId: content.id, number: 1, status: "published", content } });
   };
 
   const placements = (column: "lesson_id" | "card_lesson_id"): Promise<Placement[]> =>
@@ -65,9 +80,14 @@ describe.skipIf(!process.env["DATABASE_URL"])("migration 0015_programs (postgres
     db = new PrismaClient();
     cms = new PrismaCmsStore();
     courses = new PrismaCourseStore();
-    await new LessonsService({ lessonsDir: LESSONS_DIR } as AppConfig, cms).seed(cms);
+    const [archived, updated, ...others] = readLessonFiles(LESSONS_DIR);
+    for (const lesson of others) await insertOld(lesson, lesson);
     // An archived lesson keeps its place, so that restoring it brings it back where it was.
-    await cms.setArchived((await cms.listLessons())[0]!.id, true);
+    await insertOld(archived!, archived!);
+    await cms.setArchived(archived!.id, true);
+    // `content update` publishes a moved file without touching the lesson's columns.
+    await insertOld({ ...updated!, order: 99 }, updated!);
+    served = [{ ...updated!, order: 99 }, ...others];
 
     // Two decks in one level and one in another: a group holds only one deck.
     const card: CourseCard = { word: "cat", pos: "noun", ipa: "kæt", meaningVi: "mèo", examples: [{ en: "A cat.", vi: "Con mèo." }] };
@@ -87,10 +107,15 @@ describe.skipIf(!process.env["DATABASE_URL"])("migration 0015_programs (postgres
   });
 
   it("AC11 moves lessons and card lessons into the three programs without changing what learners see", async () => {
-    const before = await learnerView();
-    const lessons = await cms.listLessons();
+    const decksBefore = await decks();
+    const lessons = (await db.lessonVersion.findMany()).map((v) => lessonSchema.parse(v.content));
     apply(MIGRATION);
-    expect(await learnerView()).toEqual(before);
+
+    const service = new LessonsService({ lessonsDir: LESSONS_DIR } as AppConfig, cms as CmsStore);
+    await service.refresh();
+    expect(TRACKS.map((track) => service.roadmap(track))).toEqual(oldRoadmap(served));
+    for (const lesson of served) expect(service.findBySlug(lesson.slug)).toEqual(lesson);
+    expect(await decks()).toEqual(decksBefore);
 
     const expected = lessons
       .flatMap((l) =>

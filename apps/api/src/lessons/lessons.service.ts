@@ -5,6 +5,7 @@ import { lessonSchema, type Difficulty, type Lesson, type Roadmap } from "@ielts
 import { APP_CONFIG, type AppConfig } from "../config";
 import { CMS_STORE, type CmsStore } from "../cms/cms-store";
 import { fillDifficulty } from "./content-tools";
+import { placedLesson, placesByLesson, placesFromContent, type Places } from "./placements";
 
 /**
  * How often an instance that is serving lessons checks for a publish it did not handle itself. Nothing is asked
@@ -24,6 +25,8 @@ export const readLessonFiles = (dir: string): Lesson[] =>
 export class LessonsService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(LessonsService.name);
   private lessons: Lesson[];
+  /** Where each loaded lesson sits in the learner's tabs. */
+  private places: ReadonlyMap<string, Places>;
   private timer: NodeJS.Timeout | undefined;
   /** Whether the lessons have been read since the last check. */
   private used = false;
@@ -38,6 +41,7 @@ export class LessonsService implements OnModuleInit, OnModuleDestroy {
     @Optional() @Inject(CMS_STORE) private readonly store?: CmsStore,
   ) {
     this.lessons = sortLessons(this.loadFiles());
+    this.places = new Map(this.lessons.map((l) => [l.id, placesFromContent(l)]));
   }
 
   async onModuleInit(): Promise<void> {
@@ -66,14 +70,18 @@ export class LessonsService implements OnModuleInit, OnModuleDestroy {
       // Read before the content: a publish in between is then seen again by the next check.
       const revision = await this.store.publishedRevision();
       if (revision === this.revision) return;
-      const published = await this.store.listPublished();
+      const [published, placements] = await Promise.all([this.store.listPublished(), this.store.listPlacements()]);
+      const places = placesByLesson(placements);
       const parsed = published.flatMap((raw) => {
         const content = this.withDifficulty(raw);
         const result = lessonSchema.safeParse(content);
         if (!result.success) this.logger.error("Skipping a published lesson that no longer matches the schema");
-        return result.success ? [result.data] : [];
+        if (!result.success) return [];
+        const placed = placedLesson(result.data, places.get(result.data.id));
+        return placed ? [placed] : [];
       });
       this.lessons = sortLessons(parsed);
+      this.places = places;
       this.revision = revision;
     } catch (error) {
       this.logger.error(`Could not refresh lessons: ${error instanceof Error ? error.message : String(error)}`);
@@ -125,14 +133,17 @@ export class LessonsService implements OnModuleInit, OnModuleDestroy {
     return [...new Set(this.findById(lessonId)?.exercises.map((e) => e.difficulty) ?? [])];
   }
 
-  /** Lists only lessons whose `tracks` include the requested track, grouped by level and ordered by `order`. */
+  /** The lessons placed in the tab's program, grouped by the level and ordered by the position of that placement. */
   roadmap(track: Roadmap["track"]): Roadmap {
-    const inTrack = this.current().filter((l) => l.tracks.includes(track));
-    const levels = [...new Set(inTrack.map((l) => l.level))].map((level) => ({
+    const inTrack = this.current()
+      .flatMap(({ id, slug, title }) => {
+        const place = this.places.get(id)?.get(track);
+        return place ? [{ level: place.level, lesson: { id, slug, title, order: place.order } }] : [];
+      })
+      .sort((a, b) => a.level.localeCompare(b.level) || a.lesson.order - b.lesson.order);
+    const levels = [...new Set(inTrack.map((entry) => entry.level))].map((level) => ({
       level,
-      lessons: inTrack
-        .filter((l) => l.level === level)
-        .map(({ id, slug, title, order }) => ({ id, slug, title, order })),
+      lessons: inTrack.filter((entry) => entry.level === level).map((entry) => entry.lesson),
     }));
     return { track, levels };
   }

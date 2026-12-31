@@ -1,4 +1,5 @@
 import type { AdminUsersQuery } from "@ielts/shared";
+import type { LessonPlacement } from "../lessons/placements";
 import type { Permission, VersionStatus, XpValues, GameXpConfig } from "@ielts/shared";
 
 export type LessonRow = {
@@ -54,10 +55,17 @@ export type CmsStore = {
   saveGameConfig(game: string, style: string, actorId: string, audit: AuditInput): Promise<GameConfigRow>;
   listLessons(): Promise<LessonRow[]>;
   getLesson(id: string): Promise<LessonRow | null>;
-  /** Fails if id or slug already exist. */
+  /** Fails if id or slug already exist. Also places the lesson as its level, order and tracks say. */
   insertLesson(lesson: Omit<LessonRow, "publishedNumber" | "archived">): Promise<void>;
   updateLessonMeta(id: string, meta: Pick<LessonRow, "slug" | "level" | "order" | "tracks">): Promise<void>;
   setArchived(id: string, archived: boolean): Promise<void>;
+  /**
+   * Puts the lesson in the programs of `tracks` at this level and position, and takes it out of the other tab programs.
+   * A group chosen for it is kept while its level stays the same. Placements in other programs are not touched.
+   */
+  placeLesson(id: string, at: Pick<LessonRow, "level" | "order" | "tracks">): Promise<void>;
+  /** Every lesson placement in the three tab programs that has a CEFR level. */
+  listPlacements(): Promise<LessonPlacement[]>;
 
   listVersions(lessonId: string): Promise<VersionRow[]>;
   getVersion(lessonId: string, number: number): Promise<VersionRow | null>;

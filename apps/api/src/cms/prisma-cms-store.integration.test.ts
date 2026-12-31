@@ -62,6 +62,21 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaCmsStore (postgres)", () =>
     expect(await store.publishedRevision()).not.toContain(`${id}:`);
   });
 
+  it("moves placements and changes the revision, keeping the IELTS group", async () => {
+    const lessonId = `${id}-placed`;
+    await store.insertLesson({ id: lessonId, slug: lessonId, level: "A1", order: 902, tracks: ["grammar", "ielts"] });
+    const version = await store.insertVersion({ lessonId, status: "draft", content: { title: "placed" }, authorId: null });
+    await store.publishVersion(lessonId, version.number, version.rowVersion, new Date());
+    const placed = async () => (await store.listPlacements()).filter((p) => p.lessonId === lessonId).sort((a, b) => a.track.localeCompare(b.track));
+    expect(await placed()).toMatchObject([{ track: "grammar", level: "A1", position: 902 }, { track: "ielts", level: "A1", position: 902 }]);
+
+    const before = await store.publishedRevision();
+    await store.placeLesson(lessonId, { level: "B2", order: 3, tracks: ["cefr", "ielts"] });
+    expect(await store.publishedRevision()).not.toBe(before);
+    expect(await placed()).toMatchObject([{ track: "cefr", level: "B2", position: 3 }, { track: "ielts", level: "B2", position: 3 }]);
+    await store.setArchived(lessonId, true);
+  });
+
   it("rejects a duplicate slug", async () => {
     await expect(store.insertLesson({ id: `${id}-b`, slug: id, level: "A1", order: 901, tracks: [] })).rejects.toThrow();
   });

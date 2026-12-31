@@ -22,6 +22,7 @@ import { APP_CONFIG, type AppConfig } from "../config";
 import { fillDifficulty } from "../lessons/content-tools";
 import { LessonsService } from "../lessons/lessons.service";
 import { CMS_STORE, type AdminUserRow, type CmsStore, type NamedAuditRow, type LessonRow, type RoleRow, type VersionRow } from "./cms-store";
+import { applySourceFields } from "./source-fields";
 
 export type VersionDto = {
   lessonId: string;
@@ -277,7 +278,7 @@ export class CmsService implements OnModuleInit {
         : current;
     const published = await this.store.publishVersion(lessonId, target.number, target.rowVersion, new Date());
     if (!published) throw new ConflictException(toDto(await this.requireVersion(lessonId, target.number)));
-    await this.store.updateLessonMeta(lessonId, { slug: lesson.slug, level: lesson.level, order: lesson.order, tracks: lesson.tracks });
+    await applySourceFields(this.store, await this.requireLesson(lessonId), lesson);
     await this.lessons.refresh();
     await this.audit(actorId, current.status === "superseded" ? "lesson.rollback" : "lesson.publish", "lesson", lessonId);
     return toDto(published);

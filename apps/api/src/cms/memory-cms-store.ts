@@ -4,11 +4,14 @@ import { randomUUID } from "node:crypto";
 import { DEFAULT_XP_CONFIG, type Permission, type XpValues, type GameXpConfig } from "@ielts/shared";
 import type { AdminUserRow, AuditInput, AuditRow, CmsStore, GameConfigRow, LessonRow, RoleRow, GameXpConfigRow, VersionPatch, VersionRow, XpConfigRow } from "./cms-store";
 import type { MemoryStore } from "../store/memory-store";
+import { TRACKS, type LessonPlacement } from "../lessons/placements";
+import { levelSchema } from "@ielts/shared";
 
 /** In-memory CmsStore for tests. `users` lets listUsers see the accounts of a MemoryStore. */
 export class MemoryCmsStore implements CmsStore {
   private readonly lessons = new Map<string, LessonRow>();
   private readonly versions: VersionRow[] = [];
+  private readonly placements = new Map<string, LessonPlacement[]>();
   private readonly roles = new Map<string, RoleRow>();
   private readonly userRoles = new Map<string, Set<string>>();
   readonly audit: AuditRow[] = [];
@@ -28,6 +31,16 @@ export class MemoryCmsStore implements CmsStore {
       throw new Error("lesson id or slug already exists");
     }
     this.lessons.set(lesson.id, { ...lesson, publishedNumber: null, archived: false });
+    await this.placeLesson(lesson.id, lesson);
+  }
+  async placeLesson(id: string, { level, order, tracks }: Pick<LessonRow, "level" | "order" | "tracks">): Promise<void> {
+    const parsed = levelSchema.safeParse(level);
+    // A level outside CEFR has no group to go to (only broken legacy data).
+    const placed = parsed.success ? TRACKS.filter((track) => tracks.includes(track)) : [];
+    this.placements.set(id, placed.map((track) => ({ lessonId: id, track, level: parsed.data!, position: order })));
+  }
+  async listPlacements(): Promise<LessonPlacement[]> {
+    return [...this.placements.values()].flat().map((p) => ({ ...p }));
   }
   async updateLessonMeta(id: string, meta: Pick<LessonRow, "slug" | "level" | "order" | "tracks">): Promise<void> {
     const l = this.lessons.get(id);
@@ -78,7 +91,11 @@ export class MemoryCmsStore implements CmsStore {
   async publishedRevision(): Promise<string> {
     return [...this.lessons.values()]
       .filter((l) => !l.archived && l.publishedNumber !== null)
-      .map((l) => `${l.id}:${l.publishedNumber}:${this.versions.find((v) => v.lessonId === l.id && v.number === l.publishedNumber)?.rowVersion}`)
+      .map((l) => {
+        const version = this.versions.find((v) => v.lessonId === l.id && v.number === l.publishedNumber);
+        const places = (this.placements.get(l.id) ?? []).map((p) => `${p.track}@${p.level}/${p.position}`);
+        return `${l.id}:${l.publishedNumber}:${version?.rowVersion}:${places.join("|")}`;
+      })
       .sort()
       .join();
   }

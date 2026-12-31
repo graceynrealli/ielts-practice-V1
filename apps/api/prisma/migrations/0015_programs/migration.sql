@@ -103,11 +103,24 @@ SELECT 'cefr', d.code, d.title, l.sort_order, d.deck_id
   FROM "deck_groups" d JOIN "levels" l ON l.scale_id = 'cefr' AND l.code = d.level
  WHERE d.code <> lower(d.level);
 
+-- Learners are served the published content, which a file update may have moved without touching the lesson's columns.
+CREATE TEMPORARY TABLE "served_lessons" AS
+SELECT l.id,
+       COALESCE(v.content ->> 'level', l.level) AS level,
+       COALESCE((v.content ->> 'order')::integer, l."order") AS "order",
+       CASE WHEN v.id IS NULL THEN l.tracks
+            ELSE ARRAY(SELECT jsonb_array_elements_text(COALESCE(v.content -> 'tracks', '["grammar", "cefr"]'::jsonb)))
+       END AS tracks
+  FROM "lessons" l
+  LEFT JOIN "lesson_versions" v ON v.lesson_id = l.id AND v.number = l.published_number;
+
 INSERT INTO "program_units" ("program_id", "group_id", "lesson_id", "level_code", "position")
 SELECT g.program_id, g.id, t.id, t.level, t."order"
-  FROM (SELECT DISTINCT id, level, "order", unnest(tracks) AS track FROM "lessons") t
+  FROM (SELECT DISTINCT id, level, "order", unnest(tracks) AS track FROM "served_lessons") t
   JOIN "program_groups" g
     ON g.program_id = t.track AND g.code = CASE WHEN t.track = 'ielts' THEN 'chung' ELSE lower(t.level) END;
+
+DROP TABLE "served_lessons";
 
 INSERT INTO "program_units" ("program_id", "group_id", "card_lesson_id", "level_code", "position")
 SELECT g.program_id, g.id, c.id, d.level, c."order"
