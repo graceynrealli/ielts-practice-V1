@@ -117,8 +117,11 @@ const chunk = (cards) => {
   return out;
 };
 
-/** One deck per topic. `rank` orders cards, smallest first. */
-export const buildDecks = (items, { level, firstOrder }) => {
+/**
+ * The deck of a level: the hand-written first lesson (if any), then the lessons of each topic in the order of TOPICS.
+ * `rank` orders cards, smallest first. A lesson is named by its topic; the screens add the lesson number.
+ */
+export const buildDeck = (items, { deck, firstLesson }) => {
   const byTopic = new Map();
   for (const item of items) byTopic.set(item.topic, [...(byTopic.get(item.topic) ?? []), item]);
   for (const [topic, list] of byTopic) {
@@ -126,11 +129,10 @@ export const buildDecks = (items, { level, firstOrder }) => {
     byTopic.set(FALLBACK_TOPIC, [...(byTopic.get(FALLBACK_TOPIC) ?? []), ...list]);
     byTopic.delete(topic);
   }
-  return Object.keys(TOPICS)
+  const generated = Object.keys(TOPICS)
     .filter((topic) => (byTopic.get(topic)?.length ?? 0) >= MIN_LESSON_SIZE)
-    .map((topic, index) => ({
-      deck: { id: `${level.toLowerCase()}-${topic}`, level, title: TOPICS[topic], order: firstOrder + index },
-      lessons: chunk(byTopic.get(topic).sort((a, b) => a.rank - b.rank).map((i) => i.card))
-        .map((cards, i) => ({ order: i + 1, title: `Bài ${i + 1}`, cards })),
-    }));
+    .flatMap((topic) => chunk(byTopic.get(topic).sort((a, b) => a.rank - b.rank).map((i) => i.card))
+      .map((cards) => ({ title: TOPICS[topic], cards })));
+  const lessons = [...(firstLesson ? [firstLesson] : []), ...generated];
+  return { deck, lessons: lessons.map(({ title, cards }, i) => ({ order: i + 1, title, cards })) };
 };
