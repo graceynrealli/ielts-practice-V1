@@ -83,3 +83,9 @@ export const SoundIcon = () => <Stroke d="M4 10h4l5-4v12l-5-4H4zM17 9a4 4 0 0 1 
 export const GridIcon = () => <Stroke d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />;
 export const LogoutIcon = () => <Stroke d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9" />;
 export const BackIcon = () => <Stroke d="M15 5l-7 7 7 7" />;
+
+export const LockIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+  </svg>
+);

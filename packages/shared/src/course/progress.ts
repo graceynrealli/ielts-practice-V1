@@ -16,3 +16,11 @@ export const openCourseLessons = (lessons: readonly { id: string }[], progress: 
       .map((lesson) => lesson.id),
   );
 };
+
+/** Share of a deck's lessons whose cards are done, in whole percent. */
+export const deckPercentDone = (deck: { id: string; lessonCount: number }, progress: readonly CourseProgress[]): number => {
+  if (deck.lessonCount === 0) return 0;
+  // A lesson id is `<deckId>-<number>`; a longer deck id that starts the same way is another deck.
+  const done = progress.filter((p) => p.cardsDone && p.lessonId.startsWith(`${deck.id}-`) && /^\d+$/.test(p.lessonId.slice(deck.id.length + 1)));
+  return Math.round((done.length / deck.lessonCount) * 100);
+};

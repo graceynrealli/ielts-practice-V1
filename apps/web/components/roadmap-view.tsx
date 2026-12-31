@@ -8,7 +8,7 @@ import { countToday } from "../lib/week";
 import { DEFAULT_TRACK, nodeState, pathOffset, TRACK_HINTS, TRACK_LABELS, TRACK_ORDER } from "../lib/tracks";
 import { useActivity } from "../lib/use-activity";
 import { ContinueButton } from "./continue-button";
-import { DeckList } from "./course/deck-list";
+import { CourseHome } from "./course/course-home";
 import { SpeakerIcon } from "./icons";
 import { LessonRow } from "./lesson-row";
 import { LevelHeading } from "./level-heading";
@@ -62,7 +62,7 @@ export const RoadmapView = ({ roadmap, track, decks = [] }: { roadmap: Roadmap; 
   }, [hasDecks, nextId]);
 
   return (
-    <div className="wmain">
+    <div className={hasDecks ? "wmain wmain-full" : "wmain"}>
       <div className="pathbox">
         <h1>Lộ trình học</h1>
         <nav className="tabrow segmented" aria-label="Chọn lộ trình">
@@ -74,14 +74,13 @@ export const RoadmapView = ({ roadmap, track, decks = [] }: { roadmap: Roadmap; 
         </nav>
         <p className="muted">{TRACK_HINTS[track]}</p>
         {empty || hasDecks ? null : <div className="only-mobile"><ContinueButton roadmap={roadmap} /></div>}
+        {hasDecks ? <CourseHome decks={decks} /> : null}
         <Link href="/phat-am" className="card ipa-entry">
           <strong><SpeakerIcon />Phát âm</strong>
           <span className="muted">Bảng IPA: nghe 41 âm và xem cách đặt miệng</span>
         </Link>
 
-        {hasDecks ? (
-          <DeckList decks={decks} />
-        ) : empty ? (
+        {hasDecks ? null : empty ? (
           <div className="empty">
             <p>Lộ trình {TRACK_LABELS[track]} đang được soạn. Bạn quay lại sau nhé.</p>
             {track === DEFAULT_TRACK ? null : (

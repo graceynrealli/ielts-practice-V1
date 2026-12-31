@@ -57,3 +57,13 @@ describe("RoadmapView pronunciation card", () => {
     expect(card).toContain("Phát âm");
   });
 });
+
+describe("RoadmapView with vocabulary decks", () => {
+  const decks = [{ id: "cefr-a1-basic", level: "A1" as const, title: "Từ vựng cơ bản A1", order: 1, lessonCount: 92, cardCount: 1092 }];
+
+  it("shows the course home, with the pronunciation card after the levels", () => {
+    const html = renderToStaticMarkup(createElement(RoadmapView, { roadmap: { track: "cefr", levels: [] }, track: "cefr", decks }));
+    expect(html).toContain('href="/course/cefr-a1-basic"');
+    expect(html.indexOf('href="/phat-am"')).toBeGreaterThan(html.indexOf("Từ vựng cơ bản B2"));
+  });
+});
