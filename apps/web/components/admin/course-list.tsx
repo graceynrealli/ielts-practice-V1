@@ -51,16 +51,22 @@ export const CourseList = () => {
     <div>
       <div className="adm-bar">
         <h1>Khoá từ vựng</h1>
-        {canEdit ? <Link className="btn" href="/admin/course/import">Nhập file</Link> : null}
+        {canEdit ? (
+          <div>
+            <Link className="btn btn-sun" href="/admin/course/new">Thêm bộ</Link>{" "}
+            <Link className="btn" href="/admin/course/import">Nhập file</Link>
+          </div>
+        ) : null}
       </div>
       {error ? <p className="adm-error" role="alert">{error}</p> : null}
       {decks === null ? <p className="empty">Đang tải…</p> : null}
-      {decks?.length === 0 ? <p className="empty">Chưa có bộ từ nào. Bấm “Nhập file” để thêm.</p> : null}
+      {decks?.length === 0 ? <p className="empty">Chưa có bộ từ nào. Bấm “Thêm bộ” để soạn bằng tay, hoặc “Nhập file”.</p> : null}
       {decks?.map((deck) => (
         <section key={deck.id} className="adm-card">
           <div className="adm-bar">
             <h2>{deck.title} <span className="muted">· {deck.level}</span></h2>
             <div>
+              {canEdit ? <><Link className="btn" href={`/admin/course/decks/${deck.id}/new`}>Thêm bài</Link>{" "}</> : null}
               <button type="button" className="btn" disabled={busy} onClick={() => void download(deck.id)}>Tải JSON</button>{" "}
               {canPublish && deck.lessons.some((l) => l.status === "draft" || l.status === "published_with_draft") ? (
                 <button type="button" className="btn btn-sun" disabled={busy} onClick={() => void run(() => adminApi.publishCourseDeck(deck.id))}>

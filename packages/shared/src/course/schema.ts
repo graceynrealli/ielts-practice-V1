@@ -5,7 +5,7 @@ import { IPA_PATTERN, levelSchema } from "../lesson";
 /** Vocabulary course (FEAT-031): deck -> lesson -> cards. */
 export const COURSE_MIN_CARDS = 4;
 export const COURSE_MAX_CARDS = 40;
-const COURSE_MAX_LESSONS = 100;
+const COURSE_MAX_LESSONS = 200;
 const COURSE_MAX_EXAMPLES = 3;
 
 export const coursePosSchema = z.enum([

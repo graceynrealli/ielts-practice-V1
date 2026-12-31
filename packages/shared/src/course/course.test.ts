@@ -129,3 +129,15 @@ describe("courseAnswerText", () => {
     expect(courseAnswerText(choose, null)).toBe("Chưa trả lời");
   });
 });
+
+describe("size of one course file", () => {
+  const file = (count: number) => ({
+    deck: { id: "d", level: "A1", title: "Bộ", order: 1 },
+    lessons: Array.from({ length: count }, (_, i) => ({ order: i + 1, title: "Bài", cards: cards.slice(0, 4) })),
+  });
+
+  it("takes a deck of 200 lessons, so a deck that grew by hand can still be imported again", () => {
+    expect("file" in parseCourseFile(file(200))).toBe(true);
+    expect("errors" in parseCourseFile(file(201))).toBe(true);
+  });
+});
