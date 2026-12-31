@@ -102,7 +102,13 @@ button.course-node { cursor: pointer; }
 .course-stack::before, .course-stack::after { content: ""; position: absolute; height: 40px; border-radius: 0 0 26px 26px; }
 .course-stack::before { left: 24px; right: 24px; bottom: 0; background: #d5ead9; }
 .course-stack::after { left: 12px; right: 12px; bottom: 10px; background: #c4e2cc; }
-.course-flash { cursor: pointer; position: relative; z-index: 1; grid-template-rows: auto 1fr; min-height: min(440px, 52dvh); padding: 18px; }
+/* Both sides share one cell, so the card is as tall as the longer side and never jumps when turned. */
+.course-flip-in { position: relative; z-index: 1; display: grid; perspective: 1400px; animation: course-card-in .25s ease-out; }
+.course-flip { display: grid; cursor: pointer; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.35, .1, .25, 1); }
+.course-flip[data-flipped="true"] { transform: rotateY(180deg); }
+.course-face { grid-area: 1 / 1; grid-template-rows: auto 1fr; min-height: min(440px, 52dvh); padding: 18px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.course-face-back { transform: rotateY(180deg); }
+@keyframes course-card-in { from { opacity: 0; transform: translateY(10px) scale(.97); } }
 .course-flash-top { display: flex; justify-content: space-between; align-items: center; min-height: 56px; font-weight: 900; color: var(--muted); }
 .course-speak { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; color: var(--sky-dark); background: var(--sky-soft); border: 0; border-radius: 999px; cursor: pointer; }
 .course-speak svg { width: 26px; height: 26px; }
