@@ -11,7 +11,8 @@ const nunito = Nunito({ subsets: ["latin", "vietnamese"], weight: ["600", "700",
 
 const RootLayout = ({ children }: { children: ReactNode }) => (
   <html lang="vi" className={nunito.variable}>
-    <body>
+    {/* Browser extensions add attributes to <body> before React starts. Only this element's attributes are ignored. */}
+    <body suppressHydrationWarning>
       <SessionGuard />
       <MotionApplier />
       <SiteHeader />
