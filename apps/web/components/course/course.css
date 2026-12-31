@@ -17,3 +17,16 @@
 .course-right, .course-wrong { padding: 10px 14px; font-weight: 800; border-radius: var(--radius-md); }
 .course-right { color: var(--green-ink); background: var(--mint-soft); }
 .course-wrong { color: var(--red-ink); background: var(--red-soft); }
+
+/* CEFR tab (FEAT-035). */
+.wmain-full { grid-template-columns: minmax(0, 1fr); }
+.course-hero { display: flex; align-items: center; gap: 8px; padding: 14px 8px 14px 18px; background: var(--sky-soft); border: 2px solid #bfdcfb; border-radius: var(--radius-lg); }
+.course-hero > div { display: grid; flex: 1; }
+.course-hero strong { font-size: 2.25rem; font-weight: 900; line-height: 1.15; }
+.course-eyebrow { font-size: .8rem; font-weight: 900; letter-spacing: .08em; color: var(--sky-dark); }
+.course-hero svg, .course-hero img { flex: none; overflow: visible; }
+.course-row-icon { display: grid; width: 24px; height: 24px; }
+.course-badge-A1 { background: var(--mint-soft); }
+.course-badge-A2 { background: var(--sun-soft); }
+.course-badge-B1 { background: var(--red-soft); }
+@media (min-width: 860px) { .course-levels { grid-template-columns: 1fr 1fr; } }

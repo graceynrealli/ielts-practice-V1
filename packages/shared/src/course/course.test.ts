@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  buildCourseQuiz, correctCourseAnswerText, courseStars, gradeCourseQuiz, openCourseLessons, parseCourseFile,
+  buildCourseQuiz, correctCourseAnswerText, courseStars, deckPercentDone, gradeCourseQuiz, openCourseLessons, parseCourseFile,
   type CourseAnswer, type CourseCard, type CourseQuestion,
 } from ".";
 
@@ -100,5 +100,19 @@ describe("course progress", () => {
   it("counts one star for the cards and one per passed difficulty", () => {
     expect(courseStars(undefined)).toBe(0);
     expect(courseStars({ lessonId: "a", cardsDone: true, passed: ["easy", "hard"] })).toBe(3);
+  });
+});
+
+describe("deckPercentDone", () => {
+  const deck = { id: "cefr-a1-basic", lessonCount: 92 };
+  const done = (lessonId: string, cardsDone = true) => ({ lessonId, cardsDone, passed: [] });
+
+  it("is the share of the deck's lessons whose cards are done", () => {
+    expect(deckPercentDone(deck, [done("cefr-a1-basic-1"), done("cefr-a1-basic-2")])).toBe(2);
+  });
+
+  it("ignores other decks, unfinished lessons and a deck without lessons", () => {
+    expect(deckPercentDone(deck, [done("cefr-a1-basic-extra-1"), done("cefr-a1-basic-3", false)])).toBe(0);
+    expect(deckPercentDone({ id: "x", lessonCount: 0 }, [done("x-1")])).toBe(0);
   });
 });
