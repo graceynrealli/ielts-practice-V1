@@ -88,3 +88,4 @@ export const CardsIcon = () => <Stroke d="M8 4h11v13H8zM5 7v13h11" />;
 export const PenIcon = () => <Stroke d="M4 6h9M4 11h7M4 16h5M14 19l6-6-2-2-6 6v2z" />;
 export const HeadphonesIcon = () => <Stroke d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H4zM17 14h3v6h-3z" />;
 export const MicIcon = () => <Stroke d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM6 11a6 6 0 0 0 12 0M12 17v4" />;
+export const CloseIcon = () => <Stroke d="M6 6l12 12M18 6L6 18" />;
