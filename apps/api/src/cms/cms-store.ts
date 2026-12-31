@@ -41,6 +41,10 @@ export type GameXpConfigRow = { config: unknown; rowVersion: number; updatedBy: 
 
 export type VersionPatch = Partial<Pick<VersionRow, "status" | "content" | "publishedAt">>;
 
+export type NamedAuditRow = AuditRow & { actorName: string | null };
+/** `action` is a prefix and `q` a part of the object id, both "" for any; `from` is included, `before` is not. */
+export type AuditSearch = { action: string; q: string; from?: Date; before?: Date; page: number };
+
 /** Persistence for lessons, versions, roles and the audit log; business rules live in CmsService. */
 export type GameConfigRow = { game: string; style: string; updatedBy: string | null; updatedAt: Date };
 
@@ -97,6 +101,8 @@ export type CmsStore = {
   updateXpConfig(expected: number, values: XpValues, actorId: string, audit: AuditInput): Promise<XpConfigRow | null>;
   /** Newest first; `before` is an exclusive createdAt bound. */
   listAudit(limit: number, before?: Date): Promise<AuditRow[]>;
+  /** One page, newest first, with the name of who did it. */
+  searchAudit(search: AuditSearch, pageSize: number): Promise<{ items: NamedAuditRow[]; total: number }>;
 };
 
 export const CMS_STORE = Symbol("CMS_STORE");

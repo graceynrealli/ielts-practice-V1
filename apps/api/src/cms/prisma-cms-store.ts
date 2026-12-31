@@ -1,3 +1,4 @@
+import type { AuditSearch } from "./cms-store";
 import type { AdminUsersQuery } from "@ielts/shared";
 import { Injectable, OnModuleDestroy } from "@nestjs/common";
 import { Prisma, PrismaClient } from "@prisma/client";
@@ -226,6 +227,21 @@ export class PrismaCmsStore implements CmsStore, OnModuleDestroy {
     return written ? this.getGameXpConfig() : null;
   }
 
+  async searchAudit({ action, q, from, before, page }: AuditSearch, pageSize: number) {
+    const where = {
+      ...(action ? { action: { startsWith: action } } : {}),
+      ...(q ? { entityId: { contains: q, mode: "insensitive" as const } } : {}),
+      ...(from || before ? { createdAt: { ...(from ? { gte: from } : {}), ...(before ? { lt: before } : {}) } } : {}),
+    };
+    const [rows, total] = await this.db.$transaction([
+      this.db.auditLog.findMany({ where, orderBy: [{ createdAt: "desc" }, { id: "desc" }], skip: (page - 1) * pageSize, take: pageSize }),
+      this.db.auditLog.count({ where }),
+    ]);
+    const actorIds = [...new Set(rows.flatMap((r) => (r.actorId ? [r.actorId] : [])))];
+    const actors = await this.db.user.findMany({ where: { id: { in: actorIds } }, select: { id: true, name: true } });
+    const names = new Map(actors.map((u) => [u.id, u.name]));
+    return { items: rows.map((r) => ({ ...r, detail: toDetail(r.detail), actorName: (r.actorId && names.get(r.actorId)) || null })), total };
+  }
   async listAudit(limit: number, before?: Date): Promise<AuditRow[]> {
     const rows = await this.db.auditLog.findMany({
       where: before ? { createdAt: { lt: before } } : {},

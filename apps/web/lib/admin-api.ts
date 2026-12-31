@@ -20,7 +20,7 @@ export type LessonSummary = {
 };
 export type AdminRole = { id: string; key: string | null; name: string; permissions: Permission[] };
 export type AdminUser = { id: string; email: string; name: string; roleIds: string[] };
-export type AuditEntry = { id: string; actorId: string | null; action: string; entity: string; entityId: string; createdAt: string; detail?: Record<string, unknown> | null };
+export type AuditEntry = { id: string; actorId: string | null; actorName: string | null; action: string; entity: string; entityId: string; createdAt: string; detail?: Record<string, unknown> | null };
 
 /** The API refused the content (400) with a list of problems. */
 export class ValidationFailed extends Error {
@@ -145,6 +145,9 @@ export const adminApi = {
     if (!parsed.success) throw new UnexpectedResponse();
     return parsed.data;
   },
-  audit: async (cursor?: string) =>
-    (await send("GET", `audit${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`)) as { items: AuditEntry[]; nextCursor: string | null },
+  audit: async ({ page, ...filters }: { action: string; q: string; from: string; to: string; page: number }) => {
+    const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value !== ""));
+    query.set("page", String(page));
+    return (await send("GET", `audit?${query}`)) as AdminPage<AuditEntry>;
+  },
 };

@@ -1,3 +1,4 @@
+import type { AuditSearch } from "./cms-store";
 import type { AdminUsersQuery } from "@ielts/shared";
 import { randomUUID } from "node:crypto";
 import { DEFAULT_XP_CONFIG, type Permission, type XpValues, type GameXpConfig } from "@ielts/shared";
@@ -174,6 +175,16 @@ export class MemoryCmsStore implements CmsStore {
     this.gameXp = { config: structuredClone(config), rowVersion: expected + 1, updatedBy: actorId, updatedAt: new Date() };
     await this.appendAudit(audit);
     return structuredClone(this.gameXp);
+  }
+  async searchAudit({ action, q, from, before, page }: AuditSearch, pageSize: number) {
+    const needle = q.toLowerCase();
+    const found = this.audit
+      .filter((a) => a.action.startsWith(action) && a.entityId.toLowerCase().includes(needle) && (!from || a.createdAt >= from) && (!before || a.createdAt < before))
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+    const items = found
+      .slice((page - 1) * pageSize, page * pageSize)
+      .map((a) => ({ ...a, actorName: (a.actorId && this.users?.users.get(a.actorId)?.name) || null }));
+    return { items, total: found.length };
   }
   async listAudit(limit: number, before?: Date): Promise<AuditRow[]> {
     return this.audit.filter((a) => !before || a.createdAt < before).slice(0, limit);

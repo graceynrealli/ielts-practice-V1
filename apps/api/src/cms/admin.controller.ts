@@ -1,6 +1,6 @@
 import { Body, Controller, Get, HttpCode, Param, ParseIntPipe, Post, Put, Query, Req, UseGuards } from "@nestjs/common";
 import { z } from "zod";
-import { adminUsersQuerySchema, exportQuerySchema, importPreviewRequestSchema, importRequestSchema, roleInputSchema, saveContentSchema, versionActionSchema, type Permission } from "@ielts/shared";
+import { adminAuditQuerySchema, adminUsersQuerySchema, exportQuerySchema, importPreviewRequestSchema, importRequestSchema, roleInputSchema, saveContentSchema, versionActionSchema, type Permission } from "@ielts/shared";
 import { parseBody } from "../auth/parse";
 import { JwtAuthGuard, type AuthedRequest } from "../auth/jwt-auth.guard";
 import { GameConfigService } from "../games/game-config.service";
@@ -183,8 +183,8 @@ export class AdminController {
 
   @Get("audit")
   @RequirePermission("audit.read")
-  async audit(@Query("cursor") cursor: string | undefined) {
-    const page = await this.cms.listAudit(cursor);
-    return { items: page.items.map((a) => ({ ...a, createdAt: a.createdAt.toISOString() })), nextCursor: page.nextCursor };
+  async audit(@Query() query: unknown) {
+    const found = await this.cms.searchAudit(parseBody(adminAuditQuerySchema, query));
+    return { ...found, items: found.items.map((a) => ({ ...a, createdAt: a.createdAt.toISOString() })) };
   }
 }

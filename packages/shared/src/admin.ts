@@ -64,4 +64,14 @@ const searchSchema = z.string().trim().max(ADMIN_SEARCH_MAX).default("");
 export const adminUsersQuerySchema = z.object({ q: searchSchema, roleId: z.string().max(64).optional(), page: pageSchema }).strict();
 export type AdminUsersQuery = z.infer<typeof adminUsersQuerySchema>;
 
+const daySchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  // Rejects days that do not exist, such as 30 February, which Date would silently move to March.
+  .refine((day) => { const date = new Date(`${day}T00:00:00Z`); return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(day); }, "Ngày không hợp lệ");
+export const adminAuditQuerySchema = z
+  .object({ page: pageSchema, action: z.string().max(40).default(""), q: searchSchema, from: daySchema.optional(), to: daySchema.optional() })
+  .strict();
+export type AdminAuditQuery = z.infer<typeof adminAuditQuerySchema>;
+
 export type AdminPage<T> = { items: T[]; total: number; page: number; pageSize: number };

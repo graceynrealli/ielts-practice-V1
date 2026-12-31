@@ -346,6 +346,46 @@ describe("admin CMS api", () => {
     });
   });
 
+  describe("reading the audit log (FEAT-038 R13)", () => {
+    const read = (token: string, query: string) => http().get(`/admin/audit${query}`).set(as(token));
+    const seed = async () => {
+      const boss = await login("boss");
+      const actorId = userId("boss@example.com");
+      cms.audit.length = 0;
+      const add = (action: string, entity: string, entityId: string, createdAt: string) =>
+        cms.audit.push({ id: entityId + createdAt, actorId, action, entity, entityId, detail: null, createdAt: new Date(createdAt) });
+      add("lesson.publish", "lesson", "a1-04", "2026-03-10T18:00:00Z"); // 11 March in Vietnam
+      add("vocab.update", "vocab", "apple", "2026-03-10T10:00:00Z");
+      add("lesson.save", "lesson", "a1-03", "2026-03-09T10:00:00Z");
+      return boss;
+    };
+    const ids = (body: { items: { entityId: string }[] }) => body.items.map((a) => a.entityId);
+
+    it("names who did it, newest first, 25 a page", async () => {
+      const boss = await seed();
+      const res = await read(boss, "");
+      expect(res.body).toMatchObject({ total: 3, page: 1, pageSize: 25 });
+      expect(ids(res.body)).toEqual(["a1-04", "apple", "a1-03"]);
+      expect(res.body.items[0].actorName).toBe(store.users.get(userId("boss@example.com"))?.name);
+      expect((await read(boss, "?page=2")).body).toMatchObject({ items: [], total: 3 });
+    });
+
+    it("filters by kind of action, object and Vietnamese calendar days", async () => {
+      const boss = await seed();
+      expect(ids((await read(boss, "?action=lesson.")).body)).toEqual(["a1-04", "a1-03"]);
+      expect(ids((await read(boss, "?q=APP")).body)).toEqual(["apple"]);
+      expect(ids((await read(boss, "?from=2026-03-11")).body)).toEqual(["a1-04"]);
+      expect(ids((await read(boss, "?from=2026-03-10&to=2026-03-10")).body)).toEqual(["apple"]);
+    });
+
+    it("refuses filters it cannot read (400)", async () => {
+      const boss = await login("boss");
+      for (const query of ["?page=0", "?from=hom-qua", "?to=2026-02-30", `?q=${"x".repeat(81)}`]) {
+        expect((await read(boss, query)).status).toBe(400);
+      }
+    });
+  });
+
   describe("review before publishing (FEAT-023)", () => {
     const newDraft = async (token: string) => (await http().post(`/admin/lessons/${LESSON}/versions`).set(as(token))).body;
 

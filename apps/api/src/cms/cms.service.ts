@@ -1,4 +1,4 @@
-import { ADMIN_PAGE_SIZE, type AdminPage, type AdminUsersQuery } from "@ielts/shared";
+import { ADMIN_PAGE_SIZE, type AdminPage, type AdminUsersQuery, type AdminAuditQuery } from "@ielts/shared";
 import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException, OnModuleInit } from "@nestjs/common";
 import {
   ADMIN_ROLE_KEY,
@@ -21,7 +21,7 @@ import {
 import { APP_CONFIG, type AppConfig } from "../config";
 import { fillDifficulty } from "../lessons/content-tools";
 import { LessonsService } from "../lessons/lessons.service";
-import { CMS_STORE, type AdminUserRow, type AuditRow, type CmsStore, type LessonRow, type RoleRow, type VersionRow } from "./cms-store";
+import { CMS_STORE, type AdminUserRow, type CmsStore, type NamedAuditRow, type LessonRow, type RoleRow, type VersionRow } from "./cms-store";
 
 export type VersionDto = {
   lessonId: string;
@@ -73,6 +73,10 @@ const comparable = (content: unknown): unknown => {
   const parsed = lessonSchema.safeParse(filled);
   return parsed.success ? parsed.data : filled;
 };
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** The audit filter takes calendar days as the admin reads them: Vietnam time, which has no daylight saving. */
+const vietnamDayStart = (day: string): Date => new Date(`${day}T00:00:00+07:00`);
 
 @Injectable()
 export class CmsService implements OnModuleInit {
@@ -348,13 +352,10 @@ export class CmsService implements OnModuleInit {
     await this.audit(actorId, "user.roles", "user", userId);
   }
 
-  async listAudit(cursor: string | undefined): Promise<{ items: AuditRow[]; nextCursor: string | null }> {
-    const limit = 50;
-    const before = cursor ? new Date(cursor) : undefined;
-    if (before && Number.isNaN(before.getTime())) throw new BadRequestException("cursor không hợp lệ");
-    const items = await this.store.listAudit(limit, before);
-    const last = items[items.length - 1];
-    return { items, nextCursor: items.length === limit && last ? last.createdAt.toISOString() : null };
+  async searchAudit({ from, to, ...filters }: AdminAuditQuery): Promise<AdminPage<NamedAuditRow>> {
+    const search = { ...filters, ...(from ? { from: vietnamDayStart(from) } : {}), ...(to ? { before: new Date(vietnamDayStart(to).getTime() + DAY_MS) } : {}) };
+    const found = await this.store.searchAudit(search, ADMIN_PAGE_SIZE);
+    return { ...found, page: filters.page, pageSize: ADMIN_PAGE_SIZE };
   }
 
   // ---- helpers ----

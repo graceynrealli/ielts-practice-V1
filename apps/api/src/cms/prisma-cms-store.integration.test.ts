@@ -24,6 +24,18 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaCmsStore (postgres)", () =>
     expect((await store.searchUsers({ q: email, roleId: "none", page: 1 }, 25)).total).toBe(0);
   });
 
+  it("searches the audit log and names the actor", async () => {
+    const actor = await users.upsertUserByGoogle(`audit-${id}`, `audit-${id}@example.com`, "Người Ghi");
+    const entityId = `Audit-${id}`;
+    await store.appendAudit({ actorId: actor.id, action: "lesson.publish", entity: "lesson", entityId });
+    const day = 24 * 60 * 60 * 1000;
+    const now = Date.now();
+    const found = await store.searchAudit({ action: "lesson.", q: entityId.toLowerCase(), from: new Date(now - day), before: new Date(now + day), page: 1 }, 25);
+    expect(found).toMatchObject({ total: 1, items: [{ entityId, actorName: "Người Ghi" }] });
+    expect((await store.searchAudit({ action: "vocab.", q: entityId, page: 1 }, 25)).total).toBe(0);
+    expect((await store.searchAudit({ action: "", q: entityId, before: new Date(now - day), page: 1 }, 25)).total).toBe(0);
+  });
+
   it("numbers versions, guards updates with rowVersion and publishes atomically", async () => {
     await store.insertLesson({ id, slug: id, level: "A1", order: 900, tracks: ["grammar"] });
     const v1 = await store.insertVersion({ lessonId: id, status: "draft", content: { title: "one" }, authorId: null });

@@ -74,7 +74,6 @@ body:has(.adm) > .page { max-width: none; padding: 0; gap: 0; }
 .adm .adm-tab-on { font-weight: 700; color: var(--adm-accent); background: transparent; border-bottom-color: var(--adm-accent); }
 .adm .adm-x { border-width: 1px; border-color: #cbd5e1; border-radius: 8px; }
 .adm .adm-list { border-width: 1px; border-color: var(--line); border-radius: 12px; }
-.adm .adm-log li { grid-template-columns: 200px 1fr auto; padding: 12px 4px; border-bottom: 1px solid var(--line); }
 .adm .adm-groups li { border-width: 1px; border-radius: 8px; }
 .adm .adm-error, .adm .adm-ok, .adm .adm-issues, .adm .adm-flag { border-width: 1px; border-radius: 10px; }
 .adm .empty { border-width: 1px; border-radius: 12px; }
@@ -103,7 +102,6 @@ body:has(.adm) > .page { max-width: none; padding: 0; gap: 0; }
   .adm .adm-group-title { display: none; }
   .adm .adm-account { display: flex; flex-basis: 100%; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 4px; padding-top: 4px; }
   .adm .adm-main { padding: 16px; }
-  .adm .adm-log li { grid-template-columns: 1fr; }
   /* Wide tables scroll inside their box instead of squeezing every column. */
   .adm .table-scroll .adm-table { min-width: 640px; }
 }
@@ -166,3 +164,8 @@ body:has(.adm) > .page { max-width: none; padding: 0; gap: 0; }
 .adm .adm-matrix tbody th { padding: 10px 16px; font-weight: 500; text-align: left; border-bottom: 1px solid var(--line); }
 .adm .adm-matrix .adm-matrix-group th { font-weight: 700; color: var(--adm-accent); background: #f8fafc; }
 .adm .adm-matrix input, .adm .adm-side input { width: 18px; height: 18px; accent-color: var(--adm-accent); }
+
+/* audit log (FEAT-038) */
+.adm .adm-date { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.adm .adm-date input { min-height: 44px; padding: 0 10px; font: inherit; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; }
+.adm .adm-table .adm-log-detail { margin: 0; padding-left: 16px; }
