@@ -31,7 +31,7 @@ export class PrismaCourseStore implements CourseStore, OnModuleDestroy {
 
   async listDecks(): Promise<CourseDeckRows[]> {
     // CEFR level names sort correctly as text (A1 < A2 < B1 ...).
-    const decks = await this.db.courseDeck.findMany({ include: withLessons, orderBy: [{ level: "asc" }, { order: "asc" }] });
+    const decks = await this.db.courseDeck.findMany({ where: { level: { not: null } }, include: withLessons, orderBy: [{ level: "asc" }, { order: "asc" }] });
     return decks.map(toDeck);
   }
 
