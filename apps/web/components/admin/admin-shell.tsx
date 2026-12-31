@@ -33,7 +33,7 @@ const NAV: readonly { id: string; label: string; items: readonly NavItem[] }[] =
     id: "rewards",
     label: "Game & thưởng",
     items: [
-      { href: "/admin/xp", label: "Điểm XP", needs: "xp.manage" },
+      { href: "/admin/xp/lessons", label: "Điểm XP", needs: "xp.manage", also: ["/admin/xp"] },
       { href: "/admin/games", label: "Kiểu thẻ game", needs: "game.manage" },
     ],
   },

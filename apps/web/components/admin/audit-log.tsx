@@ -36,7 +36,8 @@ const entityHref = ({ entity, action, entityId }: AuditEntry): string | null => 
   if (entity === "course") return action === "course.import" ? "/admin/course" : `/admin/course/lessons/${id}`;
   if (entity === "role") return "/admin/roles";
   if (entity === "user") return "/admin/people";
-  if (entity === "xp_config" || entity === "game_xp_config") return "/admin/xp";
+  if (entity === "xp_config") return "/admin/xp/lessons";
+  if (entity === "game_xp_config") return "/admin/xp/games";
   if (entity === "game_config") return "/admin/games";
   return null;
 };

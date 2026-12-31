@@ -70,7 +70,7 @@ body:has(.adm) > .page { max-width: none; padding: 0; gap: 0; }
 .adm .adm-card { margin: 0; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
 .adm .adm-level { border-left: 3px solid var(--adm-accent); }
 .adm .adm-tabs { gap: 4px; margin: 0; padding: 0; background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
-.adm .adm-tab { margin: 0; min-height: 44px; padding: 0 14px; font: inherit; font-size: .875rem; font-weight: 500; color: var(--muted); background: transparent; border: 0; border-bottom: 3px solid transparent; border-radius: 0; box-shadow: none; }
+.adm .adm-tab { display: inline-flex; align-items: center; text-decoration: none; margin: 0; min-height: 44px; padding: 0 14px; font: inherit; font-size: .875rem; font-weight: 500; color: var(--muted); background: transparent; border: 0; border-bottom: 3px solid transparent; border-radius: 0; box-shadow: none; }
 .adm .adm-tab-on { font-weight: 700; color: var(--adm-accent); background: transparent; border-bottom-color: var(--adm-accent); }
 .adm .adm-x { border-width: 1px; border-color: #cbd5e1; border-radius: 8px; }
 .adm .adm-list { border-width: 1px; border-color: var(--line); border-radius: 12px; }
@@ -169,3 +169,11 @@ body:has(.adm) > .page { max-width: none; padding: 0; gap: 0; }
 .adm .adm-date { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 .adm .adm-date input { min-height: 44px; padding: 0 10px; font: inherit; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; }
 .adm .adm-table .adm-log-detail { margin: 0; padding-left: 16px; }
+
+/* XP and games (FEAT-038) */
+.adm .adm-changes { padding: 12px 16px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; }
+.adm .adm-changes ul { margin: 4px 0 0; padding-left: 18px; }
+.adm form .adm-fieldset { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+/* One row per game: solo beside duel, like the columns of a table. */
+.adm .adm-xp-game { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; gap: 12px; min-width: 0; }
+.adm .adm-xp-game legend { float: left; width: 100%; grid-column: 1 / -1; }
