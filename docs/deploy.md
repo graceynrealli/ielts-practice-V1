@@ -17,7 +17,7 @@ Web cần địa chỉ API, còn API cần địa chỉ web, nên làm theo vòn
 
 Dùng chung các tên sau (đổi nếu bạn đặt tên khác):
 - Project Vercel: `ielts-practice` (địa chỉ web dạng `https://ielts-practice-xxxx.vercel.app`).
-- App API: `ielts-api` (địa chỉ `https://ielts-api.fly.dev`). Ở mọi chỗ bên dưới, hãy thay bằng địa chỉ API thật của bạn.
+- App API: `ielts-practice-v1` (địa chỉ `https://ielts-practice-v1.fly.dev`). Ở mọi chỗ bên dưới, hãy thay bằng địa chỉ API thật của bạn.
 - Với Fly.io, tên app là duy nhất toàn cầu; nếu bị trùng, đổi dòng `app = "..."` trong `apps/api/fly.toml` và dùng tên mới ở mọi chỗ bên dưới.
 
 ---
@@ -76,7 +76,7 @@ Mọi lệnh `fly` dưới đây chạy ở thư mục gốc của repo.
 
 ### 2.3 Tạo app **[Việc của bạn]**
 ```bash
-fly apps create ielts-api
+fly apps create ielts-practice-v1
 ```
 Tạo trong tổ chức cá nhân (personal), vì chỉ tổ chức này có gói Free. Nếu tên đã tồn tại, chọn tên khác, sửa `app = "..."` trong `apps/api/fly.toml` và dùng tên đó ở mọi chỗ bên dưới.
 
@@ -84,7 +84,7 @@ Tạo trong tổ chức cá nhân (personal), vì chỉ tổ chức này có gó
 Đang chạy trên Render: mở service -> **Environment** và **sao chép đúng các giá trị đang có** (kể cả `JWT_SECRET`). Cài mới: tạo `JWT_SECRET` bằng `openssl rand -base64 48`.
 
 ```bash
-fly secrets set --stage -a ielts-api \
+fly secrets set --stage -a ielts-practice-v1 \
   DATABASE_URL="<chuỗi Neon trực tiếp>" \
   JWT_SECRET="<ít nhất 32 ký tự>" \
   GOOGLE_CLIENT_ID="<web-client-id>,<android-client-id>,<ios-client-id>" \
@@ -106,7 +106,7 @@ Cũng có thể nhập ở dashboard Fly -> app -> **Secrets**.
 
 ### 2.5 Lấy token cho GitHub Actions **[Việc của bạn]**
 ```bash
-fly tokens create deploy -a ielts-api
+fly tokens create deploy -a ielts-practice-v1
 ```
 Sao chép toàn bộ kết quả (bắt đầu bằng `FlyV1 ...`, gồm cả chữ `FlyV1`) làm secret `FLY_API_TOKEN` (Phần 4).
 
@@ -119,7 +119,7 @@ Sao chép toàn bộ kết quả (bắt đầu bằng `FlyV1 ...`, gồm cả ch
 Làm theo thứ tự, Render vẫn chạy cho đến bước cuối:
 1. Làm mục 2.2 đến 2.5 và thêm `FLY_API_TOKEN`.
 2. Merge PR chuyển sang Fly. Nếu đã merge trước khi có token: tab **Actions** -> `Deploy API (Fly.io)` -> **Re-run all jobs**.
-3. `curl https://ielts-api.fly.dev/health` và `/roadmap?track=grammar` trả dữ liệu.
+3. `curl https://ielts-practice-v1.fly.dev/health` và `/roadmap?track=grammar` trả dữ liệu.
 4. Vercel: đổi `API_URL` và `NEXT_PUBLIC_API_URL` (Phần 3) rồi deploy lại web. Thử đăng nhập, lưu tiến độ, đấu một trận.
 5. EAS: đổi `EXPO_PUBLIC_API_URL` của môi trường production, build và phát hành app mới. **Bản app đã cài vẫn gọi địa chỉ Render**, nên đừng tắt Render khi người dùng chưa cập nhật.
 6. Khi đã ổn: Render -> service -> **Settings** -> **Suspend**; tắt cron-job.org đang ping Render; xóa workflow `keepalive.yml` và `render.yaml` bằng một PR riêng.
@@ -136,8 +136,8 @@ Vercel -> project -> **Settings** -> **Environment Variables**. Thêm từng bi�
 
 | Biến | Giá trị | Ghi chú |
 | --- | --- | --- |
-| `NEXT_PUBLIC_API_URL` | `https://ielts-api.fly.dev` | Công khai, được nhúng vào web lúc build. Đổi giá trị thì phải deploy lại. |
-| `API_URL` | `https://ielts-api.fly.dev` | Địa chỉ API mà server của web gọi (đăng nhập, tiến độ). |
+| `NEXT_PUBLIC_API_URL` | `https://ielts-practice-v1.fly.dev` | Công khai, được nhúng vào web lúc build. Đổi giá trị thì phải deploy lại. |
+| `API_URL` | `https://ielts-practice-v1.fly.dev` | Địa chỉ API mà server của web gọi (đăng nhập, tiến độ). |
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Client ID **Web** của Google | Công khai. Phải nằm trong `GOOGLE_CLIENT_ID` của API. |
 
 Không thêm các biến sau trên Vercel:
@@ -184,10 +184,10 @@ Làm theo [setup-google-oauth.md](setup-google-oauth.md), riêng với productio
 3. Web production deploy ngay khi push lên `main` (job `Deploy web (Vercel)`). Nếu web deploy trước khi API sẵn sàng, chờ API xong rồi vào Actions -> chạy lại (**Re-run all jobs**) job web để web lấy đúng biến.
 4. Kiểm tra API:
    ```bash
-   curl https://ielts-api.fly.dev/health                   # {"status":"ok"}
-   curl "https://ielts-api.fly.dev/roadmap?track=grammar"  # JSON danh sách bài
-   fly status -a ielts-api                                 # một máy, trạng thái started
-   fly logs -a ielts-api                                   # không có lỗi đỏ
+   curl https://ielts-practice-v1.fly.dev/health                   # {"status":"ok"}
+   curl "https://ielts-practice-v1.fly.dev/roadmap?track=grammar"  # JSON danh sách bài
+   fly status -a ielts-practice-v1                                 # một máy, trạng thái started
+   fly logs -a ielts-practice-v1                                   # không có lỗi đỏ
    ```
    Thay địa chỉ bằng địa chỉ API thật của bạn. Lần gọi đầu có thể chậm thêm một chút vì Neon tự ngủ khi rảnh.
 5. Kiểm tra web (mở `WEB_URL` trong trình duyệt):
@@ -206,9 +206,9 @@ Làm theo [setup-google-oauth.md](setup-google-oauth.md), riêng với productio
 | Vercel build lỗi `Cannot find module '@ielts/shared'` hoặc không thấy `packages/shared` | Chưa bật "Include source files outside of the Root Directory" | Settings -> General, bật tùy chọn đó rồi deploy lại. |
 | Vercel build lỗi "No Next.js version detected" | Root Directory chưa là `apps/web` | Settings -> General -> Root Directory = `apps/web`. |
 | Web hiện lỗi hoặc trống ở màn Lộ trình | `NEXT_PUBLIC_API_URL`/`API_URL` sai hoặc thiếu; hoặc đã đổi biến mà chưa deploy lại | Sửa biến ở Vercel, rồi deploy lại (re-run job web; biến `NEXT_PUBLIC_*` chỉ có hiệu lực sau lần build mới). |
-| API log: `Missing required environment variable JWT_SECRET` hoặc `GOOGLE_CLIENT_ID` | Chưa đặt secret trên Fly | `fly secrets set ...` (mục 2.4), rồi `fly secrets deploy -a ielts-api` hoặc deploy lại. |
+| API log: `Missing required environment variable JWT_SECRET` hoặc `GOOGLE_CLIENT_ID` | Chưa đặt secret trên Fly | `fly secrets set ...` (mục 2.4), rồi `fly secrets deploy -a ielts-practice-v1` hoặc deploy lại. |
 | API log: `JWT_SECRET must be at least 32 characters` | Khóa quá ngắn | Tạo lại bằng `openssl rand -base64 48`. |
-| API log: `AUTH_MOCK=true is only allowed...` | Lỡ đặt `AUTH_MOCK` trên Fly | `fly secrets unset AUTH_MOCK -a ielts-api`. |
+| API log: `AUTH_MOCK=true is only allowed...` | Lỡ đặt `AUTH_MOCK` trên Fly | `fly secrets unset AUTH_MOCK -a ielts-practice-v1`. |
 | Release command thất bại / `Can't reach database server` / `P1001` | `DATABASE_URL` sai | Đặt lại chuỗi Neon trực tiếp, có `?sslmode=require` (mục 2.4). |
 | Migration treo hoặc báo lỗi `advisory lock` | Đang kết nối qua pooler | Dùng chuỗi trực tiếp, không có `-pooler` (mục 2.1). |
 | `Error 400: origin_mismatch` khi bấm Google | Địa chỉ web chưa nằm trong Authorized JavaScript origins | Mục Phần 5; đúng cả `https`, không có `/` cuối. |
@@ -217,12 +217,12 @@ Làm theo [setup-google-oauth.md](setup-google-oauth.md), riêng với productio
 | Đăng nhập/lưu tiến độ trả 403 trên preview | Có đặt `WEB_ORIGIN` trên Vercel | Xóa biến `WEB_ORIGIN` trong Vercel. |
 | Gọi API từ trình duyệt bị chặn CORS | `WEB_ORIGIN` trên Fly không khớp địa chỉ web | Đặt lại đúng địa chỉ production, không có `/` cuối. |
 | Request đầu tiên chậm | Database Neon đang ngủ | Bình thường vài giây. |
-| Deploy API xong nhưng `/health` không phản hồi | App lỗi lúc khởi động hoặc hết RAM | `fly logs -a ielts-api` xem lỗi đầu tiên; lỗi biến môi trường hay `Out of memory` nằm ở đây. |
+| Deploy API xong nhưng `/health` không phản hồi | App lỗi lúc khởi động hoặc hết RAM | `fly logs -a ielts-practice-v1` xem lỗi đầu tiên; lỗi biến môi trường hay `Out of memory` nằm ở đây. |
 
 ## Quay lại bản trước (rollback)
 
 - **Web**: Vercel -> **Deployments** -> chọn bản tốt trước đó -> **...** -> **Promote to Production** (hoặc **Instant Rollback**).
-- **API trên Fly**: `fly releases --image -a ielts-api` xem danh sách bản; lấy image của bản tốt rồi `fly deploy --image <image> --ha=false --config apps/api/fly.toml`. Rollback production cần bạn duyệt.
+- **API trên Fly**: `fly releases --image -a ielts-practice-v1` xem danh sách bản; lấy image của bản tốt rồi `fly deploy --image <image> --ha=false --config apps/api/fly.toml`. Rollback production cần bạn duyệt.
 - **Database**: migration chỉ nên theo kiểu thêm (expand/contract), nên quay lại API bản cũ vẫn chạy được với schema mới. Đừng xóa cột/bảng trong cùng bản với code đang dùng chúng.
 
 ## Chạy migration bằng tay (khi cần)
@@ -244,7 +244,7 @@ Từ khi `apps/api/docker-start.sh` có bước đồng bộ bài, mỗi lần d
 1. `content seed`: thêm bài có id mới (bài đã có thì bỏ qua).
 2. `content update`: publish file có `version` cao hơn bản trong DB. Bài đã sửa tay trong /admin được bỏ qua; không bao giờ dùng `--force`.
 
-Nếu một bước lỗi, log ghi `content ... failed (ignored)` và API vẫn khởi động bình thường. Muốn tắt: `fly secrets set CONTENT_SYNC=off -a ielts-api`. Muốn đè bài đã sửa tay vẫn phải chạy tay với `--force` như dưới đây.
+Nếu một bước lỗi, log ghi `content ... failed (ignored)` và API vẫn khởi động bình thường. Muốn tắt: `fly secrets set CONTENT_SYNC=off -a ielts-practice-v1`. Muốn đè bài đã sửa tay vẫn phải chạy tay với `--force` như dưới đây.
 
 Chỉ chạy tay khi cần `--force`.
 

@@ -16,7 +16,7 @@ Dành cho người có tài khoản Apple Developer. Không cần máy Mac: EAS 
 - [ ] Tài khoản Apple Developer còn hạn. Vào <https://appstoreconnect.apple.com> và chấp nhận hết thỏa thuận đang chờ.
 - [ ] Tài khoản Expo miễn phí (<https://expo.dev/signup>).
 - [ ] iPhone cài app **TestFlight**.
-- [ ] Địa chỉ API production (dạng `https://ielts-api.fly.dev`, xem [deploy.md](deploy.md)). Mở `<địa chỉ>/health` thấy trả lời là được.
+- [ ] Địa chỉ API production (dạng `https://ielts-practice-v1.fly.dev`, xem [deploy.md](deploy.md)). Mở `<địa chỉ>/health` thấy trả lời là được.
 - [ ] Xem lại **bundle identifier** `com.graceynrealli.ieltspractice` (mục 2). Muốn đổi thì đổi trước lần nộp đầu, sau đó gần như không đổi được.
 
 ## 2. Cấu hình trong repo (đã có sẵn)
