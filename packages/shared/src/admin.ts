@@ -14,6 +14,7 @@ export const permissionSchema = z.enum([
   "vocab.read",
   "vocab.edit",
   "vocab.publish",
+  "program.manage",
 ]);
 export type Permission = z.infer<typeof permissionSchema>;
 export const ALL_PERMISSIONS: readonly Permission[] = permissionSchema.options;

@@ -17,12 +17,15 @@ export const ACTION_LABEL: Record<string, string> = {
   "xp.config.update": "Sửa điểm XP",
   "game.config.update": "Đổi kiểu màn game",
   "game_xp.config.update": "Sửa XP trò chơi",
+  "program.create": "Tạo khoá học", "program.update": "Sửa khoá học", "program.delete": "Xoá khoá học", "program.groups": "Sửa nhóm trong khoá",
+  "program.order": "Đổi thứ tự bài", "program.placements": "Đổi chỗ xếp bài",
+  "level_scale.create": "Tạo thang trình độ", "level_scale.update": "Sửa thang trình độ",
   "role.create": "Tạo vai trò", "role.update": "Sửa vai trò", "user.roles": "Đổi vai trò người dùng",
 };
 
 /** Prefixes of the action codes; "game" covers both game settings and game XP. */
 const KINDS = [
-  ["lesson.", "Bài học"], ["vocab.", "Kho từ"], ["course.", "Khoá từ vựng"], ["user.", "Người dùng"],
+  ["lesson.", "Bài học"], ["vocab.", "Kho từ"], ["course.", "Khoá từ vựng"], ["program.", "Khoá học"], ["level_scale.", "Trình độ"], ["user.", "Người dùng"],
   ["role.", "Vai trò"], ["xp.", "Điểm XP"], ["game", "Game"],
 ] as const;
 
@@ -34,6 +37,9 @@ const entityHref = ({ entity, action, entityId }: AuditEntry): string | null => 
   if (entity === "lesson") return `/admin/lessons/${id}`;
   if (entity === "vocab") return `/admin/vocab/${id}`;
   if (entity === "course") return action === "course.import" ? "/admin/course" : `/admin/course/lessons/${id}`;
+  if (entity === "program") return action === "program.delete" ? "/admin/courses" : `/admin/courses/${id}`;
+  if (entity === "level_scale") return "/admin/config/levels";
+  if (entity === "cards") return `/admin/course/lessons/${id}`;
   if (entity === "role") return "/admin/roles";
   if (entity === "user") return "/admin/people";
   if (entity === "xp_config") return "/admin/xp/lessons";

@@ -44,7 +44,7 @@ const assertId = (id: string): void => {
 
 const isLive = (row: CourseRow): boolean => row.publishedCards !== null && !row.hidden;
 
-const statusOf = (row: CourseRow): CourseLessonStatus => {
+export const statusOf = (row: CourseRow): CourseLessonStatus => {
   if (row.hidden) return "hidden";
   if (row.publishedCards === null) return "draft";
   return row.draftCards === null ? "published" : "published_with_draft";

@@ -17,6 +17,7 @@ export const PERMISSION_LABEL: Record<Permission, string> = {
   "vocab.publish": "Xuất bản từ vựng",
   "xp.manage": "Quản lý điểm XP",
   "game.manage": "Quản lý game",
+  "program.manage": "Quản lý khoá học và trình độ",
   "user.manage": "Quản lý người dùng",
   "role.manage": "Quản lý vai trò",
   "audit.read": "Xem nhật ký",
@@ -25,6 +26,7 @@ export const PERMISSION_LABEL: Record<Permission, string> = {
 export const PERMISSION_GROUPS: readonly { label: string; permissions: readonly Permission[] }[] = [
   { label: "Bài học", permissions: ["lesson.read_draft", "lesson.edit", "lesson.submit", "lesson.publish", "lesson.archive"] },
   { label: "Từ vựng", permissions: ["vocab.read", "vocab.edit", "vocab.publish"] },
+  { label: "Khoá học", permissions: ["program.manage"] },
   { label: "Game & thưởng", permissions: ["xp.manage", "game.manage"] },
   { label: "Hệ thống", permissions: ["user.manage", "role.manage", "audit.read"] },
 ];
