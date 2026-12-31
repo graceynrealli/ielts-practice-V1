@@ -4,10 +4,14 @@ import { COURSE_POS_LABELS, COURSE_STATUS_LABELS, type AdminCourseLesson } from 
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { adminApi } from "../../lib/admin-api";
+import { CourseLessonEditor } from "./course-editor";
+import { useCan } from "./admin-shell";
 
 export const CoursePreview = ({ id }: { id: string }) => {
   const [lesson, setLesson] = useState<AdminCourseLesson | null>(null);
   const [failed, setFailed] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const canEdit = useCan("vocab.edit");
 
   useEffect(() => {
     adminApi.courseLesson(id).then(setLesson, () => setFailed(true));
@@ -15,14 +19,28 @@ export const CoursePreview = ({ id }: { id: string }) => {
 
   if (failed) return <p className="empty">Không tải được bài này.</p>;
   if (!lesson) return <p className="empty">Đang tải…</p>;
+  if (editing) {
+    return (
+      <CourseLessonEditor
+        lesson={lesson}
+        onDone={(saved) => {
+          if (saved) setLesson(saved);
+          setEditing(false);
+        }}
+      />
+    );
+  }
   // The newest content: what a publish would put in front of learners.
   const content = lesson.draft ?? lesson.published;
   return (
     <div>
       <p><Link href="/admin/course">← Khoá từ vựng</Link></p>
-      <h1>{lesson.title}</h1>
+      <div className="adm-bar">
+        <h1>{lesson.title}</h1>
+        {canEdit ? <button type="button" className="btn btn-sun" onClick={() => setEditing(true)}>Sửa bài</button> : null}
+      </div>
       <p className="muted">
-        {COURSE_STATUS_LABELS[lesson.status]} · {lesson.cardCount} thẻ{lesson.draft ? " · đang xem bản nháp" : ""}. Muốn sửa: tải JSON của bộ, sửa rồi nhập lại.
+        {COURSE_STATUS_LABELS[lesson.status]} · {lesson.cardCount} thẻ{lesson.draft ? " · đang xem bản nháp" : ""}
       </p>
       <div className="table-scroll">
         <table className="adm-table">
