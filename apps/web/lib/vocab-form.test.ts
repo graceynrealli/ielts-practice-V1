@@ -25,8 +25,11 @@ const WORD: AdminVocabWord = {
   reviewedBy: null,
   rowVersion: 3,
   updatedAt: "2026-12-30T00:00:00.000Z",
+  ipa: "",
+  programIds: [],
+  spellable: true,
 };
-const FIELDS = { pos: "n", meaningVi: "chú", level: "A1", topic: "family", exampleEn: "My uncle lives in Hue." };
+const FIELDS = { pos: "n", meaningVi: "chú", level: "A1", topic: "family", exampleEn: "My uncle lives in Hue.", ipa: "", programIds: [] };
 
 const fakeApi = (): VocabFormApi => ({
   create: vi.fn(async () => ({ ...WORD, rowVersion: 1 })),
@@ -54,7 +57,7 @@ describe("vocabFormRules", () => {
 
 describe("draftErrors", () => {
   it("names each wrong field in Vietnamese", () => {
-    expect(draftErrors(EMPTY_VOCAB_DRAFT, "new").map((e) => e.path).sort()).toEqual(["exampleEn", "meaningVi", "topic", "word"]);
+    expect(draftErrors(EMPTY_VOCAB_DRAFT, "new").map((e) => e.path).sort()).toEqual(["meaningVi", "word"]);
     expect(draftErrors({ ...draftOf(WORD), meaningVi: " " }, "edit")).toEqual([{ path: "meaningVi", message: "Nhập nghĩa của từ." }]);
   });
 

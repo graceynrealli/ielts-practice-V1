@@ -13,7 +13,7 @@ export const ACTION_LABEL: Record<string, string> = {
   "lesson.publish": "Xuất bản", "lesson.rollback": "Quay lại bản cũ", "lesson.archive": "Lưu trữ bài", "lesson.export": "Tải bài", "lesson.import": "Nhập bài",
   "vocab.create": "Thêm từ", "vocab.update": "Sửa từ", "vocab.submit": "Gửi duyệt từ", "vocab.publish": "Xuất bản từ",
   "vocab.hide": "Ẩn từ", "vocab.review": "Rà từ",
-  "course.import": "Nhập bộ từ", "course.publish": "Xuất bản bài từ vựng", "course.hide": "Ẩn bài từ vựng", "course.submit": "Gửi duyệt bài từ vựng",
+  "course.import": "Nhập bộ từ", "course.publish": "Xuất bản bài từ vựng", "course.hide": "Ẩn bài từ vựng", "course.submit": "Gửi duyệt bài từ vựng", "topic.save": "Sửa chủ đề từ",
   "xp.config.update": "Sửa điểm XP",
   "game.config.update": "Đổi kiểu màn game",
   "game_xp.config.update": "Sửa XP trò chơi",
@@ -25,7 +25,7 @@ export const ACTION_LABEL: Record<string, string> = {
 
 /** Prefixes of the action codes; "game" covers both game settings and game XP. */
 const KINDS = [
-  ["lesson.", "Bài học"], ["vocab.", "Kho từ"], ["course.", "Bộ thẻ từ"], ["program.", "Khoá học"], ["level_scale.", "Trình độ"], ["user.", "Người dùng"],
+  ["lesson.", "Bài học"], ["vocab.", "Kho từ"], ["course.", "Bộ thẻ từ"], ["program.", "Khoá học"], ["level_scale.", "Trình độ"], ["topic.", "Chủ đề từ"], ["user.", "Người dùng"],
   ["role.", "Vai trò"], ["xp.", "Điểm XP"], ["game", "Game"],
 ] as const;
 

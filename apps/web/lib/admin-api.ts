@@ -1,6 +1,6 @@
 "use client";
 
-import { ApiError, type GroupInput, type LevelScale, type LevelScaleInput, type PlacementInput, type Program, type ProgramCreate, type ProgramDetail, type ProgramUpdate, type Unit, type UnitPlacement, type UnitRef, type UnitType, type AdminPage, type AdminCourseDeck, type AdminCourseLesson, type AdminCourseLessonRow, type CourseImportResult, type CoursePlacement, exportResultSchema, importPreviewSchema, xpConfigAdminSchema, gameXpConfigAdminSchema, type GameXpConfig, type GameXpConfigAdmin, type AdminVocabPage, type AdminVocabWord, type VocabEdit, type VocabNewWord, type ExportSource, type VocabBulkAction, type VocabBulkResult, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
+import { ApiError, type GroupInput, type LevelScale, type LevelScaleInput, type PlacementInput, type Program, type ProgramCreate, type ProgramDetail, type ProgramUpdate, type Unit, type UnitPlacement, type UnitRef, type UnitType, type AdminPage, type AdminCourseDeck, type AdminCourseLesson, type AdminCourseLessonRow, type CourseImportResult, type CoursePlacement, type TopicList, type TopicsInput, type VocabImportResult, exportResultSchema, importPreviewSchema, xpConfigAdminSchema, gameXpConfigAdminSchema, type GameXpConfig, type GameXpConfigAdmin, type AdminVocabPage, type AdminVocabWord, type VocabEdit, type VocabNewWord, type ExportSource, type VocabBulkAction, type VocabBulkResult, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
 import { sharedCall } from "./shared-call";
 
 /** Browser side of the admin calls; they go through the same-origin /api/admin proxy so no token is visible here. */
@@ -140,6 +140,10 @@ export const adminApi = {
   vocab: async (query: string) => (await send("GET", `vocab${query}`)) as AdminVocabPage,
   vocabBulk: async (action: VocabBulkAction, items: { id: string; rowVersion: number }[]) => (await send("POST", "vocab/bulk", { action, items })) as VocabBulkResult,
   vocabWord: async (id: string) => (await send("GET", `vocab/${encodeURIComponent(id)}`)) as AdminVocabWord,
+  topics: async () => (await send("GET", "topics")) as TopicList,
+  saveTopics: async (input: TopicsInput) => (await send("PUT", "topics", input)) as TopicList,
+  importVocab: async (rows: Record<string, string>[], programId: string | null, dryRun: boolean) =>
+    (await send("POST", "vocab/import", { rows, programId, dryRun })) as VocabImportResult,
   createVocab: async (word: VocabNewWord) => (await send("POST", "vocab", word)) as AdminVocabWord,
   saveVocab: async (id: string, edit: VocabEdit) => (await send("PUT", `vocab/${encodeURIComponent(id)}`, edit)) as AdminVocabWord,
   moveVocab: async (id: string, move: "submit" | "publish" | "hide", rowVersion: number) =>

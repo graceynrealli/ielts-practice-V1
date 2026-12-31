@@ -2,7 +2,6 @@
 
 import {
   VOCAB_LEVELS,
-  VOCAB_TOPIC_LABELS,
   vocabStatusSchema,
   type AdminVocabPage,
   type AdminVocabWord,
@@ -17,6 +16,7 @@ import {
   bulkReport,
   hasVocabFilter,
   pageCount,
+  playableIn,
   VOCAB_POS_LABEL,
   VOCAB_STATUS_LABEL,
   vocabListQuery,
@@ -25,10 +25,11 @@ import {
 import { useCan } from "./admin-shell";
 import { NoMatch, useListParams } from "./list-controls";
 import { PageHeader } from "./page-header";
+import { useVocabChoices, type Choice } from "./vocab-choices";
 
 const SEARCH_DELAY_MS = 300;
 const MAX_SEARCH_LENGTH = 80;
-const FILTERS = { q: "", level: "", topic: "", status: "", unreviewed: "" };
+const FILTERS = { q: "", level: "", topic: "", status: "", unreviewed: "", program: "" };
 
 export const VocabList = () => {
   const canRead = useCan("vocab.read");
@@ -42,7 +43,9 @@ export const VocabList = () => {
     topic: values.topic,
     status: values.status as VocabStatus | "",
     unreviewed: values.unreviewed === "true",
+    program: values.program,
   };
+  const { topics, programs } = useVocabChoices();
   const [search, setSearch] = useState("");
   // The box follows the address when it is read, or changed by back and forward.
   useEffect(() => setSearch(values.q), [values.q]);
@@ -144,7 +147,12 @@ export const VocabList = () => {
         route="/admin/vocab"
         title="Kho từ cho game"
         purpose="Từ dùng trong các trò chơi từ vựng."
-        actions={canEdit ? <Link className="btn" href="/admin/vocab/new">+ Thêm từ</Link> : null}
+        actions={canEdit ? (
+          <>
+            <Link className="btn btn-secondary" href="/admin/vocab/import">Nhập CSV</Link>
+            <Link className="btn" href="/admin/vocab/new">+ Thêm từ</Link>
+          </>
+        ) : null}
       />
       {data && (
         <ul className="adm-vocab-totals" aria-label="Số từ đang đăng theo cấp">
@@ -157,13 +165,17 @@ export const VocabList = () => {
       )}
       <div className="adm-filters">
         <input type="search" value={search} maxLength={MAX_SEARCH_LENGTH} onChange={(e) => setSearch(e.target.value)} placeholder="Tìm theo từ hoặc nghĩa…" aria-label="Tìm từ" />
+        <select aria-label="Khoá" disabled={busy} value={filter.program} onChange={(e) => show({ program: e.target.value })}>
+          <option value="">Khoá: Tất cả</option>
+          {programs.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+        </select>
         <select aria-label="Cấp" disabled={busy} value={filter.level} onChange={(e) => show({ level: e.target.value })}>
           <option value="">Cấp: Tất cả</option>
           {VOCAB_LEVELS.map((level) => <option key={level} value={level}>{level}</option>)}
         </select>
         <select aria-label="Chủ đề" disabled={busy} value={filter.topic} onChange={(e) => show({ topic: e.target.value })}>
           <option value="">Chủ đề: Tất cả</option>
-          {Object.entries(VOCAB_TOPIC_LABELS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+          {topics.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
         <select aria-label="Trạng thái" disabled={busy} value={filter.status} onChange={(e) => show({ status: e.target.value })}>
           <option value="">Trạng thái: Tất cả</option>
@@ -210,7 +222,7 @@ export const VocabList = () => {
                   <th>Từ</th><th>Nghĩa</th><th>Loại</th><th>Cấp</th><th>Chủ đề</th>
                   {/* Reviewing needs the sentence; otherwise it only widens the table. */}
                   {filter.unreviewed && <th>Câu ví dụ</th>}
-                  <th>Trạng thái</th><th>Đã rà</th>
+                  <th>Trạng thái</th><th>Đã rà</th><th>Chơi trong</th>
                 </tr>
               </thead>
               <tbody>
@@ -218,6 +230,7 @@ export const VocabList = () => {
                   <VocabRow
                     key={word.id}
                     word={word}
+                    topics={topics}
                     selectable={canPublish}
                     disabled={locked}
                     selected={selected.includes(word.id)}
@@ -253,21 +266,22 @@ export const VocabList = () => {
   );
 };
 
-type VocabRowProps = { word: AdminVocabWord; selectable: boolean; selected: boolean; disabled: boolean; showExample: boolean; onToggle: () => void };
+type VocabRowProps = { word: AdminVocabWord; topics: readonly Choice[]; selectable: boolean; selected: boolean; disabled: boolean; showExample: boolean; onToggle: () => void };
 
-const VocabRow = ({ word, selectable, selected, disabled, showExample, onToggle }: VocabRowProps) => (
+const VocabRow = ({ word, topics, selectable, selected, disabled, showExample, onToggle }: VocabRowProps) => (
   <tr>
     {selectable && (
       <td><input type="checkbox" aria-label={`Chọn ${word.word}`} checked={selected} disabled={disabled} onChange={onToggle} /></td>
     )}
     <th scope="row"><Link href={`/admin/vocab/${encodeURIComponent(word.id)}`}>{word.word}</Link></th>
     <td>{word.meaningVi}</td>
-    <td>{VOCAB_POS_LABEL[word.pos] ?? word.pos}</td>
-    <td>{word.level}</td>
-    <td>{VOCAB_TOPIC_LABELS[word.topic] ?? word.topic}</td>
+    <td>{word.pos ? (VOCAB_POS_LABEL[word.pos] ?? word.pos) : "—"}</td>
+    <td>{word.level ?? "—"}</td>
+    <td>{word.topic ? (topics.find(([key]) => key === word.topic)?.[1] ?? word.topic) : "—"}</td>
     {showExample && <td lang="en">{word.exampleEn}</td>}
     <td><span className={`adm-status adm-${word.status}`}>{VOCAB_STATUS_LABEL[word.status]}</span></td>
     {/* The name is empty when the reviewer's account is gone. */}
     <td>{word.reviewedBy ? word.reviewedBy.name || "Đã rà" : <span className="muted">Chưa</span>}</td>
+    <td className="muted">{playableIn(word.word)}</td>
   </tr>
 );

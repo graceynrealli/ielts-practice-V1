@@ -30,6 +30,7 @@ const NAV: readonly { id: string; label: string; items: readonly NavItem[] }[] =
       { href: "/admin/course", label: "Bộ thẻ từ", needs: "vocab.read" },
       { href: "/admin/vocab", label: "Kho từ cho game", needs: "vocab.read" },
       { href: "/admin/config/levels", label: "Thang trình độ", needs: "program.manage" },
+      { href: "/admin/config/topics", label: "Chủ đề từ", needs: "program.manage" },
     ],
   },
   {

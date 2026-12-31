@@ -2,17 +2,22 @@ import { vocabEditSchema, vocabNewWordSchema, type AdminVocabWord, type VocabEdi
 
 /** Logic of the add and edit word screens (FEAT-027), kept out of the component so it can be tested. */
 
-export type VocabDraft = { word: string; pos: string; meaningVi: string; level: string; topic: string; exampleEn: string };
+export type VocabDraft = { word: string; pos: string; meaningVi: string; level: string; topic: string; exampleEn: string; ipa: string; programIds: string[] };
 export type VocabFieldError = { path: string; message: string };
 export type VocabMoveName = "submit" | "publish" | "hide";
 export type VocabFormAction = "save" | VocabMoveName;
 
-export const EMPTY_VOCAB_DRAFT: VocabDraft = { word: "", pos: "n", meaningVi: "", level: "A1", topic: "", exampleEn: "" };
+export const EMPTY_VOCAB_DRAFT: VocabDraft = { word: "", pos: "n", meaningVi: "", level: "A1", topic: "", exampleEn: "", ipa: "", programIds: [] };
 
-export const draftOf = ({ word, pos, meaningVi, level, topic, exampleEn }: AdminVocabWord): VocabDraft => ({ word, pos, meaningVi, level, topic, exampleEn });
+/** A field that is not filled in yet shows as empty. */
+export const draftOf = ({ word, pos, meaningVi, level, topic, exampleEn, ipa, programIds }: AdminVocabWord): VocabDraft => ({
+  word, pos: pos ?? "", meaningVi, level: level ?? "", topic: topic ?? "", exampleEn, ipa, programIds,
+});
 
 /** Everything but the spelling, which cannot change once the word exists. */
-const fieldsOf = ({ pos, meaningVi, level, topic, exampleEn }: VocabDraft) => ({ pos, meaningVi: meaningVi.trim(), level, topic, exampleEn: exampleEn.trim() });
+const fieldsOf = ({ pos, meaningVi, level, topic, exampleEn, ipa, programIds }: VocabDraft) => ({
+  pos: pos || null, meaningVi: meaningVi.trim(), level: level || null, topic: topic || null, exampleEn: exampleEn.trim(), ipa: ipa.trim(), programIds,
+});
 
 export const isDirty = (word: AdminVocabWord, draft: VocabDraft): boolean => JSON.stringify(fieldsOf(draftOf(word))) !== JSON.stringify(fieldsOf(draft));
 
