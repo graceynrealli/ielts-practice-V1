@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { returnPath } from "../lib/gate";
+import { ADMIN_LOGIN_PATH, returnPath } from "../lib/gate";
 import { fetchSession } from "../lib/session";
 import { GoogleSignIn } from "./google-sign-in";
 import { InAppBrowserNotice } from "./in-app-browser-notice";
@@ -34,6 +35,9 @@ export const WelcomeView = () => {
         <p className="sub">Tiến độ, streak và XP của bạn được lưu theo tài khoản Google.</p>
         <InAppBrowserNotice />
         <GoogleSignIn onSignedIn={goHome} />
+        <Link href={ADMIN_LOGIN_PATH} className="btn btn-secondary btn-block">
+          Đăng nhập quản trị
+        </Link>
         <button type="button" className="link-btn" onClick={() => setStep("welcome")}>
           Quay lại
         </button>
