@@ -101,7 +101,7 @@ Mỗi dòng gắn với yêu cầu. Cột "Loại" cho biết đã có test tự
 | TC-60 | Tắt âm thanh trong Cài đặt | Không còn tiếng; giữ sau khi tải lại | FR-81 | Auto (`sound.test.ts`) + Tay |
 | TC-61 | `prefers-reduced-motion` bật, chế độ "hệ thống" | Giảm chuyển động | FR-82 | Tay |
 | TC-62 | Điều hướng bằng bàn phím; đúng/sai không chỉ bằng màu | Đạt | NFR-11 | Tay |
-| TC-63 | Màn hình hẹp 360 px | Không vỡ bố cục | BR-05 | Tay |
+| TC-63 | Màn hình hẹp 360 px | Không vỡ bố cục | BO-05 | Tay |
 | TC-64 | Nghe thử 9 âm thanh | Dễ nghe, đúng ngữ cảnh | FR-80 | Tay (chưa ai nghe, theo ghi chú dự án) |
 
 ## 6. Kiểm thử còn thiếu (rủi ro đã biết)

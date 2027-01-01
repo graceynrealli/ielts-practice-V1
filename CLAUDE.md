@@ -3,7 +3,7 @@
 Người dùng: người Việt trình độ thấp học tiếng Anh/IELTS. Nội dung tiếng Việt, ví dụ tiếng Anh.
 
 ## Trạng thái
-Giai đoạn nền tảng: chưa có code tính năng. Đọc docs/adr/0001-tech-stack.md (stack đề xuất) và docs/architecture.md. ADR 0001 đã Accepted, có thể bắt đầu code theo kế hoạch trong docs/architecture.md.
+App đã có code tính năng: web (Next.js), API (NestJS + PostgreSQL), mobile (Expo), game từ vựng, khoá từ vựng, phát âm IPA, CMS. Tài liệu yêu cầu: docs/requirements (BRD, SRS web + SRS mobile theo template v2.1/v2.2). Stack ở docs/adr/0001-tech-stack.md và các ADR sau; kiến trúc ở docs/architecture.md. Nguồn sự thật khi lệch là code trên main.
 
 ## Quy ước
 - Ngôn ngữ code, tên biến, commit: tiếng Anh. Tài liệu và nội dung bài: tiếng Việt.
