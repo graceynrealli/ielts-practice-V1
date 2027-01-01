@@ -55,6 +55,13 @@ export const gameXpConflictConfig = (error: Conflict): GameXpConfigAdmin | null 
   return parsed.success ? parsed.data : null;
 };
 
+/** The API refused the action (403) and said why. */
+export class Forbidden extends ApiError {
+  constructor(readonly reason: string) {
+    super(403, reason);
+  }
+}
+
 const isVersion = (v: unknown): v is VersionDto =>
   typeof v === "object" && v !== null && "rowVersion" in v && "content" in v && "number" in v;
 
@@ -70,6 +77,10 @@ const send = async (method: string, path: string, body?: unknown): Promise<unkno
   if (res.ok) return json;
   if (res.status === 400 && typeof json === "object" && json !== null && "errors" in json && Array.isArray(json.errors)) {
     throw new ValidationFailed(json.errors as { path: string; message: string }[]);
+  }
+  // "Forbidden" is the guard's bare answer for a missing permission; anything else is a reason to show.
+  if (res.status === 403 && typeof json === "object" && json !== null && "message" in json && typeof json.message === "string" && json.message !== "Forbidden") {
+    throw new Forbidden(json.message);
   }
   if (res.status === 409) {
     const message = typeof json === "object" && json !== null && "message" in json && typeof json.message === "string" ? json.message : "Xung đột";

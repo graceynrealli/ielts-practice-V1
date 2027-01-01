@@ -3,7 +3,7 @@ import type { AdminUsersQuery } from "@ielts/shared";
 import { Injectable, OnModuleDestroy } from "@nestjs/common";
 import { Prisma, PrismaClient } from "@prisma/client";
 import { levelSchema, permissionSchema, versionStatusSchema, type Permission, type XpValues, type GameXpConfig } from "@ielts/shared";
-import type { AdminUserRow, AuditInput, AuditRow, CmsStore, GameConfigRow, LessonRow, RoleRow, GameXpConfigRow, VersionPatch, VersionRow, XpConfigRow } from "./cms-store";
+import type { AdminUserRow, AuditInput, AuditRow, CmsStore, GameConfigRow, LessonRow, RoleRow, GameXpConfigRow, VersionPatch, VersionRow, NewVersion, XpConfigRow } from "./cms-store";
 import { TRACKS, type LessonPlacement } from "../lessons/placements";
 
 /** Placements the learner's tabs are made of. */
@@ -38,7 +38,7 @@ const place = async (tx: Prisma.TransactionClient, lessonId: string, { level, or
 };
 
 type LessonDb = { id: string; slug: string; level: string; order: number; tracks: string[]; publishedNumber: number | null; archivedAt: Date | null };
-type VersionDb = { lessonId: string; number: number; status: string; content: Prisma.JsonValue; rowVersion: number; authorId: string | null; updatedAt: Date; publishedAt: Date | null };
+type VersionDb = { lessonId: string; number: number; status: string; content: Prisma.JsonValue; rowVersion: number; authorId: string | null; editorIds: string[]; updatedAt: Date; publishedAt: Date | null };
 type RoleDb = { id: string; key: string | null; name: string; permissions: string[] };
 
 const toLesson = (l: LessonDb): LessonRow => ({
@@ -47,7 +47,7 @@ const toLesson = (l: LessonDb): LessonRow => ({
 });
 const toVersion = (v: VersionDb): VersionRow => ({
   lessonId: v.lessonId, number: v.number, status: versionStatusSchema.parse(v.status), content: v.content,
-  rowVersion: v.rowVersion, authorId: v.authorId, updatedAt: v.updatedAt, publishedAt: v.publishedAt,
+  rowVersion: v.rowVersion, authorId: v.authorId, editorIds: v.editorIds, updatedAt: v.updatedAt, publishedAt: v.publishedAt,
 });
 const toPermissions = (values: string[]): Permission[] =>
   values.flatMap((p) => {
@@ -116,11 +116,11 @@ export class PrismaCmsStore implements CmsStore, OnModuleDestroy {
     const v = await this.db.lessonVersion.findUnique({ where: { lessonId_number: { lessonId, number } } });
     return v ? toVersion(v) : null;
   }
-  async insertVersion(v: Pick<VersionRow, "lessonId" | "status" | "content" | "authorId">): Promise<VersionRow> {
+  async insertVersion(v: NewVersion): Promise<VersionRow> {
     return this.db.$transaction(async (tx) => {
       const last = await tx.lessonVersion.aggregate({ where: { lessonId: v.lessonId }, _max: { number: true } });
       const row = await tx.lessonVersion.create({
-        data: { lessonId: v.lessonId, number: (last._max.number ?? 0) + 1, status: v.status, content: asJson(v.content), authorId: v.authorId },
+        data: { lessonId: v.lessonId, number: (last._max.number ?? 0) + 1, status: v.status, content: asJson(v.content), authorId: v.authorId, editorIds: v.editorIds ?? [] },
       });
       return toVersion(row);
     });
@@ -131,8 +131,18 @@ export class PrismaCmsStore implements CmsStore, OnModuleDestroy {
     if (patch.content !== undefined) data.content = asJson(patch.content);
     if (patch.publishedAt !== undefined) data.publishedAt = patch.publishedAt;
     if (authorId !== null) data.authorId = authorId;
-    const claimed = await this.db.lessonVersion.updateMany({ where: { lessonId, number, rowVersion: expected, status: { in: ["draft", "in_review"] } }, data });
-    if (claimed.count === 0) return null;
+    const where: Prisma.LessonVersionWhereInput = { lessonId, number, rowVersion: expected, status: { in: ["draft", "in_review"] } };
+    const { editorId } = patch;
+    let count = 0;
+    if (editorId !== undefined) {
+      // A new editor is appended by the same statement that saves; one already listed falls through to the plain write.
+      count = (await this.db.lessonVersion.updateMany({ where: { ...where, NOT: { editorIds: { has: editorId } } }, data: { ...data, editorIds: { push: editorId } } })).count;
+    }
+    if (count === 0) {
+      const listed: Prisma.LessonVersionWhereInput = editorId === undefined ? where : { ...where, editorIds: { has: editorId } };
+      count = (await this.db.lessonVersion.updateMany({ where: listed, data })).count;
+    }
+    if (count === 0) return null;
     return this.getVersion(lessonId, number);
   }
   async publishVersion(lessonId: string, number: number, expected: number, at: Date): Promise<VersionRow | null> {
@@ -226,6 +236,10 @@ export class PrismaCmsStore implements CmsStore, OnModuleDestroy {
   async permissionsOf(userId: string): Promise<Permission[]> {
     const rows = await this.db.userRole.findMany({ where: { userId }, include: { role: true } });
     return [...new Set(rows.flatMap((r) => toPermissions(r.role.permissions)))];
+  }
+  async roleKeysOf(userId: string): Promise<string[]> {
+    const rows = await this.db.userRole.findMany({ where: { userId }, include: { role: true } });
+    return rows.flatMap((r) => r.role.key ?? []);
   }
   async countUsersWithRole(roleId: string): Promise<number> {
     return this.db.userRole.count({ where: { roleId } });

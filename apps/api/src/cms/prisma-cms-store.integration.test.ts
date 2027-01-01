@@ -62,6 +62,25 @@ describe.skipIf(!process.env["DATABASE_URL"])("PrismaCmsStore (postgres)", () =>
     expect(await store.publishedRevision()).not.toContain(`${id}:`);
   });
 
+  it("records each editor once, in the write that saves the draft", async () => {
+    const lessonId = `${id}-editors`;
+    await store.insertLesson({ id: lessonId, slug: lessonId, level: "A1", order: 903, tracks: [] });
+    const v = await store.insertVersion({ lessonId, status: "draft", content: {}, authorId: "a", editorIds: ["a"] });
+    expect(v.editorIds).toEqual(["a"]);
+    const again = await store.updateVersion(lessonId, v.number, 0, { content: {}, editorId: "a" }, "a");
+    const other = await store.updateVersion(lessonId, v.number, 1, { content: {}, editorId: "b" }, "b");
+    expect(again?.editorIds).toEqual(["a"]);
+    expect(other?.editorIds).toEqual(["a", "b"]);
+    expect(await store.updateVersion(lessonId, v.number, 0, { content: {}, editorId: "c" }, "c")).toBeNull();
+    const submitted = await store.updateVersion(lessonId, v.number, 2, { status: "in_review" }, "d");
+    expect(submitted?.editorIds).toEqual(["a", "b"]);
+    expect((await store.insertVersion({ lessonId, status: "draft", content: {}, authorId: "e" })).editorIds).toEqual([]);
+    const role = await store.createRole({ key: `k-${id}`, name: `keyed-${id}`, permissions: [] });
+    const user = await users.upsertUserByGoogle(`keys-${id}`, `keys-${id}@example.com`, "K");
+    await store.setUserRoles(user.id, [role.id]);
+    expect(await store.roleKeysOf(user.id)).toEqual([`k-${id}`]);
+  });
+
   it("moves placements and changes the revision, keeping the IELTS group", async () => {
     const lessonId = `${id}-placed`;
     await store.insertLesson({ id: lessonId, slug: lessonId, level: "A1", order: 902, tracks: ["grammar", "ielts"] });

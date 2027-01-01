@@ -1,5 +1,5 @@
 import { ADMIN_PAGE_SIZE, type AdminPage, type AdminUsersQuery, type AdminAuditQuery } from "@ielts/shared";
-import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException, OnModuleInit } from "@nestjs/common";
+import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, NotFoundException, OnModuleInit } from "@nestjs/common";
 import {
   ADMIN_ROLE_KEY,
   ALL_PERMISSIONS,
@@ -78,6 +78,10 @@ const comparable = (content: unknown): unknown => {
   const parsed = lessonSchema.safeParse(filled);
   return parsed.success ? parsed.data : filled;
 };
+
+const SELF_REVIEW = "Bạn đã viết bản này, cần người khác duyệt";
+const BEYOND_OWN_PERMISSIONS = "Bạn không thể cấp hoặc sửa quyền mà mình không có";
+const ADMIN_ROLE_BY_ADMIN_ONLY = "Chỉ Quản trị mới được giao vai trò Quản trị";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** The audit filter takes calendar days as the admin reads them: Vietnam time, which has no daylight saving. */
@@ -195,7 +199,7 @@ export class CmsService implements OnModuleInit {
     // Only a lesson that is new is placed: an existing one keeps its places.
     if (spot && preview.latestNumber === null) await this.place(lesson, spot);
     // One write carries the new content, so an interrupted import cannot leave a draft that copies the old one.
-    const version = await this.store.insertVersion({ lessonId: lesson.id, status: "draft", content: lesson, authorId: actorId });
+    const version = await this.store.insertVersion({ lessonId: lesson.id, status: "draft", content: lesson, authorId: actorId, editorIds: [actorId] });
     await this.audit(actorId, "lesson.import", "lesson", lesson.id);
     return toDto(version);
   }
@@ -262,7 +266,7 @@ export class CmsService implements OnModuleInit {
     const lesson = await this.validate(await this.filled(content, spot, placement));
     await this.insertLessonRow(lesson);
     if (spot) await this.place(lesson, spot);
-    const version = await this.store.insertVersion({ lessonId: lesson.id, status: "draft", content: lesson, authorId: actorId });
+    const version = await this.store.insertVersion({ lessonId: lesson.id, status: "draft", content: lesson, authorId: actorId, editorIds: [actorId] });
     await this.audit(actorId, "lesson.create", "lesson", lesson.id);
     return toDto(version);
   }
@@ -285,7 +289,7 @@ export class CmsService implements OnModuleInit {
     if (!OPEN.includes(current.status)) throw new ConflictException("Bản này đã xuất bản, hãy tạo bản nháp mới");
     if (rowVersion === undefined) throw new BadRequestException("Thiếu rowVersion");
     const lesson = await this.validate(content, lessonId);
-    const saved = await this.store.updateVersion(lessonId, number, rowVersion, { content: lesson, status: "draft" }, actorId);
+    const saved = await this.store.updateVersion(lessonId, number, rowVersion, { content: lesson, status: "draft", editorId: actorId }, actorId);
     if (!saved) throw new ConflictException(toDto(await this.requireVersion(lessonId, number)));
     // The lesson row (slug, level, order) follows the published version only, so a draft cannot free a live slug.
     await this.audit(actorId, "lesson.save", "lesson", lessonId);
@@ -308,6 +312,10 @@ export class CmsService implements OnModuleInit {
     if (current.status === "published") throw new ConflictException("Bản này đang được xuất bản");
     // A superseded version was live before, so rolling back to it needs no second review.
     if (current.status === "draft") throw new ConflictException("Cần gửi duyệt trước khi xuất bản");
+    // R4; a rollback is exempt (R5). The list belongs to the rowVersion just checked, which the write checks again.
+    if (current.status === "in_review" && current.editorIds.includes(actorId) && !(await this.isAdmin(actorId))) {
+      throw new ForbiddenException(SELF_REVIEW);
+    }
     // Rolling back to a version saved before FEAT-014: it gets `difficulty` by rule D1, like the catalog does.
     const content = current.status === "superseded" ? fillDifficulty(current.content).content : current.content;
     // Checked on the raw content so the author sees one clear message instead of a schema error on every exercise.
@@ -350,6 +358,7 @@ export class CmsService implements OnModuleInit {
   }
 
   async createRole(input: RoleInput, actorId: string): Promise<RoleRow> {
+    if (!(await this.isAdmin(actorId))) await this.requireHeld(actorId, input.permissions);
     try {
       const role = await this.store.createRole({ name: input.name, permissions: input.permissions });
       await this.audit(actorId, "role.create", "role", role.id);
@@ -362,6 +371,11 @@ export class CmsService implements OnModuleInit {
   async updateRole(roleId: string, input: RoleInput, actorId: string): Promise<RoleRow> {
     const existing = await this.store.getRole(roleId);
     if (!existing) throw new NotFoundException();
+    // Both what the role has now and what it would have must be within the actor's own permissions.
+    if (!(await this.isAdmin(actorId))) {
+      if (existing.key === ADMIN_ROLE_KEY) throw new ForbiddenException(BEYOND_OWN_PERMISSIONS);
+      await this.requireHeld(actorId, [...existing.permissions, ...input.permissions]);
+    }
     // The admin role always keeps every permission, so nobody can lock themselves out.
     const permissions = existing.key === ADMIN_ROLE_KEY ? [...ALL_PERMISSIONS] : input.permissions;
     const name = existing.key === ADMIN_ROLE_KEY ? existing.name : input.name;
@@ -384,6 +398,12 @@ export class CmsService implements OnModuleInit {
     const user = users.find((u) => u.id === userId);
     if (!user) throw new NotFoundException();
     const admin = roles.find((r) => r.key === ADMIN_ROLE_KEY);
+    // Only roles being added or removed are checked: the ones the user keeps are sent back unchanged.
+    if (!(await this.isAdmin(actorId))) {
+      const changed = roles.filter((r) => roleIds.includes(r.id) !== user.roleIds.includes(r.id));
+      if (changed.some((r) => r.key === ADMIN_ROLE_KEY)) throw new ForbiddenException(ADMIN_ROLE_BY_ADMIN_ONLY);
+      await this.requireHeld(actorId, changed.flatMap((r) => r.permissions));
+    }
     if (admin && user.roleIds.includes(admin.id) && !roleIds.includes(admin.id) && (await this.store.countUsersWithRole(admin.id)) <= 1) {
       throw new ConflictException("Phải còn ít nhất một Quản trị");
     }
@@ -403,6 +423,16 @@ export class CmsService implements OnModuleInit {
   }
 
   // ---- helpers ----
+
+  private async isAdmin(userId: string): Promise<boolean> {
+    return (await this.store.roleKeysOf(userId)).includes(ADMIN_ROLE_KEY);
+  }
+
+  /** 403 unless the actor holds every one of these permissions. */
+  private async requireHeld(actorId: string, permissions: Permission[]): Promise<void> {
+    const held = await this.store.permissionsOf(actorId);
+    if (permissions.some((p) => !held.includes(p))) throw new ForbiddenException(BEYOND_OWN_PERMISSIONS);
+  }
 
   /** The version as the caller last saw it, or 409 with the newer one. */
   private async requireUnchanged(lessonId: string, number: number, rowVersion: number) {

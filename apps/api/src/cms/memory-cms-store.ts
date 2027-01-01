@@ -2,7 +2,7 @@ import type { AuditSearch } from "./cms-store";
 import type { AdminUsersQuery } from "@ielts/shared";
 import { randomUUID } from "node:crypto";
 import { DEFAULT_XP_CONFIG, type Permission, type XpValues, type GameXpConfig } from "@ielts/shared";
-import type { AdminUserRow, AuditInput, AuditRow, CmsStore, GameConfigRow, LessonRow, RoleRow, GameXpConfigRow, VersionPatch, VersionRow, XpConfigRow } from "./cms-store";
+import type { AdminUserRow, AuditInput, AuditRow, CmsStore, GameConfigRow, LessonRow, RoleRow, GameXpConfigRow, VersionPatch, VersionRow, NewVersion, XpConfigRow } from "./cms-store";
 import type { MemoryStore } from "../store/memory-store";
 import { TRACKS, type LessonPlacement } from "../lessons/placements";
 import { MemoryProgramStore } from "../programs/memory-program-store";
@@ -78,16 +78,18 @@ export class MemoryCmsStore implements CmsStore {
     const v = this.versions.find((x) => x.lessonId === lessonId && x.number === number);
     return v ? { ...v } : null;
   }
-  async insertVersion(v: Pick<VersionRow, "lessonId" | "status" | "content" | "authorId">): Promise<VersionRow> {
+  async insertVersion(v: NewVersion): Promise<VersionRow> {
     const number = this.versions.filter((x) => x.lessonId === v.lessonId).length + 1;
-    const row: VersionRow = { ...v, number, rowVersion: 0, updatedAt: new Date(), publishedAt: null };
+    const row: VersionRow = { ...v, editorIds: [...(v.editorIds ?? [])], number, rowVersion: 0, updatedAt: new Date(), publishedAt: null };
     this.versions.push(row);
     return { ...row };
   }
   async updateVersion(lessonId: string, number: number, expected: number, patch: VersionPatch, authorId: string | null): Promise<VersionRow | null> {
     const v = this.versions.find((x) => x.lessonId === lessonId && x.number === number);
     if (!v || v.rowVersion !== expected || (v.status !== "draft" && v.status !== "in_review")) return null;
-    Object.assign(v, patch, { rowVersion: v.rowVersion + 1, updatedAt: new Date(), authorId: authorId ?? v.authorId });
+    const { editorId, ...changes } = patch;
+    if (editorId !== undefined && !v.editorIds.includes(editorId)) v.editorIds = [...v.editorIds, editorId];
+    Object.assign(v, changes, { rowVersion: v.rowVersion + 1, updatedAt: new Date(), authorId: authorId ?? v.authorId });
     return { ...v };
   }
   async publishVersion(lessonId: string, number: number, expected: number, at: Date): Promise<VersionRow | null> {
@@ -169,6 +171,9 @@ export class MemoryCmsStore implements CmsStore {
       for (const p of this.roles.get(roleId)?.permissions ?? []) granted.add(p);
     }
     return [...granted];
+  }
+  async roleKeysOf(userId: string): Promise<string[]> {
+    return [...(this.userRoles.get(userId) ?? [])].flatMap((id) => this.roles.get(id)?.key ?? []);
   }
   async countUsersWithRole(roleId: string): Promise<number> {
     return [...this.userRoles.values()].filter((s) => s.has(roleId)).length;
