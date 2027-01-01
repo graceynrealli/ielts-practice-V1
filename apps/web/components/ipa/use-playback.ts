@@ -1,13 +1,14 @@
 "use client";
 
-import { LEAD_MS, MIN_SOUND_MS, motionEnabled, progressAt, soundGain, totalMs, type Speed } from "@ielts/shared";
+import { LEAD_MS, MIN_SOUND_MS, motionEnabled, progressAt, totalMs, type Speed } from "@ielts/shared";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getSettings } from "../../lib/settings";
 
 const animates = () => motionEnabled(getSettings(), window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
 // a tap asks for this sound, so it is heard even when game sounds are off
-const volume = () => soundGain(getSettings()) || 1;
+// (FEAT-018 Q5), at the chosen volume.
+const volume = () => getSettings().volume / 100;
 
 type Run = { src: string; span: readonly [number, number]; keyAt: number };
 

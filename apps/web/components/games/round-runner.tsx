@@ -11,6 +11,8 @@ import { AppLink } from "../app-link";
 
 export type RoundApi = {
   round: RoundCreated;
+  /** A game with a start screen calls this when play really begins, so the duration leaves the wait out. */
+  begin: () => void;
   /** Tell the server the ván is over; the game passes what it measured. */
   finish: (result: Record<string, unknown>, renderResult?: ResultRenderer) => Promise<void>;
 };
@@ -76,7 +78,9 @@ export const RoundRunner = ({ game, title, render, options, renderStatus, onNoWo
     await send();
   }, [phase]);
 
-  const playing = phase.kind === "playing" && <div key={phase.key}>{render({ round: phase.round, finish })}</div>;
+  const begin = useCallback((): void => { startedAt.current = Date.now(); }, []);
+
+  const playing = phase.kind === "playing" && <div key={phase.key}>{render({ round: phase.round, begin, finish })}</div>;
   const result = phase.kind === "result" && (phase.renderResult
     ? phase.renderResult(phase.result, () => void load())
     : <ResultView result={phase.result} onAgain={() => void load()} />);

@@ -1,7 +1,7 @@
 "use client";
 
 import type { Exercise, ItemResponse } from "@ielts/shared";
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { InlineText } from "../inline-text";
 import { splitWords } from "@ielts/shared";
 
@@ -12,6 +12,8 @@ interface Props {
   locked: boolean;
   /** Current answer, or null while it is not ready to check. */
   onChange: (response: ItemResponse | null) => void;
+  /** Enter in a typed answer: the same as "Kiểm tra". Open questions keep Enter as a new line. */
+  onSubmit?: () => void;
 }
 
 type ChoiceExercise = Extract<Exercise, { type: "choice" }>;
@@ -21,7 +23,14 @@ type TranslateExercise = Extract<Exercise, { type: "translate" }>;
 type OpenExercise = Extract<Exercise, { type: "open" }>;
 type OrderExercise = Extract<Exercise, { type: "order" }>;
 type TapExercise = Extract<Exercise, { type: "tap" }>;
-interface SubProps<E> { exercise: E; itemIndex: number; locked: boolean; onChange: Props["onChange"] }
+interface SubProps<E> { exercise: E; itemIndex: number; locked: boolean; onChange: Props["onChange"]; onSubmit?: Props["onSubmit"] }
+
+/** Enter alone submits. Shift+Enter and the Enter that ends a Vietnamese keyboard composition do not. */
+const submitOnEnter = (onSubmit: Props["onSubmit"]) => (e: KeyboardEvent): void => {
+  if (!onSubmit || e.key !== "Enter" || e.shiftKey || e.repeat || e.nativeEvent.isComposing) return;
+  e.preventDefault();
+  onSubmit();
+};
 
 const ChoiceInput = ({ exercise, itemIndex, locked, onChange }: SubProps<ChoiceExercise>) => {
   const item = exercise.items[itemIndex];
@@ -47,7 +56,7 @@ const ChoiceInput = ({ exercise, itemIndex, locked, onChange }: SubProps<ChoiceE
   );
 };
 
-const FillInput = ({ exercise, itemIndex, locked, onChange }: SubProps<FillExercise>) => {
+const FillInput = ({ exercise, itemIndex, locked, onChange, onSubmit }: SubProps<FillExercise>) => {
   const item = exercise.items[itemIndex];
   const [text, setText] = useState("");
   if (!item) return null;
@@ -57,6 +66,7 @@ const FillInput = ({ exercise, itemIndex, locked, onChange }: SubProps<FillExerc
         <span>Gõ đáp án của bạn</span>
         <input
           type="text"
+          onKeyDown={submitOnEnter(onSubmit)}
           value={text}
           disabled={locked}
           autoComplete="off"
@@ -150,7 +160,7 @@ const Hint = ({ text }: { text: string }) => {
     : <button type="button" className="btn btn-secondary btn-small" onClick={() => setShown(true)}>Gợi ý</button>;
 };
 
-const FixInput = ({ exercise, itemIndex, locked, onChange }: SubProps<FixExercise>) => {
+const FixInput = ({ exercise, itemIndex, locked, onChange, onSubmit }: SubProps<FixExercise>) => {
   const item = exercise.items[itemIndex];
   const [picked, setPicked] = useState<number | null>(null);
   const [text, setText] = useState("");
@@ -182,6 +192,7 @@ const FixInput = ({ exercise, itemIndex, locked, onChange }: SubProps<FixExercis
           <span>Gõ từ đúng</span>
           <input
             type="text"
+            onKeyDown={submitOnEnter(onSubmit)}
             value={text}
             disabled={locked}
             autoComplete="off"
@@ -196,13 +207,14 @@ const FixInput = ({ exercise, itemIndex, locked, onChange }: SubProps<FixExercis
   );
 };
 
-const TextAreaInput = ({ label, locked, onText }: { label: string; locked: boolean; onText: (value: string) => void }) => {
+const TextAreaInput = ({ label, locked, onText, onSubmit }: { label: string; locked: boolean; onText: (value: string) => void; onSubmit?: Props["onSubmit"] }) => {
   const [text, setText] = useState("");
   return (
     <label className="field">
       <span>{label}</span>
       <textarea
         rows={3}
+        onKeyDown={submitOnEnter(onSubmit)}
         value={text}
         disabled={locked}
         autoComplete="off"
@@ -213,13 +225,14 @@ const TextAreaInput = ({ label, locked, onText }: { label: string; locked: boole
   );
 };
 
-const TranslateInput = ({ exercise, itemIndex, locked, onChange }: SubProps<TranslateExercise>) => {
+const TranslateInput = ({ exercise, itemIndex, locked, onChange, onSubmit }: SubProps<TranslateExercise>) => {
   const item = exercise.items[itemIndex];
   if (!item) return null;
   return (
     <div>
       <TextAreaInput
         label="Gõ câu tiếng Anh"
+        onSubmit={onSubmit}
         locked={locked}
         onText={(v) => onChange(v.trim() === "" ? null : { type: "translate", text: v })}
       />
@@ -257,8 +270,8 @@ export const bubblePrompt = (exercise: Exercise, itemIndex: number): string => {
   }
 };
 
-export const ItemInput = ({ exercise, itemIndex, locked, onChange }: Props) => {
-  const common = { itemIndex, locked, onChange };
+export const ItemInput = ({ exercise, itemIndex, locked, onChange, onSubmit }: Props) => {
+  const common = { itemIndex, locked, onChange, onSubmit };
   switch (exercise.type) {
     case "choice": return <ChoiceInput exercise={exercise} {...common} />;
     case "fill": return <FillInput exercise={exercise} {...common} />;

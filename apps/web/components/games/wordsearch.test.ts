@@ -26,7 +26,7 @@ describe("Tìm từ screens", () => {
   });
 
   it("shows the meaning and only the number of letters on the hard level", () => {
-    const html = renderToStaticMarkup(createElement(WordSearchGame, { round, finish: async () => undefined, onExit: () => undefined }));
+    const html = renderToStaticMarkup(createElement(WordSearchGame, { round, begin: () => undefined, finish: async () => undefined, onExit: () => undefined }));
     expect(html).toContain("con mèo");
     expect(html).toContain("_ _ _");
     expect(html).not.toContain(">cat<");

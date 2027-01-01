@@ -14,8 +14,8 @@ const links = (markup: string) => [...markup.matchAll(/<a [^>]*>.*?<\/a>/g)].map
 const text = (a: string) => a.replace(/<[^>]+>/g, "");
 
 describe("isDockPath", () => {
-  it.each(["/", "/roadmap", "/games", "/me", "/me/xp"])("docks on %s", (p) => expect(isDockPath(p)).toBe(true));
-  it.each(["/lessons/a1", "/lessons/a1/practice", "/games/memory", "/course/x", "/phat-am", "/settings", "/admin"])(
+  it.each(["/", "/roadmap", "/games", "/me", "/me/xp", "/settings", "/phat-am"])("docks on %s", (p) => expect(isDockPath(p)).toBe(true));
+  it.each(["/lessons/a1", "/lessons/a1/practice", "/games/memory", "/course/x", "/admin"])(
     "does not dock on %s", (p) => expect(isDockPath(p)).toBe(false));
 });
 

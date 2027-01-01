@@ -27,9 +27,13 @@
 .wmain .path { gap: 0; padding: 32px 0 24px; background: #fff; border: 2px solid #d8e6da; border-bottom-width: 3px; border-radius: 20px; }
 .wmain .node-wrap { z-index: 1; align-content: start; height: 176px; }
 .wmain .node-wrap:last-child { height: auto; min-height: 150px; }
-.wmain .connector { position: absolute; z-index: 0; top: 0; left: 50%; width: 300px; height: 176px; margin-left: -150px; overflow: visible; pointer-events: none; fill: none; stroke: #bccabe; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 12 12; }
+.wmain .connector { position: absolute; z-index: -1; top: 0; left: 50%; width: 300px; height: 176px; margin-left: -150px; overflow: visible; pointer-events: none; fill: none; stroke: #bccabe; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 12 12; }
 .wmain .connector-done { stroke: #22b573; stroke-width: 8; stroke-dasharray: none; }
-.wmain .lnode { position: relative; z-index: 1; width: 80px; height: 80px; color: #6d7a70; background: #d7e6dd; box-shadow: 0 5px 0 #bccabe; }
+/* The node takes no position, z-index or press transform: any of them would cut the stretched link (.lnode::after)
+   off from the lesson name. The link lies over the name; the connector goes behind the node instead. */
+.wmain .lnode::after { z-index: 2; }
+.wmain .node-wrap:active .lnode { transform: none; }
+.wmain .lnode { width: 80px; height: 80px; color: #6d7a70; background: #d7e6dd; box-shadow: 0 5px 0 #bccabe; }
 .wmain .lnode:active { box-shadow: 0 1px 0 #bccabe; }
 .wmain .lnode svg { width: 34px; height: 34px; }
 .wmain .lnode.done { color: #fff; background: #0d7a4a; box-shadow: 0 5px 0 #006d41; }
