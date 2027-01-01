@@ -83,8 +83,8 @@ Chưa có chỉ tiêu số nào do grace chốt; cột KPI dưới đây là **�
   - Lộ trình 3 khoá hệ thống, 6 trình độ A1 đến C2; 40 bài ngữ pháp (A1 16, A2 11, B1 10, B2 1, C1 1, C2 1).
   - Bài học: lý thuyết tiếng Việt, 3 mức Dễ/Vừa/Khó, 7 dạng bài tập, chấm ngay, giới hạn thời gian mỗi câu, làm lại câu sai.
   - XP theo mức, chuỗi ngày học, trang "Của tôi", cổng đăng nhập, Google Login, gộp tiến độ khách, âm thanh, Cài đặt.
-  - Khoá từ vựng CEFR: học thẻ rồi làm bài tập (FEAT-031, 034, 035, 037).
-  - Game từ vựng: Lật thẻ, Ghép chữ, Tìm từ, Bắn chữ (web và mobile); cấu hình thưởng XP game và thưởng ván đầu ngày (FEAT-019, 021, 022, 032).
+  - Khoá từ vựng CEFR: học thẻ rồi làm bài tập (FEAT-031, 034, 035, 037). Dữ liệu gốc trong repo: `content/courses/cefr-a1-basic.json` (92 bài, 1.092 thẻ); kho từ game `content/vocab` (A1 308, A2 86 từ). Số liệu trên DB đang chạy: `[TBD]`.
+  - Game từ vựng: Lật thẻ, Ghép chữ, Tìm từ, Bắn chữ (web; mobile đủ trên iOS, Bắn chữ chưa bật trên Android); cấu hình thưởng XP game và thưởng ván đầu ngày (FEAT-019, 021, 022, 032).
   - Đấu online 2 người: Ghép chữ, Lật thẻ, Tìm từ (FEAT-024, 029, 030; ADR 0006).
   - Phát âm và bảng IPA với âm thanh mẫu giọng Mỹ (FEAT-018).
   - CMS: soạn, duyệt an toàn, xuất bản, nhập/xuất JSON, quản trị từ vựng, khoá học và thang cấp độ, phân quyền, nhật ký (FEAT-013, 016, 017, 023, 027, 028, 038; ADR 0003, 0007).
@@ -135,12 +135,12 @@ Chưa có chỉ tiêu số nào do grace chốt; cột KPI dưới đây là **�
 ### 3.2. Vai trò người dùng (`ROLE-xx`)
 | Role ID | Tên | Mô tả & nhu cầu | Phạm vi dữ liệu | Quyền mức cao | Giới hạn đặc biệt |
 |---|---|---|---|---|---|
-| `ROLE-01` | Khách | Chưa đăng nhập; xem trước | Cá nhân (máy) | Xem `/welcome`, `/privacy`; web chặn phần còn lại bằng cổng đăng nhập (FR-50); mobile dùng được với dữ liệu trên máy | Không đấu online, không đồng bộ |
+| `ROLE-01` | Khách | Chưa đăng nhập; xem trước | Cá nhân (máy) | Web: `/welcome`, `/privacy`, `/data-sources` (phần còn lại bị cổng đăng nhập chặn, FR-50); mobile: học bài, khoá từ, IPA với dữ liệu trên máy | Không chơi game, không đấu online, không đồng bộ |
 | `ROLE-02` | Học viên | Đăng nhập Google; học, làm bài, chơi game | Cá nhân | Xem, làm bài, nhận XP, chơi, đấu, Cài đặt | Không sửa nội dung |
-| `ROLE-03` | Biên tập | Soạn và sửa bài, từ | Nội dung nháp | Xem, Tạo, Sửa, gửi duyệt | Không tự xuất bản bài mình viết (FEAT-023) |
+| `ROLE-03` | Biên tập | Soạn và sửa bài, từ, thẻ | Nội dung nháp | Xem, Tạo, Sửa, gửi duyệt | Vai trò mặc định không có quyền xuất bản |
 | `ROLE-04` | Duyệt bài | Kiểm và xuất bản | Nội dung chờ duyệt | Xem, Duyệt, Xuất bản | Chỉ xuất bản bản đã gửi duyệt |
-| `ROLE-05` | Quản trị | Email trong `ADMIN_EMAILS` hoặc tài khoản tên/mật khẩu (FEAT-016) | Toàn hệ thống | Mọi quyền: gán vai trò, cấu hình XP/game, khoá học, xem nhật ký | Đổi mật khẩu quản trị nếu đã lộ (`RSK-04`) |
-| `ROLE-06` | Vai trò tùy chỉnh | Quản trị tạo | Theo quyền được cấp | Tập con 9 quyền | `[N/A]` |
+| `ROLE-05` | Quản trị | Email trong `ADMIN_EMAILS` hoặc tài khoản tên/mật khẩu (FEAT-016) | Toàn hệ thống | Mọi quyền: gán vai trò, cấu hình XP/game, khoá học, xem nhật ký | Không gỡ được Quản trị cuối cùng; đổi mật khẩu quản trị nếu đã lộ (`RSK-04`) |
+| `ROLE-06` | Vai trò tùy chỉnh | Quản trị tạo | Theo quyền được cấp | Tập con 14 quyền | `[N/A]` |
 
 Không có vai trò giáo viên, lớp học hay thanh toán `[OUT OF SCOPE]`.
 
@@ -171,7 +171,7 @@ flowchart LR
 | Bước | Tên bước | Actor | Input | Output | Ngoại lệ |
 |---|---|---|---|---|---|
 | 1 | Qua cổng đăng nhập | `ROLE-01` | Tài khoản Google | Phiên | Từ chối quyền: ở lại cổng |
-| 2 | Gộp tiến độ khách | Hệ thống | Tiến độ trên máy | Tiến độ tài khoản | Xung đột: lấy kết quả tốt hơn theo luật gộp `[ASSUMPTION]` |
+| 2 | Gộp tiến độ khách | Hệ thống | Tiến độ trên máy | Tiến độ tài khoản | Xung đột: giữ trạng thái và điểm cao hơn (`packages/shared/src/merge.ts`); tiến độ khoá từ của khách trên mobile không được gộp |
 
 #### `BP-03` Học khoá từ vựng CEFR
 - **Trigger:** Học viên mở tab CEFR. **Outcome:** Học hết thẻ và làm bài tập của một bài từ.
@@ -180,7 +180,7 @@ Luồng: tab CEFR → đường học của bộ từ → chọn chế độ →
 |---|---|---|---|---|---|
 | 1 | Chọn bộ và bài | `ROLE-02` | Khoá CEFR | Bài thẻ | Bộ không có cấp CEFR thì không hiện cho người học (ADR 0007) |
 | 2 | Học thẻ | `ROLE-02` | Thẻ từ, ví dụ | Đã xem | `[N/A]` |
-| 3 | Làm bài tập | `ROLE-02` | Câu hỏi | Kết quả | `[N/A]` |
+| 3 | Làm bài tập | `ROLE-02` | Câu hỏi | Đạt từ 80%, XP một lần mỗi mức | Chưa học hết thẻ thì chưa làm được |
 
 #### `BP-04` Chơi game từ vựng một người
 - **Trigger:** Học viên chọn game ở tab Game. **Outcome:** Hoàn tất ván, nhận XP game và thưởng ván đầu ngày.
@@ -188,30 +188,30 @@ Luồng: tab CEFR → đường học của bộ từ → chọn chế độ →
 |---|---|---|---|---|---|
 | 1 | Chọn game và chủ đề | `ROLE-02` | Kho từ | Ván (server chọn từ theo trình độ) | Kho thiếu từ: thông báo, không bắt đầu |
 | 2 | Chơi | `ROLE-02` | Luật từng game | Kết quả ván | Bắn chữ: hết 3 tim thì kết thúc |
-| 3 | Thưởng | Hệ thống | Kết quả | XP theo cấu hình; +5 XP ván đầu ngày `[CONFIRMED]` FEAT-032 | Quá trần ngày: theo công tắc cấu hình |
+| 3 | Thưởng | Hệ thống | Kết quả | XP theo cấu hình; +5 XP ván đầu ngày `[CONFIRMED]` FEAT-032 | Quá trần XP game/ngày (mặc định 20): không cộng thêm; thưởng ván đầu ngày mặc định nằm ngoài trần |
 
 #### `BP-05` Đấu online 2 người
 - **Trigger:** Người chơi tạo phòng và mời bạn. **Outcome:** Có người thắng, ghi lịch sử trận, XP.
 | Bước | Tên bước | Actor | Input | Output | Ngoại lệ |
 |---|---|---|---|---|---|
 | 1 | Tạo phòng, gửi mời | `ROLE-02` | Game đã bật | Phòng | Chỉ người đã đăng nhập; công tắc từng game có thể tắt |
-| 2 | Bạn vào phòng | `ROLE-02` | Mã/liên kết | Hai người sẵn sàng | Phòng hết hạn |
-| 3 | Chơi thời gian thực | `ROLE-02` x2 | Bộ từ do server chia | Điểm từng người | Rớt mạng: kết nối lại và đồng bộ lại; server restart ngắt trận `[ASSUMPTION]` |
-| 4 | Kết thúc | Hệ thống | Điểm | Người thắng, XP | Bỏ trận: theo luật đấu v1.2 |
+| 2 | Bạn vào phòng | `ROLE-02` | Mã 6 ký tự / liên kết | Hai người sẵn sàng | Phòng hết hạn sau 10 phút không hoạt động |
+| 3 | Chơi thời gian thực | `ROLE-02` x2 | Bộ từ do server chia | Điểm từng người | Rớt mạng: giữ chỗ 30 giây. Server khởi động lại: phòng được nạp lại, chờ hai bên nối lại, quá hạn thì huỷ, không ai thua vì lỗi server |
+| 4 | Kết thúc | Hệ thống | Điểm | Người thắng, XP | Bỏ trận khi đã có nước đi: người ở lại thắng; chưa có: huỷ |
 
 #### `BP-06` Soạn, duyệt và xuất bản nội dung
 - **Trigger:** Biên tập tạo hoặc sửa bài, từ, thẻ, khoá. **Outcome:** Nội dung xuất bản hiển thị ngay cho học viên.
 ```mermaid
 flowchart LR
   A[Nháp] --> B[Chờ duyệt] --> C[Đã xuất bản]
-  B -- Từ chối/sửa --> A
+  B -- Sửa --> A
   C -- Sửa --> A
 ```
 | Bước | Tên bước | Actor | Input | Output | Ngoại lệ |
 |---|---|---|---|---|---|
-| 1 | Soạn hoặc nhập JSON | `ROLE-03` | Nội dung | Bản nháp | Sai schema: báo lỗi, không lưu |
+| 1 | Soạn hoặc nhập file (bài, thẻ: JSON; từ: CSV) | `ROLE-03` | Nội dung | Bản nháp | Sai schema: báo lỗi, không lưu |
 | 2 | Gửi duyệt | `ROLE-03` | Bản nháp | Chờ duyệt | Bản bị sửa chen giữa: từ chối theo `rowVersion` (FEAT-023) |
-| 3 | Duyệt và xuất bản | `ROLE-04` | Bản chờ | Đã xuất bản | Người viết không tự duyệt bài mình |
+| 3 | Duyệt và xuất bản | `ROLE-04` | Bản chờ | Đã xuất bản | Bài: bản nháp chưa gửi duyệt thì không xuất bản được. Chặn tự duyệt chưa có trong code. Từ, bài thẻ xuất bản thẳng được |
 
 #### `BP-07` Cấu hình XP, game và khoá học
 - **Trigger:** Quản trị đổi cấu hình. **Outcome:** Lần đạt kế tiếp dùng giá trị mới; lịch sử cũ không đổi.
@@ -225,10 +225,10 @@ Bước: `ROLE-05` mở `/admin/xp`, `/admin/games` hoặc `/admin/courses` → 
 | `MOD-03` | Tiến độ, XP, chuỗi, "Của tôi" | BO-04 | 02 | Must | 1 | Lưu tiến độ, XP một lần mỗi mức, chuỗi ngày | 007, 014, 015 (một phần) | Có; XP lặp lại, mục tiêu ngày, đóng băng chuỗi chưa làm |
 | `MOD-04` | Tài khoản và đăng nhập | BO-08 | 01,02,05 | Must | 1 | Google, cổng đăng nhập, gộp tiến độ khách, đăng nhập quản trị | 005, 015, 016 | Có; học viên chưa đăng ký bằng email (`Q-01`) |
 | `MOD-05` | Từ vựng: kho từ và khoá thẻ CEFR | BO-03,04 | 02,03 | Should | 2 | Kho từ cho game; bộ thẻ A1 đến B2 | 027, 031, 034, 035, 037 | Có (web); mobile giữ giao diện cũ |
-| `MOD-06` | Game một người | BO-04 | 02 | Should | 2 | Lật thẻ, Ghép chữ, Tìm từ, Bắn chữ; thưởng XP game | 019, 021, 022, 032 | Có (web và mobile) `[ASSUMPTION]` chưa thử trên máy thật |
+| `MOD-06` | Game một người | BO-04 | 02 | Should | 2 | Lật thẻ, Ghép chữ, Tìm từ, Bắn chữ; thưởng XP game | 019, 021, 022, 032 | Có (web và mobile; Bắn chữ mobile chỉ iOS); chưa thử trên máy thật |
 | `MOD-07` | Đấu online 2 người | BO-04 | 02 | Could | 2 | Ghép chữ, Lật thẻ, Tìm từ đấu thời gian thực | 024, 029, 030 | Có code; chưa có số liệu dùng thật `[ASSUMPTION]` |
 | `MOD-08` | Phát âm và IPA | BO-01 | 02 | Should | 2 | Bảng IPA, âm thanh mẫu giọng Mỹ | 018 | Có (web và mobile) |
-| `MOD-09` | CMS và quản trị | BO-06 | 03,04,05 | Must | 1 | Soạn, duyệt, xuất bản, nhập/xuất, RBAC, nhật ký, khoá học, từ vựng | 013, 017, 023, 027, 028, 038 | Có; FEAT-038 đang thực thi |
+| `MOD-09` | CMS và quản trị | BO-06 | 03,04,05 | Must | 1 | Soạn, duyệt, xuất bản, nhập/xuất, RBAC, nhật ký, khoá học, từ vựng | 013, 017, 023, 027, 028, 038 | Có; FEAT-023 T3 chưa code; FEAT-017 làm một phần; FEAT-038 đã có code trên `main` |
 | `MOD-10` | Ôn lỗi sai | BO-01,04 | 02 | Should | 3 | Gom câu sai để ôn lại | 010 | Chưa |
 | `MOD-11` | Nội dung IELTS | BO-03 | 02,03 | Should | 3 | Bài cho tab IELTS | 011 | Chưa |
 | `MOD-12` | Kiểm tra đầu vào | BO-03 | 02 | Could | 3 | Gợi ý trình độ | 012 | Chưa |
@@ -254,7 +254,7 @@ Bước: `ROLE-05` mở `/admin/xp`, `/admin/games` hoặc `/admin/courses` → 
 | `REQ-09` | 07 | BP-05 | Hai học viên cần chơi cùng nhau theo thời gian thực để có thêm động lực | ROLE-02 | Could | `[CONFIRMED]` | |
 | `REQ-10` | 08 | BP-01 | Học viên cần nghe phát âm mẫu và xem IPA để đọc đúng âm | ROLE-02 | Should | `[CONFIRMED]` | |
 | `REQ-11` | 09 | BP-06 | Người soạn cần nhập và xuất bài, từ, bộ thẻ bằng JSON ngay ở admin | ROLE-03,05 | Should | `[CONFIRMED]` | |
-| `REQ-12` | 09,01 | BP-07 | Quản trị cần tạo khoá mới (ví dụ TOEIC) và cấu hình nhóm, cấp độ mà không sửa code | ROLE-05 | Should | `[CONFIRMED]`, đang làm (FEAT-038) | |
+| `REQ-12` | 09,01 | BP-07 | Quản trị cần tạo khoá mới (ví dụ TOEIC) và cấu hình nhóm, cấp độ mà không sửa code | ROLE-05 | Should | `[CONFIRMED]`, đã có code (FEAT-038) | |
 | `REQ-13` | 10 | | Học viên cần ôn lại các câu hay sai | ROLE-02 | Should | `[TBD]` chưa lên lịch | |
 | `REQ-14` | 04 | | Học viên cần đăng ký bằng email và mật khẩu | ROLE-02 | Could | `[TBD]` (`Q-01`) | |
 
@@ -262,34 +262,34 @@ Bước: `ROLE-05` mở `/admin/xp`, `/admin/games` hoặc `/admin/courses` → 
 Chi tiết ở [srs.md](srs.md) (FR) và phụ lục quy tắc chấm.
 | Rule ID | Áp dụng | Điều kiện | Quy tắc | Ngoại lệ | Trạng thái |
 |---|---|---|---|---|---|
-| `BR-01` | REQ-02 | Người học đạt một mức ở chế độ đầy đủ | XP chỉ cộng **một lần** cho mỗi cặp (bài, mức), lần đầu đạt; đạt = 100% | Chế độ "làm lại câu sai" không đổi trạng thái, không cộng XP | `[CONFIRMED]` |
+| `BR-01` | REQ-02 | Người học đạt một mức ở chế độ đầy đủ | XP chỉ cộng **một lần** cho mỗi cặp (bài, mức), lần đầu đạt; bài ngữ pháp đạt = 100%. Khoá từ vựng: một lần mỗi (bài thẻ, phần), bài tập đạt từ 80% | Chế độ "làm lại câu sai" không đổi trạng thái, không cộng XP | `[CONFIRMED]` |
 | `BR-02` | REQ-02 | Quản trị đổi XP | XP là số nguyên 0 đến 1000; mặc định Dễ 10, Vừa 20, Khó 30; XP của lần đạt lưu cùng lần làm, đổi cấu hình không viết lại lịch sử | `[N/A]` | `[CONFIRMED]` |
 | `BR-03` | REQ-01 | Bài được xuất bản | Mọi bài có lý thuyết tiếng Việt; mọi câu chấm được có giải thích | `[N/A]` | `[CONFIRMED]` |
 | `BR-04` | REQ-03 | Khách đăng nhập | Tiến độ khách được gộp lên tài khoản; không mất dữ liệu đã có | `[N/A]` | `[CONFIRMED]` |
-| `BR-05` | REQ-04,05 | Xuất bản | Bản chỉ được xuất bản sau khi gửi duyệt; người viết không tự duyệt bài mình; lưu dùng khoá lạc quan `rowVersion` | Quản trị (mọi quyền) `[ASSUMPTION]` | `[CONFIRMED]` (FEAT-023, chờ hoàn tất T3) |
-| `BR-06` | REQ-08,09 | Bắt đầu ván game | Server chọn từ của ván theo trình độ người học (cấp CEFR cao nhất đã mở, mặc định A1); chỉ từ đã xuất bản | Kho thiếu từ thì không bắt đầu | `[CONFIRMED]` (ADR 0004) |
-| `BR-07` | REQ-08 | Ván game hoàn thành | Thưởng XP game theo cấu hình; ván đầu tiên trong ngày thưởng thêm (mặc định 5 XP); công tắc chọn thưởng có tính vào trần ngày hay không (mặc định: ngoài trần) | Ghép chữ giữ quà gợi ý riêng | `[CONFIRMED]` (FEAT-032) |
+| `BR-05` | REQ-04,05 | Xuất bản bài | Bản nháp chỉ được xuất bản sau khi gửi duyệt; lưu, gửi duyệt, xuất bản kiểm `rowVersion`; người viết không tự duyệt bài mình (FEAT-023 R4, **chưa code**) | Quản trị được tự duyệt; quay lui bản cũ không cần duyệt | `[CONFIRMED]` (yêu cầu); phần tự duyệt chưa thực thi |
+| `BR-06` | REQ-08,09 | Bắt đầu ván game | Server chọn từ của ván theo trình độ người học (cấp cao nhất trong bài đã mở, mặc định A1); chỉ từ đã xuất bản | Thiếu từ thì lấy cấp kế trên; vẫn không đủ thì không bắt đầu | `[CONFIRMED]` (ADR 0004) |
+| `BR-07` | REQ-08 | Ván game hoàn thành | Thưởng XP game theo cấu hình, trần ngày mặc định 20; ván đầu tiên trong ngày (giờ Việt Nam) thưởng thêm mặc định 5 XP, mặc định ngoài trần | Ghép chữ giữ quà gợi ý riêng | `[CONFIRMED]` (FEAT-032) |
 | `BR-08` | REQ-09 | Đấu online | Chỉ người đã đăng nhập; đúng 2 người; không ghép trận người lạ, không chat; mỗi game có công tắc bật/tắt | `[N/A]` | `[CONFIRMED]` |
 | `BR-09` | REQ-07,12 | Hiển thị cho người học | Bộ thẻ không có cấp CEFR không hiện; một bài đứng tối đa một vị trí mỗi khoá; đổi vị trí có hiệu lực ngay | `[N/A]` | `[CONFIRMED]` (ADR 0007) |
-| `BR-10` | REQ-11 | Nhập JSON vào admin | Nội dung sai schema bị từ chối; nhập đè theo quy tắc `version` | `[TBD]` chi tiết theo FEAT-028 | `[CONFIRMED]` |
-| `BR-11` | Toàn hệ thống | Mọi game mới | Phải có cả web và mobile, trừ khi grace chỉ định khác; là phiên bản học tập của một game đã có trên thị trường | Theo chỉ định của grace | `[CONFIRMED]` (CLAUDE.md) |
+| `BR-10` | REQ-11 | Nhập nội dung vào admin | Sai schema bị từ chối; xem trước rồi nhập; nội dung nhập thành bản nháp, không tự xuất bản | Bài giống hệt, đang có nháp hoặc đã lưu trữ: từ chối. Quy tắc `version` chỉ áp cho lệnh CLI `content update` | `[CONFIRMED]` (code) |
+| `BR-11` | Toàn hệ thống | Mọi game mới | Phải có cả web và mobile, trừ khi grace chỉ định khác; là phiên bản học tập của một game đã có trên thị trường | Theo chỉ định của grace (hiện Bắn chữ chưa bật trên Android, FEAT-021 Q13) | `[CONFIRMED]` (CLAUDE.md) |
 
 ### 5.3. Vòng đời trạng thái nghiệp vụ
 | Đối tượng | Chuỗi trạng thái | Điều kiện và vai trò |
 |---|---|---|
-| Bài, từ, bộ thẻ (nội dung) | `Nháp` → `Chờ duyệt` → `Đã xuất bản` (sửa đã xuất bản tạo nháp mới) | ROLE-03 gửi duyệt; ROLE-04 xuất bản (BR-05) |
+| Bài, từ, bài thẻ (nội dung) | Bài: `draft` → `in_review` → `published` → `superseded`. Từ: `draft` → `in_review` → `published` (ẩn = về `draft`). Bài thẻ: thêm `hidden` | ROLE-03 gửi duyệt; ROLE-04 xuất bản (BR-05) |
 | Mức của một bài (mỗi học viên) | `Chưa làm` → `Đã đạt` | Đạt khi 100% ở chế độ đầy đủ; một chiều |
 | Bài (tiến độ) | `Chưa học` → `Đang học` → `Đã hoàn thành` | Theo mức đã đạt `[ASSUMPTION]` quy tắc hoàn thành bài xem SRS |
-| Phòng đấu online | `Chờ` → `Đang chơi` → `Kết thúc` (hoặc `Hết hạn`, `Bỏ`) | Chi tiết luật đấu v1.2 ở `docs/research/multiplayer-rules-v1.2.md` |
+| Phòng đấu online | Phòng: `waiting`/`ready` → `in_match`; `closed`, `expired`. Trận: `countdown` → `in_progress` → `completed`/`cancelled` | `packages/shared/src/games/duel/engine.ts`; luật ở `docs/research/multiplayer-rules-v1.2.md` |
 
 ### 5.4. Công thức tính toán & Chỉ số (`CALC-xx`)
 | Calc ID | Tên | Công thức | Đơn vị, làm tròn | REQ |
 |---|---|---|---|---|
-| `CALC-01` | Điểm một mức | số câu đúng / tổng số câu x 100 | %, làm tròn xuống số nguyên `[ASSUMPTION]` | REQ-01 |
+| `CALC-01` | Điểm một mức | số câu đúng / số câu chấm được (trừ `open`) x 100 | %, làm tròn gần nhất (`scoreOf`, `practice.ts`); đạt xét "không câu nào sai", không theo số đã làm tròn | REQ-01 |
 | `CALC-02` | XP một mức | cấu hình XP của mức (Dễ/Vừa/Khó), cộng một lần | XP nguyên | REQ-02 |
-| `CALC-03` | Chuỗi ngày học | số ngày liên tiếp có hoạt động học, tính theo ngày địa phương (UTC+7) | ngày | REQ-02 |
-| `CALC-04` | XP game | theo cấu hình game: theo ván hoặc theo mốc; cộng thưởng ván đầu ngày | XP nguyên | REQ-08 |
-| `CALC-05` | Trình độ người học (để chọn từ) | cấp CEFR cao nhất trong các bài đã mở, mặc định A1; ván lấy từ cấp nhỏ hơn hoặc bằng, khoảng 70% từ ở cấp hiện tại `[ASSUMPTION]` tỉ lệ | cấp | REQ-08 |
+| `CALC-03` | Chuỗi ngày học | số ngày liên tiếp có lượt làm bài ngữ pháp; chưa làm hôm nay thì đếm từ hôm qua; theo `tzOffsetMinutes` máy khách, mặc định UTC+7 (`computeStreak`) | ngày | REQ-02 |
+| `CALC-04` | XP game | mặc định: Ghép chữ, Tìm từ 1 XP/từ; Lật thẻ 1 XP mỗi 2 cặp (theo `pairsPerXp`), tối đa 6; Bắn chữ 1 XP/từ, tối đa 8; đấu đôi 1 XP/điểm; cắt theo trần ngày 20; cộng thưởng ván đầu ngày (`games/xp-config.ts`) | XP nguyên | REQ-08 |
+| `CALC-05` | Trình độ người học (để chọn từ) | cấp cao nhất trong các bài đã mở, mặc định A1; khoảng 70% số từ ở cấp hiện tại (`currentLevelShare = 0.7`), còn lại cấp thấp hơn | cấp | REQ-08 |
 
 Công thức chưa có: XP lặp lại 25%, mục tiêu ngày, XP tuần (FEAT-015, chưa làm).
 
@@ -298,7 +298,7 @@ Công thức chưa có: XP lặp lại 25%, mục tiêu ngày, XP tuần (FEAT-0
 ## 6. Yêu cầu Dữ liệu, Báo cáo, Thông báo & Tích hợp
 
 ### 6.1. Dữ liệu cốt lõi (`DATA-xx`)
-Mô hình kỹ thuật ở [data-model.md](data-model.md) (Prisma hiện có 36 model; tài liệu đó cần cập nhật, xem `Q-08`).
+Mô hình kỹ thuật ở [data-model.md](data-model.md) (Prisma hiện có 36 model; `schema.prisma` là nguồn đúng, xem `Q-08`).
 | Data ID | Đối tượng | Thông tin nghiệp vụ chính | Quan hệ | Nguồn | Lưu trữ / Xoá |
 |---|---|---|---|---|---|
 | `DATA-01` | Người dùng | email, tên, vai trò | 1-N với tiến độ, lượt làm | Google Login | Lưu tối thiểu; chức năng tự xoá tài khoản chưa có `[TBD]` |
@@ -312,7 +312,7 @@ Mô hình kỹ thuật ở [data-model.md](data-model.md) (Prisma hiện có 36 
 | `DATA-09` | Âm thanh và IPA | bảng IPA, mp3 mẫu, từ ví dụ | Gắn với thẻ, trang Phát âm | `content/ipa`, TTS tạo sẵn | Tệp tĩnh |
 | `DATA-10` | Nhật ký thao tác | ai, làm gì, lúc nào | N-1 người dùng | Phát sinh ở admin | Theo chính sách `[TBD]` |
 
-- **Master Data:** thang cấp độ CEFR (A1 đến C2) và chủ đề từ vựng (cấu hình được sau FEAT-038); ba khoá hệ thống; danh sách 9 quyền.
+- **Master Data:** thang cấp độ và chủ đề từ vựng (cấu hình được, FEAT-038); ba khoá hệ thống; danh sách 14 quyền.
 - **Chuyển đổi dữ liệu:** 14 bài HTML cũ đã chuyển (FEAT-006); ba giá trị `tracks` chuyển sang bảng khoá học (ADR 0007).
 
 ### 6.2. Báo cáo & Xuất dữ liệu (`RPT-xx`)
@@ -320,7 +320,7 @@ Mô hình kỹ thuật ở [data-model.md](data-model.md) (Prisma hiện có 36 
 |---|---|---|---|---|
 | `RPT-01` | Trang "Của tôi" | Học viên xem XP, chuỗi, số bài hoàn thành, lịch sử | XP, chuỗi, bài hoàn thành | Xem trực tiếp |
 | `RPT-02` | Nhật ký thao tác ở admin | ROLE-05 kiểm soát thay đổi | ai, gì, lúc nào | Xem trực tiếp |
-| `RPT-03` | Xuất bài, từ, bộ thẻ | ROLE-03,05 sao lưu | toàn bộ nội dung | Theo yêu cầu, JSON |
+| `RPT-03` | Xuất bài, bộ thẻ | ROLE-03,05 sao lưu | nội dung chọn xuất | Theo yêu cầu, JSON (kho từ chưa có xuất ở admin) |
 | `RPT-04` | Chỉ số thành công (BO-04) | grace xem sức khoẻ sản phẩm | xem mục 8.1 | **Chưa có báo cáo** `[TBD]`; hiện chỉ truy vấn DB |
 
 ### 6.3. Thông báo (`NTF-xx`)
@@ -385,7 +385,7 @@ Danh sách kiểm tay chi tiết ở [uat-checklist.md](uat-checklist.md).
 | 0. Nền tảng | monorepo, schema, API | Xong | CI xanh | Xong |
 | 1. MVP web + mobile | MOD-01, 02, 03, 04, 13 | Xong code | BAC-01, 02; mobile còn BAC-09 | Xong trừ mobile thiết bị thật |
 | 1b. Quản trị và động lực | MOD-09, XP, âm thanh, cổng đăng nhập | Xong | BAC-03, 04 | Xong |
-| 2. Từ vựng, game, IPA | MOD-05, 06, 07, 08 | Đã có trên `main`, còn tinh chỉnh | BAC-05 đến 08 | Gần xong; FEAT-038 đang làm |
+| 2. Từ vựng, game, IPA | MOD-05, 06, 07, 08 | Đã có trên `main`, còn tinh chỉnh | BAC-05 đến 08 | Gần xong; còn kiểm tay, FEAT-023 T3 |
 | 3. Giữ chân và cá nhân hoá | MOD-10, 11, 12, phần còn lại FEAT-015 | `[TBD]` chưa có ngày | BAC-11 | Chưa |
 | 4. Mở rộng | Store, nghe/nói đầy đủ, AI chấm viết, thanh toán | `[TBD]` | Quyết định riêng | Chưa lập kế hoạch |
 
@@ -405,9 +405,9 @@ Gom mọi `[TBD]` và `[ASSUMPTION]` của tài liệu này. Người phụ trá
 | `Q-08` | DATA, tài liệu | `data-model.md`, `api-overview.md`, `srs.md`, `use-cases.md`, `traceability-matrix.md` chưa có game, từ vựng, khoá học, IPA (FEAT-018 đến 038). Có viết bổ sung tiếp không? | grace | `[TBD]` | Open |
 | `Q-09` | Mục 9 | Ngoài grace, ai ký các vai Sponsor, PO, PM, Tech Lead? (có thể một người kiêm) | grace | `[TBD]` | Open |
 | `Q-10` | DATA-08, 10 | Thời hạn lưu lịch sử trận đấu và nhật ký thao tác; chức năng tự xoá tài khoản | grace | `[TBD]` | Open |
-| `Q-11` | BR-05 | Quản trị có được xuất bản bài mình tự viết không? | grace | `[TBD]` | Open |
+| `Q-11` | BR-05 | Quản trị được xuất bản bài mình viết (FEAT-023 spec R4, chốt 24/12/2026). Lưu ý code chưa chặn ai: mọi người có `lesson.publish` đều tự xuất bản được (`cms.service.ts` `publish`), việc chặn là T3 (`Q-S06`) | grace | — | Closed |
 | `Q-12` | NFR-06 | Phiên bản iOS, Android và trình duyệt tối thiểu | grace | `[TBD]` | Open |
-| `Q-13` | BP-05 | Khi server khởi động lại giữa trận đấu, trận bị huỷ hay khôi phục? | grace | `[TBD]` | Open |
+| `Q-13` | BP-05 | Server khởi động lại giữa trận: trận được nạp từ DB, người chơi có 30 giây để nối lại; quá hạn thì huỷ, không tính thua (`duel/match.service.ts` `onApplicationBootstrap`, `duel/engine.ts` `recover`) | grace | — | Closed |
 
 ### 8.4. Quản trị Rủi ro (`RSK-xx`)
 Bản chấm điểm K×T ở [risk-register.md](risk-register.md) (`R01..R18`, cần bổ sung rủi ro game và đấu online). Người phụ trách mặc định grace.
@@ -437,7 +437,7 @@ Chi tiết kỹ thuật ở `docs/adr/`.
 | `DEC-07` | 22/12/2026 | Phát âm giọng Mỹ, TTS tạo sẵn, menu nhỏ trên trang chủ (FEAT-018) | Đơn giản, không tốn chạy lúc dùng | grace |
 | `DEC-08` | 24/12/2026 | Đấu online thời gian thực bằng Socket.IO trong API (ADR 0006), game đầu là Ghép chữ | Dùng chung hạ tầng | grace |
 | `DEC-09` | 24/12/2026 | Bắn chữ: bỏ giới hạn thời gian, chơi đến hết tim (FEAT-021) | Bản thử trên iPhone | grace |
-| `DEC-10` | 24/12/2026 | Thêm cột `editor_ids`, xuất bản an toàn (FEAT-023) | Chặn bản sửa chen | grace |
+| `DEC-10` | 24/12/2026 | Duyệt bài an toàn, thêm cột `editor_ids` (FEAT-023; T1, T2 đã code, cột chưa được thêm) | Chặn bản sửa chen và tự duyệt | grace |
 | `DEC-11` | 31/12/2026 | Khoá học, nhóm, thang cấp độ cấu hình được (ADR 0007, FEAT-038) | Thêm khoá như TOEIC không sửa code | grace |
 | `DEC-12` | 31/12/2026 | Thẻ từ vựng tiếng Anh Mỹ, nguồn không buộc chia sẻ lại (FEAT-034); thưởng ván đầu ngày mặc định 5 XP (FEAT-032) | Nhất quán, tránh nghĩa vụ giấy phép | grace |
 | `DEC-13` | 21/12/2026 | Commit và mô tả PR tuyệt đối không có dòng nhắc Claude hay Anthropic | Yêu cầu của grace | grace |

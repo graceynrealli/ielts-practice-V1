@@ -45,7 +45,7 @@
 **Khung bố cục & Điều hướng**
 - **Top App Bar:** logo "IELTS Practice" bên trái (`HeaderBrand`), chip thống kê (XP, chuỗi) bên phải (`HeaderStats`); nền `game.bg`, không bóng.
 - **Bottom Navigation Bar:** menu nổi 4 tab: **Trang chủ** (`index`), **Lộ trình** (`roadmap`), **Game** (`games`), **Của tôi** (`me`) (FEAT-036). Cỡ nhãn co theo cỡ chữ hệ thống tới 1.3 lần. Badge: `[N/A]`.
-- **Khung Khởi động & Auth:** Splash `[TBD]`. **Chưa có cổng đăng nhập hay Onboarding**: app mở thẳng vào tab Trang chủ với tư cách khách; đăng nhập Google ở mục tài khoản trong tab Của tôi (`account-section.tsx`).
+- **Khung Khởi động & Auth:** Splash `[TBD]`. **Không có cổng đăng nhập hay Onboarding**: app mở thẳng vào tab Trang chủ với tư cách khách; đăng nhập Google ở tab Của tôi và tab Game (`account-section.tsx`). Tab Game yêu cầu đăng nhập mới hiện danh sách game (`app/(tabs)/games.tsx`).
 
 **Quy ước trình diễn:** Push Screen cho bài học, luyện tập, game, khoá từ; Bottom Sheet `[N/A]`; Dialog `[TBD]`; Full-screen Modal `[N/A]`.
 
@@ -57,15 +57,15 @@
 |---|---|
 | Loading | `StateView` loading; API ngủ lần đầu có thể chậm |
 | Empty | `StateView` + chữ ("Đang soạn") |
-| Error / Offline | `StateView` lỗi + thử lại; kết quả làm bài xếp hàng gửi lại (`sync-queue.ts`); **chưa có banner offline riêng** `[TBD]` |
+| Error / Offline | `StateView` lỗi + thử lại; kết quả làm bài xếp hàng gửi lại khi mở app lại hoặc có mạng (`sync-queue.ts`, `session.tsx`); **chưa có banner offline riêng** `[TBD]` |
 | Snackbar / Toast | `[TBD]` |
-| Haptic | Có hỗ trợ ở web (`haptics.ts`); mobile `[TBD]` (chưa có `expo-haptics` trong `package.json`) |
+| Haptic | Rung bằng `Vibration` của React Native: Lật thẻ (`use-memory-game.ts`), cảnh báo Bắn chữ; không dùng `expo-haptics`, không có công tắc tắt rung trong app |
 | Form & Bàn phím | Bài `fill`, `translate`, `fix`: bàn phím hệ thống; cuộn tránh bàn phím `[TBD]` kiểm tay |
 | Danh sách | Đường học dạng nốt (`path-layout`); pull-to-refresh `[TBD]` |
-| Hộp thoại xác nhận | `[TBD]` |
-| Phân quyền UI | Không có admin trên mobile; đấu online ẩn khi chưa đăng nhập hoặc game tắt (`use-duel-enabled`) |
-| Xin quyền thiết bị | Chỉ có âm thanh phát; `expo-audio` khai báo **không** xin micro (`microphonePermission: false`, `recordAudioAndroid: false`) |
-| Khác biệt iOS / Android | `[TBD]` chưa kiểm; giả định dùng chung |
+| Hộp thoại xác nhận | `Alert` khi đăng xuất còn kết quả chưa gửi; các trường hợp khác xem screens/mobile.md |
+| Phân quyền UI | Không có admin trên mobile; chưa đăng nhập thì tab Game chỉ hiện mời đăng nhập; đấu đôi ẩn khi game bị tắt (`use-duel-enabled.ts`) |
+| Xin quyền thiết bị | Không xin quyền nào lúc chạy; `expo-audio` khai báo **không** xin micro (`microphonePermission: false`, `recordAudioAndroid: false`) |
+| Khác biệt iOS / Android | Bắn chữ chỉ hiện trên iOS (`BAN_CHU.mobilePlatforms`, FEAT-021 Q13); kiểu rung khác nhau; còn lại `[TBD]` chưa kiểm |
 | Phiên đăng nhập | Token ở Secure Store (`token-store.ts`); hết phiên: về trạng thái khách `[ASSUMPTION]` |
 
 ### 1.4. Thuật ngữ & Quy ước mã định danh
@@ -77,7 +77,7 @@ Thuật ngữ theo [srs.md](srs.md) 1.4. Mã dùng thêm của mobile: `SCR-Mxx`
 - **Tổng quan:** App học ngữ pháp, từ vựng, phát âm IPA và game từ vựng cho người Việt trình độ thấp; song song với web (DEC-01).
 - **Mục tiêu:** `BO-05` dùng tốt trên điện thoại, `BO-04` giữ chân (chuỗi, XP, game), `BO-03` lộ trình rõ.
 - **Đối tượng:** ROLE-01 (khách), ROLE-02 (học viên). Không có vai trò quản trị trên mobile.
-- **Trong phạm vi:** `[CONFIRMED]` Trang chủ, Lộ trình, bài học và luyện tập, Của tôi, khoá từ vựng (giao diện cũ), 4 game một người, 3 game đấu online, phát âm IPA, đăng nhập Google, gộp khách, đồng bộ.
+- **Trong phạm vi:** `[CONFIRMED]` Trang chủ, Lộ trình, bài học và luyện tập, Của tôi, khoá từ vựng (giao diện cũ), 4 game một người (Bắn chữ chỉ iOS), 3 game đấu online, phát âm IPA, đăng nhập Google, gộp khách, đồng bộ.
 - **Ngoài phạm vi:** `[OUT OF SCOPE]` lên store (MVP), admin/CMS, push, Dark Mode, Tablet, offline-first, IAP, ngôn ngữ khác.
 - **Giả định & Ràng buộc:** `[ASSUMPTION]` chạy qua Expo Go / bản thử nội bộ (EAS, `eas.json`); mỗi game phải có cả web và mobile (BR-11); bản app cũ không được hỏng khi có loại nội dung mới (NFR tương thích).
 - **Phụ thuộc:** API (`apps/api`), Google OAuth (client Android, iOS do grace tạo: `docs/setup-google-oauth.md`), Expo/EAS, Socket.IO (đấu), `expo-audio`, `expo-speech`.
@@ -109,11 +109,11 @@ Chưa có: Splash/Onboarding/Đăng nhập riêng, Cài đặt, trang bảo trì
 |---|---|---|---|---|---|---|
 | Trang chủ | SCR-M01 | Trang chủ | Tab Root | `ielts://` | ROLE-01,02 | 2 |
 | Lộ trình | SCR-M02 | Lộ trình | Tab Root | `ielts://roadmap` `[ASSUMPTION]` | ROLE-01,02 | 1 |
-| Game | SCR-M03 | Danh sách game | Tab Root | `[TBD]` | ROLE-01,02 | 2 |
+| Game | SCR-M03 | Danh sách game | Tab Root | `[TBD]` | ROLE-02 (khách chỉ thấy mời đăng nhập) | 2 |
 | Của tôi | SCR-M04 | Của tôi | Tab Root | `[TBD]` | ROLE-01,02 | 1 |
 | MOD-02 | SCR-M05..07 | Lý thuyết, chọn mức, làm bài | Push | `lessons/[slug]` | ROLE-01,02 | 1 |
 | MOD-05 | SCR-M08, 09 | Bộ thẻ; bài thẻ | Push | `course/...` | ROLE-01,02 | 2 |
-| MOD-06 | SCR-M10..13 | Lật thẻ, Ghép chữ, Tìm từ, Bắn chữ | Push | `games/*` | ROLE-01,02 | 2 |
+| MOD-06 | SCR-M10..13 | Lật thẻ, Ghép chữ, Tìm từ, Bắn chữ | Push | `games/*` | ROLE-02 | 2 |
 | MOD-07 | SCR-M14..16 | Đấu Lật thẻ, Ghép chữ, Tìm từ | Push | `games/*-duel` | ROLE-02 | 2 |
 | MOD-08 | SCR-M17 | Phát âm | Push | `phat-am` | ROLE-01,02 | 2 |
 | Hệ thống | SCR-M18 | Nguồn dữ liệu | Push | `data-sources` | ROLE-01,02 | 2 |
@@ -133,13 +133,14 @@ flowchart LR
 ### 4.1. Danh mục vai trò
 | Role | Tên | Mô tả | Phạm vi | Giới hạn |
 |---|---|---|---|---|
-| ROLE-01 | Khách | Mở app chưa đăng nhập | Dữ liệu trên máy | Không đấu online, không đồng bộ |
+| ROLE-01 | Khách | Mở app chưa đăng nhập | Dữ liệu trên máy | Không chơi game, không đấu online, không đồng bộ, không nhận XP khoá từ |
 | ROLE-02 | Học viên | Đã đăng nhập Google | Tài khoản | Không admin |
 
 ### 4.2. Ma trận phân quyền
 | Function / Màn | ROLE-01 | ROLE-02 | Ghi chú |
 |---|---|---|---|
-| Lộ trình, bài, luyện tập, khoá từ, game một người, IPA | C/R | C/R | Khách lưu trên máy |
+| Lộ trình, bài, luyện tập, khoá từ, IPA | C/R | C/R | Khách lưu trên máy |
+| Game một người | – | C/R | Tab Game yêu cầu đăng nhập; API game cần token |
 | Đồng bộ tiến độ lên server | – | C | Hàng đợi gửi lại |
 | Đấu online (FR-110) | – | C | Phải đăng nhập |
 | Sửa nội dung, cấu hình | – | – | `[N/A]` (chỉ web admin) |
@@ -154,8 +155,8 @@ flowchart LR
 | **OS & thiết bị** | iOS, Android (Expo, phiên bản SDK theo `apps/mobile/package.json`); phiên bản tối thiểu `[TBD]` (`Q-M01`); iPad không hỗ trợ |
 | **App Lifecycle & Phiên** | Token ở Secure Store; hành vi Background/Foreground/Kill `[TBD]`; khoá lại bằng sinh trắc `[N/A]`; thu hồi phiên khi `/auth/logout` hoặc refresh thất bại |
 | **Vòng đời Xác thực** | Guest Mode có sẵn (mở là dùng, đáp ứng Apple 5.1.1); Google Login qua `expo-auth-session` + `expo-web-browser`; Sign in with Apple `[TBD]` (`Q-M02`: cần nếu có đăng nhập xã hội khi lên iOS store); OTP `[N/A]`; Invite link: mời đấu `[TBD]` |
-| **Mức offline** | **Level 2 rút gọn**: tiến độ và kết quả làm bài lưu trên máy (`local-store`), kết quả đã đăng nhập xếp hàng `ielts-sync-queue-v1` và gửi lại khi có mạng; **không** có cache đọc bài offline đầy đủ và **không** có mốc "cập nhật lúc" (`[TBD]` nếu muốn đạt Level 2 chuẩn) |
-| **Deep Link** | Scheme `ielts://` (Expo Router); Universal Link `[TBD]`; link mời đấu `[OUT OF SCOPE]` (FEAT-024) |
+| **Mức offline** | **Level 2 rút gọn**: tiến độ và kết quả làm bài lưu trên máy (`local-store`), kết quả đã đăng nhập xếp hàng `ielts-sync-queue-v1` và gửi lại khi có mạng; XP cấu hình được nhớ lại; **không** có cache đọc bài offline đầy đủ và **không** có mốc "cập nhật lúc" (`[TBD]`) |
+| **Deep Link** | Scheme `ielts://` (Expo Router); Universal Link `[TBD]`. Mời đấu: chia sẻ tin nhắn chứa mã phòng (và link web nếu đặt `EXPO_PUBLIC_WEB_URL`), dán lại để vào (`components/games/duel/invite.ts`); chưa có deep link mở thẳng app |
 | **Cập nhật & Bảo trì** | Force/Soft Update, OTA, Maintenance Mode: **chưa có**; cần vì API giữ tương thích lùi (`Q-M03`) |
 | **Tuân thủ Store** | Chưa lên store. Cần trước khi lên: xoá tài khoản trong app (FR-83, chưa có), Sign in with Apple, `/privacy` hoàn chỉnh; `usesNonExemptEncryption: false` đã khai |
 | **Upload Media** | `[N/A]` |
@@ -170,7 +171,7 @@ flowchart LR
 | Vị trí | `[N/A]` | Không dùng | — | — |
 | Sinh trắc | `[N/A]` | Không dùng | — | — |
 | Micro | **Không xin** (tắt rõ trong `app.json`) | Không ghi âm (nghe/nói ngoài phạm vi) | — | — |
-| Phát âm thanh | Không cần quyền | Hiệu ứng, IPA (`expo-audio`), đọc (`expo-speech`) | Bài, game, SCR-M17 | Im lặng nếu tắt hệ thống |
+| Phát âm thanh | Không cần quyền | Âm IPA (`expo-audio`), đọc từ (`expo-speech`); **không có âm hiệu ứng** | Bài thẻ, game, SCR-M17 | Im lặng nếu tắt âm hệ thống |
 
 ---
 
@@ -181,16 +182,16 @@ Nội dung `FR` theo [srs.md](srs.md). Bảng dưới là **trạng thái trên 
 
 | Module / FR | Web | Mobile | Khác biệt / Ghi chú |
 |---|---|---|---|
-| MOD-01 FR-01..04 Lộ trình, Học tiếp | Có | Có | Đường nốt (`path-node`), 3 tab khoá |
+| MOD-01 FR-01..04 Lộ trình, Học tiếp | Có | Có | Đường nốt (`path-node`), 3 tab khoá; trình độ rỗng hiện "Đang soạn" |
 | MOD-01 FR-06 Trang chủ + menu mới | Có | Có (FEAT-036) | Menu nổi 4 tab |
 | MOD-01 FR-07 (FEAT-025, 026) | Có | `[N/A]` | Chỉ web |
 | MOD-02 FR-20..39a Bài và luyện tập | Có | Có | Chấm bằng `packages/shared` (`check-answer.ts`); giao diện riêng |
 | MOD-03 FR-40..48 XP, chuỗi, Của tôi | Có | Có | Một màn Của tôi (web tách 4 trang) |
-| MOD-03 FR-49, FR-80..82 Âm thanh, Cài đặt | Có | **Chưa** (FR-59) | Mobile chưa có `/settings`, công tắc âm thanh, mục tiêu ngày |
+| MOD-03 FR-49, FR-80..82 Âm thanh, Cài đặt | FR-80..82 có; FR-49 chưa | **Chưa** (FR-59) | Mobile không có `/settings`, âm hiệu ứng, công tắc âm thanh/rung; chuyển động theo hệ thống (`use-reduce-motion.ts`) |
 | MOD-04 FR-50 Cổng đăng nhập | Có | **Không áp dụng theo thiết kế** hiện tại | Mobile mở thẳng như khách (FR-59 nói chưa có cổng) `[TBD]` quyết định giữ hay thêm (`Q-M04`) |
 | MOD-04 FR-51, 55, 56 Google, gộp, lưu kết quả | Có | Có (FR-58) | Chưa thử thiết bị thật |
-| MOD-05 FR-90..92 Khoá từ vựng | Có (giao diện mới, FEAT-035) | Một phần | Mobile giữ giao diện cũ; thấy bộ A1 đã gộp (FR-95 chưa) |
-| MOD-06 FR-100..107 Game một người | Có | Có `[ASSUMPTION]` | `use-memory-game.ts`, `word-search.ts`; cả 4 game |
+| MOD-05 FR-90..92 Khoá từ vựng | Có (giao diện mới, FEAT-035) | Một phần | Mobile giữ giao diện cũ; khách học được, tiến độ chỉ trên máy (`ielts.course.v1`), không XP, **không gộp khi đăng nhập** |
+| MOD-06 FR-100..107 Game một người | Có | Có trên iOS; Android thiếu Bắn chữ | Cần đăng nhập; chưa thử máy thật |
 | MOD-07 FR-110..115 Đấu online | Có | Có | `duel-socket.ts`, `use-duel-session.ts`, `use-duel-enabled.ts`; kiểm tay 2 thiết bị `[TBD]` |
 | MOD-08 FR-120..122 IPA | Có | Có | `ipa-audio.ts`, `use-ipa-playback.ts` |
 | MOD-09 CMS, admin | Có | `[N/A]` | Không có admin trên mobile |
@@ -199,12 +200,12 @@ Nội dung `FR` theo [srs.md](srs.md). Bảng dưới là **trạng thái trên 
 ### 6.1. Luồng riêng của mobile: đồng bộ nền (SYNC)
 | ID | Loại | Mô tả | Trigger | Xử lý lỗi |
 |---|---|---|---|---|
-| SYNC-01 | Sync | Hàng đợi kết quả: mỗi job có `clientAttemptId` (server bỏ qua trùng); job kèm `progress` nếu đạt | Sau mỗi lần làm bài, khi mở app, khi có mạng | Lỗi mạng/401/408/429: giữ lại thử sau; 4xx khác: bỏ (`dropped`) |
-| SYNC-02 | Merge | Gộp tiến độ khách khi đăng nhập (`merge-guest.ts`) | Đăng nhập Google | Giữ mức cao hơn (BR-04) |
-| SYNC-03 | Cache | XP cấu hình `xp-config.ts`, tiến độ `use-progress.ts` | Mở app | `[TBD]` hết hạn cache |
+| SYNC-01 | Sync | Hàng đợi kết quả bài ngữ pháp: mỗi job có `clientAttemptId` (server bỏ qua trùng); job kèm `progress` nếu đạt | Sau mỗi lần làm bài, khi mở app/về foreground, khi có mạng | Lỗi mạng/5xx/401/408/429: giữ lại thử sau; 4xx khác: bỏ (`dropped`) |
+| SYNC-02 | Merge | Gộp tiến độ khách khi đăng nhập (`merge-guest.ts`), tối đa 50 lượt làm gần nhất; không gồm tiến độ khoá từ | Đăng nhập Google | Giữ mức cao hơn (BR-04); lỗi thì giữ dữ liệu, thử lại |
+| SYNC-03 | Cache | XP cấu hình (`xp-config.ts`, `ielts-xp-config-v1`), XP gần nhất (`ielts-xp-last-v1`) | Mở app | Lỗi thì dùng bản nhớ, không có thì mặc định 10/20/30; không có hạn cache |
 
 ### 6.2. Đặc tả màn hình (6.5.x)
-Chưa đặc tả từng màn theo A–F cho mobile (`Q-M05`). Đã có sẵn tiêu chí của web cho nội dung giống nhau (srs.md 6.12). Điểm riêng của mobile cần kiểm tay khi làm: Safe Area (menu nổi cách đáy 8 cộng inset), bàn phím che ô trả lời, cử chỉ chạm từ và sắp xếp (`order`), Bắn chữ (chạm ngắm), phản hồi cỡ chữ hệ thống lớn (menu co tối đa 1.3).
+Đặc tả từng màn: [screens/mobile.md](screens/mobile.md). Điểm riêng của mobile cần kiểm tay: Safe Area (menu nổi cách đáy 8 cộng inset), bàn phím che ô trả lời, cử chỉ chạm từ và sắp xếp (`order`), Bắn chữ (chạm ngắm), cỡ chữ hệ thống lớn (menu co tối đa 1.3).
 
 ---
 
@@ -216,12 +217,12 @@ Thực thể và API dùng chung với web ([srs.md](srs.md) 7, 9). Lưu trên m
 |---|---|---|---|
 | Token (access/refresh) | Phiên Google | Secure Store (`token-store.ts`) | Xoá khi đăng xuất |
 | `ielts-sync-queue-v1` | Kết quả chờ gửi | `storage.ts` (key-value) | Xoá khi server xác nhận hoặc bị từ chối vĩnh viễn |
-| Tiến độ khách, XP, chuỗi | Theo cùng luật web (`local-store.ts`) | key-value | Gộp lên tài khoản khi đăng nhập; xoá/ghi đè theo `logout-flow.ts` |
-| Tiến độ bộ thẻ | `course-progress.ts` | key-value | `[TBD]` |
-Dọn dữ liệu nhạy cảm khi đăng xuất/đổi tài khoản: có `logout-flow.ts`; phạm vi xoá `[TBD]` kiểm tay (`Q-M06`).
+| Tiến độ khách, XP, chuỗi | Theo cùng luật web (`local-store.ts`, `ielts-guest-v1`, tối đa 100 lượt làm) | key-value | Gộp lên tài khoản khi đăng nhập; xoá khi đăng xuất |
+| Tiến độ bộ thẻ của khách | `ielts.course.v1` (`course-progress.ts`) | key-value | Không gộp, không xoá khi đăng xuất |
+Đăng xuất (`logout-flow.ts`, `clearDeviceData`): gửi nốt hàng đợi (hỏi nếu còn), thu hồi phiên, xoá token và hồ sơ, `ielts-guest-v1`, `ielts-sync-queue-v1`, `ielts-sync-owner-v1`, `ielts-xp-last-v1`. Còn lại trên máy: `ielts.course.v1`, `ielts-xp-config-v1`.
 
 ## 8. Business Rules, Messages & Calculations
-Dùng nguyên `BR-01..11`, `BR-101..103` và `CALC` ở [brd.md](brd.md) 5.4 và [srs.md](srs.md) 8.1. Riêng mobile: chống gửi trùng bằng `clientAttemptId` (BR-103); chuỗi ngày tính theo múi giờ máy (`week.ts`, `tzOffsetMinutes`). Catalog thông báo: `[TBD]` (mobile dùng chữ trong component, chưa gom; `Q-S04`).
+Dùng nguyên `BR-01..11`, `BR-101..103` và `CALC` ở [brd.md](brd.md) 5.4 và [srs.md](srs.md) 8.1. Riêng mobile: chống gửi trùng bằng `clientAttemptId` (BR-103); chuỗi ngày tính theo múi giờ máy (`week.ts`, `tzOffsetMinutes`). Catalog thông báo: xem srs.md 8.2 cho chữ web; mobile viết chữ trong component và `lib/` (ví dụ `save-result.ts`, `merge-guest.ts`), chưa gom.
 
 ## 9. Integration, API & Push
 - API: dùng chung `packages/shared` client; Bearer token; không qua BFF. Các nhóm API như `API-01..07` ở srs.md; mobile không gọi `/admin/*`.
@@ -236,7 +237,7 @@ SYNC-01..03 ở mục 6.1. Không có JOB, MIG trên máy.
 |---|---|---|
 | **Performance** | Cold start, fps, dung lượng bộ cài `[TBD]` chưa đo (chưa chạy máy thật) | `[TBD]` |
 | **Offline & Network** | Mất mạng: vẫn học và làm bài, kết quả xếp hàng; chưa có banner offline, timeout, retry backoff `[TBD]` | Một phần |
-| **Battery & Storage** | Không tác vụ nền; dọn cache tự động `[TBD]` | `[ASSUMPTION]` |
+| **Battery & Storage** | Không tác vụ nền; không có dọn cache tự động | `[ASSUMPTION]` |
 | **Security** | TLS; token ở Secure Store; chống chụp màn hình, SSL pinning, phát hiện Root/Jailbreak `[OUT OF SCOPE]`; dọn dữ liệu khi đăng xuất (`logout-flow`) | Có / `[TBD]` |
 | **Compatibility** | Phone portrait từ 360 px; iOS, Android phiên bản tối thiểu `[TBD]` | `[TBD]` |
 | **UX / Accessibility** | Vùng chạm ≥ 48; cỡ chữ hệ thống (menu co tới 1.3); `use-reduce-motion`; Dark Mode không | Có `[ASSUMPTION]` chưa audit |
@@ -252,8 +253,8 @@ AC của web (srs.md 12) áp dụng cho phần chung. AC riêng mobile:
 | AC-M02 | FR-55, SYNC-02 | Happy | Khách có tiến độ | Đăng nhập Google | Tiến độ gộp lên tài khoản, không mất |
 | AC-M03 | SYNC-01 | Offline | Đã đăng nhập, mất mạng | Hoàn tất mức | Kết quả vào hàng đợi; có mạng thì gửi, không cộng XP hai lần |
 | AC-M04 | SYNC-01 | Validation | Job bị server từ chối 4xx | Gửi lại | Job bị bỏ, không lặp vô hạn |
-| AC-M05 | FR-110 | Permission | Khách | Mở game đấu | Không cho đấu, mời đăng nhập |
-| AC-M06 | FR-112 | Edge | Game đấu bị tắt | Mở danh sách game | Không hiện chế độ đấu đó |
+| AC-M05 | FR-110 | Permission | Khách | Mở tab Game | Không hiện danh sách game, mời đăng nhập |
+| AC-M06 | FR-112 | Edge | Game đấu bị tắt ở server | Mở màn game | Không hiện lối vào đấu đôi của game đó |
 | AC-M07 | Tab | Edge | Cỡ chữ hệ thống lớn | Xem menu | Nhãn không bị cắt (co tối đa 1.3) |
 | AC-M08 | FR-107 | Happy | Mỗi game | Chơi hết một ván trên thiết bị thật | Hoàn tất, nhận XP (**chưa kiểm**) |
 | AC-M09 | FR-120 | Happy | Mở IPA | Bấm một âm | Nghe đúng âm mẫu |
@@ -269,7 +270,7 @@ Theo [srs.md](srs.md) 13.1. Phần chỉ mobile: BO-05 → FR-58, 59, 107 → SY
 | Q-M03 | 9 | Chính sách Force Update và thời gian hỗ trợ bản app cũ? | grace | `[TBD]` | Open |
 | Q-M04 | 1.3 | Mobile giữ "mở thẳng như khách" hay thêm cổng đăng nhập như web (FEAT-015)? | grace | `[TBD]` | Open |
 | Q-M05 | 6.2 | Viết đặc tả từng màn A–F cho mobile? | grace | `[TBD]` | Open |
-| Q-M06 | 7 | Đăng xuất xoá những gì trên máy? | dev | `[TBD]` | Open |
+| Q-M06 | 7 | Đăng xuất xoá token, dữ liệu khách, hàng đợi, XP nhớ; không xoá `ielts.course.v1` (`apps/mobile/lib/logout-flow.ts`, `merge-guest.ts`) | dev | — | Closed |
 | Q-M07 | Tổng | Khi nào kiểm tay trên máy thật (T009-12)? Đây là điều kiện để các mục "Có" thành "đã kiểm" | grace | `[TBD]` | Open |
 ### 13.3. Nhật ký quyết định
 | DEC | Ngày | Quyết định | Lý do | Người chốt |
