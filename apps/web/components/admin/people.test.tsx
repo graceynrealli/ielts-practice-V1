@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { ValidationFailed } from "../../lib/admin-api";
 import { People } from "./people";
 
 const users = vi.fn();
@@ -9,6 +10,11 @@ const setUserRoles = vi.fn();
 vi.mock("../../lib/admin-api", () => ({
   adminApi: { users: (q: unknown) => users(q), roles: () => roles(), setUserRoles: (id: string, r: string[]) => setUserRoles(id, r) },
   Conflict: class extends Error {},
+  ValidationFailed: class extends Error {
+    constructor(readonly errors: { path: string; message: string }[]) {
+      super("x");
+    }
+  },
 }));
 
 const ROLES = [
@@ -90,5 +96,30 @@ describe("People", () => {
     render(<People />);
     fireEvent.click(await screen.findByRole("button", { name: "Xoá bộ lọc" }));
     expect(await screen.findByRole("cell", { name: "linh@example.com" })).toBeTruthy();
+  });
+
+  it("shows the server's words when it refuses the roles", async () => {
+    setUserRoles.mockRejectedValue(new ValidationFailed([{ path: "roleIds", message: "Bạn không thể gán quyền mà bạn không có" }]));
+    await open();
+    fireEvent.click(screen.getByRole("button", { name: "Đổi vai trò của Linh" }));
+    fireEvent.click(screen.getByRole("button", { name: "Lưu" }));
+    expect((await screen.findByRole("alert")).textContent).toBe("Bạn không thể gán quyền mà bạn không có");
+  });
+
+  it("says which permission is missing when the role list is refused", async () => {
+    roles.mockRejectedValue(new Error("403"));
+    await open();
+    fireEvent.click(screen.getByRole("button", { name: "Đổi vai trò của Linh" }));
+    const panel = screen.getByRole("group", { name: "Vai trò của Linh" });
+    expect(within(panel).getByText(/cần thêm quyền “Vai trò & quyền”/)).toBeTruthy();
+    expect(within(panel).queryByRole("link")).toBeNull();
+  });
+
+  it("shows why the server forbade the change", async () => {
+    setUserRoles.mockRejectedValue(Object.assign(new Error("403"), { reason: "Chỉ Quản trị mới được giao vai trò Quản trị" }));
+    await open();
+    fireEvent.click(screen.getByRole("button", { name: "Đổi vai trò của Linh" }));
+    fireEvent.click(screen.getByRole("button", { name: "Lưu" }));
+    expect((await screen.findByRole("alert")).textContent).toBe("Chỉ Quản trị mới được giao vai trò Quản trị");
   });
 });

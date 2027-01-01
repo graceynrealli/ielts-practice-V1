@@ -66,4 +66,12 @@ describe("Roles", () => {
     expect(box(`Soạn bài: ${PERMISSION_LABEL["lesson.submit"]}`).checked).toBe(false);
     expect(screen.queryByRole("button", { name: "Lưu quyền" })).toBeNull();
   });
+
+  it("shows why the server forbade a role change", async () => {
+    updateRole.mockRejectedValue(Object.assign(new Error("403"), { reason: "Bạn không thể cấp hoặc sửa quyền mà mình không có" }));
+    await open();
+    fireEvent.click(box(`Soạn bài: ${PERMISSION_LABEL["lesson.submit"]}`));
+    fireEvent.click(screen.getByRole("button", { name: "Lưu quyền" }));
+    expect((await screen.findByRole("alert")).textContent).toBe("Bạn không thể cấp hoặc sửa quyền mà mình không có");
+  });
 });

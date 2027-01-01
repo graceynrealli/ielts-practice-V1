@@ -23,6 +23,8 @@ export const useLoad = <T,>(load: () => Promise<T>) => {
 /** What to tell the person when a save fails: the API's own words when it sent some. */
 export const errorText = (error: unknown): string => {
   if (error instanceof ValidationFailed) return error.errors.map((e) => e.message).join(". ");
+  // A 403 that says why carries `reason`.
+  if (typeof error === "object" && error !== null && "reason" in error && typeof error.reason === "string") return error.reason;
   if (!(error instanceof Conflict)) return "Không lưu được. Thử lại.";
   const count = (error.body as { unitCount?: unknown } | null)?.unitCount;
   return typeof count === "number" ? `${error.message} (${count} bài)` : error.message;

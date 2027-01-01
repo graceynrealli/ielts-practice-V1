@@ -1,7 +1,7 @@
 "use client";
 
 import { DIFFICULTY_LABEL, type Exercise } from "@ielts/shared";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import {
   blankItem, changeExerciseType, DIFFICULTY_OPTIONS, EXERCISE_TYPES, move, removeAt, replaceAt, without, type ExerciseType, type Item,
 } from "../../lib/lesson-draft";
@@ -9,23 +9,27 @@ import { BlockTools, Card, Field, FieldErrors, FieldScope, StringList, WordPicke
 
 type ItemProps<T extends ExerciseType> = { item: Item<T>; onChange: (item: Item<T>) => void };
 
-const ChoiceItem = ({ item, onChange }: ItemProps<"choice">) => (
-  <>
-    <Field name="prompt" label="Câu hỏi" value={item.prompt} onChange={(prompt) => onChange({ ...item, prompt })} multiline />
-    <StringList name="options" label="Lựa chọn" values={item.options} min={2} onChange={(options) => onChange({ ...item, options, answer: Math.min(item.answer, options.length - 1) })} />
-    <fieldset className="adm-list">
-      <legend>Đáp án đúng</legend>
-      {item.options.map((o, i) => (
-        <label key={i} className="adm-check">
-          <input type="radio" name={`ans-${item.prompt}-${item.options.length}`} checked={item.answer === i} onChange={() => onChange({ ...item, answer: i })} />
-          {o || `Lựa chọn ${i + 1}`}
-        </label>
-      ))}
-      <FieldErrors name="answer" />
-    </fieldset>
-    <Field name="explanation" label="Giải thích" value={item.explanation} onChange={(explanation) => onChange({ ...item, explanation })} multiline />
-  </>
-);
+const ChoiceItem = ({ item, onChange }: ItemProps<"choice">) => {
+  // One radio group per question card: the text of two questions can be the same.
+  const group = useId();
+  return (
+    <>
+      <Field name="prompt" label="Câu hỏi" value={item.prompt} onChange={(prompt) => onChange({ ...item, prompt })} multiline />
+      <StringList name="options" label="Lựa chọn" values={item.options} min={2} onChange={(options) => onChange({ ...item, options, answer: Math.min(item.answer, options.length - 1) })} />
+      <fieldset className="adm-list">
+        <legend>Đáp án đúng</legend>
+        {item.options.map((o, i) => (
+          <label key={i} className="adm-check">
+            <input type="radio" name={group} checked={item.answer === i} onChange={() => onChange({ ...item, answer: i })} />
+            {o || `Lựa chọn ${i + 1}`}
+          </label>
+        ))}
+        <FieldErrors name="answer" />
+      </fieldset>
+      <Field name="explanation" label="Giải thích" value={item.explanation} onChange={(explanation) => onChange({ ...item, explanation })} multiline />
+    </>
+  );
+};
 
 const FillItem = ({ item, onChange }: ItemProps<"fill">) => (
   <>
