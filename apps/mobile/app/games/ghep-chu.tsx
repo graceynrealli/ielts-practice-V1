@@ -1,5 +1,5 @@
 import { GHEPCHU_RULES, isPermanentSendError, type GhepChuProgress, type GhepChuRound, type RoundResult } from "@ielts/shared";
-import { useRouter } from "expo-router";
+import { Stack, useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -38,6 +38,7 @@ export default function GhepChuRoute() {
   const [size, setSize] = useState<Size>(GHEPCHU_RULES.sizes[0]);
   const [notice, setNotice] = useState<string | null>(null);
   const [sheet, setSheet] = useState(false);
+  const [running, setRunning] = useState(false);
   /** The size and topic picked on the map, for "Ván mới". */
   const picked = useRef<Choice>({});
   const exit = useCallback(() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/games")), [router]);
@@ -133,7 +134,7 @@ export default function GhepChuRoute() {
       );
     }
     if (phase.kind === "playing") {
-      return <PlayScreen key={phase.round.roundId} round={phase.round} onExit={() => void openMap()} onFinish={(ms) => finish(phase.round, phase.isReview, ms)} />;
+      return <PlayScreen key={phase.round.roundId} round={phase.round} onExit={() => void openMap()} onFinish={(ms) => finish(phase.round, phase.isReview, ms)} onRunningChange={setRunning} />;
     }
     if (phase.kind === "result") {
       return (
@@ -179,7 +180,13 @@ export default function GhepChuRoute() {
     );
   };
 
-  return <SafeAreaView style={styles.safe}>{body()}</SafeAreaView>;
+  return (
+    <SafeAreaView style={styles.safe}>
+      {/* A drag near the edge must not leave the ván. */}
+      <Stack.Screen options={{ gestureEnabled: !running }} />
+      {body()}
+    </SafeAreaView>
+  );
 }
 
 const styles = StyleSheet.create({

@@ -2,6 +2,7 @@ import { DEFAULT_MEMORY_STYLE, MEMORY_RULES, bonusLine, memoryCellSize, memoryRe
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import { useMemoryGame } from "../../lib/use-memory-game";
+import { useRunGuard } from "../../lib/use-run-guard";
 import { GameButton } from "../practice/game-button";
 import { Mascot, type Mood } from "../practice/mascot";
 import { Text } from "../text";
@@ -24,13 +25,14 @@ const buddy = (s: MemoryGameState): { mood: Mood; text: string } => {
   return { mood: "happy", text: "Lật hai thẻ: một từ, một nghĩa." };
 };
 
-export function MemoryGame({ boards, look = DEFAULT_MEMORY_STYLE, onFinish, onExit, duel }: { boards: MemoryCard[][]; look?: MemoryStyle; onFinish: (end: MemoryGameState) => void; onExit: () => void; duel?: ReactNode }) {
+export function MemoryGame({ boards, look = DEFAULT_MEMORY_STYLE, onFinish, onExit, onRunningChange, duel }: { boards: MemoryCard[][]; look?: MemoryStyle; onFinish: (end: MemoryGameState) => void; onExit: () => void; onRunningChange?: (running: boolean) => void; duel?: ReactNode }) {
   const { state, started, paused, start, pause, resume, flip } = useMemoryGame(boards);
   const sent = useRef(false);
   // A first guess until the board area has been measured.
   const window = useWindowDimensions();
   const [space, setSpace] = useState({ width: window.width - 2 * SIDE, height: window.height - CHROME_HEIGHT });
   const over = state.phase === "over";
+  useRunGuard(started && !over, paused ? resume : pause, onRunningChange);
 
   useEffect(() => {
     if (!over || sent.current) return;

@@ -49,6 +49,7 @@ export default function PracticeLevelScreen() {
   /** XP of the run on screen: null while saving. A newer run replaces an older answer that arrives late. */
   const [xp, setXp] = useState<XpReceipt | null>(null);
   const runId = useRef(0);
+  const [running, setRunning] = useState(false);
   const onStart = useCallback(() => {
     if (lessonId) void markStarted(lessonId);
   }, [markStarted, lessonId]);
@@ -73,7 +74,7 @@ export default function PracticeLevelScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: game.bg }} edges={ready ? ["top", "left", "right", "bottom"] : ["left", "right", "bottom"]}>
-      <Stack.Screen options={{ headerShown: !ready, title, headerBackTitle: "Chọn mức" }} />
+      <Stack.Screen options={{ headerShown: !ready, title, headerBackTitle: "Chọn mức", gestureEnabled: !running }} />
       {state.status === "loading" && <ScrollView><LoadingView label="Đang tải bài tập..." /></ScrollView>}
       {state.status === "error" && <ScrollView><ErrorView message="Không tải được bài tập." onRetry={retry} /></ScrollView>}
       {state.status === "ready" && !data && <ScrollView><MessageView title="Không tìm thấy bài học." /></ScrollView>}
@@ -92,6 +93,7 @@ export default function PracticeLevelScreen() {
           xp={xp}
           onStart={onStart}
           onFinish={onFinish}
+          onRunningChange={setRunning}
           hasNext={data.nextSlug !== null}
           onNext={() => {
             if (!data.nextSlug) return;
