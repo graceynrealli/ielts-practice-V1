@@ -70,4 +70,13 @@ describe("dealing Tìm từ", () => {
     expect(wordSearchDealer.canDeal(words(["cat", "dog", "breakfast", "ox"]))).toBe(false);
   });
 
+  it("never hides a phrase, a hyphen or an apostrophe (FEAT-038 R10)", () => {
+    const odd = ["a lot", "x-ray", "o'er"];
+    expect(wordSearchDealer.canDeal(words(["bread", "apple", ...odd]))).toBe(false);
+    // "ear" shuts the others out when picked first, so some seeds take the surest words instead.
+    const pool = words(["bear", "near", "pear", "ear", ...odd]);
+    for (let seed = 0; seed < 100; seed += 1) {
+      expect(wordSearchDealer.deal(input({ pool, seed })).words.map((w) => w.word).sort()).toEqual(["bear", "near", "pear"]);
+    }
+  });
 });

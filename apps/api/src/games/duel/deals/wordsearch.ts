@@ -1,15 +1,12 @@
 import { ConflictException } from "@nestjs/common";
 import {
-  WORDSEARCH_DUEL_RULES, WORD_SEARCH_LEVELS, buildWordSearch, createRng, dropOverlapping,
+  WORDSEARCH_DUEL_RULES, WORD_SEARCH_LEVELS, buildWordSearch, createRng, dropOverlapping, isSpellable,
   type GameWord, type Placement, type WordSearchCell, type WordSearchDeal, type WordSearchDuelWord,
 } from "@ielts/shared";
 import { pickSearchWords } from "../../word-search-deal";
 import { lowerLevel, type DealInput, type DuelDealer } from "./types";
 
 const GRID_BUILD_ATTEMPTS = 60;
-/** The shortest word the pickers take. */
-const MIN_LENGTH = 3;
-
 const endOf = ({ word, row, col, dRow, dCol }: Placement): WordSearchCell => [row + dRow * (word.length - 1), col + dCol * (word.length - 1)];
 
 const hidden = ({ id, word, meaningVi }: GameWord, placements: readonly Placement[]): WordSearchDuelWord => {
@@ -25,7 +22,7 @@ const hidden = ({ id, word, meaningVi }: GameWord, placements: readonly Placemen
 const surestWords = (pool: readonly GameWord[]): GameWord[] =>
   dropOverlapping(
     pool
-      .filter(({ word }) => word.length >= MIN_LENGTH && word.length <= WORD_SEARCH_LEVELS.easy.size)
+      .filter(({ word }) => isSpellable(word) && word.length <= WORD_SEARCH_LEVELS.easy.size)
       .sort((a, b) => b.word.length - a.word.length || a.word.localeCompare(b.word)),
   );
 
