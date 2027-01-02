@@ -156,6 +156,8 @@ model LessonVersion {
   content     Json
   rowVersion  Int       @default(0) @map("row_version")
   authorId    String?   @map("author_id")
+  /// Everyone who wrote this version's content; they may not publish it (FEAT-023 R4).
+  editorIds   String[]  @default([]) @map("editor_ids")
   createdAt   DateTime  @default(now()) @map("created_at")
   updatedAt   DateTime  @default(now()) @map("updated_at")
   publishedAt DateTime? @map("published_at")

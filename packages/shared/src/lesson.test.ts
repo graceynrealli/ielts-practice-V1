@@ -258,3 +258,34 @@ describe("audio ids used by lessons", () => {
     expect(missing).toEqual([]);
   });
 });
+
+describe("validation messages shown to the author", () => {
+  const messages = (input: unknown): string[] => {
+    const result = lessonSchema.safeParse(input);
+    return result.success ? [] : result.error.issues.map((i) => i.message);
+  };
+  const english = /\b(must|required|string|array|number|expected|invalid|every|received)\b/i;
+
+  it.each([
+    ["an empty object", {}],
+    ["wrong types and empty values", {
+      id: "Bad Id", slug: "", title: "", level: "Z9", order: -1, version: 1.5, tracks: [],
+      sections: [{ type: "nope" }], exercises: "x",
+    }],
+    ["broken items", {
+      id: "a1-00-x", slug: "x", title: "x", level: "A1", order: 1, version: 1,
+      sections: [{ type: "table", headers: ["a", "b"], rows: [["1"]] }, { type: "pronunciation", items: [{ word: "", ipa: "!", audio: "x" }] }],
+      exercises: [
+        { type: "choice", difficulty: "x", title: "", instruction: "i", items: [{ prompt: "", options: ["a"], answer: -1, explanation: "" }] },
+        { type: "choice", difficulty: "easy", title: "t", instruction: "i", items: [{ prompt: "p", options: ["a", "b"], answer: 5, explanation: "e" }] },
+        { type: "tap", difficulty: "easy", title: "t", instruction: "i", items: [{ sentence: "a", answerIndex: 9, explanation: "e" }] },
+        { type: "fix", difficulty: "easy", title: "t", instruction: "i", items: [{ sentence: "a b", wrongIndex: 9, correction: "c", explanation: "e", remove: "y", alsoWrong: [{ index: 8, correction: "" }] }] },
+        { type: "nope" },
+      ],
+    }],
+  ])("are Vietnamese for %s", (_, input) => {
+    const found = messages(input);
+    expect(found.length).toBeGreaterThan(0);
+    expect(found.filter((m) => english.test(m))).toEqual([]);
+  });
+});

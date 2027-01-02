@@ -16,7 +16,7 @@ const ITEMS = [
 ] as const;
 
 /** Where a phone shows the menu at the bottom. Lessons and game boards have their own buttons there. */
-export const isDockPath = (path: string): boolean => path === "/" || path === "/roadmap" || path === "/games" || under(path, "/me");
+export const isDockPath = (path: string): boolean => ["/", "/roadmap", "/games", "/settings", "/phat-am"].includes(path) || under(path, "/me");
 
 /** The main menu: pills in the header from 640px, a floating bar at the bottom of a phone. */
 export const MainNav = () => {

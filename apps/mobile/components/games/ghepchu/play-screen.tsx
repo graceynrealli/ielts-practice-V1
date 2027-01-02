@@ -7,6 +7,7 @@ import {
 
 import { api } from "../../../lib/api";
 import { useReduceMotion } from "../../../lib/use-reduce-motion";
+import { confirmLeave, useRunGuard } from "../../../lib/use-run-guard";
 import { Confetti } from "../../practice/confetti";
 import { Mascot } from "../../practice/mascot";
 import { Text } from "../../text";
@@ -27,9 +28,10 @@ interface Props {
   round: GhepChuRound;
   onExit: () => void;
   onFinish: (durationMs: number) => void;
+  onRunningChange?: (running: boolean) => void;
 }
 
-export function PlayScreen({ round, onExit, onFinish }: Props) {
+export function PlayScreen({ round, onExit, onFinish, onRunningChange }: Props) {
   const { puzzles, roundId } = round;
   const [turn, setTurn] = useState<Turn>(() => startTurn(puzzles[0]!, 0));
   const [hints, setHints] = useState(round.hints);
@@ -49,6 +51,9 @@ export function PlayScreen({ round, onExit, onFinish }: Props) {
       alive.current = false;
     };
   }, []);
+
+  // A ván the server gave up on has nothing to lose.
+  useRunGuard(true, () => (dead ? onExit() : confirmLeave(onExit)), onRunningChange);
 
   const puzzle = puzzles[turn.index]!;
 

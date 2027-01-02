@@ -33,7 +33,11 @@ export const PERMISSION_GROUPS: readonly { label: string; permissions: readonly 
 ];
 
 const sameSet = (a: readonly Permission[], b: readonly Permission[]): boolean => a.length === b.length && a.every((p) => b.includes(p));
-const errorText = (error: unknown): string => (error instanceof Conflict ? error.message : "Không lưu được. Thử lại.");
+/** A 403 that says why carries `reason`; a 409 says it in its message. */
+const errorText = (error: unknown): string => {
+  if (typeof error === "object" && error !== null && "reason" in error && typeof error.reason === "string") return error.reason;
+  return error instanceof Conflict ? error.message : "Không lưu được. Thử lại.";
+};
 
 export const Roles = () => {
   const canManage = useCan("role.manage");

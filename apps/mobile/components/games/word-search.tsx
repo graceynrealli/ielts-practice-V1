@@ -5,6 +5,7 @@ import { clueFor, roundDurationMs, type WordSearchEntry, type WordSearchLevel, t
 
 import { findWord, spell, type BoardCell } from "../../lib/word-search";
 import { useReduceMotion } from "../../lib/use-reduce-motion";
+import { confirmLeave, useRunGuard } from "../../lib/use-run-guard";
 import { Mascot } from "../practice/mascot";
 import { Text } from "../text";
 import { game } from "../theme";
@@ -33,9 +34,11 @@ interface Props {
   round: WordSearchRound;
   onFinish: (summary: WordSearchSummary) => void;
   onExit: () => void;
+  onRunningChange?: (running: boolean) => void;
 }
 
-export function WordSearchPlay({ round, onFinish, onExit }: Props) {
+export function WordSearchPlay({ round, onFinish, onExit, onRunningChange }: Props) {
+  useRunGuard(true, () => confirmLeave(onExit), onRunningChange);
   const { width, height } = useWindowDimensions();
   const startedAt = useRef(Date.now());
   const [found, setFound] = useState<Found[]>([]);

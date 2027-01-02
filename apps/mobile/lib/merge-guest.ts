@@ -1,4 +1,5 @@
 import { ApiError, guestTotalXp, mergeProgress, type AttemptCreate, type ProgressEntry, type ProgressUpdate } from "@ielts/shared";
+import { COURSE_GUEST_KEY } from "./course-progress";
 import { GUEST_KEY, guestEntries, readGuest } from "./local-store";
 import { XP_CACHE_KEY } from "./me-data";
 import type { KeyValueStore } from "./storage";
@@ -124,7 +125,7 @@ export const mergeGuestIntoAccount = (store: KeyValueStore, api: MergeApi): Prom
 
 /** Back to an empty guest device (guest data, waiting jobs and their owner, remembered XP). */
 export const clearDeviceData = async (store: KeyValueStore): Promise<void> => {
-  for (const key of [GUEST_KEY, QUEUE_KEY, QUEUE_OWNER_KEY, XP_CACHE_KEY]) {
+  for (const key of [GUEST_KEY, COURSE_GUEST_KEY, QUEUE_KEY, QUEUE_OWNER_KEY, XP_CACHE_KEY]) {
     try {
       await store.removeItem(key);
     } catch {

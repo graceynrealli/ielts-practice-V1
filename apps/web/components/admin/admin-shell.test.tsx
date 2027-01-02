@@ -51,6 +51,19 @@ describe("AdminShell", () => {
     expect(screen.queryByRole("group", { name: "Game & thưởng" })).toBeNull();
   });
 
+  it("offers the word topics only to someone who may open that page (read and manage)", async () => {
+    await open(["program.manage"]);
+    expect(links("Nội dung")).toEqual(["Thang trình độ"]);
+    cleanup();
+    await open(["program.manage", "vocab.read"]);
+    expect(links("Nội dung")).toContain("Chủ đề từ");
+  });
+
+  it("links the card decks menu to the deck list, not to the redirecting old address", async () => {
+    await open(["vocab.read"]);
+    expect(screen.getByRole("link", { name: "Bộ thẻ từ" }).getAttribute("href")).toBe("/admin/course/decks");
+  });
+
   it.each([
     ["/admin/courses", "Khoá học"],
     ["/admin/lessons/abc", "Tất cả bài học"],

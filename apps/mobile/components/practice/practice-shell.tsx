@@ -11,6 +11,7 @@ import {
 } from "../../lib/practice-view";
 import { useCountdown } from "../../lib/use-countdown";
 import { useReduceMotion } from "../../lib/use-reduce-motion";
+import { confirmLeave, useRunGuard } from "../../lib/use-run-guard";
 import { InlineText } from "../inline-text";
 import { game, radius } from "../theme";
 import { Confetti } from "./confetti";
@@ -49,6 +50,8 @@ interface Props {
   onExit?: () => void;
   /** Called once when the learner begins the first level. */
   onStart?: () => void;
+  /** true from the first "Bắt đầu" until the result: the caller blocks swipe-back. Must be stable. */
+  onRunningChange?: (running: boolean) => void;
   /** Called once each time a run ends. Saving results is wired by the caller. */
   onFinish?: (run: FinishedRun) => void;
 }
@@ -71,7 +74,7 @@ function Frame({ children, footer, overlay }: { children: ReactNode; footer?: Re
   );
 }
 
-export function PracticeShell({ exercises, difficulty, xp, onOtherLevel, hasNext, onNext, onRoadmap, onExit, onStart, onFinish }: Props) {
+export function PracticeShell({ exercises, difficulty, xp, onOtherLevel, hasNext, onNext, onRoadmap, onExit, onStart, onFinish, onRunningChange }: Props) {
   const reduceMotion = useReduceMotion();
   const { height: windowHeight } = useWindowDimensions();
   const [state, setState] = useState<PracticeState>(() => initialState(exercises));
@@ -110,7 +113,15 @@ export function PracticeShell({ exercises, difficulty, xp, onOtherLevel, hasNext
     introDone !== `${round}:${state.levelIndex}`;
   const stageKey = `${round}:${state.levelIndex}:${state.itemIndex}:${state.cursor}`;
   const limit = exercise ? timeLimitSeconds(exercise.type) : null;
-  const answering = state.phase === "answering" && supported && !showIntro;
+  /** The leave question is open: the countdown waits. */
+  const [leaving, setLeaving] = useState(false);
+  const answering = state.phase === "answering" && supported && !showIntro && !leaving;
+  const running = state.phase !== "finished" && (state.mode === "retry" || state.results.length > 0 || introDone?.startsWith(`${round}:`) === true);
+  const askExit = () => {
+    setLeaving(true);
+    confirmLeave(() => onExit?.(), () => setLeaving(false));
+  };
+  useRunGuard(running, askExit, onRunningChange);
 
   // The timeout reads the latest state and draft from a ref, so a stale closure can never grade an old item.
   const latest = useRef({ state, draft });
@@ -268,7 +279,7 @@ export function PracticeShell({ exercises, difficulty, xp, onOtherLevel, hasNext
   return (
     <KeyboardAvoidingView style={styles.flex} behavior="padding">
       <View style={styles.top}>
-        <Pressable style={styles.close} accessibilityRole="button" accessibilityLabel="Thoát, chọn lại mức" onPress={onExit}>
+        <Pressable style={styles.close} accessibilityRole="button" accessibilityLabel="Thoát, chọn lại mức" onPress={askExit}>
           <Text style={styles.closeText}>✕</Text>
         </Pressable>
         <GameProgress fraction={progressFraction(state, exercises)} bad={lastAnswerWrong(state)} reduceMotion={reduceMotion} />

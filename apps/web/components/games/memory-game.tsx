@@ -34,7 +34,7 @@ const buddy = (s: MemoryGameState): { mood: MascotMood; text: string } => {
   return { mood: "happy", text: "Lật hai thẻ: một từ, một nghĩa." };
 };
 
-export const MemoryGame = ({ round, finish }: RoundApi) => {
+export const MemoryGame = ({ round, finish, begin }: RoundApi) => {
   const [state, setState] = useState(() => initialMemoryGame(round.game === "memory" ? round.boards : []));
   const current = useRef(state);
   const [started, setStarted] = useState(false);
@@ -95,7 +95,7 @@ export const MemoryGame = ({ round, finish }: RoundApi) => {
   const seconds = Math.ceil(state.timeMs / 1000);
   const banner = state.phase === "cleared" ? `Sạch bàn! +${MEMORY_RULES.boardBonus}` : state.phase === "peek" ? String(Math.ceil(state.phaseMs / 1000)) : null;
 
-  if (!started) return <MemoryStart onStart={() => { playSound("tap"); setStarted(true); }} />;
+  if (!started) return <MemoryStart onStart={() => { playSound("tap"); begin(); setStarted(true); }} />;
 
   return (
     <div className="mm">
@@ -113,7 +113,7 @@ export const MemoryGame = ({ round, finish }: RoundApi) => {
         <p aria-live="polite">{text}</p>
         {state.streak > 1 && <span key={state.streak} className="mm-combo">x{state.streak}</span>}
       </div>
-      <div key={state.board} className="mm-stage">
+      <div key={state.board} className="mm-stage" inert={paused}>
         <MemoryBoard
           style={style}
           cards={cards}
@@ -130,7 +130,7 @@ export const MemoryGame = ({ round, finish }: RoundApi) => {
                   data-matched={matched}
                   data-miss={state.phase === "miss" && state.open.includes(card.cardId)}
                   aria-label={matched ? `${card.text}, đã ghép` : up ? card.text : `Thẻ úp số ${i + 1}`}
-                  onClick={() => apply({ type: "flip", cardId: card.cardId })}
+                  onClick={() => { if (!paused) apply({ type: "flip", cardId: card.cardId }); }}
                 >
                   <span className="mm-in">
                     <MemoryBack style={style} />

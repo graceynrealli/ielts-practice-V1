@@ -5,18 +5,21 @@ import { AccountSection } from "../../components/account-section";
 import { BanChuEntry } from "../../components/games/ban-chu/entry-card";
 import { GameCard } from "../../components/game/card";
 import { GameButton } from "../../components/practice/game-button";
+import { LoadingView } from "../../components/state-view";
 import { Text } from "../../components/text";
 import { game } from "../../components/theme";
 import { useSession } from "../../lib/session";
 
 export default function GamesScreen() {
   const router = useRouter();
-  const { user } = useSession();
+  const { ready, user } = useSession();
   return (
     <SafeAreaView style={styles.safe} edges={["left", "right"]}>
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.title} accessibilityRole="header">Game từ vựng</Text>
-        {user ? (
+        {!ready ? (
+          <LoadingView />
+        ) : user ? (
           <>
             <GameCard style={styles.card}>
               <Text style={styles.name}>🃏 Lật thẻ</Text>

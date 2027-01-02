@@ -434,6 +434,166 @@ describe("admin CMS api", () => {
     });
   });
 
+  describe("no self review (FEAT-023 R4)", () => {
+    const newDraft = async (token: string) => (await http().post(`/admin/lessons/${LESSON}/versions`).set(as(token))).body;
+    const save = (token: string, number: number, content: object, rowVersion: number) =>
+      http().put(`/admin/lessons/${LESSON}/versions/${number}`).set(as(token)).send({ content, rowVersion });
+    const setup = async () => {
+      const boss = await login("boss");
+      const linh = await login("linh");
+      const minh = await login("minh");
+      await give(boss, "linh@example.com", "editor", "reviewer");
+      await give(boss, "minh@example.com", "editor", "reviewer");
+      return { boss, linh, minh };
+    };
+    const SELF = "Bạn đã viết bản này, cần người khác duyệt";
+
+    it("AC5 refuses the writer (403) and lets another publisher do it", async () => {
+      const { linh, minh } = await setup();
+      const draft = await newDraft(linh);
+      await save(linh, draft.number, { ...draft.content, title: "Của Linh" }, draft.rowVersion);
+      await act(linh, LESSON, draft.number, "submit");
+      const own = await act(linh, LESSON, draft.number, "publish");
+      expect(own.status).toBe(403);
+      expect(own.body.message).toBe(SELF);
+      expect((await cms.getLesson(LESSON))?.publishedNumber).toBe(1);
+      expect((await act(minh, LESSON, draft.number, "publish")).status).toBe(200);
+    });
+
+    it("keeps every writer recorded once, even after another person saves and submits", async () => {
+      const { linh, minh } = await setup();
+      const draft = await newDraft(linh);
+      const first = (await save(linh, draft.number, draft.content, draft.rowVersion)).body;
+      const second = (await save(linh, draft.number, draft.content, first.rowVersion)).body;
+      await save(minh, draft.number, draft.content, second.rowVersion);
+      await act(minh, LESSON, draft.number, "submit");
+      expect((await cms.getVersion(LESSON, draft.number))?.editorIds).toEqual([userId("linh@example.com"), userId("minh@example.com")]);
+      expect((await act(linh, LESSON, draft.number, "publish")).status).toBe(403);
+      expect((await act(minh, LESSON, draft.number, "publish")).status).toBe(403);
+    });
+
+    it("does not count opening a draft or submitting it as writing", async () => {
+      const { linh, minh } = await setup();
+      const draft = await newDraft(linh);
+      await save(minh, draft.number, draft.content, draft.rowVersion);
+      await act(linh, LESSON, draft.number, "submit");
+      expect((await act(linh, LESSON, draft.number, "publish")).status).toBe(200);
+    });
+
+    it("counts creating a lesson and importing one as writing", async () => {
+      const { linh } = await setup();
+      const created = { ...fileContent, id: "a1-99-new", slug: "new", order: 99 };
+      await http().post("/admin/lessons").set(as(linh)).send({ content: created });
+      await act(linh, "a1-99-new", 1, "submit");
+      expect((await act(linh, "a1-99-new", 1, "publish")).status).toBe(403);
+      const imported = { ...fileContent, id: "a1-98-imp", slug: "imp", order: 98 };
+      expect((await http().post("/admin/lessons/import").set(as(linh)).send({ content: imported, expectedLatest: null })).status).toBe(201);
+      await act(linh, "a1-98-imp", 1, "submit");
+      expect((await act(linh, "a1-98-imp", 1, "publish")).status).toBe(403);
+    });
+
+    it("AC6 lets an admin publish what they wrote", async () => {
+      const boss = await login("boss");
+      const draft = await newDraft(boss);
+      await save(boss, draft.number, draft.content, draft.rowVersion);
+      await act(boss, LESSON, draft.number, "submit");
+      expect((await act(boss, LESSON, draft.number, "publish")).status).toBe(200);
+    });
+
+    it("R5 lets a writer roll back to a version that was live before", async () => {
+      const { boss, linh, minh } = await setup();
+      const draft = await newDraft(linh);
+      await save(linh, draft.number, draft.content, draft.rowVersion);
+      await act(linh, LESSON, draft.number, "submit");
+      await act(minh, LESSON, draft.number, "publish");
+      const next = await newDraft(boss);
+      await act(boss, LESSON, next.number, "submit");
+      await act(boss, LESSON, next.number, "publish");
+      expect((await act(linh, LESSON, draft.number, "publish")).status).toBe(200);
+    });
+  });
+
+  describe("no privilege escalation through roles", () => {
+    const REFUSED = "Bạn không thể cấp hoặc sửa quyền mà mình không có";
+    const ADMIN_ONLY = "Chỉ Quản trị mới được giao vai trò Quản trị";
+    /** Linh manages users and roles and may read drafts, nothing else. */
+    const setup = async () => {
+      const boss = await login("boss");
+      const linh = await login("linh");
+      await login("minh");
+      const manager = (await http().post("/admin/roles").set(as(boss)).send({ name: "Quản lý", permissions: ["user.manage", "role.manage", "lesson.read_draft"] })).body;
+      await http().put(`/admin/users/${userId("linh@example.com")}/roles`).set(as(boss)).send({ roleIds: [manager.id] });
+      return { boss, linh, manager: manager.id as string };
+    };
+    const setRoles = (token: string, email: string, roleIds: string[]) =>
+      http().put(`/admin/users/${userId(email)}/roles`).set(as(token)).send({ roleIds });
+    const rolesOf = async (email: string) => (await cms.listUsers()).find((u) => u.id === userId(email))?.roleIds;
+
+    it("does not let a non-admin assign the admin role, to themselves or others (403)", async () => {
+      const { linh, manager } = await setup();
+      const admin = await roleId("admin");
+      for (const email of ["linh@example.com", "minh@example.com"]) {
+        const res = await setRoles(linh, email, [manager, admin]);
+        expect(res.status).toBe(403);
+        expect(res.body.message).toBe(ADMIN_ONLY);
+      }
+      expect(await rolesOf("linh@example.com")).toEqual([manager]);
+    });
+
+    it("does not let them assign a role with a permission they lack (403)", async () => {
+      const { linh } = await setup();
+      const res = await setRoles(linh, "minh@example.com", [await roleId("editor")]);
+      expect(res.status).toBe(403);
+      expect(res.body.message).toBe(REFUSED);
+      expect(await rolesOf("minh@example.com")).toEqual([]);
+    });
+
+    it("lets them assign what they hold and leave a user's other roles in place", async () => {
+      const { boss, linh, manager } = await setup();
+      const editor = await roleId("editor");
+      await setRoles(boss, "minh@example.com", [editor]);
+      expect((await setRoles(linh, "minh@example.com", [editor, manager])).status).toBe(200);
+    });
+
+    it("does not let them remove the admin role or a role stronger than theirs (403)", async () => {
+      const { boss, linh } = await setup();
+      const admin = await roleId("admin");
+      const editor = await roleId("editor");
+      await setRoles(boss, "minh@example.com", [admin]);
+      expect((await setRoles(linh, "minh@example.com", [])).body.message).toBe(ADMIN_ONLY);
+      await setRoles(boss, "minh@example.com", [editor]);
+      expect((await setRoles(linh, "minh@example.com", [])).body.message).toBe(REFUSED);
+      expect(await rolesOf("minh@example.com")).toEqual([editor]);
+    });
+
+    it("does not let them create a role with a permission they lack (403)", async () => {
+      const { linh } = await setup();
+      const res = await http().post("/admin/roles").set(as(linh)).send({ name: "Lén", permissions: ["lesson.publish"] });
+      expect(res.status).toBe(403);
+      expect(res.body.message).toBe(REFUSED);
+      expect((await cms.listRoles()).map((r) => r.name)).not.toContain("Lén");
+      expect((await http().post("/admin/roles").set(as(linh)).send({ name: "Xem", permissions: ["lesson.read_draft"] })).status).toBe(201);
+    });
+
+    it("does not let them add such a permission to a role, or edit a role that has one (403)", async () => {
+      const { linh, manager } = await setup();
+      const widen = await http().put(`/admin/roles/${manager}`).set(as(linh)).send({ name: "Quản lý", permissions: ["user.manage", "role.manage", "xp.manage"] });
+      expect(widen.status).toBe(403);
+      const editor = await roleId("editor");
+      const strip = await http().put(`/admin/roles/${editor}`).set(as(linh)).send({ name: "Biên tập", permissions: [] });
+      expect(strip.status).toBe(403);
+      expect((await cms.getRole(editor))?.permissions).toContain("lesson.edit");
+      const admin = await http().put(`/admin/roles/${await roleId("admin")}`).set(as(linh)).send({ name: "x", permissions: [] });
+      expect(admin.status).toBe(403);
+    });
+
+    it("lets an admin do all of it", async () => {
+      const { boss } = await setup();
+      expect((await setRoles(boss, "minh@example.com", [await roleId("admin")])).status).toBe(200);
+      expect((await http().post("/admin/roles").set(as(boss)).send({ name: "Đủ", permissions: [...ALL_PERMISSIONS] })).status).toBe(201);
+    });
+  });
+
   describe("export (FEAT-028)", () => {
     const exportLessons = (token: string, ids: string, source: string) =>
       http().get("/admin/lessons/export").query({ ids, source }).set(as(token));

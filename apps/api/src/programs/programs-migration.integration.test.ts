@@ -83,8 +83,9 @@ describe.skipIf(!process.env["DATABASE_URL"])("migration 0015_programs (postgres
       .map((entry) => entry.name)
       .sort();
     for (const migration of earlier) apply(migration);
-    // A later column that the current card store reads; it does not depend on the migration under test.
+    // Later columns that the current stores read; neither depends on the migration under test.
     apply("0016_card_review");
+    apply("0020_lesson_editor_ids");
 
     process.env["DATABASE_URL"] = url;
     db = new PrismaClient();

@@ -1,13 +1,14 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { Forbidden } from "../../lib/admin-api";
 import { blankLesson } from "../../lib/lesson-draft";
 import { EditorStep, LessonEditorProvider } from "./lesson-editor";
 
 const api = vi.hoisted(() => ({
-  versions: vi.fn(), save: vi.fn(), create: vi.fn(), placements: vi.fn(), savePlacements: vi.fn(), programs: vi.fn(), program: vi.fn(), levelScales: vi.fn(),
+  versions: vi.fn(), save: vi.fn(), publish: vi.fn(), create: vi.fn(), placements: vi.fn(), savePlacements: vi.fn(), programs: vi.fn(), program: vi.fn(), levelScales: vi.fn(),
 }));
-vi.mock("../../lib/admin-api", () => ({ adminApi: api, Conflict: class extends Error {}, ValidationFailed: class extends Error {} }));
+vi.mock("../../lib/admin-api", () => ({ adminApi: api, Conflict: class extends Error {}, ValidationFailed: class extends Error {}, Forbidden: class extends Error {} }));
 vi.mock("./admin-shell", () => ({ useCan: () => true }));
 const path = vi.hoisted(() => ({ value: "" }));
 const router = vi.hoisted(() => ({ push: vi.fn(), replace: vi.fn() }));
@@ -53,6 +54,15 @@ const open = async () => {
 };
 
 describe("lesson editor", () => {
+  it("AC9 shows why publishing was refused and keeps the lesson on screen", async () => {
+    api.versions.mockResolvedValue([{ ...version, status: "in_review" }]);
+    api.publish.mockRejectedValue(new Forbidden("Bạn đã viết bản này, cần người khác duyệt"));
+    await open();
+    fireEvent.click(screen.getByRole("button", { name: "Xuất bản" }));
+    expect((await screen.findByRole("alert")).textContent).toBe("Bạn đã viết bản này, cần người khác duyệt");
+    expect((screen.getByLabelText("Tên bài") as HTMLInputElement).value).toBe("Danh từ");
+  });
+
   it("AC13 keeps unsaved edits while moving between the step addresses", async () => {
     const view = await open();
     fireEvent.change(screen.getByLabelText("Tên bài"), { target: { value: "Danh từ đếm được" } });

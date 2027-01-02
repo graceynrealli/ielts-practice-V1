@@ -18,8 +18,8 @@ export const useCan = (permission: Permission): boolean => hasPermission(usePerm
 
 type LoadState = { status: "loading" } | { status: "signed-out" } | { status: "ready"; permissions: Permission[] } | { status: "error" };
 
-/** `needs` with several permissions: any one of them is enough. */
-type NavItem = { href: string; label: string; needs: Permission | readonly Permission[]; also?: readonly string[] };
+/** `needs` with several permissions: any one of them is enough, unless `all` asks for every one. */
+type NavItem = { href: string; label: string; needs: Permission | readonly Permission[]; all?: boolean; also?: readonly string[] };
 const NAV: readonly { id: string; label: string; items: readonly NavItem[] }[] = [
   { id: "overview", label: "Tổng quan", items: [{ href: "/admin", label: "Tổng quan", needs: "stats.read" }] },
   {
@@ -28,10 +28,10 @@ const NAV: readonly { id: string; label: string; items: readonly NavItem[] }[] =
     items: [
       { href: "/admin/courses", label: "Khoá học", needs: ["lesson.read_draft", "vocab.read"] },
       { href: "/admin/lessons", label: "Tất cả bài học", needs: "lesson.read_draft" },
-      { href: "/admin/course", label: "Bộ thẻ từ", needs: "vocab.read" },
+      { href: "/admin/course/decks", label: "Bộ thẻ từ", needs: "vocab.read", also: ["/admin/course"] },
       { href: "/admin/vocab", label: "Kho từ cho game", needs: "vocab.read" },
       { href: "/admin/config/levels", label: "Thang trình độ", needs: "program.manage" },
-      { href: "/admin/config/topics", label: "Chủ đề từ", needs: "program.manage" },
+      { href: "/admin/config/topics", label: "Chủ đề từ", needs: ["vocab.read", "program.manage"], all: true },
     ],
   },
   {
@@ -57,11 +57,18 @@ const under = (path: string, root: string): boolean => path === root || path.sta
 /** Every item owns its whole subtree, except the overview: "/admin" is the root of every admin page. */
 const isActive = ({ href, also = [] }: NavItem, path: string): boolean => (href === "/admin" ? path === href : under(path, href)) || also.some((root) => under(path, root));
 
-/** The first menu page the person may open after the overview, for those who cannot see the overview. */
-export const firstAllowedHref = (granted: readonly Permission[]): string | null => {
-  const item = NAV.flatMap((group) => group.items).find((i) => i.href !== "/admin" && [i.needs].flat().some((p) => hasPermission(granted, p)));
-  return item?.href ?? null;
+const allowed = ({ needs, all }: NavItem, granted: readonly Permission[]): boolean => {
+  const has = (p: Permission) => hasPermission(granted, p);
+  return all ? [needs].flat().every(has) : [needs].flat().some(has);
 };
+/** The menu someone with these permissions sees. */
+const menuFor = (granted: readonly Permission[]) =>
+  NAV.map((group) => ({ ...group, items: group.items.filter((item) => allowed(item, granted)) })).filter((group) => group.items.length > 0);
+/** The first screen of that menu; null when nothing is in it. */
+export const firstAdminPath = (granted: readonly Permission[]): string | null => menuFor(granted)[0]?.items[0]?.href ?? null;
+/** The first menu page after the overview, for people who cannot see the overview (it is the page at "/admin"). */
+export const firstAllowedHref = (granted: readonly Permission[]): string | null =>
+  menuFor(granted).flatMap((group) => group.items).find((item) => item.href !== "/admin")?.href ?? null;
 
 /** Who is signed in, with a way out and back to the learner site (the learner header is hidden here). */
 const Account = () => {
@@ -118,9 +125,7 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
   if (state.status === "error") return <p className="empty adm-gate">Không tải được quyền của bạn. Thử tải lại trang.</p>;
   if (state.permissions.length === 0) return <p className="empty adm-gate">Bạn chưa được cấp quyền vào trang quản trị. Nhờ quản trị viên gán vai trò cho bạn.</p>;
 
-  const groups = NAV.map((group) => ({ ...group, items: group.items.filter((item) => [item.needs].flat().some((p) => hasPermission(state.permissions, p))) })).filter(
-    (group) => group.items.length > 0,
-  );
+  const groups = menuFor(state.permissions);
   return (
     <PermissionsContext.Provider value={state.permissions}>
       <div className="adm">
