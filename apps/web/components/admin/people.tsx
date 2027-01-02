@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { adminApi, Conflict, type AdminRole, type AdminUser } from "../../lib/admin-api";
+import { adminApi, type AdminRole, type AdminUser } from "../../lib/admin-api";
+import { useCan } from "./admin-shell";
 import { NoMatch, Pager, SelectFilter, useLastPage, useListParams, useServerList } from "./list-controls";
+import { errorText } from "./load-state";
 import { PageHeader } from "./page-header";
 
 const FILTERS = { q: "", role: "" };
@@ -12,6 +14,8 @@ type RolePanelProps = { user: AdminUser; roles: AdminRole[]; onClose: () => void
 
 /** Changes one person's roles; nothing is sent before "Lưu". */
 const RolePanel = ({ user, roles, onClose, onSaved }: RolePanelProps) => {
+  // Reading the role list and the roles screen need `role.manage`; changing someone's roles needs `user.manage`.
+  const canSeeRoles = useCan("role.manage");
   const [chosen, setChosen] = useState<readonly string[]>(user.roleIds);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -23,7 +27,7 @@ const RolePanel = ({ user, roles, onClose, onSaved }: RolePanelProps) => {
       await adminApi.setUserRoles(user.id, [...chosen]);
       onSaved();
     } catch (error) {
-      setMessage(error instanceof Conflict ? error.message : "Không lưu được. Thử lại.");
+      setMessage(errorText(error));
       setBusy(false);
     }
   };
@@ -31,7 +35,9 @@ const RolePanel = ({ user, roles, onClose, onSaved }: RolePanelProps) => {
   return (
     <div className="adm-card adm-side" role="group" aria-label={`Vai trò của ${user.name}`}>
       <h2>Vai trò của {user.name}</h2>
-      {roles.length === 0 ? <p className="muted">Bạn chưa được xem danh sách vai trò.</p> : null}
+      {roles.length === 0 ? (
+        <p className="muted">{canSeeRoles ? "Chưa tải được danh sách vai trò." : "Để xem và gán vai trò, bạn cần thêm quyền “Vai trò & quyền”. Nhờ quản trị viên cấp thêm."}</p>
+      ) : null}
       {roles.map((role) => (
         <label key={role.id} className="adm-check">
           <input type="checkbox" checked={chosen.includes(role.id)}
@@ -39,7 +45,7 @@ const RolePanel = ({ user, roles, onClose, onSaved }: RolePanelProps) => {
           {role.name}
         </label>
       ))}
-      <Link href="/admin/roles">Mỗi vai trò làm được gì?</Link>
+      {canSeeRoles ? <Link href="/admin/roles">Mỗi vai trò làm được gì?</Link> : null}
       {message ? <p role="alert" className="adm-error">{message}</p> : null}
       <div className="adm-actions">
         <button type="button" className="btn btn-secondary" onClick={onClose}>Huỷ</button>

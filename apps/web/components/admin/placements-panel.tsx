@@ -3,6 +3,7 @@
 import type { LevelScale, PlacementInput, ProgramDetail, UnitType } from "@ielts/shared";
 import { useCallback, useState } from "react";
 import { adminApi } from "../../lib/admin-api";
+import { useCan } from "./admin-shell";
 import { errorText, LoadFailed, useLoad } from "./load-state";
 
 type Row = { programId: string; groupId: string; levelCode: string };
@@ -25,6 +26,10 @@ export const PlacementsPanel = ({ type, unitId }: { type: UnitType; unitId: stri
 type FormProps = { type: UnitType; unitId: string; saved: Row[]; programs: ProgramDetail[]; scales: LevelScale[]; onSaved: () => void };
 
 const PlacementsForm = ({ type, unitId, saved, programs, scales, onSaved }: FormProps) => {
+  // The server wants edit or publish (which of the two depends on the unit's status, and it says so).
+  const mayEdit = useCan(type === "lesson" ? "lesson.edit" : "vocab.edit");
+  const mayPublish = useCan(type === "lesson" ? "lesson.publish" : "vocab.publish");
+  const canSave = mayEdit || mayPublish;
   const [rows, setRows] = useState(saved);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -57,6 +62,8 @@ const PlacementsForm = ({ type, unitId, saved, programs, scales, onSaved }: Form
       <h2>Bài nằm trong khoá nào</h2>
       <p className="muted">Đổi ở đây có hiệu lực ngay, không cần tạo phiên bản mới. Lộ trình của học viên chỉ lấy bài có trình độ CEFR.</p>
       {rows.length === 0 ? <p className="muted">Bài chưa nằm trong khoá nào.</p> : null}
+      {canSave ? null : <p className="muted">Bạn chỉ xem được, chưa có quyền đổi chỗ xếp bài.</p>}
+      <fieldset className="adm-fieldset" disabled={!canSave}>
       {rows.map((row, index) => {
         const program = programOf(row.programId);
         const name = program?.name ?? row.programId;
@@ -83,13 +90,14 @@ const PlacementsForm = ({ type, unitId, saved, programs, scales, onSaved }: Form
                 </select>
               </label>
             ) : null}
-            <button type="button" className="btn btn-red" aria-label={`Bỏ khỏi ${name}`} onClick={() => setRows(rows.filter((_, i) => i !== index))}>Bỏ</button>
+            {canSave ? <button type="button" className="btn btn-red" aria-label={`Bỏ khỏi ${name}`} onClick={() => setRows(rows.filter((_, i) => i !== index))}>Bỏ</button> : null}
           </div>
         );
       })}
-      <div><button type="button" className="btn btn-secondary" disabled={free.length === 0} onClick={add}>Thêm vào khoá khác</button></div>
+      </fieldset>
+      {canSave ? <div><button type="button" className="btn btn-secondary" disabled={free.length === 0} onClick={add}>Thêm vào khoá khác</button></div> : null}
       {message ? <p role="alert" className="adm-error">{message}</p> : null}
-      <div className="adm-course-form-actions"><button type="submit" className="btn" disabled={busy || !changed}>Lưu chỗ xếp</button></div>
+      {canSave ? <div className="adm-course-form-actions"><button type="submit" className="btn" disabled={busy || !changed}>Lưu chỗ xếp</button></div> : null}
     </form>
   );
 };
