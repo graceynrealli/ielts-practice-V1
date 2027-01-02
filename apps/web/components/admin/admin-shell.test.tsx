@@ -33,6 +33,17 @@ describe("AdminShell", () => {
     expect(links("Hệ thống")).toEqual(["Người dùng", "Vai trò & quyền", "Nhật ký"]);
   });
 
+  it("shows the overview first, only with stats.read, and marks it current only on /admin", async () => {
+    path.mockReturnValue("/admin");
+    const nav = await open(["stats.read", "audit.read"]);
+    expect(links("Tổng quan")).toEqual(["Tổng quan"]);
+    expect(current(nav)).toEqual(["Tổng quan"]);
+    cleanup();
+    path.mockReturnValue("/admin/audit");
+    const other = await open(["stats.read", "audit.read"]);
+    expect(current(other)).toEqual(["Nhật ký"]);
+  });
+
   it("hides items without permission and groups that end up empty", async () => {
     await open(["audit.read"]);
     expect(links("Hệ thống")).toEqual(["Nhật ký"]);
