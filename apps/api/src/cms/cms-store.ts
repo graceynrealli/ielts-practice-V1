@@ -19,6 +19,8 @@ export type VersionRow = {
   content: unknown;
   rowVersion: number;
   authorId: string | null;
+  /** Everyone who wrote this version's content (FEAT-023 R4). */
+  editorIds: string[];
   updatedAt: Date;
   publishedAt: Date | null;
 };
@@ -40,7 +42,10 @@ export type XpConfigRow = XpValues & { rowVersion: number; updatedBy: string | n
 
 export type GameXpConfigRow = { config: unknown; rowVersion: number; updatedBy: string | null; updatedAt: Date };
 
-export type VersionPatch = Partial<Pick<VersionRow, "status" | "content" | "publishedAt">>;
+/** `editorId` is added to `editorIds` (once) in the same write as the rest of the patch. */
+export type VersionPatch = Partial<Pick<VersionRow, "status" | "content" | "publishedAt">> & { editorId?: string };
+
+export type NewVersion = Pick<VersionRow, "lessonId" | "status" | "content" | "authorId"> & { editorIds?: string[] };
 
 export type NamedAuditRow = AuditRow & { actorName: string | null };
 /** `action` is a prefix and `q` a part of the object id, both "" for any; `from` is included, `before` is not. */
@@ -70,7 +75,7 @@ export type CmsStore = {
   listVersions(lessonId: string): Promise<VersionRow[]>;
   getVersion(lessonId: string, number: number): Promise<VersionRow | null>;
   /** The version gets the next number of its lesson and rowVersion 0. */
-  insertVersion(v: Pick<VersionRow, "lessonId" | "status" | "content" | "authorId">): Promise<VersionRow>;
+  insertVersion(v: NewVersion): Promise<VersionRow>;
   /** Applies the patch only to a draft or in-review version whose rowVersion still equals `expected`; returns null otherwise. Bumps rowVersion. */
   updateVersion(lessonId: string, number: number, expected: number, patch: VersionPatch, authorId: string | null): Promise<VersionRow | null>;
   /**
@@ -94,6 +99,8 @@ export type CmsStore = {
   setUserRoles(userId: string, roleIds: string[]): Promise<void>;
   addUserRole(userId: string, roleId: string): Promise<void>;
   permissionsOf(userId: string): Promise<Permission[]>;
+  /** Keys of the built-in roles the user holds; custom roles have none. */
+  roleKeysOf(userId: string): Promise<string[]>;
   countUsersWithRole(roleId: string): Promise<number>;
 
   appendAudit(entry: AuditInput): Promise<void>;

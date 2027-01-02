@@ -4,7 +4,7 @@ import { difficultySummary, DIFFICULTY_LABEL, exercisesForDifficulty, lessonSche
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { adminApi, Conflict, ValidationFailed, type VersionDto } from "../../lib/admin-api";
+import { adminApi, Conflict, Forbidden, ValidationFailed, type VersionDto } from "../../lib/admin-api";
 import {
   LEVELS, TRACKS, blankExercise, blankLesson, difficultyGroups, draftIssues, isPublishBlocked, move, prefillDifficulty, PUBLISH_BLOCKED_TEXT,
   removeAt, replaceAt, EXERCISE_TYPES, previewLevels, unconfirmedBlockText, unconfirmedLevels, publishState,
@@ -234,6 +234,8 @@ export const LessonEditorProvider = ({ courseId, lessonId, versionNumber, childr
       } else if (error instanceof Conflict) {
         setConflict(error.latest);
         setNotice({ kind: "error", text: error.latest ? "Bài này vừa được người khác sửa." : error.message });
+      } else if (error instanceof Forbidden) {
+        setNotice({ kind: "error", text: error.message });
       } else {
         setNotice({ kind: "error", text: "Có lỗi, thử lại sau." });
       }
