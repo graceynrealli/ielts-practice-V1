@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react-native";
-import { AccessibilityInfo } from "react-native";
+import { AccessibilityInfo, Alert } from "react-native";
 import type { Lesson } from "@ielts/shared";
 import { PracticeShell } from "../components/practice/practice-shell";
 import type { XpReceipt } from "../lib/xp-view";
@@ -101,8 +101,11 @@ describe("PracticeShell", () => {
   it("the close button leaves to the lesson", async () => {
     const { onExit } = await setup();
     await begin();
+    const alert = jest.spyOn(Alert, "alert").mockImplementation(() => {});
     await fireEvent.press(screen.getByLabelText("Thoát, chọn lại mức"));
+    await act(async () => { alert.mock.calls[0]?.[2]?.find((b) => b.style === "destructive")?.onPress?.(); });
     expect(onExit).toHaveBeenCalledTimes(1);
+    alert.mockRestore();
   });
 
   it("a failed full run: 'Chưa đạt', primary 'Làm lại mức này', review-only retry, other level, no next lesson", async () => {

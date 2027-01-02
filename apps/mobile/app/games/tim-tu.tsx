@@ -1,5 +1,5 @@
 import { isPermanentSendError, type GameTopic, type RoundResult, type WordSearchLevel, type WordSearchRoundCreated } from "@ielts/shared";
-import { useRouter } from "expo-router";
+import { Stack, useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -31,6 +31,7 @@ export default function WordSearchRoute() {
   const [topics, setTopics] = useState<GameTopic[] | null>(null);
   const [level, setLevel] = useState<WordSearchLevel>("easy");
   const [topic, setTopic] = useState<string | null>(null);
+  const [running, setRunning] = useState(false);
   const exit = useCallback(() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/games")), [router]);
   const goHome = useCallback(() => setPhase({ kind: "home" }), []);
 
@@ -94,7 +95,7 @@ export default function WordSearchRoute() {
       );
     }
     if (phase.kind === "playing") {
-      return <WordSearchPlay key={phase.round.roundId} round={phase.round.grid} onFinish={(summary) => finish(phase.round, summary)} onExit={goHome} />;
+      return <WordSearchPlay key={phase.round.roundId} round={phase.round.grid} onFinish={(summary) => finish(phase.round, summary)} onExit={goHome} onRunningChange={setRunning} />;
     }
     if (phase.kind === "result") {
       return <WordSearchResult round={phase.round.grid} summary={phase.summary} result={phase.result} onAgain={() => void start()} onChange={goHome} />;
@@ -124,7 +125,13 @@ export default function WordSearchRoute() {
     );
   };
 
-  return <SafeAreaView style={styles.safe}>{body()}</SafeAreaView>;
+  return (
+    <SafeAreaView style={styles.safe}>
+      {/* A drag near the edge must not leave the ván. */}
+      <Stack.Screen options={{ gestureEnabled: !running }} />
+      {body()}
+    </SafeAreaView>
+  );
 }
 
 const styles = StyleSheet.create({

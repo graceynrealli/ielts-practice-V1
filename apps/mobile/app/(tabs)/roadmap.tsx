@@ -73,7 +73,9 @@ export default function RoadmapScreen() {
           ) : (
             <PathView roadmap={state.data} entries={entries} byId={byId} width={width} />
           ))}
-        <Text style={styles.hint}>Chọn một bài để bắt đầu học.</Text>
+        {deckList.length > 0 || (state.status === "ready" && !isRoadmapEmpty(state.data)) ? (
+          <Text style={styles.hint}>Chọn một bài để bắt đầu học.</Text>
+        ) : null}
       </ScrollView>
     </SafeAreaView>
   );

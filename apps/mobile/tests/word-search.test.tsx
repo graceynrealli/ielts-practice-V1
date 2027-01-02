@@ -7,7 +7,7 @@ import { boardMetrics } from "../components/games/word-search-board";
 import { findWord, type BoardCell } from "../lib/word-search";
 
 jest.mock("expo-speech", () => ({ speak: jest.fn(), stop: jest.fn() }));
-jest.mock("expo-router", () => ({ useRouter: () => ({ back: jest.fn(), replace: jest.fn(), canGoBack: () => true }) }));
+jest.mock("expo-router", () => ({ Stack: { Screen: () => null }, useRouter: () => ({ back: jest.fn(), replace: jest.fn(), canGoBack: () => true }) }));
 
 const mockApi = { getGameTopics: jest.fn(), startWordSearchRound: jest.fn(), completeRound: jest.fn() };
 const mockRefreshXp = jest.fn();

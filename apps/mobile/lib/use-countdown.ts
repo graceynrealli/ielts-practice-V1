@@ -27,12 +27,15 @@ export function useCountdown({ limit, resetKey, running, onExpire }: CountdownOp
   const value: CountdownValue = tracked.key === key ? tracked.value : { seconds: limit ?? 0, fraction: 1 };
   const expire = useRef(onExpire);
   expire.current = onExpire;
+  /** What was left when the clock last stopped: the same key resumes from there instead of starting over. */
+  const left = useRef<{ key: string; ms: number } | null>(null);
 
   useEffect(() => {
     if (limit === null || !running) return;
-    const deadline = Date.now() + limit * 1000;
+    const now = Date.now();
+    const deadline = now + (left.current?.key === key ? left.current.ms : limit * 1000);
     const announced: Milestone[] = [];
-    setTracked({ key, value: { seconds: limit, fraction: 1 } });
+    setTracked({ key, value: { seconds: remainingSeconds(deadline, now), fraction: remainingFraction(deadline, now, limit) } });
     const id = setInterval(() => {
       const now = Date.now();
       const seconds = remainingSeconds(deadline, now);
@@ -47,7 +50,10 @@ export function useCountdown({ limit, resetKey, running, onExpire }: CountdownOp
         expire.current();
       }
     }, 200);
-    return () => clearInterval(id);
+    return () => {
+      clearInterval(id);
+      left.current = { key, ms: Math.max(0, deadline - Date.now()) };
+    };
   }, [limit, running, resetKey, key]);
 
   return value;

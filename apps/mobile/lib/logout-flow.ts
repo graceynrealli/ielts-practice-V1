@@ -1,4 +1,5 @@
 import { ApiError } from "@ielts/shared";
+import { readGuestCourse } from "./course-progress";
 import { readGuest } from "./local-store";
 import { clearDeviceData } from "./merge-guest";
 import type { KeyValueStore } from "./storage";
@@ -10,7 +11,7 @@ export const LOGOUT_ERROR_MESSAGE = "Không đăng xuất được. Hãy kiểm 
 export const unsentMessage = (count: number): string =>
   `Còn ${count} kết quả chưa lưu lên máy chủ. Đăng xuất sẽ mất chúng.`;
 
-/** Tries to send waiting jobs for up to `timeoutMs`; returns how many results are still unsent (queued jobs plus unmerged guest data). Never throws. */
+/** Tries to send waiting jobs for up to `timeoutMs`; returns how many results are still unsent (queued jobs plus unmerged guest data and guest course lessons). Never throws. */
 export const flushBeforeLogout = async (
   store: KeyValueStore,
   send: SendJob,
@@ -30,7 +31,8 @@ export const flushBeforeLogout = async (
     if (timer !== undefined) clearTimeout(timer);
   }
   const guest = await readGuest(store); // guest data still waiting to be merged would be erased too
-  return (await readQueue(store)).length + Math.max(guest.attempts.length, guest.progress.length);
+  const course = await readGuestCourse(store); // never merged into an account (FEAT-031 R9), so erasing loses it
+  return (await readQueue(store)).length + Math.max(guest.attempts.length, guest.progress.length) + course.length;
 };
 
 export type LogoutOutcome = "done" | "cancelled" | "failed";

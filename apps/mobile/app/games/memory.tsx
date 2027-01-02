@@ -1,11 +1,14 @@
 import { isPermanentSendError, roundDurationMs, type MemoryGameState, type MemoryRound, type RoundResult } from "@ielts/shared";
-import { useRouter } from "expo-router";
+import { Stack, useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { StyleSheet } from "react-native";
+import { ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { AccountSection } from "../../components/account-section";
 import { DuelEntry } from "../../components/games/duel/entry";
 import { MemoryGame, MemoryResult } from "../../components/games/memory-game";
+import { CloseButton } from "../../components/games/word-search-screens";
 import { ErrorView, LoadingView } from "../../components/state-view";
+import { Text } from "../../components/text";
 import { game } from "../../components/theme";
 import { api } from "../../lib/api";
 import { useSession } from "../../lib/session";
@@ -18,10 +21,11 @@ type Phase =
 
 export default function MemoryScreen() {
   const router = useRouter();
-  const { refreshXp } = useSession();
+  const { ready, user, refreshXp } = useSession();
   const [phase, setPhase] = useState<Phase>({ kind: "loading" });
+  const [running, setRunning] = useState(false);
   const startedAt = useRef(0);
-  const exit = useCallback(() => router.back(), [router]);
+  const exit = useCallback(() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/games")), [router]);
 
   const load = useCallback(async (): Promise<void> => {
     setPhase({ kind: "loading" });
@@ -34,9 +38,17 @@ export default function MemoryScreen() {
     }
   }, []);
 
+  // The same learner signing in again keeps the screen, so an unsent result survives. A ván
+  // being played cannot: its board is gone with the screen, so a new one is dealt.
+  const openedFor = useRef<string | null>(null);
+  const kind = useRef(phase.kind);
+  kind.current = phase.kind;
+  const userId = user?.id ?? null;
   useEffect(() => {
+    if (userId === null || (openedFor.current === userId && kind.current !== "playing")) return;
+    openedFor.current = userId;
     void load();
-  }, [load]);
+  }, [userId, load]);
 
   const roundId = phase.kind === "playing" ? phase.round.roundId : null;
   const finish = useCallback((end: MemoryGameState): void => {
@@ -56,14 +68,42 @@ export default function MemoryScreen() {
     void send();
   }, [roundId, load, refreshXp]);
 
+  const body = () => {
+    if (!ready) return <LoadingView />;
+    if (!user) {
+      return (
+        <ScrollView contentContainerStyle={styles.content}>
+          <CloseButton onPress={exit} />
+          <Text style={styles.prompt}>Đăng nhập để chơi và nhận XP.</Text>
+          <AccountSection />
+        </ScrollView>
+      );
+    }
+    if (phase.kind === "playing") {
+      return <MemoryGame key={phase.round.roundId} boards={phase.round.boards} look={phase.round.style} onFinish={finish} onExit={exit} onRunningChange={setRunning} duel={<DuelEntry game="memory" />} />;
+    }
+    if (phase.kind === "result") return <MemoryResult end={phase.end} result={phase.result} onAgain={() => void load()} onExit={exit} />;
+    return (
+      <ScrollView contentContainerStyle={styles.content}>
+        <CloseButton onPress={exit} />
+        {phase.kind === "error"
+          ? <ErrorView message={phase.text} onRetry={phase.retry} {...(phase.label ? { retryLabel: phase.label } : {})} />
+          : <LoadingView label="Đang chia từ..." />}
+      </ScrollView>
+    );
+  };
+
   return (
     <SafeAreaView style={styles.safe}>
-      {phase.kind === "loading" && <LoadingView label="Đang chia từ..." />}
-      {phase.kind === "error" && <ErrorView message={phase.text} onRetry={phase.retry} {...(phase.label ? { retryLabel: phase.label } : {})} />}
-      {phase.kind === "playing" && <MemoryGame key={phase.round.roundId} boards={phase.round.boards} look={phase.round.style} onFinish={finish} onExit={exit} duel={<DuelEntry game="memory" />} />}
-      {phase.kind === "result" && <MemoryResult end={phase.end} result={phase.result} onAgain={() => void load()} onExit={exit} />}
+      {/* A drag near the edge must not leave the ván. */}
+      <Stack.Screen options={{ gestureEnabled: !running }} />
+      {body()}
     </SafeAreaView>
   );
 }
 
-const styles = StyleSheet.create({ safe: { flex: 1, backgroundColor: game.bg } });
+const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: game.bg },
+  content: { padding: 16, gap: 12 },
+  prompt: { fontSize: 16, fontWeight: "700", color: game.muted },
+});

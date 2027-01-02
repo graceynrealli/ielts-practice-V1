@@ -27,7 +27,7 @@ jest.mock("../lib/api", () => ({
   },
 }));
 jest.mock("../lib/session", () => ({ useSession: () => ({ ready: true, user: mockUser, savedCount: mockSavedCount, refreshXp: mockRefreshXp }) }));
-jest.mock("expo-router", () => ({ useRouter: () => ({ back: jest.fn(), push: jest.fn() }) }));
+jest.mock("expo-router", () => ({ Stack: { Screen: () => null }, useRouter: () => ({ back: jest.fn(), push: jest.fn() }) }));
 jest.mock("../components/games/duel/entry", () => ({ DuelEntry: () => null }));
 // The board has its own tests; here a press ends the ván.
 jest.mock("../components/games/memory-game", () => {

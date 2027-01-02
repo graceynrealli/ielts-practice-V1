@@ -19,4 +19,16 @@ describe("useCountdown", () => {
     expect(seen[0]).toBe(1);
     expect(hook.result.current).toEqual({ seconds: 30, fraction: 1 });
   });
+
+  it("resumes from the time left after a pause instead of starting over", async () => {
+    const hook = await renderHook(
+      (p: { running: boolean }) => useCountdown({ limit: 20, resetKey: "a", running: p.running, onExpire: jest.fn() }),
+      { initialProps: { running: true } },
+    );
+    await act(async () => { jest.advanceTimersByTime(10000); });
+    await hook.rerender({ running: false });
+    await act(async () => { jest.advanceTimersByTime(60000); });
+    await hook.rerender({ running: true });
+    expect(hook.result.current.seconds).toBeLessThanOrEqual(10);
+  });
 });
