@@ -14,12 +14,17 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 8px;
 .meter{height:8px;background:#eee;border-radius:4px;overflow:hidden;min-width:80px}.meter i{display:block;height:100%;background:#dc2626}
 .gap{background:#fef3c7;color:#92400e;text-align:center}.ok{background:#dcfce7;color:#166534;text-align:center}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){nav{display:none}.two{grid-template-columns:1fr}main{padding:14px}}
-.note{color:#6b7280;font-size:13px;margin-top:6px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.bar .seg{margin:0}.pick{color:#6b7280;font-size:13px}.pick select{margin-left:6px;padding:7px 10px;border:1px solid #d1d5db;border-radius:8px;background:#fff;font:inherit;color:#1f2937}.tag{display:inline-block;padding:1px 8px;border-radius:10px;background:#eef2ff;color:#3730a3;font-size:12px}.note{color:#6b7280;font-size:13px;margin-top:6px}
 </style></head><body>
 <nav><a class="on">Tổng quan</a><b>Nội dung</b><a>Khoá học</a><a>Tất cả bài học</a><a>Bộ thẻ từ</a><a>Kho từ cho game</a><b>Game &amp; thưởng</b><a>Điểm XP</a><a>Kiểu thẻ game</a><b>Hệ thống</b><a>Người dùng</a><a>Vai trò &amp; quyền</a><a>Nhật ký</a></nav>
-<main><h1>Tổng quan</h1><p class="sub">Số liệu học tập, điểm yếu và nội dung. Giờ Việt Nam. Bản phác, số liệu mẫu.</p>
-<div class="seg"><span class="on">7 ngày</span><span>30 ngày</span><span>Tất cả</span></div>
+<main><h1>Tổng quan</h1><p class="sub">Số liệu học tập, điểm yếu và nội dung. Giờ Việt Nam. Bản phác, số liệu mẫu (đang xem: Tất cả).</p>
+<div class="bar"><div class="seg"><span class="on">7 ngày</span><span>30 ngày</span><span>Tất cả</span></div><label class="pick">Người học <select><option>Tất cả (3 người)</option><option>Grace</option><option>Minh</option><option>Lan</option></select></label></div>
 
+<h2>Người học</h2>
+<div class="panel"><table><tr><th>Tên</th><th>XP</th><th>Chuỗi</th><th>Bài xong</th><th>Học gần nhất</th><th></th></tr>
+<tr><td>Grace <span class="tag">quản trị</span></td><td>340</td><td>3 ngày</td><td>6</td><td>Hôm nay</td><td><a style="color:#3730a3">Xem</a></td></tr>
+<tr><td>Minh</td><td>120</td><td>0</td><td>2</td><td>5 ngày trước</td><td><a style="color:#3730a3">Xem</a></td></tr>
+<tr><td>Lan</td><td>45</td><td>1 ngày</td><td>1</td><td>Hôm qua</td><td><a style="color:#3730a3">Xem</a></td></tr></table><p class="note">Chỉ hiện tên, không hiện email. Bấm "Xem" hoặc chọn ở ô "Người học" để cả trang đổi theo người đó.</p></div>
 <h2>Học tập</h2>
 <div class="cards"><div class="card"><small>Lần làm bài</small><strong>23</strong></div><div class="card"><small>Bài xong</small><strong>6</strong></div><div class="card"><small>XP</small><strong>340</strong></div><div class="card"><small>Ngày đã học</small><strong>5/7</strong></div><div class="card"><small>Chuỗi hiện tại</small><strong>3 ngày</strong></div></div>
 <div class="two"><div class="panel"><b>Số lần làm mỗi ngày</b><div class="bars" style="margin-top:10px"><i style="height:50%"></i><i style="height:80%"></i><i class="z"></i><i style="height:35%"></i><i style="height:100%"></i><i style="height:60%"></i><i style="height:45%"></i></div><div class="lbl"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div></div>

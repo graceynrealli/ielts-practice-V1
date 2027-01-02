@@ -30,7 +30,7 @@ Phạm vi: `apps/api` (một endpoint đọc), `apps/web` (trang `/admin`). Mobi
 2. **Điểm yếu**: top 10 bài có tỉ lệ sai cao nhất (tên bài, số lần làm, % sai, nút mở bài); top dạng câu sai nhiều nhất (chọn đáp án, điền, sắp xếp...). Cần tối thiểu 3 lần làm mới xếp hạng.
 3. **Nội dung**: số bài đã đăng / nháp / chờ duyệt; bảng trình độ x lộ trình, ô nào chưa có bài thì tô vàng; từ vựng đã đăng / nháp.
 
-Có người học khác: thêm bộ lọc "Người học" sau (dữ liệu đã có `user_id`, không đổi schema).
+**Theo người học** (grace duyệt 2/1/2027): ô chọn "Người học" (mặc định Tất cả) và bảng "Người học" (tên, XP, chuỗi, bài xong, lần học gần nhất, nút Xem). Chọn một người thì cả ba khối chỉ tính người đó. Bảng chỉ hiện tên, không hiện email. Dữ liệu đã có `user_id`, không đổi schema.
 
 ## Quyền
 Quyền mới `stats.read`. Vai trò Quản trị có sẵn (luôn đủ quyền); Biên tập và Duyệt bài không có. Thiếu quyền: `/admin` chuyển sang trang đầu tiên họ được vào như hiện nay.
@@ -47,6 +47,7 @@ Xuất CSV, cảnh báo, so sánh người với người, thời gian học the
 - AC6: Chưa có dữ liệu thì mỗi khối hiện câu trống rõ ràng, không lỗi.
 - AC7: Trên 640px và 375px đều đọc được, không cuộn ngang; đủ màu tương phản.
 - AC8: Endpoint một truy vấn tổng hợp, thời gian trả lời dưới 1 giây với dữ liệu hiện có; không truy vấn nền.
+- AC10: Chọn một người học thì mọi số liệu chỉ của người đó; "Tất cả" bằng tổng các người. `userId` không tồn tại trả 404.
 - AC9: Không ghi dữ liệu, không lộ email hay câu trả lời thô của người học.
 
 ## Câu hỏi còn mở (đề xuất mặc định đã ghi, grace đổi được)

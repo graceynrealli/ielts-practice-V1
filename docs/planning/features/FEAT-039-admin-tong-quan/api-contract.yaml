@@ -7,7 +7,9 @@ paths:
       description: Cần quyền `stats.read`. Giờ Việt Nam (UTC+7). Lần làm `mode=retry` không tính vào bài xong và XP.
       parameters:
         - { name: range, in: query, schema: { type: string, enum: ["7d", "30d", "all"], default: "7d" } }
+        - { name: userId, in: query, required: false, schema: { type: string }, description: Chỉ tính một người học; bỏ trống là tất cả }
       responses:
+        "404": { description: userId không tồn tại }
         "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Overview" } } } }
         "401": { description: Chưa đăng nhập }
         "403": { description: Thiếu quyền stats.read }
@@ -15,9 +17,23 @@ components:
   schemas:
     Overview:
       type: object
-      required: [range, learning, weak, content]
+      required: [range, learners, learning, weak, content]
       properties:
         range: { type: string, enum: ["7d", "30d", "all"] }
+        learners:
+          type: array
+          description: Bảng người học (luôn đủ mọi người, không phụ thuộc userId). Không có email.
+          items:
+            type: object
+            required: [userId, name, xp, currentStreak, lessonsPassed]
+            properties:
+              userId: { type: string }
+              name: { type: string }
+              isAdmin: { type: boolean }
+              xp: { type: integer }
+              currentStreak: { type: integer }
+              lessonsPassed: { type: integer }
+              lastActiveAt: { type: string, format: date-time, nullable: true }
         learning:
           type: object
           required: [attempts, lessonsPassed, xp, activeDays, currentStreak, daily, byLevel]
