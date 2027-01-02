@@ -299,7 +299,7 @@ export const PracticeShell = ({ lesson, exercises: given, difficulty, xpLine, ne
           </div>
         </div>
         {supported ? (
-          <ItemInput exercise={exercise} itemIndex={state.itemIndex} locked={checked} onChange={setDraft} />
+          <ItemInput exercise={exercise} itemIndex={state.itemIndex} locked={checked} onChange={setDraft} onSubmit={() => { if (draft && !checked) setState(check(state, exercises, draft)); }} />
         ) : (
           <p className="empty">Dạng bài này chưa được hỗ trợ. Bạn có thể bỏ qua câu này.</p>
         )}

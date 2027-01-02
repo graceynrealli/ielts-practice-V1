@@ -16,7 +16,7 @@ import type { ClaimNews } from "./use-claim-news";
 const SOUNDS: readonly SoundEvent[] = ["tap", "correct", "wrong"];
 /** Told apart from both players' colours. */
 const PICKING_COLOR = "#cdb4ff";
-const LOST_NOTE = "Trận còn giờ mà hết hạn giữ chỗ thì bạn thắng; hết 120 giây thì tính theo số từ. Trận được hủy nếu chưa ai lấy từ nào.";
+const LOST_NOTE = "Trận còn giờ mà hết hạn giữ chỗ thì bạn thắng; hết 120 giây thì tính theo số từ. Trận được huỷ nếu chưa ai lấy từ nào.";
 
 const newsText = (news: ClaimNews, you: number, name: string): string =>
   news.takenBy === you ? `Bạn lấy được “${news.word}”` : `${name} vừa lấy “${news.word}”`;

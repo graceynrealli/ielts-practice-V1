@@ -11,6 +11,7 @@ import { useActivity } from "../../lib/use-activity";
 import { useIsAdmin } from "../../lib/use-is-admin";
 import { useSessionUser } from "../../lib/use-session-user";
 import { BoltIcon, ChartIcon, ClockIcon, GridIcon, LogoutIcon, ShieldIcon, SoundIcon } from "../icons";
+import { AppLink } from "../app-link";
 import { LogoutControl } from "../logout-control";
 import { WeekDots } from "../week-dots";
 import { BlockError, BlockLoading } from "./block-states";
@@ -45,7 +46,7 @@ export const MeView = ({ roadmaps, decks }: MeContent) => {
         {user ? <ProfileCard user={user} /> : <h1>Của tôi</h1>}
         {source === "local" ? (
           <p className="banner info">
-            Bạn đang học với tư cách khách: tiến độ lưu trên máy này. Đăng nhập (góc trên) để lưu và đồng bộ.
+            Bạn đang học với tư cách khách: tiến độ lưu trên máy này. <AppLink href="/welcome">Đăng nhập</AppLink> để lưu và đồng bộ.
           </p>
         ) : null}
 

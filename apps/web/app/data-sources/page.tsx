@@ -1,9 +1,11 @@
 import { DATA_SOURCES, TATOEBA_CREDITS, tatoebaSentenceUrl } from "@ielts/shared";
+import Link from "next/link";
 
 export const metadata = { title: "Nguồn dữ liệu · IELTS Practice" };
 
 const DataSourcesPage = () => (
   <article className="card prose2">
+    <Link href="/settings" className="btn btn-secondary btn-small">← Cài đặt</Link>
     <h1>Nguồn dữ liệu</h1>
     <p>Khoá từ vựng dùng các nguồn mở dưới đây. Nghĩa tiếng Việt, ghi chú và các câu ví dụ còn lại do AI soạn và được người quản trị duyệt trước khi đăng.</p>
     {DATA_SOURCES.map((source) => (

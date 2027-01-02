@@ -50,7 +50,7 @@ export const ResultView = ({ lessonSlug, difficulty, xpLine = NO_XP_LINE, exerci
     const onClick = b.action === "restart" ? onRestart : onRetryWrong;
     return <button key={b.action} type="button" className={className} onClick={onClick}>{RESULT_BUTTON_TEXT[b.action]}</button>;
   };
-  const good = score === null || retrying || passed;
+  const good = score === null || passed;
   return (
     <div className="practice-root">
       {celebrate && <Confetti />}

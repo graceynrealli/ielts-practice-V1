@@ -2,7 +2,7 @@ import { DIFFICULTY_LABEL, PASS_SCORE, type HistoryItem } from "@ielts/shared";
 import Link from "next/link";
 import { Mascot } from "../practice/mascot";
 
-export const HistoryList = ({ items, startHref }: { items: readonly HistoryItem[]; startHref: string | null }) => {
+export const HistoryList = ({ items, startHref, openPasses }: { items: readonly HistoryItem[]; startHref: string | null; openPasses?: ReadonlySet<string> }) => {
   if (items.length === 0) {
     return (
       <div className="empty">
@@ -21,7 +21,9 @@ export const HistoryList = ({ items, startHref }: { items: readonly HistoryItem[
       <h2>Lịch sử làm bài</h2>
       <ul className="hist-list">
         {items.map((item) => {
-          const passed = item.score >= PASS_SCORE;
+          // A pass with nothing to grade has no percentage to show.
+          const ungraded = openPasses?.has(item.id) ?? false;
+          const passed = ungraded || item.score >= PASS_SCORE;
           const body = (
             <>
               <span className="hist-title">
@@ -33,7 +35,7 @@ export const HistoryList = ({ items, startHref }: { items: readonly HistoryItem[
               </span>
               <span className="hist-score">
                 <span className={`ppill ${passed ? "ok" : "no"}`}>{passed ? "Đạt" : "Chưa đạt"}</span>
-                <span>{item.score}%</span>
+                {!ungraded && <span>{item.score}%</span>}
                 {item.xpAwarded > 0 && (
                   <span className="hist-xp">
                     <span aria-hidden="true">+{item.xpAwarded} XP</span>
