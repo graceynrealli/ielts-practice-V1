@@ -77,7 +77,7 @@ components:
                   wrong: { type: integer }
         content:
           type: object
-          required: [lessons, vocab, gaps]
+          required: [lessons, vocab, coverage]
           properties:
             lessons:
               type: object
@@ -87,7 +87,13 @@ components:
               type: object
               required: [published, draft]
               properties: { published: { type: integer }, draft: { type: integer } }
-            gaps:
+            coverage:
               type: array
-              description: Ô trình độ x lộ trình chưa có bài đã đăng
-              items: { type: object, required: [programId, levelCode], properties: { programId: { type: string }, levelCode: { type: string } } }
+              description: Mỗi khoá đang mở có thang trình độ; số bài đã đăng ở từng trình độ (0 là còn trống)
+              items:
+                type: object
+                required: [programId, programName, levels]
+                properties:
+                  programId: { type: string }
+                  programName: { type: string }
+                  levels: { type: array, items: { type: object, required: [code, lessons], properties: { code: { type: string }, lessons: { type: integer } } } }

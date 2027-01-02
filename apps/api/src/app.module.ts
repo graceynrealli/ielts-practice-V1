@@ -51,6 +51,10 @@ import { PrismaProgramStore } from "./programs/prisma-program-store";
 import { PROGRAM_STORE } from "./programs/program-store";
 import { ProgramsController } from "./programs/programs.controller";
 import { ProgramsService } from "./programs/programs.service";
+import { PrismaStatsStore } from "./stats/prisma-stats-store";
+import { STATS_STORE } from "./stats/stats-store";
+import { StatsController } from "./stats/stats.controller";
+import { StatsService } from "./stats/stats.service";
 
 @Module({
   imports: [
@@ -63,7 +67,7 @@ import { ProgramsService } from "./programs/programs.service";
       }),
     }),
   ],
-  controllers: [HealthController, AuthController, LessonsController, MeController, AdminController, XpController, GamesController, BanChuController, DuelController, VocabController, CourseController, MeCourseController, AdminCourseController, ProgramsController, TopicsController],
+  controllers: [HealthController, AuthController, LessonsController, MeController, AdminController, XpController, GamesController, BanChuController, DuelController, VocabController, CourseController, MeCourseController, AdminCourseController, ProgramsController, TopicsController, StatsController],
   providers: [
     AuthService,
     LessonsService,
@@ -77,6 +81,7 @@ import { ProgramsService } from "./programs/programs.service";
     VocabService,
     CourseService,
     ProgramsService,
+    StatsService,
     RoomsService,
     MatchService,
     MatchRecordService,
@@ -96,6 +101,7 @@ import { ProgramsService } from "./programs/programs.service";
     { provide: VOCAB_STORE, useClass: PrismaVocabStore },
     { provide: COURSE_STORE, useClass: PrismaCourseStore },
     { provide: PROGRAM_STORE, useClass: PrismaProgramStore },
+    { provide: STATS_STORE, useClass: PrismaStatsStore },
     {
       provide: GOOGLE_VERIFIER,
       inject: [APP_CONFIG],
