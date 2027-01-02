@@ -1,11 +1,12 @@
 # Bộ tài liệu yêu cầu và vận hành
 
-Bộ tài liệu này mô tả **app IELTS Practice như đang có trong repo** (tính đến 2026-12-21, nhánh `main` sau PR #95). Nó tổng hợp lại từ code, ADR và các kế hoạch trong `docs/planning/`, không thay thế chúng. Khi tài liệu và code khác nhau, code đúng; hãy sửa tài liệu.
+Bộ tài liệu này mô tả **app IELTS Practice như đang có trong repo** (BRD và SRS cập nhật 2027-01-02, nhánh `main` tại PR #224; các tài liệu còn lại vẫn tính đến 2026-12-21, xem Q-S01 trong srs.md). Nó tổng hợp lại từ code, ADR và các kế hoạch trong `docs/planning/`, không thay thế chúng. Khi tài liệu và code khác nhau, code đúng; hãy sửa tài liệu.
 
 | Tài liệu | Nội dung | Người đọc chính |
 |---|---|---|
 | [brd.md](brd.md) | Business Requirements Document: vì sao làm app, mục tiêu, phạm vi, rủi ro, chỉ số, lộ trình, chi phí | grace, người ra quyết định |
-| [srs.md](srs.md) | Software Requirements Specification: yêu cầu chức năng (FR) và phi chức năng (NFR), phụ lục quy tắc chấm, màn hình, ma trận quyền | dev, tester |
+| [srs.md](srs.md) | SRS web + API theo template v2.2: FR, màn hình, RBAC, dữ liệu, API, NFR, AC | dev, tester |
+| [srs-mobile.md](srs-mobile.md) | SRS mobile theo template mobile: phần riêng và khác biệt của app Expo | dev, tester |
 | [use-cases.md](use-cases.md) | Vai trò, user story, use case, quy tắc nghiệp vụ | PM, dev, tester |
 | [architecture.md](architecture.md) | Thiết kế kiến trúc (SAD): thành phần, luồng, quyết định | dev |
 | [data-model.md](data-model.md) | Mô hình dữ liệu và dữ liệu trên máy khách | dev |
@@ -24,7 +25,7 @@ Bộ tài liệu này mô tả **app IELTS Practice như đang có trong repo** 
 | [glossary.md](glossary.md) | Bảng thuật ngữ | mọi người |
 
 ## Quy ước trong bộ tài liệu
-- **Mã yêu cầu:** `BR-xx` (nghiệp vụ), `FR-xx` (chức năng), `NFR-xx` (phi chức năng), `UC-xx` (use case). Mã ổn định, không đánh số lại; yêu cầu bỏ đi thì ghi "đã bỏ".
+- **Mã yêu cầu:** `BO-xx` (mục tiêu), `REQ-xx`, `BR-xx` (quy tắc nghiệp vụ), `FR-xx` (chức năng), `NFR-xx` (phi chức năng), `UC-xx` (use case). Mã ổn định, không đánh số lại; yêu cầu bỏ đi thì ghi "đã bỏ".
 - **Trạng thái:** `Có` = đã có trong code trên `main`; `Một phần` = có nhưng thiếu ý nào đó (ghi rõ); `Chưa` = đã lên kế hoạch nhưng chưa làm; `Ngoài phạm vi` = chủ ý không làm.
 - **Giả định:** đánh dấu **[Giả định]** những chỗ tài liệu suy ra mà repo chưa ghi rõ hoặc chưa kiểm chứng. grace xác nhận hoặc sửa.
 - Tài liệu chi tiết theo từng tính năng vẫn ở `docs/planning/features/FEAT-<số>-<tên>/` (spec, api-contract, tasks). Bộ này chỉ trỏ tới chúng.
