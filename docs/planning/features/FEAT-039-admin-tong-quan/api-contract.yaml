@@ -1,0 +1,77 @@
+openapi: 3.0.3
+info: { title: FEAT-039 admin overview, version: 0.1.0-draft }
+paths:
+  /admin/overview:
+    get:
+      summary: Số liệu tổng quan cho admin (chỉ đọc)
+      description: Cần quyền `stats.read`. Giờ Việt Nam (UTC+7). Lần làm `mode=retry` không tính vào bài xong và XP.
+      parameters:
+        - { name: range, in: query, schema: { type: string, enum: ["7d", "30d", "all"], default: "7d" } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Overview" } } } }
+        "401": { description: Chưa đăng nhập }
+        "403": { description: Thiếu quyền stats.read }
+components:
+  schemas:
+    Overview:
+      type: object
+      required: [range, learning, weak, content]
+      properties:
+        range: { type: string, enum: ["7d", "30d", "all"] }
+        learning:
+          type: object
+          required: [attempts, lessonsPassed, xp, activeDays, currentStreak, daily, byLevel]
+          properties:
+            attempts: { type: integer }
+            lessonsPassed: { type: integer }
+            xp: { type: integer }
+            activeDays: { type: integer }
+            currentStreak: { type: integer }
+            daily:
+              type: array
+              description: Mỗi ngày trong khoảng (tối đa 30 phần tử gần nhất)
+              items: { type: object, required: [day, attempts], properties: { day: { type: string, format: date }, attempts: { type: integer } } }
+            byLevel:
+              type: array
+              items: { type: object, required: [difficulty, passed], properties: { difficulty: { type: string, enum: [easy, medium, hard] }, passed: { type: integer } } }
+        weak:
+          type: object
+          required: [minAttempts, lessons, exerciseTypes]
+          properties:
+            minAttempts: { type: integer, example: 3 }
+            lessons:
+              type: array
+              maxItems: 10
+              items:
+                type: object
+                required: [lessonId, title, attempts, wrongRate]
+                properties:
+                  lessonId: { type: string }
+                  title: { type: string }
+                  attempts: { type: integer }
+                  wrongRate: { type: number, minimum: 0, maximum: 1 }
+            exerciseTypes:
+              type: array
+              items:
+                type: object
+                required: [type, answered, wrong]
+                properties:
+                  type: { type: string, enum: [choice, fill, order, tap, fix, translate, open] }
+                  answered: { type: integer }
+                  wrong: { type: integer }
+        content:
+          type: object
+          required: [lessons, vocab, gaps]
+          properties:
+            lessons:
+              type: object
+              required: [published, draft, inReview]
+              properties: { published: { type: integer }, draft: { type: integer }, inReview: { type: integer } }
+            vocab:
+              type: object
+              required: [published, draft]
+              properties: { published: { type: integer }, draft: { type: integer } }
+            gaps:
+              type: array
+              description: Ô trình độ x lộ trình chưa có bài đã đăng
+              items: { type: object, required: [programId, levelCode], properties: { programId: { type: string }, levelCode: { type: string } } }
