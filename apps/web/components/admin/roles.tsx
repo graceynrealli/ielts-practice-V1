@@ -21,6 +21,7 @@ export const PERMISSION_LABEL: Record<Permission, string> = {
   "user.manage": "Quản lý người dùng",
   "role.manage": "Quản lý vai trò",
   "audit.read": "Xem nhật ký",
+  "stats.read": "Xem tổng quan",
 };
 
 export const PERMISSION_GROUPS: readonly { label: string; permissions: readonly Permission[] }[] = [
@@ -28,7 +29,7 @@ export const PERMISSION_GROUPS: readonly { label: string; permissions: readonly 
   { label: "Từ vựng", permissions: ["vocab.read", "vocab.edit", "vocab.publish"] },
   { label: "Khoá học", permissions: ["program.manage"] },
   { label: "Game & thưởng", permissions: ["xp.manage", "game.manage"] },
-  { label: "Hệ thống", permissions: ["user.manage", "role.manage", "audit.read"] },
+  { label: "Hệ thống", permissions: ["user.manage", "role.manage", "audit.read", "stats.read"] },
 ];
 
 const sameSet = (a: readonly Permission[], b: readonly Permission[]): boolean => a.length === b.length && a.every((p) => b.includes(p));

@@ -21,6 +21,7 @@ type LoadState = { status: "loading" } | { status: "signed-out" } | { status: "r
 /** `needs` with several permissions: any one of them is enough, unless `all` asks for every one. */
 type NavItem = { href: string; label: string; needs: Permission | readonly Permission[]; all?: boolean; also?: readonly string[] };
 const NAV: readonly { id: string; label: string; items: readonly NavItem[] }[] = [
+  { id: "overview", label: "Tổng quan", items: [{ href: "/admin", label: "Tổng quan", needs: "stats.read" }] },
   {
     id: "content",
     label: "Nội dung",
@@ -53,8 +54,8 @@ const NAV: readonly { id: string; label: string; items: readonly NavItem[] }[] =
 ];
 
 const under = (path: string, root: string): boolean => path === root || path.startsWith(`${root}/`);
-/** Every item owns its whole subtree. */
-const isActive = ({ href, also = [] }: NavItem, path: string): boolean => under(path, href) || also.some((root) => under(path, root));
+/** Every item owns its whole subtree, except the overview: "/admin" is the root of every admin page. */
+const isActive = ({ href, also = [] }: NavItem, path: string): boolean => (href === "/admin" ? path === href : under(path, href)) || also.some((root) => under(path, root));
 
 const allowed = ({ needs, all }: NavItem, granted: readonly Permission[]): boolean => {
   const has = (p: Permission) => hasPermission(granted, p);
@@ -65,6 +66,9 @@ const menuFor = (granted: readonly Permission[]) =>
   NAV.map((group) => ({ ...group, items: group.items.filter((item) => allowed(item, granted)) })).filter((group) => group.items.length > 0);
 /** The first screen of that menu; null when nothing is in it. */
 export const firstAdminPath = (granted: readonly Permission[]): string | null => menuFor(granted)[0]?.items[0]?.href ?? null;
+/** The first menu page after the overview, for people who cannot see the overview (it is the page at "/admin"). */
+export const firstAllowedHref = (granted: readonly Permission[]): string | null =>
+  menuFor(granted).flatMap((group) => group.items).find((item) => item.href !== "/admin")?.href ?? null;
 
 /** Who is signed in, with a way out and back to the learner site (the learner header is hidden here). */
 const Account = () => {

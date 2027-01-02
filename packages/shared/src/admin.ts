@@ -15,6 +15,7 @@ export const permissionSchema = z.enum([
   "vocab.edit",
   "vocab.publish",
   "program.manage",
+  "stats.read",
 ]);
 export type Permission = z.infer<typeof permissionSchema>;
 export const ALL_PERMISSIONS: readonly Permission[] = permissionSchema.options;
@@ -76,3 +77,38 @@ export const adminAuditQuerySchema = z
 export type AdminAuditQuery = z.infer<typeof adminAuditQuerySchema>;
 
 export type AdminPage<T> = { items: T[]; total: number; page: number; pageSize: number };
+
+/** FEAT-039: the admin overview page. */
+export const OVERVIEW_RANGES = ["7d", "30d", "all"] as const;
+export const overviewQuerySchema = z.object({ range: z.enum(OVERVIEW_RANGES).default("7d"), userId: z.string().min(1).max(64).optional() }).strict();
+export type OverviewQuery = z.infer<typeof overviewQuerySchema>;
+/** A lesson or exercise type needs this many attempts before it is ranked as weak. */
+export const WEAK_MIN_ATTEMPTS = 3;
+export const WEAK_LESSON_LIMIT = 10;
+
+export type OverviewLearner = { userId: string; name: string; isAdmin: boolean; xp: number; currentStreak: number; lessonsPassed: number; lastActiveAt: string | null };
+export type OverviewExerciseType = "choice" | "fill" | "fix" | "order" | "tap" | "translate" | "open";
+export type Overview = {
+  range: OverviewQuery["range"];
+  learners: OverviewLearner[];
+  learning: {
+    attempts: number;
+    lessonsPassed: number;
+    xp: number;
+    activeDays: number;
+    currentStreak: number;
+    /** One entry per day of the range (at most 30, oldest first); "all" shows the last 30 days. */
+    daily: { day: string; attempts: number }[];
+    byLevel: { difficulty: "easy" | "medium" | "hard"; passed: number }[];
+  };
+  weak: {
+    minAttempts: number;
+    lessons: { lessonId: string; title: string; attempts: number; wrongRate: number }[];
+    exerciseTypes: { type: OverviewExerciseType; answered: number; wrong: number }[];
+  };
+  content: {
+    lessons: { published: number; draft: number; inReview: number };
+    vocab: { published: number; draft: number };
+    coverage: { programId: string; programName: string; levels: { code: string; lessons: number }[] }[];
+  };
+};

@@ -1,6 +1,6 @@
 "use client";
 
-import { ApiError, type GroupInput, type LevelScale, type LevelScaleInput, type PlacementInput, type Program, type ProgramCreate, type ProgramDetail, type ProgramUpdate, type Unit, type UnitPlacement, type UnitRef, type UnitType, type AdminPage, type AdminCourseDeck, type AdminCourseLesson, type AdminCourseLessonRow, type CourseImportResult, type CoursePlacement, type TopicList, type TopicsInput, type VocabImportResult, exportResultSchema, importPreviewSchema, xpConfigAdminSchema, gameXpConfigAdminSchema, type GameXpConfig, type GameXpConfigAdmin, type AdminVocabPage, type AdminVocabWord, type VocabEdit, type VocabNewWord, type ExportSource, type VocabBulkAction, type VocabBulkResult, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate } from "@ielts/shared";
+import { ApiError, type GroupInput, type LevelScale, type LevelScaleInput, type PlacementInput, type Program, type ProgramCreate, type ProgramDetail, type ProgramUpdate, type Unit, type UnitPlacement, type UnitRef, type UnitType, type AdminPage, type AdminCourseDeck, type AdminCourseLesson, type AdminCourseLessonRow, type CourseImportResult, type CoursePlacement, type TopicList, type TopicsInput, type VocabImportResult, exportResultSchema, importPreviewSchema, xpConfigAdminSchema, gameXpConfigAdminSchema, type GameXpConfig, type GameXpConfigAdmin, type AdminVocabPage, type AdminVocabWord, type VocabEdit, type VocabNewWord, type ExportSource, type VocabBulkAction, type VocabBulkResult, type MemoryGameConfigAdmin, type MemoryStyle, type Permission, type VersionStatus, type XpConfigAdmin, type XpConfigUpdate, type Overview, type OverviewQuery } from "@ielts/shared";
 import { sharedCall } from "./shared-call";
 
 /** Browser side of the admin calls; they go through the same-origin /api/admin proxy so no token is visible here. */
@@ -181,6 +181,10 @@ export const adminApi = {
     const parsed = gameXpConfigAdminSchema.safeParse(await send("PUT", "game-xp-config", update));
     if (!parsed.success) throw new UnexpectedResponse();
     return parsed.data;
+  },
+  overview: async ({ range, userId }: OverviewQuery) => {
+    const query = new URLSearchParams({ range, ...(userId ? { userId } : {}) });
+    return (await send("GET", `overview?${query}`)) as Overview;
   },
   audit: async ({ page, ...filters }: { action: string; q: string; from: string; to: string; page: number }) => {
     const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value !== ""));

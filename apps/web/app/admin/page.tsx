@@ -1,5 +1,5 @@
-import { AdminHome } from "../../components/admin/admin-home";
+import { Overview } from "../../components/admin/overview";
 
-const AdminHomePage = () => <AdminHome />;
+const AdminHomePage = () => <Overview />;
 
 export default AdminHomePage;
